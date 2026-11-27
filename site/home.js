@@ -49,7 +49,7 @@
   </div></section>
   <section class="worlds paper"><div class="in">
     <div class="eyebrow2 reveal">Pick a subject</div><h3 class="reveal">Two subjects, one way of learning</h3>
-    <p class="sub reveal">Every subject comes with notes, a cheat sheet, a one-glance sheet and hands-on practice. Tap a world to open it.</p>
+    <p class="sub reveal">Every subject comes with notes, a cheat sheet, a one-glance sheet and hands-on practice. Tap a subject to open it.</p>
     <div class="wgrid" id="worlds"></div>
   </div></section>
   <section class="how"><div class="in">
