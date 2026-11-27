@@ -251,11 +251,11 @@
       <line x1="40" y1="125" x2="260" y2="20" stroke="var(--a2)" stroke-width="3"/><text x="232" y="22" style="fill:var(--a2);font-weight:700">S</text></g>
     <circle r="6" fill="var(--gold)" stroke="var(--ink)" cx="${f1(e0[0])}" cy="${f1(e0[1])}">
       ${RM ? '' : `<animate attributeName="cx" values="${[e0, e1, e1, e0, e0].map(e => f1(e[0])).join(';')}" keyTimes="0;.35;.5;.85;1" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="${[e0, e1, e1, e0, e0].map(e => f1(e[1])).join(';')}" keyTimes="0;.35;.5;.85;1" dur="8s" repeatCount="indefinite"/>`}</circle>
-    <text x="296" y="66" text-anchor="end" style="fill:var(--muted)">supply rises →</text><text x="296" y="78" text-anchor="end" style="fill:var(--muted)">more sold, lower price</text></svg>`;
+    </svg>`;
   $('#worlds').innerHTML = [
     ['acc', acct, 'Accountancy', 'Journal, ledger, trial balance, BRS, depreciation, final accounts — plus a business you can run.', 'Open Accountancy'],
     ['maths', maths, 'Applied Mathematics', 'Interest and annuities, logs, probability, statistics and calculus — with sliders and step-by-step solutions.', 'Open Applied Maths'],
-    ['ca', econ, 'CA Foundation', 'Accounting, Business Laws, Quantitative Aptitude and Business Economics — on four colour cheat sheets.', 'Open CA Foundation'],
+    ['ca', econ, 'CA Foundation', 'Accounting, Business Laws, Quantitative Aptitude and Business Economics on four colour cheat sheets. Above: supply rises, so more is sold at a lower price.', 'Open CA Foundation'],
   ].map(([id, svg, t, s, go]) => `<button class="world reveal" type="button" data-sec="${id}">${svg}<b>${t}</b><span>${s}</span><span class="more">${go} →</span></button>`).join('');
   watch();
   if (!RM && matchMedia('(pointer: fine)').matches) $$('.world', root).forEach(w => {
