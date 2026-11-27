@@ -117,6 +117,8 @@
 .step span{font-size:13.5px;color:var(--muted)}
 .step::after{counter-increment:s;content:"0" counter(s);position:absolute;top:14px;right:16px;font:700 13px var(--f-mono);color:var(--line)}
 .libhead{padding:8px 0 4px}
+/* the library is always at least a screen tall, so "Open …" can bring it to the top even when one subject has few items */
+#home ~ #main{min-height:calc(100vh - 70px)}
 
 @media (max-width:900px){
   .hero .grid{grid-template-columns:minmax(0,1fr)}
