@@ -22,7 +22,7 @@
 
   /* ---------- page skeleton ---------- */
   root.innerHTML = `
-  <section class="hero paper"><div class="in grid">
+  <section class="hh-hero paper"><div class="in grid">
     <div class="copy reveal">
       <div class="eyebrow2">Commerce · Class 11 → Class 12 → CA · CMA</div>
       <h2>Learn commerce the way <span class="flow">money moves</span>.</h2>
