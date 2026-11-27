@@ -28,7 +28,7 @@
   if (!PUBLIC) fetch('api/me', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(me => {
     if (me && me.name) { $('#hello').textContent = `Hi, ${me.name}`; $('#logout').hidden = false; }
   }).catch(() => {});
-  $('#logout').onclick = async e => {
+  if ($('#logout')) $('#logout').onclick = async e => {   // the public website has no Sign out link
     e.preventDefault();
     try { for (const k of await caches.keys()) if (k.startsWith('hub-')) await caches.delete(k); } catch (err) {}
     location.href = 'logout';
