@@ -111,21 +111,21 @@ def build(url, repo):
     # 2. the catalog without anything private; the public About line
     dropped = []; prune(cat, keep, dropped)
     cat['public'] = {'url': url, 'about': (
-        'Free study material for <b>commerce students</b> — CBSE Class XI Accountancy and Applied Mathematics, the Accounting Universe, '
-        'and CA Foundation cheat sheets; Class 12, CA Intermediate and CMA are on the way. No sign-in: your progress stays on this device. '
-        'Not an official CBSE, NCERT or ICAI publication; always check the latest syllabus. '
+        'Free study material for <b>commerce students</b> — CBSE Class XI Accountancy and Applied Mathematics and the Accounting Universe; '
+        'Class 12 is on the way. No sign-in: your progress stays on this device. '
+        'Not an official CBSE or NCERT publication; always check the latest syllabus. '
         'Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> — free to use and share for learning, not for sale. '
         f'<a href="{repo}">Source on GitHub</a>.')}
     out = {p: files[p] for p in keep}
     out['site/catalog.json'] = json.dumps(cat, ensure_ascii=False, indent=1).encode('utf-8')
 
     # 3. index.html: public marker (no sign-in call, no Sign out), link previews (WhatsApp, search engines)
-    desc = 'Free study guides, cheat sheets and interactive labs for commerce students: CBSE Class XI Accountancy and Applied Mathematics, the Accounting Universe simulator, and CA Foundation.'
+    desc = 'Free study guides, cheat sheets and interactive labs for commerce students: CBSE Class XI Accountancy and Applied Mathematics, and the Accounting Universe simulator.'
     h = out['index.html'].decode('utf-8')
     h = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{desc}">', h)
     h = h.replace('<a class="icon-btn" id="logout" href="logout" hidden>Sign out</a>', '')
     h = h.replace('<meta name="theme-color"', '<meta name="hub-public" content="1">\n'
-                  f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:title" content="Commerce Study Hub — Class 11 to CA">\n'
+                  f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="website">\n<meta property="og:title" content="Commerce Study Hub — CBSE Class 11 and 12">\n'
                   f'<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{url}site/icons/og.png">\n'
                   '<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color"', 1)
     out['index.html'] = h.encode('utf-8')

@@ -16,15 +16,14 @@
     ['Depreciation', 'SLM = (Cost − Scrap) ÷ Life'], ['Depreciation', 'WDV: Dep. = Book value × Rate'], ['Provisions', 'New PDD on (Debtors − Further bad debts)'],
     ['BRS', 'Start from one book · add or less each difference'], ['GST', 'Within a State: CGST + SGST · across States: IGST'],
     ['Interest', 'A = P(1 + r)ⁿ'], ['Annuity', 'EMI = P·i(1 + i)ⁿ ÷ ((1 + i)ⁿ − 1)'], ['Logs', 'log(mn) = log m + log n'],
-    ['Counting', 'ⁿCᵣ = n! ÷ (r!(n − r)!)'], ['Statistics', 'r = Cov(x, y) ÷ (σx · σy)'], ['Economics', 'Ed = % change in Qd ÷ % change in P'],
-    ['Law', 'Contract = Agreement + Enforceability']];
+    ['Counting', 'ⁿCᵣ = n! ÷ (r!(n − r)!)'], ['Statistics', 'r = Cov(x, y) ÷ (σx · σy)']];
   const chip = ([t, f]) => `<span><em>${t}</em>${f}</span>`;
 
   /* ---------- page skeleton ---------- */
   root.innerHTML = `
   <section class="hh-hero paper"><div class="in grid">
     <div class="copy reveal">
-      <div class="eyebrow2">Commerce · Class 11 → Class 12 → CA · CMA</div>
+      <div class="eyebrow2">Commerce · CBSE Class 11 → Class 12</div>
       <h2>Learn commerce the way <span class="flow">money moves</span>.</h2>
       <p class="lead">Every transaction has two sides — and so does every chapter here: notes to read, cheat sheets to revise, labs to practise, and a whole business to run. Free, on any phone, no sign-in.</p>
       <div class="cta"><button class="btn2 main" type="button" data-go="library">📚 Start studying</button><a class="btn2" href="Accounting-Universe/app/index.html">🌐 Run a business</a></div>
@@ -49,13 +48,13 @@
     <div class="road" id="road"><div class="spine"><div class="fill" id="rFill"></div></div><div class="rider" id="rRider" aria-hidden="true">₹</div><div id="stops"></div></div>
   </div></section>
   <section class="worlds paper"><div class="in">
-    <div class="eyebrow2 reveal">Pick a subject</div><h3 class="reveal">Three worlds, one way of learning</h3>
+    <div class="eyebrow2 reveal">Pick a subject</div><h3 class="reveal">Two subjects, one way of learning</h3>
     <p class="sub reveal">Every subject comes with notes, a cheat sheet, a one-glance sheet and hands-on practice. Tap a world to open it.</p>
     <div class="wgrid" id="worlds"></div>
   </div></section>
   <section class="how"><div class="in">
     <div class="eyebrow2 reveal">How to use it</div><h3 class="reveal">Read → Revise → Practise → Test</h3>
-    <p class="sub reveal">The same four steps work for every chapter, from Class 11 to CA.</p>
+    <p class="sub reveal">The same four steps work for every chapter, in every subject.</p>
     <div class="steps">
       <div class="step reveal"><span class="ic">📖</span><b>Read</b><span>Notes for every chapter — on the phone, or as a PDF to print.</span></div>
       <div class="step reveal"><span class="ic">🗂️</span><b>Revise</b><span>Cheat sheets and one-glance sheets for the night before.</span></div>
@@ -187,7 +186,7 @@
 
   /* ---------- 3. the commerce journey ---------- */
   function stops(c) {
-    const sec = id => (c.sections || []).find(s => s.id === id) || {}, acc = sec('acc'), maths = sec('maths'), ca = sec('ca');
+    const sec = id => (c.sections || []).find(s => s.id === id) || {}, acc = sec('acc'), maths = sec('maths');
     const n = s => (s.chapters || []).length;
     const S4 = [
       {tag: ['ready', 'Ready now'], k: 'Class 11 · CBSE', h: 'Accountancy & Applied Maths',
@@ -196,10 +195,6 @@
         go: [['acc', 'Open Accountancy'], ['maths', 'Open Applied Maths']]},
       {tag: ['next', 'Coming next'], k: 'Class 12 · CBSE', h: 'Partnerships, companies and analysis',
         p: 'Being written next, in the same style: Accountancy (partnership firms, company accounts, analysis of financial statements, cash flow statement) and Applied Maths for Class 12.'},
-      {tag: ['ready', 'Ready now'], k: 'CA Foundation · ICAI', h: 'Four papers, revised fast',
-        p: `Cheat sheets for all four papers: ${(ca.guides || []).map(g => g.title).join(', ') || 'Accounting, Business Laws, Quantitative Aptitude, Business Economics'}.`, go: [['ca', 'Open CA Foundation']]},
-      {tag: ['map', 'On the road map'], k: 'CA Intermediate · CMA', h: 'The professional road',
-        p: 'The same read → revise → practise → test approach, carried on to CA Intermediate and CMA.'},
     ];
     $('#stops').innerHTML = S4.map(s => `<div class="stop"><span class="tagx ${s.tag[0]}">${s.tag[1]}</span><div class="eyebrow2" style="color:var(--muted)">${s.k}</div><h4>${s.h}</h4><p>${s.p}</p>${s.li ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${s.go ? `<div class="cta go">${s.go.map(([id, l]) => `<button class="btn2${id === s.go[0][0] ? ' main' : ''}" type="button" data-sec="${id}">${l} →</button>`).join('')}</div>` : ''}</div>`).join('');
     road();
@@ -239,23 +234,9 @@
       ${RM ? '' : '<animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.45;.9;1" dur="7s" repeatCount="indefinite"/>'}</path>
     <circle r="5" fill="var(--gold)" stroke="var(--ink)" ${RM ? `cx="${gp[10][0]}" cy="${gp[10][1]}"` : ''}>${RM ? '' : `<animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.45;.9;1" calcMode="linear" path="${gd}"/>`}</circle>
     <text x="280" y="${(gp[10][1] - 8).toFixed(0)}" text-anchor="end" style="fill:var(--a3);font-weight:600">₹2,594</text></svg>`;
-  // CA Foundation (Business Economics), screen coordinates (y grows downward = lower price):
-  // demand D from (40,20) to (260,125): y = 20 + m(x − 40); supply S from (40+dx,125) to (260+dx,20): y = 125 − m(x − 40 − dx); m = 105/220
-  // equilibrium: x* = 150 + dx/2, y* = 20 + m(x* − 40) — a supply rise (dx > 0) gives more quantity at a lower price
-  const m = 105 / 220, eq = dx => { const x = 150 + dx / 2; return [x, 20 + m * (x - 40)]; }, e0 = eq(0), e1 = eq(60), f1 = v => v.toFixed(1);
-  const econ = `<svg viewBox="0 0 300 150" role="img" aria-label="Supply shifts and the equilibrium moves along the demand curve">
-    <line x1="30" y1="135" x2="290" y2="135" stroke="var(--muted)"/><line x1="30" y1="12" x2="30" y2="135" stroke="var(--muted)"/>
-    <text x="290" y="148" text-anchor="end">quantity →</text><text x="36" y="14">price</text>
-    <line x1="40" y1="20" x2="260" y2="125" stroke="var(--a1)" stroke-width="3"/><text x="266" y="122" style="fill:var(--a1);font-weight:700">D</text>
-    <g>${RM ? '' : '<animateTransform attributeName="transform" type="translate" values="0 0;60 0;60 0;0 0;0 0" keyTimes="0;.35;.5;.85;1" dur="8s" repeatCount="indefinite"/>'}
-      <line x1="40" y1="125" x2="260" y2="20" stroke="var(--a2)" stroke-width="3"/><text x="232" y="22" style="fill:var(--a2);font-weight:700">S</text></g>
-    <circle r="6" fill="var(--gold)" stroke="var(--ink)" cx="${f1(e0[0])}" cy="${f1(e0[1])}">
-      ${RM ? '' : `<animate attributeName="cx" values="${[e0, e1, e1, e0, e0].map(e => f1(e[0])).join(';')}" keyTimes="0;.35;.5;.85;1" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="${[e0, e1, e1, e0, e0].map(e => f1(e[1])).join(';')}" keyTimes="0;.35;.5;.85;1" dur="8s" repeatCount="indefinite"/>`}</circle>
-    </svg>`;
   $('#worlds').innerHTML = [
     ['acc', acct, 'Accountancy', 'Journal, ledger, trial balance, BRS, depreciation, final accounts — plus a business you can run.', 'Open Accountancy'],
     ['maths', maths, 'Applied Mathematics', 'Interest and annuities, logs, probability, statistics and calculus — with sliders and step-by-step solutions.', 'Open Applied Maths'],
-    ['ca', econ, 'CA Foundation', 'Accounting, Business Laws, Quantitative Aptitude and Business Economics on four colour cheat sheets. Above: supply rises, so more is sold at a lower price.', 'Open CA Foundation'],
   ].map(([id, svg, t, s, go]) => `<button class="world reveal" type="button" data-sec="${id}">${svg}<b>${t}</b><span>${s}</span><span class="more">${go} →</span></button>`).join('');
   watch();
   if (!RM && matchMedia('(pointer: fine)').matches) $$('.world', root).forEach(w => {

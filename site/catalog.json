@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
- "tagline": "One place for commerce students — Class 11 to Class 12 to CA and CMA: study guides, cheat sheets and interactive labs.",
- "built": "2026-11-27 08:09",
+ "tagline": "One place for commerce students — Class 11, then Class 12: study guides, cheat sheets and interactive labs.",
+ "built": "2026-11-27 20:57",
  "sections": [
   {
    "id": "maths",
@@ -4921,53 +4921,6 @@
     "Accounting-Universe/packs/traps.js"
    ],
    "more": []
-  },
-  {
-   "id": "ca",
-   "title": "CA Foundation",
-   "short": "CA",
-   "code": "ICAI · revision sheets",
-   "accent": "accent",
-   "labs": [],
-   "guides": [
-    {
-     "path": "CA-Foundation/Business-Laws/Business_Laws_Cheat_Sheet_CA_Foundation.pdf",
-     "ext": "pdf",
-     "kb": 1448,
-     "title": "Business Laws",
-     "pages": 12,
-     "kind": "cheat"
-    },
-    {
-     "path": "CA-Foundation/Accounting/Accounting_Cheat_Sheet_CA_Foundation.pdf",
-     "ext": "pdf",
-     "kb": 591,
-     "title": "Accounting",
-     "pages": 8,
-     "kind": "cheat"
-    },
-    {
-     "path": "CA-Foundation/Quantitative-Aptitude/Quantitative_Aptitude_Cheat_Sheet_CA_Foundation.pdf",
-     "ext": "pdf",
-     "kb": 752,
-     "title": "Quantitative Aptitude",
-     "pages": 8,
-     "kind": "cheat"
-    },
-    {
-     "path": "CA-Foundation/Business-Economics/Business_Economics_Cheat_Sheet_CA_Foundation.pdf",
-     "ext": "pdf",
-     "kb": 587,
-     "title": "Business Economics",
-     "pages": 7,
-     "kind": "cheat"
-    }
-   ],
-   "chapters": [],
-   "units": [],
-   "extras": [],
-   "appFiles": [],
-   "more": []
   }
  ],
  "featured": [
@@ -4980,7 +4933,7 @@
   }
  ],
  "counts": {
-  "pdf": 124,
+  "pdf": 120,
   "labs": 27,
   "other": 1
  }

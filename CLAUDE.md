@@ -10,9 +10,10 @@ format** as what is already here.
   https://smacacademy.github.io/commerce-hub/ (see §10). It replaced the earlier private working repository on
   2026-11-27 (archived; its history is not carried over). Never commit personal details (full names, school, city,
   emails, phone numbers) or source material that is not ours (§9).
-- **Audience: commerce-stream students**, one place from **Class 11 → Class 12 → CA / CMA**. Today: CBSE Class XI
-  **Applied Mathematics (241)** and **Accountancy (055, T.S. Grewal chapter order)**, the Accounting Universe, and
-  **CA Foundation (ICAI)** cheat sheets. Next: Class 12, then CA Intermediate / CMA. Goal: *"just by studying these,
+- **Audience: CBSE commerce-stream students**, one place for **Class 11 and then Class 12**. Today: CBSE Class XI
+  **Applied Mathematics (241)** and **Accountancy (055, T.S. Grewal chapter order)** and the Accounting Universe.
+  Next: Class 12. **CA and CMA are not part of this hub** (decided 2026-11-27): CA Foundation material lives in its own
+  app, `SMACAcademy/ca-ladder` (local folder `E:\Learn3AI\Claude\CA_Foundation`). Goal: *"just by studying these,
   the student should score 100/100"* (theory 80 + internal assessment 20 in both CBSE subjects).
 - Content requests come from the owner, who supplies source material (books, PDFs, class notes) in `_inputs/`.
 - Readers are students: plain English, short sentences, worked steps, colour, diagrams, memory tricks, common
@@ -55,11 +56,6 @@ Commerce-Hub/
 │           ├── Accountancy_Lab_Complete.html     hub + all 11 labs (Units 1–3 + Part C), 632 worked examples
 │           ├── chapter-labs/*.html               one file per lab (built output)
 │           └── src/  SPEC.md, labs.json, acckit.js, acc.css, accNNNN.js, build.py, build_all.py, rebuild_all.py, tests/
-├── CA-Foundation/
-│   ├── Accounting/            Accounting_Cheat_Sheet_CA_Foundation.pdf + src/ (acc.html = full page; body.html + style.html parts)
-│   ├── Quantitative-Aptitude/ Quantitative_Aptitude_Cheat_Sheet_CA_Foundation.pdf + src/ (qa.html …)
-│   ├── Business-Laws/         Business_Laws_Cheat_Sheet_CA_Foundation.pdf + src/cheatsheet.html + class-notes/ (the owner's notes PDF — LOCAL ONLY, git-ignored)
-│   └── Business-Economics/    Business_Economics_Cheat_Sheet_CA_Foundation.pdf + src/ (eco.html …)
 └── Accounting-Universe/       ← business simulator on one accounting engine (Class 11 now; Class 12 + general later), see §12
 ```
 
@@ -264,19 +260,14 @@ NP 1,45,500 · BS 4,87,900), and the student's own project is saved in `localSto
 Each lab's "Book slips" line in its format sheet records errata found while recomputing the fragment: only the Ch 7 A–R
 slip above; every other illustration figure in Chapters 1–20 and Part C matched.
 
-## 8. CA Foundation cheat sheets
+## 8. (CA Foundation — moved out, 2026-11-27)
 
-- Each is ONE self-contained HTML page with its own `@page { size: A4 }` CSS and colour tokens `--c1…--c7`
-  (+ `--cNb` backgrounds), 2–3 column colourful cards, mnemonics, traps, tables. Business Laws is built from
-  the owner's class notes (`Business-Laws/class-notes/`); the others from the ICAI syllabus.
-- Build: `python3 tools/html2pdf.py CA-Foundation/Business-Laws/src/cheatsheet.html CA-Foundation/Business-Laws/Business_Laws_Cheat_Sheet_CA_Foundation.pdf --png _preview/bl`
-  (Accounting: `src/acc.html`; Business Economics: `src/eco.html`; Quantitative Aptitude: `src/qa.html`).
-  `body.html` + `style.html` are the parts the full page was assembled from; edit the full page (`acc.html` etc.).
-- Current sizes: Business Laws 12 pp, Accounting 8 pp, QA 8 pp, Economics 7 pp.
+The four CA Foundation cheat sheets (and their HTML sources) moved to the CA Foundation app, `SMACAcademy/ca-ladder`.
+Do not add CA or CMA material to this hub. `tools/html2pdf.py` (print any self-contained HTML page to an A4 PDF) stays.
 
 ## 9. Git
 
-- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `ca:`, `site:`, `au:`, `docs:`.
+- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `site:`, `au:`, `docs:`.
 - Commit the built outputs (PDFs, HTML labs) together with their sources so the folder is always usable.
 - **Public repository: source material is never committed.** Books, question papers, class notes, ICAI/NCERT/publisher
   PDFs and anything else supplied for writing content go in `_inputs/` (git-ignored); the older `**/reference/` and

@@ -1,7 +1,7 @@
 {
   "_help": "Hand-edited list of what the Study Hub shows. After editing, run: py -3.10 tools/build_site.py  (it writes site/catalog.json). Paths are relative to the repo root. See site/README.md.",
   "title": "Commerce Study Hub",
-  "tagline": "One place for commerce students — Class 11 to Class 12 to CA and CMA: study guides, cheat sheets and interactive labs.",
+  "tagline": "One place for commerce students — Class 11, then Class 12: study guides, cheat sheets and interactive labs.",
   "featured": [
     {"title": "Accounting Universe", "note": "Run a business and watch every transaction flow through the books — demos, labs and error hunts for Accountancy", "path": "Accounting-Universe/app/index.html", "icon": "🌐", "sec": "acc"}
   ],
@@ -62,21 +62,6 @@
            "offline": ["Accounting-Universe/app", "Accounting-Universe/engine", "Accounting-Universe/packs"]}
         ]
       },
-      "more": []
-    },
-    {
-      "id": "ca",
-      "title": "CA Foundation",
-      "short": "CA",
-      "code": "ICAI · revision sheets",
-      "accent": "accent",
-      "labs": [],
-      "guides": [
-        {"kind": "cheat", "title": "Business Laws", "path": "CA-Foundation/Business-Laws/Business_Laws_Cheat_Sheet_CA_Foundation.pdf"},
-        {"kind": "cheat", "title": "Accounting", "path": "CA-Foundation/Accounting/Accounting_Cheat_Sheet_CA_Foundation.pdf"},
-        {"kind": "cheat", "title": "Quantitative Aptitude", "path": "CA-Foundation/Quantitative-Aptitude/Quantitative_Aptitude_Cheat_Sheet_CA_Foundation.pdf"},
-        {"kind": "cheat", "title": "Business Economics", "path": "CA-Foundation/Business-Economics/Business_Economics_Cheat_Sheet_CA_Foundation.pdf"}
-      ],
       "more": []
     }
   ]

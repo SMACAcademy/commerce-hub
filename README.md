@@ -1,6 +1,6 @@
 # Commerce Study Hub
 
-Free study material for **commerce students** — Class 11 → Class 12 → CA and CMA — in one place.
+Free study material for **CBSE commerce students** — Class 11 now, Class 12 next — in one place.
 
 **Open the website: <https://smacacademy.github.io/commerce-hub/>** (phone, tablet or computer; no sign-in)
 
@@ -9,13 +9,12 @@ Free study material for **commerce students** — Class 11 → Class 12 → CA a
 | **Accountancy (CBSE 055, Class XI)** — Complete Study Guide, chapter cheat sheets, one-glance revision, 11 interactive labs with 632 worked examples | Accountancy |
 | **Applied Mathematics (CBSE 241, Class XI)** — 150-page study guide, topic cheat sheets, formula summary, 13 interactive labs with 672 worked examples | Maths |
 | **Accounting Universe** — run a business and watch every transaction flow through the journal, ledger, trial balance and final accounts; labs for every chapter and Exam Practice that names your mistakes | Featured, and the 🌐 Practise button on each Accountancy chapter |
-| **CA Foundation** — cheat sheets for Accounting, Business Laws, Quantitative Aptitude and Business Economics | CA |
-| Coming next | Class 12 Accountancy and Applied Maths, then CA Intermediate and CMA |
+| Coming next | Class 12 Accountancy and Applied Maths |
 
 Progress (labs, quizzes, the last page you read) is saved only in your own browser. There are no accounts and no database.
 "Save for offline" on the site keeps a subject on your device.
 
-Not an official CBSE, NCERT or ICAI publication — always check the latest syllabus. Licence: [CC BY-NC-SA 4.0](LICENSE.md)
+Not an official CBSE or NCERT publication — always check the latest syllabus. Licence: [CC BY-NC-SA 4.0](LICENSE.md)
 (free to use and share for learning, not for sale).
 
 ---

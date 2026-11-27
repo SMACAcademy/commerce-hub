@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print a self-contained HTML page (with its own @page CSS) to an A4 PDF using headless Chromium.
   python3 tools/html2pdf.py IN.html OUT.pdf [--png DIR]
-Used for the CA Foundation cheat sheets and the stand-alone Pearson vs Spearman revision sheet."""
+Used for the stand-alone Pearson vs Spearman revision sheet."""
 import os, subprocess, sys
 from playwright.sync_api import sync_playwright
 a = sys.argv[1:]; png = None
