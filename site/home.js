@@ -234,7 +234,7 @@
   const maths = `<svg viewBox="0 0 300 150" role="img" aria-label="Compound interest growing year by year">
     <line x1="30" y1="128" x2="285" y2="128" stroke="var(--muted)"/><line x1="30" y1="20" x2="30" y2="128" stroke="var(--muted)"/>
     <text x="285" y="142" text-anchor="end">years →</text><text x="36" y="18">A = P(1 + r)ⁿ, r = 10%</text>
-    ${gp.map(([x], n) => n % 2 ? '' : `<text x="${x}" y="141" text-anchor="middle">${n}</text>`).join('')}
+    ${gp.map(([x], n) => n % 2 || n > 8 ? '' : `<text x="${x}" y="141" text-anchor="middle">${n}</text>`).join('')}
     <path d="${gd}" fill="none" stroke="var(--a3)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${RM ? 0 : 100}">
       ${RM ? '' : '<animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.45;.9;1" dur="7s" repeatCount="indefinite"/>'}</path>
     <circle r="5" fill="var(--gold)" stroke="var(--ink)" ${RM ? `cx="${gp[10][0]}" cy="${gp[10][1]}"` : ''}>${RM ? '' : `<animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.45;.9;1" calcMode="linear" path="${gd}"/>`}</circle>
@@ -251,7 +251,7 @@
       <line x1="40" y1="125" x2="260" y2="20" stroke="var(--a2)" stroke-width="3"/><text x="232" y="22" style="fill:var(--a2);font-weight:700">S</text></g>
     <circle r="6" fill="var(--gold)" stroke="var(--ink)" cx="${f1(e0[0])}" cy="${f1(e0[1])}">
       ${RM ? '' : `<animate attributeName="cx" values="${[e0, e1, e1, e0, e0].map(e => f1(e[0])).join(';')}" keyTimes="0;.35;.5;.85;1" dur="8s" repeatCount="indefinite"/><animate attributeName="cy" values="${[e0, e1, e1, e0, e0].map(e => f1(e[1])).join(';')}" keyTimes="0;.35;.5;.85;1" dur="8s" repeatCount="indefinite"/>`}</circle>
-    <text x="64" y="140" style="fill:var(--muted)">supply rises → more sold, at a lower price</text></svg>`;
+    <text x="296" y="66" text-anchor="end" style="fill:var(--muted)">supply rises →</text><text x="296" y="78" text-anchor="end" style="fill:var(--muted)">more sold, lower price</text></svg>`;
   $('#worlds').innerHTML = [
     ['acc', acct, 'Accountancy', 'Journal, ledger, trial balance, BRS, depreciation, final accounts — plus a business you can run.', 'Open Accountancy'],
     ['maths', maths, 'Applied Mathematics', 'Interest and annuities, logs, probability, statistics and calculus — with sliders and step-by-step solutions.', 'Open Applied Maths'],
