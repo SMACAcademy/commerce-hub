@@ -27,7 +27,7 @@ PRIVATE_HASHES = {'d616c3ca4ef5e484', '47aaf9275113b66b', '229db48214d0181b', 'f
 WORD = re.compile(r'[a-z0-9]+')
 sha = lambda w: hashlib.sha256(w.encode()).hexdigest()[:16]
 # the Hub itself: always published (home page, reading pages, PDF viewer, icons, licence)
-SHELL = ['index.html', 'sw.js', 'LICENSE.md', 'site/*.css', 'site/*.js', 'site/*.html', 'site/catalog.json', 'site/manifest.webmanifest',
+SHELL = ['index.html', 'sw.js', 'site/*.css', 'site/*.js', 'site/*.html', 'site/catalog.json', 'site/manifest.webmanifest',
          'site/icons/*', 'site/vendor/*', 'site/read/*']
 TEXT = ('.html', '.css', '.js', '.json', '.webmanifest', '.svg', '.md', '.txt', '.xml')
 LINK = re.compile(r'''(?<![\w.-])(?:href|src)\s*=\s*["']([^"'<>]+)["']''')   # not a JS property (e.src = …)
@@ -114,7 +114,7 @@ def build(url, repo):
         'Free study material for <b>commerce students</b> — CBSE Class XI Accountancy and Applied Mathematics, the Accounting Universe, '
         'and CA Foundation cheat sheets; Class 12, CA Intermediate and CMA are on the way. No sign-in: your progress stays on this device. '
         'Not an official CBSE, NCERT or ICAI publication; always check the latest syllabus. '
-        'Shared under <a href="LICENSE.md">CC BY-NC-SA 4.0</a> — free to use and share for learning, not for sale. '
+        'Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> — free to use and share for learning, not for sale. '
         f'<a href="{repo}">Source on GitHub</a>.')}
     out = {p: files[p] for p in keep}
     out['site/catalog.json'] = json.dumps(cat, ensure_ascii=False, indent=1).encode('utf-8')
@@ -129,7 +129,7 @@ def build(url, repo):
                   f'<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{url}site/icons/og.png">\n'
                   '<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color"', 1)
     out['index.html'] = h.encode('utf-8')
-    for need in ('site/icons/og.png', 'LICENSE.md'):
+    for need in ('site/icons/og.png',):
         if need not in out: sys.exit(f'{need} is not committed')
 
     # 4. files only the website needs

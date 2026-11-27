@@ -293,7 +293,7 @@ slip above; every other illustration figure in Chapters 1–20 and Part C matche
   links to plus the Hub shell (`index.html`, `sw.js`, `site/`), follows every href/src/url() and file name in scripts to pull in
   what those pages need, and leaves out `PRIVATE` paths (CLAUDE.md, tools/, tests/, docs/, reference/, class-notes/, login page…).
   It marks `index.html` `<meta name="hub-public">` (no sign-in call, no Sign out), adds link-preview tags (`site/icons/og.png`,
-  1200×630), the About line (`catalog.public.about`), `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll`, `LICENSE.md`; then
+  1200×630), the About line (`catalog.public.about`, licence linked to creativecommons.org), `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll`; then
   checks: no private path or `PRIVATE_WORDS`, every local link resolves with exact case (GitHub's servers are case-sensitive;
   Windows is not). Preview locally: `py -3.10 tools/publish_site.py --out ../commerce-hub-site`, serve that folder.
 - New content shows on the website only when the home page links to it: add it to `site/library.json`, run
