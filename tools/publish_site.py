@@ -30,7 +30,7 @@ sha = lambda w: hashlib.sha256(w.encode()).hexdigest()[:16]
 SHELL = ['index.html', 'sw.js', 'LICENSE.md', 'site/*.css', 'site/*.js', 'site/*.html', 'site/catalog.json', 'site/manifest.webmanifest',
          'site/icons/*', 'site/vendor/*', 'site/read/*']
 TEXT = ('.html', '.css', '.js', '.json', '.webmanifest', '.svg', '.md', '.txt', '.xml')
-LINK = re.compile(r'''(?<![\w-])(?:href|src)\s*=\s*["']([^"'<>]+)["']''')
+LINK = re.compile(r'''(?<![\w.-])(?:href|src)\s*=\s*["']([^"'<>]+)["']''')   # not a JS property (e.src = …)
 CSSURL = re.compile(r'''url\(\s*["']?([^"')]+)["']?\s*\)''')
 JSFILE = re.compile(r'''["'`]([^"'`\s<>{}$]+\.(?:html|pdf|js|css|png|svg|webp|json|xlsx))["'`#?]''')
 
