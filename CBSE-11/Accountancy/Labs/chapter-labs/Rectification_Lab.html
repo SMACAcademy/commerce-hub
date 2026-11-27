@@ -1,0 +1,1130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rectification of Errors Lab</title><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#F2F4F3; --paper:#FFFFFF; --ink:#16202B; --muted:#5B6773; --line:#D6DCDB; --grid:#E8ECEB;
+  --accent:#2747A6; --accent-soft:#E2E8F8; --hl:#FFF0BD; --hl-ink:#6B5200;
+  --a1:#C2410C; --a2:#0F7B63; --a3:#7B3FD6;
+  --pos:#1F7A4D; --neg:#B4233A; --pos-soft:rgba(31,122,77,.10); --neg-soft:rgba(180,35,58,.09);
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1418; --paper:#162027; --ink:#E5EBEE; --muted:#9AA7B1; --line:#2A3740; --grid:#1E2930;
+  --accent:#93A9FF; --accent-soft:#1E2A4A; --hl:#3B3414; --hl-ink:#F3D77A;
+  --a1:#FF8D52; --a2:#40CDA6; --a3:#B994FF;
+  --pos:#52C78F; --neg:#FF6E84; --pos-soft:rgba(82,199,143,.13); --neg-soft:rgba(255,110,132,.12); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1418; --paper:#162027; --ink:#E5EBEE; --muted:#9AA7B1; --line:#2A3740; --grid:#1E2930;
+  --accent:#93A9FF; --accent-soft:#1E2A4A; --hl:#3B3414; --hl-ink:#F3D77A;
+  --a1:#FF8D52; --a2:#40CDA6; --a3:#B994FF;
+  --pos:#52C78F; --neg:#FF6E84; --pos-soft:rgba(82,199,143,.13); --neg-soft:rgba(255,110,132,.12); color-scheme:dark }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.005em}
+h2{font-size:22px;line-height:1.2} h3{font-size:17px;line-height:1.25}
+p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:24px 10px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.top h1{font-size:clamp(26px,4.2vw,40px);line-height:1.04}
+.top .sub{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.prog{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prog .bar{width:140px;height:8px;border-radius:4px;background:var(--grid);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--pos);border-radius:4px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs .in{max-width:1180px;margin:0 auto;padding-inline:12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;border:0;background:none;font-weight:500;font-size:14px;color:var(--muted);padding:12px 11px 10px;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:16px 70px;display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.lede{color:var(--muted);max-width:75ch}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.big-idea{background:var(--hl);color:var(--hl-ink);border-radius:8px;padding:10px 14px;font-size:14.5px}
+.big-idea b{font-weight:600}
+.why{border-left:3px solid var(--accent);padding-left:12px;max-width:90ch}
+.trap{border-left:3px solid var(--neg);padding:8px 12px;background:var(--neg-soft);border-radius:0 8px 8px 0;font-size:14px}
+.tip{border-left:3px solid var(--pos);padding:8px 12px;background:var(--pos-soft);border-radius:0 8px 8px 0;font-size:14px}
+.note{font-size:13.5px;color:var(--muted);max-width:90ch}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.badge.big{background:var(--hl);color:var(--hl-ink)} .badge.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.badge.ok{background:var(--pos-soft);color:var(--pos)} .badge.warn{background:var(--neg-soft);color:var(--neg)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.primary:hover{color:var(--paper);filter:brightness(1.08)}
+.btn.small{padding:4px 9px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctrl label{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctrl input[type=range]{width:min(220px,55vw);accent-color:var(--accent)}
+.ctrl input[type=number],.ctrl select,.inp{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);max-width:100%}
+.ctrl input[type=number]{width:110px}
+.val{font-family:var(--f-mono);font-weight:500;min-width:3ch;display:inline-block}
+.mono{font-family:var(--f-mono);font-size:.93em}
+.formula{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:16px;overflow-x:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.formula .f{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.25}
+.frac>span{padding:0 4px} .frac>.den{border-top:1.5px solid currentColor}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat span{font-size:12px;color:var(--muted)} .stat b{font-family:var(--f-mono);font-size:18px;font-weight:500}
+.stat.a1 b{color:var(--a1)} .stat.a2 b{color:var(--a2)} .stat.a3 b{color:var(--a3)} .stat.acc b{color:var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th{font-weight:600;background:var(--bg);font-size:12.5px}
+td{font-family:var(--f-mono);font-size:13px}
+td.txt,th.txt{text-align:left;font-family:var(--f-body);white-space:normal}
+tr.total td{font-weight:600;border-top:2px solid var(--line);background:var(--bg)}
+tr.hl td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.chart .axis{stroke:var(--ink);stroke-width:1} .chart .gridl{stroke:var(--grid);stroke-width:1}
+.chart .axlbl{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.mapcard{appearance:none;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.mapcard:hover{border-color:var(--accent)}
+.mapcard .q{font-family:var(--f-display);font-size:17px;line-height:1.25}
+.mapcard .t{font-size:13px;color:var(--muted)} .mapcard .go{font-size:13px;color:var(--accent);font-weight:500;margin-top:auto}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+/* ---------- worked-example cards ---------- */
+.excard{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.excard.done{border-color:color-mix(in srgb,var(--pos) 60%,var(--line))}
+.excard header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.excard .qtext{font-size:15px}
+.gf{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--bg);border-radius:8px;padding:8px 12px;font-size:14px}
+.gf b{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.answer-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.answer-row input{width:150px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:var(--f-mono)}
+.fb{font-size:14px;font-weight:500}
+.fb.ok{color:var(--pos)} .fb.close{color:var(--hl-ink);background:var(--hl);padding:2px 8px;border-radius:6px} .fb.no{color:var(--neg)}
+ol.steps{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+ol.steps li::marker{color:var(--muted);font-family:var(--f-mono);font-size:13px}
+ol.steps li.final{background:var(--pos-soft);border-radius:6px;padding:4px 8px;font-weight:500}
+.stepcount{font-size:12.5px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+/* ---------- quiz ---------- */
+.qopt{display:block;width:100%;text-align:left;margin:4px 0}
+.qopt.right{border-color:var(--pos);background:var(--pos-soft)} .qopt.wrong{border-color:var(--neg);background:var(--neg-soft)}
+.kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
+@media (max-width:560px){ .panel{padding:14px} h2{font-size:20px} .formula{font-size:15px} }
+.calc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--paper);min-width:0}
+[hidden]{display:none!important}
+/* ---- combinatorics & probability widgets ---- */
+.boxes{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;vertical-align:middle}
+.boxes i{font-style:normal;color:var(--muted)}
+.bx{display:inline-flex;flex-direction:column;align-items:center;min-width:46px;padding:4px 6px;border:1.5px solid var(--accent);border-radius:6px;background:var(--accent-soft)}
+.bx b{font-family:var(--f-mono);font-size:16px;color:var(--accent)} .bx small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.pasc{display:flex;flex-direction:column;align-items:center;gap:4px;overflow-x:auto;padding:4px 0}
+.prow{display:flex;gap:4px}
+.pc{min-width:34px;padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-family:var(--f-mono);font-size:12px;cursor:pointer;color:var(--ink)}
+.pc.sel{background:var(--accent);color:#fff;border-color:var(--accent)} .pc.par{background:var(--hl);color:var(--hl-ink)} .pc.twin{border:2px solid var(--pos);color:var(--pos)}
+.sgrid{display:grid;gap:3px;margin:8px 0}
+.sc{padding:5px 1px;text-align:center;border:1px solid var(--line);border-radius:5px;font-family:var(--f-mono);font-size:12px;background:var(--paper);overflow:hidden;white-space:nowrap;transition:opacity .2s}
+.sc.inA,.sw.inA{background:color-mix(in srgb,var(--a1) 28%,var(--paper))}
+.sc.inB,.sw.inB{outline:2.5px solid var(--a2);outline-offset:-2px}
+.sc.out{opacity:.18}
+.sw{display:inline-block;width:14px;height:14px;border:1px solid var(--line);border-radius:3px;vertical-align:-2px}
+details.calc summary{cursor:pointer;list-style-position:inside}
+details.calc[open] summary{margin-bottom:6px}
+@media (max-width:560px){.sc{font-size:9.5px;padding:4px 0}.pc{min-width:26px;font-size:10px}}
+/* ---- calculus widgets ---- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.galc{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--paper)}
+.galc svg{width:100%;height:auto}
+.galc figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.galc figcaption b{color:var(--ink)}
+code{font-family:var(--f-mono);font-size:.92em;background:var(--accent-soft);padding:0 4px;border-radius:4px}
+/* ---- table trainer ---- */
+table.tt td input{width:74px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:right;font-family:var(--f-mono);font-size:13px}
+table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
+.ttc.good{border-color:var(--pos)!important;background:var(--pos-soft)!important}
+.ttc.bad{border-color:var(--neg)!important;background:var(--neg-soft)!important}
+.ttc.shown{border-style:dashed!important;color:var(--muted)}
+/* binary bits */
+.bits{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.bit{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font:inherit;color:var(--ink)}
+.bit b{font-family:var(--f-mono);font-size:22px;color:var(--muted)}
+.bit small{font-size:11px;color:var(--muted)}
+.bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
+.bit.on b{color:var(--accent)}
+
+/* ================= Accountancy layer: formats & widgets (loaded after kit.css) ================= */
+.up{color:var(--pos);font-weight:600} .dn{color:var(--neg);font-weight:600}
+/* journal */
+table.jt caption{caption-side:top;text-align:left;font-weight:600;font-family:var(--f-display);font-size:14px;padding:8px 10px 4px}
+table.jt td.p{font-family:var(--f-body);text-align:left;white-space:normal;min-width:180px}
+table.jt td.p.to{padding-left:34px}
+table.jt .dr{float:right;font-weight:600;color:var(--muted);padding-left:12px}
+table.jt tr.nar td{font-family:var(--f-body);font-style:italic;color:var(--muted);text-align:left;font-size:12.5px;padding-top:2px;padding-bottom:8px;white-space:normal}
+table.jt td.lf{width:36px}
+/* two-sided account / statement */
+.tacc-wrap{display:flex;flex-direction:column;gap:0;min-width:0}
+.drcr{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;font-size:13px;padding:0 6px 4px}
+.drcr span:first-child{font-weight:600;color:var(--muted)} .drcr span:last-child{font-weight:600;color:var(--muted);text-align:right}
+.drcr span:nth-child(2){font-weight:600;font-family:var(--f-display);font-size:14.5px;text-align:center}
+table.tacc td.p,table.tacc th.txt{text-align:left;font-family:var(--f-body);white-space:normal}
+table.tacc td.d{color:var(--muted);font-size:12px;width:52px;white-space:normal}
+table.tacc .mid{border-left:2px solid var(--line)}
+table.tacc tr.total td{border-top:1.5px solid var(--ink);border-bottom:3px double var(--ink);font-weight:600}
+table.tacc td.sub{font-size:12.5px;color:var(--muted)}
+/* accounting-equation table */
+table.eqt th.grp{text-align:center;background:var(--accent-soft);color:var(--accent)}
+table.eqt th.grp.l{background:var(--neg-soft);color:var(--neg)} table.eqt th.grp.c{background:var(--pos-soft);color:var(--pos)}
+table.eqt td.eq,table.eqt th.eq{text-align:center;font-weight:700;color:var(--muted);background:var(--bg);width:22px;padding:4px}
+table.eqt tr.bal td{font-weight:600;background:var(--bg)} table.eqt tr.bal td:first-child{font-family:var(--f-body);color:var(--muted);font-size:12px}
+table.eqt tr.fin td{font-weight:700;border-top:2px solid var(--ink);background:var(--hl);color:var(--hl-ink)}
+table.eqt td.tx{text-align:left;font-family:var(--f-body);white-space:normal;min-width:200px;font-size:13px}
+.scale{display:flex;flex-direction:column;gap:6px}
+.scale .row{display:grid;grid-template-columns:110px 1fr 110px;gap:10px;align-items:center;font-size:13px}
+.scale .bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--grid)}
+.scale .bar i{display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-family:var(--f-mono);overflow:hidden;white-space:nowrap;min-width:0}
+.scale .amt{font-family:var(--f-mono);font-weight:600;text-align:right}
+/* classifier cards */
+.ccard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--paper);min-width:0}
+.ccard .nm{font-family:var(--f-display);font-size:16px}
+.ccard .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ccard .row .lbl{min-width:54px}
+.ccard .opt{padding:3px 8px;font-size:12.5px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.ccard .opt.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ccard.good{border-color:var(--pos);background:var(--pos-soft)} .ccard.bad{border-color:var(--neg)}
+.ccard .why{font-size:12.5px;color:var(--muted);border-left:0;padding-left:0}
+/* DEAD CLIC */
+.dead{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dead>div{border-radius:12px;padding:12px 14px;border:2px solid}
+.dead .d{border-color:var(--neg);background:var(--neg-soft)} .dead .c{border-color:var(--pos);background:var(--pos-soft)}
+.dead h3{font-family:var(--f-mono);letter-spacing:.2em;font-size:22px}
+.dead ul{margin:6px 0 0;padding-left:18px;font-size:14px} .dead li b{font-family:var(--f-mono)}
+.dead li.hit{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:0 4px}
+/* generic drill */
+.actions.stack{flex-direction:column;align-items:stretch} .actions.stack .po{text-align:left;white-space:normal}
+.drill .q{font-size:19px;margin:6px 0}
+.po.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.po.bad{border-color:var(--neg)}
+/* a wide <select> that must never overflow the phone screen */
+.wide-sel{flex:1 1 100%;min-width:0;max-width:100%}
+.wide-sel select{flex:1;min-width:0;max-width:100%;width:100%}
+/* reveal table */
+.rev td.hid{color:transparent;background:var(--grid);border-radius:4px;user-select:none}
+@media (max-width:560px){.dead{grid-template-columns:1fr}.scale .row{grid-template-columns:80px 1fr 90px}}
+/* journal-entry grid */
+.jg{display:flex;flex-direction:column;gap:6px;max-width:720px}
+.jg-head,.jg-row{display:grid;grid-template-columns:1fr 110px 130px;gap:6px;align-items:center}
+.jg-head span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jg-row input,.jg-row select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-width:0;width:100%}
+.jg-row input.jg-amt{text-align:right;font-family:var(--f-mono)}
+.jg-row.ok input,.jg-row.ok select{border-color:var(--pos);background:var(--pos-soft)}
+.jg-row.bad input,.jg-row.bad select{border-color:var(--neg)}
+.jg-fb{font-size:13px;display:flex;flex-direction:column;gap:3px}
+.invoice{border:1.5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--paper);max-width:560px;font-size:14px}
+.invoice h4{margin:0 0 6px;font-family:var(--f-display);text-align:center;color:var(--accent);letter-spacing:.08em}
+.invoice .ln{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed var(--grid)}
+.invoice .ln b{font-family:var(--f-mono)} .invoice .tot{border-top:1.5px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700;margin-top:4px}
+.so-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:560px){.jg-head,.jg-row{grid-template-columns:1fr 84px 100px}.so-grid{grid-template-columns:1fr}}
+/* lab 3: trial-balance builder & posting lab */
+table.jt.tb td.txt{min-width:200px}
+.tbb-row td .seg{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:4px 9px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+tr.tbb-row.good td{background:var(--pos-soft)} tr.tbb-row.bad td{background:var(--neg-soft)}
+.ledgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:10px}
+.ledgrid .tacc-wrap{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px}
+.ledgrid .tacc-wrap.hot{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.balq{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.balq input{width:130px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-family:var(--f-mono)}
+/* lab 4: cash book, day books, petty cash */
+table.cb td.lf{width:28px;text-align:center;font-family:var(--f-mono);color:var(--accent);font-weight:600}
+table.daybook td.txt{white-space:normal} table.daybook td.sub{padding-left:28px;color:var(--muted)} table.daybook tr.inv td{font-weight:600;border-top:1px solid var(--line)}
+table.petty td,table.petty th{padding:4px 6px;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+
+.badge.wrap{white-space:normal;text-align:left}
+
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px} .grid4 label{display:flex;flex-direction:column;gap:4px;font-size:13px} .grid4 input{width:100%;box-sizing:border-box}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+</style></head><body>
+<header class="top"><div><div class="sub">CBSE Class 11 Accountancy · Chapter 17 · Unit 2 Accounting Process</div><h1>Rectification of Errors Lab</h1></div><div class="prog" id="prog"></div></header>
+<nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
+<div class="wrap"><main id="main" style="display:flex;flex-direction:column;gap:16px;min-width:0"></main>
+<p class="note" style="text-align:center">CBSE Class XI Accountancy (055), syllabus 2026-27, T.S. Grewal chapter order. Original illustrations; every figure verified. Works offline; progress is saved in this browser.</p></div>
+<script>/* ================= Applied Maths Lab kit (shared by every chapter lab) ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const M = '−';
+function fmt(x, d = 2){
+  if (x == null || !isFinite(x)) return '—';
+  let r = Math.round(x * 10 ** d) / 10 ** d; if (Object.is(r, -0)) r = 0;
+  return r.toLocaleString('en-IN', {maximumFractionDigits:d}).replace('-', M);
+}
+const fix = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toLocaleString('en-IN', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', M);
+const rs = (x, d = 2) => '₹' + fix(x, d);
+const pc = (x, d = 2) => fmt(x, d) + '%';
+const F = (n, d) => `<span class="frac"><span>${n}</span><span class="den">${d}</span></span>`;
+const pw = (b, e) => `(${b})<sup>${e}</sup>`;
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function niceTicks(lo, hi, count = 6){
+  const span = hi - lo || 1; let step = Math.pow(10, Math.floor(Math.log10(span / count))); const err = span / count / step;
+  if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+  const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) t.push(+v.toFixed(10)); return t;
+}
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+/* ---------- lab shell: tabs + progress ---------- */
+const LAB = { id:'', tabs:[], render:{}, after:{}, tab:null };
+function setupLab(cfg){
+  Object.assign(LAB, cfg);
+  const tabsEl = $('#tabs');
+  tabsEl.innerHTML = LAB.tabs.map(([id, label]) => `<button role="tab" data-tab="${id}" aria-selected="false">${label}</button>`).join('');
+  tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  let start = store.get(LAB.id + ':tab', LAB.tabs[0][0]);
+  if (location.hash && LAB.tabs.some(t => t[0] === location.hash.slice(1))) start = location.hash.slice(1);
+  if (!LAB.tabs.some(t => t[0] === start)) start = LAB.tabs[0][0];
+  go(start, true);
+  updateProgress();
+}
+function go(id, first){
+  LAB.tab = id; store.set(LAB.id + ':tab', id);
+  $$('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  const main = $('#main'); main.innerHTML = LAB.render[id]();
+  if (LAB.after[id]) LAB.after[id](main);
+  if (!first) window.scrollTo({top:0});
+  const b = $(`#tabs [data-tab="${id}"]`); if (b) b.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+function updateProgress(){
+  const solved = store.get(LAB.id + ':solved', []); const total = (LAB.examples || []).length;
+  const best = store.get(LAB.id + ':quizbest', null);
+  const el = $('#prog'); if (!el) return;
+  el.innerHTML = `<span>Book examples solved: <b>${solved.length}/${total}</b></span><span class="bar"><i style="width:${total ? solved.length / total * 100 : 0}%"></i></span>${best != null ? `<span>Quiz best: <b>${best}/10</b></span>` : ''}`;
+}
+
+/* ---------- worked-example engine ----------
+   item = {id, topic, src, title, q, tpl, p}  → tpl(p) returns {given:[...], find, steps:[...], ans, unit, ansText, tol}
+*/
+const EXS = {};          // id -> built example
+function buildEx(item){ const r = item.tpl(item.p); return Object.assign({}, item, r); }
+function parseAns(s){
+  s = String(s).replace(/[₹,%\s]/g, '').replace(/−/g, '-'); if (!s) return NaN;
+  if (/^-?\d*\.?\d+(e[-+]?\d+)?$/i.test(s)) return parseFloat(s);
+  const fr = s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/); if (fr) return +fr[1] / +fr[2];
+  return evalExpr(s);
+}
+/* tiny safe evaluator: numbers, + − × ÷ ^, brackets, log/ln (natural), sqrt/√, e, π, implicit multiplication (2log2) */
+function evalExpr(src){
+  const s = src.replace(/×|·/g, '*').replace(/÷/g, '/').replace(/[–—]/g, '-'), T = []; let i = 0;
+  const NAMES = ['sqrt', 'log', 'ln', 'pi', 'π', '√', 'e'];
+  while (i < s.length){
+    const c = s[i];
+    if (/[0-9.]/.test(c)){ const m = s.slice(i).match(/^\d*\.?\d+/); if (!m) return NaN; T.push({t:'n', v:+m[0]}); i += m[0].length; continue; }
+    if ('+-*/^()'.includes(c)){ T.push({t:c}); i++; continue; }
+    const nm = NAMES.find(n => s.startsWith(n, i)); if (!nm) return NaN; T.push({t:'id', v:nm}); i += nm.length;
+  }
+  let p = 0; const peek = () => T[p], eat = t => (T[p] && T[p].t === t) ? T[p++] : null;
+  const startsFactor = tk => tk && (tk.t === 'n' || tk.t === 'id' || tk.t === '(');
+  function expr(){ let v = term(); for (;;){ if (eat('+')) v += term(); else if (eat('-')) v -= term(); else return v; } }
+  function term(){ let v = unary(); for (;;){ if (eat('*')) v *= unary(); else if (eat('/')) v /= unary(); else if (startsFactor(peek())) v *= power(); else return v; } }
+  function unary(){ if (eat('-')) return -unary(); if (eat('+')) return unary(); return power(); }
+  function power(){ const b = atom(); if (eat('^')) return Math.pow(b, unary()); return b; }
+  function atom(){
+    const tk = T[p++]; if (!tk) throw 0;
+    if (tk.t === 'n') return tk.v;
+    if (tk.t === '('){ const v = expr(); if (!eat(')')) throw 0; return v; }
+    if (tk.t === 'id'){
+      if (tk.v === 'e') return Math.E; if (tk.v === 'pi' || tk.v === 'π') return Math.PI;
+      const a = power(); return tk.v === 'sqrt' || tk.v === '√' ? Math.sqrt(a) : Math.log(a);
+    }
+    throw 0;
+  }
+  try { const v = expr(); return p === T.length ? v : NaN; } catch(e){ return NaN; }
+}
+function checkNum(user, ans, tol){
+  const u = parseAns(user); if (!isFinite(u)) return 'blank';
+  const rel = Math.abs(u - ans) / Math.max(Math.abs(ans), 1e-9);
+  if (rel <= (tol || 0.002) || (Math.abs(ans) >= 1 && Math.abs(u - ans) < 0.006)) return 'ok';
+  if (rel <= 0.012) return 'close';
+  return 'no';
+}
+function exCard(ex, opts = {}){
+  EXS[ex.id] = ex;
+  const solved = store.get(LAB.id + ':solved', []).includes(ex.id);
+  const n = ex.steps.length;
+  return `<article class="excard ${solved ? 'done' : ''}" data-ex="${ex.id}" data-shown="0">
+    <header><div class="actions"><span class="badge">${ex.topicLabel || ex.topic}</span>${ex.src ? `<span class="badge ghost">${ex.src}</span>` : ''}${solved ? '<span class="badge ok">✓ solved</span>' : ''}</div>
+    ${opts.fresh ? '<span class="badge big">New practice problem</span>' : ''}</header>
+    ${ex.title ? `<h3>${ex.title}</h3>` : ''}
+    <div class="qtext">${ex.q}</div>
+    ${ex.proof ? '<p class="note">Proof / derivation: write it in your notebook first, then reveal one line at a time and compare.</p>' : ''}
+    <div class="answer-row" ${ex.proof ? 'hidden' : ''}><label class="lbl" for="in-${ex.id}">Your answer</label>
+      <input id="in-${ex.id}" inputmode="${ex.check ? 'text' : 'decimal'}" placeholder="${ex.ph || (ex.unit === '₹' ? 'e.g. 13000' : ex.unit === '%' ? 'e.g. 8.16' : 'number or a/b')}" autocomplete="off">
+      <span class="note">${ex.unit && ex.unit !== '₹' ? ex.unit : ''}</span>
+      <button class="btn primary small" data-exact="check">Check</button><span class="fb" aria-live="polite"></span></div>
+    <div class="actions"><button class="btn small" data-exact="gf">Show Given &amp; To find</button>
+      <button class="btn small" data-exact="next">Reveal next step</button>
+      <button class="btn small" data-exact="all">Show full solution</button>
+      <button class="btn small" data-exact="hide">Hide steps</button>
+      <span class="stepcount">0 / ${n} steps shown</span></div>
+    <div class="gf" hidden><b>Given</b><div>${ex.given.join('<br>')}</div><b>To find</b><div>${ex.find}</div></div>
+    <ol class="steps">${ex.steps.map((s, i) => `<li ${i === n - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+  </article>`;
+}
+function markSolved(id){
+  const s = store.get(LAB.id + ':solved', []); if (!s.includes(id) && LAB.examples.some(e => e.id === id)){ s.push(id); store.set(LAB.id + ':solved', s); updateProgress(); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-exact]'); if (!b) return;
+  const card = b.closest('.excard'); const ex = EXS[card.dataset.ex]; const lis = $$('ol.steps li', card);
+  let shown = +card.dataset.shown; const act = b.dataset.exact;
+  const setShown = k => { shown = Math.max(0, Math.min(lis.length, k)); card.dataset.shown = shown; lis.forEach((li, i) => li.hidden = i >= shown); $('.stepcount', card).textContent = `${shown} / ${lis.length} steps shown`; };
+  if (act === 'gf') $('.gf', card).hidden = !$('.gf', card).hidden;
+  if (act === 'next'){ setShown(shown + 1); if (ex.proof && shown === lis.length) markSolved(ex.id); }
+  if (act === 'all'){ setShown(lis.length); if (ex.proof) markSolved(ex.id); }
+  if (act === 'hide') setShown(0);
+  if (act === 'check'){
+    const inp = $('input', card), fb = $('.fb', card);
+    const r = ex.check ? ex.check(inp.value) : checkNum(inp.value, ex.ans, ex.tol);
+    if (r === 'blank'){ fb.className = 'fb no'; fb.textContent = 'Enter a number first.'; return; }
+    if (r === 'ok'){ fb.className = 'fb ok'; fb.textContent = `✓ Correct! ${ex.ansText || ''}`; card.classList.add('done'); markSolved(ex.id); }
+    else if (r === 'close'){ fb.className = 'fb close'; fb.textContent = `Very close (rounding). Exact: ${ex.ansText}. Method marks are safe — check your rounding.`; markSolved(ex.id); }
+    else { fb.className = 'fb no'; fb.textContent = 'Not yet. Reveal one step at a time and try again.'; }
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.excard input')){ const c = e.target.closest('.excard'); $('[data-exact="check"]', c).click(); } });
+
+/* ---------- quiz engine (10 random questions, explanation after each) ---------- */
+const QZ = { bank:[], set:[], i:0, score:0, answered:false };
+function quizStart(){ QZ.set = shuffle(QZ.bank).slice(0, 10).map(q => Object.assign({}, q, {order:shuffle(q.opts.map((o, k) => k))})); QZ.i = 0; QZ.score = 0; QZ.answered = false; quizRender(); }
+function quizRender(){
+  const box = $('#quiz'); if (!box) return;
+  if (QZ.i >= QZ.set.length){
+    const best = Math.max(QZ.score, store.get(LAB.id + ':quizbest', 0)); store.set(LAB.id + ':quizbest', best); updateProgress();
+    box.innerHTML = `<div class="big-idea"><b>Score: ${QZ.score} / ${QZ.set.length}</b> · Best so far: ${best}/10. ${QZ.score >= 9 ? 'Exam-ready on this chapter! 🎉' : QZ.score >= 6 ? 'Good. Re-read the explanations you missed, then try again.' : 'Go back to the Labs and Worked examples tabs, then try again.'}</div><div class="actions"><button class="btn primary" id="qzAgain">New set of 10</button></div>`;
+    $('#qzAgain').onclick = quizStart; return;
+  }
+  const q = QZ.set[QZ.i];
+  box.innerHTML = `<div class="actions"><span class="badge">Question ${QZ.i + 1} of ${QZ.set.length}</span><span class="badge ghost">${q.type || 'MCQ'}</span><span class="note">Score: ${QZ.score}</span></div>
+   <p style="font-size:16px">${q.q}</p>
+   <div>${q.order.map(k => `<button class="btn qopt" data-k="${k}">${q.opts[k]}</button>`).join('')}</div>
+   <div id="qzWhy"></div>`;
+  $$('.qopt', box).forEach(b => b.onclick = () => {
+    if (QZ.answered) return; QZ.answered = true; const k = +b.dataset.k;
+    if (k === q.a){ QZ.score++; b.classList.add('right'); } else { b.classList.add('wrong'); $(`.qopt[data-k="${q.a}"]`, box).classList.add('right'); }
+    $('#qzWhy').innerHTML = `<div class="${k === q.a ? 'tip' : 'trap'}" style="margin-top:8px"><b>${k === q.a ? 'Correct.' : 'Not quite.'}</b> ${q.why}</div><div class="actions" style="margin-top:8px"><button class="btn primary" id="qzNext">${QZ.i + 1 < QZ.set.length ? 'Next question' : 'See score'}</button></div>`;
+    $('#qzNext').onclick = () => { QZ.i++; QZ.answered = false; quizRender(); };
+  });
+}
+
+/* ---------- simple line chart ---------- */
+function lineChart(series, o = {}){
+  const W = o.w || Math.max(300, Math.min(1080, ($('#main') ? $('#main').clientWidth : 760) - 44));
+  const H = o.h || 280, L = o.L || 66, R = 18, T = 16, B = 42;
+  const xs = series.flatMap(s => s.pts.map(p => p[0])), ys = series.flatMap(s => s.pts.map(p => p[1]));
+  let x0 = o.x0 ?? Math.min(...xs), x1 = o.x1 ?? Math.max(...xs), y0 = o.y0 ?? Math.min(0, ...ys), y1 = o.y1 ?? Math.max(...ys) * 1.06;
+  if (x0 === x1) x1 = x0 + 1; if (y0 === y1) y1 = y0 + 1;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - B - T);
+  let g = '';
+  niceTicks(y0, y1, 5).filter(t => t >= y0 && t <= y1).forEach(t => g += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${o.yfmt ? o.yfmt(t) : fmt(t, 0)}</text>`);
+  niceTicks(x0, x1, Math.min(12, Math.max(4, Math.round(W / 70)))).filter(t => t >= x0 && t <= x1 && (!o.xint || Number.isInteger(t))).forEach(t => g += `<text x="${X(t)}" y="${H - B + 17}" text-anchor="middle">${fmt(t)}</text>`);
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/>`;
+  (o.areas || []).forEach(a => { const pts = a.top.map(p => `${X(p[0])},${Y(p[1])}`).concat(a.bot.slice().reverse().map(p => `${X(p[0])},${Y(p[1])}`)); g += `<polygon points="${pts.join(' ')}" style="fill:${a.color};opacity:.13"/>`; });
+  series.forEach(s => {
+    const d = s.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
+    g += `<path d="${d}" fill="none" style="stroke:${s.color};stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''}/>`;
+    if (s.dots) s.pts.forEach(p => g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2" style="fill:${s.color}"><title>${fmt(p[0])}: ${fmt(p[1])}</title></circle>`);
+    if (s.label){ const p = s.pts[s.pts.length - 1]; g += `<text x="${X(p[0]) - 4}" y="${Y(p[1]) - 8}" text-anchor="end" style="fill:${s.color};font-weight:600">${s.label}</text>`; }
+  });
+  if (o.xl) g += `<text class="axlbl" x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">${o.xl}</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${o.aria || 'chart'}">${g}</svg>`;
+}
+function table(head, rows, o = {}){
+  const c = j => (o.txt || (j === 0 && o.firstTxt)) ? 'txt' : '';
+  return `<div class="tablewrap"><table><thead><tr>${head.map((h, j) => `<th class="${c(j)}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr class="${o.rowCls ? o.rowCls(i) : ''}">${r.map((x, j) => `<td class="${c(j)}">${x}</td>`).join('')}</tr>`).join('')}${o.total ? `<tr class="total">${o.total.map((x, j) => `<td class="${c(j)}">${x}</td>`).join('')}</tr>` : ''}</tbody></table></div>`;
+}
+
+/* rational display: 0.3444 -> 31/90 when a small denominator fits */
+function toFrac(x, maxDen = 100000){
+  if (!isFinite(x)) return null; if (Number.isInteger(x)) return {n:x, d:1};
+  let h1 = 1, h0 = 0, k1 = 0, k0 = 1, b = x;
+  for (let i = 0; i < 40; i++){ const a = Math.floor(b); [h1, h0] = [a * h1 + h0, h1]; [k1, k0] = [a * k1 + k0, k1];
+    if (k1 > maxDen) break; if (Math.abs(x - h1 / k1) < 1e-12 * Math.max(1, Math.abs(x))) return {n:h1, d:k1}; b = 1 / (b - a); if (!isFinite(b)) break; }
+  return null;
+}
+function fr(x, dp = 4){ const f = toFrac(x, 1e6); if (f && f.d === 1) return fmt(f.n, 0); if (f && f.d <= 100000) return `${f.n < 0 ? M : ''}${Math.abs(f.n)}/${f.d}`; return fmt(x, dp); }
+function frBoth(x, dp = 4){ const f = toFrac(x, 1e6); if (f && f.d > 1 && f.d <= 100000) return `${fr(x)} (≈ ${fmt(x, dp)})`; return fr(x, dp); }
+
+/* ---------- equation & point checkers (conics: A x² + B y² + C xy + D x + E y + F = 0) ---------- */
+function conicCoeffs(src, vars = ['x', 'y']){
+  let s = String(src).replace(/²/g, '^2').replace(/−/g, '-').replace(/\s/g, '').toLowerCase();
+  if (!s.includes('=')) s += '=0'; const sides = s.split('='); if (sides.length !== 2 || !sides[0] || !sides[1]) return null;
+  const [vx, vy] = vars, re = new RegExp(`[${vx}${vy}]`, 'g');
+  const f = (x, y) => { const sub = t => t.replace(re, m => `(${m === vx ? x : y})`); const L = evalExpr(sub(sides[0])), R = evalExpr(sub(sides[1])); return L - R; };
+  const F = f(0, 0), p1 = f(1, 0), m1 = f(-1, 0), q1 = f(0, 1), n1 = f(0, -1);
+  const A = (p1 + m1) / 2 - F, D = (p1 - m1) / 2, B = (q1 + n1) / 2 - F, E = (q1 - n1) / 2, C = f(1, 1) - A - B - D - E - F;
+  const v = [A, B, C, D, E, F]; if (!v.every(isFinite)) return null;
+  const chk = (x, y) => A * x * x + B * y * y + C * x * y + D * x + E * y + F;
+  for (const [x, y] of [[2, -3], [-1.5, 2.5], [3, 1]]) if (Math.abs(chk(x, y) - f(x, y)) > 1e-6 * (1 + Math.abs(f(x, y)))) return null;
+  return v;
+}
+function sameConic(u, t){
+  if (!u) return false; const nu = Math.hypot(...u), nt = Math.hypot(...t); if (nu < 1e-12) return false;
+  const a = u.map(v => v / nu), b = t.map(v => v / nt), dot = a.reduce((s, v, i) => s + v * b[i], 0);
+  return Math.abs(Math.abs(dot) - 1) < 1e-7;
+}
+const chkEq = (target, vars) => v => { if (!String(v).trim()) return 'blank'; const u = conicCoeffs(v, vars); return sameConic(u, target) ? 'ok' : 'no'; };
+const lineT = (A, B, C) => [0, 0, 0, A, B, C];               // A x + B y + C = 0
+const circT = (g, f, c) => [1, 1, 0, 2 * g, 2 * f, c];        // x² + y² + 2gx + 2fy + c = 0
+const chkPt = (px, py, tol = 0.011) => v => { const n = String(v).replace(/−/g, '-').match(/-?\d*\.?\d+(\/\d+)?/g); if (!n || n.length < 2) return String(v).trim() ? 'no' : 'blank'; const [a, b] = n.slice(0, 2).map(parseAns); return Math.abs(a - px) <= tol + 1e-9 && Math.abs(b - py) <= tol + 1e-9 ? 'ok' : 'no'; };
+
+/* ---------- set & interval checkers ---------- */
+function splitTop(s){ const out = []; let d = 0, cur = ''; for (const ch of s){ if ('([{'.includes(ch)) d++; if (')]}'.includes(ch)) d--; if (ch === ',' && d === 0){ out.push(cur); cur = ''; } else cur += ch; } if (cur.trim() !== '') out.push(cur); return out; }
+function normEl(e){ e = String(e).replace(/−/g, '-').replace(/\s/g, ''); if (/^\(.*\)$/.test(e)) return '(' + splitTop(e.slice(1, -1)).map(normEl).join(',') + ')'; if (/^\{.*\}$/.test(e)) return '{' + splitTop(e.slice(1, -1)).map(normEl).sort().join(',') + '}'; const v = parseAns(e); if (isFinite(v) && /^[-+]?[\d.\/]+$/.test(e)) return String(+v.toFixed(6)); return e.toLowerCase(); }
+function parseSet(s){ s = String(s).trim(); if (s === '∅' || s === 'phi' || s === 'φ' || s.replace(/\s/g, '') === '{}' || s === '') return []; if (/^\{.*\}$/s.test(s)) s = s.slice(1, -1); return [...new Set(splitTop(s).map(normEl))]; }
+const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u = parseSet(v), t = [...new Set(target.map(normEl))]; return u.length === t.length && t.every(x => u.includes(x)) ? 'ok' : 'no'; };
+function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
+  return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
+const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Accountancy layer (shared by every Accountancy lab; loaded after kit.js) ================= */
+const INR = x => rs(x, 0);                       // ₹1,25,000
+const amt0 = x => (x == null || x === '' ? '' : fmt(x, 0));
+const chg = x => x > 0 ? `<span class="up">+${fmt(x, 0)}</span>` : x < 0 ? `<span class="dn">${M}${fmt(-x, 0)}</span>` : '';
+
+/* ---------- formats (same classes as the PDF pack) ---------- */
+/* journal: rows = [{date, dr:[[particulars, amt]…], cr:[[particulars, amt]…], nar}] — particulars written as the student should (e.g. "Cash A/c", "Ravi") */
+function jt(rows, caption){
+  let tDr = 0, tCr = 0;
+  const body = rows.map(r => { const L = [];
+    r.dr.forEach(([a, v], i) => { tDr += v; L.push(`<tr><td class="d">${i === 0 ? (r.date || '') : ''}</td><td class="p">${a} <span class="dr">Dr.</span></td><td class="lf"></td><td class="amt">${amt0(v)}</td><td class="amt"></td></tr>`); });
+    r.cr.forEach(([a, v]) => { tCr += v; L.push(`<tr><td></td><td class="p to">To ${a}</td><td class="lf"></td><td class="amt"></td><td class="amt">${amt0(v)}</td></tr>`); });
+    if (r.nar) L.push(`<tr class="nar"><td></td><td colspan="4">(${r.nar})</td></tr>`); return L.join(''); }).join('');
+  return `<div class="tablewrap"><table class="jt">${caption ? `<caption>${caption}</caption>` : ''}<thead><tr><th class="txt">Date</th><th class="txt">Particulars</th><th>L.F.</th><th>Dr. (₹)</th><th>Cr. (₹)</th></tr></thead><tbody>${body}<tr class="total"><td></td><td class="txt">Total</td><td></td><td class="amt">${amt0(tDr)}</td><td class="amt">${amt0(tCr)}</td></tr></tbody></table></div>`;
+}
+/* two-sided account / statement. left, right = [[particulars, amt, date?]…]
+   o.bal → add Balance c/d, totals and Balance b/d automatically; o.cols = ['Liabilities','Assets'] for a balance sheet (no Dr/Cr, no dates); o.total=false → no totals row */
+function tacc(title, left, right, o = {}){
+  const sum = a => a.reduce((s, x) => s + (x[3] ? 0 : (+x[1] || 0)), 0);   // x[3] = sub-line (workings), not added to the total
+  const L = left.slice(), R = right.slice(); let bd = null;
+  if (o.bal){ const d = sum(L) - sum(R); if (d > 0){ R.push(['By Balance c/d', d, o.cd || '']); bd = ['L', 'To Balance b/d', d]; } else if (d < 0){ L.push(['To Balance c/d', -d, o.cd || '']); bd = ['R', 'By Balance b/d', -d]; } }
+  const tl = sum(L), tr = sum(R), n = Math.max(L.length, R.length), dates = !o.cols;
+  const half = (x, mid) => x ? `${dates ? `<td class="d${mid ? ' mid' : ''}">${x[2] || ''}</td>` : ''}<td class="p${!dates && mid ? ' mid' : ''}${x[3] ? ' sub' : ''}">${x[0]}</td><td class="amt">${amt0(x[1])}</td>` : `${dates ? `<td${mid ? ' class="mid"' : ''}></td>` : ''}<td${!dates && mid ? ' class="mid"' : ''}></td><td></td>`;
+  let rows = ''; for (let i = 0; i < n; i++) rows += `<tr>${half(L[i], false)}${half(R[i], true)}</tr>`;
+  if (o.total !== false) rows += `<tr class="total">${dates ? '<td></td>' : ''}<td></td><td class="amt">${amt0(tl)}</td>${dates ? '<td class="mid"></td>' : ''}<td${dates ? '' : ' class="mid"'}></td><td class="amt">${amt0(tr)}</td></tr>`;
+  if (bd) rows += bd[0] === 'L' ? `<tr>${half([bd[1], bd[2], o.bd || ''], false)}${half(null, true)}</tr>` : `<tr>${half(null, false)}${half([bd[1], bd[2], o.bd || ''], true)}</tr>`;
+  const th = o.cols ? `<tr><th class="txt">${o.cols[0]}</th><th>₹</th><th class="txt mid">${o.cols[1]}</th><th>₹</th></tr>` : `<tr><th class="txt">Date</th><th class="txt">Particulars</th><th>₹</th><th class="txt mid">Date</th><th class="txt">Particulars</th><th>₹</th></tr>`;
+  return `<div class="tacc-wrap"><div class="drcr"><span>${o.cols ? '' : 'Dr.'}</span><span>${title}</span><span>${o.cols ? '' : 'Cr.'}</span></div><div class="tablewrap"><table class="tacc"><thead>${th}</thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* ---------- accounting-equation engine ---------- */
+const EQCOLS = [['cash', 'Cash', 'A'], ['bank', 'Bank', 'A'], ['stock', 'Stock', 'A'], ['debtors', 'Debtors', 'A'], ['furniture', 'Furniture', 'A'], ['machinery', 'Machinery', 'A'], ['prepaid', 'Prepaid Exp.', 'A'],
+  ['creditors', 'Creditors', 'L'], ['loan', 'Bank Loan', 'L'], ['os', 'O/s Expenses', 'L'], ['adv', 'Income in Advance', 'L'], ['capital', 'Capital', 'C']];
+const eqZero = () => Object.fromEntries(EQCOLS.map(c => [c[0], 0]));
+/* steps = [{txt, eff:{col:delta}, note}] → rows with running balances */
+function eqRun(steps){ const bal = eqZero(), rows = []; steps.forEach((s, i) => { Object.entries(s.eff).forEach(([k, v]) => bal[k] += v); rows.push({i:i + 1, txt:s.txt, eff:s.eff, bal:Object.assign({}, bal), note:s.note}); }); return rows; }
+const eqSum = (bal, g) => EQCOLS.filter(c => c[2] === g).reduce((s, c) => s + bal[c[0]], 0);
+function eqTable(rows, o = {}){
+  if (!rows.length) return '<p class="note">No transactions yet.</p>';
+  const used = EQCOLS.filter(c => c[0] === 'cash' || c[0] === 'capital' || rows.some(r => r.eff[c[0]])), A = used.filter(c => c[2] === 'A'), L = used.filter(c => c[2] === 'L'), C = used.filter(c => c[2] === 'C');
+  const head = `<tr><th rowspan="2" class="txt">Tr.</th><th class="grp" colspan="${A.length}">Assets (₹)</th><th class="eq" rowspan="2">=</th><th class="grp l" colspan="${Math.max(L.length, 1)}">Liabilities (₹)</th><th class="eq" rowspan="2">+</th><th class="grp c" colspan="${C.length}">Capital (₹)</th></tr><tr>${A.map(c => `<th>${c[1]}</th>`).join('')}${L.length ? L.map(c => `<th>${c[1]}</th>`).join('') : '<th>—</th>'}${C.map(c => `<th>${c[1]}</th>`).join('')}</tr>`;
+  const cells = (f, extraL) => `${A.map(c => `<td>${f(c[0])}</td>`).join('')}<td class="eq"></td>${L.length ? L.map(c => `<td>${f(c[0])}</td>`).join('') : `<td>${extraL || ''}</td>`}<td class="eq"></td>${C.map(c => `<td>${f(c[0])}</td>`).join('')}`;
+  const body = rows.map((r, k) => `<tr><td class="tx"><b>${r.i}.</b> ${r.txt}</td>${cells(c => chg(r.eff[c] || 0))}</tr>${o.balances !== false || k === rows.length - 1 ? `<tr class="${k === rows.length - 1 ? 'fin' : 'bal'}"><td>${k === rows.length - 1 ? 'Final' : 'New equation'}</td>${cells(c => amt0(r.bal[c]))}</tr>` : ''}`).join('');
+  return `<div class="tablewrap"><table class="eqt">${head}${body}</table></div>`;
+}
+function eqScale(bal){
+  const A = EQCOLS.filter(c => c[2] === 'A' && bal[c[0]]), LC = EQCOLS.filter(c => c[2] !== 'A' && bal[c[0]]), ta = eqSum(bal, 'A'), tl = eqSum(bal, 'L'), tc = eqSum(bal, 'C'), tot = Math.max(ta, tl + tc, 1);
+  const cols = {A:['#2747A6', '#3D5FC9', '#5B7BE0', '#7F9AED', '#A3B6F2', '#C2CEF6', '#DCE3FA'], L:['#B4233A', '#D04A5E', '#E07B8B', '#EEA9B4'], C:['#1F7A4D']};
+  const lab = c => bal[c[0]] / tot < 0.09 ? '' : `${c[1]} ${fmt(bal[c[0]], 0)}`;   // tiny segments: tooltip only
+  const seg = (list, g) => list.map((c, i) => `<i style="flex:${bal[c[0]] / tot};background:${cols[g][i % cols[g].length]}" title="${c[1]} ₹${fmt(bal[c[0]], 0)}">${lab(c)}</i>`).join('');
+  const ok = Math.abs(ta - tl - tc) < 0.5;
+  return `<div class="scale"><div class="row"><span>Assets</span><div class="bar">${seg(A, 'A')}</div><span class="amt">${INR(ta)}</span></div><div class="row"><span>Liabilities + Capital</span><div class="bar">${LC.map((c, i) => `<i style="flex:${bal[c[0]] / tot};background:${c[2] === 'L' ? cols.L[i % 4] : cols.C[0]}" title="${c[1]} ₹${fmt(bal[c[0]], 0)}">${lab(c)}</i>`).join('')}</div><span class="amt">${INR(tl + tc)}</span></div>
+  <p class="${ok ? 'tip' : 'trap'}" style="margin-top:4px"><b>Check:</b> Assets ${INR(ta)} = Liabilities ${INR(tl)} + Capital ${INR(tc)} = ${INR(tl + tc)} ${ok ? '✔ balanced' : '✘ not balanced'}</p></div>`;
+}
+
+/* ---------- account dictionary: modern type (A L C R E) + traditional type/sub-type ---------- */
+const MTYPE = {A:'Asset', L:'Liability', C:'Capital', D:'Capital (reduction: Drawings)', R:'Revenue / Gain', E:'Expense / Loss'};   // D = drawings: a capital-type account that behaves like a debit account
+const TTYPE = {personal:'Personal', real:'Real', nominal:'Nominal'};
+const TSUB = {natural:'natural', artificial:'artificial (legal)', representative:'representative', tangible:'tangible', intangible:'intangible', goods:'goods', '':''};
+const ACC = [
+  ['Cash', 'A', 'real', 'tangible', ['cash in hand', 'cash account']],
+  ['Bank', 'A', 'personal', 'artificial', ['bank account', 'sbi', 'hdfc bank', 'bank balance', 'cash at bank'], 'The bank is a legal person; under the traditional approach Bank A/c is <b>personal (artificial)</b>, not real.'],
+  ['Capital', 'C', 'personal', 'natural', ['owner capital', 'proprietor capital', 'capital account'], 'The owner is a person → personal. Modern: Capital.'],
+  ['Drawings', 'D', 'personal', 'natural', ['drawing', 'drawings account'], 'Drawings reduce capital (contra-capital, normal debit balance); traditional: personal (the owner).'],
+  ['Furniture', 'A', 'real', 'tangible', ['furniture and fixtures', 'furniture account']],
+  ['Machinery', 'A', 'real', 'tangible', ['machine', 'machines', 'plant and machinery', 'sewing machines', 'sewing machine', 'oven']],
+  ['Building', 'A', 'real', 'tangible', ['buildings', 'premises']],
+  ['Land', 'A', 'real', 'tangible', []],
+  ['Stock', 'A', 'real', 'tangible', ['closing stock', 'inventory', 'stock in trade']],
+  ['Investments', 'A', 'real', 'tangible', ['investment']],
+  ['Goodwill', 'A', 'real', 'intangible', []],
+  ['Patents', 'A', 'real', 'intangible', ['patent']],
+  ['Trademark', 'A', 'real', 'intangible', ['trademarks', 'trade mark']],
+  ['Debtors', 'A', 'personal', 'natural', ['debtor', 'sundry debtors', 'customer', 'customers'], 'A debtor is a person who owes us money.'],
+  ['Creditors', 'L', 'personal', 'natural', ['creditor', 'sundry creditors', 'supplier', 'suppliers']],
+  ['Bank Loan', 'L', 'personal', 'artificial', ['loan', 'loan from bank', 'loan from hdfc bank', 'hdfc loan', 'hdfc bank loan', 'bank loan account', 'loan account'], 'Loan from a bank/person: personal (the lender).'],
+  ['Bank Overdraft', 'L', 'personal', 'artificial', ['overdraft', 'od'], 'Overdraft = money we owe the bank → liability, personal (artificial).'],
+  ['Outstanding Salary', 'L', 'personal', 'representative', ['salary outstanding', 'salaries outstanding', 'outstanding salaries', 'o/s salary', 'os salary', 'salary payable', 'salary due'], 'Represents the employees to whom salary is due → representative personal; modern: liability.'],
+  ['Outstanding Rent', 'L', 'personal', 'representative', ['rent outstanding', 'o/s rent', 'os rent', 'rent payable', 'rent due']],
+  ['Outstanding Electricity', 'L', 'personal', 'representative', ['electricity outstanding', 'o/s electricity', 'electricity payable', 'outstanding electricity bill', 'electricity bill outstanding']],
+  ['Outstanding Interest', 'L', 'personal', 'representative', ['interest outstanding', 'o/s interest', 'interest payable', 'interest due', 'outstanding interest on loan']],
+  ['Prepaid Insurance', 'A', 'personal', 'representative', ['insurance prepaid', 'prepaid insurance premium', 'unexpired insurance'], 'Insurance paid in advance = benefit receivable → asset; represents the insurer → representative personal.'],
+  ['Prepaid Rent', 'A', 'personal', 'representative', ['rent prepaid', 'rent paid in advance']],
+  ['Accrued Interest', 'A', 'personal', 'representative', ['interest accrued', 'interest receivable', 'accrued income', 'interest due to us']],
+  ['Accrued Commission', 'A', 'personal', 'representative', ['commission accrued', 'commission receivable']],
+  ['Rent Received in Advance', 'L', 'personal', 'representative', ['advance rent', 'rent in advance', 'unearned rent', 'rent received advance']],
+  ['Commission Received in Advance', 'L', 'personal', 'representative', ['advance commission', 'commission in advance', 'unearned commission']],
+  ['Advance from Customer', 'L', 'personal', 'natural', ['advance from customers', 'customer advance', 'advance received from customer', 'advance received'], 'We owe goods/services to the customer → liability; the customer is a person → personal.'],
+  ['Salary', 'E', 'nominal', '', ['salaries', 'salary paid', 'salary expense', 'salaries account']],
+  ['Wages', 'E', 'nominal', '', ['wages paid']],
+  ['Rent', 'E', 'nominal', '', ['rent paid', 'rent expense', 'shop rent', 'office rent']],
+  ['Electricity', 'E', 'nominal', '', ['electricity expenses', 'electricity charges', 'electricity bill', 'power']],
+  ['Insurance', 'E', 'nominal', '', ['insurance paid', 'insurance expense', 'insurance premium', 'insurance premium paid', 'premium']],
+  ['Advertisement', 'E', 'nominal', '', ['advertising', 'advertisement expenses']],
+  ['Carriage', 'E', 'nominal', '', ['carriage inwards', 'carriage outwards', 'freight', 'cartage']],
+  ['Interest on Loan', 'E', 'nominal', '', ['interest paid', 'interest expense', 'loan interest', 'interest']],
+  ['Commission Received', 'R', 'nominal', '', ['commission', 'commission earned', 'commission income', 'commission recd']],
+  ['Interest Received', 'R', 'nominal', '', ['interest earned', 'interest income', 'interest recd']],
+  ['Rent Received', 'R', 'nominal', '', ['rent earned', 'rent income', 'rent recd']],
+  ['Discount Allowed', 'E', 'nominal', '', ['discount given', 'cash discount allowed']],
+  ['Discount Received', 'R', 'nominal', '', ['discount recd', 'discount earned', 'cash discount received']],
+  ['Bad Debts', 'E', 'nominal', '', ['bad debt', 'bad debts written off']],
+  ['Depreciation', 'E', 'nominal', '', ['depreciation on machinery', 'depreciation expense']],
+  ['Loss by Fire', 'E', 'nominal', '', ['loss of goods by fire', 'loss of stock by fire', 'loss of goods', 'goods lost by fire', 'fire loss']],
+  ['Purchases', 'E', 'real', 'goods', ['purchase', 'goods', 'goods account', 'goods purchased', 'purchases account'], 'Goods A/c (real) is split into Purchases, Sales and Returns for convenience; modern approach: Purchases = expense.'],
+  ['Sales', 'R', 'real', 'goods', ['sale', 'sales account', 'goods sold'], 'Goods going out; modern approach: Sales = revenue.'],
+  ['Purchases Return', 'R', 'real', 'goods', ['purchase return', 'purchases returns', 'return outwards', 'returns outward'], 'Reduces purchases (expense ↓ → credited).'],
+  ['Sales Return', 'E', 'real', 'goods', ['sale return', 'sales returns', 'return inwards', 'returns inward'], 'Reduces sales (revenue ↓ → debited).'],
+  ['Input CGST', 'A', 'personal', 'representative', ['cgst input', 'input cgst account', 'input tax cgst', 'cgst input credit'], 'GST paid on purchases is an asset (credit receivable from Government).'],
+  ['Input SGST', 'A', 'personal', 'representative', ['sgst input', 'input sgst account', 'input tax sgst'], 'GST paid on purchases is an asset.'],
+  ['Input IGST', 'A', 'personal', 'representative', ['igst input', 'input igst account', 'input tax igst'], 'GST paid on inter-state purchases is an asset.'],
+  ['Input UTGST', 'A', 'personal', 'representative', ['utgst input', 'input utgst account'], ''],
+  ['Output CGST', 'L', 'personal', 'representative', ['cgst output', 'output cgst account', 'cgst payable', 'output tax cgst'], 'GST collected on sales is a liability (payable to Government).'],
+  ['Output SGST', 'L', 'personal', 'representative', ['sgst output', 'output sgst account', 'sgst payable'], 'GST collected on sales is a liability.'],
+  ['Output IGST', 'L', 'personal', 'representative', ['igst output', 'output igst account', 'igst payable'], 'GST collected on inter-state sales is a liability.'],
+  ['Output UTGST', 'L', 'personal', 'representative', ['utgst output', 'output utgst account'], ''],
+  ['Freight Inward', 'E', 'nominal', '', ['carriage inward', 'carriage inwards', 'freight inwards', 'freight on purchases', 'carriage on purchases', 'cartage inward', 'freight in'], 'Direct expense on bringing goods in.'],
+  ['Carriage Outward', 'E', 'nominal', '', ['carriage outwards', 'freight outward', 'freight outwards', 'freight on sales', 'carriage on sales', 'delivery charges', 'carriage out'], 'Selling expense.'],
+  ['Stationery', 'E', 'nominal', '', ['printing and stationery', 'stationery expenses', 'office stationery']],
+  ['Telephone Expenses', 'E', 'nominal', '', ['telephone', 'telephone charges', 'telephone bill', 'phone bill', 'mobile expenses']],
+  ['Bank Charges', 'E', 'nominal', '', ['bank service charges', 'service charges', 'bank commission']],
+  ['Charity', 'E', 'nominal', '', ['donation', 'charity expenses', 'goods given as charity']],
+  ['Staff Welfare Expenses', 'E', 'nominal', '', ['staff welfare', 'employee welfare', 'staff gifts', 'gifts to staff']],
+  ['Insurance Claim', 'A', 'personal', 'natural', ['insurance company', 'insurance co', 'claim receivable', 'insurance claim receivable', 'insurance claim account']],
+  ['Bad Debts Recovered', 'R', 'nominal', '', ['bad debt recovered', 'bad debts recovery', 'recovery of bad debts']],
+  ['Interest on Capital', 'E', 'nominal', '', ['interest capital']],
+  ['Interest on Drawings', 'R', 'nominal', '', ['interest drawings']],
+  ['Interest on Investments', 'R', 'nominal', '', ['interest investments', 'interest on investment']],
+  ['Computer', 'A', 'real', 'tangible', ['computers', 'laptop', 'office computer']],
+  ['Profit on Sale of Machinery', 'R', 'nominal', '', ['profit on sale of machine', 'gain on sale of machinery', 'profit on sale of asset']],
+  ['Loss on Sale of Furniture', 'E', 'nominal', '', ['loss on sale of asset', 'loss on sale of old furniture']],
+  ['Loss by Theft', 'E', 'nominal', '', ['loss of goods by theft', 'goods stolen', 'theft loss', 'loss by theft of goods']],
+].map(([n, m, t, ts, syn, note]) => ({n, m, t, ts, syn, note}));
+const STOP = new Set(['a/c', 'ac', 'acc', 'account', 'accounts', 'and', 'co', 'company', 'ltd', 'limited', 'm/s', 'ms', 'the', 'of', 'mr', 'mrs', 'sri', 'shri', 'bros', 'brothers', 'sons', 'traders', 'pvt', 'private',
+  'stores', 'store', 'mart', 'agency', 'agencies', 'enterprises', 'electronics', 'electricals', 'garments', 'stationers', 'mills', 'works', 'industries', 'corporation', 'corp', 'llp']);
+function canon(s){
+  s = String(s).toLowerCase().replace(/&/g, ' and ').replace(/[’']s\b/g, '').replace(/[.,;:()\[\]"'’]/g, ' ').replace(/\s+/g, ' ').trim();
+  s = s.split(' ').filter(w => w && !STOP.has(w)).join(' ');
+  if (/ capital$/.test(s) || s === 'capital') return 'capital';
+  for (const a of ACC){ if (canonRaw(a.n) === s || a.syn.some(x => canonRaw(x) === s)) return canonRaw(a.n); }
+  return s;
+}
+function canonRaw(s){ return String(s).toLowerCase().replace(/&/g, ' and ').replace(/[’']s\b/g, '').replace(/[.,;:()\[\]"'’]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(w => w && !STOP.has(w)).join(' '); }
+const accFind = name => ACC.find(a => canonRaw(a.n) === canon(name)) || null;
+const isDrType = type => type === 'A' || type === 'E' || type === 'D';
+const drcrModern = (type, inc) => isDrType(type) === !!inc ? 'Dr' : 'Cr';   // A/E/Drawings ↑ Dr; L/C/R ↑ Cr; decrease = opposite
+const normalBal = type => isDrType(type) ? 'Debit' : 'Credit';
+const mainType = m => m === 'D' ? 'C' : m;   // for classification answers drawings count as "Capital"
+function tradRule(a, inc){
+  if (a.t === 'nominal') return (a.m === 'E') === !!inc ? 'Debit all expenses and losses' : 'Credit all incomes and gains';
+  if (a.t === 'real') return isDrType(a.m) === !!inc ? 'Debit what comes in' : 'Credit what goes out';
+  return drcrModern(a.m, inc) === 'Dr' ? 'Debit the receiver' : 'Credit the giver';
+}
+
+/* ---------- checkers (return 'ok' | 'no' | 'blank' | 'close') ---------- */
+/* "Cash Dr, Capital Cr" · "Dr Cash / Cr Capital" · "debit cash, credit capital" · "Cash a/c debited and capital credited" */
+function parseDrCr(s){
+  let t = String(s).toLowerCase().replace(/\ba\/cs?\b/g, ' ac ').replace(/[₹\d]+/g, ' ')   // "A/c" → stop word; amounts ignored
+    .replace(/\bdebited\b|\bdebit\b|\bdr\b\.?/g, ' DR ').replace(/\bcredited\b|\bcredit\b|\bcr\b\.?/g, ' CR ').replace(/\bto\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/DR|CR/.test(t)) return null;
+  const parts = t.split(/(DR|CR)/); const out = {DR:[], CR:[]};
+  const clean = x => x.replace(/[,;\/\n|→\-–—.]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const markerFirst = clean(parts[0]) === '';
+  const names = chunk => chunk.split(/\s+(?:and|&|\+|plus)\s+|\s*,\s*/).map(x => canon(x.trim())).filter(Boolean);
+  for (let i = 1; i < parts.length; i += 2){ const side = parts[i], chunk = clean(markerFirst ? parts[i + 1] || '' : parts[i - 1]); out[side].push(...names(chunk)); }
+  if (!markerFirst && !out.CR.length){ const tail = clean(parts[parts.length - 1]); if (tail) out.CR.push(...names(tail)); }   // journal style: "Cash A/c Dr. To Capital A/c"
+  return out;
+}
+const chkDrCr = (dr, cr) => v => { if (!String(v).trim()) return 'blank'; const u = parseDrCr(v); if (!u) return 'no';
+  const same = (a, b) => a.length === b.length && b.every(x => a.includes(x)); const D = dr.map(canon), C = cr.map(canon);
+  if (same(u.DR, D) && same(u.CR, C)) return 'ok';
+  if (same(u.DR, C) && same(u.CR, D)) return 'no';
+  return 'no'; };
+/* classification: "asset; real (tangible)" / "liability – representative personal" */
+const chkClass = (m, t) => v => { const s = String(v).toLowerCase(); if (!s.trim()) return 'blank';
+  const mm = /asset/.test(s) ? 'A' : /liabilit/.test(s) ? 'L' : /capital|drawing/.test(s) ? 'C' : /revenue|income|gain/.test(s) ? 'R' : /expense|loss/.test(s) ? 'E' : null;
+  const tt = /personal/.test(s) ? 'personal' : /real/.test(s) ? 'real' : /nominal/.test(s) ? 'nominal' : null;
+  if (mm === mainType(m) && tt === t) return 'ok'; if (mm === mainType(m) || tt === t) return 'close'; return 'no'; };
+/* one of several accepted words/phrases (substring, case-insensitive); reject if a listed "bad" word appears */
+const chkWords = (good, bad = []) => v => { const s = String(v).toLowerCase().trim(); if (!s) return 'blank'; if (bad.some(b => s.includes(b.toLowerCase()))) return 'no'; return good.some(g => s.includes(g.toLowerCase())) ? 'ok' : 'no'; };
+/* money answers: absolute tolerance ₹0.5 when the answer is ≥ 1000 (students round to the rupee) */
+const chkMoney = ans => v => { const u = parseAns(v); if (!isFinite(u)) return 'blank'; if (Math.abs(u - ans) <= (Math.abs(ans) >= 1000 ? 0.5 : 0.006)) return 'ok'; return Math.abs(u - ans) / Math.max(Math.abs(ans), 1) <= 0.012 ? 'close' : 'no'; };
+
+/* ---------- generic trainer: items = [question, answerIndex, why], opts = option labels; score + streak ---------- */
+const DRILLS = {};
+function mkDrill(box, items, opts, o = {}){
+  const D = DRILLS[box] = {items:shuffle(items.map((_, k) => k)), i:0, right:0, done:0, streak:0, best:store.get(LAB.id + ':drill:' + box, 0)};
+  const render = () => { const el = $('#' + box); if (!el) return;
+    if (D.i >= D.items.length){ D.best = Math.max(D.best, D.right); store.set(LAB.id + ':drill:' + box, D.best); el.innerHTML = `<div class="big-idea"><b>Done: ${D.right}/${D.done}</b> · best ${D.best}/${items.length}. ${D.right === D.done ? 'Perfect! 🎉' : 'Read the explanations you missed and go again.'}</div><div class="actions"><button class="btn primary" data-again="${box}">Play again</button></div>`; $(`[data-again="${box}"]`).onclick = () => mkDrill(box, items, opts, o); return; }
+    const it = items[D.items[D.i]], OPTS = it[3] || opts, order = (o.shuffleOpts || it[3]) ? shuffle(OPTS.map((_, k) => k)) : OPTS.map((_, k) => k);   // it[3]: per-question options
+    el.innerHTML = `<div class="drill"><div class="actions"><span class="badge">${D.i + 1} / ${items.length}</span><span class="badge ok">Correct: ${D.right}</span><span class="badge big">Streak: ${D.streak}</span>${D.best ? `<span class="badge ghost">Best ${D.best}</span>` : ''}</div><div class="q">${typeof it[0] === 'function' ? it[0]() : it[0]}</div><div class="actions ${it[3] ? 'stack' : ''}">${order.map(k => `<button class="btn po" data-k="${k}">${OPTS[k]}</button>`).join('')}</div><div class="why" id="${box}Why"></div></div>`;
+    $$('.po', el).forEach(b => b.onclick = () => { if ($('#' + box + 'Why').innerHTML) return; const k = +b.dataset.k, a = it[1]; D.done++;
+      if (k === a){ D.right++; D.streak++; b.classList.add('sel'); } else { D.streak = 0; b.classList.add('bad'); $(`.po[data-k="${a}"]`, el).classList.add('sel'); }
+      $('#' + box + 'Why').innerHTML = `<div class="${k === a ? 'tip' : 'trap'}" style="margin-top:8px"><b>${k === a ? 'Right!' : `It's "${OPTS[a]}".`}</b> ${it[2]}</div><div class="actions" style="margin-top:8px"><button class="btn primary" id="${box}Next">Next</button></div>`;
+      $('#' + box + 'Next').onclick = () => { D.i++; render(); }; }); };
+  render();
+}
+/* reveal-table helper: cells with class "hid" show on click of [data-reveal] */
+document.addEventListener('click', e => { const b = e.target.closest('[data-reveal]'); if (!b) return; const tbl = b.closest('.panel') || document; const hid = $$('.hid', tbl); if (b.dataset.reveal === 'all') hid.forEach(x => x.classList.remove('hid')); else { const h = hid[0]; if (h) h.classList.remove('hid'); } });
+
+/* ---------- journal-entry parser & matcher (lab 2 onwards) ----------
+   text form, one line per account: "Purchases A/c Dr 54000; To Kapoor & Sons 54000" (separators ; newline or /)
+   expected E = [{acc:'Cash A/c|Cash', side:'DR'|'CR', amt}] — '|' lists accepted alternative names */
+function parseEntry(s){
+  const lines = String(s).split(/\n|;|\s\/\s/).map(x => x.trim()).filter(Boolean); if (!lines.length) return null;
+  return lines.map(raw => { let t = ' ' + raw.toLowerCase().replace(/\ba\/cs?\b/g, ' ac ') + ' '; let side = null;
+    if (/\b(dr|debit|debited)\b/.test(t)) side = 'DR'; else if (/^\s*to\b/.test(t) || /\b(cr|credit|credited)\b/.test(t)) side = 'CR';
+    const nums = t.match(/₹?\s*\d[\d,]*(\.\d+)?/g); const amt = nums ? parseAns(nums[nums.length - 1]) : NaN;
+    t = t.replace(/₹?\s*\d[\d,]*(\.\d+)?/g, ' ').replace(/\b(dr|debit|debited|cr|credit|credited|to|being)\b/g, ' ').replace(/[.:\-–—]/g, ' ');
+    return {acc:canon(t), side, amt, raw}; });
+}
+const accAlts = a => String(a).split('|').map(canon);
+function matchEntry(U, E){ const used = new Set();
+  const res = U.map(u => { const i = E.findIndex((e, k) => !used.has(k) && accAlts(e.acc).includes(u.acc)); if (i < 0) return {u, st:'extra'}; used.add(i); const e = E[i];
+    if (u.side !== e.side) return {u, e, st:'side'}; if (!isFinite(u.amt) || Math.abs(u.amt - e.amt) > 0.5) return {u, e, st:'amt'}; return {u, e, st:'ok'}; });
+  const missing = E.filter((e, k) => !used.has(k)); return {res, missing, ok:missing.length === 0 && res.every(r => r.st === 'ok')}; }
+const chkEntry = E => v => { if (!String(v).trim()) return 'blank'; const U = parseEntry(v); if (!U) return 'no'; return matchEntry(U, E).ok ? 'ok' : 'no'; };
+const entryLines = (dr, cr) => dr.map(([a, v]) => ({acc:a, side:'DR', amt:v})).concat(cr.map(([a, v]) => ({acc:a, side:'CR', amt:v})));
+const firstName = a => String(a).split('|')[0];
+const entryText = (dr, cr) => `${dr.map(([a, v]) => `${firstName(a)} Dr ${fmt(v, 0)}`).join('; ')}; ${cr.map(([a, v]) => `To ${firstName(a)} ${fmt(v, 0)}`).join('; ')}`;
+/* journal-entry grid widget */
+const jgRowHTML = () => `<input class="jg-acc" list="accList" placeholder="e.g. Purchases A/c or Ravi" autocomplete="off"><select class="jg-side"><option value="">Dr/Cr</option><option value="DR">Dr</option><option value="CR">Cr (To)</option></select><input class="jg-amt" type="number" min="0" step="1" placeholder="0">`;
+function jgrid(id, n = 3){ return `<div class="jg" id="${id}"><div class="jg-head"><span>Account</span><span>Dr / Cr</span><span>Amount (₹)</span></div>${Array.from({length:n}, () => `<div class="jg-row">${jgRowHTML()}</div>`).join('')}<div class="actions"><button class="btn small" data-jg-add="${id}">+ line</button></div></div>`; }
+function jgRead(id){ return $$('.jg-row', $('#' + id)).map(r => ({acc:canon($('.jg-acc', r).value), side:$('.jg-side', r).value || null, amt:+$('.jg-amt', r).value, raw:$('.jg-acc', r).value})).filter(r => r.raw.trim() || r.amt); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-jg-add]'); if (!b) return; const row = document.createElement('div'); row.className = 'jg-row'; row.innerHTML = jgRowHTML(); b.closest('.jg').insertBefore(row, b.closest('.actions')); });
+const accDatalist = extra => `<datalist id="accList">${[...new Set(ACC.map(a => a.n + (a.t === 'personal' && a.ts === 'natural' && !/^(Capital|Drawings|Debtors|Creditors)$/.test(a.n) ? '' : ' A/c')).concat(extra || []))].map(x => `<option value="${x}">`).join('')}</datalist>`;
+
+/* ---------- GST helpers ---------- */
+/* gstCalc: list price, trade discount %, freight/packing charged in the invoice, rate %, inter-state?, inclusive? (the amount includes GST) */
+function gstCalc({list, td = 0, freight = 0, rate = 18, inter = false, inclusive = false}){
+  let taxable = list - list * td / 100 + freight; if (inclusive) taxable = taxable * 100 / (100 + rate);
+  const gst = taxable * rate / 100, r = {taxable, gst, total:taxable + gst, rate, inter}; if (inter) r.igst = gst; else { r.cgst = gst / 2; r.sgst = gst / 2; } return r;
+}
+/* ITC set-off in the textbook order: IGST credit → O.IGST → O.CGST → O.SGST; CGST credit → O.CGST → O.IGST; SGST credit → O.SGST → O.IGST (never CGST ↔ SGST) */
+function setoff(c){
+  const I = {I:c.iI || 0, C:c.iC || 0, S:c.iS || 0}, O = {I:c.oI || 0, C:c.oC || 0, S:c.oS || 0}, steps = [], ent = [], nm = {I:'IGST', C:'CGST', S:'SGST'};
+  const use = (from, to) => { const x = Math.min(I[from], O[to]); if (x > 0){ I[from] -= x; O[to] -= x; steps.push({from, to, x, creditLeft:I[from], liabLeft:O[to]}); ent.push([from, to, x]); } };
+  use('I', 'I'); use('I', 'C'); use('I', 'S'); use('C', 'C'); use('C', 'I'); use('S', 'S'); use('S', 'I');
+  const pay = {I:O.I, C:O.C, S:O.S}, cf = {I:I.I, C:I.C, S:I.S}, entries = [];
+  ['I', 'C', 'S'].forEach(from => { const g = ent.filter(e => e[0] === from); if (g.length) entries.push({dr:g.map(e => [`Output ${nm[e[1]]} A/c`, e[2]]), cr:[[`Input ${nm[from]} A/c`, g.reduce((s, e) => s + e[2], 0)]], nar:`Being Input ${nm[from]} set off against ${g.map(e => 'Output ' + nm[e[1]]).join(', then ')}`}); });
+  const payLines = ['I', 'C', 'S'].filter(k => pay[k] > 0).map(k => [`Output ${nm[k]} A/c`, pay[k]]); if (payLines.length) entries.push({dr:payLines, cr:[['Bank A/c', payLines.reduce((s, l) => s + l[1], 0)]], nar:'Being balance GST paid to the Government'});
+  return {steps, pay, cf, entries, cash:pay.I + pay.C + pay.S, nm};
+}
+
+/* ---------- ledger engine (lab 3 onwards): post journal entries → T-accounts → balances → trial balance ---------- */
+const nameOf = a => firstName(a).replace(/\s+A\/c$/i, '');          // 'Cash A/c' → 'Cash' (account title)
+const withAc = a => { const n = nameOf(a); const acc = accFind(n); return acc && !(acc.t === 'personal' && acc.ts === 'natural' && !/^(Capital|Drawings|Debtors|Creditors)$/.test(acc.n)) ? n + ' A/c' : n; };
+class Ledger {
+  constructor(){ this.acc = {}; this.order = []; }
+  get(n){ const k = nameOf(n); if (!this.acc[k]){ this.acc[k] = {name:k, L:[], R:[]}; this.order.push(k); } return this.acc[k]; }
+  open(n, amt, side, date){ const a = this.get(n); (side === 'DR' ? a.L : a.R).push([`${side === 'DR' ? 'To' : 'By'} Balance b/d`, amt, date || '']); }
+  /* e = {date, dr:[[name, amt]], cr:[[name, amt]]}; one-to-many: the single account gets a line per opposite account; many-to-many: 'Sundries' */
+  /* what one line of entry e looks like in its own account: [[particulars, amt]…] */
+  static lines(e, side, own){ const others = (side === 'DR' ? e.cr : e.dr).map(([a, v]) => [nameOf(a), v]), pre = side === 'DR' ? 'To' : 'By';
+    if (others.length === 1) return [[`${pre} ${withAc(others[0][0])}`, own]]; if (own === others.reduce((s, o) => s + o[1], 0)) return others.map(o => [`${pre} ${withAc(o[0])}`, o[1]]); return [[`${pre} Sundries`, own]]; }
+  postLine(e, side, acc, own){ const a = this.get(acc), arr = side === 'DR' ? a.L : a.R; Ledger.lines(e, side, own).forEach(([p, v]) => arr.push([p, v, e.date])); }
+  post(e){ e.dr.forEach(([a, v]) => this.postLine(e, 'DR', a, v)); e.cr.forEach(([a, v]) => this.postLine(e, 'CR', a, v)); }
+  postAll(list){ list.forEach(e => this.post(e)); return this; }
+  static title(k){ const w = withAc(k); return w.endsWith(' A/c') ? w.replace(' A/c', ' Account') : `${k}'s Account`; }
+  bal(n){ const a = this.get(n), dr = a.L.reduce((s, x) => s + x[1], 0), cr = a.R.reduce((s, x) => s + x[1], 0); return {dr, cr, bal:Math.abs(dr - cr), side:dr > cr ? 'DR' : cr > dr ? 'CR' : null}; }
+  tb(){ return this.order.map(k => { const b = this.bal(k); return {name:withAc(k), dr:b.side === 'DR' ? b.bal : 0, cr:b.side === 'CR' ? b.bal : 0}; }).filter(r => r.dr || r.cr); }
+  render(n, o = {}){ const a = this.get(n), b = this.bal(n); return tacc(Ledger.title(a.name), a.L, a.R, Object.assign({bal:!!b.side, total:true}, o)); }
+  renderAll(o = {}){ return `<div class="grid2">${this.order.map(k => this.render(k, o)).join('')}</div>`; }
+}
+/* trial balance table (balance method); rows = [{name, dr, cr}]; o.capital = true → Capital inserted as the balancing figure */
+function tbTable(rows, title, o = {}){
+  let R = rows.slice(); const tdr = R.reduce((s, r) => s + (r.dr || 0), 0), tcr = R.reduce((s, r) => s + (r.cr || 0), 0);
+  if (o.capital){ const c = tdr - tcr; R = [{name:'Capital <i>(balancing figure)</i>', dr:c < 0 ? -c : 0, cr:c > 0 ? c : 0}].concat(R); }
+  const TD = R.reduce((s, r) => s + (r.dr || 0), 0), TC = R.reduce((s, r) => s + (r.cr || 0), 0);
+  return `<div class="tablewrap"><table class="jt tb"><caption>${title}</caption><thead><tr><th>S.No.</th><th class="txt">Name of Account</th><th>L.F.</th><th>Dr. Balance (₹)</th><th>Cr. Balance (₹)</th></tr></thead><tbody>${R.map((r, i) => `<tr${r.cls ? ` class="${r.cls}"` : ''}><td>${i + 1}.</td><td class="txt">${r.name}</td><td></td><td class="amt">${r.dr ? amt0(r.dr) : ''}</td><td class="amt">${r.cr ? amt0(r.cr) : ''}</td></tr>`).join('')}<tr class="total"><td></td><td class="txt">Total</td><td></td><td class="amt">${amt0(TD)}</td><td class="amt">${amt0(TC)}</td></tr></tbody></table></div>${o.note !== false ? `<p class="${Math.abs(TD - TC) < 0.5 ? 'tip' : 'trap'}" style="margin-top:6px">${Math.abs(TD - TC) < 0.5 ? `✔ Totals agree at ${INR(TD)} — posting is arithmetically accurate.` : `✘ Totals differ by ${INR(Math.abs(TD - TC))} (Dr ${INR(TD)} vs Cr ${INR(TC)}).`}</p>` : ''}`;
+}
+
+/* ---------- cash book renderer (lab 4 onwards): single or double column ----------
+   L, R = [{date, part, lf, cash, bank}] ; o.cols = 1 | 2 ; o.bal = true adds Balance c/d (cash always Dr; bank may be overdraft) with o.cd/o.bd dates */
+function cashBook(title, L, R, o = {}){
+  const two = (o.cols || 2) === 2, sum = (a, k) => a.reduce((s, x) => s + (+x[k] || 0), 0);
+  L = L.slice(); R = R.slice(); let bd = [];
+  if (o.bal){ const dc = sum(L, 'cash') - sum(R, 'cash'); if (dc > 0){ R.push({date:o.cd || '', part:'By Balance c/d', cash:dc}); bd.push({side:'L', part:'To Balance b/d', cash:dc}); } else if (dc < 0){ L.push({date:o.cd || '', part:'To Balance c/d <span class="dn">(cash cannot be negative — error!)</span>', cash:-dc}); }
+    if (two){ const db = sum(L, 'bank') - sum(R, 'bank'); if (db > 0){ R.push({date:o.cd || '', part:'By Balance c/d', bank:db}); bd.push({side:'L', part:'To Balance b/d', bank:db}); } else if (db < 0){ L.push({date:o.cd || '', part:'To Balance c/d (overdraft)', bank:-db}); bd.push({side:'R', part:'By Balance b/d (overdraft)', bank:-db}); } } }
+  const tl = {cash:sum(L, 'cash'), bank:sum(L, 'bank')}, tr = {cash:sum(R, 'cash'), bank:sum(R, 'bank')}, n = Math.max(L.length, R.length);
+  const half = (x, mid) => `<td class="d${mid ? ' mid' : ''}">${x ? x.date || '' : ''}</td><td class="p">${x ? x.part : ''}</td><td class="lf">${x ? x.lf || '' : ''}</td><td class="amt">${x && x.cash != null ? amt0(x.cash) : ''}</td>${two ? `<td class="amt">${x && x.bank != null ? amt0(x.bank) : ''}</td>` : ''}`;
+  let rows = ''; for (let i = 0; i < n; i++) rows += `<tr>${half(L[i], false)}${half(R[i], true)}</tr>`;
+  const tot = (t, mid) => `<td${mid ? ' class="mid"' : ''}></td><td></td><td></td><td class="amt">${amt0(t.cash)}</td>${two ? `<td class="amt">${amt0(t.bank)}</td>` : ''}`;
+  rows += `<tr class="total">${tot(tl, false)}${tot(tr, true)}</tr>`;
+  const bdL = bd.filter(b => b.side === 'L'), bdR = bd.filter(b => b.side === 'R');
+  if (bd.length){ const mk = arr => arr.length ? {date:o.bd || '', part:arr[0].part, cash:arr.find(b => b.cash != null)?.cash, bank:arr.find(b => b.bank != null)?.bank} : null; rows += `<tr>${half(mk(bdL), false)}${half(mk(bdR), true)}</tr>`; }
+  const th = (lbl, mid) => `<th class="txt${mid ? ' mid' : ''}">Date</th><th class="txt">${lbl}</th><th>L.F.</th><th>${two ? 'Cash ₹' : 'Amount ₹'}</th>${two ? '<th>Bank ₹</th>' : ''}`;
+  return `<div class="tacc-wrap"><div class="drcr"><span>Dr.</span><span>${title}</span><span>Cr.</span></div><div class="tablewrap"><table class="tacc cb"><thead><tr>${th('Receipts', false)}${th('Payments', true)}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* ---------- final accounts engine (moved from lab 8; used by lab 8 and the Project Companion) ---------- */
+const r2 = x => Math.round(x * 100) / 100;
+/* ---------- final accounts engine ----------
+   TB item: [name, amount, cls]  cls: os pur sret pret sales dexp iexp inc fa ca debtors cap drw bd pdd loan cstock(in TB) liab inv
+   Adjustment: {t:'cstock'|'out'|'pre'|'acc'|'adv'|'dep'|'intloan'|'fbd'|'pdd'|'pdisc'|'fire'|'own'|'samples'|'intcap'|'intdrw'|'mgr', ...} */
+function fin(TB, ADJ){
+  const get = (cls, nm) => TB.filter(x => x[2] === cls && (!nm || x[0] === nm)), one = (cls, nm) => { const r = get(cls, nm)[0]; return r ? r[1] : 0; };
+  const L = {tdr:[], tcr:[], pdr:[], pcr:[], liab:[], assets:[]}, WN = [];
+  const line = (p, amt, inner) => ({p, amt:r2(amt), inner:inner || []});
+  const isDirect = nm => get('dexp', nm).length > 0 || get('os', nm).length > 0;
+  /* Trading debit */
+  L.tdr.push(line('To Opening Stock', one('os')));
+  const pur = get('pur')[0]; let purI = [], purAmt = pur ? pur[1] : 0; if (pur){ if (one('pret')){ purI.push(['', purAmt], ['Less: Purchases Return', -one('pret')]); purAmt -= one('pret'); } }
+  ADJ.filter(a => a.t === 'own' || a.t === 'samples').forEach(a => { if (!purI.length) purI.push(['', purAmt]); purI.push([`Less: ${a.t === 'own' ? 'Goods for personal use' : 'Goods for ' + (a.as === 'Advertisement' ? 'free samples' : a.as.toLowerCase())}`, -a.amt]); purAmt -= a.amt; });
+  L.tdr.push(line(pur && pur[0] === 'Adjusted Purchases' ? 'To Adjusted Purchases' : 'To Purchases', purAmt, purI));
+  const expLine = (x, side) => { const nm = x[0]; let amt = x[1]; const inner = []; ADJ.forEach(a => { if (a.item !== nm) return; if (a.t === 'out'){ if (!inner.length) inner.push(['', amt]); inner.push([`Add: Outstanding${a.note ? ' (' + a.note + ')' : ''}`, a.amt]); amt += a.amt; L.liab.push(line(`Outstanding ${nm}`, a.amt)); WN.push(`${nm} outstanding ${fmt(a.amt, 0)}${a.note ? ' — ' + a.note : ''}`); } if (a.t === 'pre'){ if (!inner.length) inner.push(['', amt]); inner.push([`Less: Prepaid${a.note ? ' (' + a.note + ')' : ''}`, -a.amt]); amt -= a.amt; L.assets.push(line(`Prepaid ${nm}`, a.amt)); WN.push(`${nm} prepaid ${fmt(a.amt, 0)}${a.note ? ' — ' + a.note : ''}`); } });
+    return line(`To ${nm}`, amt, inner); };
+  get('dexp').forEach(x => L.tdr.push(expLine(x)));
+  /* Trading credit */
+  const sales = one('sales'), sret = one('sret'); L.tcr.push(line('By Sales', sales - sret, sret ? [['', sales], ['Less: Sales Return', -sret]] : []));
+  ADJ.filter(a => a.t === 'fire').forEach(a => L.tcr.push(line('By Loss of Goods by Fire', a.cost)));
+  const cs = ADJ.find(a => a.t === 'cstock'); if (cs) L.tcr.push(line('By Closing Stock', cs.amt)); if (one('cstock')) L.assets.push(line('Closing Stock', one('cstock')));
+  const sum = A => A.reduce((s, l) => s + l.amt, 0); const gp = r2(sum(L.tcr) - sum(L.tdr));
+  /* P&L */
+  if (gp >= 0) L.pcr.push(line('By Gross Profit b/d', gp)); else L.pdr.push(line('To Gross Loss b/d', -gp));
+  get('iexp').forEach(x => L.pdr.push(expLine(x)));
+  ADJ.filter(a => a.t === 'samples').forEach(a => { const ex = L.pdr.find(l => l.p === 'To ' + a.as); if (ex){ if (!ex.inner.length) ex.inner.push(['', ex.amt]); ex.inner.push([`Add: Free samples`, a.amt]); ex.amt = r2(ex.amt + a.amt); } else L.pdr.push(line(`To ${a.as} (goods)`, a.amt)); });
+  ADJ.filter(a => a.t === 'intloan').forEach(a => { const paid = one('iexp', 'Interest on Loan'); const ex = L.pdr.find(l => l.p === 'To Interest on Loan'); const out = r2(a.due - paid); WN.push(`Interest on loan due ${a.note} = ${fmt(a.due, 0)}; paid ${fmt(paid, 0)} → outstanding ${fmt(out, 0)}`); if (ex){ ex.inner = [['', paid], ['Add: Outstanding', out]]; ex.amt = a.due; } else L.pdr.push(line('To Interest on Loan', a.due)); a._out = out; });
+  /* bad debts & provisions */
+  const bdTB = one('bd'), fbd = ADJ.filter(a => a.t === 'fbd').reduce((s, a) => s + a.amt, 0), oldP = one('pdd'); let debt = one('debtors'); const debtI = []; if (fbd){ debtI.push(['', debt], ['Less: Further Bad Debts', -fbd]); debt -= fbd; }
+  const pddA = ADJ.find(a => a.t === 'pdd'); let newP = 0; if (pddA){ newP = r2(debt * pddA.pct / 100); WN.push(`New provision for doubtful debts = ${pddA.pct}% × ${fmt(debt, 0)} = ${fmt(newP, 0)}`); }
+  const bdLine = L.pdr.find(l => l.p === 'To Bad Debts'); if (bdLine) L.pdr.splice(L.pdr.indexOf(bdLine), 1);
+  if (bdTB || fbd || pddA || oldP){ const charge = r2(bdTB + fbd + newP - oldP);
+    if (charge >= 0){ const inner = []; if (fbd || newP || oldP){ inner.push(['', bdTB]); if (fbd) inner.push(['Add: Further Bad Debts', fbd]); if (newP) inner.push([`Add: New Provision (${pddA.pct}%)`, newP]); if (oldP){ inner.push(['', bdTB + fbd + newP]); inner.push(['Less: Old Provision', -oldP]); } } L.pdr.push(line('To Bad Debts', charge, inner)); if (oldP) WN.push(`Bad debts charge = ${fmt(bdTB, 0)} + ${fmt(fbd, 0)} + ${fmt(newP, 0)} − ${fmt(oldP, 0)} = ${fmt(charge, 0)}`); }
+    else { L.pcr.push(line('By Provision for Doubtful Debts (old)', -charge, [['', oldP], ...(bdTB ? [['Less: Bad Debts', -bdTB]] : []), ...(fbd ? [['Less: Further Bad Debts', -fbd]] : []), ...(newP ? [[`Less: New Provision (${pddA.pct}%)`, -newP]] : [])])); WN.push(`Required ${fmt(bdTB + fbd + newP, 0)} < old provision ${fmt(oldP, 0)} → excess ${fmt(-charge, 0)} credited to P&L`); } }
+  if (newP){ if (!debtI.length) debtI.push(['', debt]); debtI.push(['Less: Provision for Doubtful Debts', -newP]); debt = r2(debt - newP); }
+  const pdisc = ADJ.find(a => a.t === 'pdisc'); if (pdisc){ const d = r2(debt * pdisc.pct / 100); WN.push(`Provision for discount = ${pdisc.pct}% × good debtors ${fmt(debt, 0)} = ${fmt(d, 0)}`); L.pdr.push(line('To Provision for Discount on Debtors', d)); if (!debtI.length) debtI.push(['', debt]); debtI.push(['Less: Provision for Discount', -d]); debt = r2(debt - d); }
+  /* depreciation */
+  const deps = ADJ.filter(a => a.t === 'dep'); const depVals = {}; deps.forEach(a => { const cost = one('fa', a.item); let d; if (a.add){ d = r2((cost - a.add.amt) * a.rate / 100 + a.add.amt * a.rate / 100 * a.add.months / 12); WN.push(`Depreciation on ${a.item} = ${fmt(cost - a.add.amt, 0)} × ${a.rate}% + ${fmt(a.add.amt, 0)} × ${a.rate}% × ${a.add.months}/12 = ${fmt(d, 0)}`); } else { d = r2(cost * a.rate / 100); WN.push(`Depreciation on ${a.item} = ${fmt(cost, 0)} × ${a.rate}% = ${fmt(d, 0)}`); } depVals[a.item] = d; });
+  if (deps.length) L.pdr.push(line('To Depreciation', Object.values(depVals).reduce((s, v) => s + v, 0), deps.length > 1 ? deps.map(a => [a.item, depVals[a.item]]) : []));
+  /* fire loss */
+  ADJ.filter(a => a.t === 'fire').forEach(a => { const loss = a.cost - a.claim; if (loss > 0) L.pdr.push(line('To Loss by Fire', loss, a.claim ? [['', a.cost], ['Less: Claim admitted', -a.claim]] : [])); if (a.claim) L.assets.push(line('Insurance Claim Receivable', a.claim)); WN.push(`Loss by fire: cost ${fmt(a.cost, 0)} credited to Trading; claim ${fmt(a.claim, 0)} is an asset; uninsured ${fmt(loss, 0)} to P&L`); });
+  /* interest on capital / drawings */
+  const cap0 = one('cap'); let capAdd = [], drw = one('drw');
+  const ic = ADJ.find(a => a.t === 'intcap'); let icAmt = 0; if (ic){ icAmt = ic.amt != null ? ic.amt : r2(cap0 * ic.pct / 100); L.pdr.push(line('To Interest on Capital', icAmt)); WN.push(`Interest on capital = ${fmt(cap0, 0)} × ${ic.pct}% = ${fmt(icAmt, 0)}`); }
+  const idw = ADJ.find(a => a.t === 'intdrw'); if (idw) L.pcr.push(line('By Interest on Drawings', idw.amt));
+  /* incomes */
+  get('inc').forEach(x => { let amt = x[1]; const inner = []; ADJ.forEach(a => { if (a.item !== x[0]) return; if (a.t === 'acc'){ if (!inner.length) inner.push(['', amt]); inner.push(['Add: Accrued', a.amt]); amt += a.amt; L.assets.push(line(`Accrued ${x[0]}`, a.amt)); WN.push(`${x[0]} accrued ${fmt(a.amt, 0)}${a.note ? ' — ' + a.note : ''}`); } if (a.t === 'adv'){ if (!inner.length) inner.push(['', amt]); inner.push(['Less: Received in Advance', -a.amt]); amt -= a.amt; L.liab.push(line(`${x[0]} in Advance`, a.amt)); } }); L.pcr.push(line(`By ${x[0]}`, amt, inner)); });
+  /* manager's commission last */
+  const npBefore = r2(sum(L.pcr) - sum(L.pdr)); const mg = ADJ.find(a => a.t === 'mgr'); let mgA = 0; if (mg){ mgA = mg.basis === 'after' ? r2(npBefore * mg.pct / (100 + mg.pct)) : r2(npBefore * mg.pct / 100); L.pdr.push(line(`To Manager's Commission`, mgA)); L.liab.push(line(`Manager's Commission Outstanding`, mgA)); WN.push(`Manager's commission = ${fmt(npBefore, 0)} × ${mg.pct}/${mg.basis === 'after' ? 100 + mg.pct : 100} = ${fmt(mgA, 0)} (${mg.basis} charging)`); }
+  const np = r2(npBefore - mgA); if (np >= 0) L.pdr.push(line('To Net Profit (transferred to Capital A/c)', np)); else L.pcr.push(line('By Net Loss (transferred to Capital A/c)', -np));
+  /* balance sheet */
+  const ownG = ADJ.filter(a => a.t === 'own').reduce((s, a) => s + a.amt, 0); const drwTot = drw + ownG;
+  const capI = [['', cap0]]; if (icAmt) capI.push(['Add: Interest on Capital', icAmt]); capI.push([np >= 0 ? 'Add: Net Profit' : 'Less: Net Loss', np]); if (drwTot || idw){ capI.push(['', cap0 + icAmt + np]); if (drwTot) capI.push([`Less: Drawings${ownG ? ' (' + fmt(drw, 0) + ' + ' + fmt(ownG, 0) + ')' : ''}`, -drwTot]); if (idw) capI.push(['Less: Interest on Drawings', -idw.amt]); }
+  const capClose = r2(cap0 + icAmt + np - drwTot - (idw ? idw.amt : 0)); L.liab.unshift(line('Capital', capClose, capI));
+  get('loan').forEach(x => { const il = ADJ.find(a => a.t === 'intloan' && a.item === x[0]); L.liab.push(line(x[0], x[1] + (il ? il._out : 0), il ? [['', x[1]], ['Add: Interest Outstanding', il._out]] : [])); });
+  get('liab').forEach(x => L.liab.push(line(x[0], x[1])));
+  const outs = L.liab.filter(l => /^Outstanding /.test(l.p)); if (outs.length > 1){ outs.forEach(l => L.liab.splice(L.liab.indexOf(l), 1)); L.liab.push(line('Outstanding Expenses', outs.reduce((s, l) => s + l.amt, 0), outs.map(l => [l.p.replace('Outstanding ', ''), l.amt]))); }
+  const assets = []; get('fa').forEach(x => assets.push(line(x[0], x[1] - (depVals[x[0]] || 0), depVals[x[0]] ? [['', x[1]], ['Less: Depreciation', -depVals[x[0]]]] : [])));
+  get('inv').forEach(x => assets.push(line(x[0], x[1]))); if (cs) assets.push(line('Closing Stock', cs.amt)); const csTB = L.assets.find(l => l.p === 'Closing Stock'); if (csTB){ assets.push(csTB); L.assets.splice(L.assets.indexOf(csTB), 1); }
+  if (get('debtors').length) assets.push(line('Debtors', debt, debtI)); get('ca').forEach(x => assets.push(line(x[0], x[1])));
+  const extra = L.assets; const cashIdx = assets.findIndex(l => /^Cash/.test(l.p)); assets.splice(cashIdx < 0 ? assets.length : cashIdx, 0, ...extra); L.assets = assets;
+  return {L, gp, np, npBefore, mgA, capClose, bsTotal:r2(sum(L.liab)), bsA:r2(sum(L.assets)), debtNet:debt, newP, depVals, WN, tdr:sum(L.tdr), tcr:sum(L.tcr), plTot:sum(L.pdr)}; }
+/* three-column T renderer */
+function sideRows(lines){ const rows = []; lines.forEach(l => { if (!l.inner.length){ rows.push([l.p, '', amt0(l.amt)]); return; } l.inner.forEach((x, i) => { const last = i === l.inner.length - 1; rows.push([i === 0 ? l.p + (x[0] ? '<br>&nbsp;&nbsp;' + x[0] : '') : '&nbsp;&nbsp;' + x[0], amt0(Math.abs(x[1])), last ? amt0(l.amt) : '']); }); }); return rows; }
+function tform(title, L, R, o = {}){ const a = sideRows(L), b = sideRows(R), n = Math.max(a.length, b.length), tl = L.reduce((s, l) => s + l.amt, 0), tr = R.reduce((s, l) => s + l.amt, 0);
+  let rows = ''; for (let i = 0; i < n; i++){ const x = a[i] || ['', '', ''], y = b[i] || ['', '', '']; rows += `<tr><td class="p">${x[0]}</td><td class="amt in">${x[1]}</td><td class="amt">${x[2]}</td><td class="p mid">${y[0]}</td><td class="amt in">${y[1]}</td><td class="amt">${y[2]}</td></tr>`; }
+  rows += `<tr class="total"><td></td><td></td><td class="amt">${amt0(tl)}</td><td class="mid"></td><td></td><td class="amt">${amt0(tr)}</td></tr>`;
+  return `<div class="tacc-wrap"><div class="drcr"><span>${o.bs ? '' : 'Dr.'}</span><span>${title}</span><span>${o.bs ? '' : 'Cr.'}</span></div><div class="tablewrap"><table class="tacc fs"><thead><tr><th class="txt">${o.bs ? 'Liabilities' : 'Particulars'}</th><th>₹</th><th>₹</th><th class="txt mid">${o.bs ? 'Assets' : 'Particulars'}</th><th>₹</th><th>₹</th></tr></thead><tbody>${rows}</tbody></table></div></div>`; }
+function renderFin(F, who, o = {}){ const yr = 'for the year ended 31st March, 2026'; const T = tform(`Trading Account of ${who} ${yr}`, [...F.L.tdr, ...(F.gp >= 0 ? [{p:'To Gross Profit c/d', amt:F.gp, inner:[]}] : [])], [...F.L.tcr, ...(F.gp < 0 ? [{p:'By Gross Loss c/d', amt:-F.gp, inner:[]}] : [])]);
+  const P = tform(`Profit and Loss Account of ${who} ${yr}`, F.L.pdr, F.L.pcr), B = tform(`Balance Sheet of ${who} as at 31st March, 2026`, F.L.liab, F.L.assets, {bs:true});
+  const W = F.WN.length ? `<details class="calc" open><summary>Working notes</summary><ol>${F.WN.map(w => `<li>${w}</li>`).join('')}</ol></details>` : '';
+  return {T, P, B, W}; }
+
+
+/* ================= Chapter 17 · Rectification of Errors ================= */
+const RL = LAB.render, AL = LAB.after;
+const SUS = 'Suspense A/c', PLA = 'Profit & Loss Adjustment A/c|P&L Adjustment A/c|Profit and Loss Adjustment A/c|P and L Adjustment A/c|PL Adjustment A/c';
+const NOMRX = /purchase|sales|wages|salar|rent|repair|discount|commission|expense|return|interest|carriage|bad debt|depreciation|insurance|freight|advert|income|revenue/i;
+const isNom = a => { const n = nameOf(a); if (/suspense|drawings|capital|adjustment/i.test(n)) return false; const acc = accFind(n); if (acc) return acc.m === 'R' || acc.m === 'E'; return NOMRX.test(n); };
+const TYPES = {OC:'Complete omission', OP:'Partial omission', C:'Commission', P:'Principle', K:'Compensating'};
+/* E = {id, set, src, txt, dr, cr, type, should, was} — sided: 1 if Suspense A/c appears */
+const E_ = (id, set, src, txt, dr, cr, type, should, was) => ({id, set, src, txt, dr, cr, type, should, was, sided:[...dr, ...cr].some(l => firstName(l[0]) === SUS) ? 1 : 2});
+const ERRS = [
+ E_('l1', 'lata', 'Illus. 1 (i)', 'Sales Book undercast by ₹1,000.', [[SUS, 1000]], [['Sales A/c', 1000]], 'C', 'Sales A/c credited with the full total', 'Sales A/c credited ₹1,000 short (only the Sales A/c is wrong)'),
+ E_('l2', 'lata', 'Illus. 1 (ii)', 'Purchases Book overcast by ₹500.', [[SUS, 500]], [['Purchases A/c', 500]], 'C', 'Purchases A/c debited with the correct total', 'Purchases A/c debited ₹500 too much'),
+ E_('l3', 'lata', 'Illus. 1 (iii)', '₹2,300 received from Arun was posted to his account as ₹3,200.', [['Arun', 900]], [[SUS, 900]], 'C', 'Arun Cr 2,300', 'Arun Cr 3,200 — over-credited by 900'),
+ E_('l4', 'lata', 'Illus. 1 (iv)', 'Credit sale of ₹1,800 to Neha was not posted to her account.', [['Neha', 1800]], [[SUS, 1800]], 'OP', 'Neha Dr 1,800 (Sales A/c was credited through the Sales Book total)', 'Nothing posted to Neha'),
+ E_('l5', 'lata', 'Illus. 1 (v)', 'Discount allowed ₹150 (from the cash book) was not posted to Discount Allowed A/c.', [['Discount Allowed A/c', 150]], [[SUS, 150]], 'OP', 'Discount Allowed Dr 150', 'Nothing posted to Discount Allowed A/c'),
+ E_('l6', 'lata', 'Illus. 1 (vi)', 'Wages paid ₹750 were posted to the credit of Wages A/c.', [['Wages A/c', 1500]], [[SUS, 1500]], 'C', 'Wages Dr 750', 'Wages Cr 750 → wrong side, so double the amount is needed'),
+ E_('l7', 'lata', 'Illus. 1 (vii)', 'Sales A/c was over-credited by ₹400 and Rent A/c over-debited by ₹400.', [['Sales A/c', 400]], [['Rent A/c', 400]], 'K', 'Sales Cr and Rent Dr by the correct amounts', 'Both 400 too much — the two errors cancel in the TB'),
+ E_('k1', 'kishore', 'Illus. 2 (i)', 'Credit purchase from Rohan ₹6,000 was not recorded at all.', [['Purchases A/c', 6000]], [['Rohan', 6000]], 'OC', 'Purchases Dr 6,000 / Rohan Cr 6,000', 'Nothing recorded'),
+ E_('k2', 'kishore', 'Illus. 2 (ii)', 'Credit sale of ₹4,000 to Sunita was entered in the Purchases Book.', [['Sunita', 8000]], [['Purchases A/c', 4000], ['Sales A/c', 4000]], 'C', 'Sunita Dr 4,000 / Sales Cr 4,000', 'Purchases Dr 4,000 / Sunita Cr 4,000 → Sunita needs 8,000 Dr (cancel 4,000 Cr + give 4,000 Dr)'),
+ E_('k3', 'kishore', 'Illus. 2 (iii)', 'Purchase of machinery ₹25,000 was debited to Purchases A/c.', [['Machinery A/c', 25000]], [['Purchases A/c', 25000]], 'P', 'Machinery Dr 25,000 / Cash Cr', 'Purchases Dr 25,000 / Cash Cr — capital expenditure treated as revenue'),
+ E_('k4', 'kishore', 'Illus. 2 (iv)', 'Wages ₹2,000 paid for installation of a new machine were debited to Wages A/c.', [['Machinery A/c', 2000]], [['Wages A/c', 2000]], 'P', 'Machinery Dr 2,000', 'Wages Dr 2,000 — installation cost is capital'),
+ E_('k5', 'kishore', 'Illus. 2 (v)', '₹3,000 received from Vinod was credited to Vimal.', [['Vimal', 3000]], [['Vinod', 3000]], 'C', 'Vinod Cr 3,000', 'Vimal Cr 3,000 — right side, wrong account'),
+ E_('k6', 'kishore', 'Illus. 2 (vi)', 'Credit sale of ₹1,250 to Hari was recorded in the Sales Book as ₹1,520.', [['Sales A/c', 270]], [['Hari', 270]], 'C', 'Hari Dr 1,250 / Sales Cr 1,250', 'Both 1,520 → both over-recorded by 270'),
+ E_('k7', 'kishore', 'Illus. 2 (vii)', 'Cash ₹5,000 withdrawn by the proprietor for personal use was debited to Office Expenses A/c.', [['Drawings A/c', 5000]], [['Office Expenses A/c', 5000]], 'P', 'Drawings Dr 5,000', 'Office Expenses Dr 5,000'),
+ E_('k8', 'kishore', 'Illus. 2 (viii)', 'Repairs to building ₹3,500 were debited to Building A/c.', [['Repairs A/c', 3500]], [['Building A/c', 3500]], 'P', 'Repairs Dr 3,500', 'Building Dr 3,500 — revenue expense treated as capital'),
+ E_('r1', 'raghav', 'Illus. 3 (i)', 'Sales Book overcast by ₹2,000.', [['Sales A/c', 2000]], [[SUS, 2000]], 'C', 'Sales Cr with the correct total', 'Sales Cr 2,000 too much'),
+ E_('r2', 'raghav', 'Illus. 3 (ii)', 'Furniture purchased for ₹8,000 was posted to Purchases A/c.', [['Furniture A/c', 8000]], [['Purchases A/c', 8000]], 'P', 'Furniture Dr 8,000', 'Purchases Dr 8,000'),
+ E_('r3', 'raghav', 'Illus. 3 (iii)', 'Credit sale of ₹4,500 to Mohan was posted to his account as ₹5,400.', [[SUS, 900]], [['Mohan', 900]], 'C', 'Mohan Dr 4,500', 'Mohan Dr 5,400 — 900 too much'),
+ E_('r4', 'raghav', 'Illus. 3 (iv)', 'Return inwards of ₹1,200 from Kiran were not posted to his account.', [[SUS, 1200]], [['Kiran', 1200]], 'OP', 'Kiran Cr 1,200', 'Nothing posted to Kiran'),
+ E_('r5', 'raghav', 'Illus. 3 (v)', 'Salary ₹3,000 was posted to Salary A/c as ₹300.', [['Salary A/c', 2700]], [[SUS, 2700]], 'C', 'Salary Dr 3,000', 'Salary Dr 300 — short by 2,700'),
+ E_('r6', 'raghav', 'Illus. 3 (vi)', 'Discount allowed ₹250 to Rita was credited to Discount Received A/c.', [['Discount Allowed A/c', 250], ['Discount Received A/c', 250]], [[SUS, 500]], 'C', 'Discount Allowed Dr 250', 'Discount Received Cr 250 — wrong account AND wrong side; Rita was correctly credited'),
+ E_('r7', 'raghav', 'Illus. 3 (vii)', 'Goods costing ₹1,500 taken by the proprietor for personal use were not recorded.', [['Drawings A/c', 1500]], [['Purchases A/c', 1500]], 'OC', 'Drawings Dr 1,500 / Purchases Cr 1,500', 'Nothing recorded'),
+ E_('r8', 'raghav', 'Illus. 3 (viii)', '₹600 received from Asha was credited to Usha\'s account.', [['Usha', 600]], [['Asha', 600]], 'C', 'Asha Cr 600', 'Usha Cr 600'),
+ E_('p1', 'pooja', 'Illus. 4 (a)', 'Purchases Return Book was undercast by ₹700.', [[SUS, 700]], [['Purchases Return A/c|Returns Outwards A/c|Purchase Return A/c|Return Outward A/c', 700]], 'C', 'Purchases Return Cr with the full total', 'Purchases Return Cr 700 short'),
+ E_('p2', 'pooja', 'Illus. 4 (b)', 'Sale of old machinery at its book value ₹12,000 was credited to Sales A/c.', [['Sales A/c', 12000]], [['Machinery A/c', 12000]], 'P', 'Machinery Cr 12,000', 'Sales Cr 12,000 — asset sale treated as revenue'),
+ E_('p3', 'pooja', 'Illus. 4 (c)', 'Rent ₹4,000 paid to the landlord Mr. Gupta was debited to his personal account.', [['Rent A/c', 4000]], [['Mr. Gupta|Gupta|Landlord|Mr Gupta (Landlord)', 4000]], 'P', 'Rent Dr 4,000', 'Mr. Gupta Dr 4,000 — expense treated as a personal account'),
+ E_('p4', 'pooja', 'Illus. 4 (d)', 'A credit purchase of ₹3,600 from Gopal was entered in the Sales Book.', [['Purchases A/c', 3600], ['Sales A/c', 3600]], [['Gopal', 7200]], 'C', 'Purchases Dr 3,600 / Gopal Cr 3,600', 'Gopal Dr 3,600 / Sales Cr 3,600 → Gopal needs 7,200 Cr'),
+ E_('p5', 'pooja', 'Illus. 4 (e)', 'The total of Wages A/c ₹18,600 was carried forward as ₹16,800.', [['Wages A/c', 1800]], [[SUS, 1800]], 'C', 'Wages Dr total 18,600', 'Carried forward 1,800 short'),
+ E_('p6', 'pooja', 'Illus. 4 (f)', 'Cash paid to Nisha ₹2,500 was debited twice to her account.', [[SUS, 2500]], [['Nisha', 2500]], 'C', 'Nisha Dr 2,500 once', 'Nisha Dr 5,000 — 2,500 extra'),
+ E_('p7', 'pooja', 'Illus. 4 (g)', 'A bill receivable of ₹5,000 from Varun was posted to the debit of his account.', [[SUS, 10000]], [['Varun', 10000]], 'C', 'Varun Cr 5,000', 'Varun Dr 5,000 — wrong side → 10,000'),
+ E_('n1', 'neel', 'Illus. 5 (i)', 'Sales Book undercast by ₹1,500 (error of last year).', [[SUS, 1500]], [['Sales A/c', 1500]], 'C', 'Sales Cr 1,500 more', 'Sales short by 1,500 — last year\'s Sales A/c is closed, so P&L Adjustment A/c takes its place'),
+ E_('n2', 'neel', 'Illus. 5 (ii)', 'Repairs ₹5,000 were debited to Building A/c (last year).', [['Repairs A/c', 5000]], [['Building A/c', 5000]], 'P', 'Repairs Dr 5,000', 'Building Dr 5,000'),
+ E_('n3', 'neel', 'Illus. 5 (iii)', 'Credit purchase of ₹2,000 from Ravi was not recorded (last year).', [['Purchases A/c', 2000]], [['Ravi', 2000]], 'OC', 'Purchases Dr / Ravi Cr', 'Nothing recorded'),
+ E_('n4', 'neel', 'Illus. 5 (iv)', 'Commission received ₹900 was posted to the debit of Commission Paid A/c (last year).', [[SUS, 1800]], [['Commission Paid A/c|Commission A/c', 900], ['Commission Received A/c', 900]], 'C', 'Commission Received Cr 900', 'Commission Paid Dr 900 — wrong account and wrong side → 1,800 credit needed'),
+ E_('s1', 'sneha', 'Case (1)', 'A sale of ₹4,800 to Kunal was posted to his account as ₹8,400.', [[SUS, 3600]], [['Kunal', 3600]], 'C', 'Kunal Dr 4,800', 'Kunal Dr 8,400 — 3,600 too much'),
+ E_('s2', 'sneha', 'Case (2)', 'The Returns Outwards Book was undercast by ₹900.', [[SUS, 900]], [['Returns Outwards A/c|Purchases Return A/c|Purchase Return A/c|Return Outward A/c', 900]], 'C', 'Returns Outwards Cr with the full total', 'Short by 900'),
+ E_('q1', 'misc', 'MCQ', '₹500 received from Ram was credited to Shyam.', [['Shyam', 500]], [['Ram', 500]], 'C', 'Ram Cr 500', 'Shyam Cr 500'),
+ E_('q2', 'misc', 'MCQ', 'Sales Book overcast by ₹1,000 (found after the trial balance).', [['Sales A/c', 1000]], [[SUS, 1000]], 'C', 'Sales Cr correct total', 'Sales Cr 1,000 too much'),
+ E_('q3', 'misc', 'MCQ', 'Credit purchase of ₹3,000 from X was posted to the debit of X\'s account.', [[SUS, 6000]], [['X', 6000]], 'C', 'X Cr 3,000', 'X Dr 3,000 — wrong side → 6,000'),
+ E_('q4', 'misc', 'Self-test', 'Purchases Book undercast by ₹600 (after the trial balance).', [['Purchases A/c', 600]], [[SUS, 600]], 'C', 'Purchases Dr full total', 'Purchases Dr 600 short'),
+ E_('q5', 'misc', 'Self-test', 'Goods ₹2,000 taken by the proprietor for personal use were not recorded.', [['Drawings A/c', 2000]], [['Purchases A/c', 2000]], 'OC', 'Drawings Dr / Purchases Cr', 'Nothing recorded'),
+ E_('q6', 'misc', '17.5', 'Salary ₹3,000 was posted to Salary A/c as ₹300 (after the trial balance).', [['Salary A/c', 2700]], [[SUS, 2700]], 'C', 'Salary Dr 3,000', 'Salary Dr 300'),
+ E_('q7', 'misc', '17.5', 'A bill receivable of ₹5,000 received from Varun was posted to the debit of his account (after the TB).', [[SUS, 10000]], [['Varun', 10000]], 'C', 'Varun Cr 5,000', 'Varun Dr 5,000'),
+];
+const BYID = Object.fromEntries(ERRS.map(e => [e.id, e]));
+const SETS = {lata:{t:'Lata Stores (Illus. 1, before TB)', stage:'before'}, kishore:{t:'Kishore & Sons (Illus. 2, two-sided)', stage:'after'}, raghav:{t:'Raghav Traders (Illus. 3)', stage:'after', diff:null, profit:62500}, pooja:{t:'Pooja Enterprises (Illus. 4)', stage:'after', diff:-11400, profit:85000}, sneha:{t:'Riya Traders / Sneha (case)', stage:'after', diff:-2700}, neel:{t:'Neel (Illus. 5, next year)', stage:'next', diff:-3300}, misc:{t:'MCQs & self-tests', stage:'after'}};
+const ofSet = s => ERRS.filter(e => e.set === s);
+/* stage transforms */
+function nextYear(e){ let net = 0; const dr = [], cr = []; e.dr.forEach(l => { if (isNom(l[0])) net += l[1]; else dr.push(l); }); e.cr.forEach(l => { if (isNom(l[0])) net -= l[1]; else cr.push(l); }); if (net > 0) dr.push([PLA, net]); else if (net < 0) cr.push([PLA, -net]); return {dr, cr}; }
+const entryFor = (e, stage) => stage === 'next' ? nextYear(e) : {dr:e.dr, cr:e.cr};
+const profitEffect = e => e.cr.filter(l => isNom(l[0])).reduce((s, l) => s + l[1], 0) - e.dr.filter(l => isNom(l[0])).reduce((s, l) => s + l[1], 0);
+const susLine = e => { const d = e.dr.find(l => firstName(l[0]) === SUS), c = e.cr.find(l => firstName(l[0]) === SUS); return d ? {side:'DR', amt:d[1]} : c ? {side:'CR', amt:c[1]} : null; };
+const noteFor = e => { const l = e.sided === 1 ? [...e.dr.map(x => [x, 'Dr']), ...e.cr.map(x => [x, 'Cr'])].filter(([x]) => firstName(x[0]) !== SUS) : []; return l.map(([x, s]) => ({acc:nameOf(x[0]), side:s, amt:x[1]})); };
+const noteText = e => noteFor(e).map(n => `${n.acc}: ${n.side === 'Dr' ? 'To' : 'By'} rectification (${n.side} ${fmt(n.amt, 0)})`).join('; ');
+const acName = a => /suspense|adjustment/i.test(nameOf(a)) ? nameOf(a) + ' A/c' : withAc(a);
+const jrow = (e, stage, label) => { const en = entryFor(e, stage); return {date:label || e.src.replace(/^.*\(|\)$/g, '') || '', dr:en.dr.map(l => [withAc(l[0]), l[1]]), cr:en.cr.map(l => [withAc(l[0]), l[1]]), nar:`${e.txt.replace(/\.$/, '')}, now rectified`}; };
+function suspenseAcc(set, o = {}){ const S = SETS[set], L = [], R = []; let dr = 0, cr = 0;
+  ofSet(set).forEach(e => { const s = susLine(e); if (!s) return; const other = [...e.dr, ...e.cr].filter(l => firstName(l[0]) !== SUS).map(l => `${withAc(l[0])} (${e.src.replace(/^.*\(|\)$/g, '')})`).join(' & '); if (s.side === 'DR'){ L.push([`To ${other}`, s.amt, S.stage === 'next' ? '10.04.2027' : '']); dr += s.amt; } else { R.push([`By ${other}`, s.amt, S.stage === 'next' ? '10.04.2027' : '']); cr += s.amt; } });
+  const diff = S.diff === null ? cr - dr : S.diff, lbl = S.stage === 'next' ? 'Balance b/d' : 'Difference in Trial Balance';   // diff > 0 → Dr balance
+  if (diff > 0) L.unshift([`To ${lbl}`, diff, S.stage === 'next' ? '01.04.2027' : '31.03.2027']); else if (diff < 0) R.unshift([`By ${lbl}`, -diff, S.stage === 'next' ? '01.04.2027' : '31.03.2027']);
+  const rem = (dr + Math.max(diff, 0)) - (cr + Math.max(-diff, 0));
+  return {html:tacc('Suspense Account', L, R, {bal:rem !== 0, cd:'31.03.2027', bd:'01.04.2027'}), diff, rem, dr, cr}; }
+function profitStmt(set){ const S = SETS[set], rows = [['', 'Net profit as per books (before rectification)', fmt(S.profit, 0), '']]; let inc = S.profit, dec = 0;
+  ofSet(set).forEach(e => { const p = profitEffect(e); if (!p) return; const nom = [...e.dr.map(l => [l, 'Dr']), ...e.cr.map(l => [l, 'Cr'])].filter(([l]) => isNom(l[0])).map(([l, s]) => `${nameOf(l[0])} ${s === 'Dr' ? '↑ expense / ↓ income' : '↓ expense / ↑ income'} ${fmt(l[1], 0)}`).join('; '); rows.push([e.src.replace(/^.*\(|\)$/g, ''), nom, p > 0 ? fmt(p, 0) : '', p < 0 ? fmt(-p, 0) : '']); if (p > 0) inc += p; else dec -= p; });
+  rows.push(['', '<b>Totals</b>', `<b>${fmt(inc, 0)}</b>`, `<b>${fmt(dec, 0)}</b>`]); rows.push(['', `<b>Correct net profit = ${fmt(inc, 0)} − ${fmt(dec, 0)}</b>`, `<b>${fmt(inc - dec, 0)}</b>`, '']);
+  return {html:table(['Error', 'Effect of rectification', 'Increase (₹)', 'Decrease (₹)'], rows, {txt:true}), profit:inc - dec}; }
+
+/* ---------- start ---------- */
+RL.start = () => `
+ <section class="panel"><div class="eyebrow">Chapter 17 · Unit 2 Accounting Process (44 marks)</div>
+  <h2>Rectification of Errors: "should be — was — so do"</h2>
+  <p class="big-idea"><b>The big idea:</b> never erase. Write what the entry <b>should</b> have been, what <b>was</b> done, and pass the entry that cancels the wrong effect and gives the missing one. If the error touched two accounts (two-sided), the rectifying entry is between those accounts and the trial balance never noticed. If it touched one side only (one-sided), the trial balance disagreed: before the TB, correct the account with a note; after the TB, the missing side is <b>Suspense A/c</b>. Found next year? Last year's nominal accounts are closed, so <b>Profit &amp; Loss Adjustment A/c</b> stands in for them.</p>
+  <div class="map">
+   <button class="mapcard" data-go="types"><span class="q">Classify</span><span class="t">Type of error (omission / commission / principle / compensating) and "does it upset the TB?" — ${ERRS.length} real errors.</span><span class="go">Open →</span></button>
+   <button class="mapcard" data-go="fix"><span class="q">Rectification trainer</span><span class="t">Write the entry (or the note) at any stage: before TB, after TB, next year. 3-step reveal.</span><span class="go">Open →</span></button>
+   <button class="mapcard" data-go="suspense"><span class="q">Suspense A/c builder</span><span class="t">Decide which errors pass through Suspense and on which side; find the difference or see whether it closes.</span><span class="go">Open →</span></button>
+   <button class="mapcard" data-go="profit"><span class="q">Effect on profit</span><span class="t">Increase / decrease / no effect for each entry; corrected net profit statement.</span><span class="go">Open →</span></button>
+   <button class="mapcard" data-go="ex"><span class="q">Worked examples</span><span class="t">${EXN} questions plus random error, suspense and profit generators.</span><span class="go">Open →</span></button>
+  </div></section>
+ <section class="panel"><h3>Memory hooks</h3><ul class="clean"><li><b>O-C-P-C</b>: Omission (complete / partial) · Commission · Principle · Compensating. Only partial omission and most commission errors upset the TB.</li><li><b>Wrong side → double.</b> Posted ₹5,000 on the wrong side? The correction is ₹10,000.</li><li><b>Wrong book → double for the person.</b> A credit sale in the Purchases Book: the customer needs 2× on the debit side; reverse Purchases, record Sales.</li><li><b>Profit:</b> nominal debited → profit down; nominal credited → profit up; only personal / real / Suspense / Drawings → no effect.</li><li><b>Suspense difference</b> = balancing figure of the Suspense A/c; the TB difference sits on the <i>shorter</i> side.</li></ul></section>`;
+
+/* ---------- classify drills ---------- */
+const TOPTS = ['Complete omission', 'Partial omission', 'Commission', 'Principle', 'Compensating'];
+const TITEMS = ERRS.filter(e => !/last year|after the/.test(e.txt)).map(e => [e.txt, ['OC', 'OP', 'C', 'P', 'K'].indexOf(e.type), {OC:'Not recorded anywhere — complete omission (TB still agrees).', OP:'Recorded in the book of original entry but posting to one account was missed — partial omission (one-sided, TB disagrees).', C:'Wrong amount, wrong side, wrong account, casting or carry-forward slip — error of commission.', P:'Capital vs revenue mixed up — error of principle (TB agrees).', K:'Two errors cancel each other — compensating (TB agrees).'}[e.type]]);
+const SOPTS = ['One-sided — TB disagrees (Suspense after TB)', 'Two-sided — TB agrees (journal between the accounts)'];
+const SITEMS = ERRS.filter(e => e.set !== 'neel').map(e => [e.txt, e.sided === 1 ? 0 : 1, e.sided === 1 ? `Only one account is wrong: ${noteFor(e).map(n => `${n.acc} needs ${n.side} ${fmt(n.amt, 0)}`).join('; ')}.` : `Debits still equal credits: ${entryText(e.dr, e.cr)}.`]);
+RL.types = () => `<section class="panel"><h2>Which type of error? (${TITEMS.length})</h2><div id="tD"></div></section><section class="panel"><h2>Does it upset the trial balance? (${SITEMS.length})</h2><p class="lede">Ask: how many accounts are wrong? One account wrong (or one side only) → the TB disagrees. Two accounts wrong by equal debit and credit → the TB still agrees.</p><div id="sD"></div></section>`;
+AL.types = () => { mkDrill('tD', TITEMS, TOPTS); mkDrill('sD', SITEMS, SOPTS); };
+
+/* ---------- rectification trainer ---------- */
+let FX = {stage:'after', order:shuffle(ERRS.map(e => e.id)), i:0, right:0, done:0};
+RL.fix = () => `
+ <section class="panel"><h2>Rectification trainer</h2>
+  <p class="big-idea"><b>Three steps every time:</b> ① what should have been done, ② what was done, ③ cancel the wrong and give the missing. One-sided error: before the TB write a note in the account; after the TB use Suspense A/c. Next year: nominal accounts → Profit &amp; Loss Adjustment A/c.</p>
+  <div class="actions"><span class="lbl">Stage:</span><div class="seg">${[['before', 'Before TB'], ['after', 'After TB (Suspense)'], ['next', 'Next year (P&L Adj.)']].map(([k, v]) => `<button class="btn small ${FX.stage === k ? 'sel' : ''}" data-st="${k}">${v}</button>`).join('')}</div></div>
+  <div id="fxQ" style="margin-top:10px"></div></section>`;
+AL.fix = () => { $$('[data-st]').forEach(b => b.onclick = () => { FX.stage = b.dataset.st; go('fix'); });
+  const draw = () => { if (FX.i >= FX.order.length){ $('#fxQ').innerHTML = `<div class="big-idea"><b>Done: ${FX.right}/${FX.done}.</b></div><div class="actions" style="margin-top:8px"><button class="btn primary" id="fxAgain">Again (reshuffled)</button></div>`; $('#fxAgain').onclick = () => { FX = Object.assign(FX, {order:shuffle(ERRS.map(e => e.id)), i:0, right:0, done:0}); draw(); }; return; }
+    const e = BYID[FX.order[FX.i]], stage = FX.stage, noteMode = stage === 'before' && e.sided === 1, en = entryFor(e, stage), E = entryLines(en.dr, en.cr), notes = noteFor(e);
+    $('#fxQ').innerHTML = `<div class="actions"><span class="badge">${FX.i + 1} / ${FX.order.length}</span><span class="badge ok">Correct: ${FX.right} / ${FX.done}</span><span class="badge ghost">${e.src}</span></div><p style="font-size:17px;margin:8px 0"><b>${e.txt}</b></p>
+      ${noteMode ? `<p class="lede">Before the TB a one-sided error is corrected inside the account: which account, which side, how much?</p><div class="grid4"><label>Account<input id="fxAcc" placeholder="e.g. Sales A/c"></label><label>Side<select id="fxSide"><option value="">—</option><option value="Dr">Debit (To …)</option><option value="Cr">Credit (By …)</option></select></label><label>Amount ₹<input id="fxAmt" type="number"></label></div>` : `<label>Rectifying entry (one line per account: "Machinery A/c Dr 25000; To Purchases A/c 25000")<textarea id="fxEnt" rows="3" style="width:100%;box-sizing:border-box" placeholder="… Dr …; To … …"></textarea></label>`}
+      <div class="actions" style="margin-top:8px"><button class="btn primary" id="fxChk">Check</button><button class="btn small" id="fxRev">Reveal step by step</button><button class="btn small" id="fxSkip">Skip</button></div><div id="fxFb"></div>`;
+    const noteTxt = notes.map(n => 'write in <b>' + n.acc + '</b> on the <b>' + (n.side === 'Dr' ? 'debit' : 'credit') + '</b> side ₹' + fmt(n.amt, 0) + ' — "' + (n.side === 'Dr' ? 'To' : 'By') + ' rectification of error" (no journal entry, no Suspense)').join('; ');
+    const stageTxt = stage === 'next' ? ' (next year — nominal accounts replaced by P&L Adjustment A/c)' : '';
+    const reveal = (full) => { const steps = [`<b>① Should be:</b> ${e.should}`, `<b>② Was done:</b> ${e.was}`, `<b>③ Rectify${stageTxt}:</b> ${noteMode ? noteTxt : entryText(en.dr, en.cr)}`, noteMode ? '' : jt([jrow(e, stage, '')], 'Rectifying entry')];
+      $('#fxFb').innerHTML = `<div class="tip" style="margin-top:8px">${steps.filter(Boolean).slice(0, full ? 9 : ($('#fxFb').dataset.n = (+$('#fxFb').dataset.n || 0) + 1)).join('<br>')}</div>${full || +$('#fxFb').dataset.n >= steps.filter(Boolean).length ? `<div class="actions" style="margin-top:8px"><button class="btn primary" id="fxNext">Next</button></div>` : ''}`; const nx = $('#fxNext'); if (nx) nx.onclick = () => { FX.i++; draw(); }; };
+    $('#fxChk').onclick = () => { if ($('#fxFb').dataset.done) return; let ok;
+      if (noteMode){ const acc = canon($('#fxAcc').value), side = $('#fxSide').value, amt = +$('#fxAmt').value; ok = notes.some(n => accAlts(n.acc).includes(acc) && n.side === side && Math.abs(amt - n.amt) <= 0.5) && notes.length === 1; }
+      else { const v = $('#fxEnt').value; if (!v.trim()) return; ok = chkEntry(E)(v) === 'ok'; }
+      FX.done++; if (ok) FX.right++; $('#fxFb').dataset.done = 1; reveal(true); $('#fxFb').insertAdjacentHTML('afterbegin', `<div class="${ok ? 'tip' : 'trap'}" style="margin-top:8px"><b>${ok ? '✓ Correct.' : '✗ Not quite — compare with the answer below.'}</b></div>`); };
+    $('#fxRev').onclick = () => { if (!$('#fxFb').dataset.done){ FX.done++; $('#fxFb').dataset.done = 1; } reveal(false); };
+    $('#fxSkip').onclick = () => { FX.i++; draw(); }; };
+  draw(); };
+
+/* ---------- suspense builder ---------- */
+let SK = 'raghav';
+RL.suspense = () => { const S = SETS[SK]; return `
+ <section class="panel"><h2>Suspense Account builder</h2>
+  <p class="big-idea">Only <b>one-sided</b> errors pass through Suspense A/c. Debit Suspense when the other account is credited; credit Suspense when the other account is debited. If the difference is unknown, it is the <b>balancing figure</b> ("To/By Difference in Trial Balance"). If it is given, the account should close — if it does not, errors remain.</p>
+  <div class="actions"><span class="lbl">Set:</span>${['raghav', 'pooja', 'sneha', 'neel'].map(k => `<button class="btn small ${SK === k ? 'sel' : ''}" data-sk="${k}">${SETS[k].t.split(' (')[0]}</button>`).join('')}</div>
+  <p class="lede" style="margin-top:6px"><b>${S.t}.</b> ${S.diff === null ? 'The difference was put to Suspense A/c (amount not given — find it).' : S.stage === 'next' ? `Suspense A/c brought forward ${INR(Math.abs(S.diff))} ${S.diff < 0 ? 'Cr' : 'Dr'}; errors of last year found on 10 April 2027.` : `Difference ${INR(Math.abs(S.diff))} ${S.diff < 0 ? 'credited to' : 'debited to'} Suspense A/c (${S.diff < 0 ? 'excess debit in TB' : 'excess credit in TB'}).`}</p>
+  ${table(['#', 'Error', 'Suspense A/c?', 'Amount ₹'], ofSet(SK).map((e, i) => [e.src.replace(/^.*\(|\)$/g, ''), e.txt, `<select class="wide-sel sb-side" data-id="${e.id}"><option value="">choose…</option><option value="DR">Suspense Dr (To …)</option><option value="CR">Suspense Cr (By …)</option><option value="NO">No suspense — two-sided</option></select>`, `<input class="sb-amt" data-id="${e.id}" type="number" style="width:100px">`]), {txt:true}).replace('<table', '<table style="min-width:640px"')}
+  <div class="actions" style="margin-top:8px"><button class="btn primary" id="sbGo">Build the Suspense A/c</button><button class="btn small" id="sbFill">Fill the correct answers</button></div><div id="sbOut" style="margin-top:10px"></div></section>`; };
+AL.suspense = () => { $$('[data-sk]').forEach(b => b.onclick = () => { SK = b.dataset.sk; go('suspense'); });
+  const S = SETS[SK]; $('#sbFill').onclick = () => ofSet(SK).forEach(e => { const s = susLine(e); $(`.sb-side[data-id="${e.id}"]`).value = s ? s.side : 'NO'; $(`.sb-amt[data-id="${e.id}"]`).value = s ? s.amt : ''; });
+  $('#sbGo').onclick = () => { let right = 0, n = 0; const fb = ofSet(SK).map(e => { const s = susLine(e), side = $(`.sb-side[data-id="${e.id}"]`).value, amt = +$(`.sb-amt[data-id="${e.id}"]`).value; n++; const ok = s ? (side === s.side && Math.abs(amt - s.amt) <= 0.5) : side === 'NO'; if (ok) right++; return `<li>${e.src.replace(/^.*\(|\)$/g, '')}: ${ok ? '✓' : `✗ → ${s ? `Suspense <b>${s.side === 'DR' ? 'Dr' : 'Cr'} ${fmt(s.amt, 0)}</b> (${entryText(e.dr, e.cr)})` : 'two-sided, no Suspense: ' + entryText(e.dr, e.cr)}`}</li>`; });
+    const A = suspenseAcc(SK); $('#sbOut').innerHTML = `<div class="${right === n ? 'tip' : 'trap'}"><b>${right}/${n} right.</b><ul class="clean">${fb.join('')}</ul></div>${A.html}<p class="tip" style="margin-top:8px">${S.diff === null ? `Credit side ${fmt(A.cr, 0)}, debit side without the difference ${fmt(A.dr, 0)} → <b>difference ${INR(Math.abs(A.diff))} ${A.diff > 0 ? 'Dr' : 'Cr'}</b> (the TB's ${A.diff > 0 ? 'credit' : 'debit'} total was higher).` : A.rem === 0 ? `<b>Suspense A/c closes</b> — all one-sided errors have been found.` : `<b>Does not close</b>: ${INR(Math.abs(A.rem))} ${A.rem > 0 ? 'Dr' : 'Cr'} balance remains → more one-sided errors are still to be located (carried to the Balance Sheet ${A.rem > 0 ? 'assets' : 'liabilities'} side if not found).`}</p>${S.stage === 'next' ? `<p class="lede">Next-year entries: ${jt(ofSet(SK).map(e => jrow(e, 'next', '10.04.2027')).concat([{date:'10.04.2027', dr:[['Capital A/c', 3700]], cr:[['Profit & Loss Adjustment A/c', 3700]], nar:'net debit balance of P&L Adjustment A/c (last year\'s profit overstated) transferred to Capital'}]), 'Journal of Neel (2027-28)')}${tacc('Profit & Loss Adjustment Account', [['To Building A/c', 5000, '10.04.2027'], ['To Ravi', 2000, '10.04.2027']], [['By Suspense A/c (i)', 1500, '10.04.2027'], ['By Suspense A/c (iv)', 1800, '10.04.2027'], ['By Capital A/c (net loss)', 3700, '10.04.2027']])}</p>` : ''}`; }; };
+
+/* ---------- effect on profit ---------- */
+let PK = 'raghav';
+RL.profit = () => { const S = SETS[PK]; return `
+ <section class="panel"><h2>Effect of rectification on profit</h2>
+  <p class="big-idea">Look only at the <b>nominal</b> accounts in the rectifying entry. Nominal account debited → profit <b>decreases</b>; nominal account credited → profit <b>increases</b>; both nominal, same amount → nil; only personal / real / Suspense / Drawings → <b>no effect</b>.</p>
+  <div class="actions"><span class="lbl">Set:</span>${['raghav', 'pooja'].map(k => `<button class="btn small ${PK === k ? 'sel' : ''}" data-pk="${k}">${SETS[k].t.split(' (')[0]}</button>`).join('')}<span class="badge ghost">Net profit before rectification ${INR(S.profit)}</span></div>
+  ${table(['#', 'Rectifying entry', 'Effect', 'Amount ₹'], ofSet(PK).map(e => [e.src.replace(/^.*\(|\)$/g, ''), entryText(e.dr, e.cr), `<select class="wide-sel pf-eff" data-id="${e.id}"><option value="">choose…</option><option value="+">Increase</option><option value="-">Decrease</option><option value="0">No effect</option></select>`, `<input class="pf-amt" data-id="${e.id}" type="number" style="width:100px">`]), {txt:true}).replace('<table', '<table style="min-width:640px"')}
+  <div class="actions" style="margin-top:8px"><button class="btn primary" id="pfGo">Check &amp; show the statement</button></div><div id="pfOut" style="margin-top:10px"></div></section>`; };
+AL.profit = () => { $$('[data-pk]').forEach(b => b.onclick = () => { PK = b.dataset.pk; go('profit'); });
+  $('#pfGo').onclick = () => { let right = 0, n = 0; const fb = ofSet(PK).map(e => { const p = profitEffect(e), eff = $(`.pf-eff[data-id="${e.id}"]`).value, amt = +$(`.pf-amt[data-id="${e.id}"]`).value; n++; const ok = p === 0 ? eff === '0' : (eff === (p > 0 ? '+' : '-') && Math.abs(amt - Math.abs(p)) <= 0.5); if (ok) right++; return `<li>${e.src.replace(/^.*\(|\)$/g, '')}: ${ok ? '✓' : `✗ → ${p === 0 ? 'no effect (no nominal account)' : `${p > 0 ? 'increase' : 'decrease'} ${fmt(Math.abs(p), 0)}`}`}</li>`; });
+    const P = profitStmt(PK); $('#pfOut').innerHTML = `<div class="${right === n ? 'tip' : 'trap'}"><b>${right}/${n} right.</b><ul class="clean">${fb.join('')}</ul></div>${P.html}<p class="tip" style="margin-top:8px"><b>Correct net profit ${INR(P.profit)}.</b></p>`; }; };
+
+/* ---------- examples ---------- */
+const T = {
+  custom(o){ return o; },
+  entry({id, stage}){ const e = BYID[id], en = entryFor(e, stage || 'after'), E = entryLines(en.dr, en.cr), nx = stage === 'next';
+    return {given:[e.txt, nx ? 'Found in the next year (after final accounts)' : 'Found after the trial balance'], find:'Rectifying journal entry', ph:'… A/c Dr …; To … …', ans:NaN, check:chkEntry(E), ansText:entryText(en.dr, en.cr), steps:[`① Should be: ${e.should}`, `② Was done: ${e.was}`, `③ Rectify: ${entryText(e.dr, e.cr)}${nx ? ' → next year, nominal accounts become Profit & Loss Adjustment A/c: ' + entryText(en.dr, en.cr) : ''}`, jt([jrow(e, stage || 'after', '')], 'Rectifying entry'), `Profit effect: ${profitEffect(e) === 0 ? 'none' : (profitEffect(e) > 0 ? '+' : '−') + fmt(Math.abs(profitEffect(e)), 0)}`, `Answer: <b>${entryText(en.dr, en.cr)}</b>`]}; },
+};
+const TOPICS = {two:'Two-sided entries', one:'One-sided (Suspense)', next:'Next year (P&L Adj.)', sus:'Suspense & profit figures'};
+const X = (id, topic, src, q, tpl, p) => ({id, topic, src, q, tpl, p});
+const N = (id, topic, src, q, ans, steps, given, find) => X(id, topic, src, q, T.custom, {given, find, unit:'₹', ans, ansText:INR(ans), check:chkMoney(ans), steps:[...steps, `Answer: <b>${INR(ans)}</b>`]});
+const EN = (e, stage) => X('e' + e.id + (stage === 'next' ? 'n' : ''), stage === 'next' ? 'next' : e.sided === 1 ? 'one' : 'two', e.src, `${e.txt} Pass the rectifying entry${stage === 'next' ? ' in the next year' : e.sided === 1 ? ' (after the trial balance)' : ''}.`, T.entry, {id:e.id, stage});
+const EX = [
+ ...['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8', 'r2', 'r7', 'r8', 'p2', 'p3', 'p4', 'q1', 'q5'].map(id => EN(BYID[id], 'after')),
+ ...['r1', 'r3', 'r4', 'r5', 'r6', 'p1', 'p5', 'p6', 'p7', 's1', 's2', 'q2', 'q3', 'q4', 'l6'].map(id => EN(BYID[id], 'after')),
+ ...['n1', 'n2', 'n3', 'n4'].map(id => EN(BYID[id], 'next')),
+ N('d1', 'sus', 'Illus. 3', 'Raghav Traders: Suspense A/c credits — Sales 2,000, Salary 2,700, Discount Allowed 250, Discount Received 250; debits — Mohan 900, Kiran 1,200. Difference in the trial balance (amount)?', 3100, ['Cr side = 2,000 + 2,700 + 250 + 250 = 5,200', 'Dr side without the difference = 900 + 1,200 = 2,100', 'Difference = 5,200 − 2,100 = 3,100 (Dr balance of Suspense; the TB\'s credit total was higher)'], ['Cr 5,200', 'Dr 2,100'], 'Difference in TB'),
+ N('d2', 'sus', 'Illus. 3', 'Raghav Traders: net profit before rectification ₹62,500. Correct net profit?', 66800, ['Increase: Purchases Cr 8,000 (furniture) + Purchases Cr 1,500 (drawings) = 9,500', 'Decrease: Sales Dr 2,000 + Salary Dr 2,700 + discounts 500 = 5,200', '62,500 + 9,500 − 5,200 = 66,800; Mohan, Kiran, Usha/Asha entries have no effect'], ['Profit 62,500'], 'Correct net profit'),
+ N('d3', 'sus', 'Illus. 4', 'Pooja Enterprises: Suspense A/c had ₹11,400 credit. After rectification, total of each side of the Suspense A/c?', 13200, ['Dr: Purchases Return 700 + Nisha 2,500 + Varun 10,000 = 13,200', 'Cr: difference 11,400 + Wages 1,800 = 13,200 → closes'], ['Cr 11,400 given'], 'Total of Suspense A/c'),
+ N('d4', 'sus', 'Illus. 4', 'Pooja Enterprises: net profit before rectification ₹85,000. Correct net profit?', 60700, ['Increase: Purchases Return Cr 700', 'Decrease: Sales Dr 12,000 + Rent Dr 4,000 + (Purchases Dr 3,600 + Sales Dr 3,600) + Wages Dr 1,800 = 25,000', '85,000 + 700 − 25,000 = 60,700'], ['Profit 85,000'], 'Correct net profit'),
+ N('d5', 'sus', 'Illus. 5', 'Neel: next-year entries — P&L Adjustment A/c Dr 5,000 (repairs) and 2,000 (Ravi); Cr 1,500 (sales) and 1,800 (commission). Amount transferred to Capital A/c?', 3700, ['Dr 7,000 − Cr 3,300 = 3,700 net debit (last year\'s profit was overstated)', 'Capital A/c Dr 3,700 To P&L Adjustment A/c 3,700'], ['Dr 7,000', 'Cr 3,300'], 'Transfer to Capital'),
+ N('d6', 'sus', 'Illus. 5', 'Neel: Suspense A/c entries in the next year: Dr 1,500 and Dr 1,800. Opening balance b/d of Suspense A/c (amount)?', 3300, ['The account must close: 1,500 + 1,800 = 3,300 on the debit side', 'So the balance b/d was 3,300 Cr'], ['Dr 3,300 total'], 'Suspense b/d'),
+ N('d7', 'sus', 'Case', 'Sneha: Suspense A/c Cr 2,700; rectifications Suspense Dr 3,600 (Kunal) and 900 (Returns Outwards). Balance still left in Suspense A/c?', 1800, ['Dr 4,500 − Cr 2,700 = 1,800 Dr balance', 'The account does not close → more one-sided errors remain'], ['Cr 2,700', 'Dr 4,500'], 'Remaining balance'),
+ N('d8', 'sus', 'Case', 'Sneha: effect of the two rectifications on profit (+ increase)?', 900, ['Kunal entry: personal account only → no effect', 'Returns Outwards credited 900 → purchases cost falls → profit +900'], ['Two entries'], 'Change in profit'),
+ N('d9', 'sus', '17.4', 'The trial balance is out by ₹1,800. If the cause is a single amount posted to the wrong side, what amount should you look for?', 900, ['An amount x on the wrong side creates a difference of 2x', '1,800 ÷ 2 = 900'], ['Difference 1,800'], 'Amount to look for'),
+ N('d10', 'sus', '17.4', 'Sale to Mohan ₹4,500 posted as ₹5,400. By how much does the TB differ, and what tells you it may be a transposition? (enter the difference)', 900, ['5,400 − 4,500 = 900', '900 is divisible by 9 → typical of digits transposed'], ['4,500 vs 5,400'], 'Difference'),
+ N('d11', 'sus', 'Illus. 1', 'Wages paid ₹750 were posted to the credit of Wages A/c. Amount to be written on the debit side of Wages A/c to rectify (before the TB)?', 1500, ['Cancel the wrong credit 750 and give the missing debit 750', '= 1,500 on the debit side: "To Cash A/c (wrong posting rectified)"'], ['Wrong side 750'], 'Amount'),
+ X('d12', 'sus', 'Illus. 1', 'Before the TB: ₹2,300 received from Arun posted to his account as ₹3,200. Which side of Arun\'s account gets the correction?', T.custom, {given:['Over-credited by 900'], find:'Side', ph:'debit / credit', ans:NaN, check:chkWords(['debit', 'dr'], ['credit', 'cr']), ansText:'Debit side, ₹900', steps:['Arun was credited 3,200 instead of 2,300 → over-credited 900', 'Write ₹900 on the debit side: "To excess credit rectified"', 'Answer: <b>Debit side, ₹900</b>']}),
+ X('d13', 'sus', 'MCQ', 'If the debit total of the trial balance exceeds the credit total, what balance does the Suspense A/c show?', T.custom, {given:['Dr total > Cr total'], find:'Balance', ph:'debit / credit', ans:NaN, check:chkWords(['credit', 'cr'], ['debit', 'dr']), ansText:'Credit balance', steps:['The difference is put on the shorter (credit) side of the TB', 'So Suspense A/c has a credit balance: "By Difference in Trial Balance"', 'Answer: <b>Credit balance</b>']}),
+];
+const EXN = EX.length;
+
+/* ---------- generators ---------- */
+const PEOPLE = ['Rohan', 'Sunita', 'Vinod', 'Vimal', 'Hari', 'Mohan', 'Kiran', 'Asha', 'Usha', 'Gopal', 'Nisha', 'Varun', 'Kunal', 'Ravi', 'Neha', 'Arun'];
+const EXP = ['Wages A/c', 'Salary A/c', 'Rent A/c', 'Repairs A/c', 'Printing A/c|Printing and Stationery A/c', 'Advertisement A/c'];
+const ASSETS = ['Machinery A/c', 'Furniture A/c', 'Computer A/c|Computers A/c', 'Building A/c'];
+const R5 = (a, b, s = 100) => rnd(a / s, b / s) * s;
+function randErr(){ const k = rnd(1, 9), a = R5(500, 20000); const p1 = pick(PEOPLE); let p2 = pick(PEOPLE); while (p2 === p1) p2 = pick(PEOPLE); const ex = pick(EXP), as = pick(ASSETS), nm = nameOf(as);
+  switch (k){
+    case 1: return E_('g', 'gen', 'Random', `Purchase of ${nm.toLowerCase()} for ${INR(a)} was debited to Purchases A/c.`, [[as, a]], [['Purchases A/c', a]], 'P', `${nm} Dr ${fmt(a, 0)}`, `Purchases Dr ${fmt(a, 0)}`);
+    case 2: return E_('g', 'gen', 'Random', `${INR(a)} received from ${p1} was credited to ${p2}.`, [[p2, a]], [[p1, a]], 'C', `${p1} Cr`, `${p2} Cr`);
+    case 3: { const u = pick(['undercast', 'overcast']), bk = pick(['Sales Book', 'Purchases Book']); const sal = bk === 'Sales Book', acc = sal ? 'Sales A/c' : 'Purchases A/c'; const susDr = (sal && u === 'undercast') || (!sal && u === 'overcast'); return E_('g', 'gen', 'Random', `${bk} was ${u} by ${INR(a)} (found after the trial balance).`, susDr ? [[SUS, a]] : [[acc, a]], susDr ? [[acc, a]] : [[SUS, a]], 'C', `${nameOf(acc)} ${sal ? 'Cr' : 'Dr'} with the correct total`, `${u === 'undercast' ? 'short' : 'excess'} by ${fmt(a, 0)}`); }
+    case 4: { const bigger = Math.random() < 0.5, d = R5(100, Math.max(100, Math.min(a - 100, 5000))), posted = bigger ? a + d : a - d; return E_('g', 'gen', 'Random', `${nameOf(ex)} paid ${INR(a)} was posted to ${nameOf(ex)} A/c as ${INR(posted)} (after the TB).`, posted < a ? [[ex, d]] : [[SUS, d]], posted < a ? [[SUS, d]] : [[ex, d]], 'C', `${nameOf(ex)} Dr ${fmt(a, 0)}`, `${nameOf(ex)} Dr ${fmt(posted, 0)}`); }
+    case 5: return E_('g', 'gen', 'Random', `Credit purchase of goods from ${p1} ${INR(a)} was not recorded at all.`, [['Purchases A/c', a]], [[p1, a]], 'OC', `Purchases Dr / ${p1} Cr`, 'Nothing recorded');
+    case 6: return E_('g', 'gen', 'Random', `Credit sale of ${INR(a)} to ${p1} was entered in the Purchases Book.`, [[p1, 2 * a]], [['Purchases A/c', a], ['Sales A/c', a]], 'C', `${p1} Dr / Sales Cr`, `Purchases Dr / ${p1} Cr → ${p1} needs 2×`);
+    case 7: return E_('g', 'gen', 'Random', `${nameOf(ex)} paid ${INR(a)} was posted to the credit of ${nameOf(ex)} A/c (after the TB).`, [[ex, 2 * a]], [[SUS, 2 * a]], 'C', `${nameOf(ex)} Dr ${fmt(a, 0)}`, `${nameOf(ex)} Cr ${fmt(a, 0)} → double`);
+    case 8: return E_('g', 'gen', 'Random', `Goods costing ${INR(a)} taken by the proprietor for personal use were not recorded.`, [['Drawings A/c', a]], [['Purchases A/c', a]], 'OC', 'Drawings Dr / Purchases Cr', 'Nothing recorded');
+    default: return E_('g', 'gen', 'Random', `Credit sale of ${INR(a)} to ${p1} was not posted to ${p1}'s account (after the TB).`, [[p1, a]], [[SUS, a]], 'OP', `${p1} Dr ${fmt(a, 0)}`, 'Nothing posted');
+  } }
+const GEN = {
+  entry(){ const e = randErr(); const E = entryLines(e.dr, e.cr); return {q:`${e.txt} Pass the rectifying entry.`, tpl:T.custom, p:{given:[e.txt], find:'Rectifying journal entry', ph:'… A/c Dr …; To … …', ans:NaN, check:chkEntry(E), ansText:entryText(e.dr, e.cr), steps:[`① Should be: ${e.should}`, `② Was done: ${e.was}`, `③ ${entryText(e.dr, e.cr)}`, jt([{date:'', dr:e.dr.map(l => [acName(l[0]), l[1]]), cr:e.cr.map(l => [acName(l[0]), l[1]]), nar:'now rectified'}]), `Answer: <b>${entryText(e.dr, e.cr)}</b>`]}}; },
+  sus(){ let e; do e = randErr(); while (e.sided !== 1); const s = susLine(e); return {q:`${e.txt} Amount passing through Suspense A/c (and on which side — type the amount)?`, tpl:T.custom, p:{given:[e.txt], find:'Amount through Suspense A/c', unit:'₹', ans:s.amt, ansText:`${INR(s.amt)} — Suspense ${s.side === 'DR' ? 'Dr' : 'Cr'}`, check:chkMoney(s.amt), steps:[`① Should be: ${e.should}`, `② Was done: ${e.was}`, `③ ${entryText(e.dr, e.cr)} → Suspense ${s.side === 'DR' ? 'debited' : 'credited'} ${fmt(s.amt, 0)}`, `Answer: <b>${INR(s.amt)} (Suspense ${s.side === 'DR' ? 'Dr' : 'Cr'})</b>`]}}; },
+  profit(){ const e = randErr(), p = profitEffect(e); return {q:`${e.txt} Effect of rectification on net profit (+ increase, − decrease, 0 none)?`, tpl:T.custom, p:{given:[e.txt], find:'Effect on profit', unit:'₹', ans:p, ansText:p === 0 ? '0 (no effect)' : (p > 0 ? '+' : '−') + INR(Math.abs(p)), check:chkMoney(p), steps:[`Entry: ${entryText(e.dr, e.cr)}`, `Nominal accounts: ${[...e.dr, ...e.cr].filter(l => isNom(l[0])).map(l => nameOf(l[0])).join(', ') || 'none'}`, `Nominal Dr lowers profit, nominal Cr raises it → ${p === 0 ? 'no effect' : (p > 0 ? '+' : '−') + fmt(Math.abs(p), 0)}`, `Answer: <b>${p === 0 ? '0' : (p > 0 ? '+' : '−') + INR(Math.abs(p))}</b>`]}}; },
+};
+function genEx(topic){ const g = GEN[topic](); return buildEx(Object.assign({id:'g' + Date.now().toString(36) + rnd(10, 99), topic, topicLabel:{entry:'Entry', sus:'Suspense', profit:'Profit'}[topic], src:'Random practice'}, g)); }
+let EXF = 'all';
+RL.ex = () => `
+ <section class="panel"><h2>Worked examples: try first, then reveal one step at a time</h2>
+  <p class="lede">${EX.length} questions. Entries: one account per line, "Machinery A/c Dr 25000; To Purchases A/c 25000".</p>
+  <div class="filters" id="exF">${[['all', 'All'], ...Object.entries(TOPICS)].map(([k, v]) => `<button class="btn small ${EXF === k ? 'sel' : ''}" data-f="${k}">${v}</button>`).join('')}</div>
+  <div class="actions"><span class="lbl">New random problem:</span>${[['entry', 'Rectifying entry'], ['sus', 'Suspense amount'], ['profit', 'Effect on profit']].map(([k, v]) => `<button class="btn small" data-gen="${k}">+ ${v}</button>`).join('')}</div></section>
+ <div id="genBox" style="display:flex;flex-direction:column;gap:14px"></div>
+ <div class="grid2">${EX.filter(e => EXF === 'all' || e.topic === EXF).map(e => exCard(buildEx(Object.assign({topicLabel:TOPICS[e.topic]}, e)))).join('')}</div>`;
+AL.ex = () => { $('#exF').onclick = e => { const b = e.target.closest('[data-f]'); if (b){ EXF = b.dataset.f; go('ex'); } }; $$('[data-gen]').forEach(b => b.onclick = () => $('#genBox').insertAdjacentHTML('afterbegin', exCard(genEx(b.dataset.gen), {fresh:true}))); };
+
+/* ---------- quiz ---------- */
+const AR = ['Both A and R are true, and R is the correct explanation of A', 'Both A and R are true, but R is not the correct explanation of A', 'A is true but R is false', 'A is false but R is true'];
+QZ.bank = [
+ {q:'Purchase of furniture debited to Purchases A/c is an error of:', opts:['principle', 'omission', 'commission', 'compensating'], a:0, why:'Capital expenditure treated as revenue.'},
+ {q:'Which error does NOT affect the trial balance?', opts:['complete omission', 'Sales Book undercast', 'posting to the wrong side', 'wrong balancing'], a:0, why:'Nothing on either side.'},
+ {q:'Suspense A/c is used to rectify:', opts:['one-sided errors after the TB', 'all errors', 'errors of principle', 'complete omission'], a:0, why:'Only errors that upset the TB.'},
+ {q:'If the debit total of the TB exceeds the credit total, Suspense A/c will have a:', opts:['credit balance', 'debit balance', 'nil balance', 'either'], a:0, why:'Difference goes to the shorter side.'},
+ {q:'₹500 received from Ram credited to Shyam. Rectifying entry:', opts:['Shyam Dr / To Ram', 'Ram Dr / To Shyam', 'Suspense Dr / To Ram', 'Shyam Dr / To Suspense'], a:0, why:'Cancel Shyam\'s credit, give Ram\'s.'},
+ {q:'Sales Book overcast by ₹1,000, found after the TB. Entry:', opts:['Sales A/c Dr / To Suspense A/c', 'Suspense A/c Dr / To Sales A/c', 'Sales A/c Dr / To Purchases A/c', 'no entry'], a:0, why:'Sales credited too much → debit Sales.'},
+ {q:'Rectifying "repairs ₹2,000 debited to Building A/c" will:', opts:['decrease profit', 'increase profit', 'not affect profit', 'increase assets'], a:0, why:'Repairs (expense) is debited.'},
+ {q:'Credit purchase of ₹3,000 from X posted to the debit of X\'s account. Rectification:', opts:['Suspense A/c Dr 6,000 / To X 6,000', 'Suspense A/c Dr 3,000 / To X 3,000', 'X Dr 6,000 / To Suspense 6,000', 'X Dr 3,000 / To Suspense 3,000'], a:0, why:'Wrong side → double.'},
+ {q:'Errors that cancel each other are:', opts:['compensating errors', 'errors of principle', 'errors of omission', 'errors of commission'], a:0, why:'Net effect nil.'},
+ {q:'In the next year, nominal accounts in rectifying entries are replaced by:', opts:['Profit & Loss Adjustment A/c', 'Suspense A/c', 'Capital A/c', 'Drawings A/c'], a:0, why:'Last year\'s nominal accounts are closed.'},
+ {q:'A credit sale entered in the Purchases Book is:', opts:['a two-sided error — no Suspense', 'a one-sided error', 'an error of principle', 'a compensating error'], a:0, why:'Both a debit and a credit were made (wrongly).'},
+ {q:'An unclosed debit balance of Suspense A/c at year-end is shown:', opts:['on the assets side of the Balance Sheet', 'on the liabilities side', 'in the P&L A/c', 'in the Trading A/c'], a:0, why:'Carried forward as an asset.'},
+ {q:'The TB is out by ₹1,800. An amount posted on the wrong side would be:', opts:['₹900', '₹1,800', '₹3,600', '₹200'], a:0, why:'Halve the difference.'},
+ {q:'Rectifying "Vimal Dr / To Vinod" affects profit by:', opts:['nil', 'an increase', 'a decrease', 'depends on the amount'], a:0, why:'Both personal accounts.'},
+ {q:'Discount allowed ₹250 credited to Discount Received A/c (after TB). Suspense is:', opts:['credited ₹500', 'debited ₹500', 'credited ₹250', 'not involved'], a:0, why:'Discount Allowed Dr 250, Discount Received Dr 250, Suspense Cr 500.'},
+ {q:'Before the trial balance, a one-sided error is corrected by:', opts:['a note in the account concerned', 'a journal entry with Suspense', 'erasing the wrong figure', 'a P&L Adjustment entry'], a:0, why:'No Suspense exists yet.'},
+ {q:'"Repairs debited to Building A/c" is an error of principle because:', opts:['revenue expenditure was treated as capital', 'the wrong side was used', 'the amount was wrong', 'it was omitted'], a:0, why:'Wrong allocation between capital and revenue.'},
+ {q:'Goods taken by the proprietor not recorded. Rectifying entry:', opts:['Drawings A/c Dr / To Purchases A/c', 'Drawings A/c Dr / To Sales A/c', 'Purchases A/c Dr / To Drawings A/c', 'Suspense A/c Dr / To Drawings A/c'], a:0, why:'Goods at cost go out as drawings.'},
+ {type:'Assertion–Reason', q:'<b>A:</b> Errors of principle are not disclosed by the trial balance. <b>R:</b> In errors of principle the amount is posted to the correct side of a wrong account.', opts:AR, a:0, why:'Both true; R explains A.'},
+ {type:'Assertion–Reason', q:'<b>A:</b> Suspense A/c is a permanent account. <b>R:</b> Suspense A/c is opened when the TB does not tally.', opts:AR, a:3, why:'A is false (temporary account); R is true.'},
+ {type:'Assertion–Reason', q:'<b>A:</b> Rectifying "Vimal Dr / Vinod" does not affect profit. <b>R:</b> Both are personal accounts.', opts:AR, a:0, why:'Both true; R explains A.'},
+ {type:'Assertion–Reason', q:'<b>A:</b> Two-sided errors are rectified through Suspense A/c. <b>R:</b> Two-sided errors affect two or more accounts.', opts:AR, a:3, why:'A is false; R is true.'},
+ {type:'Case', q:'Sneha\'s TB credit column was short by ₹2,700. Suspense A/c appeared on the:', opts:['credit side', 'debit side', 'both sides', 'neither'], a:0, why:'The difference sits on the shorter side.'},
+ {type:'Case', q:'Sneha: sale of ₹4,800 to Kunal posted as ₹8,400. Rectification:', opts:['Suspense A/c Dr 3,600 / To Kunal 3,600', 'Kunal Dr 3,600 / To Suspense 3,600', 'Suspense A/c Dr 8,400 / To Kunal 8,400', 'Sales A/c Dr 3,600 / To Kunal 3,600'], a:0, why:'Kunal over-debited by 3,600.'},
+ {type:'Case', q:'Sneha: after rectifying Suspense Dr 3,600 and Dr 900 against Cr 2,700, the Suspense A/c:', opts:['still has a Dr balance of ₹1,800', 'closes', 'has a Cr balance of ₹1,800', 'has a Dr balance of ₹4,500'], a:0, why:'More errors remain.'},
+];
+RL.quiz = () => `<section class="panel"><h2>Quiz: 10 random questions</h2><p class="lede">MCQ, Assertion–Reason and case questions from Chapter 17.</p><div id="quiz"></div></section>`;
+AL.quiz = () => quizStart();
+
+/* ---------- sheet ---------- */
+RL.sheet = () => `
+ <section class="panel"><h2>Format &amp; rule sheet — Chapter 17</h2>
+  ${table(['Topic', 'Must remember'], [['Four types', 'Omission (complete — TB agrees; partial — TB disagrees) · Commission (wrong amount / side / account / casting / carry-forward / balancing) · Principle (capital ↔ revenue; TB agrees) · Compensating (cancel each other; TB agrees)'], ['Two-sided errors', 'Complete omission, principle, compensating, wrong amount in the original book, wrong account on the right side, wrong subsidiary book → journal entry between the accounts; never Suspense'], ['One-sided errors', 'Casting, wrong side, wrong amount in one account, posting omitted to one account, wrong balancing / carry-forward, posted twice, balance omitted from TB → note before TB; Suspense after TB'], ['3-step method', '① should be ② was done ③ cancel the wrong effect + give the missing effect; a missing side after the TB = Suspense A/c'], ['Wrong side', 'Correction = 2 × amount'], ['Wrong book (credit sale in Purchases Book)', 'Customer Dr 2×; Purchases Cr; Sales Cr (and the mirror for a purchase in the Sales Book)'], ['Suspense A/c', 'Opened with the TB difference on the shorter side (Dr total > Cr total → Suspense Cr balance). Dr Suspense when the other account is credited. Unknown difference = balancing figure. Closes when all one-sided errors are found; else Dr balance → assets side, Cr → liabilities side'], ['Detection', 'Re-total TB → check balances & sides → cash & bank in? → halve the difference (wrong side) → ÷ 9 (transposition) → re-cast books → check postings → Suspense'], ['Profit effect', 'Nominal Dr → ↓ profit · nominal Cr → ↑ profit · nominal Dr & Cr equal → nil · only personal / real / Suspense / Drawings / Capital → none'], ['Next year', 'Replace every nominal account by Profit & Loss Adjustment A/c; its net balance → Capital A/c (Dr balance = last year\'s profit overstated); real and personal accounts as usual'], ['Narration', '"Being … wrongly …, now rectified"']], {txt:true})}</section>
+ <section class="panel"><h3>Where marks are lost</h3><ul class="clean">
+  <li>Using Suspense A/c for a two-sided error (credit sale in the Purchases Book, machinery in Purchases, Vinod/Vimal).</li>
+  <li>Correcting a wrong-side posting with 1× instead of 2×; correcting a wrong-book entry with 1× for the personal account.</li>
+  <li>Writing the difference on the wrong side of the Suspense A/c, or not closing the account with equal totals.</li>
+  <li>Counting Drawings or a personal account as a profit effect; forgetting that Purchases credited (furniture, drawings) raises profit.</li>
+  <li>Next-year rectification: using Sales / Purchases / Wages A/c instead of Profit &amp; Loss Adjustment A/c, or forgetting to transfer its balance to Capital.</li>
+  <li>Erasing or overwriting a figure instead of a rectifying entry; missing narration.</li>
+  <li>Book slips: none found in our Chapter 17 material — every entry, Suspense total and corrected profit (3,100 / 66,800 / 13,200 / 60,700 / 3,700 / 3,300 / 1,800) was recomputed from the entries for this lab and matched.</li></ul></section>`;
+
+LAB.examples = EX;
+
+setupLab({id:'acc17', tabs:[['start','Start'],['types','Classify'],['fix','Rectification trainer'],['suspense','Suspense A/c'],['profit','Effect on profit'],['ex','Worked examples'],['quiz','Quiz'],['sheet','Rule sheet']]});
+</script></body></html>

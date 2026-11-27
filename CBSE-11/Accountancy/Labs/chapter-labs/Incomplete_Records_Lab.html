@@ -1,0 +1,1081 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Incomplete Records Lab</title><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#F2F4F3; --paper:#FFFFFF; --ink:#16202B; --muted:#5B6773; --line:#D6DCDB; --grid:#E8ECEB;
+  --accent:#2747A6; --accent-soft:#E2E8F8; --hl:#FFF0BD; --hl-ink:#6B5200;
+  --a1:#C2410C; --a2:#0F7B63; --a3:#7B3FD6;
+  --pos:#1F7A4D; --neg:#B4233A; --pos-soft:rgba(31,122,77,.10); --neg-soft:rgba(180,35,58,.09);
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1418; --paper:#162027; --ink:#E5EBEE; --muted:#9AA7B1; --line:#2A3740; --grid:#1E2930;
+  --accent:#93A9FF; --accent-soft:#1E2A4A; --hl:#3B3414; --hl-ink:#F3D77A;
+  --a1:#FF8D52; --a2:#40CDA6; --a3:#B994FF;
+  --pos:#52C78F; --neg:#FF6E84; --pos-soft:rgba(82,199,143,.13); --neg-soft:rgba(255,110,132,.12); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1418; --paper:#162027; --ink:#E5EBEE; --muted:#9AA7B1; --line:#2A3740; --grid:#1E2930;
+  --accent:#93A9FF; --accent-soft:#1E2A4A; --hl:#3B3414; --hl-ink:#F3D77A;
+  --a1:#FF8D52; --a2:#40CDA6; --a3:#B994FF;
+  --pos:#52C78F; --neg:#FF6E84; --pos-soft:rgba(82,199,143,.13); --neg-soft:rgba(255,110,132,.12); color-scheme:dark }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.005em}
+h2{font-size:22px;line-height:1.2} h3{font-size:17px;line-height:1.25}
+p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:24px 10px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.top h1{font-size:clamp(26px,4.2vw,40px);line-height:1.04}
+.top .sub{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.prog{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prog .bar{width:140px;height:8px;border-radius:4px;background:var(--grid);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--pos);border-radius:4px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs .in{max-width:1180px;margin:0 auto;padding-inline:12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;border:0;background:none;font-weight:500;font-size:14px;color:var(--muted);padding:12px 11px 10px;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:16px 70px;display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.lede{color:var(--muted);max-width:75ch}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.big-idea{background:var(--hl);color:var(--hl-ink);border-radius:8px;padding:10px 14px;font-size:14.5px}
+.big-idea b{font-weight:600}
+.why{border-left:3px solid var(--accent);padding-left:12px;max-width:90ch}
+.trap{border-left:3px solid var(--neg);padding:8px 12px;background:var(--neg-soft);border-radius:0 8px 8px 0;font-size:14px}
+.tip{border-left:3px solid var(--pos);padding:8px 12px;background:var(--pos-soft);border-radius:0 8px 8px 0;font-size:14px}
+.note{font-size:13.5px;color:var(--muted);max-width:90ch}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.badge.big{background:var(--hl);color:var(--hl-ink)} .badge.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.badge.ok{background:var(--pos-soft);color:var(--pos)} .badge.warn{background:var(--neg-soft);color:var(--neg)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.primary:hover{color:var(--paper);filter:brightness(1.08)}
+.btn.small{padding:4px 9px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctrl label{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctrl input[type=range]{width:min(220px,55vw);accent-color:var(--accent)}
+.ctrl input[type=number],.ctrl select,.inp{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);max-width:100%}
+.ctrl input[type=number]{width:110px}
+.val{font-family:var(--f-mono);font-weight:500;min-width:3ch;display:inline-block}
+.mono{font-family:var(--f-mono);font-size:.93em}
+.formula{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:16px;overflow-x:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.formula .f{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.25}
+.frac>span{padding:0 4px} .frac>.den{border-top:1.5px solid currentColor}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat span{font-size:12px;color:var(--muted)} .stat b{font-family:var(--f-mono);font-size:18px;font-weight:500}
+.stat.a1 b{color:var(--a1)} .stat.a2 b{color:var(--a2)} .stat.a3 b{color:var(--a3)} .stat.acc b{color:var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th{font-weight:600;background:var(--bg);font-size:12.5px}
+td{font-family:var(--f-mono);font-size:13px}
+td.txt,th.txt{text-align:left;font-family:var(--f-body);white-space:normal}
+tr.total td{font-weight:600;border-top:2px solid var(--line);background:var(--bg)}
+tr.hl td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.chart .axis{stroke:var(--ink);stroke-width:1} .chart .gridl{stroke:var(--grid);stroke-width:1}
+.chart .axlbl{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.mapcard{appearance:none;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.mapcard:hover{border-color:var(--accent)}
+.mapcard .q{font-family:var(--f-display);font-size:17px;line-height:1.25}
+.mapcard .t{font-size:13px;color:var(--muted)} .mapcard .go{font-size:13px;color:var(--accent);font-weight:500;margin-top:auto}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+/* ---------- worked-example cards ---------- */
+.excard{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.excard.done{border-color:color-mix(in srgb,var(--pos) 60%,var(--line))}
+.excard header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.excard .qtext{font-size:15px}
+.gf{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--bg);border-radius:8px;padding:8px 12px;font-size:14px}
+.gf b{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.answer-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.answer-row input{width:150px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:var(--f-mono)}
+.fb{font-size:14px;font-weight:500}
+.fb.ok{color:var(--pos)} .fb.close{color:var(--hl-ink);background:var(--hl);padding:2px 8px;border-radius:6px} .fb.no{color:var(--neg)}
+ol.steps{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+ol.steps li::marker{color:var(--muted);font-family:var(--f-mono);font-size:13px}
+ol.steps li.final{background:var(--pos-soft);border-radius:6px;padding:4px 8px;font-weight:500}
+.stepcount{font-size:12.5px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+/* ---------- quiz ---------- */
+.qopt{display:block;width:100%;text-align:left;margin:4px 0}
+.qopt.right{border-color:var(--pos);background:var(--pos-soft)} .qopt.wrong{border-color:var(--neg);background:var(--neg-soft)}
+.kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--bg)}
+@media (max-width:560px){ .panel{padding:14px} h2{font-size:20px} .formula{font-size:15px} }
+.calc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--paper);min-width:0}
+[hidden]{display:none!important}
+/* ---- combinatorics & probability widgets ---- */
+.boxes{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;vertical-align:middle}
+.boxes i{font-style:normal;color:var(--muted)}
+.bx{display:inline-flex;flex-direction:column;align-items:center;min-width:46px;padding:4px 6px;border:1.5px solid var(--accent);border-radius:6px;background:var(--accent-soft)}
+.bx b{font-family:var(--f-mono);font-size:16px;color:var(--accent)} .bx small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.pasc{display:flex;flex-direction:column;align-items:center;gap:4px;overflow-x:auto;padding:4px 0}
+.prow{display:flex;gap:4px}
+.pc{min-width:34px;padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-family:var(--f-mono);font-size:12px;cursor:pointer;color:var(--ink)}
+.pc.sel{background:var(--accent);color:#fff;border-color:var(--accent)} .pc.par{background:var(--hl);color:var(--hl-ink)} .pc.twin{border:2px solid var(--pos);color:var(--pos)}
+.sgrid{display:grid;gap:3px;margin:8px 0}
+.sc{padding:5px 1px;text-align:center;border:1px solid var(--line);border-radius:5px;font-family:var(--f-mono);font-size:12px;background:var(--paper);overflow:hidden;white-space:nowrap;transition:opacity .2s}
+.sc.inA,.sw.inA{background:color-mix(in srgb,var(--a1) 28%,var(--paper))}
+.sc.inB,.sw.inB{outline:2.5px solid var(--a2);outline-offset:-2px}
+.sc.out{opacity:.18}
+.sw{display:inline-block;width:14px;height:14px;border:1px solid var(--line);border-radius:3px;vertical-align:-2px}
+details.calc summary{cursor:pointer;list-style-position:inside}
+details.calc[open] summary{margin-bottom:6px}
+@media (max-width:560px){.sc{font-size:9.5px;padding:4px 0}.pc{min-width:26px;font-size:10px}}
+/* ---- calculus widgets ---- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.galc{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--paper)}
+.galc svg{width:100%;height:auto}
+.galc figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.galc figcaption b{color:var(--ink)}
+code{font-family:var(--f-mono);font-size:.92em;background:var(--accent-soft);padding:0 4px;border-radius:4px}
+/* ---- table trainer ---- */
+table.tt td input{width:74px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:right;font-family:var(--f-mono);font-size:13px}
+table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
+.ttc.good{border-color:var(--pos)!important;background:var(--pos-soft)!important}
+.ttc.bad{border-color:var(--neg)!important;background:var(--neg-soft)!important}
+.ttc.shown{border-style:dashed!important;color:var(--muted)}
+/* binary bits */
+.bits{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.bit{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font:inherit;color:var(--ink)}
+.bit b{font-family:var(--f-mono);font-size:22px;color:var(--muted)}
+.bit small{font-size:11px;color:var(--muted)}
+.bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
+.bit.on b{color:var(--accent)}
+
+/* ================= Accountancy layer: formats & widgets (loaded after kit.css) ================= */
+.up{color:var(--pos);font-weight:600} .dn{color:var(--neg);font-weight:600}
+/* journal */
+table.jt caption{caption-side:top;text-align:left;font-weight:600;font-family:var(--f-display);font-size:14px;padding:8px 10px 4px}
+table.jt td.p{font-family:var(--f-body);text-align:left;white-space:normal;min-width:180px}
+table.jt td.p.to{padding-left:34px}
+table.jt .dr{float:right;font-weight:600;color:var(--muted);padding-left:12px}
+table.jt tr.nar td{font-family:var(--f-body);font-style:italic;color:var(--muted);text-align:left;font-size:12.5px;padding-top:2px;padding-bottom:8px;white-space:normal}
+table.jt td.lf{width:36px}
+/* two-sided account / statement */
+.tacc-wrap{display:flex;flex-direction:column;gap:0;min-width:0}
+.drcr{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;font-size:13px;padding:0 6px 4px}
+.drcr span:first-child{font-weight:600;color:var(--muted)} .drcr span:last-child{font-weight:600;color:var(--muted);text-align:right}
+.drcr span:nth-child(2){font-weight:600;font-family:var(--f-display);font-size:14.5px;text-align:center}
+table.tacc td.p,table.tacc th.txt{text-align:left;font-family:var(--f-body);white-space:normal}
+table.tacc td.d{color:var(--muted);font-size:12px;width:52px;white-space:normal}
+table.tacc .mid{border-left:2px solid var(--line)}
+table.tacc tr.total td{border-top:1.5px solid var(--ink);border-bottom:3px double var(--ink);font-weight:600}
+table.tacc td.sub{font-size:12.5px;color:var(--muted)}
+/* accounting-equation table */
+table.eqt th.grp{text-align:center;background:var(--accent-soft);color:var(--accent)}
+table.eqt th.grp.l{background:var(--neg-soft);color:var(--neg)} table.eqt th.grp.c{background:var(--pos-soft);color:var(--pos)}
+table.eqt td.eq,table.eqt th.eq{text-align:center;font-weight:700;color:var(--muted);background:var(--bg);width:22px;padding:4px}
+table.eqt tr.bal td{font-weight:600;background:var(--bg)} table.eqt tr.bal td:first-child{font-family:var(--f-body);color:var(--muted);font-size:12px}
+table.eqt tr.fin td{font-weight:700;border-top:2px solid var(--ink);background:var(--hl);color:var(--hl-ink)}
+table.eqt td.tx{text-align:left;font-family:var(--f-body);white-space:normal;min-width:200px;font-size:13px}
+.scale{display:flex;flex-direction:column;gap:6px}
+.scale .row{display:grid;grid-template-columns:110px 1fr 110px;gap:10px;align-items:center;font-size:13px}
+.scale .bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--grid)}
+.scale .bar i{display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-family:var(--f-mono);overflow:hidden;white-space:nowrap;min-width:0}
+.scale .amt{font-family:var(--f-mono);font-weight:600;text-align:right}
+/* classifier cards */
+.ccard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--paper);min-width:0}
+.ccard .nm{font-family:var(--f-display);font-size:16px}
+.ccard .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ccard .row .lbl{min-width:54px}
+.ccard .opt{padding:3px 8px;font-size:12.5px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.ccard .opt.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ccard.good{border-color:var(--pos);background:var(--pos-soft)} .ccard.bad{border-color:var(--neg)}
+.ccard .why{font-size:12.5px;color:var(--muted);border-left:0;padding-left:0}
+/* DEAD CLIC */
+.dead{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dead>div{border-radius:12px;padding:12px 14px;border:2px solid}
+.dead .d{border-color:var(--neg);background:var(--neg-soft)} .dead .c{border-color:var(--pos);background:var(--pos-soft)}
+.dead h3{font-family:var(--f-mono);letter-spacing:.2em;font-size:22px}
+.dead ul{margin:6px 0 0;padding-left:18px;font-size:14px} .dead li b{font-family:var(--f-mono)}
+.dead li.hit{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:0 4px}
+/* generic drill */
+.actions.stack{flex-direction:column;align-items:stretch} .actions.stack .po{text-align:left;white-space:normal}
+.drill .q{font-size:19px;margin:6px 0}
+.po.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.po.bad{border-color:var(--neg)}
+/* a wide <select> that must never overflow the phone screen */
+.wide-sel{flex:1 1 100%;min-width:0;max-width:100%}
+.wide-sel select{flex:1;min-width:0;max-width:100%;width:100%}
+/* reveal table */
+.rev td.hid{color:transparent;background:var(--grid);border-radius:4px;user-select:none}
+@media (max-width:560px){.dead{grid-template-columns:1fr}.scale .row{grid-template-columns:80px 1fr 90px}}
+/* journal-entry grid */
+.jg{display:flex;flex-direction:column;gap:6px;max-width:720px}
+.jg-head,.jg-row{display:grid;grid-template-columns:1fr 110px 130px;gap:6px;align-items:center}
+.jg-head span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jg-row input,.jg-row select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-width:0;width:100%}
+.jg-row input.jg-amt{text-align:right;font-family:var(--f-mono)}
+.jg-row.ok input,.jg-row.ok select{border-color:var(--pos);background:var(--pos-soft)}
+.jg-row.bad input,.jg-row.bad select{border-color:var(--neg)}
+.jg-fb{font-size:13px;display:flex;flex-direction:column;gap:3px}
+.invoice{border:1.5px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--paper);max-width:560px;font-size:14px}
+.invoice h4{margin:0 0 6px;font-family:var(--f-display);text-align:center;color:var(--accent);letter-spacing:.08em}
+.invoice .ln{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed var(--grid)}
+.invoice .ln b{font-family:var(--f-mono)} .invoice .tot{border-top:1.5px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700;margin-top:4px}
+.so-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:560px){.jg-head,.jg-row{grid-template-columns:1fr 84px 100px}.so-grid{grid-template-columns:1fr}}
+/* lab 3: trial-balance builder & posting lab */
+table.jt.tb td.txt{min-width:200px}
+.tbb-row td .seg{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:4px 9px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+tr.tbb-row.good td{background:var(--pos-soft)} tr.tbb-row.bad td{background:var(--neg-soft)}
+.ledgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:10px}
+.ledgrid .tacc-wrap{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px}
+.ledgrid .tacc-wrap.hot{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.balq{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.balq input{width:130px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-family:var(--f-mono)}
+/* lab 4: cash book, day books, petty cash */
+table.cb td.lf{width:28px;text-align:center;font-family:var(--f-mono);color:var(--accent);font-weight:600}
+table.daybook td.txt{white-space:normal} table.daybook td.sub{padding-left:28px;color:var(--muted)} table.daybook tr.inv td{font-weight:600;border-top:1px solid var(--line)}
+table.petty td,table.petty th{padding:4px 6px;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+
+.badge.wrap{white-space:normal;text-align:left}
+
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px} .grid4 label{display:flex;flex-direction:column;gap:4px;font-size:13px} .grid4 input{width:100%;box-sizing:border-box}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+</style></head><body>
+<header class="top"><div><div class="sub">CBSE Class 11 Accountancy · Chapter 20 · Unit 3 Financial Statements of Sole Proprietorship</div><h1>Incomplete Records Lab</h1></div><div class="prog" id="prog"></div></header>
+<nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
+<div class="wrap"><main id="main" style="display:flex;flex-direction:column;gap:16px;min-width:0"></main>
+<p class="note" style="text-align:center">CBSE Class XI Accountancy (055), syllabus 2026-27, T.S. Grewal chapter order. Original illustrations; every figure verified. Works offline; progress is saved in this browser.</p></div>
+<script>/* ================= Applied Maths Lab kit (shared by every chapter lab) ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const M = '−';
+function fmt(x, d = 2){
+  if (x == null || !isFinite(x)) return '—';
+  let r = Math.round(x * 10 ** d) / 10 ** d; if (Object.is(r, -0)) r = 0;
+  return r.toLocaleString('en-IN', {maximumFractionDigits:d}).replace('-', M);
+}
+const fix = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toLocaleString('en-IN', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', M);
+const rs = (x, d = 2) => '₹' + fix(x, d);
+const pc = (x, d = 2) => fmt(x, d) + '%';
+const F = (n, d) => `<span class="frac"><span>${n}</span><span class="den">${d}</span></span>`;
+const pw = (b, e) => `(${b})<sup>${e}</sup>`;
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function niceTicks(lo, hi, count = 6){
+  const span = hi - lo || 1; let step = Math.pow(10, Math.floor(Math.log10(span / count))); const err = span / count / step;
+  if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+  const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) t.push(+v.toFixed(10)); return t;
+}
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+/* ---------- lab shell: tabs + progress ---------- */
+const LAB = { id:'', tabs:[], render:{}, after:{}, tab:null };
+function setupLab(cfg){
+  Object.assign(LAB, cfg);
+  const tabsEl = $('#tabs');
+  tabsEl.innerHTML = LAB.tabs.map(([id, label]) => `<button role="tab" data-tab="${id}" aria-selected="false">${label}</button>`).join('');
+  tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  let start = store.get(LAB.id + ':tab', LAB.tabs[0][0]);
+  if (location.hash && LAB.tabs.some(t => t[0] === location.hash.slice(1))) start = location.hash.slice(1);
+  if (!LAB.tabs.some(t => t[0] === start)) start = LAB.tabs[0][0];
+  go(start, true);
+  updateProgress();
+}
+function go(id, first){
+  LAB.tab = id; store.set(LAB.id + ':tab', id);
+  $$('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  const main = $('#main'); main.innerHTML = LAB.render[id]();
+  if (LAB.after[id]) LAB.after[id](main);
+  if (!first) window.scrollTo({top:0});
+  const b = $(`#tabs [data-tab="${id}"]`); if (b) b.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+function updateProgress(){
+  const solved = store.get(LAB.id + ':solved', []); const total = (LAB.examples || []).length;
+  const best = store.get(LAB.id + ':quizbest', null);
+  const el = $('#prog'); if (!el) return;
+  el.innerHTML = `<span>Book examples solved: <b>${solved.length}/${total}</b></span><span class="bar"><i style="width:${total ? solved.length / total * 100 : 0}%"></i></span>${best != null ? `<span>Quiz best: <b>${best}/10</b></span>` : ''}`;
+}
+
+/* ---------- worked-example engine ----------
+   item = {id, topic, src, title, q, tpl, p}  → tpl(p) returns {given:[...], find, steps:[...], ans, unit, ansText, tol}
+*/
+const EXS = {};          // id -> built example
+function buildEx(item){ const r = item.tpl(item.p); return Object.assign({}, item, r); }
+function parseAns(s){
+  s = String(s).replace(/[₹,%\s]/g, '').replace(/−/g, '-'); if (!s) return NaN;
+  if (/^-?\d*\.?\d+(e[-+]?\d+)?$/i.test(s)) return parseFloat(s);
+  const fr = s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/); if (fr) return +fr[1] / +fr[2];
+  return evalExpr(s);
+}
+/* tiny safe evaluator: numbers, + − × ÷ ^, brackets, log/ln (natural), sqrt/√, e, π, implicit multiplication (2log2) */
+function evalExpr(src){
+  const s = src.replace(/×|·/g, '*').replace(/÷/g, '/').replace(/[–—]/g, '-'), T = []; let i = 0;
+  const NAMES = ['sqrt', 'log', 'ln', 'pi', 'π', '√', 'e'];
+  while (i < s.length){
+    const c = s[i];
+    if (/[0-9.]/.test(c)){ const m = s.slice(i).match(/^\d*\.?\d+/); if (!m) return NaN; T.push({t:'n', v:+m[0]}); i += m[0].length; continue; }
+    if ('+-*/^()'.includes(c)){ T.push({t:c}); i++; continue; }
+    const nm = NAMES.find(n => s.startsWith(n, i)); if (!nm) return NaN; T.push({t:'id', v:nm}); i += nm.length;
+  }
+  let p = 0; const peek = () => T[p], eat = t => (T[p] && T[p].t === t) ? T[p++] : null;
+  const startsFactor = tk => tk && (tk.t === 'n' || tk.t === 'id' || tk.t === '(');
+  function expr(){ let v = term(); for (;;){ if (eat('+')) v += term(); else if (eat('-')) v -= term(); else return v; } }
+  function term(){ let v = unary(); for (;;){ if (eat('*')) v *= unary(); else if (eat('/')) v /= unary(); else if (startsFactor(peek())) v *= power(); else return v; } }
+  function unary(){ if (eat('-')) return -unary(); if (eat('+')) return unary(); return power(); }
+  function power(){ const b = atom(); if (eat('^')) return Math.pow(b, unary()); return b; }
+  function atom(){
+    const tk = T[p++]; if (!tk) throw 0;
+    if (tk.t === 'n') return tk.v;
+    if (tk.t === '('){ const v = expr(); if (!eat(')')) throw 0; return v; }
+    if (tk.t === 'id'){
+      if (tk.v === 'e') return Math.E; if (tk.v === 'pi' || tk.v === 'π') return Math.PI;
+      const a = power(); return tk.v === 'sqrt' || tk.v === '√' ? Math.sqrt(a) : Math.log(a);
+    }
+    throw 0;
+  }
+  try { const v = expr(); return p === T.length ? v : NaN; } catch(e){ return NaN; }
+}
+function checkNum(user, ans, tol){
+  const u = parseAns(user); if (!isFinite(u)) return 'blank';
+  const rel = Math.abs(u - ans) / Math.max(Math.abs(ans), 1e-9);
+  if (rel <= (tol || 0.002) || (Math.abs(ans) >= 1 && Math.abs(u - ans) < 0.006)) return 'ok';
+  if (rel <= 0.012) return 'close';
+  return 'no';
+}
+function exCard(ex, opts = {}){
+  EXS[ex.id] = ex;
+  const solved = store.get(LAB.id + ':solved', []).includes(ex.id);
+  const n = ex.steps.length;
+  return `<article class="excard ${solved ? 'done' : ''}" data-ex="${ex.id}" data-shown="0">
+    <header><div class="actions"><span class="badge">${ex.topicLabel || ex.topic}</span>${ex.src ? `<span class="badge ghost">${ex.src}</span>` : ''}${solved ? '<span class="badge ok">✓ solved</span>' : ''}</div>
+    ${opts.fresh ? '<span class="badge big">New practice problem</span>' : ''}</header>
+    ${ex.title ? `<h3>${ex.title}</h3>` : ''}
+    <div class="qtext">${ex.q}</div>
+    ${ex.proof ? '<p class="note">Proof / derivation: write it in your notebook first, then reveal one line at a time and compare.</p>' : ''}
+    <div class="answer-row" ${ex.proof ? 'hidden' : ''}><label class="lbl" for="in-${ex.id}">Your answer</label>
+      <input id="in-${ex.id}" inputmode="${ex.check ? 'text' : 'decimal'}" placeholder="${ex.ph || (ex.unit === '₹' ? 'e.g. 13000' : ex.unit === '%' ? 'e.g. 8.16' : 'number or a/b')}" autocomplete="off">
+      <span class="note">${ex.unit && ex.unit !== '₹' ? ex.unit : ''}</span>
+      <button class="btn primary small" data-exact="check">Check</button><span class="fb" aria-live="polite"></span></div>
+    <div class="actions"><button class="btn small" data-exact="gf">Show Given &amp; To find</button>
+      <button class="btn small" data-exact="next">Reveal next step</button>
+      <button class="btn small" data-exact="all">Show full solution</button>
+      <button class="btn small" data-exact="hide">Hide steps</button>
+      <span class="stepcount">0 / ${n} steps shown</span></div>
+    <div class="gf" hidden><b>Given</b><div>${ex.given.join('<br>')}</div><b>To find</b><div>${ex.find}</div></div>
+    <ol class="steps">${ex.steps.map((s, i) => `<li ${i === n - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+  </article>`;
+}
+function markSolved(id){
+  const s = store.get(LAB.id + ':solved', []); if (!s.includes(id) && LAB.examples.some(e => e.id === id)){ s.push(id); store.set(LAB.id + ':solved', s); updateProgress(); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-exact]'); if (!b) return;
+  const card = b.closest('.excard'); const ex = EXS[card.dataset.ex]; const lis = $$('ol.steps li', card);
+  let shown = +card.dataset.shown; const act = b.dataset.exact;
+  const setShown = k => { shown = Math.max(0, Math.min(lis.length, k)); card.dataset.shown = shown; lis.forEach((li, i) => li.hidden = i >= shown); $('.stepcount', card).textContent = `${shown} / ${lis.length} steps shown`; };
+  if (act === 'gf') $('.gf', card).hidden = !$('.gf', card).hidden;
+  if (act === 'next'){ setShown(shown + 1); if (ex.proof && shown === lis.length) markSolved(ex.id); }
+  if (act === 'all'){ setShown(lis.length); if (ex.proof) markSolved(ex.id); }
+  if (act === 'hide') setShown(0);
+  if (act === 'check'){
+    const inp = $('input', card), fb = $('.fb', card);
+    const r = ex.check ? ex.check(inp.value) : checkNum(inp.value, ex.ans, ex.tol);
+    if (r === 'blank'){ fb.className = 'fb no'; fb.textContent = 'Enter a number first.'; return; }
+    if (r === 'ok'){ fb.className = 'fb ok'; fb.textContent = `✓ Correct! ${ex.ansText || ''}`; card.classList.add('done'); markSolved(ex.id); }
+    else if (r === 'close'){ fb.className = 'fb close'; fb.textContent = `Very close (rounding). Exact: ${ex.ansText}. Method marks are safe — check your rounding.`; markSolved(ex.id); }
+    else { fb.className = 'fb no'; fb.textContent = 'Not yet. Reveal one step at a time and try again.'; }
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.excard input')){ const c = e.target.closest('.excard'); $('[data-exact="check"]', c).click(); } });
+
+/* ---------- quiz engine (10 random questions, explanation after each) ---------- */
+const QZ = { bank:[], set:[], i:0, score:0, answered:false };
+function quizStart(){ QZ.set = shuffle(QZ.bank).slice(0, 10).map(q => Object.assign({}, q, {order:shuffle(q.opts.map((o, k) => k))})); QZ.i = 0; QZ.score = 0; QZ.answered = false; quizRender(); }
+function quizRender(){
+  const box = $('#quiz'); if (!box) return;
+  if (QZ.i >= QZ.set.length){
+    const best = Math.max(QZ.score, store.get(LAB.id + ':quizbest', 0)); store.set(LAB.id + ':quizbest', best); updateProgress();
+    box.innerHTML = `<div class="big-idea"><b>Score: ${QZ.score} / ${QZ.set.length}</b> · Best so far: ${best}/10. ${QZ.score >= 9 ? 'Exam-ready on this chapter! 🎉' : QZ.score >= 6 ? 'Good. Re-read the explanations you missed, then try again.' : 'Go back to the Labs and Worked examples tabs, then try again.'}</div><div class="actions"><button class="btn primary" id="qzAgain">New set of 10</button></div>`;
+    $('#qzAgain').onclick = quizStart; return;
+  }
+  const q = QZ.set[QZ.i];
+  box.innerHTML = `<div class="actions"><span class="badge">Question ${QZ.i + 1} of ${QZ.set.length}</span><span class="badge ghost">${q.type || 'MCQ'}</span><span class="note">Score: ${QZ.score}</span></div>
+   <p style="font-size:16px">${q.q}</p>
+   <div>${q.order.map(k => `<button class="btn qopt" data-k="${k}">${q.opts[k]}</button>`).join('')}</div>
+   <div id="qzWhy"></div>`;
+  $$('.qopt', box).forEach(b => b.onclick = () => {
+    if (QZ.answered) return; QZ.answered = true; const k = +b.dataset.k;
+    if (k === q.a){ QZ.score++; b.classList.add('right'); } else { b.classList.add('wrong'); $(`.qopt[data-k="${q.a}"]`, box).classList.add('right'); }
+    $('#qzWhy').innerHTML = `<div class="${k === q.a ? 'tip' : 'trap'}" style="margin-top:8px"><b>${k === q.a ? 'Correct.' : 'Not quite.'}</b> ${q.why}</div><div class="actions" style="margin-top:8px"><button class="btn primary" id="qzNext">${QZ.i + 1 < QZ.set.length ? 'Next question' : 'See score'}</button></div>`;
+    $('#qzNext').onclick = () => { QZ.i++; QZ.answered = false; quizRender(); };
+  });
+}
+
+/* ---------- simple line chart ---------- */
+function lineChart(series, o = {}){
+  const W = o.w || Math.max(300, Math.min(1080, ($('#main') ? $('#main').clientWidth : 760) - 44));
+  const H = o.h || 280, L = o.L || 66, R = 18, T = 16, B = 42;
+  const xs = series.flatMap(s => s.pts.map(p => p[0])), ys = series.flatMap(s => s.pts.map(p => p[1]));
+  let x0 = o.x0 ?? Math.min(...xs), x1 = o.x1 ?? Math.max(...xs), y0 = o.y0 ?? Math.min(0, ...ys), y1 = o.y1 ?? Math.max(...ys) * 1.06;
+  if (x0 === x1) x1 = x0 + 1; if (y0 === y1) y1 = y0 + 1;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - B - T);
+  let g = '';
+  niceTicks(y0, y1, 5).filter(t => t >= y0 && t <= y1).forEach(t => g += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${o.yfmt ? o.yfmt(t) : fmt(t, 0)}</text>`);
+  niceTicks(x0, x1, Math.min(12, Math.max(4, Math.round(W / 70)))).filter(t => t >= x0 && t <= x1 && (!o.xint || Number.isInteger(t))).forEach(t => g += `<text x="${X(t)}" y="${H - B + 17}" text-anchor="middle">${fmt(t)}</text>`);
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/>`;
+  (o.areas || []).forEach(a => { const pts = a.top.map(p => `${X(p[0])},${Y(p[1])}`).concat(a.bot.slice().reverse().map(p => `${X(p[0])},${Y(p[1])}`)); g += `<polygon points="${pts.join(' ')}" style="fill:${a.color};opacity:.13"/>`; });
+  series.forEach(s => {
+    const d = s.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
+    g += `<path d="${d}" fill="none" style="stroke:${s.color};stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''}/>`;
+    if (s.dots) s.pts.forEach(p => g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2" style="fill:${s.color}"><title>${fmt(p[0])}: ${fmt(p[1])}</title></circle>`);
+    if (s.label){ const p = s.pts[s.pts.length - 1]; g += `<text x="${X(p[0]) - 4}" y="${Y(p[1]) - 8}" text-anchor="end" style="fill:${s.color};font-weight:600">${s.label}</text>`; }
+  });
+  if (o.xl) g += `<text class="axlbl" x="${(L + W - R) / 2}" y="${H - 8}" text-anchor="middle">${o.xl}</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${o.aria || 'chart'}">${g}</svg>`;
+}
+function table(head, rows, o = {}){
+  const c = j => (o.txt || (j === 0 && o.firstTxt)) ? 'txt' : '';
+  return `<div class="tablewrap"><table><thead><tr>${head.map((h, j) => `<th class="${c(j)}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr class="${o.rowCls ? o.rowCls(i) : ''}">${r.map((x, j) => `<td class="${c(j)}">${x}</td>`).join('')}</tr>`).join('')}${o.total ? `<tr class="total">${o.total.map((x, j) => `<td class="${c(j)}">${x}</td>`).join('')}</tr>` : ''}</tbody></table></div>`;
+}
+
+/* rational display: 0.3444 -> 31/90 when a small denominator fits */
+function toFrac(x, maxDen = 100000){
+  if (!isFinite(x)) return null; if (Number.isInteger(x)) return {n:x, d:1};
+  let h1 = 1, h0 = 0, k1 = 0, k0 = 1, b = x;
+  for (let i = 0; i < 40; i++){ const a = Math.floor(b); [h1, h0] = [a * h1 + h0, h1]; [k1, k0] = [a * k1 + k0, k1];
+    if (k1 > maxDen) break; if (Math.abs(x - h1 / k1) < 1e-12 * Math.max(1, Math.abs(x))) return {n:h1, d:k1}; b = 1 / (b - a); if (!isFinite(b)) break; }
+  return null;
+}
+function fr(x, dp = 4){ const f = toFrac(x, 1e6); if (f && f.d === 1) return fmt(f.n, 0); if (f && f.d <= 100000) return `${f.n < 0 ? M : ''}${Math.abs(f.n)}/${f.d}`; return fmt(x, dp); }
+function frBoth(x, dp = 4){ const f = toFrac(x, 1e6); if (f && f.d > 1 && f.d <= 100000) return `${fr(x)} (≈ ${fmt(x, dp)})`; return fr(x, dp); }
+
+/* ---------- equation & point checkers (conics: A x² + B y² + C xy + D x + E y + F = 0) ---------- */
+function conicCoeffs(src, vars = ['x', 'y']){
+  let s = String(src).replace(/²/g, '^2').replace(/−/g, '-').replace(/\s/g, '').toLowerCase();
+  if (!s.includes('=')) s += '=0'; const sides = s.split('='); if (sides.length !== 2 || !sides[0] || !sides[1]) return null;
+  const [vx, vy] = vars, re = new RegExp(`[${vx}${vy}]`, 'g');
+  const f = (x, y) => { const sub = t => t.replace(re, m => `(${m === vx ? x : y})`); const L = evalExpr(sub(sides[0])), R = evalExpr(sub(sides[1])); return L - R; };
+  const F = f(0, 0), p1 = f(1, 0), m1 = f(-1, 0), q1 = f(0, 1), n1 = f(0, -1);
+  const A = (p1 + m1) / 2 - F, D = (p1 - m1) / 2, B = (q1 + n1) / 2 - F, E = (q1 - n1) / 2, C = f(1, 1) - A - B - D - E - F;
+  const v = [A, B, C, D, E, F]; if (!v.every(isFinite)) return null;
+  const chk = (x, y) => A * x * x + B * y * y + C * x * y + D * x + E * y + F;
+  for (const [x, y] of [[2, -3], [-1.5, 2.5], [3, 1]]) if (Math.abs(chk(x, y) - f(x, y)) > 1e-6 * (1 + Math.abs(f(x, y)))) return null;
+  return v;
+}
+function sameConic(u, t){
+  if (!u) return false; const nu = Math.hypot(...u), nt = Math.hypot(...t); if (nu < 1e-12) return false;
+  const a = u.map(v => v / nu), b = t.map(v => v / nt), dot = a.reduce((s, v, i) => s + v * b[i], 0);
+  return Math.abs(Math.abs(dot) - 1) < 1e-7;
+}
+const chkEq = (target, vars) => v => { if (!String(v).trim()) return 'blank'; const u = conicCoeffs(v, vars); return sameConic(u, target) ? 'ok' : 'no'; };
+const lineT = (A, B, C) => [0, 0, 0, A, B, C];               // A x + B y + C = 0
+const circT = (g, f, c) => [1, 1, 0, 2 * g, 2 * f, c];        // x² + y² + 2gx + 2fy + c = 0
+const chkPt = (px, py, tol = 0.011) => v => { const n = String(v).replace(/−/g, '-').match(/-?\d*\.?\d+(\/\d+)?/g); if (!n || n.length < 2) return String(v).trim() ? 'no' : 'blank'; const [a, b] = n.slice(0, 2).map(parseAns); return Math.abs(a - px) <= tol + 1e-9 && Math.abs(b - py) <= tol + 1e-9 ? 'ok' : 'no'; };
+
+/* ---------- set & interval checkers ---------- */
+function splitTop(s){ const out = []; let d = 0, cur = ''; for (const ch of s){ if ('([{'.includes(ch)) d++; if (')]}'.includes(ch)) d--; if (ch === ',' && d === 0){ out.push(cur); cur = ''; } else cur += ch; } if (cur.trim() !== '') out.push(cur); return out; }
+function normEl(e){ e = String(e).replace(/−/g, '-').replace(/\s/g, ''); if (/^\(.*\)$/.test(e)) return '(' + splitTop(e.slice(1, -1)).map(normEl).join(',') + ')'; if (/^\{.*\}$/.test(e)) return '{' + splitTop(e.slice(1, -1)).map(normEl).sort().join(',') + '}'; const v = parseAns(e); if (isFinite(v) && /^[-+]?[\d.\/]+$/.test(e)) return String(+v.toFixed(6)); return e.toLowerCase(); }
+function parseSet(s){ s = String(s).trim(); if (s === '∅' || s === 'phi' || s === 'φ' || s.replace(/\s/g, '') === '{}' || s === '') return []; if (/^\{.*\}$/s.test(s)) s = s.slice(1, -1); return [...new Set(splitTop(s).map(normEl))]; }
+const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u = parseSet(v), t = [...new Set(target.map(normEl))]; return u.length === t.length && t.every(x => u.includes(x)) ? 'ok' : 'no'; };
+function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
+  return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
+const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Accountancy layer (shared by every Accountancy lab; loaded after kit.js) ================= */
+const INR = x => rs(x, 0);                       // ₹1,25,000
+const amt0 = x => (x == null || x === '' ? '' : fmt(x, 0));
+const chg = x => x > 0 ? `<span class="up">+${fmt(x, 0)}</span>` : x < 0 ? `<span class="dn">${M}${fmt(-x, 0)}</span>` : '';
+
+/* ---------- formats (same classes as the PDF pack) ---------- */
+/* journal: rows = [{date, dr:[[particulars, amt]…], cr:[[particulars, amt]…], nar}] — particulars written as the student should (e.g. "Cash A/c", "Ravi") */
+function jt(rows, caption){
+  let tDr = 0, tCr = 0;
+  const body = rows.map(r => { const L = [];
+    r.dr.forEach(([a, v], i) => { tDr += v; L.push(`<tr><td class="d">${i === 0 ? (r.date || '') : ''}</td><td class="p">${a} <span class="dr">Dr.</span></td><td class="lf"></td><td class="amt">${amt0(v)}</td><td class="amt"></td></tr>`); });
+    r.cr.forEach(([a, v]) => { tCr += v; L.push(`<tr><td></td><td class="p to">To ${a}</td><td class="lf"></td><td class="amt"></td><td class="amt">${amt0(v)}</td></tr>`); });
+    if (r.nar) L.push(`<tr class="nar"><td></td><td colspan="4">(${r.nar})</td></tr>`); return L.join(''); }).join('');
+  return `<div class="tablewrap"><table class="jt">${caption ? `<caption>${caption}</caption>` : ''}<thead><tr><th class="txt">Date</th><th class="txt">Particulars</th><th>L.F.</th><th>Dr. (₹)</th><th>Cr. (₹)</th></tr></thead><tbody>${body}<tr class="total"><td></td><td class="txt">Total</td><td></td><td class="amt">${amt0(tDr)}</td><td class="amt">${amt0(tCr)}</td></tr></tbody></table></div>`;
+}
+/* two-sided account / statement. left, right = [[particulars, amt, date?]…]
+   o.bal → add Balance c/d, totals and Balance b/d automatically; o.cols = ['Liabilities','Assets'] for a balance sheet (no Dr/Cr, no dates); o.total=false → no totals row */
+function tacc(title, left, right, o = {}){
+  const sum = a => a.reduce((s, x) => s + (x[3] ? 0 : (+x[1] || 0)), 0);   // x[3] = sub-line (workings), not added to the total
+  const L = left.slice(), R = right.slice(); let bd = null;
+  if (o.bal){ const d = sum(L) - sum(R); if (d > 0){ R.push(['By Balance c/d', d, o.cd || '']); bd = ['L', 'To Balance b/d', d]; } else if (d < 0){ L.push(['To Balance c/d', -d, o.cd || '']); bd = ['R', 'By Balance b/d', -d]; } }
+  const tl = sum(L), tr = sum(R), n = Math.max(L.length, R.length), dates = !o.cols;
+  const half = (x, mid) => x ? `${dates ? `<td class="d${mid ? ' mid' : ''}">${x[2] || ''}</td>` : ''}<td class="p${!dates && mid ? ' mid' : ''}${x[3] ? ' sub' : ''}">${x[0]}</td><td class="amt">${amt0(x[1])}</td>` : `${dates ? `<td${mid ? ' class="mid"' : ''}></td>` : ''}<td${!dates && mid ? ' class="mid"' : ''}></td><td></td>`;
+  let rows = ''; for (let i = 0; i < n; i++) rows += `<tr>${half(L[i], false)}${half(R[i], true)}</tr>`;
+  if (o.total !== false) rows += `<tr class="total">${dates ? '<td></td>' : ''}<td></td><td class="amt">${amt0(tl)}</td>${dates ? '<td class="mid"></td>' : ''}<td${dates ? '' : ' class="mid"'}></td><td class="amt">${amt0(tr)}</td></tr>`;
+  if (bd) rows += bd[0] === 'L' ? `<tr>${half([bd[1], bd[2], o.bd || ''], false)}${half(null, true)}</tr>` : `<tr>${half(null, false)}${half([bd[1], bd[2], o.bd || ''], true)}</tr>`;
+  const th = o.cols ? `<tr><th class="txt">${o.cols[0]}</th><th>₹</th><th class="txt mid">${o.cols[1]}</th><th>₹</th></tr>` : `<tr><th class="txt">Date</th><th class="txt">Particulars</th><th>₹</th><th class="txt mid">Date</th><th class="txt">Particulars</th><th>₹</th></tr>`;
+  return `<div class="tacc-wrap"><div class="drcr"><span>${o.cols ? '' : 'Dr.'}</span><span>${title}</span><span>${o.cols ? '' : 'Cr.'}</span></div><div class="tablewrap"><table class="tacc"><thead>${th}</thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* ---------- accounting-equation engine ---------- */
+const EQCOLS = [['cash', 'Cash', 'A'], ['bank', 'Bank', 'A'], ['stock', 'Stock', 'A'], ['debtors', 'Debtors', 'A'], ['furniture', 'Furniture', 'A'], ['machinery', 'Machinery', 'A'], ['prepaid', 'Prepaid Exp.', 'A'],
+  ['creditors', 'Creditors', 'L'], ['loan', 'Bank Loan', 'L'], ['os', 'O/s Expenses', 'L'], ['adv', 'Income in Advance', 'L'], ['capital', 'Capital', 'C']];
+const eqZero = () => Object.fromEntries(EQCOLS.map(c => [c[0], 0]));
+/* steps = [{txt, eff:{col:delta}, note}] → rows with running balances */
+function eqRun(steps){ const bal = eqZero(), rows = []; steps.forEach((s, i) => { Object.entries(s.eff).forEach(([k, v]) => bal[k] += v); rows.push({i:i + 1, txt:s.txt, eff:s.eff, bal:Object.assign({}, bal), note:s.note}); }); return rows; }
+const eqSum = (bal, g) => EQCOLS.filter(c => c[2] === g).reduce((s, c) => s + bal[c[0]], 0);
+function eqTable(rows, o = {}){
+  if (!rows.length) return '<p class="note">No transactions yet.</p>';
+  const used = EQCOLS.filter(c => c[0] === 'cash' || c[0] === 'capital' || rows.some(r => r.eff[c[0]])), A = used.filter(c => c[2] === 'A'), L = used.filter(c => c[2] === 'L'), C = used.filter(c => c[2] === 'C');
+  const head = `<tr><th rowspan="2" class="txt">Tr.</th><th class="grp" colspan="${A.length}">Assets (₹)</th><th class="eq" rowspan="2">=</th><th class="grp l" colspan="${Math.max(L.length, 1)}">Liabilities (₹)</th><th class="eq" rowspan="2">+</th><th class="grp c" colspan="${C.length}">Capital (₹)</th></tr><tr>${A.map(c => `<th>${c[1]}</th>`).join('')}${L.length ? L.map(c => `<th>${c[1]}</th>`).join('') : '<th>—</th>'}${C.map(c => `<th>${c[1]}</th>`).join('')}</tr>`;
+  const cells = (f, extraL) => `${A.map(c => `<td>${f(c[0])}</td>`).join('')}<td class="eq"></td>${L.length ? L.map(c => `<td>${f(c[0])}</td>`).join('') : `<td>${extraL || ''}</td>`}<td class="eq"></td>${C.map(c => `<td>${f(c[0])}</td>`).join('')}`;
+  const body = rows.map((r, k) => `<tr><td class="tx"><b>${r.i}.</b> ${r.txt}</td>${cells(c => chg(r.eff[c] || 0))}</tr>${o.balances !== false || k === rows.length - 1 ? `<tr class="${k === rows.length - 1 ? 'fin' : 'bal'}"><td>${k === rows.length - 1 ? 'Final' : 'New equation'}</td>${cells(c => amt0(r.bal[c]))}</tr>` : ''}`).join('');
+  return `<div class="tablewrap"><table class="eqt">${head}${body}</table></div>`;
+}
+function eqScale(bal){
+  const A = EQCOLS.filter(c => c[2] === 'A' && bal[c[0]]), LC = EQCOLS.filter(c => c[2] !== 'A' && bal[c[0]]), ta = eqSum(bal, 'A'), tl = eqSum(bal, 'L'), tc = eqSum(bal, 'C'), tot = Math.max(ta, tl + tc, 1);
+  const cols = {A:['#2747A6', '#3D5FC9', '#5B7BE0', '#7F9AED', '#A3B6F2', '#C2CEF6', '#DCE3FA'], L:['#B4233A', '#D04A5E', '#E07B8B', '#EEA9B4'], C:['#1F7A4D']};
+  const lab = c => bal[c[0]] / tot < 0.09 ? '' : `${c[1]} ${fmt(bal[c[0]], 0)}`;   // tiny segments: tooltip only
+  const seg = (list, g) => list.map((c, i) => `<i style="flex:${bal[c[0]] / tot};background:${cols[g][i % cols[g].length]}" title="${c[1]} ₹${fmt(bal[c[0]], 0)}">${lab(c)}</i>`).join('');
+  const ok = Math.abs(ta - tl - tc) < 0.5;
+  return `<div class="scale"><div class="row"><span>Assets</span><div class="bar">${seg(A, 'A')}</div><span class="amt">${INR(ta)}</span></div><div class="row"><span>Liabilities + Capital</span><div class="bar">${LC.map((c, i) => `<i style="flex:${bal[c[0]] / tot};background:${c[2] === 'L' ? cols.L[i % 4] : cols.C[0]}" title="${c[1]} ₹${fmt(bal[c[0]], 0)}">${lab(c)}</i>`).join('')}</div><span class="amt">${INR(tl + tc)}</span></div>
+  <p class="${ok ? 'tip' : 'trap'}" style="margin-top:4px"><b>Check:</b> Assets ${INR(ta)} = Liabilities ${INR(tl)} + Capital ${INR(tc)} = ${INR(tl + tc)} ${ok ? '✔ balanced' : '✘ not balanced'}</p></div>`;
+}
+
+/* ---------- account dictionary: modern type (A L C R E) + traditional type/sub-type ---------- */
+const MTYPE = {A:'Asset', L:'Liability', C:'Capital', D:'Capital (reduction: Drawings)', R:'Revenue / Gain', E:'Expense / Loss'};   // D = drawings: a capital-type account that behaves like a debit account
+const TTYPE = {personal:'Personal', real:'Real', nominal:'Nominal'};
+const TSUB = {natural:'natural', artificial:'artificial (legal)', representative:'representative', tangible:'tangible', intangible:'intangible', goods:'goods', '':''};
+const ACC = [
+  ['Cash', 'A', 'real', 'tangible', ['cash in hand', 'cash account']],
+  ['Bank', 'A', 'personal', 'artificial', ['bank account', 'sbi', 'hdfc bank', 'bank balance', 'cash at bank'], 'The bank is a legal person; under the traditional approach Bank A/c is <b>personal (artificial)</b>, not real.'],
+  ['Capital', 'C', 'personal', 'natural', ['owner capital', 'proprietor capital', 'capital account'], 'The owner is a person → personal. Modern: Capital.'],
+  ['Drawings', 'D', 'personal', 'natural', ['drawing', 'drawings account'], 'Drawings reduce capital (contra-capital, normal debit balance); traditional: personal (the owner).'],
+  ['Furniture', 'A', 'real', 'tangible', ['furniture and fixtures', 'furniture account']],
+  ['Machinery', 'A', 'real', 'tangible', ['machine', 'machines', 'plant and machinery', 'sewing machines', 'sewing machine', 'oven']],
+  ['Building', 'A', 'real', 'tangible', ['buildings', 'premises']],
+  ['Land', 'A', 'real', 'tangible', []],
+  ['Stock', 'A', 'real', 'tangible', ['closing stock', 'inventory', 'stock in trade']],
+  ['Investments', 'A', 'real', 'tangible', ['investment']],
+  ['Goodwill', 'A', 'real', 'intangible', []],
+  ['Patents', 'A', 'real', 'intangible', ['patent']],
+  ['Trademark', 'A', 'real', 'intangible', ['trademarks', 'trade mark']],
+  ['Debtors', 'A', 'personal', 'natural', ['debtor', 'sundry debtors', 'customer', 'customers'], 'A debtor is a person who owes us money.'],
+  ['Creditors', 'L', 'personal', 'natural', ['creditor', 'sundry creditors', 'supplier', 'suppliers']],
+  ['Bank Loan', 'L', 'personal', 'artificial', ['loan', 'loan from bank', 'loan from hdfc bank', 'hdfc loan', 'hdfc bank loan', 'bank loan account', 'loan account'], 'Loan from a bank/person: personal (the lender).'],
+  ['Bank Overdraft', 'L', 'personal', 'artificial', ['overdraft', 'od'], 'Overdraft = money we owe the bank → liability, personal (artificial).'],
+  ['Outstanding Salary', 'L', 'personal', 'representative', ['salary outstanding', 'salaries outstanding', 'outstanding salaries', 'o/s salary', 'os salary', 'salary payable', 'salary due'], 'Represents the employees to whom salary is due → representative personal; modern: liability.'],
+  ['Outstanding Rent', 'L', 'personal', 'representative', ['rent outstanding', 'o/s rent', 'os rent', 'rent payable', 'rent due']],
+  ['Outstanding Electricity', 'L', 'personal', 'representative', ['electricity outstanding', 'o/s electricity', 'electricity payable', 'outstanding electricity bill', 'electricity bill outstanding']],
+  ['Outstanding Interest', 'L', 'personal', 'representative', ['interest outstanding', 'o/s interest', 'interest payable', 'interest due', 'outstanding interest on loan']],
+  ['Prepaid Insurance', 'A', 'personal', 'representative', ['insurance prepaid', 'prepaid insurance premium', 'unexpired insurance'], 'Insurance paid in advance = benefit receivable → asset; represents the insurer → representative personal.'],
+  ['Prepaid Rent', 'A', 'personal', 'representative', ['rent prepaid', 'rent paid in advance']],
+  ['Accrued Interest', 'A', 'personal', 'representative', ['interest accrued', 'interest receivable', 'accrued income', 'interest due to us']],
+  ['Accrued Commission', 'A', 'personal', 'representative', ['commission accrued', 'commission receivable']],
+  ['Rent Received in Advance', 'L', 'personal', 'representative', ['advance rent', 'rent in advance', 'unearned rent', 'rent received advance']],
+  ['Commission Received in Advance', 'L', 'personal', 'representative', ['advance commission', 'commission in advance', 'unearned commission']],
+  ['Advance from Customer', 'L', 'personal', 'natural', ['advance from customers', 'customer advance', 'advance received from customer', 'advance received'], 'We owe goods/services to the customer → liability; the customer is a person → personal.'],
+  ['Salary', 'E', 'nominal', '', ['salaries', 'salary paid', 'salary expense', 'salaries account']],
+  ['Wages', 'E', 'nominal', '', ['wages paid']],
+  ['Rent', 'E', 'nominal', '', ['rent paid', 'rent expense', 'shop rent', 'office rent']],
+  ['Electricity', 'E', 'nominal', '', ['electricity expenses', 'electricity charges', 'electricity bill', 'power']],
+  ['Insurance', 'E', 'nominal', '', ['insurance paid', 'insurance expense', 'insurance premium', 'insurance premium paid', 'premium']],
+  ['Advertisement', 'E', 'nominal', '', ['advertising', 'advertisement expenses']],
+  ['Carriage', 'E', 'nominal', '', ['carriage inwards', 'carriage outwards', 'freight', 'cartage']],
+  ['Interest on Loan', 'E', 'nominal', '', ['interest paid', 'interest expense', 'loan interest', 'interest']],
+  ['Commission Received', 'R', 'nominal', '', ['commission', 'commission earned', 'commission income', 'commission recd']],
+  ['Interest Received', 'R', 'nominal', '', ['interest earned', 'interest income', 'interest recd']],
+  ['Rent Received', 'R', 'nominal', '', ['rent earned', 'rent income', 'rent recd']],
+  ['Discount Allowed', 'E', 'nominal', '', ['discount given', 'cash discount allowed']],
+  ['Discount Received', 'R', 'nominal', '', ['discount recd', 'discount earned', 'cash discount received']],
+  ['Bad Debts', 'E', 'nominal', '', ['bad debt', 'bad debts written off']],
+  ['Depreciation', 'E', 'nominal', '', ['depreciation on machinery', 'depreciation expense']],
+  ['Loss by Fire', 'E', 'nominal', '', ['loss of goods by fire', 'loss of stock by fire', 'loss of goods', 'goods lost by fire', 'fire loss']],
+  ['Purchases', 'E', 'real', 'goods', ['purchase', 'goods', 'goods account', 'goods purchased', 'purchases account'], 'Goods A/c (real) is split into Purchases, Sales and Returns for convenience; modern approach: Purchases = expense.'],
+  ['Sales', 'R', 'real', 'goods', ['sale', 'sales account', 'goods sold'], 'Goods going out; modern approach: Sales = revenue.'],
+  ['Purchases Return', 'R', 'real', 'goods', ['purchase return', 'purchases returns', 'return outwards', 'returns outward'], 'Reduces purchases (expense ↓ → credited).'],
+  ['Sales Return', 'E', 'real', 'goods', ['sale return', 'sales returns', 'return inwards', 'returns inward'], 'Reduces sales (revenue ↓ → debited).'],
+  ['Input CGST', 'A', 'personal', 'representative', ['cgst input', 'input cgst account', 'input tax cgst', 'cgst input credit'], 'GST paid on purchases is an asset (credit receivable from Government).'],
+  ['Input SGST', 'A', 'personal', 'representative', ['sgst input', 'input sgst account', 'input tax sgst'], 'GST paid on purchases is an asset.'],
+  ['Input IGST', 'A', 'personal', 'representative', ['igst input', 'input igst account', 'input tax igst'], 'GST paid on inter-state purchases is an asset.'],
+  ['Input UTGST', 'A', 'personal', 'representative', ['utgst input', 'input utgst account'], ''],
+  ['Output CGST', 'L', 'personal', 'representative', ['cgst output', 'output cgst account', 'cgst payable', 'output tax cgst'], 'GST collected on sales is a liability (payable to Government).'],
+  ['Output SGST', 'L', 'personal', 'representative', ['sgst output', 'output sgst account', 'sgst payable'], 'GST collected on sales is a liability.'],
+  ['Output IGST', 'L', 'personal', 'representative', ['igst output', 'output igst account', 'igst payable'], 'GST collected on inter-state sales is a liability.'],
+  ['Output UTGST', 'L', 'personal', 'representative', ['utgst output', 'output utgst account'], ''],
+  ['Freight Inward', 'E', 'nominal', '', ['carriage inward', 'carriage inwards', 'freight inwards', 'freight on purchases', 'carriage on purchases', 'cartage inward', 'freight in'], 'Direct expense on bringing goods in.'],
+  ['Carriage Outward', 'E', 'nominal', '', ['carriage outwards', 'freight outward', 'freight outwards', 'freight on sales', 'carriage on sales', 'delivery charges', 'carriage out'], 'Selling expense.'],
+  ['Stationery', 'E', 'nominal', '', ['printing and stationery', 'stationery expenses', 'office stationery']],
+  ['Telephone Expenses', 'E', 'nominal', '', ['telephone', 'telephone charges', 'telephone bill', 'phone bill', 'mobile expenses']],
+  ['Bank Charges', 'E', 'nominal', '', ['bank service charges', 'service charges', 'bank commission']],
+  ['Charity', 'E', 'nominal', '', ['donation', 'charity expenses', 'goods given as charity']],
+  ['Staff Welfare Expenses', 'E', 'nominal', '', ['staff welfare', 'employee welfare', 'staff gifts', 'gifts to staff']],
+  ['Insurance Claim', 'A', 'personal', 'natural', ['insurance company', 'insurance co', 'claim receivable', 'insurance claim receivable', 'insurance claim account']],
+  ['Bad Debts Recovered', 'R', 'nominal', '', ['bad debt recovered', 'bad debts recovery', 'recovery of bad debts']],
+  ['Interest on Capital', 'E', 'nominal', '', ['interest capital']],
+  ['Interest on Drawings', 'R', 'nominal', '', ['interest drawings']],
+  ['Interest on Investments', 'R', 'nominal', '', ['interest investments', 'interest on investment']],
+  ['Computer', 'A', 'real', 'tangible', ['computers', 'laptop', 'office computer']],
+  ['Profit on Sale of Machinery', 'R', 'nominal', '', ['profit on sale of machine', 'gain on sale of machinery', 'profit on sale of asset']],
+  ['Loss on Sale of Furniture', 'E', 'nominal', '', ['loss on sale of asset', 'loss on sale of old furniture']],
+  ['Loss by Theft', 'E', 'nominal', '', ['loss of goods by theft', 'goods stolen', 'theft loss', 'loss by theft of goods']],
+].map(([n, m, t, ts, syn, note]) => ({n, m, t, ts, syn, note}));
+const STOP = new Set(['a/c', 'ac', 'acc', 'account', 'accounts', 'and', 'co', 'company', 'ltd', 'limited', 'm/s', 'ms', 'the', 'of', 'mr', 'mrs', 'sri', 'shri', 'bros', 'brothers', 'sons', 'traders', 'pvt', 'private',
+  'stores', 'store', 'mart', 'agency', 'agencies', 'enterprises', 'electronics', 'electricals', 'garments', 'stationers', 'mills', 'works', 'industries', 'corporation', 'corp', 'llp']);
+function canon(s){
+  s = String(s).toLowerCase().replace(/&/g, ' and ').replace(/[’']s\b/g, '').replace(/[.,;:()\[\]"'’]/g, ' ').replace(/\s+/g, ' ').trim();
+  s = s.split(' ').filter(w => w && !STOP.has(w)).join(' ');
+  if (/ capital$/.test(s) || s === 'capital') return 'capital';
+  for (const a of ACC){ if (canonRaw(a.n) === s || a.syn.some(x => canonRaw(x) === s)) return canonRaw(a.n); }
+  return s;
+}
+function canonRaw(s){ return String(s).toLowerCase().replace(/&/g, ' and ').replace(/[’']s\b/g, '').replace(/[.,;:()\[\]"'’]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(w => w && !STOP.has(w)).join(' '); }
+const accFind = name => ACC.find(a => canonRaw(a.n) === canon(name)) || null;
+const isDrType = type => type === 'A' || type === 'E' || type === 'D';
+const drcrModern = (type, inc) => isDrType(type) === !!inc ? 'Dr' : 'Cr';   // A/E/Drawings ↑ Dr; L/C/R ↑ Cr; decrease = opposite
+const normalBal = type => isDrType(type) ? 'Debit' : 'Credit';
+const mainType = m => m === 'D' ? 'C' : m;   // for classification answers drawings count as "Capital"
+function tradRule(a, inc){
+  if (a.t === 'nominal') return (a.m === 'E') === !!inc ? 'Debit all expenses and losses' : 'Credit all incomes and gains';
+  if (a.t === 'real') return isDrType(a.m) === !!inc ? 'Debit what comes in' : 'Credit what goes out';
+  return drcrModern(a.m, inc) === 'Dr' ? 'Debit the receiver' : 'Credit the giver';
+}
+
+/* ---------- checkers (return 'ok' | 'no' | 'blank' | 'close') ---------- */
+/* "Cash Dr, Capital Cr" · "Dr Cash / Cr Capital" · "debit cash, credit capital" · "Cash a/c debited and capital credited" */
+function parseDrCr(s){
+  let t = String(s).toLowerCase().replace(/\ba\/cs?\b/g, ' ac ').replace(/[₹\d]+/g, ' ')   // "A/c" → stop word; amounts ignored
+    .replace(/\bdebited\b|\bdebit\b|\bdr\b\.?/g, ' DR ').replace(/\bcredited\b|\bcredit\b|\bcr\b\.?/g, ' CR ').replace(/\bto\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/DR|CR/.test(t)) return null;
+  const parts = t.split(/(DR|CR)/); const out = {DR:[], CR:[]};
+  const clean = x => x.replace(/[,;\/\n|→\-–—.]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const markerFirst = clean(parts[0]) === '';
+  const names = chunk => chunk.split(/\s+(?:and|&|\+|plus)\s+|\s*,\s*/).map(x => canon(x.trim())).filter(Boolean);
+  for (let i = 1; i < parts.length; i += 2){ const side = parts[i], chunk = clean(markerFirst ? parts[i + 1] || '' : parts[i - 1]); out[side].push(...names(chunk)); }
+  if (!markerFirst && !out.CR.length){ const tail = clean(parts[parts.length - 1]); if (tail) out.CR.push(...names(tail)); }   // journal style: "Cash A/c Dr. To Capital A/c"
+  return out;
+}
+const chkDrCr = (dr, cr) => v => { if (!String(v).trim()) return 'blank'; const u = parseDrCr(v); if (!u) return 'no';
+  const same = (a, b) => a.length === b.length && b.every(x => a.includes(x)); const D = dr.map(canon), C = cr.map(canon);
+  if (same(u.DR, D) && same(u.CR, C)) return 'ok';
+  if (same(u.DR, C) && same(u.CR, D)) return 'no';
+  return 'no'; };
+/* classification: "asset; real (tangible)" / "liability – representative personal" */
+const chkClass = (m, t) => v => { const s = String(v).toLowerCase(); if (!s.trim()) return 'blank';
+  const mm = /asset/.test(s) ? 'A' : /liabilit/.test(s) ? 'L' : /capital|drawing/.test(s) ? 'C' : /revenue|income|gain/.test(s) ? 'R' : /expense|loss/.test(s) ? 'E' : null;
+  const tt = /personal/.test(s) ? 'personal' : /real/.test(s) ? 'real' : /nominal/.test(s) ? 'nominal' : null;
+  if (mm === mainType(m) && tt === t) return 'ok'; if (mm === mainType(m) || tt === t) return 'close'; return 'no'; };
+/* one of several accepted words/phrases (substring, case-insensitive); reject if a listed "bad" word appears */
+const chkWords = (good, bad = []) => v => { const s = String(v).toLowerCase().trim(); if (!s) return 'blank'; if (bad.some(b => s.includes(b.toLowerCase()))) return 'no'; return good.some(g => s.includes(g.toLowerCase())) ? 'ok' : 'no'; };
+/* money answers: absolute tolerance ₹0.5 when the answer is ≥ 1000 (students round to the rupee) */
+const chkMoney = ans => v => { const u = parseAns(v); if (!isFinite(u)) return 'blank'; if (Math.abs(u - ans) <= (Math.abs(ans) >= 1000 ? 0.5 : 0.006)) return 'ok'; return Math.abs(u - ans) / Math.max(Math.abs(ans), 1) <= 0.012 ? 'close' : 'no'; };
+
+/* ---------- generic trainer: items = [question, answerIndex, why], opts = option labels; score + streak ---------- */
+const DRILLS = {};
+function mkDrill(box, items, opts, o = {}){
+  const D = DRILLS[box] = {items:shuffle(items.map((_, k) => k)), i:0, right:0, done:0, streak:0, best:store.get(LAB.id + ':drill:' + box, 0)};
+  const render = () => { const el = $('#' + box); if (!el) return;
+    if (D.i >= D.items.length){ D.best = Math.max(D.best, D.right); store.set(LAB.id + ':drill:' + box, D.best); el.innerHTML = `<div class="big-idea"><b>Done: ${D.right}/${D.done}</b> · best ${D.best}/${items.length}. ${D.right === D.done ? 'Perfect! 🎉' : 'Read the explanations you missed and go again.'}</div><div class="actions"><button class="btn primary" data-again="${box}">Play again</button></div>`; $(`[data-again="${box}"]`).onclick = () => mkDrill(box, items, opts, o); return; }
+    const it = items[D.items[D.i]], OPTS = it[3] || opts, order = (o.shuffleOpts || it[3]) ? shuffle(OPTS.map((_, k) => k)) : OPTS.map((_, k) => k);   // it[3]: per-question options
+    el.innerHTML = `<div class="drill"><div class="actions"><span class="badge">${D.i + 1} / ${items.length}</span><span class="badge ok">Correct: ${D.right}</span><span class="badge big">Streak: ${D.streak}</span>${D.best ? `<span class="badge ghost">Best ${D.best}</span>` : ''}</div><div class="q">${typeof it[0] === 'function' ? it[0]() : it[0]}</div><div class="actions ${it[3] ? 'stack' : ''}">${order.map(k => `<button class="btn po" data-k="${k}">${OPTS[k]}</button>`).join('')}</div><div class="why" id="${box}Why"></div></div>`;
+    $$('.po', el).forEach(b => b.onclick = () => { if ($('#' + box + 'Why').innerHTML) return; const k = +b.dataset.k, a = it[1]; D.done++;
+      if (k === a){ D.right++; D.streak++; b.classList.add('sel'); } else { D.streak = 0; b.classList.add('bad'); $(`.po[data-k="${a}"]`, el).classList.add('sel'); }
+      $('#' + box + 'Why').innerHTML = `<div class="${k === a ? 'tip' : 'trap'}" style="margin-top:8px"><b>${k === a ? 'Right!' : `It's "${OPTS[a]}".`}</b> ${it[2]}</div><div class="actions" style="margin-top:8px"><button class="btn primary" id="${box}Next">Next</button></div>`;
+      $('#' + box + 'Next').onclick = () => { D.i++; render(); }; }); };
+  render();
+}
+/* reveal-table helper: cells with class "hid" show on click of [data-reveal] */
+document.addEventListener('click', e => { const b = e.target.closest('[data-reveal]'); if (!b) return; const tbl = b.closest('.panel') || document; const hid = $$('.hid', tbl); if (b.dataset.reveal === 'all') hid.forEach(x => x.classList.remove('hid')); else { const h = hid[0]; if (h) h.classList.remove('hid'); } });
+
+/* ---------- journal-entry parser & matcher (lab 2 onwards) ----------
+   text form, one line per account: "Purchases A/c Dr 54000; To Kapoor & Sons 54000" (separators ; newline or /)
+   expected E = [{acc:'Cash A/c|Cash', side:'DR'|'CR', amt}] — '|' lists accepted alternative names */
+function parseEntry(s){
+  const lines = String(s).split(/\n|;|\s\/\s/).map(x => x.trim()).filter(Boolean); if (!lines.length) return null;
+  return lines.map(raw => { let t = ' ' + raw.toLowerCase().replace(/\ba\/cs?\b/g, ' ac ') + ' '; let side = null;
+    if (/\b(dr|debit|debited)\b/.test(t)) side = 'DR'; else if (/^\s*to\b/.test(t) || /\b(cr|credit|credited)\b/.test(t)) side = 'CR';
+    const nums = t.match(/₹?\s*\d[\d,]*(\.\d+)?/g); const amt = nums ? parseAns(nums[nums.length - 1]) : NaN;
+    t = t.replace(/₹?\s*\d[\d,]*(\.\d+)?/g, ' ').replace(/\b(dr|debit|debited|cr|credit|credited|to|being)\b/g, ' ').replace(/[.:\-–—]/g, ' ');
+    return {acc:canon(t), side, amt, raw}; });
+}
+const accAlts = a => String(a).split('|').map(canon);
+function matchEntry(U, E){ const used = new Set();
+  const res = U.map(u => { const i = E.findIndex((e, k) => !used.has(k) && accAlts(e.acc).includes(u.acc)); if (i < 0) return {u, st:'extra'}; used.add(i); const e = E[i];
+    if (u.side !== e.side) return {u, e, st:'side'}; if (!isFinite(u.amt) || Math.abs(u.amt - e.amt) > 0.5) return {u, e, st:'amt'}; return {u, e, st:'ok'}; });
+  const missing = E.filter((e, k) => !used.has(k)); return {res, missing, ok:missing.length === 0 && res.every(r => r.st === 'ok')}; }
+const chkEntry = E => v => { if (!String(v).trim()) return 'blank'; const U = parseEntry(v); if (!U) return 'no'; return matchEntry(U, E).ok ? 'ok' : 'no'; };
+const entryLines = (dr, cr) => dr.map(([a, v]) => ({acc:a, side:'DR', amt:v})).concat(cr.map(([a, v]) => ({acc:a, side:'CR', amt:v})));
+const firstName = a => String(a).split('|')[0];
+const entryText = (dr, cr) => `${dr.map(([a, v]) => `${firstName(a)} Dr ${fmt(v, 0)}`).join('; ')}; ${cr.map(([a, v]) => `To ${firstName(a)} ${fmt(v, 0)}`).join('; ')}`;
+/* journal-entry grid widget */
+const jgRowHTML = () => `<input class="jg-acc" list="accList" placeholder="e.g. Purchases A/c or Ravi" autocomplete="off"><select class="jg-side"><option value="">Dr/Cr</option><option value="DR">Dr</option><option value="CR">Cr (To)</option></select><input class="jg-amt" type="number" min="0" step="1" placeholder="0">`;
+function jgrid(id, n = 3){ return `<div class="jg" id="${id}"><div class="jg-head"><span>Account</span><span>Dr / Cr</span><span>Amount (₹)</span></div>${Array.from({length:n}, () => `<div class="jg-row">${jgRowHTML()}</div>`).join('')}<div class="actions"><button class="btn small" data-jg-add="${id}">+ line</button></div></div>`; }
+function jgRead(id){ return $$('.jg-row', $('#' + id)).map(r => ({acc:canon($('.jg-acc', r).value), side:$('.jg-side', r).value || null, amt:+$('.jg-amt', r).value, raw:$('.jg-acc', r).value})).filter(r => r.raw.trim() || r.amt); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-jg-add]'); if (!b) return; const row = document.createElement('div'); row.className = 'jg-row'; row.innerHTML = jgRowHTML(); b.closest('.jg').insertBefore(row, b.closest('.actions')); });
+const accDatalist = extra => `<datalist id="accList">${[...new Set(ACC.map(a => a.n + (a.t === 'personal' && a.ts === 'natural' && !/^(Capital|Drawings|Debtors|Creditors)$/.test(a.n) ? '' : ' A/c')).concat(extra || []))].map(x => `<option value="${x}">`).join('')}</datalist>`;
+
+/* ---------- GST helpers ---------- */
+/* gstCalc: list price, trade discount %, freight/packing charged in the invoice, rate %, inter-state?, inclusive? (the amount includes GST) */
+function gstCalc({list, td = 0, freight = 0, rate = 18, inter = false, inclusive = false}){
+  let taxable = list - list * td / 100 + freight; if (inclusive) taxable = taxable * 100 / (100 + rate);
+  const gst = taxable * rate / 100, r = {taxable, gst, total:taxable + gst, rate, inter}; if (inter) r.igst = gst; else { r.cgst = gst / 2; r.sgst = gst / 2; } return r;
+}
+/* ITC set-off in the textbook order: IGST credit → O.IGST → O.CGST → O.SGST; CGST credit → O.CGST → O.IGST; SGST credit → O.SGST → O.IGST (never CGST ↔ SGST) */
+function setoff(c){
+  const I = {I:c.iI || 0, C:c.iC || 0, S:c.iS || 0}, O = {I:c.oI || 0, C:c.oC || 0, S:c.oS || 0}, steps = [], ent = [], nm = {I:'IGST', C:'CGST', S:'SGST'};
+  const use = (from, to) => { const x = Math.min(I[from], O[to]); if (x > 0){ I[from] -= x; O[to] -= x; steps.push({from, to, x, creditLeft:I[from], liabLeft:O[to]}); ent.push([from, to, x]); } };
+  use('I', 'I'); use('I', 'C'); use('I', 'S'); use('C', 'C'); use('C', 'I'); use('S', 'S'); use('S', 'I');
+  const pay = {I:O.I, C:O.C, S:O.S}, cf = {I:I.I, C:I.C, S:I.S}, entries = [];
+  ['I', 'C', 'S'].forEach(from => { const g = ent.filter(e => e[0] === from); if (g.length) entries.push({dr:g.map(e => [`Output ${nm[e[1]]} A/c`, e[2]]), cr:[[`Input ${nm[from]} A/c`, g.reduce((s, e) => s + e[2], 0)]], nar:`Being Input ${nm[from]} set off against ${g.map(e => 'Output ' + nm[e[1]]).join(', then ')}`}); });
+  const payLines = ['I', 'C', 'S'].filter(k => pay[k] > 0).map(k => [`Output ${nm[k]} A/c`, pay[k]]); if (payLines.length) entries.push({dr:payLines, cr:[['Bank A/c', payLines.reduce((s, l) => s + l[1], 0)]], nar:'Being balance GST paid to the Government'});
+  return {steps, pay, cf, entries, cash:pay.I + pay.C + pay.S, nm};
+}
+
+/* ---------- ledger engine (lab 3 onwards): post journal entries → T-accounts → balances → trial balance ---------- */
+const nameOf = a => firstName(a).replace(/\s+A\/c$/i, '');          // 'Cash A/c' → 'Cash' (account title)
+const withAc = a => { const n = nameOf(a); const acc = accFind(n); return acc && !(acc.t === 'personal' && acc.ts === 'natural' && !/^(Capital|Drawings|Debtors|Creditors)$/.test(acc.n)) ? n + ' A/c' : n; };
+class Ledger {
+  constructor(){ this.acc = {}; this.order = []; }
+  get(n){ const k = nameOf(n); if (!this.acc[k]){ this.acc[k] = {name:k, L:[], R:[]}; this.order.push(k); } return this.acc[k]; }
+  open(n, amt, side, date){ const a = this.get(n); (side === 'DR' ? a.L : a.R).push([`${side === 'DR' ? 'To' : 'By'} Balance b/d`, amt, date || '']); }
+  /* e = {date, dr:[[name, amt]], cr:[[name, amt]]}; one-to-many: the single account gets a line per opposite account; many-to-many: 'Sundries' */
+  /* what one line of entry e looks like in its own account: [[particulars, amt]…] */
+  static lines(e, side, own){ const others = (side === 'DR' ? e.cr : e.dr).map(([a, v]) => [nameOf(a), v]), pre = side === 'DR' ? 'To' : 'By';
+    if (others.length === 1) return [[`${pre} ${withAc(others[0][0])}`, own]]; if (own === others.reduce((s, o) => s + o[1], 0)) return others.map(o => [`${pre} ${withAc(o[0])}`, o[1]]); return [[`${pre} Sundries`, own]]; }
+  postLine(e, side, acc, own){ const a = this.get(acc), arr = side === 'DR' ? a.L : a.R; Ledger.lines(e, side, own).forEach(([p, v]) => arr.push([p, v, e.date])); }
+  post(e){ e.dr.forEach(([a, v]) => this.postLine(e, 'DR', a, v)); e.cr.forEach(([a, v]) => this.postLine(e, 'CR', a, v)); }
+  postAll(list){ list.forEach(e => this.post(e)); return this; }
+  static title(k){ const w = withAc(k); return w.endsWith(' A/c') ? w.replace(' A/c', ' Account') : `${k}'s Account`; }
+  bal(n){ const a = this.get(n), dr = a.L.reduce((s, x) => s + x[1], 0), cr = a.R.reduce((s, x) => s + x[1], 0); return {dr, cr, bal:Math.abs(dr - cr), side:dr > cr ? 'DR' : cr > dr ? 'CR' : null}; }
+  tb(){ return this.order.map(k => { const b = this.bal(k); return {name:withAc(k), dr:b.side === 'DR' ? b.bal : 0, cr:b.side === 'CR' ? b.bal : 0}; }).filter(r => r.dr || r.cr); }
+  render(n, o = {}){ const a = this.get(n), b = this.bal(n); return tacc(Ledger.title(a.name), a.L, a.R, Object.assign({bal:!!b.side, total:true}, o)); }
+  renderAll(o = {}){ return `<div class="grid2">${this.order.map(k => this.render(k, o)).join('')}</div>`; }
+}
+/* trial balance table (balance method); rows = [{name, dr, cr}]; o.capital = true → Capital inserted as the balancing figure */
+function tbTable(rows, title, o = {}){
+  let R = rows.slice(); const tdr = R.reduce((s, r) => s + (r.dr || 0), 0), tcr = R.reduce((s, r) => s + (r.cr || 0), 0);
+  if (o.capital){ const c = tdr - tcr; R = [{name:'Capital <i>(balancing figure)</i>', dr:c < 0 ? -c : 0, cr:c > 0 ? c : 0}].concat(R); }
+  const TD = R.reduce((s, r) => s + (r.dr || 0), 0), TC = R.reduce((s, r) => s + (r.cr || 0), 0);
+  return `<div class="tablewrap"><table class="jt tb"><caption>${title}</caption><thead><tr><th>S.No.</th><th class="txt">Name of Account</th><th>L.F.</th><th>Dr. Balance (₹)</th><th>Cr. Balance (₹)</th></tr></thead><tbody>${R.map((r, i) => `<tr${r.cls ? ` class="${r.cls}"` : ''}><td>${i + 1}.</td><td class="txt">${r.name}</td><td></td><td class="amt">${r.dr ? amt0(r.dr) : ''}</td><td class="amt">${r.cr ? amt0(r.cr) : ''}</td></tr>`).join('')}<tr class="total"><td></td><td class="txt">Total</td><td></td><td class="amt">${amt0(TD)}</td><td class="amt">${amt0(TC)}</td></tr></tbody></table></div>${o.note !== false ? `<p class="${Math.abs(TD - TC) < 0.5 ? 'tip' : 'trap'}" style="margin-top:6px">${Math.abs(TD - TC) < 0.5 ? `✔ Totals agree at ${INR(TD)} — posting is arithmetically accurate.` : `✘ Totals differ by ${INR(Math.abs(TD - TC))} (Dr ${INR(TD)} vs Cr ${INR(TC)}).`}</p>` : ''}`;
+}
+
+/* ---------- cash book renderer (lab 4 onwards): single or double column ----------
+   L, R = [{date, part, lf, cash, bank}] ; o.cols = 1 | 2 ; o.bal = true adds Balance c/d (cash always Dr; bank may be overdraft) with o.cd/o.bd dates */
+function cashBook(title, L, R, o = {}){
+  const two = (o.cols || 2) === 2, sum = (a, k) => a.reduce((s, x) => s + (+x[k] || 0), 0);
+  L = L.slice(); R = R.slice(); let bd = [];
+  if (o.bal){ const dc = sum(L, 'cash') - sum(R, 'cash'); if (dc > 0){ R.push({date:o.cd || '', part:'By Balance c/d', cash:dc}); bd.push({side:'L', part:'To Balance b/d', cash:dc}); } else if (dc < 0){ L.push({date:o.cd || '', part:'To Balance c/d <span class="dn">(cash cannot be negative — error!)</span>', cash:-dc}); }
+    if (two){ const db = sum(L, 'bank') - sum(R, 'bank'); if (db > 0){ R.push({date:o.cd || '', part:'By Balance c/d', bank:db}); bd.push({side:'L', part:'To Balance b/d', bank:db}); } else if (db < 0){ L.push({date:o.cd || '', part:'To Balance c/d (overdraft)', bank:-db}); bd.push({side:'R', part:'By Balance b/d (overdraft)', bank:-db}); } } }
+  const tl = {cash:sum(L, 'cash'), bank:sum(L, 'bank')}, tr = {cash:sum(R, 'cash'), bank:sum(R, 'bank')}, n = Math.max(L.length, R.length);
+  const half = (x, mid) => `<td class="d${mid ? ' mid' : ''}">${x ? x.date || '' : ''}</td><td class="p">${x ? x.part : ''}</td><td class="lf">${x ? x.lf || '' : ''}</td><td class="amt">${x && x.cash != null ? amt0(x.cash) : ''}</td>${two ? `<td class="amt">${x && x.bank != null ? amt0(x.bank) : ''}</td>` : ''}`;
+  let rows = ''; for (let i = 0; i < n; i++) rows += `<tr>${half(L[i], false)}${half(R[i], true)}</tr>`;
+  const tot = (t, mid) => `<td${mid ? ' class="mid"' : ''}></td><td></td><td></td><td class="amt">${amt0(t.cash)}</td>${two ? `<td class="amt">${amt0(t.bank)}</td>` : ''}`;
+  rows += `<tr class="total">${tot(tl, false)}${tot(tr, true)}</tr>`;
+  const bdL = bd.filter(b => b.side === 'L'), bdR = bd.filter(b => b.side === 'R');
+  if (bd.length){ const mk = arr => arr.length ? {date:o.bd || '', part:arr[0].part, cash:arr.find(b => b.cash != null)?.cash, bank:arr.find(b => b.bank != null)?.bank} : null; rows += `<tr>${half(mk(bdL), false)}${half(mk(bdR), true)}</tr>`; }
+  const th = (lbl, mid) => `<th class="txt${mid ? ' mid' : ''}">Date</th><th class="txt">${lbl}</th><th>L.F.</th><th>${two ? 'Cash ₹' : 'Amount ₹'}</th>${two ? '<th>Bank ₹</th>' : ''}`;
+  return `<div class="tacc-wrap"><div class="drcr"><span>Dr.</span><span>${title}</span><span>Cr.</span></div><div class="tablewrap"><table class="tacc cb"><thead><tr>${th('Receipts', false)}${th('Payments', true)}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* ---------- final accounts engine (moved from lab 8; used by lab 8 and the Project Companion) ---------- */
+const r2 = x => Math.round(x * 100) / 100;
+/* ---------- final accounts engine ----------
+   TB item: [name, amount, cls]  cls: os pur sret pret sales dexp iexp inc fa ca debtors cap drw bd pdd loan cstock(in TB) liab inv
+   Adjustment: {t:'cstock'|'out'|'pre'|'acc'|'adv'|'dep'|'intloan'|'fbd'|'pdd'|'pdisc'|'fire'|'own'|'samples'|'intcap'|'intdrw'|'mgr', ...} */
+function fin(TB, ADJ){
+  const get = (cls, nm) => TB.filter(x => x[2] === cls && (!nm || x[0] === nm)), one = (cls, nm) => { const r = get(cls, nm)[0]; return r ? r[1] : 0; };
+  const L = {tdr:[], tcr:[], pdr:[], pcr:[], liab:[], assets:[]}, WN = [];
+  const line = (p, amt, inner) => ({p, amt:r2(amt), inner:inner || []});
+  const isDirect = nm => get('dexp', nm).length > 0 || get('os', nm).length > 0;
+  /* Trading debit */
+  L.tdr.push(line('To Opening Stock', one('os')));
+  const pur = get('pur')[0]; let purI = [], purAmt = pur ? pur[1] : 0; if (pur){ if (one('pret')){ purI.push(['', purAmt], ['Less: Purchases Return', -one('pret')]); purAmt -= one('pret'); } }
+  ADJ.filter(a => a.t === 'own' || a.t === 'samples').forEach(a => { if (!purI.length) purI.push(['', purAmt]); purI.push([`Less: ${a.t === 'own' ? 'Goods for personal use' : 'Goods for ' + (a.as === 'Advertisement' ? 'free samples' : a.as.toLowerCase())}`, -a.amt]); purAmt -= a.amt; });
+  L.tdr.push(line(pur && pur[0] === 'Adjusted Purchases' ? 'To Adjusted Purchases' : 'To Purchases', purAmt, purI));
+  const expLine = (x, side) => { const nm = x[0]; let amt = x[1]; const inner = []; ADJ.forEach(a => { if (a.item !== nm) return; if (a.t === 'out'){ if (!inner.length) inner.push(['', amt]); inner.push([`Add: Outstanding${a.note ? ' (' + a.note + ')' : ''}`, a.amt]); amt += a.amt; L.liab.push(line(`Outstanding ${nm}`, a.amt)); WN.push(`${nm} outstanding ${fmt(a.amt, 0)}${a.note ? ' — ' + a.note : ''}`); } if (a.t === 'pre'){ if (!inner.length) inner.push(['', amt]); inner.push([`Less: Prepaid${a.note ? ' (' + a.note + ')' : ''}`, -a.amt]); amt -= a.amt; L.assets.push(line(`Prepaid ${nm}`, a.amt)); WN.push(`${nm} prepaid ${fmt(a.amt, 0)}${a.note ? ' — ' + a.note : ''}`); } });
+    return line(`To ${nm}`, amt, inner); };
+  get('dexp').forEach(x => L.tdr.push(expLine(x)));
+  /* Trading credit */
+  const sales = one('sales'), sret = one('sret'); L.tcr.push(line('By Sales', sales - sret, sret ? [['', sales], ['Less: Sales Return', -sret]] : []));
+  ADJ.filter(a => a.t === 'fire').forEach(a => L.tcr.push(line('By Loss of Goods by Fire', a.cost)));
+  const cs = ADJ.find(a => a.t === 'cstock'); if (cs) L.tcr.push(line('By Closing Stock', cs.amt)); if (one('cstock')) L.assets.push(line('Closing Stock', one('cstock')));
+  const sum = A => A.reduce((s, l) => s + l.amt, 0); const gp = r2(sum(L.tcr) - sum(L.tdr));
+  /* P&L */
+  if (gp >= 0) L.pcr.push(line('By Gross Profit b/d', gp)); else L.pdr.push(line('To Gross Loss b/d', -gp));
+  get('iexp').forEach(x => L.pdr.push(expLine(x)));
+  ADJ.filter(a => a.t === 'samples').forEach(a => { const ex = L.pdr.find(l => l.p === 'To ' + a.as); if (ex){ if (!ex.inner.length) ex.inner.push(['', ex.amt]); ex.inner.push([`Add: Free samples`, a.amt]); ex.amt = r2(ex.amt + a.amt); } else L.pdr.push(line(`To ${a.as} (goods)`, a.amt)); });
+  ADJ.filter(a => a.t === 'intloan').forEach(a => { const paid = one('iexp', 'Interest on Loan'); const ex = L.pdr.find(l => l.p === 'To Interest on Loan'); const out = r2(a.due - paid); WN.push(`Interest on loan due ${a.note} = ${fmt(a.due, 0)}; paid ${fmt(paid, 0)} → outstanding ${fmt(out, 0)}`); if (ex){ ex.inner = [['', paid], ['Add: Outstanding', out]]; ex.amt = a.due; } else L.pdr.push(line('To Interest on Loan', a.due)); a._out = out; });
+  /* bad debts & provisions */
+  const bdTB = one('bd'), fbd = ADJ.filter(a => a.t === 'fbd').reduce((s, a) => s + a.amt, 0), oldP = one('pdd'); let debt = one('debtors'); const debtI = []; if (fbd){ debtI.push(['', debt], ['Less: Further Bad Debts', -fbd]); debt -= fbd; }
+  const pddA = ADJ.find(a => a.t === 'pdd'); let newP = 0; if (pddA){ newP = r2(debt * pddA.pct / 100); WN.push(`New provision for doubtful debts = ${pddA.pct}% × ${fmt(debt, 0)} = ${fmt(newP, 0)}`); }
+  const bdLine = L.pdr.find(l => l.p === 'To Bad Debts'); if (bdLine) L.pdr.splice(L.pdr.indexOf(bdLine), 1);
+  if (bdTB || fbd || pddA || oldP){ const charge = r2(bdTB + fbd + newP - oldP);
+    if (charge >= 0){ const inner = []; if (fbd || newP || oldP){ inner.push(['', bdTB]); if (fbd) inner.push(['Add: Further Bad Debts', fbd]); if (newP) inner.push([`Add: New Provision (${pddA.pct}%)`, newP]); if (oldP){ inner.push(['', bdTB + fbd + newP]); inner.push(['Less: Old Provision', -oldP]); } } L.pdr.push(line('To Bad Debts', charge, inner)); if (oldP) WN.push(`Bad debts charge = ${fmt(bdTB, 0)} + ${fmt(fbd, 0)} + ${fmt(newP, 0)} − ${fmt(oldP, 0)} = ${fmt(charge, 0)}`); }
+    else { L.pcr.push(line('By Provision for Doubtful Debts (old)', -charge, [['', oldP], ...(bdTB ? [['Less: Bad Debts', -bdTB]] : []), ...(fbd ? [['Less: Further Bad Debts', -fbd]] : []), ...(newP ? [[`Less: New Provision (${pddA.pct}%)`, -newP]] : [])])); WN.push(`Required ${fmt(bdTB + fbd + newP, 0)} < old provision ${fmt(oldP, 0)} → excess ${fmt(-charge, 0)} credited to P&L`); } }
+  if (newP){ if (!debtI.length) debtI.push(['', debt]); debtI.push(['Less: Provision for Doubtful Debts', -newP]); debt = r2(debt - newP); }
+  const pdisc = ADJ.find(a => a.t === 'pdisc'); if (pdisc){ const d = r2(debt * pdisc.pct / 100); WN.push(`Provision for discount = ${pdisc.pct}% × good debtors ${fmt(debt, 0)} = ${fmt(d, 0)}`); L.pdr.push(line('To Provision for Discount on Debtors', d)); if (!debtI.length) debtI.push(['', debt]); debtI.push(['Less: Provision for Discount', -d]); debt = r2(debt - d); }
+  /* depreciation */
+  const deps = ADJ.filter(a => a.t === 'dep'); const depVals = {}; deps.forEach(a => { const cost = one('fa', a.item); let d; if (a.add){ d = r2((cost - a.add.amt) * a.rate / 100 + a.add.amt * a.rate / 100 * a.add.months / 12); WN.push(`Depreciation on ${a.item} = ${fmt(cost - a.add.amt, 0)} × ${a.rate}% + ${fmt(a.add.amt, 0)} × ${a.rate}% × ${a.add.months}/12 = ${fmt(d, 0)}`); } else { d = r2(cost * a.rate / 100); WN.push(`Depreciation on ${a.item} = ${fmt(cost, 0)} × ${a.rate}% = ${fmt(d, 0)}`); } depVals[a.item] = d; });
+  if (deps.length) L.pdr.push(line('To Depreciation', Object.values(depVals).reduce((s, v) => s + v, 0), deps.length > 1 ? deps.map(a => [a.item, depVals[a.item]]) : []));
+  /* fire loss */
+  ADJ.filter(a => a.t === 'fire').forEach(a => { const loss = a.cost - a.claim; if (loss > 0) L.pdr.push(line('To Loss by Fire', loss, a.claim ? [['', a.cost], ['Less: Claim admitted', -a.claim]] : [])); if (a.claim) L.assets.push(line('Insurance Claim Receivable', a.claim)); WN.push(`Loss by fire: cost ${fmt(a.cost, 0)} credited to Trading; claim ${fmt(a.claim, 0)} is an asset; uninsured ${fmt(loss, 0)} to P&L`); });
+  /* interest on capital / drawings */
+  const cap0 = one('cap'); let capAdd = [], drw = one('drw');
+  const ic = ADJ.find(a => a.t === 'intcap'); let icAmt = 0; if (ic){ icAmt = ic.amt != null ? ic.amt : r2(cap0 * ic.pct / 100); L.pdr.push(line('To Interest on Capital', icAmt)); WN.push(`Interest on capital = ${fmt(cap0, 0)} × ${ic.pct}% = ${fmt(icAmt, 0)}`); }
+  const idw = ADJ.find(a => a.t === 'intdrw'); if (idw) L.pcr.push(line('By Interest on Drawings', idw.amt));
+  /* incomes */
+  get('inc').forEach(x => { let amt = x[1]; const inner = []; ADJ.forEach(a => { if (a.item !== x[0]) return; if (a.t === 'acc'){ if (!inner.length) inner.push(['', amt]); inner.push(['Add: Accrued', a.amt]); amt += a.amt; L.assets.push(line(`Accrued ${x[0]}`, a.amt)); WN.push(`${x[0]} accrued ${fmt(a.amt, 0)}${a.note ? ' — ' + a.note : ''}`); } if (a.t === 'adv'){ if (!inner.length) inner.push(['', amt]); inner.push(['Less: Received in Advance', -a.amt]); amt -= a.amt; L.liab.push(line(`${x[0]} in Advance`, a.amt)); } }); L.pcr.push(line(`By ${x[0]}`, amt, inner)); });
+  /* manager's commission last */
+  const npBefore = r2(sum(L.pcr) - sum(L.pdr)); const mg = ADJ.find(a => a.t === 'mgr'); let mgA = 0; if (mg){ mgA = mg.basis === 'after' ? r2(npBefore * mg.pct / (100 + mg.pct)) : r2(npBefore * mg.pct / 100); L.pdr.push(line(`To Manager's Commission`, mgA)); L.liab.push(line(`Manager's Commission Outstanding`, mgA)); WN.push(`Manager's commission = ${fmt(npBefore, 0)} × ${mg.pct}/${mg.basis === 'after' ? 100 + mg.pct : 100} = ${fmt(mgA, 0)} (${mg.basis} charging)`); }
+  const np = r2(npBefore - mgA); if (np >= 0) L.pdr.push(line('To Net Profit (transferred to Capital A/c)', np)); else L.pcr.push(line('By Net Loss (transferred to Capital A/c)', -np));
+  /* balance sheet */
+  const ownG = ADJ.filter(a => a.t === 'own').reduce((s, a) => s + a.amt, 0); const drwTot = drw + ownG;
+  const capI = [['', cap0]]; if (icAmt) capI.push(['Add: Interest on Capital', icAmt]); capI.push([np >= 0 ? 'Add: Net Profit' : 'Less: Net Loss', np]); if (drwTot || idw){ capI.push(['', cap0 + icAmt + np]); if (drwTot) capI.push([`Less: Drawings${ownG ? ' (' + fmt(drw, 0) + ' + ' + fmt(ownG, 0) + ')' : ''}`, -drwTot]); if (idw) capI.push(['Less: Interest on Drawings', -idw.amt]); }
+  const capClose = r2(cap0 + icAmt + np - drwTot - (idw ? idw.amt : 0)); L.liab.unshift(line('Capital', capClose, capI));
+  get('loan').forEach(x => { const il = ADJ.find(a => a.t === 'intloan' && a.item === x[0]); L.liab.push(line(x[0], x[1] + (il ? il._out : 0), il ? [['', x[1]], ['Add: Interest Outstanding', il._out]] : [])); });
+  get('liab').forEach(x => L.liab.push(line(x[0], x[1])));
+  const outs = L.liab.filter(l => /^Outstanding /.test(l.p)); if (outs.length > 1){ outs.forEach(l => L.liab.splice(L.liab.indexOf(l), 1)); L.liab.push(line('Outstanding Expenses', outs.reduce((s, l) => s + l.amt, 0), outs.map(l => [l.p.replace('Outstanding ', ''), l.amt]))); }
+  const assets = []; get('fa').forEach(x => assets.push(line(x[0], x[1] - (depVals[x[0]] || 0), depVals[x[0]] ? [['', x[1]], ['Less: Depreciation', -depVals[x[0]]]] : [])));
+  get('inv').forEach(x => assets.push(line(x[0], x[1]))); if (cs) assets.push(line('Closing Stock', cs.amt)); const csTB = L.assets.find(l => l.p === 'Closing Stock'); if (csTB){ assets.push(csTB); L.assets.splice(L.assets.indexOf(csTB), 1); }
+  if (get('debtors').length) assets.push(line('Debtors', debt, debtI)); get('ca').forEach(x => assets.push(line(x[0], x[1])));
+  const extra = L.assets; const cashIdx = assets.findIndex(l => /^Cash/.test(l.p)); assets.splice(cashIdx < 0 ? assets.length : cashIdx, 0, ...extra); L.assets = assets;
+  return {L, gp, np, npBefore, mgA, capClose, bsTotal:r2(sum(L.liab)), bsA:r2(sum(L.assets)), debtNet:debt, newP, depVals, WN, tdr:sum(L.tdr), tcr:sum(L.tcr), plTot:sum(L.pdr)}; }
+/* three-column T renderer */
+function sideRows(lines){ const rows = []; lines.forEach(l => { if (!l.inner.length){ rows.push([l.p, '', amt0(l.amt)]); return; } l.inner.forEach((x, i) => { const last = i === l.inner.length - 1; rows.push([i === 0 ? l.p + (x[0] ? '<br>&nbsp;&nbsp;' + x[0] : '') : '&nbsp;&nbsp;' + x[0], amt0(Math.abs(x[1])), last ? amt0(l.amt) : '']); }); }); return rows; }
+function tform(title, L, R, o = {}){ const a = sideRows(L), b = sideRows(R), n = Math.max(a.length, b.length), tl = L.reduce((s, l) => s + l.amt, 0), tr = R.reduce((s, l) => s + l.amt, 0);
+  let rows = ''; for (let i = 0; i < n; i++){ const x = a[i] || ['', '', ''], y = b[i] || ['', '', '']; rows += `<tr><td class="p">${x[0]}</td><td class="amt in">${x[1]}</td><td class="amt">${x[2]}</td><td class="p mid">${y[0]}</td><td class="amt in">${y[1]}</td><td class="amt">${y[2]}</td></tr>`; }
+  rows += `<tr class="total"><td></td><td></td><td class="amt">${amt0(tl)}</td><td class="mid"></td><td></td><td class="amt">${amt0(tr)}</td></tr>`;
+  return `<div class="tacc-wrap"><div class="drcr"><span>${o.bs ? '' : 'Dr.'}</span><span>${title}</span><span>${o.bs ? '' : 'Cr.'}</span></div><div class="tablewrap"><table class="tacc fs"><thead><tr><th class="txt">${o.bs ? 'Liabilities' : 'Particulars'}</th><th>₹</th><th>₹</th><th class="txt mid">${o.bs ? 'Assets' : 'Particulars'}</th><th>₹</th><th>₹</th></tr></thead><tbody>${rows}</tbody></table></div></div>`; }
+function renderFin(F, who, o = {}){ const yr = 'for the year ended 31st March, 2026'; const T = tform(`Trading Account of ${who} ${yr}`, [...F.L.tdr, ...(F.gp >= 0 ? [{p:'To Gross Profit c/d', amt:F.gp, inner:[]}] : [])], [...F.L.tcr, ...(F.gp < 0 ? [{p:'By Gross Loss c/d', amt:-F.gp, inner:[]}] : [])]);
+  const P = tform(`Profit and Loss Account of ${who} ${yr}`, F.L.pdr, F.L.pcr), B = tform(`Balance Sheet of ${who} as at 31st March, 2026`, F.L.liab, F.L.assets, {bs:true});
+  const W = F.WN.length ? `<details class="calc" open><summary>Working notes</summary><ol>${F.WN.map(w => `<li>${w}</li>`).join('')}</ol></details>` : '';
+  return {T, P, B, W}; }
+
+
+/* ================= Chapter 20 · Accounts from Incomplete Records ================= */
+const RL = LAB.render, AL = LAB.after;
+const R2 = x => Math.round(x * 100) / 100;
+const sumA = a => a.reduce((s, x) => s + x[1], 0);
+function soa(title, liabs, assets, o = {}){ const A = sumA(assets), Lb = sumA(liabs), cap = R2(A - Lb); const L = liabs.slice(), R = assets.slice(); if (cap >= 0) L.push([`<b>Capital (balancing figure)</b>`, cap]); else R.push([`<b>Deficiency (Capital)</b>`, -cap]); const n = Math.max(L.length, R.length); let rows = ''; for (let i = 0; i < n; i++){ const x = L[i], y = R[i]; rows += `<tr><td class="txt">${x ? x[0] : ''}</td><td class="amt">${x ? amt0(x[1]) : ''}</td><td class="txt mid">${y ? y[0] : ''}</td><td class="amt">${y ? amt0(y[1]) : ''}</td></tr>`; } const tot = Math.max(sumA(L), sumA(R));
+  return {cap, html:`<div class="tablewrap"><table class="jt"><caption>${title}</caption><thead><tr><th class="txt">Liabilities</th><th>₹</th><th class="txt mid">Assets</th><th>₹</th></tr></thead><tbody>${rows}<tr class="total"><td class="txt"></td><td class="amt">${amt0(tot)}</td><td class="mid"></td><td class="amt">${amt0(tot)}</td></tr></tbody></table></div>${o.note ? `<p class="note">${o.note}</p>` : ''}`}; }
+/* statement of profit or loss: P = {close, drw:[[label, amt]], add, open, less:[[label, amt]], plus:[[label, amt]]} */
+function spl(P, year = '31st March, 2027'){ const drw = sumA(P.drw || []), less = sumA(P.less || []), plus = sumA(P.plus || []); const adj = R2(P.close + drw - (P.add || 0)), pb = R2(adj - P.open), np = R2(pb - less + plus);
+  const rows = [['Capital at the end of the year', '', fmt(P.close, 0)]]; if ((P.drw || []).length === 1) rows.push([`Add: Drawings (${P.drw[0][0]})`, '', fmt(drw, 0)]); else if ((P.drw || []).length > 1){ rows.push(['Add: Drawings:', '', '']); P.drw.forEach(d => rows.push([`&nbsp;&nbsp;${d[0]}`, fmt(d[1], 0), ''])); rows.push(['', '', fmt(drw, 0)]); }
+  if (drw) rows.push(['', '', fmt(P.close + drw, 0)]); if (P.add){ rows.push(['Less: Additional capital introduced', '', `(${fmt(P.add, 0)})`]); rows.push(['Adjusted capital at the end', '', fmt(adj, 0)]); }
+  rows.push(['Less: Capital at the beginning of the year', '', `(${fmt(P.open, 0)})`]); rows.push([`<b>${pb >= 0 ? 'Profit' : 'Loss'} before adjustments</b>`, '', `<b>${pb < 0 ? '(' + fmt(-pb, 0) + ')' : fmt(pb, 0)}</b>`]);
+  if ((P.less || []).length){ rows.push(['Less:', '', '']); P.less.forEach(d => rows.push([`&nbsp;&nbsp;${d[0]}`, fmt(d[1], 0), ''])); rows.push(['', '', `(${fmt(less, 0)})`]); rows.push(['', '', fmt(R2(pb - less), 0)]); }
+  if ((P.plus || []).length){ P.plus.forEach(d => rows.push([`Add: ${d[0]}`, '', fmt(d[1], 0)])); }
+  rows.push([`<b>Net ${np >= 0 ? 'Profit' : 'Loss'} for the year</b>`, '', `<b>${np < 0 ? '(' + fmt(-np, 0) + ')' : fmt(np, 0)}</b>`]);
+  return {pb, np, drw, html:`<div class="tablewrap"><table class="jt"><caption>Statement of Profit or Loss for the year ended ${year}</caption><thead><tr><th class="txt">Particulars</th><th>₹</th><th>₹</th></tr></thead><tbody>${rows.map(r => `<tr><td class="txt">${r[0]}</td><td class="amt">${r[1]}</td><td class="amt">${r[2]}</td></tr>`).join('')}</tbody></table></div>`}; }
+/* presets */
+const SOA = {
+ kiran0:{t:'Kiran — 1 April 2026 (Illus. 3)', title:'Statement of Affairs as at 1st April, 2026', L:[['Creditors', 70000], ['Bills Payable', 20000]], A:[['Cash', 15000], ['Bank', 45000], ['Debtors', 80000], ['Stock', 110000], ['Furniture', 50000]]},
+ kiran1:{t:'Kiran — 31 March 2027 (Illus. 3)', title:'Statement of Affairs as at 31st March, 2027', L:[['Creditors', 85000], ['Bank Loan', 40000], ['Outstanding Rent', 5000]], A:[['Cash', 22000], ['Bank', 68000], ['Debtors', 115000], ['Stock', 140000], ['Furniture', 50000], ['Machinery', 60000]]},
+ ramesh0:{t:'Ramesh — 1 April 2026 (Illus. 4)', title:'Statement of Affairs as at 1st April, 2026', L:[['Creditors', 95000], ['Outstanding Salary', 6000]], A:[['Cash in hand', 12000], ['Cash at bank', 48000], ['Debtors', 120000], ['Stock', 135000], ['Furniture', 40000], ['Machinery', 150000]]},
+ ramesh1:{t:'Ramesh — 31 March 2027, book figures (Illus. 4)', title:'Statement of Affairs as at 31st March, 2027', L:[['Bank Overdraft', 25000], ['Creditors', 110000], ['Outstanding Salary', 8000]], A:[['Cash in hand', 18000], ['Debtors', 160000], ['Stock', 202000], ['Furniture', 40000], ['Machinery (1,50,000 + 60,000)', 210000], ['Prepaid Insurance', 3000]]},
+ sohan:{t:'Sohan — 31 March 2027 (Illus. 5; the flat is personal)', title:'Statement of Affairs as at 31st March, 2027', L:[['Creditors', 48000], ['Loan from wife (for the business)', 40000]], A:[['Cash', 8000], ['Debtors', 62000], ['Stock', 95000], ['Delivery van', 120000]], trap:['Residential flat ₹25,00,000', 'Personal asset — excluded']},
+ meera:{t:'Meera — deficiency (competency)', title:'Statement of Affairs as at 31st March, 2027', L:[['Liabilities (total)', 410000]], A:[['Assets (total)', 360000]]},
+ raghav:{t:'Raghav\'s tea stall — 31 March 2027 (case)', title:'Statement of Affairs as at 31st March, 2027', L:[['Milk vendor (creditor)', 25000]], A:[['Stall assets', 145000]]},
+};
+const PL = {
+ arjun:{t:'Arjun (Illus. 1)', close:520000, drw:[['8,000 × 12', 96000]], add:50000, open:400000},
+ nisha:{t:'Nisha (Illus. 2, a loss)', close:240000, drw:[['cash', 45000]], add:20000, open:300000},
+ kiran:{t:'Kiran (Illus. 3)', close:325000, drw:[['4,000 × 12', 48000]], add:30000, open:210000},
+ ramesh:{t:'Ramesh (Illus. 4, with adjustments — Route A)', close:490000, drw:[['Cash (5,000 × 12)', 60000], ['Goods', 6000]], add:50000, open:404000, less:[['Depreciation on machinery (1,50,000 × 10% + 60,000 × 10% × 6/12)', 18000], ['Depreciation on furniture (40,000 × 10%)', 4000], ['Further bad debts', 4000], ['Provision for doubtful debts 5% of (1,60,000 − 4,000)', 7800], ['Interest on capital (4,04,000 × 6% + 50,000 × 6% × 6/12)', 25740]], plus:[['Interest on drawings (60,000 × 6% × 5½/12)', 1650]]},
+ rameshB:{t:'Ramesh — Route B (closing assets already net)', close:456200, drw:[['Cash (5,000 × 12)', 60000], ['Goods', 6000]], add:50000, open:404000, less:[['Interest on capital', 25740]], plus:[['Interest on drawings', 1650]]},
+ sohan:{t:'Sohan (Illus. 5)', close:197000, drw:[['Cash (3,000 × 12)', 36000], ['Life insurance premium paid by the business', 6000]], add:0, open:150000},
+ raghav:{t:'Raghav (case)', close:120000, drw:[['2,000 × 12', 24000]], add:10000, open:80000},
+};
+const bridge = (open, add, profit, drw, close) => { const W = 600, H = 170, m = Math.max(open, close, open + add + Math.max(profit, 0)) * 1.1, x = v => 40 + 520 * v / m; const seg = (a, b, y, c, lab) => `<rect x="${x(Math.min(a, b))}" y="${y}" width="${Math.abs(x(b) - x(a))}" height="26" fill="${c}" rx="4"/><text x="${(x(a) + x(b)) / 2}" y="${y + 17}" text-anchor="middle" font-size="11" fill="#fff">${lab}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto"><text x="40" y="18" font-size="12" fill="var(--muted)">Opening capital → + additional → ± profit → − drawings → closing capital</text>${seg(0, open, 30, 'var(--accent)', 'Opening ' + fmt(open, 0))}${add ? seg(open, open + add, 60, '#0e9f6e', '+ Additional ' + fmt(add, 0)) : ''}${seg(open + add, open + add + profit, 90, profit >= 0 ? '#d97706' : '#dc2626', (profit >= 0 ? '+ Profit ' : '− Loss ') + fmt(Math.abs(profit), 0))}${seg(open + add + profit - drw, open + add + profit, 120, '#6b7280', '− Drawings ' + fmt(drw, 0))}<line x1="${x(close)}" y1="28" x2="${x(close)}" y2="150" stroke="var(--accent)" stroke-dasharray="4 3"/><text x="${x(close)}" y="162" text-anchor="middle" font-size="12" fill="var(--accent)">Closing ${fmt(close, 0)}</text></svg>`; };
+
+/* ---------- start ---------- */
+RL.start = () => `
+ <section class="panel"><div class="eyebrow">Chapter 20 · Unit 3 Financial Statements of Sole Proprietorship (24 marks)</div>
+  <h2>Incomplete Records: profit is the change in capital</h2>
+  <p class="big-idea"><b>The big idea:</b> with only a cash book and personal accounts, there is no trial balance and no Trading &amp; P&amp;L A/c. So capital is found on two dates from a <b>Statement of Affairs</b> (assets − liabilities = capital, the balancing figure), and <b>profit = closing capital + drawings − additional capital − opening capital</b>. Then adjust: deduct depreciation, bad debts, provisions and interest on capital; add interest on drawings. Personal assets stay out; a negative capital is a <b>deficiency</b>. The conversion method is <b>not</b> in the 2026-27 syllabus.</p>
+  <div class="map">
+   <button class="mapcard" data-go="soa"><span class="q">Statement of Affairs</span><span class="t">Seven statements: spot personal items, find the balancing figure, see the deficiency case.</span><span class="go">Open →</span></button>
+   <button class="mapcard" data-go="profit"><span class="q">Profit machine</span><span class="t">Every illustration as a Statement of Profit or Loss with the capital bridge; your own figures; Route A vs Route B.</span><span class="go">Open →</span></button>
+   <button class="mapcard" data-go="missing"><span class="q">Missing-figure drill</span><span class="t">Any one of opening capital, closing capital, drawings, additional capital or profit — endless practice.</span><span class="go">Open →</span></button>
+   <button class="mapcard" data-go="which"><span class="q">Classify</span><span class="t">Where each special item goes · double vs single entry · Statement of Affairs vs Balance Sheet.</span><span class="go">Open →</span></button>
+   <button class="mapcard" data-go="ex"><span class="q">Worked examples</span><span class="t">${EXN} questions and four generators.</span><span class="go">Open →</span></button>
+  </div></section>
+ <section class="panel"><h3>Memory hooks</h3><ul class="clean"><li><b>C + D − A − O = P</b>: Closing + Drawings − Additional − Opening = Profit.</li><li><b>Drawings</b> = cash taken + goods taken + private bills paid by the business (LIC, income tax). <b>Additional capital</b> = cash brought in + business bills paid from the owner's pocket + private asset brought in.</li><li><b>Route A or Route B, never both:</b> deduct depreciation / bad debts / provision either in the profit statement or in the closing Statement of Affairs.</li><li>Interest on drawings at the end of each month → average 5½ months; evenly through the year → 6 months.</li></ul></section>`;
+
+/* ---------- statement of affairs ---------- */
+let SK = 'kiran0';
+RL.soa = () => { const S = SOA[SK]; return `
+ <section class="panel"><h2>Statement of Affairs builder</h2>
+  <p class="big-idea">List every <b>business</b> asset and liability on the date; capital is the balancing figure. Personal assets (house, private car) and personal liabilities are left out; a loan from a relative <i>for the business</i> is a business liability. If liabilities exceed assets, write "Deficiency" on the assets side.</p>
+  <div class="actions"><span class="lbl">Date:</span>${Object.entries(SOA).map(([k, v]) => `<button class="btn small ${SK === k ? 'sel' : ''}" data-sk="${k}">${v.t.split(' (')[0]}</button>`).join('')}</div>
+  <p class="lede" style="margin-top:6px"><b>${S.t}.</b> Liabilities: ${S.L.map(x => `${x[0]} ${INR(x[1])}`).join('; ')}. Assets: ${S.A.map(x => `${x[0]} ${INR(x[1])}`).join('; ')}${S.trap ? `; also ${S.trap[0]}` : ''}.</p>
+  <div class="grid4"><label>Capital (balancing figure) ₹ — type a negative number for a deficiency<input id="sCap" type="number"></label></div><div class="actions" style="margin-top:8px"><button class="btn primary" id="sChk">Check</button><button class="btn small" id="sShow">Show the statement</button></div><div id="sOut" style="margin-top:8px"></div></section>`; };
+AL.soa = () => { $$('[data-sk]').forEach(b => b.onclick = () => { SK = b.dataset.sk; go('soa'); }); const S = SOA[SK], r = soa(S.title, S.L, S.A, {note:S.trap ? `${S.trap[0]}: ${S.trap[1]}.` : ''});
+  $('#sChk').onclick = () => { const u = +$('#sCap').value; $('#sOut').innerHTML = `<div class="${Math.abs(u - r.cap) <= 0.5 ? 'tip' : 'trap'}">${Math.abs(u - r.cap) <= 0.5 ? '✓ Correct.' : '✗ Not quite.'} Assets ${INR(sumA(S.A))} − liabilities ${INR(sumA(S.L))} = <b>${r.cap >= 0 ? INR(r.cap) : 'deficiency ' + INR(-r.cap)}</b>.</div>${r.html}`; };
+  $('#sShow').onclick = () => { $('#sOut').innerHTML = r.html; }; };
+
+/* ---------- profit machine ---------- */
+let PK = 'arjun';
+RL.profit = () => { const P = PL[PK]; return `
+ <section class="panel"><h2>Profit machine — Statement of Profit or Loss</h2>
+  <p class="big-idea">Closing capital, <b>add</b> drawings (they reduced capital but are not a loss), <b>less</b> additional capital (it raised capital but is not profit), <b>less</b> opening capital → profit before adjustments. Then deduct depreciation, bad debts, provisions, interest on capital; add interest on drawings.</p>
+  <div class="actions"><span class="lbl">Preset:</span>${Object.entries(PL).map(([k, v]) => `<button class="btn small ${PK === k ? 'sel' : ''}" data-pk="${k}">${v.t.split(' (')[0]}${k === 'rameshB' ? ' B' : ''}</button>`).join('')}<button class="btn small ${PK === 'own' ? 'sel' : ''}" data-pk="own">Your own</button></div>
+  <div class="grid4" style="margin-top:8px"><label>Opening capital ₹<input id="pO" type="number" value="${P ? P.open : 200000}"></label><label>Closing capital ₹<input id="pC" type="number" value="${P ? P.close : 260000}"></label><label>Drawings (total) ₹<input id="pD" type="number" value="${P ? sumA(P.drw) : 30000}"></label><label>Additional capital ₹<input id="pA" type="number" value="${P ? P.add : 0}"></label><label>Less: adjustments (depreciation, bad debts, PDD, interest on capital) ₹<input id="pL" type="number" value="${P ? sumA(P.less || []) : 0}"></label><label>Add: interest on drawings etc. ₹<input id="pP" type="number" value="${P ? sumA(P.plus || []) : 0}"></label></div>
+  <div class="actions" style="margin-top:8px"><button class="btn primary" id="pGo">Compute</button></div><div id="pOut" style="margin-top:8px"></div></section>`; };
+AL.profit = () => { $$('[data-pk]').forEach(b => b.onclick = () => { PK = b.dataset.pk; go('profit'); });
+  const run = () => { const P = PL[PK], o = +$('#pO').value, c = +$('#pC').value, d = +$('#pD').value || 0, a = +$('#pA').value || 0, l = +$('#pL').value || 0, p = +$('#pP').value || 0;
+    const Q = P && d === sumA(P.drw) && l === sumA(P.less || []) && p === sumA(P.plus || []) && o === P.open && c === P.close && a === P.add ? P : {close:c, drw:[['total', d]], add:a, open:o, less:l ? [['Adjustments', l]] : [], plus:p ? [['Interest on drawings etc.', p]] : []}; const r = spl(Q);
+    $('#pOut').innerHTML = `${r.html}<p class="tip"><b>${r.pb >= 0 ? 'Profit' : 'Loss'} before adjustments ${INR(Math.abs(r.pb))}; net ${r.np >= 0 ? 'profit' : 'loss'} ${INR(Math.abs(r.np))}.</b> Check: ${fmt(o, 0)} + ${fmt(a, 0)} + ${fmt(r.pb, 0)} − ${fmt(d, 0)} = ${fmt(o + a + r.pb - d, 0)} = closing capital ✓</p>${bridge(o, a, r.pb, d, c)}${PK === 'ramesh' ? `<details class="calc"><summary>Revised Statement of Affairs (Route A, after adjustments)</summary>${soa('Revised Statement of Affairs as at 31st March, 2027', [['Capital: 4,04,000 + 50,000 + 25,740 + 44,110 − 66,000 − 1,650', 456200], ['Bank Overdraft', 25000], ['Creditors', 110000], ['Outstanding Salary', 8000]], [['Cash in hand', 18000], ['Debtors 1,60,000 − 4,000 − 7,800', 148200], ['Stock', 202000], ['Prepaid Insurance', 3000], ['Furniture 40,000 − 4,000', 36000], ['Machinery 2,10,000 − 18,000', 192000]]).html.replace('<b>Capital (balancing figure)</b>', '<b>(check: balancing figure = 0)</b>')}<p class="note">Route B takes the closing assets net (capital 4,56,200) and adjusts only interest on capital and drawings: 4,56,200 + 66,000 − 50,000 − 4,04,000 = 68,200 − 25,740 + 1,650 = 44,110 — the same net profit.</p></details>` : ''}`; };
+  $('#pGo').onclick = run; run(); };
+
+/* ---------- missing figure drill ---------- */
+let MQ = null;
+const R5 = (a, b, s = 1000) => rnd(a / s, b / s) * s;
+function mkMissing(){ const open = R5(100000, 500000), add = pick([0, 0, R5(10000, 80000)]), drw = R5(12000, 96000), profit = pick([1, 1, 1, -1]) * R5(10000, 150000), close = open + add + profit - drw; const vars = {open:['Opening capital', open], close:['Closing capital', close], drw:['Drawings', drw], add:['Additional capital', add], profit:[profit >= 0 ? 'Profit' : 'Loss (enter as a negative number)', profit]}; const keys = Object.keys(vars).filter(k => !(k === 'add' && !add)); const hide = pick(keys); return {vars, hide, open, add, drw, profit, close}; }
+RL.missing = () => `<section class="panel"><h2>Missing-figure drill</h2><p class="big-idea">One equation, five unknowns: <b>Closing = Opening + Additional + Profit − Drawings.</b> Rearrange for whichever is missing.</p><div class="actions"><button class="btn primary" id="mNew">New question</button></div><div id="mQ" style="margin-top:10px"></div></section>
+ <section class="panel"><h3>The five rearrangements</h3>${table(['Find', 'Formula'], [['Profit', 'Closing + Drawings − Additional − Opening'], ['Closing capital', 'Opening + Additional + Profit − Drawings'], ['Opening capital', 'Closing + Drawings − Additional − Profit'], ['Drawings', 'Opening + Additional + Profit − Closing'], ['Additional capital', 'Closing + Drawings − Profit − Opening']], {txt:true})}</section>`;
+AL.missing = () => { const draw = () => { MQ = mkMissing(); const v = MQ.vars; $('#mQ').innerHTML = `<p style="font-size:16px">${Object.keys(v).filter(k => k !== MQ.hide && !(k === 'add' && !MQ.add)).map(k => `${k === 'profit' ? (MQ.profit < 0 ? 'Loss' : 'Profit') : v[k][0]} ${INR(Math.abs(v[k][1]))}`).join('; ')}. Find the <b>${v[MQ.hide][0].toLowerCase()}</b>.</p><div class="grid4"><label>${v[MQ.hide][0]} ₹<input id="mA" type="number"></label></div><div class="actions" style="margin-top:8px"><button class="btn primary" id="mChk">Check</button></div><div id="mFb"></div>`;
+    $('#mChk').onclick = () => { const u = +$('#mA').value, ok = Math.abs(u - MQ.vars[MQ.hide][1]) <= 0.5; const f = {profit:`${fmt(MQ.close, 0)} + ${fmt(MQ.drw, 0)} − ${fmt(MQ.add, 0)} − ${fmt(MQ.open, 0)}`, close:`${fmt(MQ.open, 0)} + ${fmt(MQ.add, 0)} + (${fmt(MQ.profit, 0)}) − ${fmt(MQ.drw, 0)}`, open:`${fmt(MQ.close, 0)} + ${fmt(MQ.drw, 0)} − ${fmt(MQ.add, 0)} − (${fmt(MQ.profit, 0)})`, drw:`${fmt(MQ.open, 0)} + ${fmt(MQ.add, 0)} + (${fmt(MQ.profit, 0)}) − ${fmt(MQ.close, 0)}`, add:`${fmt(MQ.close, 0)} + ${fmt(MQ.drw, 0)} − (${fmt(MQ.profit, 0)}) − ${fmt(MQ.open, 0)}`}[MQ.hide]; $('#mFb').innerHTML = `<div class="${ok ? 'tip' : 'trap'}" style="margin-top:8px"><b>${ok ? '✓ Correct.' : '✗ Not quite.'}</b> ${MQ.vars[MQ.hide][0]} = ${f} = <b>${fmt(MQ.vars[MQ.hide][1], 0)}</b>.</div>${bridge(MQ.open, MQ.add, MQ.profit, MQ.drw, MQ.close)}`; }; };
+  $('#mNew').onclick = draw; draw(); };
+
+/* ---------- classify ---------- */
+const SP_OPTS = ['Add to drawings', 'Additional capital', 'Liability in the Statement of Affairs', 'Asset in the Statement of Affairs', 'Excluded (personal item)', 'Deduct from profit', 'Add to profit'];
+const SP_ITEMS = [['Goods worth ₹6,000 taken for personal use.', 0, 'Drawings in kind.'], ['Life insurance premium of the owner paid by the business.', 0, 'Private expense → drawings.'], ['Owner paid a business creditor ₹5,000 from his own savings.', 1, 'Money brought into the business.'], ['Owner brought his private computer into the office.', 1, 'Asset introduced → additional capital.'], ['Bank overdraft on the closing date.', 2, 'Liability.'], ['Outstanding rent on the closing date.', 2, 'Liability.'], ['Prepaid insurance on the closing date.', 3, 'Asset.'], ['Owner\'s residential flat worth ₹25,00,000.', 4, 'Personal asset — not a business asset.'], ['Loan from the owner\'s wife taken for the business.', 2, 'Business liability.'], ['Depreciation on machinery.', 5, 'Deducted in the Statement of Profit or Loss (Route A).'], ['Interest on capital.', 5, 'Charge against profit.'], ['Interest on drawings.', 6, 'Income of the business.'], ['Provision for doubtful debts.', 5, 'Deducted from profit (or from debtors — never both).'], ['Income received in advance on the closing date.', 2, 'Liability.'], ['Accrued commission on the closing date.', 3, 'Asset.'], ['Income tax of the proprietor paid from the business bank account.', 0, 'Private expense → drawings.'], ['Cash withdrawn ₹2,000 every month for household needs.', 0, 'Drawings 24,000.'], ['Salary allowed to the proprietor (if agreed).', 5, 'Deducted from profit like interest on capital; the cash taken is drawings.']];
+const DS_OPTS = ['Double entry system', 'Single entry (incomplete records)'];
+const DS_ITEMS = [['A trial balance can be prepared.', 0, 'Both aspects recorded → debits = credits.'], ['Usually only the cash book and personal accounts are kept.', 1, 'Real and nominal accounts are missing.'], ['Profit is found by comparing capital at two dates.', 1, 'Statement of Affairs method.'], ['Compulsory for companies.', 0, 'Companies Act, 2013.'], ['Errors and frauds are hard to detect.', 1, 'No arithmetical check.'], ['Cheap and needs no trained accountant.', 1, 'Its main attraction.'], ['Exact gross profit and net profit are known.', 0, 'Through the Trading and P&L A/c.'], ['Financial position is shown by a Balance Sheet based on ledger balances.', 0, 'Verified by a trial balance.']];
+const SB_OPTS = ['Statement of Affairs', 'Balance Sheet'];
+const SB_ITEMS = [['Capital is the balancing figure.', 0, 'Assets − liabilities.'], ['Capital comes from the Capital Account in the ledger.', 1, 'Double entry.'], ['Figures come partly from estimates, memory and physical counts.', 0, 'No real accounts.'], ['Prepared after a trial balance.', 1, 'Arithmetical accuracy checked first.'], ['Its object is to find the capital.', 0, 'The missing figure.'], ['Omission of an asset is unlikely.', 1, 'Every ledger balance must appear.'], ['Less reliable; often not accepted by banks or tax authorities.', 0, 'Based on incomplete records.']];
+RL.which = () => `<section class="panel"><h2>Where does the special item go? (${SP_ITEMS.length})</h2><div id="spD"></div></section><section class="panel"><h2>Double entry or single entry? (${DS_ITEMS.length})</h2><div id="dsD"></div></section><section class="panel"><h2>Statement of Affairs or Balance Sheet? (${SB_ITEMS.length})</h2><div id="sbD"></div></section>`;
+AL.which = () => { mkDrill('spD', SP_ITEMS, SP_OPTS); mkDrill('dsD', DS_ITEMS, DS_OPTS); mkDrill('sbD', SB_ITEMS, SB_OPTS); };
+
+/* ---------- examples ---------- */
+const T = {custom(o){ return o; }};
+const TOPICS = {pl:'Profit from capitals', soa:'Statements of Affairs', adj:'With adjustments', miss:'Missing figures', th:'Theory & cases'};
+const X = (id, topic, src, q, tpl, p) => ({id, topic, src, q, tpl, p});
+const N = (id, topic, src, q, ans, steps, given, find, extra) => X(id, topic, src, q, T.custom, {given, find, unit:'₹', ans, ansText:INR(Math.abs(ans)) + (ans < 0 ? ' (loss)' : ''), check:chkMoney(ans), steps:[...steps, ...(extra ? [extra] : []), `Answer: <b>${INR(Math.abs(ans))}${ans < 0 ? ' loss' : ''}</b>`]});
+const W = (id, topic, src, q, good, bad, ansText, steps, given, find, ph) => X(id, topic, src, q, T.custom, {given, find, ph, ans:NaN, check:chkWords(good, bad), ansText, steps:[...steps, `Answer: <b>${ansText}</b>`]});
+const EX = [
+ N('a1', 'pl', 'Illus. 1', 'Arjun: capital 1 April 2026 ₹4,00,000; 31 March 2027 ₹5,20,000; drawings ₹8,000 per month; additional capital ₹50,000 on 1 Oct 2026. Profit?', 166000, ['Drawings = 8,000 × 12 = 96,000', '5,20,000 + 96,000 − 50,000 − 4,00,000 = 1,66,000'], ['Open 4,00,000', 'Close 5,20,000', 'Drawings 96,000', 'Additional 50,000'], 'Profit', spl(PL.arjun).html),
+ N('a2', 'pl', 'Illus. 2', 'Nisha: capital 1 April 2026 ₹3,00,000; 31 March 2027 ₹2,40,000; drawings ₹45,000; fresh capital ₹20,000. Profit or loss (enter a loss as a negative number)?', -35000, ['2,40,000 + 45,000 − 20,000 = 2,65,000', '2,65,000 − 3,00,000 = (35,000) → a loss'], ['Open 3,00,000', 'Close 2,40,000'], 'Profit / (loss)', spl(PL.nisha).html),
+ N('k1', 'soa', 'Illus. 3', 'Kiran, 1 April 2026: cash 15,000; bank 45,000; debtors 80,000; stock 1,10,000; furniture 50,000; creditors 70,000; bills payable 20,000. Opening capital?', 210000, ['Assets = 3,00,000', 'Liabilities = 90,000 → capital 2,10,000'], ['Assets 3,00,000', 'Liabilities 90,000'], 'Opening capital', soa(SOA.kiran0.title, SOA.kiran0.L, SOA.kiran0.A).html),
+ N('k2', 'soa', 'Illus. 3', 'Kiran, 31 March 2027: cash 22,000; bank 68,000; debtors 1,15,000; stock 1,40,000; furniture 50,000; machinery 60,000; creditors 85,000; bank loan 40,000; outstanding rent 5,000. Closing capital?', 325000, ['Assets = 4,55,000', 'Liabilities = 1,30,000 → capital 3,25,000'], ['Assets 4,55,000', 'Liabilities 1,30,000'], 'Closing capital', soa(SOA.kiran1.title, SOA.kiran1.L, SOA.kiran1.A).html),
+ N('k3', 'pl', 'Illus. 3', 'Kiran: drawings ₹4,000 per month; additional capital ₹30,000 (used to buy machinery). Profit?', 133000, ['3,25,000 + 48,000 − 30,000 − 2,10,000', '= 1,33,000 (the machinery bought with the fresh capital is already in the closing assets)'], ['Close 3,25,000', 'Open 2,10,000'], 'Profit', spl(PL.kiran).html),
+ N('r1', 'soa', 'Illus. 4', 'Ramesh, 1 April 2026: cash 12,000; bank 48,000; debtors 1,20,000; stock 1,35,000; furniture 40,000; machinery 1,50,000; creditors 95,000; outstanding salary 6,000. Opening capital?', 404000, ['Assets 5,05,000 − liabilities 1,01,000', '= 4,04,000'], ['Assets 5,05,000'], 'Opening capital', soa(SOA.ramesh0.title, SOA.ramesh0.L, SOA.ramesh0.A).html),
+ N('r2', 'soa', 'Illus. 4', 'Ramesh, 31 March 2027 (book figures): cash 18,000; bank overdraft 25,000; debtors 1,60,000; stock 2,02,000; furniture 40,000; machinery 2,10,000; creditors 1,10,000; outstanding salary 8,000; prepaid insurance 3,000. Closing capital?', 490000, ['Assets 6,33,000 (overdraft is a liability)', 'Liabilities 1,43,000 → capital 4,90,000'], ['Assets 6,33,000', 'Liabilities 1,43,000'], 'Closing capital', soa(SOA.ramesh1.title, SOA.ramesh1.L, SOA.ramesh1.A).html),
+ N('r3', 'adj', 'Illus. 4', 'Ramesh: drawings ₹5,000 at the end of every month plus goods ₹6,000; additional capital ₹50,000 on 1 Oct 2026. Profit before adjustments?', 102000, ['Drawings = 60,000 + 6,000 = 66,000', '4,90,000 + 66,000 − 50,000 − 4,04,000 = 1,02,000'], ['Close 4,90,000', 'Drawings 66,000'], 'Profit before adjustments'),
+ N('r4', 'adj', 'Illus. 4', 'Ramesh: machinery ₹1,50,000 all year plus ₹60,000 from 1 Oct 2026; 10% p.a. Depreciation on machinery?', 18000, ['1,50,000 × 10% = 15,000', '60,000 × 10% × 6/12 = 3,000 → 18,000'], ['1,50,000 full year', '60,000 for 6 months'], 'Depreciation'),
+ N('r5', 'adj', 'Illus. 4', 'Ramesh: interest on capital @6% p.a. on opening capital ₹4,04,000 and on ₹50,000 brought in on 1 Oct 2026?', 25740, ['4,04,000 × 6% = 24,240', '50,000 × 6% × 6/12 = 1,500 → 25,740'], ['4,04,000 full year', '50,000 for 6 months'], 'Interest on capital'),
+ N('r6', 'adj', 'Illus. 4', 'Ramesh: further bad debts ₹4,000; provision for doubtful debts 5% on debtors ₹1,60,000. Provision?', 7800, ['5% × (1,60,000 − 4,000)', '= 7,800'], ['Debtors 1,60,000', 'FBD 4,000'], 'Provision'),
+ N('r7', 'adj', 'Illus. 4', 'Ramesh: drawings ₹5,000 at the end of each month; interest on drawings @6% p.a.?', 1650, ['Average period 5½ months (end of each month)', '60,000 × 6% × 5.5/12 = 1,650'], ['60,000 in 12 monthly instalments'], 'Interest on drawings'),
+ N('r8', 'adj', 'Illus. 4', 'Ramesh: net profit after all adjustments (depreciation 18,000 + 4,000; bad debts 4,000; PDD 7,800; interest on capital 25,740; interest on drawings 1,650)?', 44110, ['1,02,000 − (18,000 + 4,000 + 4,000 + 7,800 + 25,740) = 42,460', '42,460 + 1,650 = 44,110'], ['Profit before adjustments 1,02,000'], 'Net profit', spl(PL.ramesh).html),
+ N('r9', 'adj', 'Illus. 4', 'Ramesh: revised closing capital after adjustments (4,04,000 + 50,000 + interest 25,740 + NP 44,110 − drawings 66,000 − interest on drawings 1,650)?', 456200, ['4,04,000 + 50,000 + 25,740 + 44,110 = 5,23,850', '5,23,850 − 66,000 − 1,650 = 4,56,200 (= net assets in the revised Statement of Affairs)'], ['Opening 4,04,000'], 'Revised closing capital'),
+ N('r10', 'adj', 'Illus. 4 Route B', 'Ramesh, Route B: closing assets taken net (capital ₹4,56,200). Profit before interest adjustments?', 68200, ['4,56,200 + 66,000 − 50,000 − 4,04,000', '= 68,200; then − 25,740 + 1,650 = 44,110 — same net profit as Route A'], ['Net closing capital 4,56,200'], 'Profit before interest', spl(PL.rameshB).html),
+ N('s1', 'soa', 'Illus. 5', 'Sohan, 31 March 2027: cash 8,000; debtors 62,000; stock 95,000; delivery van 1,20,000; creditors 48,000; loan from his wife for the business 40,000; he also owns a flat worth ₹25,00,000. Closing capital?', 197000, ['Business assets = 2,85,000 (the flat is personal — excluded)', 'Liabilities = 88,000 (the wife\'s loan to the business counts) → 1,97,000'], ['Assets 2,85,000', 'Liabilities 88,000'], 'Closing capital', soa(SOA.sohan.title, SOA.sohan.L, SOA.sohan.A, {note:'Residential flat: personal asset, excluded.'}).html),
+ N('s2', 'pl', 'Illus. 5', 'Sohan: drawings ₹3,000 per month; the business paid his life insurance premium ₹6,000. Total drawings?', 42000, ['36,000 + 6,000', '= 42,000 (LIC premium is the owner\'s private expense)'], ['3,000 × 12', 'LIC 6,000'], 'Drawings'),
+ N('s3', 'pl', 'Illus. 5', 'Sohan: opening capital ₹1,50,000; closing ₹1,97,000; drawings ₹42,000; no additional capital. Profit?', 89000, ['1,97,000 + 42,000 − 0 − 1,50,000', '= 89,000'], ['Close 1,97,000', 'Open 1,50,000'], 'Profit', spl(PL.sohan).html),
+ N('m1', 'miss', 'Illus. 6', 'Closing capital ₹3,80,000; profit ₹90,000; drawings ₹70,000 (incl. goods ₹10,000); additional capital ₹40,000. Opening capital?', 320000, ['Opening = Closing + Drawings − Additional − Profit', '3,80,000 + 70,000 − 40,000 − 90,000 = 3,20,000'], ['Close 3,80,000'], 'Opening capital'),
+ N('m2', 'miss', 'Illus. 7', 'Opening capital ₹2,50,000; closing ₹3,10,000; profit ₹1,05,000; additional capital ₹15,000. Drawings?', 60000, ['Drawings = Opening + Additional + Profit − Closing', '2,50,000 + 15,000 + 1,05,000 − 3,10,000 = 60,000'], ['Open 2,50,000'], 'Drawings'),
+ N('m3', 'miss', 'Illus. 8', 'Opening capital ₹2,00,000; profit ₹64,000; drawings ₹30,000. Closing capital?', 234000, ['2,00,000 + 64,000 − 30,000', '= 2,34,000'], ['Open 2,00,000'], 'Closing capital'),
+ N('m4', 'miss', 'Illus. 8', 'Closing assets: cash 14,000; debtors 90,000; furniture 25,000; stock ?; creditors 75,000; closing capital ₹2,34,000. Closing stock?', 180000, ['Total assets = capital + liabilities = 2,34,000 + 75,000 = 3,09,000', 'Stock = 3,09,000 − (14,000 + 90,000 + 25,000) = 1,80,000'], ['Capital 2,34,000', 'Creditors 75,000'], 'Closing stock'),
+ N('q1', 'miss', 'MCQ', 'Opening capital ₹60,000; closing ₹90,000; drawings ₹10,000; additional capital ₹15,000. Profit?', 25000, ['90,000 + 10,000 − 15,000 − 60,000', '= 25,000'], ['Open 60,000'], 'Profit'),
+ N('q2', 'miss', 'MCQ', 'Closing capital ₹1,20,000; profit ₹30,000; drawings ₹18,000. Opening capital?', 108000, ['1,20,000 + 18,000 − 30,000', '= 1,08,000'], ['Close 1,20,000'], 'Opening capital'),
+ N('q3', 'miss', 'MCQ', 'Capital at the end ₹2,00,000; loss ₹20,000; drawings ₹30,000; no additional capital. Opening capital?', 250000, ['Opening = Closing + Drawings − Additional − Profit; profit is −20,000', '2,00,000 + 30,000 − 0 + 20,000 = 2,50,000'], ['Close 2,00,000', 'Loss 20,000'], 'Opening capital'),
+ N('q4', 'miss', 'Self-test', 'Opening capital ₹1,00,000; closing ₹1,30,000; drawings ₹25,000; fresh capital ₹10,000. Profit?', 45000, ['1,30,000 + 25,000 − 10,000 − 1,00,000', '= 45,000'], ['Open 1,00,000'], 'Profit'),
+ N('c1', 'soa', 'Case', 'Raghav\'s stall: assets ₹1,45,000; owes ₹25,000 to the milk vendor. Closing capital?', 120000, ['1,45,000 − 25,000', '= 1,20,000'], ['Assets 1,45,000', 'Liabilities 25,000'], 'Closing capital'),
+ N('c2', 'pl', 'Case', 'Raghav: opening capital ₹80,000; ₹2,000 per month for household needs; ₹10,000 put in from savings in July. Profit?', 54000, ['Drawings 24,000; additional 10,000', '1,20,000 + 24,000 − 10,000 − 80,000 = 54,000'], ['Close 1,20,000', 'Open 80,000'], 'Profit', spl(PL.raghav).html),
+ N('c3', 'soa', 'Competency', 'Meera: assets ₹3,60,000; liabilities ₹4,10,000. Deficiency?', 50000, ['Liabilities exceed assets by 4,10,000 − 3,60,000', '= 50,000 → shown on the assets side as "Deficiency (Capital)"; capital is negative'], ['Assets 3,60,000', 'Liabilities 4,10,000'], 'Deficiency', soa(SOA.meera.title, SOA.meera.L, SOA.meera.A).html),
+ W('t1', 'th', 'Case', 'Raghav notes only cash and his credit customers in a diary. Which system of accounting does he follow?', ['single', 'incomplete'], ['double'], 'Single entry system (incomplete records)', ['Only cash and personal accounts are kept; no double entry for every transaction'], ['Cash + customers only'], 'System', 'single / double'),
+ W('t2', 'th', 'Self-test', 'The owner paid a business creditor ₹5,000 from his own savings. How is it treated?', ['additional', 'capital introduced', 'fresh capital'], ['drawings'], 'Additional capital (creditors reduced)', ['Money from outside the business has come in to settle a business liability'], ['Paid from own savings'], 'Treatment', 'drawings / additional capital'),
+ W('t3', 'th', 'Illus. 5', 'Sohan owns a residential flat worth ₹25,00,000. Is it included in the business Statement of Affairs?', ['no', 'exclude', 'not included', 'personal'], ['yes', 'included'], 'No — a personal asset is excluded', ['Only business assets and liabilities enter the Statement of Affairs (business entity concept)'], ['Flat 25,00,000'], 'Included?', 'yes / no'),
+ W('t4', 'th', 'Self-test', 'Is the conversion method (Total Debtors / Total Creditors accounts) in the CBSE 2026-27 syllabus?', ['no', 'excluded', 'not'], ['yes'], 'No — only the Statement of Affairs method', ['The syllabus restricts Chapter 20 to ascertaining profit by the Statement of Affairs (capital comparison) method'], ['Syllabus 2026-27'], 'In syllabus?', 'yes / no'),
+ W('t5', 'th', 'MCQ', 'In the Statement of Profit or Loss, is interest on drawings added or deducted?', ['add'], ['deduct', 'less'], 'Added', ['It is an income of the business; interest on capital is deducted'], ['Interest on drawings'], 'Treatment', 'added / deducted'),
+ W('t6', 'th', 'Self-test', 'Where does a bank overdraft go in a Statement of Affairs?', ['liabilit'], ['asset'], 'Liabilities side', ['Money owed to the bank'], ['Bank overdraft'], 'Side', 'assets / liabilities'),
+ W('t7', 'th', 'Competency', 'What is a negative capital called, and on which side is it written?', ['deficiency'], [], 'Deficiency — on the assets side', ['Liabilities exceed assets; "Deficiency (Capital)" is written on the assets side so both sides total the same'], ['Liabilities > assets'], 'Term', 'term'),
+];
+const EXN = EX.length;
+const GEN = {
+  pl(){ const open = R5(100000, 500000), add = pick([0, R5(10000, 80000)]), m = pick([2000, 3000, 4000, 5000, 8000]), goods = pick([0, 0, R5(2000, 12000)]), close = open + add + pick([1, 1, -1]) * R5(10000, 150000) - 12 * m - goods, p = close + 12 * m + goods - add - open;
+    return {q:`Capital on 1 April 2026 ${INR(open)}; on 31 March 2027 ${INR(close)}. Drawings ${INR(m)} per month${goods ? ` and goods worth ${INR(goods)}` : ''}${add ? `; additional capital ${INR(add)} introduced during the year` : ''}. Profit (a loss as a negative number)?`, tpl:T.custom, p:{given:[`Open ${fmt(open, 0)}`, `Close ${fmt(close, 0)}`, `Drawings ${fmt(12 * m + goods, 0)}`, `Additional ${fmt(add, 0)}`], find:'Profit / (loss)', unit:'₹', ans:p, ansText:INR(Math.abs(p)) + (p < 0 ? ' loss' : ''), check:chkMoney(p), steps:[`Drawings = ${m} × 12${goods ? ' + ' + fmt(goods, 0) : ''} = ${fmt(12 * m + goods, 0)}`, `${fmt(close, 0)} + ${fmt(12 * m + goods, 0)} − ${fmt(add, 0)} − ${fmt(open, 0)} = ${fmt(p, 0)}`, spl({close, drw:[['', 12 * m + goods]], add, open}).html, `Answer: <b>${INR(Math.abs(p))}${p < 0 ? ' loss' : ''}</b>`]}}; },
+  soa(){ const A = [['Cash', R5(5000, 30000)], ['Bank', R5(10000, 80000)], ['Debtors', R5(30000, 150000)], ['Stock', R5(40000, 200000)], ['Furniture', R5(10000, 60000)]], Lb = [['Creditors', R5(20000, 120000)], ['Bills Payable', R5(0, 30000)]]; if (Math.random() < 0.3) Lb.push(['Bank Overdraft', R5(5000, 40000)]); const trap = Math.random() < 0.4; const cap = sumA(A) - sumA(Lb);
+    return {q:`On 31 March 2027: ${A.map(x => `${x[0]} ${INR(x[1])}`).join('; ')}; ${Lb.map(x => `${x[0]} ${INR(x[1])}`).join('; ')}${trap ? '; the owner\'s personal car ₹6,00,000' : ''}. Capital?`, tpl:T.custom, p:{given:[`Assets ${fmt(sumA(A), 0)}`, `Liabilities ${fmt(sumA(Lb), 0)}`], find:'Capital', unit:'₹', ans:cap, ansText:INR(cap), check:chkMoney(cap), steps:[`Business assets = ${fmt(sumA(A), 0)}${trap ? ' (the personal car is excluded)' : ''}`, `Liabilities = ${fmt(sumA(Lb), 0)}`, soa('Statement of Affairs as at 31st March, 2027', Lb, A).html, `Answer: <b>${INR(cap)}</b>`]}}; },
+  miss(){ const M = mkMissing(); const v = M.vars; const f = {profit:`${fmt(M.close, 0)} + ${fmt(M.drw, 0)} − ${fmt(M.add, 0)} − ${fmt(M.open, 0)}`, close:`${fmt(M.open, 0)} + ${fmt(M.add, 0)} + (${fmt(M.profit, 0)}) − ${fmt(M.drw, 0)}`, open:`${fmt(M.close, 0)} + ${fmt(M.drw, 0)} − ${fmt(M.add, 0)} − (${fmt(M.profit, 0)})`, drw:`${fmt(M.open, 0)} + ${fmt(M.add, 0)} + (${fmt(M.profit, 0)}) − ${fmt(M.close, 0)}`, add:`${fmt(M.close, 0)} + ${fmt(M.drw, 0)} − (${fmt(M.profit, 0)}) − ${fmt(M.open, 0)}`}[M.hide]; const ans = v[M.hide][1];
+    return {q:`${Object.keys(v).filter(k => k !== M.hide && !(k === 'add' && !M.add)).map(k => `${k === 'profit' ? (M.profit < 0 ? 'Loss' : 'Profit') : v[k][0]} ${INR(Math.abs(v[k][1]))}`).join('; ')}. Find the ${v[M.hide][0].toLowerCase()}.`, tpl:T.custom, p:{given:['Four of the five figures'], find:v[M.hide][0], unit:'₹', ans, ansText:INR(Math.abs(ans)) + (ans < 0 ? ' loss' : ''), check:chkMoney(ans), steps:['Closing = Opening + Additional + Profit − Drawings', `${v[M.hide][0]} = ${f} = ${fmt(ans, 0)}`, `Answer: <b>${INR(Math.abs(ans))}${ans < 0 ? ' loss' : ''}</b>`]}}; },
+  adj(){ const pb = R5(50000, 200000), items = shuffle([['Depreciation on machinery', -R5(3000, 20000)], ['Depreciation on furniture', -R5(1000, 6000)], ['Further bad debts', -R5(1000, 8000)], ['Provision for doubtful debts', -R5(1000, 9000)], ['Interest on capital', -R5(5000, 30000)], ['Interest on drawings', R5(500, 3000)], ['Outstanding expenses not yet provided', -R5(1000, 9000)], ['Prepaid expenses not yet included', R5(500, 4000)]]).slice(0, rnd(3, 5)); const np = pb + items.reduce((s, x) => s + x[1], 0);
+    return {q:`Profit before adjustments ${INR(pb)}. Adjust for: ${items.map(x => `${x[0].toLowerCase()} ${INR(Math.abs(x[1]))}`).join('; ')}. Net profit?`, tpl:T.custom, p:{given:[`Profit before adjustments ${fmt(pb, 0)}`], find:'Net profit', unit:'₹', ans:np, ansText:INR(Math.abs(np)) + (np < 0 ? ' loss' : ''), check:chkMoney(np), steps:[...items.map(x => `${x[0]}: ${x[1] < 0 ? 'deduct' : 'add'} ${fmt(Math.abs(x[1]), 0)}`), `${fmt(pb, 0)} ${items.map(x => `${x[1] < 0 ? '−' : '+'} ${fmt(Math.abs(x[1]), 0)}`).join(' ')} = ${fmt(np, 0)}`, `Answer: <b>${INR(Math.abs(np))}${np < 0 ? ' loss' : ''}</b>`]}}; },
+};
+function genEx(topic){ const g = GEN[topic](); return buildEx(Object.assign({id:'g' + Date.now().toString(36) + rnd(10, 99), topic, topicLabel:{pl:'Profit', soa:'Statement of Affairs', miss:'Missing figure', adj:'Adjustments'}[topic], src:'Random practice'}, g)); }
+let EXF = 'all';
+RL.ex = () => `
+ <section class="panel"><h2>Worked examples: try first, then reveal one step at a time</h2>
+  <p class="lede">${EX.length} questions. Enter a loss as a negative number where the question says so.</p>
+  <div class="filters" id="exF">${[['all', 'All'], ...Object.entries(TOPICS)].map(([k, v]) => `<button class="btn small ${EXF === k ? 'sel' : ''}" data-f="${k}">${v}</button>`).join('')}</div>
+  <div class="actions"><span class="lbl">New random problem:</span>${[['pl', 'Profit from capitals'], ['soa', 'Statement of Affairs'], ['miss', 'Missing figure'], ['adj', 'Adjustments']].map(([k, v]) => `<button class="btn small" data-gen="${k}">+ ${v}</button>`).join('')}</div></section>
+ <div id="genBox" style="display:flex;flex-direction:column;gap:14px"></div>
+ <div class="grid2">${EX.filter(e => EXF === 'all' || e.topic === EXF).map(e => exCard(buildEx(Object.assign({topicLabel:TOPICS[e.topic]}, e)))).join('')}</div>`;
+AL.ex = () => { $('#exF').onclick = e => { const b = e.target.closest('[data-f]'); if (b){ EXF = b.dataset.f; go('ex'); } }; $$('[data-gen]').forEach(b => b.onclick = () => $('#genBox').insertAdjacentHTML('afterbegin', exCard(genEx(b.dataset.gen), {fresh:true}))); };
+
+/* ---------- quiz ---------- */
+const AR = ['Both A and R are true, and R is the correct explanation of A', 'Both A and R are true, but R is not the correct explanation of A', 'A is true but R is false', 'A is false but R is true'];
+QZ.bank = [
+ {q:'Incomplete records are generally kept by:', opts:['small sole traders and partnership firms', 'companies', 'government departments', 'banks'], a:0, why:'Companies must keep double-entry books.'},
+ {q:'A Statement of Affairs is a statement of:', opts:['assets and liabilities', 'incomes and expenses', 'receipts and payments', 'debtors only'], a:0, why:'Capital is the balancing figure.'},
+ {q:'Opening capital ₹60,000; closing ₹90,000; drawings ₹10,000; additional capital ₹15,000. Profit:', opts:['₹25,000', '₹35,000', '₹45,000', '₹15,000'], a:0, why:'90,000 + 10,000 − 15,000 − 60,000.'},
+ {q:'Closing capital ₹1,20,000; profit ₹30,000; drawings ₹18,000. Opening capital:', opts:['₹1,08,000', '₹1,32,000', '₹72,000', '₹1,68,000'], a:0, why:'1,20,000 + 18,000 − 30,000.'},
+ {q:'Capital at the end ₹2,00,000; loss ₹20,000; drawings ₹30,000. Opening capital:', opts:['₹2,50,000', '₹1,50,000', '₹2,10,000', '₹1,90,000'], a:0, why:'2,00,000 + 30,000 + 20,000.'},
+ {q:'Which is NOT a limitation of incomplete records?', opts:['it is economical', 'a trial balance cannot be prepared', 'the true profit is not known', 'the position cannot be judged'], a:0, why:'Economy is an advantage.'},
+ {q:'Under the single entry system the accounts usually kept are:', opts:['cash and personal', 'real', 'nominal', 'all'], a:0, why:'Real and nominal accounts are missing.'},
+ {q:'In the Statement of Profit or Loss, interest on drawings is:', opts:['added', 'deducted', 'ignored', 'added to capital'], a:0, why:'Income of the business.'},
+ {q:'Profit under the Statement of Affairs method =', opts:['closing capital + drawings − additional capital − opening capital', 'closing capital − drawings + additional capital − opening capital', 'opening capital + drawings − closing capital', 'closing capital − opening capital'], a:0, why:'Add back drawings; remove fresh capital.'},
+ {q:'A negative capital in a Statement of Affairs is called:', opts:['deficiency', 'drawings', 'goodwill', 'loss'], a:0, why:'Shown on the assets side.'},
+ {q:'The owner\'s residential house is:', opts:['excluded from the business Statement of Affairs', 'a business asset', 'a business liability', 'added to drawings'], a:0, why:'Business entity concept.'},
+ {q:'Life insurance premium of the owner paid by the business is:', opts:['added to drawings', 'a business expense', 'additional capital', 'a liability'], a:0, why:'Private expense.'},
+ {q:'Business expenses paid by the owner from his private pocket are treated as:', opts:['additional capital', 'drawings', 'a liability', 'ignored'], a:0, why:'Funds brought into the business.'},
+ {q:'The conversion method of finding profit is:', opts:['excluded from the CBSE 2026-27 syllabus', 'the only method allowed', 'used only by companies', 'another name for the Statement of Affairs method'], a:0, why:'Statement of Affairs method only.'},
+ {q:'Depreciation in incomplete-records questions is:', opts:['deducted once — in the profit statement or in the closing Statement of Affairs', 'deducted in both', 'added to profit', 'ignored'], a:0, why:'Never twice.'},
+ {q:'Drawings of ₹5,000 at the end of every month; interest @6% p.a. Average period:', opts:['5½ months', '6 months', '6½ months', '12 months'], a:0, why:'End of each month → 5.5 months.'},
+ {q:'A Statement of Affairs differs from a Balance Sheet because:', opts:['capital is a balancing figure based partly on estimates', 'it has no liabilities', 'it is prepared monthly', 'it shows profit'], a:0, why:'No ledger / trial balance behind it.'},
+ {type:'Assertion–Reason', q:'<b>A:</b> A trial balance cannot be prepared from incomplete records. <b>R:</b> The double entry rules are not followed for all transactions.', opts:AR, a:0, why:'Both true; R explains A.'},
+ {type:'Assertion–Reason', q:'<b>A:</b> Additional capital is deducted from the closing capital when profit is found. <b>R:</b> Additional capital increases the closing capital but is not earned profit.', opts:AR, a:0, why:'Both true; R explains A.'},
+ {type:'Assertion–Reason', q:'<b>A:</b> Incomplete records are suitable for limited companies. <b>R:</b> Incomplete records are simple and economical.', opts:AR, a:3, why:'A is false; R is true.'},
+ {type:'Assertion–Reason', q:'<b>A:</b> The Statement of Affairs is as reliable as a Balance Sheet. <b>R:</b> In a Statement of Affairs, capital is the balancing figure.', opts:AR, a:3, why:'A is false; R is true.'},
+ {type:'Case', q:'Raghav\'s stall: assets ₹1,45,000, owes ₹25,000; opening capital ₹80,000; drawings ₹2,000 a month; ₹10,000 put in from savings. Profit:', opts:['₹54,000', '₹64,000', '₹44,000', '₹74,000'], a:0, why:'1,20,000 + 24,000 − 10,000 − 80,000.'},
+ {type:'Case', q:'Meera: assets ₹3,60,000, liabilities ₹4,10,000. The Statement of Affairs shows:', opts:['Deficiency ₹50,000 on the assets side', 'Capital ₹50,000 on the liabilities side', 'Profit ₹50,000', 'Drawings ₹50,000'], a:0, why:'Liabilities exceed assets.'},
+];
+RL.quiz = () => `<section class="panel"><h2>Quiz: 10 random questions</h2><p class="lede">MCQ, Assertion–Reason and case questions from Chapter 20.</p><div id="quiz"></div></section>`;
+AL.quiz = () => quizStart();
+
+/* ---------- sheet ---------- */
+RL.sheet = () => `
+ <section class="panel"><h2>Format &amp; formula sheet — Chapter 20</h2>
+  ${soa('Statement of Affairs as at … (format)', [['Creditors / Bills Payable', 0], ['Bank Overdraft', 0], ['Outstanding Expenses / Income in Advance', 0], ['Loans (incl. from relatives for the business)', 0]], [['Cash / Bank', 0], ['Debtors (less bad debts & provision if Route B)', 0], ['Stock', 0], ['Prepaid Expenses / Accrued Income', 0], ['Fixed assets (less depreciation if Route B)', 0]]).html.replace(/>0</g, '>xxx<').replace('<b>Capital (balancing figure)</b>', '<b>Capital (balancing figure)</b>')}
+  ${spl({close:0, drw:[['cash + goods + private bills paid', 0]], add:0, open:0, less:[['Depreciation, bad debts, PDD, interest on capital, salary to owner, outstanding expenses not yet provided', 0]], plus:[['Interest on drawings; accrued income / prepaid expenses not yet included', 0]]}, '… (format)').html.replace(/>0</g, '>xxx<').replace(/\(0\)/g, '(xxx)')}
+  ${table(['Topic', 'Must remember'], [['Meaning', 'Records not kept under full double entry; usually only the cash book and personal accounts; also called single entry. Small sole traders / partnerships only — companies cannot (Companies Act, 2013)'], ['Features / limitations', 'No trial balance → no arithmetical check · no true profit (no T&PL) · no true position (Statement of Affairs rests on estimates) · hard to detect fraud · no comparison · trouble with tax, loans, sale · not acceptable for companies'], ['Reasons', 'Easy · economical · quick profit estimate · small business · secrecy · (misuse: hiding income)'], ['Profit formula', 'Closing + Drawings − Additional − Opening = Profit · rearrange for any missing figure'], ['Drawings include', 'Cash taken + goods taken + owner\'s private bills paid by the business (LIC, income tax)'], ['Additional capital includes', 'Cash brought in + business bills paid from the owner\'s pocket + private asset brought in'], ['Adjustments', 'Less: depreciation, bad debts, PDD, interest on capital (time-apportion fresh capital), salary to proprietor · Add: interest on drawings (monthly end → 5½ months average; evenly → 6 months)'], ['Route A / Route B', 'Deduct depreciation / provisions either in the profit statement (A) or in the closing Statement of Affairs (B) — never both; both give the same net profit'], ['Statement of Affairs vs Balance Sheet', 'Incomplete records vs double entry · estimates vs ledger balances · capital = balancing figure vs Capital A/c · less reliable vs reliable · omissions possible vs unlikely · no TB vs after TB'], ['Deficiency', 'Liabilities > assets → negative capital written on the assets side as "Deficiency"'], ['Not in syllabus', 'Conversion method (Total Debtors / Total Creditors / Cash accounts)']], {txt:true})}</section>
+ <section class="panel"><h3>Where marks are lost</h3><ul class="clean">
+  <li>Calling the statement a "Balance Sheet" or omitting the date in its heading.</li>
+  <li>Forgetting goods withdrawn and private expenses paid by the business when totalling drawings.</li>
+  <li>Including the owner's house or private car in the business assets; leaving out a relative's loan given to the business.</li>
+  <li>Charging depreciation / provision twice (closing Statement of Affairs and the profit statement).</li>
+  <li>Interest on additional capital for the whole year when it came in mid-year; interest on drawings for 12 months instead of the average period.</li>
+  <li>A loss written as a plain positive figure without "Loss" or brackets.</li>
+  <li>Book slips: none found — every figure of Illustrations 1–8, the case and the MCQs was recomputed for this lab and matched (Illus. 4 Routes A and B both give ₹44,110; revised capital 4,56,200).</li></ul></section>`;
+
+LAB.examples = EX;
+
+setupLab({id:'acc20', tabs:[['start','Start'],['soa','Statement of Affairs'],['profit','Profit machine'],['missing','Missing figure'],['which','Classify'],['ex','Worked examples'],['quiz','Quiz'],['sheet','Formula sheet']]});
+</script></body></html>

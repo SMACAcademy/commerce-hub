@@ -1,0 +1,357 @@
+<section class="chap t6">
+  <div class="chead"><div><div class="cnum">Chapter 13 · Unit VI Basics of Financial Mathematics</div><h2>Interests and Annuities</h2>
+    <div class="sub">Interest &amp; interest rates · Nominal / effective / real rate · Simple &amp; compound interest · Effective rate · Annuities (ordinary, due, deferred) · FV &amp; PV of annuities</div></div><div class="cmeta">Unit VI · 15 marks</div></div>
+
+<div class="tip"><h4>💡 What the board expects (Learning Outcomes)</h4>
+<ul>
+<li>Distinguish <b>simple interest</b> and <b>compound interest</b>; compute amount/interest, principal, rate, time.</li>
+<li>Differentiate <b>nominal</b>, <b>effective</b> and <b>real</b> interest rates; compute the effective rate for any compounding frequency.</li>
+<li>Define <b>immediate (ordinary) annuity, annuity due, deferred annuity</b>; compute <b>FV and PV</b> of regular annuities.</li>
+<li>Apply to loans, savings, RD, SIP, EMI, sinking funds, retirement planning, insurance premiums.</li>
+</ul></div>
+
+<h3 class="sh">1. Interest and Interest Rates (13.1)</h3>
+<div class="def"><div class="dt">Interest</div>
+<b>Interest</b> is a fee charged on money that is borrowed — the extra amount paid to the lender, along with the original amount (principal), for using someone else's money.
+<ul>
+<li><b>Earning interest</b> — the bank pays <i>you</i> for keeping your savings (an <i>income</i>). e.g. save ₹100 at 5% → ₹105 after a year.</li>
+<li><b>Paying interest</b> — the bank charges <i>you</i> when you borrow (an <i>expense</i>). e.g. borrow ₹100 at 15% → owe ₹115 after a year.</li>
+</ul></div>
+<div class="def"><div class="dt">Interest rate</div>
+The amount of interest due <b>per period</b>, as a proportion (percentage) of the principal lent, deposited or borrowed — "the cost of borrowing or the price for lending".</div>
+
+<div class="two">
+<div class="card"><h3>Origin &amp; theory (short notes)</h3>
+<ul>
+<li><b>Ancient Middle East:</b> "food money" — seeds/livestock lent and returned in larger quantity (they multiply). With coins, interest on coins was introduced.</li>
+<li><b>Medieval era:</b> loans for consumption in bad times; religious institutions forbade interest.</li>
+<li><b>Modern era:</b> borrowing for production/business (industrialisation) → financial institutions.</li>
+<li><b>Aristotle</b> called interest "unnatural"; <b>David Hume</b> ("Of Money") — interest depends on demand for borrowing, supply of riches and profits from commerce; <b>Classical theory</b> — rate balances demand for borrowing and lending.</li>
+</ul></div>
+<div class="card"><h3>Impact of interest rates</h3>
+<table>
+<tr><th></th><th>Low rates</th><th>High rates</th></tr>
+<tr><td>Borrowers / consumers</td><td>Good — lower loan (mortgage) repayments</td><td>Bad for business — higher loan costs</td></tr>
+<tr><td>Savers</td><td>Less worthwhile to save</td><td>More worthwhile to save</td></tr>
+</table>
+Offered rates vary from product to product and bank to bank.</div>
+</div>
+
+<h4 class="ssh">13.1.1 Types of interest rates</h4>
+<table>
+<tr><th style="width:22%">Rate</th><th>Meaning</th><th style="width:30%">Note / example</th></tr>
+<tr><td><b>Nominal rate</b></td><td>The <b>stated (advertised) annual rate</b> on which interest payments are calculated.</td><td>₹10,000 at 5% nominal for 1 year earns ₹500.</td></tr>
+<tr><td><b>Effective rate</b></td><td>Takes <b>compounding</b> over the full term into account; the true annual return. Used to compare offers with different compounding (daily, monthly, annually…).</td><td>Also called <i>Annual Equivalent Rate</i>.</td></tr>
+<tr><td><b>Real rate</b></td><td>Useful when considering the impact of <b>inflation</b> on the nominal rate.</td><td>Common approximation: real ≈ nominal − inflation.</td></tr>
+</table>
+
+<h3 class="sh">2. Simple Interest (13.1.2 (i))</h3>
+<div class="def"><div class="dt">Simple interest method</div>Interest is charged <b>only on the original principal</b>; no interest on accumulated interest. Interest is the same every period.</div>
+<div class="fgrid">
+<span class="f">I = P × i × n &nbsp;(i as decimal)</span>
+<span class="f">SI = <span class="fr"><span>P × R × T</span><span>100</span></span> &nbsp;(R in %)</span>
+<span class="f">A = P + I = P(1 + i n)</span>
+<span class="f">P = <span class="fr"><span>100 × SI</span><span>R × T</span></span>, R = <span class="fr"><span>100 × SI</span><span>P × T</span></span>, T = <span class="fr"><span>100 × SI</span><span>P × R</span></span></span>
+</div>
+<p>P = principal, i = rate per period (decimal), n = number of periods, A = amount.</p>
+
+<div class="ex"><div class="q">(Book Ex 1) A loan of ₹10,000 is issued for 6 years at 5% p.a. simple interest. Find the amount to be repaid.</div>
+<div class="sol">I = 10000 × 0.05 × 6 = ₹3,000. A = 10000 + 3000 = <span class="ans">₹13,000</span> (Ex 2 likewise: 15000 × 8% × 4 = ₹4,800)</div></div>
+<div class="ex"><div class="q">(Book Ex 3) Divide ₹43,500 into two parts so that SI on the first part for 1 year at 9% equals SI on the second for 2 years at 10%.</div>
+<div class="sol">Parts x and (43500 − x): <span class="f"><span class="fr"><span>9x</span><span>100</span></span> = <span class="fr"><span>(43500 − x) × 20</span><span>100</span></span></span> ⇒ 9x = 870000 − 20x ⇒ 29x = 870000 ⇒ x = 30000.<br>
+<span class="ans">₹30,000 at 9% and ₹13,500 at 10%</span> <i>(book misprints 13,500 as "1350")</i></div></div>
+<div class="ex"><div class="q">(Book Ex 4) At what rate % p.a. will a sum triple in 16 years at SI?</div>
+<div class="sol">P = x, A = 3x ⇒ SI = 2x. R = <span class="f"><span class="fr"><span>2x × 100</span><span>x × 16</span></span></span> = <span class="ans">12.5%</span></div></div>
+<div class="ex"><div class="q">(Book Ex 5) A sum at SI amounts to ₹2,200 in 1 year and ₹2,800 in 4 years. Find the sum and the rate.</div>
+<div class="sol"><b>Method 1 (book):</b> P(100 + i) = 220000 …(i), P(100 + 4i) = 280000 …(ii). (ii) ÷ (i): <span class="f"><span class="fr"><span>100 + 4i</span><span>100 + i</span></span> = <span class="fr"><span>14</span><span>11</span></span></span> ⇒ 1100 + 44i = 1400 + 14i ⇒ i = 10%. Then P = 2200 × 100/110 = ₹2,000.<br>
+<b>Method 2 (quick):</b> SI for 3 years = 2800 − 2200 = 600 ⇒ 200 per year ⇒ P = 2200 − 200 = 2000, R = 200/2000 = 10%. <span class="ans">P = ₹2,000; R = 10% p.a.</span></div></div>
+
+<h3 class="sh">3. Compound Interest (13.1.2 (ii))</h3>
+<div class="def"><div class="dt">Compound interest method</div>Interest is charged on <b>principal + accumulated interest</b>; each period's interest is added to the principal (reinvested) to earn more interest. Compounding may be annual, half-yearly, quarterly, monthly… <br>Principal + interest = <b>Compound Amount</b>.</div>
+<div class="fbig">A = P(1 + i)<sup>n</sup> &nbsp;&nbsp;&nbsp; CI = A − P = P[(1 + i)<sup>n</sup> − 1]</div>
+<p>i = <b>rate per period</b>, n = <b>number of periods</b>. If nominal rate r% p.a. is compounded m times a year for t years: <span class="f">i = <span class="fr"><span>r</span><span>100 m</span></span>, n = m t</span>.</p>
+<table class="c">
+<tr><th>Compounding</th><th>m (per year)</th><th>i (rate per period)</th><th>n (periods for t yrs)</th><th>e.g. 12% p.a., 2 yrs</th></tr>
+<tr><td>Annually</td><td>1</td><td>r/100</td><td>t</td><td>i = 0.12, n = 2</td></tr>
+<tr><td>Half-yearly (semi-annually)</td><td>2</td><td>r/200</td><td>2t</td><td>i = 0.06, n = 4</td></tr>
+<tr><td>Quarterly</td><td>4</td><td>r/400</td><td>4t</td><td>i = 0.03, n = 8</td></tr>
+<tr><td>Monthly</td><td>12</td><td>r/1200</td><td>12t</td><td>i = 0.01, n = 24</td></tr>
+<tr><td>Daily</td><td>365</td><td>r/36500</td><td>365t</td><td>—</td></tr>
+</table>
+
+<div class="two">
+<div class="fig"><svg width="320" height="190" viewBox="0 0 320 190" font-family="Inter,DejaVu Sans" font-size="9">
+<line x1="40" y1="150" x2="300" y2="150" stroke="#333"/><line x1="40" y1="150" x2="40" y2="12" stroke="#333"/>
+<g fill="#555"><text x="34" y="153" text-anchor="end">1000</text><text x="34" y="112" text-anchor="end">1500</text><text x="34" y="72" text-anchor="end">2000</text><text x="34" y="31" text-anchor="end">2500</text>
+<text x="40" y="162" text-anchor="middle">0</text><text x="90" y="162" text-anchor="middle">2</text><text x="140" y="162" text-anchor="middle">4</text><text x="190" y="162" text-anchor="middle">6</text><text x="240" y="162" text-anchor="middle">8</text><text x="290" y="162" text-anchor="middle">10</text>
+<text x="165" y="176" text-anchor="middle">years</text><text x="12" y="85" transform="rotate(-90 12 85)" text-anchor="middle">Amount (₹)</text></g>
+<g stroke="#e5e7eb"><line x1="40" y1="109.4" x2="300" y2="109.4"/><line x1="40" y1="68.75" x2="300" y2="68.75"/><line x1="40" y1="28.1" x2="300" y2="28.1"/></g>
+<polyline fill="none" stroke="#0891b2" stroke-width="2" points="40.0,150.0 65.0,141.9 90.0,133.8 115.0,125.6 140.0,117.5 165.0,109.4 190.0,101.2 215.0,93.1 240.0,85.0 265.0,76.9 290.0,68.8"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.4" points="40.0,150.0 65.0,141.9 90.0,132.9 115.0,123.1 140.0,112.3 165.0,100.4 190.0,87.3 215.0,72.9 240.0,57.1 265.0,39.7 290.0,20.5"/>
+<text x="250" y="20" fill="#7c3aed" font-weight="700">CI: ₹2593.74</text><text x="236" y="92" fill="#0891b2" font-weight="700">SI: ₹2000</text>
+<text x="60" y="30" fill="#7c3aed">curve (exponential)</text><text x="60" y="42" fill="#0891b2">straight line (linear)</text>
+</svg><div class="cap">₹1000 at 10% p.a.: SI grows linearly, CI grows exponentially. Same in year 1!</div></div>
+<div>
+<table>
+<tr><th>Feature</th><th>Simple Interest</th><th>Compound Interest</th></tr>
+<tr><td>Interest on</td><td>Original principal only</td><td>Principal + accumulated interest</td></tr>
+<tr><td>Interest each period</td><td>Constant</td><td>Increases every period</td></tr>
+<tr><td>Formula</td><td>A = P(1 + in)</td><td>A = P(1 + i)<sup>n</sup></td></tr>
+<tr><td>Growth</td><td>Linear (AP)</td><td>Exponential (GP)</td></tr>
+<tr><td>1st period</td><td colspan="2" style="text-align:center">SI = CI (annual compounding)</td></tr>
+<tr><td>After 1st period</td><td colspan="2" style="text-align:center">CI &gt; SI (same P, rate, time)</td></tr>
+</table>
+<div class="memo"><h4>🧠 Difference CI − SI (annual compounding, rate R%)</h4>
+2 years: <span class="f">CI − SI = P(R/100)<sup>2</sup></span><br>
+3 years: <span class="f">CI − SI = P(R/100)<sup>2</sup>(3 + R/100)</span></div>
+</div></div>
+
+<div class="ex"><div class="q">(Book Ex 6) Loan ₹1,000 for 5 years at 5% compounded annually. Find the compound amount and CI.</div>
+<div class="sol">A = 1000(1.05)<sup>5</sup> = 1000 × 1.276 = ₹1,276 (approx.); CI = 1276 − 1000 = <span class="ans">₹276</span></div></div>
+<div class="ex"><div class="q">(Book Ex 7) 12% p.a. compounded half-yearly; Sneha deposits ₹15,000 for 2 years. Maturity amount and CI?</div>
+<div class="sol">i = 12/2 = 6% = 0.06, n = 2 × 2 = 4. A = 15000(1.06)<sup>4</sup> = 15000 × 1.2625 = ₹18,937.50; CI = <span class="ans">₹3,937.50</span> (approx.; exact (1.06)<sup>4</sup> = 1.26248 gives ₹18,937.15)</div></div>
+<div class="ex"><div class="q">(Book Ex 8) CI for 3 years at 10% p.a. (annual) is ₹3,310. Find the principal.</div>
+<div class="sol">A = P(1.1)<sup>3</sup> = 1.331P ⇒ CI = 0.331P = 3310 ⇒ <span class="ans">P = ₹10,000</span></div></div>
+<div class="ex"><div class="q">(Book Ex 9) Arjun borrows ₹50,000 at 8% SI for 4 years; Meera borrows ₹50,000 at 7% CI (annual) for 4 years. Who pays more, and by how much?</div>
+<div class="sol">Arjun: SI = 50000 × 8 × 4/100 = ₹16,000.<br>Meera: (1.07)<sup>4</sup>: log x = 4 log 1.07 = 4 × 0.0294 = 0.1176 ⇒ x = antilog 0.1176 = 1.311 ⇒ A = ₹65,550, CI = ₹15,550.<br>
+<span class="ans">Arjun pays more, by ₹450</span> (book, using log tables). <i>Exact: (1.07)<sup>4</sup> = 1.31080 ⇒ CI = ₹15,539.80, difference ₹460.20.</i></div></div>
+<div class="ex"><div class="q">(Book Ex 10) ₹20,000 for 10 years: 8% compounded quarterly for the first 4 years, then 6% compounded monthly. [Use (1.02)<sup>16</sup> = 1.3727, (1.005)<sup>72</sup> = 1.4320]</div>
+<div class="sol">Phase 1: i<sub>1</sub> = 8/(4×100) = 0.02, n<sub>1</sub> = 4×4 = 16. Phase 2: i<sub>2</sub> = 6/(12×100) = 0.005, n<sub>2</sub> = 6×12 = 72.<br>
+A = P(1 + i<sub>1</sub>)<sup>n<sub>1</sub></sup>(1 + i<sub>2</sub>)<sup>n<sub>2</sub></sup> = 20000 × 1.3727 × 1.4320 = 39314.128 ≈ <span class="ans">₹39,314.13</span></div></div>
+<div class="ex"><div class="q">(Book Ex 11) The difference between CI and SI on a sum at 10% p.a. for 2 years is ₹500. Find the sum.</div>
+<div class="sol">CI = P[(1 + 10/100)<sup>2</sup> − 1] = P(121 − 100)/100 = 21P/100; SI = P × 10 × 2/100 = P/5.<br>
+21P/100 − 20P/100 = 500 ⇒ P = 500 × 100 = <span class="ans">₹50,000</span> &nbsp;(check: P(R/100)<sup>2</sup> = P/100 = 500 ✓)</div></div>
+<div class="ex"><div class="q">(Book Ex 12) In how many years will ₹5,000 amount to ₹9,680 at 20% p.a. CI payable semi-annually?</div>
+<div class="sol">i = 20/2 = 10% = 0.1. 9680 = 5000(1.1)<sup>n</sup> ⇒ (1.1)<sup>n</sup> = 1.936.<br>
+n log 1.1 = log 1.936 ⇒ n = <span class="f"><span class="fr"><span>0.2869</span><span>0.0414</span></span></span> = 6.93 half-years ≈ <span class="ans">3.5 years (approx.)</span> — remember n counts <b>half-years</b>; divide by 2.</div></div>
+
+<div class="trap"><h4>🪤 Common mistakes — SI/CI</h4><ul>
+<li>Using the <b>annual</b> rate with the number of <b>years</b> when compounding is half-yearly/quarterly — always convert to <b>i per period</b> and <b>n periods</b>.</li>
+<li>Answering "amount" when asked "interest" (or vice versa). CI = A − P.</li>
+<li>For "time" questions, n comes out in <b>periods</b> (half-years/quarters) — convert to years.</li>
+<li>Writing i = 8 instead of 0.08 in P(1 + i)<sup>n</sup>.</li>
+</ul></div>
+
+<h3 class="sh">4. Effective Rate of Interest (13.1.3)</h3>
+<div class="def"><div class="dt">Effective rate (Annual Equivalent Rate)</div>The <b>real annual return</b> on a savings account or investment (or real cost of a loan/credit card/debt) when the effect of compounding over the year is taken into account. Advertised (nominal) rates do <b>not</b> reflect compounding; the effective rate does.</div>
+<div class="fbig">r<sub>eff</sub> = (1 + <span class="fr"><span>i</span><span>n</span></span>)<sup>n</sup> − 1</div>
+<p>i = nominal annual rate (decimal), n = number of compounding periods per year. <b>Key point:</b> the more frequent the compounding, the greater the return (effective rate).</p>
+<div class="two">
+<table class="c">
+<tr><th>10% nominal, compounded</th><th>n</th><th>Effective rate</th></tr>
+<tr><td>Annually</td><td>1</td><td>10.000%</td></tr>
+<tr><td>Semi-annually</td><td>2</td><td>10.250%</td></tr>
+<tr><td>Quarterly</td><td>4</td><td>10.381%</td></tr>
+<tr><td>Monthly</td><td>12</td><td>10.471%</td></tr>
+<tr><td>Daily</td><td>365</td><td>10.516%</td></tr>
+<tr><td>Continuously (limit)</td><td>∞</td><td>e<sup>0.1</sup> − 1 ≈ 10.517%</td></tr>
+</table>
+<div>
+<ul>
+<li><b>r<sub>eff</sub> ≥ nominal</b>, equality only for <b>annual</b> compounding (n = 1).</li>
+<li><b>Limits of compounding:</b> there is a ceiling — even with continuous compounding the effective rate cannot exceed a limit (for 10% it is about 10.517%).</li>
+<li>To compare offers: convert each to r<sub>eff</sub>; for an <b>investment</b> choose the higher, for a <b>loan</b> choose the lower.</li>
+</ul></div></div>
+
+<div class="ex"><div class="q">(Book) Investment A: 10% p.a. compounded monthly. Investment B: 10.1% p.a. compounded semi-annually. Which is better?</div>
+<div class="sol">A: (1 + 0.10/12)<sup>12</sup> − 1 = 0.10471 = 10.47%. B: (1 + 0.101/2)<sup>2</sup> − 1 = (1.0505)<sup>2</sup> − 1 = 10.36%.<br>
+<span class="ans">A is better</span> — B has the higher stated rate but compounds fewer times. <i>(Book prints the exponent of A as "1" and B's rate as 10%/12 — misprints; the values 10.47% and 10.36% are correct.)</i></div></div>
+<div class="ex"><div class="q">(Book Ex 13) Nominal 8% p.a. compounded semi-annually. Effective rate?</div>
+<div class="sol">r<sub>eff</sub> = (1 + 0.08/2)<sup>2</sup> − 1 = (1.04)<sup>2</sup> − 1 = 1.0816 − 1 = <span class="ans">8.16%</span></div></div>
+<div class="ex"><div class="q">(Book Ex 14) Effective rate is 10.25% p.a., compounded semi-annually. Find the nominal rate.</div>
+<div class="sol">0.1025 = (1 + i/2)<sup>2</sup> − 1 ⇒ (1 + i/2)<sup>2</sup> = 1.1025 ⇒ 1 + i/2 = √1.1025 = 1.05 ⇒ i = 0.10 ⇒ <span class="ans">nominal 10%</span> <i>(book misprints √1.0125)</i></div></div>
+<div class="ex"><div class="q">(Book Ex 15) Better investment: 8% compounded annually or 7.8% compounded monthly? [(1.0065)<sup>12</sup> = 1.0808]</div>
+<div class="sol">Option 1: r<sub>eff</sub> = 8%. Option 2: (1 + 0.078/12)<sup>12</sup> − 1 = (1.0065)<sup>12</sup> − 1 = 0.0808 = 8.08%. <span class="ans">7.8% compounded monthly is better</span></div></div>
+<div class="ex"><div class="q">(CYP 13.1 Q5) 10% p.a. compounded semi-annually vs 9.8% compounded quarterly [(1.0245)<sup>4</sup> = 1.1017]</div>
+<div class="sol">(1.05)<sup>2</sup> − 1 = 10.25%; (1 + 0.098/4)<sup>4</sup> − 1 = 1.1017 − 1 = 10.17%. <span class="ans">10% semi-annually is better</span></div></div>
+<div class="ex"><div class="q">(Practice Q13) Meera: ₹2,00,000 loan at 18% p.a. compounded monthly for 2 years. [(1.015)<sup>12</sup> = 1.1956, (1.015)<sup>24</sup> = 1.4258] Find (i) EAR (ii) amount repaid (iii) interest.</div>
+<div class="sol">i = 18/12 = 1.5% = 0.015. (i) r<sub>eff</sub> = 1.1956 − 1 = 19.56%. (ii) A = 200000 × 1.4258 = ₹2,85,160. (iii) Interest = ₹85,160. <span class="ans">19.56%; ₹2,85,160; ₹85,160</span></div></div>
+
+<h3 class="sh">5. Annuities (13.2)</h3>
+<div class="def"><div class="dt">Annuity</div>A <b>sequence of periodic payments</b> (deposits or withdrawals) made at <b>equal intervals of time</b>. e.g. monthly insurance premiums, house rent, EMIs on a car loan, RD, SIP.
+<ul>
+<li><b>Payment interval</b> — the time between two successive payments.</li>
+<li><b>Term</b> — total time from the beginning of the first payment interval to the end of the last one.</li>
+<li><b>Periodic payment (R)</b> — the fixed amount paid or received in each interval.</li>
+</ul></div>
+
+<h4 class="ssh">13.2.1 Types of annuities (based on when the payment is made)</h4>
+<table>
+<tr><th>Type</th><th>Definition</th><th>Example</th></tr>
+<tr><td><b>Ordinary annuity</b> (immediate annuity / annuity regular)</td><td>Payments made at the <b>end</b> of each payment period.</td><td>Most bank loans and mortgages (EMI), RD, SIP</td></tr>
+<tr><td><b>Annuity due</b></td><td>Payments made at the <b>beginning</b> of each payment period.</td><td>Life insurance premiums, rent</td></tr>
+<tr><td><b>Deferred annuity</b></td><td>Payments <b>start after a certain number of periods</b> have passed.</td><td>Pension plans after retirement, education-loan repayment</td></tr>
+</table>
+
+<div class="fig"><svg width="640" height="150" viewBox="0 0 640 150" font-family="Inter,DejaVu Sans" font-size="10">
+<text x="10" y="18" font-weight="700" fill="#7c3aed">Ordinary annuity — pay at END of each period</text>
+<line x1="40" y1="45" x2="300" y2="45" stroke="#333"/>
+<g fill="#333" text-anchor="middle">
+<text x="40" y="38">0</text><text x="92" y="38">1</text><text x="144" y="38">2</text><text x="196" y="38">3</text><text x="248" y="38">4</text><text x="300" y="38">5</text></g>
+<g stroke="#333"><line x1="40" y1="41" x2="40" y2="49"/><line x1="92" y1="41" x2="92" y2="49"/><line x1="144" y1="41" x2="144" y2="49"/><line x1="196" y1="41" x2="196" y2="49"/><line x1="248" y1="41" x2="248" y2="49"/><line x1="300" y1="41" x2="300" y2="49"/></g>
+<g fill="#7c3aed" text-anchor="middle" font-weight="700"><text x="92" y="64">R</text><text x="144" y="64">R</text><text x="196" y="64">R</text><text x="248" y="64">R</text><text x="300" y="64">R</text></g>
+<text x="40" y="82" fill="#555">PV is found at 0 (one period before 1st payment)</text>
+<text x="40" y="96" fill="#555">FV is found at 5 (on the last payment date)</text>
+
+<text x="340" y="18" font-weight="700" fill="#e11d48">Annuity due — pay at BEGINNING of each period</text>
+<line x1="360" y1="45" x2="620" y2="45" stroke="#333"/>
+<g fill="#333" text-anchor="middle">
+<text x="360" y="38">0</text><text x="412" y="38">1</text><text x="464" y="38">2</text><text x="516" y="38">3</text><text x="568" y="38">4</text><text x="620" y="38">5</text></g>
+<g stroke="#333"><line x1="360" y1="41" x2="360" y2="49"/><line x1="412" y1="41" x2="412" y2="49"/><line x1="464" y1="41" x2="464" y2="49"/><line x1="516" y1="41" x2="516" y2="49"/><line x1="568" y1="41" x2="568" y2="49"/><line x1="620" y1="41" x2="620" y2="49"/></g>
+<g fill="#e11d48" text-anchor="middle" font-weight="700"><text x="360" y="64">R</text><text x="412" y="64">R</text><text x="464" y="64">R</text><text x="516" y="64">R</text><text x="568" y="64">R</text></g>
+<text x="360" y="82" fill="#555">Each payment earns ONE extra period of interest</text>
+<text x="360" y="96" fill="#555">⇒ FV(due) = FV(ordinary) × (1 + i); PV likewise</text>
+
+<text x="10" y="122" font-weight="700" fill="#059669">Deferred annuity (deferred m periods)</text>
+<line x1="230" y1="125" x2="620" y2="125" stroke="#333"/>
+<g fill="#333" text-anchor="middle" font-size="9"><text x="230" y="118">0</text><text x="282" y="118">1</text><text x="334" y="118">2 = m</text><text x="386" y="118">3</text><text x="438" y="118">4</text><text x="490" y="118">5</text></g>
+<g stroke="#333"><line x1="230" y1="121" x2="230" y2="129"/><line x1="282" y1="121" x2="282" y2="129"/><line x1="334" y1="121" x2="334" y2="129"/><line x1="386" y1="121" x2="386" y2="129"/><line x1="438" y1="121" x2="438" y2="129"/><line x1="490" y1="121" x2="490" y2="129"/></g>
+<rect x="230" y="131" width="104" height="8" fill="#d1fae5"/><text x="282" y="147" text-anchor="middle" fill="#059669" font-size="9">no payments</text>
+<g fill="#059669" text-anchor="middle" font-weight="700"><text x="386" y="144">R</text><text x="438" y="144">R</text><text x="490" y="144">R</text></g>
+</svg><div class="cap">Time-lines: where the payments fall decides which formula to use</div></div>
+
+<h4 class="ssh">13.2.2 Future value (FV) of annuities</h4>
+<div class="def"><div class="dt">Future value of an annuity</div>The total amount accumulated at the end of all payment periods, including all payments and the compound interest earned on them.</div>
+<div class="two">
+<div>
+<p><b>Book illustration:</b> ₹1000 invested at the <b>end</b> of every year for 5 years at 5%. Each payment grows till year 5:</p>
+<table class="c">
+<tr><th>Paid at end of year</th><th>Years to grow</th><th>Value at year 5</th></tr>
+<tr><td>5</td><td>0</td><td>1000(1.05)<sup>0</sup> = 1000.00</td></tr>
+<tr><td>4</td><td>1</td><td>1000(1.05)<sup>1</sup> = 1050.00</td></tr>
+<tr><td>3</td><td>2</td><td>1000(1.05)<sup>2</sup> = 1102.50</td></tr>
+<tr><td>2</td><td>3</td><td>1000(1.05)<sup>3</sup> = 1157.63</td></tr>
+<tr><td>1</td><td>4</td><td>1000(1.05)<sup>4</sup> = 1215.51</td></tr>
+<tr><td colspan="2"><b>FV (ordinary)</b></td><td><b>₹5,525.63</b></td></tr>
+</table>
+<p>This is a <b>GP</b> 1000[1 + 1.05 + … + 1.05<sup>4</sup>] = 1000 × <span class="fr"><span>(1.05)<sup>5</sup> − 1</span><span>0.05</span></span> = 1000 × 5.5256.</p>
+</div>
+<div>
+<div class="fbig">Ordinary: FV = R × <span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span></div>
+<div class="fbig">Due: FV = R × <span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span> × (1 + i)</div>
+<p>R = regular payment, i = rate <b>per period</b> (decimal), n = number of payments.</p>
+<p><b>Annuity due, same data:</b> payments at the start of years 1–5 grow 5, 4, 3, 2, 1 years: 1276.28 + 1215.51 + 1157.63 + 1102.50 + 1050 = <b>₹5,801.91</b> = 5525.63 × 1.05.</p>
+</div></div>
+
+<div class="ex"><div class="q">(Book Ex 16) A man deposits ₹16,000 at the end of each year for 8 years at 10% p.a. compounded annually. Find the amount at the end.</div>
+<div class="sol">R = 16000, i = 0.1, n = 8 (ordinary). FV = 16000 × <span class="f"><span class="fr"><span>(1.1)<sup>8</sup> − 1</span><span>0.1</span></span></span> = 160000[(1.1)<sup>8</sup> − 1].<br>
+log x = 8 log 1.1 = 8 × 0.0414 = 0.3312 ⇒ x = antilog 0.3312 = 2.144.<br>
+FV = 160000 × 1.144 = <span class="ans">₹1,83,040</span> (log-table answer; exact (1.1)<sup>8</sup> = 2.14359 ⇒ ₹1,82,974.21)</div></div>
+<div class="ex"><div class="q">(Book Ex 17) Least number of years for which an ordinary annuity of ₹1500 p.a. must run so that its amount just exceeds ₹30,000 at 9% compounded annually.</div>
+<div class="sol">30000 = 1500 × <span class="f"><span class="fr"><span>(1.09)<sup>n</sup> − 1</span><span>0.09</span></span></span> ⇒ (1.09)<sup>n</sup> − 1 = 30000 × 0.09/1500 = 1.8 ⇒ (1.09)<sup>n</sup> = 2.8.<br>
+n = <span class="f"><span class="fr"><span>log 2.8</span><span>log 1.09</span></span></span> ≈ 11.95 ⇒ <span class="ans">12 years</span> (n must be a whole number; check: 11 yrs → ₹26,340, 12 yrs → ₹30,211 ✓)</div></div>
+<div class="ex"><div class="q">(Book Ex 18 — Sinking fund) A firm needs ₹1,00,000 for new equipment in 5 years. How much should be deposited quarterly in a sinking fund at 12% p.a. compounded quarterly?</div>
+<div class="sol">Deposit ₹x per quarter; n = 5 × 4 = 20; i = 12/4 = 3% = 0.03 <i>(book misprints "30%")</i>.<br>
+100000 = x × <span class="f"><span class="fr"><span>(1.03)<sup>20</sup> − 1</span><span>0.03</span></span></span> ⇒ x = <span class="f"><span class="fr"><span>100000 × 0.03</span><span>(1.03)<sup>20</sup> − 1</span></span></span>.<br>
+log P = 20 × 0.0128 = 0.256 ⇒ (1.03)<sup>20</sup> ≈ 1.803 ⇒ x = 3000/0.803 ≈ <span class="ans">₹3,736</span> (book, log tables; exact (1.03)<sup>20</sup> = 1.8061 ⇒ ₹3,721.57)</div></div>
+<div class="ex"><div class="q">(Book Ex 19) ₹10,000 saved at the <u>beginning</u> of every year for 3 years at 10% p.a. Total after 3 years?</div>
+<div class="sol">Annuity due: FV = 10000 × <span class="f"><span class="fr"><span>(1.1)<sup>3</sup> − 1</span><span>0.1</span></span></span> × 1.1 = 10000 × <span class="f"><span class="fr"><span>0.331</span><span>0.1</span></span></span> × 1.1 = <span class="ans">₹36,410</span></div></div>
+<div class="ex"><div class="q">(CYP 13.2 Q1, Q2) (a) ₹10,000 at the end of every year for 3 years at 10%. (b) ₹5,000 at the beginning of every 6 months for 1 year at 8% p.a. compounded semi-annually.</div>
+<div class="sol">(a) FV = 10000 × (1.331 − 1)/0.1 = <span class="ans">₹33,100</span>. (b) i = 0.04, n = 2, due: FV = 5000 × (1.0816 − 1)/0.04 × 1.04 = 5000 × 2.04 × 1.04 = <span class="ans">₹10,608</span></div></div>
+<div class="ex"><div class="q">(Practice Q14) Arjun (age 30) invests ₹50,000 at the end of every year at 10% p.a. till age 50. (i) Interest earned after 3 years? (ii) Annual investment needed for ₹50,00,000 by 50? [(1.1)<sup>20</sup> = 6.7275]</div>
+<div class="sol">(i) FV(3) = 50000 × 3.31 = ₹1,65,500; deposited ₹1,50,000 ⇒ interest = <span class="ans">₹15,500</span>.<br>
+(ii) n = 20: R = <span class="f"><span class="fr"><span>5000000 × 0.1</span><span>6.7275 − 1</span></span></span> = 500000/5.7275 ≈ <span class="ans">₹87,298</span> (book prints ₹87,302)</div></div>
+
+<h4 class="ssh">13.2.3 Present value (PV) of annuities</h4>
+<div class="def"><div class="dt">Present value of an annuity</div>The <b>current worth</b> of all future payments, <b>discounted</b> at a given interest rate — "How much money do I need today to receive a series of future payments?" (Used for loans/EMI: loan amount = PV of the EMIs.)</div>
+<div class="two">
+<div class="fbig">Ordinary: PV = R × <span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span></div>
+<div class="fbig">Due: PV = R × <span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span> × (1 + i)</div>
+</div>
+<div class="ex"><div class="q">(Book Ex 20) PV of ₹15,000 received at the end of every year for 3 years at 8% p.a. [(1.08)<sup>−3</sup> = 0.7938]</div>
+<div class="sol">PV = 15000 × <span class="f"><span class="fr"><span>1 − 0.7938</span><span>0.08</span></span></span> = 15000 × 2.5775 = <span class="ans">₹38,662.50 (approx.)</span></div></div>
+<div class="ex"><div class="q">(Book Ex 21) PV of rent ₹12,000 paid at the <u>beginning</u> of every year for 3 years at 6% p.a. [(1.06)<sup>−3</sup> = 0.8396]</div>
+<div class="sol">Annuity due: PV = 12000 × <span class="f"><span class="fr"><span>1 − 0.8396</span><span>0.06</span></span></span> × 1.06 = 12000 × 2.673 × 1.06 = <span class="ans">₹34,000.56 (approx.)</span></div></div>
+<div class="ex"><div class="q">(CYP 13.2 Q3) Loan repaid by ₹6,000 at the end of every 6 months for 1.5 years at 10% p.a. compounded semi-annually. Original loan?</div>
+<div class="sol">i = 0.05, n = 3. PV = 6000 × <span class="f"><span class="fr"><span>1 − (1.05)<sup>−3</sup></span><span>0.05</span></span></span> = 6000 × 2.72325 = <span class="ans">₹16,339.49</span> (book: ₹16,339.20)</div></div>
+<div class="ex"><div class="q">(CYP 13.2 Q4) Appliance: ₹25,000 cash, or 3 annual instalments of ₹9,000 at the end of each year; money worth 6% p.a. Which is cheaper?</div>
+<div class="sol">PV of instalments = 9000 × <span class="f"><span class="fr"><span>1 − (1.06)<sup>−3</sup></span><span>0.06</span></span></span> = 9000 × 2.6730 = ₹24,057.11 &lt; ₹25,000. <span class="ans">Instalments cheaper by ≈ ₹943</span></div></div>
+<div class="ex"><div class="q">(CYP 13.2 Q5) Father wants to give ₹50,000 at the start of each year for 2 years; money worth 5%. Investment today?</div>
+<div class="sol">Annuity due: PV = 50000 × <span class="f"><span class="fr"><span>1 − (1.05)<sup>−2</sup></span><span>0.05</span></span></span> × 1.05 = 50000 + 50000/1.05 = <span class="ans">₹97,619.05</span> (book: ₹97,618.50)</div></div>
+<div class="ex"><div class="q">(Practice Q10) PV of an annuity due of ₹8,000 p.a. for 4 years at 5%. [(1.05)<sup>−4</sup> = 0.8227 — book misprints the power as −12]</div>
+<div class="sol">PV = 8000 × <span class="f"><span class="fr"><span>1 − 0.8227</span><span>0.05</span></span></span> × 1.05 = 8000 × 3.546 × 1.05 ≈ <span class="ans">₹29,786</span> (book: ₹29,785.56)</div></div>
+
+<div class="two">
+<div class="card"><h3>Extra (helpful): EMI from PV formula</h3>
+A loan L repaid by equal EMIs at the end of each month is the PV of an ordinary annuity:
+<div class="fbig" style="font-size:1em">EMI = <span class="fr"><span>L × i</span><span>1 − (1 + i)<sup>−n</sup></span></span></div>
+e.g. ₹1,00,000 at 12% p.a. (i = 0.01) for 12 months: EMI = 1000/(1 − 1.01<sup>−12</sup>) ≈ <b>₹8,884.88</b>; total interest ≈ ₹6,618.56.</div>
+<div class="card"><h3>Extra (helpful): Deferred annuity</h3>
+Payments R for n periods, first payment at end of period (m + 1):
+<div class="fbig" style="font-size:1em">PV = R × <span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span> × (1 + i)<sup>−m</sup></div>
+e.g. ₹5,000 p.a. for 3 yrs, deferred 2 yrs, 10%: 5000 × 2.48685 × 0.82645 ≈ <b>₹10,276.25</b>. FV of a deferred annuity = FV of an ordinary annuity of n payments.</div>
+</div>
+
+<div class="memo"><h4>🧠 Remember the four annuity formulas</h4>
+<span class="big">FV ↑ uses (1+i)<sup>n</sup> − 1 &nbsp;·&nbsp; PV ↓ uses 1 − (1+i)<sup>−n</sup> &nbsp;·&nbsp; DUE? × (1+i)</span><br>
+"<b>F</b>uture <b>F</b>orward = power +n; <b>P</b>resent <b>P</b>ulls back = power −n. Due pays early → one extra period of interest → multiply by (1 + i)."</div>
+
+<table>
+<tr><th>Question says…</th><th>Type</th><th>Formula</th></tr>
+<tr><td>"accumulated / amount / sum to his credit / corpus / sinking fund / RD / SIP" + payments at <b>end</b></td><td>FV ordinary</td><td>R[(1+i)<sup>n</sup> − 1]/i</td></tr>
+<tr><td>same, payments at <b>beginning</b> / "in advance"</td><td>FV due</td><td>R[(1+i)<sup>n</sup> − 1]/i × (1+i)</td></tr>
+<tr><td>"present value / loan amount / invest today / cash price / EMI" + end</td><td>PV ordinary</td><td>R[1 − (1+i)<sup>−n</sup>]/i</td></tr>
+<tr><td>same, payments at <b>beginning</b> (rent, premium)</td><td>PV due</td><td>R[1 − (1+i)<sup>−n</sup>]/i × (1+i)</td></tr>
+</table>
+
+<div class="trap"><h4>🪤 Common mistakes — annuities</h4><ul>
+<li>Not checking <b>end vs beginning</b> of period → forgetting (or wrongly adding) the × (1 + i) factor.</li>
+<li>Using FV when the question asks for "how much now/today" (that is PV), or vice versa.</li>
+<li>For half-yearly/quarterly payments, change <b>both</b> i (divide) and n (multiply).</li>
+<li>Sinking-fund and "least number of years" questions: solve for R or n, and round n <b>up</b> to the next whole period.</li>
+<li>"Interest earned" on an annuity = FV − (R × n), not FV.</li>
+</ul></div>
+<div class="tip"><h4>💡 Exam tip — how to present</h4>
+Write <b>Given:</b> R, i (per period), n → name the type (ordinary/due) → write the formula → substitute → use the value supplied in brackets (e.g. [Use (1.08)<sup>−3</sup> = 0.7938]) → box the answer with ₹ and "approx." if rounded. If logs are needed, show log/antilog steps as in the book. Marks are given for the formula and correct substitution even if the final arithmetic slips.</div>
+
+<h3 class="sh">6. Practice set — book's case-study, MCQ &amp; A-R types</h3>
+<div class="ex"><div class="q">(Practice Q11) Aditya needs ₹50,000 for 2 years. Bank P: SI 10% p.a.; Bank Q: CI 10% p.a. compounded annually. Which bank?</div>
+<div class="sol">P: 50000 + 50000 × 0.1 × 2 = ₹60,000 (extra ₹10,000). Q: 50000(1.1)<sup>2</sup> = ₹60,500 (extra ₹10,500). <span class="ans">Choose Bank P; saves ₹500</span></div></div>
+<div class="ex"><div class="q">(Case study Q15) ₹5,00,000 lump sum for 15 years: PPF 7.1% compounded annually vs SBI FD 7% compounded quarterly. (i) PPF amount (ii) FD amount (iii) better option (iv) EAR of FD.</div>
+<div class="sol">(i) 500000(1.071)<sup>15</sup> ≈ ₹13,98,982. (ii) i = 0.0175, n = 60: 500000(1.0175)<sup>60</sup> ≈ ₹14,15,908. (iii) <span class="ans">FD higher, by ≈ ₹16,926</span>. (iv) (1.0175)<sup>4</sup> − 1 ≈ <span class="ans">7.19%</span>.<br><i>Book answers ₹14,02,950 / ₹14,16,350 / ₹13,400 come from rounded tables; the method and conclusion (FD better, EAR 7.19%) are what matter.</i></div></div>
+<div class="ex"><div class="q">(Case study Q16) Loan: A = 12% compounded quarterly; B = 12.2% compounded semi-annually. (i) nominal rate of A (ii) compoundings/yr in B (iii) EAR A (iv) EAR B.</div>
+<div class="sol">(i) 12% (ii) 2 (iii) (1.03)<sup>4</sup> − 1 = 12.55% (iv) (1.061)<sup>2</sup> − 1 = 12.57%. <span class="ans">For a loan, A (lower EAR) is cheaper</span></div></div>
+<div class="ex"><div class="q">(Case study Q17) Rohan ₹10,00,000 for 4 years: Lender A 10% SI; Lender B 9% CI annually [(1.09)<sup>4</sup> = 1.4116].</div>
+<div class="sol">(i) SI = 1000000 × 0.1 × 4 = ₹4,00,000. (ii) P = ₹10,00,000, n = 4, i = 0.09. (iii) A = 1000000 × 1.4116 = ₹14,11,600 (interest ₹4,11,600). (iv) <span class="ans">Lender A, saves ₹11,600</span></div></div>
+
+<table>
+<tr><th style="width:4%">#</th><th>Assertion–Reason (book Q18–21)</th><th style="width:8%">Ans</th><th style="width:34%">Why</th></tr>
+<tr><td>18</td><td>A: Effective rate ≥ nominal rate. R: Compounding frequency increases total interest earned in a year.</td><td><b>(a)</b></td><td>Both true; R explains A.</td></tr>
+<tr><td>19</td><td>A: SI for first year = CI (annual) for first year. R: SI is always calculated on original principal.</td><td><b>(b)</b></td><td>Both true; equality is because in year 1 CI is also on the original principal — R doesn't explain it.</td></tr>
+<tr><td>20</td><td>A: Doubling time always doubles CI. R: CI follows exponential growth.</td><td><b>(d)</b></td><td>A false (CI more than doubles); R true.</td></tr>
+<tr><td>21</td><td>A: FV of an annuity increases with number of payment periods. R: More payments → more deposited and more interest.</td><td><b>(a)</b></td><td>Both true; R explains A.</td></tr>
+</table>
+<p><b>MCQ answers (book Practice 1–7):</b> doubles in 8 yrs at SI → <b>12.5%</b>; more frequent compounding → effective rate <b>increases</b>; annuity-due first payment at <b>beginning of first period</b>; CI on ₹1000, 1 yr, 10% half-yearly → <b>₹102.50</b>; 6% semi-annual effective → <b>6.09%</b>; ₹5,000 at 6% SI for 3 yrs → <b>₹900</b>; nominal = effective when compounding is <b>annual</b>.</p>
+
+<div class="check"><h4>✅ Self-check (answers in purple)</h4><ol>
+<li>Rate of SI at which a sum doubles in 10 years? <span class="a">→ 10%</span></li>
+<li>₹12,000 for 1 year at 10% p.a. compounded semi-annually — amount? <span class="a">→ 12000(1.05)<sup>2</sup> = ₹13,230</span></li>
+<li>CI − SI on ₹50,000 for 2 years at 4%? <span class="a">→ 50000(0.04)<sup>2</sup> = ₹80</span></li>
+<li>Effective rate of 12% compounded quarterly? <span class="a">→ (1.03)<sup>4</sup> − 1 = 12.55%</span></li>
+<li>Bank A 10% semi-annual vs Bank B 10.25% annual — EARs? <span class="a">→ both 10.25%; no difference</span></li>
+<li>FV of an ordinary annuity of ₹5,000 p.a. for 3 years at 10%? <span class="a">→ 5000 × 3.31 = ₹16,550</span></li>
+<li>CI − SI for 2 years at 10% is ₹100. Principal? <span class="a">→ ₹10,000</span></li>
+<li>Which annuity type fits life-insurance premiums? <span class="a">→ annuity due (paid at beginning)</span></li>
+<li>Loan amount if EMI-type payments are known — use FV or PV? <span class="a">→ PV of ordinary annuity</span></li>
+<li>₹1,000 at 10% p.a. for 1 year compounded half-yearly — CI? <span class="a">→ ₹102.50</span></li>
+</ol></div>
+
+<div class="card"><h3>📌 Formula &amp; key-points recap — Chapter 13</h3>
+<div class="fgrid">
+<span class="f">SI = Pin = PRT/100; A = P(1 + in)</span>
+<span class="f">A = P(1 + i)<sup>n</sup>; CI = A − P</span>
+<span class="f">i = r/(100m), n = m × t</span>
+<span class="f">r<sub>eff</sub> = (1 + i/n)<sup>n</sup> − 1</span>
+<span class="f">FV<sub>ord</sub> = R[(1+i)<sup>n</sup> − 1]/i</span>
+<span class="f">FV<sub>due</sub> = FV<sub>ord</sub> × (1 + i)</span>
+<span class="f">PV<sub>ord</sub> = R[1 − (1+i)<sup>−n</sup>]/i</span>
+<span class="f">PV<sub>due</sub> = PV<sub>ord</sub> × (1 + i)</span>
+<span class="f">CI − SI (2 yr) = P(R/100)<sup>2</sup></span>
+<span class="f">Sinking fund R = FV·i/[(1+i)<sup>n</sup> − 1]</span>
+</div>
+<ul>
+<li>Nominal = stated rate; effective = true annual rate with compounding; real = adjusted for inflation.</li>
+<li>More frequent compounding ⇒ higher effective rate; r<sub>eff</sub> = nominal only for annual compounding; continuous compounding is the ceiling.</li>
+<li>Ordinary annuity: end of period (loans, mortgages); annuity due: beginning (rent, insurance); deferred: starts after some periods (pension).</li>
+</ul></div>
+</section>

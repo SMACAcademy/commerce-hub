@@ -1,0 +1,407 @@
+# CLAUDE.md — Commerce Study Hub repository (PUBLIC)
+
+Read this whole file before changing anything. It records who this is for, what exists, how every file is
+built, and the quality rules agreed over many sessions. Follow it so new work comes out in **exactly the same
+format** as what is already here.
+
+## 1. Who and why
+
+- **This repository is public** (https://github.com/SMACAcademy/commerce-hub) and is published as the website
+  https://smacacademy.github.io/commerce-hub/ (see §10). It replaced the earlier private working repository on
+  2026-11-27 (archived; its history is not carried over). Never commit personal details (full names, school, city,
+  emails, phone numbers) or source material that is not ours (§9).
+- **Audience: commerce-stream students**, one place from **Class 11 → Class 12 → CA / CMA**. Today: CBSE Class XI
+  **Applied Mathematics (241)** and **Accountancy (055, T.S. Grewal chapter order)**, the Accounting Universe, and
+  **CA Foundation (ICAI)** cheat sheets. Next: Class 12, then CA Intermediate / CMA. Goal: *"just by studying these,
+  the student should score 100/100"* (theory 80 + internal assessment 20 in both CBSE subjects).
+- Content requests come from the owner, who supplies source material (books, PDFs, class notes) in `_inputs/`.
+- Readers are students: plain English, short sentences, worked steps, colour, diagrams, memory tricks, common
+  traps, exam presentation tips. No fluff.
+
+## 2. Repository map
+
+```
+Commerce-Hub/
+├── CLAUDE.md                ← this file
+├── _inputs/                ← source material supplied for new content — GIT-IGNORED, never committed (§9)
+├── .github/workflows/pages.yml ← publishes the website on every push to main (§10)
+├── README.md                ← human overview + how to open things
+├── index.html + sw.js      ← Study Hub home page (animated hero: site/home.js + home.css) + offline service worker (§11)
+├── site/                   ← Study Hub: library.json (hand-edited), catalog.json + read/ (generated), app/reader/viewer files
+├── tools/html2pdf.py        ← print any self-contained HTML page to A4 PDF (headless Chromium)
+├── tools/build_site.py · serve_site.py · test_site.py · publish_site.py  ← build / serve with login / test / publish the Study Hub
+├── CBSE-11/
+│   ├── Applied-Maths/
+│   │   ├── Labs/                         interactive HTML labs (offline, single file each)
+│   │   │   ├── Applied_Maths_Lab_Complete.html   ALL 13 labs in one file: 11 chapter labs + 2 foundation labs (hub + menu + progress)
+│   │   │   ├── chapter-labs/*.html               the 11 individual chapter labs (built output)
+│   │   │   ├── other-labs/                       2 standalone labs from other chats, embedded whole in the combined file:
+│   │   │   │                                     Functions_Domain_Range_Lab.html, Descriptive_Statistics_Lab.html
+│   │   │   └── src/                              kit.js, kit.css, labNN.js, labs.json, build.py, build_all.py, rebuild_all.py, tests/
+│   │   ├── Study-Guides/                 the PDF pack (from the CBSE Student Support Material)
+│   │   │   ├── AppliedMaths_XI_Complete_Study_Guide.pdf     (150 pp, detail)
+│   │   │   ├── AppliedMaths_XI_Topic_Cheat_Sheets.pdf       (26 pp, cheat)
+│   │   │   ├── AppliedMaths_XI_One_Glance_Formula_Summary.pdf (5 pp, quick)
+│   │   │   ├── chapter-pdfs/chNN_{detail,cheat,quick}.pdf
+│   │   │   └── src/  SPEC.md, render.py, style.css, build_pdfs.py, frag/*.html, generators/
+│   │   ├── Statistics-Revision/          Pearson vs Spearman sheet + Excel workbook (+ links to the stats guide)
+│   │   ├── Functions/                    README with links to the Functions learning sheet & booklet (other chat); the lab is in Labs/other-labs/
+│   │   └── reference/                    AppliedMathematics_XI_2026.pdf (the CBSE book, 426 pp) + extracted .txt — both LOCAL ONLY, git-ignored
+│   └── Accountancy/
+│       ├── Accountancy_XI_Complete_Study_Guide.pdf / _Chapter_Cheat_Sheets.pdf / _One_Glance_Revision.pdf
+│       ├── chapter-pdfs/
+│       ├── src/  SPEC.md, render.py, style.css, build_pdfs.py, frag/*.html, sample_components.html
+│       └── Labs/                         interactive HTML labs (see §7b; sister of the Applied Maths labs)
+│           ├── Accountancy_Lab_Complete.html     hub + all 11 labs (Units 1–3 + Part C), 632 worked examples
+│           ├── chapter-labs/*.html               one file per lab (built output)
+│           └── src/  SPEC.md, labs.json, acckit.js, acc.css, accNNNN.js, build.py, build_all.py, rebuild_all.py, tests/
+├── CA-Foundation/
+│   ├── Accounting/            Accounting_Cheat_Sheet_CA_Foundation.pdf + src/ (acc.html = full page; body.html + style.html parts)
+│   ├── Quantitative-Aptitude/ Quantitative_Aptitude_Cheat_Sheet_CA_Foundation.pdf + src/ (qa.html …)
+│   ├── Business-Laws/         Business_Laws_Cheat_Sheet_CA_Foundation.pdf + src/cheatsheet.html + class-notes/ (the owner's notes PDF — LOCAL ONLY, git-ignored)
+│   └── Business-Economics/    Business_Economics_Cheat_Sheet_CA_Foundation.pdf + src/ (eco.html …)
+└── Accounting-Universe/       ← business simulator on one accounting engine (Class 11 now; Class 12 + general later), see §12
+```
+
+Not in this repo (made in other chats, live in Claude; see `CBSE-11/Applied-Maths/Functions/README.md` and
+`Statistics-Revision/README.md` for links and the exact place to drop downloaded copies):
+Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descriptive Statistics Study & Revision Guide (PDF).
+(The Functions lab and the Descriptive Statistics lab ARE in the repo, under `Labs/other-labs/`.)
+
+## 3. Environment
+
+- Python 3 with `playwright` (Chromium), `openpyxl`, `Pillow`; poppler-utils (`pdfinfo`, `pdftoppm`, `pdftotext`).
+  `pip install playwright openpyxl pillow && python -m playwright install chromium`.
+- Fonts for the PDFs: **Inter**, DejaVu Sans, **Noto Color Emoji** (headings use emoji such as 🧠 🪤 💡 ✅).
+  Missing fonts change line breaks and page counts; install them before regenerating.
+- The HTML labs load Google Fonts (Bricolage Grotesque, IBM Plex Sans/Mono) and fall back to system fonts offline.
+- Older notes/SPECs mention absolute paths like `/home/claude/am/...`, `/home/claude/acc11/...`,
+  `/home/claude/labs/...`. Map them: `am/` → `CBSE-11/Applied-Maths/Study-Guides/src/`, `acc11/` →
+  `CBSE-11/Accountancy/src/`, `labs/` → `CBSE-11/Applied-Maths/Labs/src/`, `am/book.txt` →
+  `CBSE-11/Applied-Maths/reference/AppliedMathematics_XI_2026.txt`. Scripts in this repo are path-relative.
+
+## 4. Non-negotiable quality rules (apply to everything)
+
+1. **Correctness over speed.** Every number in every example, answer key and table is recomputed in Python
+   before it is written. Accounting illustrations must balance (ledgers, TB, balance sheets, BRS, depreciation).
+2. **Follow the book's notation and method** (CBSE marking follows the book). If the book is wrong, use the
+   correct maths/answer and **flag it** ("the book key prints …"). Never silently copy a wrong key.
+   Master list of book errors for Applied Maths: `Study-Guides/src/frag/errata.html` (also printed as the
+   appendix of the Complete Study Guide); each lab's Formula sheet tab has a "Where marks are lost → Book slips" line.
+3. **Look at the output.** Render PDFs to PNG (`--png`) / screenshot HTML at 1280 px and 390 px and actually
+   view them: no overflow, no overlapping SVG labels, no broken symbols, no big empty gaps.
+4. **Same format as before.** Reuse the existing CSS components, layouts, colours and file names. Do not edit
+   `style.css`, `render.py` or `kit.css`/`kit.js` casually; a change there re-flows every document/lab — if you
+   must, rebuild and re-check everything that uses it.
+5. Student-friendly writing: definitions, numbered method steps, worked examples covering every question type
+   (MCQ, Assertion–Reason, case study, competency-based), memo/trap/tip boxes, self-check with answers, recap.
+6. Unicode maths symbols are fine (∈ ∪ ∩ ≤ ≥ √ π θ Σ), but in the PDF fragments use `<sup>`/`<sub>`, never
+   Unicode superscript digits (²,₁) — see SPEC. (The HTML labs do use ² ³ ₂ freely.)
+7. Do not copy copyrighted text verbatim (T.S. Grewal, ICAI study material): write original explanations and
+   illustrations in the same style. The CBSE Student Support Material is the source of truth for Applied Maths.
+
+## 5. Applied Maths PDF pack (Study-Guides)
+
+- Full spec: `Study-Guides/src/SPEC.md` (component vocabulary, chapter→unit→theme table t1..t7, skeleton,
+  quality bar). Three fragments per chapter in `src/frag/`: `chNN_detail.html` (5–12 pp, everything examinable),
+  `chNN_cheat.html` (≤ 2 pp, 2-column cards), `chNN_quick.html` (≤ ½ page, formulas only). Plus `cover_*`,
+  `toc_detail`, `prac_detail/quick` (internal assessment), `errata.html` (appendix).
+- Build: `cd CBSE-11/Applied-Maths/Study-Guides/src`
+  - `python3 build_pdfs.py all [--png]` → the 3 combined PDFs. Order: detail = cover, toc, ch01–ch16, prac, errata;
+    cheat = cover, ch01–ch16; quick = cover, ch01–ch16, prac.
+  - `python3 build_pdfs.py chapter 7 [--png]` → one chapter's three PDFs in `chapter-pdfs/`.
+  - Low level: `python3 render.py detail|cheat|quick OUT.pdf FRAG… [--png DIR] [--title "Footer"]`.
+- `src/generators/` = helper scripts used to make some fragments (SVG plot helpers `svgplot.py`/`svgh.py`,
+  `figs7.py`+`build7.py` for Ch 7, `gen_ch3/4/5.py`, `chNN_*.src.html` templates with `{{FIG}}` slots,
+  `build.py` for Ch 11–12). Their hard-coded paths point at the old workspace; edit paths before re-running.
+  Normally edit the fragment HTML directly.
+- Unit marks (2026-27, theory 80): I 10 · II 18 · III 12 · IV 10 · V 10 · VI 15 · VII 5.
+
+## 6. Accountancy PDF pack
+
+- Spec: `CBSE-11/Accountancy/src/SPEC.md` (syllabus 2026-27 incl. exclusions, chapter list in T.S. Grewal order,
+  accounting formats: journal `table.jt`, ledger/T-account `table.tacc` with `.drcr` header, `tr.tot`, Indian digit
+  grouping, To/By, c/d–b/d). Component samples: `src/sample_components.html`.
+- GST: rates rationalised from 22 Sep 2025 to mainly 5 % / 18 % (40 % luxury/sin); use those; note older 12 %/28 %.
+- After changing any fragment (here or in §5), also run `py -3.10 tools/build_site.py` so the Study Hub reading
+  pages (`site/read/`) match the PDFs (§11).
+- Build: `cd CBSE-11/Accountancy/src && python3 build_pdfs.py all [--png]` (detail = cover, toc, ch01–ch20, prac;
+  cheat = cover, ch01–ch20; quick = cover, ch01–ch20, prac) or `build_pdfs.py chapter 13`.
+
+## 7. Interactive labs (CBSE-11/Applied-Maths/Labs)
+
+### What a lab is
+One **self-contained offline HTML file** per chapter group, built from shared `src/kit.css` + `src/kit.js` + a
+lab file `src/labNN.js`. Design tokens/fonts come from the Descriptive Statistics Lab (light + dark theme via
+CSS variables). Progress is saved in `localStorage` as `<labid>:solved`, `<labid>:quizbest`, `<labid>:tab`.
+
+| id | file | Chapters | examples |
+|---|---|---|---|
+| lab01 | Numbers_Binary_Logs_Lab.html | Ch 1 | 60 |
+| lab02 | Daily_Life_Maths_Lab.html | Ch 2 | 85 |
+| lab03 | Logical_Reasoning_Lab.html | Ch 3 | 50 |
+| lab0405 | Sets_Relations_Lab.html | Ch 4–5 | 59 |
+| lab06 | Sequences_Series_Lab.html | Ch 6 | 51 |
+| lab07 | Calculus_Limits_Derivatives_Lab.html | Ch 7 | 65 |
+| lab0809 | Counting_Probability_Lab.html | Ch 8–9 | 82 |
+| lab1012 | Dispersion_Correlation_Regression_Lab.html | Ch 10–12 | 69 |
+| lab13 | Interest_Annuities_Lab.html | Ch 13 | 44 |
+| lab14 | Tax_Utility_Bills_Lab.html | Ch 14 | 48 |
+| lab1516 | Lines_Circles_Parabola_Lab.html | Ch 15–16 | 59 |
+
+Plus two **standalone labs** from other chats (`"std": true` in `labs.json`, file in `other-labs/`). They are not
+built from the kit and have no `labNN.js`/test of their own; `build_all.py` embeds the finished HTML whole into the
+combined file's viewer iframe and gives it a hub card (progress read from the lab's own `localStorage` keys):
+
+| id | file | Shown under | Progress keys |
+|---|---|---|---|
+| fn | other-labs/Functions_Domain_Range_Lab.html | Unit III, "Foundation for Ch 7" | `fnlab_visited`, `fnlab_best` |
+| dslab | other-labs/Descriptive_Statistics_Lab.html | Unit V, "Foundation for Ch 10–12" | `dsl-tab` |
+
+If one of them is updated in its own chat, drop the new file over the old one and run `rebuild_all.py`.
+
+`src/labs.json` holds each lab's title, subtitle, unit, tab list, blurb and test file. **It is the single source
+of truth for building** — add new labs there (order in the file = order of cards within a unit).
+
+### Standard structure of every lab (keep it)
+1. **Start** tab: eyebrow (chapter · unit), "big idea" box, map cards linking to every tab, "how to practise" list.
+2. **Interactive tabs** (sliders, drag, step-by-step tables) — every widget shows its working, not just the answer.
+3. A **"Which…?" trainer** (recognise the question type / formula): shuffled items `[question, answerIndex, why]`,
+   score + streak, explanation after each.
+4. **Worked examples** tab: all book examples/exercises/MCQs/case studies + "+ random problem" generators per topic.
+   Each card: question → *Your answer* + **Check** → *Show Given & To find* → **Reveal next step** (one at a time)
+   → *Show full solution*. Students try first; steps stay hidden until asked.
+5. **Quiz**: `QZ.bank` of ~30 MCQ / Assertion–Reason / case questions; 10 random per attempt; explanation after
+   each; best score saved.
+6. **Formula sheet**: formula table + "Where marks are lost" + **Book slips** (errata) line.
+
+### Example template contract (`buildEx` / `exCard` in kit.js)
+A template function returns `{given[], find, steps[], ans, ansText, tol, ph, unit, check, proof}`.
+- numeric answers: `ans` (number) + `tol` (relative; default 0.002; absolute 0.006 allowed when |ans| ≥ 1).
+- non-numeric: `ans: NaN` + `check: fn(value) → 'ok' | 'no' | 'blank' | 'close'` + `ansText`.
+- Existing checkers (kit.js): `parseAns` (numbers, a/b, safe expression evaluator `evalExpr` incl. log, √, π, e),
+  `chkEq(target, vars)` + `lineT`/`circT` (any equivalent equation of a line/circle/conic), `chkPt` (points),
+  `chkSet` (sets, order-free), `chkInt` (intervals). Lab-local ones: `chkDNE`/`chkYes` (lab07), `chkBin`,
+  `chkExpr` (lab01), `chkMin` (mixed numbers like `25 5/11`), `chkDay`, `chkTime`, `chkNames`, `chkYN` (lab02),
+  `chkWord`, `chkStr`, `chkSyl` (lab03).
+- The last step is `Answer: <b>…</b>`; flag book errors inside steps ("the book key prints …").
+- Generators: `GENn[topic]()` returns `{q, tpl, p}`; must never produce NaN/undefined/∞ or ambiguous questions.
+
+### Build & test
+```bash
+cd CBSE-11/Applied-Maths/Labs/src
+python3 rebuild_all.py            # every chapter lab → ../chapter-labs/, then ../Applied_Maths_Lab_Complete.html
+python3 rebuild_all.py lab02      # one lab (+ combined file)
+python3 rebuild_all.py --test     # build + run all Playwright tests (prints only problems)
+# low level: python3 build.py labNN.js "Title" "Subtitle" "[['tab','Label'],…]" ../chapter-labs/Out.html
+```
+Each `tests/testNN.py` (Playwright, headless Chromium) must pass with:
+- `mismatches {}` — expected answers (computed independently in Python, written into the test) equal the lab's `ans`;
+- `check fails []` — typing the right answer (typed form for text answers) shows ✓ for every example;
+- `wrong accepted []` — common wrong answers are rejected;
+- generators produce only finite/defined answers; quiz and trainers click through;
+- no horizontal overflow at 390 px; `ERRORS` only the Google-Fonts `ERR_TUNNEL_CONNECTION_FAILED` (offline sandbox).
+Then look at the screenshots (`tests/shots*/`, git-ignored).
+
+### Adding or changing a lab — checklist
+1. Read the chapter (book PDF/text + `Study-Guides/src/frag/chNN_detail.html`, which is verified and lists errata).
+2. Write `labNN.js` following an existing lab (lab02/lab03 are the newest patterns); add it to `labs.json`.
+3. Verify every expected answer in Python; write `tests/testNN.py` (copy test03.py) with `exp`, `typed`, `wrong`.
+4. `python3 rebuild_all.py labNN --test`, view screenshots desktop + mobile, fix, repeat.
+5. Rebuild the combined file (`rebuild_all.py` does it) and run `tests/testAll.py`.
+6. Commit: `git add -A && git commit -m "lab: …"`.
+
+### How the owner likes the work delivered
+- Plan first, then **one lab at a time**; wait for "continue" before the next.
+- "Great value with less effort first"; maximum examples and try-outs; reveal each step one by one; students
+  should understand concepts "to the root", gain confidence and find it interesting.
+- Delivery message: what's inside (by tab), what was verified, and the book mistakes found.
+
+## 7b. Accountancy labs (CBSE-11/Accountancy/Labs)
+
+Same kit, same workflow, same rules as §7. Design spec: `Accountancy/Labs/src/SPEC.md` (approved 2026-10-22): 11 labs in
+build order, the accounting layer, quality bar. What differs from the Maths labs:
+- `build.py`/`build_all.py` read `kit.css`/`kit.js` from `../../Applied-Maths/Labs/src` (never copy the kit) and add
+  `acc.css` + `acckit.js`: journal `jt()`, two-sided account `tacc()` (auto c/d–b/d with `bal:true`, `cols` for a balance
+  sheet, sub-lines `[label, amt, date, 1]` are not totalled), equation engine (`EQCOLS`, `eqRun`, `eqTable`, `eqScale`),
+  account dictionary `ACC` (modern type A/L/C/D/R/E — D = drawings, debit-type; traditional personal/real/nominal + sub-type,
+  synonyms), checkers `chkDrCr(dr[], cr[])` (accepts "Cash Dr, Capital Cr", "Dr Cash / Cr Capital", "Cash A/c Dr. To
+  Capital A/c", amounts ignored), `chkClass(m, t)`, `chkWords`, `chkMoney`, and `mkDrill(box, items, opts)` (score + streak).
+- Build/test: `cd CBSE-11/Accountancy/Labs/src && python3 rebuild_all.py [--test] [accNNNN]`; on this Windows machine use
+  `py -3.10` with `PYTHONUTF8=1` (the default Anaconda python has no Playwright).
+- Hub units: 1 (12) · 2 (44) · 3 (24) · Part C (20). All 11 labs are built (2026-10-22). `build_all.py` still supports a
+  `PLANNED` list (greyed "coming next" cards) for any future lab; it is empty now.
+
+| id | file | Chapters | examples | status |
+|---|---|---|---|---|
+| acc0506 | Accounting_Equation_DrCr_Lab.html | Ch 5–6 | 53 | built 2026-10-22 |
+| acc0812 | Journal_GST_Lab.html | Ch 7, 8, 12 | 148 | built 2026-10-22 |
+| acc0914 | Ledger_Trial_Balance_Lab.html | Ch 9, 14 | 81 | built 2026-10-22 |
+| acc1011 | Cash_Book_Subsidiary_Books_Lab.html | Ch 10–11 | 66 | built 2026-10-22 |
+| acc13 | Bank_Reconciliation_Lab.html | Ch 13 | 24 | built 2026-10-22 |
+| acc1516 | Depreciation_Provisions_Reserves_Lab.html | Ch 15–16 | 51 | built 2026-10-22 |
+| acc17 | Rectification_Lab.html | Ch 17 | 48 | built 2026-10-22 |
+| acc1819 | Final_Accounts_Lab.html | Ch 18–19 | 61 | built 2026-10-22 |
+| acc20 | Incomplete_Records_Lab.html | Ch 20 | 36 | built 2026-10-22 |
+| acc0104 | Foundations_Lab.html | Ch 1–4 | 44 | built 2026-10-22 |
+| accproj | Project_Companion_Lab.html | Part C | 20 | built 2026-10-22 |
+
+Lab 2 added to `acckit.js`: `parseEntry`/`matchEntry`/`chkEntry` (typed journal entries, one account per line separated by
+`;` or ` / `, amounts required, `|` alternatives in expected names), the `jgrid` entry-grid widget, `gstCalc()` and
+`setoff()` (textbook ITC order; returns steps, cash payable, carry-forward and the entries), GST/expense account names,
+and `mkDrill` items may carry their own options as a 4th element. Known slip found: Ch 7 fragment A–R 2 has a false Reason
+(credit voucher: Cash is debited) — corrected in the lab quiz; the PDF fragment still prints it.
+Lab 3 added: `class Ledger` (open/post/postLine/bal/tb/render; `Ledger.lines` = how one journal line looks in its own
+account, `Ledger.title`), `tbTable(rows, title, {capital})`, `tacc` options `cd`/`bd` (dates for c/d and b/d).
+Lab 4 added `cashBook()`; lab 5 `.badge.wrap`; lab 6 `.grid4`/`.chk` CSS; lab 8 added the **final-accounts engine** `fin(TB, ADJ)`
+(TB rows `[name, amt, cls]` with cls os/pur/sret/pret/sales/dexp/iexp/inc/fa/ca/debtors/cap/drw/bd/pdd/loan/cstock/liab/inv;
+adjustments cstock/out/pre/acc/adv/dep/intloan/fbd/pdd/pdisc/fire/own/samples/intcap/intdrw/mgr) plus `tform()` (3-column
+T-format with Add/Less inner column) and `renderFin(F, who)` → `{T, P, B, W}`; these live in `acckit.js` (uses `r2`, not `R2`,
+because every lab declares its own `const R2`) and are shared by lab 8 and the Project Companion. Lab 11 (`accproj.js`) has a
+transaction-template engine (`entries(TX)` → journal, `cycle(P)` → Ledger → TB → `fin` → charts); the model project
+(Thendral Sweets) regenerates exactly the figures printed in `src/frag/prac_detail.html` (TB 7,33,500 · GP 1,94,000 ·
+NP 1,45,500 · BS 4,87,900), and the student's own project is saved in `localStorage` (`accproj:proj`).
+Each lab's "Book slips" line in its format sheet records errata found while recomputing the fragment: only the Ch 7 A–R
+slip above; every other illustration figure in Chapters 1–20 and Part C matched.
+
+## 8. CA Foundation cheat sheets
+
+- Each is ONE self-contained HTML page with its own `@page { size: A4 }` CSS and colour tokens `--c1…--c7`
+  (+ `--cNb` backgrounds), 2–3 column colourful cards, mnemonics, traps, tables. Business Laws is built from
+  the owner's class notes (`Business-Laws/class-notes/`); the others from the ICAI syllabus.
+- Build: `python3 tools/html2pdf.py CA-Foundation/Business-Laws/src/cheatsheet.html CA-Foundation/Business-Laws/Business_Laws_Cheat_Sheet_CA_Foundation.pdf --png _preview/bl`
+  (Accounting: `src/acc.html`; Business Economics: `src/eco.html`; Quantitative Aptitude: `src/qa.html`).
+  `body.html` + `style.html` are the parts the full page was assembled from; edit the full page (`acc.html` etc.).
+- Current sizes: Business Laws 12 pp, Accounting 8 pp, QA 8 pp, Economics 7 pp.
+
+## 9. Git
+
+- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `ca:`, `site:`, `au:`, `docs:`.
+- Commit the built outputs (PDFs, HTML labs) together with their sources so the folder is always usable.
+- **Public repository: source material is never committed.** Books, question papers, class notes, ICAI/NCERT/publisher
+  PDFs and anything else supplied for writing content go in `_inputs/` (git-ignored); the older `**/reference/` and
+  `**/class-notes/` folders are git-ignored too. Before every commit, `git status` must show none of them.
+- Commits use the GitHub no-reply address (set in this clone's `git config user.email`), never a personal email.
+- `.gitignore` also excludes previews, test screenshots, intermediate `*.pdf.html` and `*.local.json` (Hub logins).
+
+## 10. Publishing — GitHub Pages (2026-11-27)
+
+- Every push to `main` runs `.github/workflows/pages.yml`: `python tools/publish_site.py --out <tmp>` builds the site and
+  `actions/deploy-pages` publishes it at https://smacacademy.github.io/commerce-hub/. A failed check fails the run and the live
+  site stays as it was — open the Actions tab to see why.
+- `tools/publish_site.py` (stdlib only) reads **committed** files (`git archive HEAD`), takes exactly what `site/catalog.json`
+  links to plus the Hub shell (`index.html`, `sw.js`, `site/`), follows every href/src/url() and file name in scripts to pull in
+  what those pages need, and leaves out `PRIVATE` paths (CLAUDE.md, tools/, tests/, docs/, reference/, class-notes/, login page…).
+  It marks `index.html` `<meta name="hub-public">` (no sign-in call, no Sign out), adds link-preview tags (`site/icons/og.png`,
+  1200×630), the About line (`catalog.public.about`), `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll`, `LICENSE.md`; then
+  checks: no private path or `PRIVATE_WORDS`, every local link resolves with exact case (GitHub's servers are case-sensitive;
+  Windows is not). Preview locally: `py -3.10 tools/publish_site.py --out ../commerce-hub-site`, serve that folder.
+- New content shows on the website only when the home page links to it: add it to `site/library.json`, run
+  `py -3.10 tools/build_site.py`, commit, push.
+- Licence: content CC BY-NC-SA 4.0 (`LICENSE.md`); PDF.js Apache 2.0.
+
+## 11. Study Hub — the website (2026-11-10)
+
+One address for everything, for the student to use on a phone or computer instead of PDFs sent on WhatsApp.
+Full how-to: `site/README.md`. Published on GitHub Pages (§10); `serve_site.py` is the local copy with a login.
+- `py -3.10 tools/serve_site.py` serves the **whole repo** at http://127.0.0.1:8800/ behind a simple name + password login
+  (`--add-user NAME`, `--list-users`, `--remove-user NAME`, `--lan` for a phone on the same Wi-Fi, `--no-login`).
+  Hashes live in `site/users.local.json` (git-ignored). The server blocks dotfiles, `tools/`, the users file and directory
+  listings; `/api/me` returns the signed-in name. It listens on both loopback addresses (127.0.0.1 and ::1), so localhost works;
+  `--lan` = one dual-stack socket on '::' (127.0.0.1, localhost and the LAN address). The port is claimed exclusively and the
+  connection queue is 128: on Windows Python's default lets a second server share the port and split the requests (that
+  broke the Hub on 2026-11-11 when a test server shared 8800), and a queue of 5 drops connections. Run tests on another
+  port: `serve_site.py --port 8801` + `test_site.py NAME PW --base http://127.0.0.1:8801`. Never use 8800 for tests: the owner's Hub
+  runs there, started at sign-in by the "Study Hub" shortcut in the Startup folder → `tools/start_hub_hidden.vbs` (`--lan`, hidden). (Python's own urllib client can
+  stall on bursts of large files on Windows; curl and browsers do not.)
+- `site/library.json` is the only hand-edited list (sections → `labs`, `guides`, `chapters` {pdfs, frags, labsJson, labsDir,
+  skip, alsoRead}, `more`). `py -3.10 tools/build_site.py` checks every path and writes `site/catalog.json` and
+  **`site/read/<section>/`**: one web page per fragment (`chNN-detail|cheat|quick.html`, `prac-*`, `errata-detail`) plus a
+  contents `index.html`. It adds ids to `h3.sh`/`h4.ssh` (Notes) or card `h3` (Cheat/One-glance) for the Topics menu,
+  wraps tables in `.tw` for sideways scrolling, and links the subject's own `src/style.css` + `site/read.css`
+  (which re-bases the A4 pt sizes to screen em, single column under 720 px). Generated files are committed.
+- Home page (`index.html`, `site/app.js`, `site/app.css` with the kit tokens): subject chips, search over chapters,
+  577 topics and labs, "Continue where you left off", "Save for offline" per subject. PDFs open in `site/view.html`
+  (vendored PDF.js 3.11.174, remembers the page). `sw.js` = network-first for pages/app files, cache-first for PDFs.
+  `localStorage` keys `hub:*` (recent, seen, page:, read:, theme, filter, zoom, offline:).
+- Featured: top-level `featured` in `library.json` → a large card at the top of the home page (the Accounting Universe today).
+- Apps: `chapters.apps` in `library.json` (path, routes per chapter, what, offline folders) → a **🌐 Practise** pill per chapter on the
+  home page, a Practise button on that chapter's reading pages, and the app's files in "Save for offline". The Accounting Universe
+  is wired this way (Ch 1–20; Ch 1–4 and 20 open Exam Practice); it links back with "← Study Hub" (`../../index.html`).
+- Test: with the server running, `py -3.10 tools/test_site.py NAME PASSWORD` (login guard, all catalog links 200,
+  every reading page at 390 px, Topics drawer, resume, PDF reader, offline, sign-out). Must end "all checks passed".
+
+## 12. Accounting Universe (2026-11-11)
+
+A virtual business (ABC Traders) on one accounting engine; every screen reads the same books. Brief:
+`Accounting-Universe/docs/master-prompt.md`; decisions and milestones: `Accounting-Universe/docs/SPEC.md`; how-to: its `README.md`.
+Built one milestone at a time (wait for "continue"); Milestones 0–6g done 2026-11-11 (M6 = Rectification, M6b = Depreciation, M6c = Provisions & Reserves, M6d = Subsidiary Books, M6e = GST, M6f = BRS, M6g = Adjustments; next: the other Part 3 chapters, one at a time).
+- **Engine** (`engine/*.js`, no DOM): each file attaches to the global `AU` and to `module.exports`, so the same files run in the
+  browser (classic `<script>`, works from `file://`) and in `node --test`. Money is **integer paise** (`AU.money.rs`, `format`,
+  `mulDiv`). A business = list of transactions + cursor (`AU.Business`): `add/preview/undo/redo/goTo/edit/remove/fork/toJSON`;
+  `books(k)` replays the first k (cached) → journal, ledger (postings carry `jeId`/`txnId`, "To/By" particulars, one-to-many split),
+  `tb`, `equation` (books view), `equationStock` (stock view when goods on hand are known at cost), `stock`, `statements`
+  (lines carry `src` accounts; `ready:false` + reason until closing stock is known), `kpis` (incl. `fixedAssets` + `fixed` list at book value; cash + bank + stock + debtors + fixed assets = total assets). `AU.trace.txn(biz, id)` = forward
+  trace (effects, golden rule, postings, TB rows, equation before/after, statement lines); `AU.trace.drill(books, src)` = backward.
+- Actions (`engine/actions.js`): capital, drawCash, drawGoods, buyGoods, sellGoods (optional cost), purchaseReturn, salesReturn,
+  buyAsset, payExpense, receiveIncome, receiveFromDebtor/payCreditor (with discount), takeLoan, repayLoan, payInterest, deposit,
+  withdraw, closingStock (a valuation event, not a journal entry). Parties become personal accounts `p:<slug>` on first use.
+- Accounting rules decided: periodic goods method (Purchases/Sales), closing stock by count or cost records, never a misleading
+  gross loss; cash and bank cannot go below zero (overdraft only if the business allows it); dates must not go backwards.
+- App (`app/`, classic scripts, global `UI`, no build step): `core.js` = state (saved as `au:biz:class11`), hash router
+  (`UI.route(id, {title, icon, render})`; menu shows later milestones greyed), shared renderers (`UI.journal`, `UI.tacc`,
+  `UI.tbTable`, `UI.eqBars`, `UI.statement`), inspector drawer (`UI.inspect({type: account|list|statement|drill})`; any element
+  with `data-acc`, `data-src` or `data-txn` drills down by itself). `flow.js` = `new UI.Flow(el).load(AU.trace.txn(...), {autoplay})`,
+  the 10-step player (3 steps for a stock count), reusable by later labs; speed `au:speed`, motion `au:motion` (auto/full/reduced;
+  reduced shows final states). Screens: `dashboard.js`, `playground.js` (`?replay=`, `?do=&amount=`), `equation.js` (own practice business `au:eq:biz`, or ABC
+  Traders; stories `au:eq:story` = the notes' 8 steps or endless `AU.gen.story({theme, level, seed})`, stepped, played through or restarted), `drcr.js` (20 questions from
+  `packs/class11.js` `DRCR`, answers from the engine via `drcrRun`, stars in `au:drcr`; plus an endless quiz on a running business `au:drcr:biz`; answered by
+  traditional rules — personal/real/nominal — or modern rules — type + increase/decrease → side, `st.rules`; a party is an asset or liability by its balance,
+  a return account may be read either way; the switch also sits in step 2, an answered question flips between the two, and the
+  answer shows both methods side by side). `core.js` `watchUpdates()` shows "updated — Reload" when the server's files change under an open tab, `jquiz.js`
+  (Journal & Ledger tab "Write the entry": endless journal-entry quiz, `au:jq`, `au:jq:biz`, judged by net effect per account), `books.js`.
+  `AU.gen.say(txn)` writes any transaction as a textbook sentence. Every question screen offers "Show the answer" from the start (no stars for it).
+  Goods accounts are traditional **real** (as in ch06 notes); `tests/expected_m2.py` holds the independent story and Dr/Cr answers.
+  `journal.js` (L.F./J.F., two-way trace, `UI.ledgerT` full T-account with opening b/d from any point) and `tblab.js` (live TB +
+  10 error cases `TB_CASES` built by `engine/errors.js` `AU.errors.apply`, stars in `au:tblab`); figures in `tests/expected_m3.py`.
+  `studio.js` (5 steps, NCERT T-format, drill stack line → account → entry with breadcrumb, forward trace, `STUDIO_DEMO`) and
+  `ceo.js` (cards with why-lines, 7 SVG charts, every mark `data-act` acc:/line:/list:/txn:/go:); figures in `tests/expected_m4.py`.
+  M5: `packs/generator.js` (`AU.gen.make({topic, level E|M|H, seed, theme})`, `extend`, `suggest` for pre-filled forms, `tbCase`);
+  `demos.js` library; demo copy in `core.js` (`UI.loadDemoSet`, `demoNext`, `demoPeek`, `backToOwn`, `demoRestart` — undo/redo are demo-aware: an undone demo transaction returns to the queue; header ↶ ↷ and `UI.toast` work on every screen; keys `au:biz:demo`, `au:mode`,
+  `au:demo`); flow `Explorer view` (`au:flowview`) + preview banner; Playground live preview on a `fork()`; tblab endless cases with
+  hint ladder. `tests/expected_m5.py` recomputes 162 generated demos in Python from the transactions alone (via `tests/dump_demos.js`).
+  M6: `engine/rectify.js` (`AU.rectify`: `solution(base, err, stage)` = should − done, `check` by net effect, `describe`, `apply`),
+  Suspense account `suspense` in the chart, error kind `journalAmt`, `AU.gen.rectCase`/`rectBuild`, `packs` `RECT_CASES`, lab `app/rectlab.js`
+  (stars in `au:rect`); `tests/expected_m6.py` recomputes 32 sets (160 errors) via `tests/dump_rect.js`.
+  M6b: `engine/depreciation.js` (`AU.dep.solve(spec)` → years {rows, sales, entries, dep}, `ledgers`), `AU.gen.depCase`/`depSpec`,
+  `packs` `DEP_CASES` (notes illustrations 4–7), lab `app/deplab.js` (stars in `au:deplab`), actions `chargeDepreciation`/`sellAsset`;
+  `tests/expected_m6b.py` recomputes 94 problems via `tests/dump_dep.js`.
+  M6c: `engine/provisions.js` (`AU.prov.pdd(spec)` → years {newPdd, charge (negative = written back), pl/bs extracts, entries} + ledgers via
+  `AU.dep.ledgers(years, names, opening)`; `secret(items)`; `reserves(spec)`; `solveCase(c)` for pack problems in rupees), `AU.gen.provCase(topic
+  pdd|secret|reserve, level, seed)`, `packs` `PR_CASES`/`PR_KINDS`/`PR_CLASSIFY`, lab `app/provlab.js` (route `#/provisions`, state `au:provlab`),
+  accounts `badDebts`/`badDebtsRecovered` (noCash), actions `writeOffBadDebt`/`recoverBadDebt`; `tests/expected_m6c.py` recomputes 276 problems via `tests/dump_prov.js`.
+  M6d: `engine/daybooks.js` (`AU.sub.make({opening, rows})` → cash book {dr, cr, tot, close, single}, day books P/S/PR/SR, jp, posting; `fromBusiness(biz)`
+  routes a running business; `bookOf(txn)`; `petty`; `solveCase` for pack problems or `{kind: 'biz', spec}` generated months), `packs` `SB_CASES`/`SB_WHICH`,
+  lab `app/sblab.js` (route `#/daybooks`, state `au:sblab`); `tests/expected_m6d.py` recomputes 95 problems via `tests/dump_books.js`.
+  M6e: `engine/gst.js` (`AU.gst.invoice`, `setoff(input, output)` textbook order, `month(spec)` → entries, set-off/payment entries, input/output/pay/carry,
+  `chain(stages, rate)`, `solveCase`), `AU.gen.gstCase(level, seed)`, `packs` `GST_CASES`/`GST_PLACES` (S/L/U = State, UT with or without legislature)/`GST_ITC`,
+  lab `app/gstlab.js` (route `#/gst`, state `au:gstlab`); `tests/expected_m6e.py` recomputes 125 problems via `tests/dump_gst.js`.
+  M6f: `engine/brs.js` (`AU.brs`: `KINDS` (d = effect on PB − CB, amend, group), `statement({from, bal, items})` → Plus/Minus + Add/Less, `amended`,
+  `solve` (amend first), `match` (extracts ticked by ref + amount, `prior` = last month's items), `fromBusiness(biz, {seed})`, `solveCase`), `AU.gen.brsItem`/
+  `brsCase(level, seed)`/`brsExtract(level, seed, theme)`, `packs` `BRS_CASES` (b1–b9)/`BRS_THEORY`, lab `app/brslab.js` (route `#/brs`, state `au:brslab`);
+  `tests/expected_m6f.py` recomputes 280 problems via `tests/dump_brs.js`.
+  M6g: `engine/adjust.js` (`AU.adj.solve({tb: [{name, amt, cls}], adj: [{t, …}]})` — cls os/pur/pret/sales/sret/dexp/iexp/inc/bd/fa/inv/ca/debtors/cap/drw/pdd/loan/liab/cstock,
+  t cstock/out/pre/acc/adv/dep/intloan/fbd/pdd/pdisc/fire/own/samples/intcap/intdrw/mgr → trading/pl/bs lines {p, amt, inner, a} (a = adjustment index, for
+  highlighting), gp/np/bsTotal, `entries`, `effects` (places of each adjustment), `wn`; `fromBooks(books)`; `solveCase`), `AU.gen.adjCase(level, seed)`,
+  `packs` `ADJ_CASES` (f1–f4)/`ADJ_THEORY`, lab `app/adjlab.js` (route `#/adjust`, state `au:adjlab`); `tests/expected_m6g.py` recomputes 184 problems via `tests/dump_adj.js`.
+  Exam Practice (2026-11-12): `packs/exam.js` (`AU.exam.MISTAKES` id → {t, fix, ch, go}; `NUM` 20 numerical generators returning {q, p, ans (rupees), wrong [[value, mistakeId]], steps};
+  `num(key, seed)` (whole rupees, no ambiguous slips); `diagnose(item, typed)`), `packs/traps.js` (`TRAPS`: 72 original questions, opts [[text, why-wrong]], m = mistake id),
+  `packs/labquiz.js` (`LABQ`, GENERATED by `node Accounting-Universe/packs/import_lab_quiz.js` from the Accountancy labs' `QZ.bank` — rerun when a lab quiz changes),
+  screen `app/exam.js` (route `#/exam`, `?ch=N` filters; state `au:exam`: stats, review box `box` — a miss returns until right 3 times —, mistake `tally`, practice papers
+  20 objective + 5 numerical weighted 12/44/24 by unit); Hub Practise pills for Ch 1–4 and 20 point to it; `tests/expected_exam.py` recomputes 2,000 numerical questions via `tests/dump_exam.js`.
+- Part of the Study Hub (§11): card + per-chapter Practise links; when a screen for a new chapter is added, add its route to
+  `site/library.json` `acc.chapters.apps[0].routes` and rerun `py -3.10 tools/build_site.py`.
+- Content packs in `packs/` (`class11.js` now: ABC_DEMO with assumptions, FIRST_FLOW, CEO notes, links to `site/read/acc/` notes).
+- Tests: `node --test "Accounting-Universe/tests/*.test.js"` (engine), `py -3.10 Accounting-Universe/tests/expected.py`
+  (independent figures), `py -3.10 Accounting-Universe/tests/test_app.py` (browser, file://, 390 px). All must pass. Commit prefix `au:`.
+

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 7 · Calculus — Cheat sheet · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/maths/ch07-cheat.html" data-title="Ch 7 · Calculus — Cheat sheet" data-sec="Maths" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
+  <div class="rttl"><small>Applied Mathematics</small><b>Ch 7 · Calculus</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-11%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch07_cheat.pdf&amp;t=Ch%207%20%C2%B7%20Calculus%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab" href="ch07-detail.html">📘 Notes</a><a class="rtab on" href="ch07-cheat.html">🗂️ Cheat sheet</a><a class="rtab" href="ch07-quick.html">⚡ One-glance</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#1-function-basics">1 · Function basics</a></li><li class="l1"><a href="#2-types-of-functions">2 · Types of functions</a></li><li class="l1"><a href="#3-operations-composition">3 · Operations &amp; composition</a></li><li class="l1"><a href="#4-limits">4 · Limits</a></li><li class="l1"><a href="#5-standard-limits">5 · Standard limits</a></li><li class="l1"><a href="#6-continuity">6 · Continuity</a></li><li class="l1"><a href="#7-derivative-first-principle">7 · Derivative (first principle)</a></li><li class="l1"><a href="#8-standard-derivatives">8 · Standard derivatives</a></li><li class="l1"><a href="#9-algebra-of-derivatives">9 · Algebra of derivatives</a></li><li class="l1"><a href="#10-applications">10 · Applications</a></li></ol></nav>
+  <main class="rmain t3">
+<section class="chap t3">
+<div class="chead"><div><div class="cnum">Chapter 7 · Unit III Calculus</div><h2>Calculus — Cheat Sheet</h2>
+<div class="sub">functions · types &amp; graphs · limits · continuity · derivatives · rules · applications</div></div><div class="cmeta">Unit III · 12 marks</div></div>
+<div class="cols">
+
+<div class="card t3"><h3 id="1-function-basics">1 · Function basics</h3>
+<ul><li><b>Function</b>: rule giving <b>exactly one output</b> for every input (input–output machine). Two inputs may share an output; one input can't have two.</li>
+<li><b>Independent</b> variable x = input; <b>dependent</b> y = output (A = πr<sup>2</sup>: r indep., A dep.).</li>
+<li><b>Domain</b> = all allowed x; <b>Range</b> = all resulting y; range ⊆ <b>co-domain</b>.</li>
+<li>No. of functions A → B = <b>q<sup>p</sup></b> (n(A) = p, n(B) = q).</li>
+<li><b>Vertical line test</b>: graph is a function iff no vertical line cuts it more than once (circle ✘).</li></ul>
+<div class="lbl">Domain rules</div>
+<div class="fgrid"><span class="f">polynomial → R</span><span class="f">denominator ≠ 0</span><span class="f">√(g) → g ≥ 0</span><span class="f">log g → g &gt; 0</span></div></div>
+
+<div class="card t1"><h3 id="2-types-of-functions">2 · Types of functions</h3>
+<div class="tw"><table style="font-size:.92em"><tr><th>Function</th><th>Domain</th><th>Range</th><th>Graph</th></tr>
+<tr><td>constant c</td><td>R</td><td>{c}</td><td>horizontal line</td></tr>
+<tr><td>identity x</td><td>R</td><td>R</td><td>45° line via O</td></tr>
+<tr><td>x<sup>2</sup></td><td>R</td><td>[0, ∞)</td><td>U, vertex O</td></tr>
+<tr><td>x<sup>3</sup></td><td>R</td><td>R</td><td>S-curve</td></tr>
+<tr><td>1/x</td><td>R−{0}</td><td>R−{0}</td><td>hyperbola</td></tr>
+<tr><td>√x</td><td>[0,∞)</td><td>[0,∞)</td><td>half-parabola</td></tr>
+<tr><td>a<sup>x</sup> (a&gt;0, ≠1)</td><td>R</td><td>(0, ∞)</td><td>through (0,1)</td></tr>
+<tr><td>log<sub>a</sub>x</td><td>(0, ∞)</td><td>R</td><td>through (1,0)</td></tr>
+<tr><td>|x|</td><td>R</td><td>[0, ∞)</td><td>V</td></tr>
+<tr><td>[x]</td><td>R</td><td>Z</td><td>steps ●—○</td></tr>
+<tr><td>sgn x</td><td>R</td><td>{−1,0,1}</td><td>3 pieces</td></tr></table></div>
+<ul><li><b>Polynomial</b>: a<sub>0</sub>x<sup>n</sup> + … + a<sub>n</sub>, n whole number (x<sup>3/2</sup> ✘). Degree n if a<sub>0</sub> ≠ 0.</li>
+<li><b>Rational</b> h(x)/g(x), g ≠ 0: (2x<sup>3</sup>+x+5)/(x<sup>2</sup>−3x) → domain R − {0, 3}.</li>
+<li>a<sup>x</sup>: a &gt; 1 ↑ increasing, 0 &lt; a &lt; 1 ↓ decreasing.</li>
+<li>y = log<sub>a</sub>x ⇔ x = a<sup>y</sup> (inverse of a<sup>x</sup>).</li>
+<li>|x| = x (x ≥ 0), −x (x &lt; 0); sgn x = −1, 0, 1 for x &lt;, =, &gt; 0.</li>
+<li>[x] = greatest integer ≤ x: [2.7] = 2, <b>[−2.3] = −3</b>.</li></ul></div>
+
+<div class="card t2"><h3 id="3-operations-composition">3 · Operations &amp; composition</h3>
+<div class="fgrid"><span class="f">(f ± g)(x) = f(x) ± g(x)</span><span class="f">(f.g)(x) = f(x).g(x)</span><span class="f">(f/g)(x) = f(x)/g(x), g(x) ≠ 0</span><span class="f">(fog)(x) = f(g(x))</span></div>
+<ul><li>Domain of f ± g, fg = common domain; for f/g also remove g(x) = 0.</li>
+<li>f = x<sup>2</sup>, g = 3x + 1: fog = (3x + 1)<sup>2</sup>, gof = 3x<sup>2</sup> + 1 ⇒ <b>fog ≠ gof</b>.</li>
+<li>Graph of (x + 1)<sup>2</sup> = x<sup>2</sup> shifted 1 unit <b>left</b>.</li></ul></div>
+
+<div class="memo"><h4>🧠 Graph IDs</h4><span class="big">U</span> x<sup>2</sup> · <span class="big">V</span> |x| · <span class="big">stairs</span> [x] · <span class="big">−1/0/1</span> sgn · <span class="big">EXP (0,1) · LOG (1,0)</span></div>
+
+<div class="card t5"><h3 id="4-limits">4 · Limits</h3>
+<ul><li><span class="f">lim<sub>x→a</sub> f(x) = L</span>: f(x) → L as x → a (x ≠ a). f(a) itself doesn't matter.</li>
+<li><b>LHL</b> lim<sub>x→a<sup>−</sup></sub> (x &lt; a) · <b>RHL</b> lim<sub>x→a<sup>+</sup></sub> (x &gt; a).</li>
+<li><b>Limit exists ⇔ LHL = RHL</b> (finite). Else "does not exist".</li>
+<li>Algebra: lim(f ± g) = lim f ± lim g; lim(fg) = lim f · lim g; lim(f/g) = lim f / lim g (lim g ≠ 0).</li>
+<li>e.g. lim<sub>x→1</sub>(x<sup>2</sup> − 1)/(x − 1) = 2 (hole at (1, 2)).</li></ul>
+<div class="flow"><span class="step">Substitute</span><span class="arr">→</span><span class="step">0/0?</span><span class="arr">→</span><span class="step">Factorise</span><span class="arr">/</span><span class="step">Rationalise</span><span class="arr">/</span><span class="step">Formula</span></div>
+<ul><li><b>Factorise</b>: (x − a) is a common factor — cancel it.</li><li><b>Rationalise</b>: multiply by conjugate √A + √B.</li><li>Piecewise / |x| / [x] → find LHL, RHL separately.</li></ul></div>
+
+<div class="card t6"><h3 id="5-standard-limits">5 · Standard limits</h3>
+<div class="fgrid">
+<span class="f">lim<sub>x→a</sub> <span class="fr"><span>x<sup>n</sup> − a<sup>n</sup></span><span>x − a</span></span> = na<sup>n−1</sup></span>
+<span class="f">lim<sub>x→0</sub> <span class="fr"><span>e<sup>x</sup> − 1</span><span>x</span></span> = 1</span>
+<span class="f">lim<sub>x→0</sub> <span class="fr"><span>a<sup>x</sup> − 1</span><span>x</span></span> = log a</span>
+<span class="f">lim<sub>x→0</sub> <span class="fr"><span>log(1 + x)</span><span>x</span></span> = 1</span>
+<span class="f">lim<sub>x→0</sub> (1 + x)<sup>1/x</sup> = e</span>
+<span class="f">lim<sub>x→c</sub> e<sup>x</sup> = e<sup>c</sup>, a<sup>x</sup> → a<sup>c</sup></span>
+<span class="f">lim<sub>x→c</sub> log x = log c (c &gt; 0)</span>
+<span class="f">lim<sub>x→0</sub> (e<sup>kx</sup> − 1)/x = k</span></div>
+<p>Quick values: (x<sup>4</sup>−16)/(x−2) → 32 · (x<sup>12</sup>−1)/(x<sup>9</sup>−1) → 4/3 · (e<sup>5x</sup>−1)/x → 5 · (c<sup>x</sup>−1)/(d<sup>x</sup>−1) → log c/log d · |x|/x at 0 → DNE · [x] at integer → DNE.</p></div>
+
+<div class="card t4"><h3 id="6-continuity">6 · Continuity</h3>
+<div class="fbig">continuous at a ⇔ LHL = RHL = f(a)</div>
+<ol><li>f(a) defined</li><li>lim<sub>x→a</sub> f(x) exists</li><li>limit = f(a)</li></ol>
+<ul><li>Continuous everywhere: constant, x<sup>n</sup>, polynomials, |x|, e<sup>x</sup>; rational where denominator ≠ 0.</li>
+<li>Discontinuous: [x] at every integer; sgn x, |x|/x at 0.</li>
+<li>(x<sup>2</sup>−4)/(x−2) at 2: limit 4 but f(2) undefined ⇒ discontinuous (define f(2) = 4 to fix).</li>
+<li><b>Find k</b>: set LHL = RHL (= f(a)) and solve. e.g. x<sup>2</sup> + k (x ≤ 1), 2x + 1 (x &gt; 1) ⇒ 1 + k = 3 ⇒ k = 2.</li></ul></div>
+
+<div class="trap"><h4>🪤 Limit &amp; continuity traps</h4><ul>
+<li>0/0 is not an answer — simplify.</li>
+<li>n a<sup>n−1</sup>: power drops by 1 (x<sup>3</sup> − 8 at 2 → 12).</li>
+<li>lim<sub>x→2<sup>−</sup></sub>[x] = 1, not 2.</li>
+<li>Use the piece with "=" for f(a).</li></ul></div>
+
+<div class="card t3"><h3 id="7-derivative-first-principle">7 · Derivative (first principle)</h3>
+<ul><li>Derivative = <b>instantaneous rate of change</b> = slope of tangent. Velocity v = lim<sub>Δt→0</sub> Δs/Δt = ds/dt (s = 22t ⇒ v = 22 m/s).</li></ul>
+<div class="fbig">f′(x) = <span class="fr"><span>dy</span><span>dx</span></span> = lim<sub>h→0</sub> <span class="fr"><span>f(x + h) − f(x)</span><span>h</span></span></div>
+<div class="flow"><span class="step">f(x+h)</span><span class="arr">→</span><span class="step">− f(x)</span><span class="arr">→</span><span class="step">÷ h, cancel</span><span class="arr">→</span><span class="step">h → 0</span></div>
+<p>2x<sup>2</sup> + 3x → 4x + 3 · 1/x → −1/x<sup>2</sup> · √x → 1/(2√x) (rationalise)</p></div>
+
+<div class="card t7"><h3 id="8-standard-derivatives">8 · Standard derivatives</h3>
+<div class="fgrid c3">
+<span class="f">c → 0</span><span class="f">x<sup>n</sup> → nx<sup>n−1</sup></span><span class="f">kx<sup>n</sup> → knx<sup>n−1</sup></span>
+<span class="f">√x → 1/(2√x)</span><span class="f">1/x → −1/x<sup>2</sup></span><span class="f">e<sup>x</sup> → e<sup>x</sup></span>
+<span class="f">a<sup>x</sup> → a<sup>x</sup> log a</span><span class="f">log x → 1/x</span><span class="f">log<sub>a</sub>x → 1/(x log a)</span></div>
+<p>log|x| → 1/x (x ≠ 0). Here log = log<sub>e</sub>.</p></div>
+
+<div class="card t1"><h3 id="9-algebra-of-derivatives">9 · Algebra of derivatives</h3>
+<div class="fgrid">
+<span class="f">(u ± v)′ = u′ ± v′</span>
+<span class="f">(uv)′ = u′v + v′u</span>
+<span class="f">(u/v)′ = <span class="fr"><span>u′v − v′u</span><span>v<sup>2</sup></span></span></span>
+<span class="f">chain: <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>dy</span><span>du</span></span>·<span class="fr"><span>du</span><span>dx</span></span></span></div>
+<ul><li>[g(x)]<sup>n</sup> → n[g(x)]<sup>n−1</sup>g′(x): (3x<sup>2</sup>+1)<sup>5</sup> → 30x(3x<sup>2</sup>+1)<sup>4</sup></li>
+<li>√g → g′/(2√g): √(2x<sup>2</sup>+1) → 2x/√(2x<sup>2</sup>+1)</li>
+<li>e<sup>g</sup> → e<sup>g</sup>g′ · log g → g′/g · a<sup>g</sup> → a<sup>g</sup> log a · g′</li>
+<li>(2x+3)/(x−2) → −7/(x−2)<sup>2</sup> · 8<sup>x</sup>/x<sup>8</sup> → 8<sup>x</sup>(x log 8 − 8)/x<sup>9</sup></li>
+<li>1 + x/1! + x<sup>2</sup>/2! + … = e<sup>x</sup> ⇒ dy/dx = y.</li></ul></div>
+
+<div class="memo"><h4>🧠 Rules jingle</h4><span class="big">Product</span>: first·d(second) + second·d(first)<br><span class="big">Quotient</span>: "Low d-High − High d-Low, over Low²"<br><span class="big">Chain</span>: outer′(inner) × inner′</div>
+
+<div class="trap"><h4>🪤 Derivative traps</h4><ul>
+<li>(uv)′ ≠ u′v′; (u/v)′ ≠ u′/v′.</li>
+<li>Forgetting inner derivative: (3 − x)<sup>−1/2</sup> → +½(3 − x)<sup>−3/2</sup>.</li>
+<li>a<sup>x</sup> → a<sup>x</sup> log a, not x a<sup>x−1</sup>; d/dx(log 5) = 0.</li>
+<li>Rewrite 1/√x = x<sup>−1/2</sup>, 5/x<sup>2</sup> = 5x<sup>−2</sup> first.</li></ul></div>
+
+<div class="card t6"><h3 id="10-applications">10 · Applications</h3>
+<ul><li>Rate of change: dP/dx = change in profit per extra unit.</li>
+<li><b>MC = dC/dx</b> (extra cost of one more unit), <b>MR = dR/dx</b> (extra revenue).</li>
+<li>Max profit / min cost at critical points; forecasting, best price, optimal output.</li>
+<li>Case: V = 100e<sup>0.1t</sup> ⇒ V′ = 10e<sup>0.1t</sup>, V′(10) = 10e. C = (3x+2)<sup>2</sup> ⇒ C′ = 18x + 12, C′(10) = 192. Fee 10|w − 5|: modulus, continuous at 5, f(5) = 0.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul>
+<li>Limits: show "0/0 form" → method → answer.</li>
+<li>Continuity: write LHL, RHL, f(a) on separate lines.</li>
+<li>First principle: start with the definition; keep "lim<sub>h→0</sub>" until the last line.</li>
+<li>Assertion–Reason: [x] discontinuous at integers since LHL ≠ RHL → (a).</li></ul></div>
+</div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch06-cheat.html"><small>Previous</small><b>← Ch 6 · Sequences and Series</b></a><a class="pn-next" href="ch08-cheat.html"><small>Next</small><b>→ Ch 8 · Combinatorics</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

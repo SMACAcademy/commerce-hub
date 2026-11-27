@@ -1,0 +1,388 @@
+<section class="chap t1">
+  <div class="chead"><div><div class="cnum">Chapter 1 · Unit I Numbers, Quantification &amp; Numerical Applications</div><h2>Numbers and Quantification</h2>
+    <div class="sub">Binary numbers · Indices · Logarithms &amp; antilogarithms · Log tables · Bhartiya systems of numeration</div></div><div class="cmeta">Unit I · 10 marks</div></div>
+
+<div class="two">
+<div class="card"><h3>🎯 Learning outcomes (what CBSE tests)</h3><ul>
+<li>Binary numbers and their use in computers (store &amp; process information).</li>
+<li>Convert <b>decimal → binary</b> and <b>binary → decimal</b>.</li>
+<li>Indices (powers), logarithms, antilogarithms — to handle very large / very small numbers.</li>
+<li>Contribution of <b>Bhartiya systems of numeration</b>.</li></ul></div>
+<div class="card t4"><h3>🌍 Real-life applications</h3><ul>
+<li><b>Binary</b>: language of computers / digital electronics (only 0, 1).</li>
+<li><b>Indices</b>: scientific notation, compound interest, population growth/decay, memory sizes (powers of 2).</li>
+<li><b>Logarithms</b>: Richter scale (earthquakes), decibel (sound), pH (acidity), algorithm complexity, brightness of stars.</li>
+<li><b>Bhartiya numeration</b>: place value &amp; zero — basis of modern maths.</li></ul></div>
+</div>
+
+<!-- ===================== 1. BINARY ===================== -->
+<h3 class="sh">1.1 Binary Number System</h3>
+<p><b>History:</b> Babylonians used <b>base-60</b>; Romans used a <b>non-positional</b> system; the <b>Bhartiya</b> number system introduced <b>place value and zero</b> → foundation of modern positional systems. Binary (base-2) was formally studied in the <b>17th century</b> and is the backbone of modern computing.</p>
+<div class="def"><div class="dt">Binary system</div>Every number is written using only two digits <b>0 and 1</b>, matching the two states of an electronic circuit (<b>OFF / ON</b>). Each binary digit is a <span class="k">bit</span> (smallest unit of digital information); <b>8 bits = 1 byte</b>. Written with suffix 2, e.g. <span class="f">(110100)<sub>2</sub></span>. Each position is a <b>power of 2</b> (2<sup>0</sup>, 2<sup>1</sup>, 2<sup>2</sup>, …), just as decimal positions are powers of 10 (ones, tens, hundreds).</div>
+
+<div class="two">
+<table class="c"><tr><th>Feature</th><th>Decimal</th><th>Binary</th></tr>
+<tr><td>Base</td><td>10</td><td>2</td></tr>
+<tr><td>Digits</td><td>0–9</td><td>0, 1</td></tr>
+<tr><td>Place values</td><td>1, 10, 100, 1000 …</td><td>1, 2, 4, 8, 16 …</td></tr>
+<tr><td>Positional?</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Used by</td><td>Humans</td><td>Computers</td></tr></table>
+<div class="fig"><svg width="300" height="96" viewBox="0 0 300 96" font-family="Inter, DejaVu Sans" font-size="10">
+<text x="150" y="11" text-anchor="middle" font-weight="700" fill="#4f46e5">(101011)<tspan dy="3" font-size="7">2</tspan><tspan dy="-3"> — place values</tspan></text>
+<g>
+<rect x="12" y="20" width="44" height="28" rx="5" fill="#eef0ff" stroke="#4f46e5"/><text x="34" y="39" text-anchor="middle" font-size="14" font-weight="700">1</text>
+<rect x="58" y="20" width="44" height="28" rx="5" fill="#fff" stroke="#4f46e5"/><text x="80" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="#999">0</text>
+<rect x="104" y="20" width="44" height="28" rx="5" fill="#eef0ff" stroke="#4f46e5"/><text x="126" y="39" text-anchor="middle" font-size="14" font-weight="700">1</text>
+<rect x="150" y="20" width="44" height="28" rx="5" fill="#fff" stroke="#4f46e5"/><text x="172" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="#999">0</text>
+<rect x="196" y="20" width="44" height="28" rx="5" fill="#eef0ff" stroke="#4f46e5"/><text x="218" y="39" text-anchor="middle" font-size="14" font-weight="700">1</text>
+<rect x="242" y="20" width="44" height="28" rx="5" fill="#eef0ff" stroke="#4f46e5"/><text x="264" y="39" text-anchor="middle" font-size="14" font-weight="700">1</text>
+</g>
+<g text-anchor="middle" fill="#5b6075"><text x="34" y="62">2<tspan dy="-4" font-size="7">5</tspan><tspan dy="4">=32</tspan></text><text x="80" y="62">2<tspan dy="-4" font-size="7">4</tspan><tspan dy="4">=16</tspan></text><text x="126" y="62">2<tspan dy="-4" font-size="7">3</tspan><tspan dy="4">=8</tspan></text><text x="172" y="62">2<tspan dy="-4" font-size="7">2</tspan><tspan dy="4">=4</tspan></text><text x="218" y="62">2<tspan dy="-4" font-size="7">1</tspan><tspan dy="4">=2</tspan></text><text x="264" y="62">2<tspan dy="-4" font-size="7">0</tspan><tspan dy="4">=1</tspan></text></g>
+<text x="150" y="86" text-anchor="middle" font-weight="700" fill="#047857">32 + 8 + 2 + 1 = 43</text>
+</svg><div class="cap">Positions are numbered 0, 1, 2 … from the RIGHT</div></div>
+</div>
+
+<h4 class="ssh">Binary expansion (book's box)</h4>
+<p>Any decimal number can be written as a <b>sum of powers of 2</b> — its <span class="k">binary expansion</span>. Book's example (repeatedly take out factors of 2):</p>
+<div class="fbig">23456 = 2<sup>5</sup> + 2<sup>7</sup> + 2<sup>8</sup> + 2<sup>9</sup> + 2<sup>11</sup> + 2<sup>12</sup> + 2<sup>14</sup> = (101101110100000)<sub>2</sub></div>
+<p>Digits are written from the coefficient of the <b>highest power on the left</b> down to 2<sup>0</sup> on the right. <b>Number of 0s at the right end = exact power of 2 dividing the number</b> (23456 ends in five 0s ⇒ 2<sup>5</sup> divides 23456 exactly; 23456 = 2<sup>5</sup> × 733).</p>
+
+<h4 class="ssh">1.1.2 Decimal → Binary (repeated division by 2)</h4>
+<div class="flow"><span class="step">① Divide by 2, note quotient &amp; remainder</span><span class="arr">→</span><span class="step">② Divide quotient by 2 again</span><span class="arr">→</span><span class="step">③ Repeat, writing each remainder</span><span class="arr">→</span><span class="step">④ Stop when quotient = 1</span><span class="arr">→</span><span class="step">⑤ Read last quotient + remainders BOTTOM → TOP</span></div>
+<div class="two">
+<div class="ex"><div class="q">Convert 239 to binary.</div><div class="sol">
+<table class="c"><tr><th>Step</th><th>÷2</th><th>Quotient</th><th>Rem.</th></tr>
+<tr><td>1</td><td>239÷2</td><td>119</td><td>1</td></tr><tr><td>2</td><td>119÷2</td><td>59</td><td>1</td></tr>
+<tr><td>3</td><td>59÷2</td><td>29</td><td>1</td></tr><tr><td>4</td><td>29÷2</td><td>14</td><td>1</td></tr>
+<tr><td>5</td><td>14÷2</td><td>7</td><td>0</td></tr><tr><td>6</td><td>7÷2</td><td>3</td><td>1</td></tr>
+<tr><td>7</td><td>3÷2</td><td><b>1</b></td><td>1</td></tr></table>
+Read last quotient 1, then remainders upward: <span class="ans">(239)<sub>10</sub> = (11101111)<sub>2</sub></span></div></div>
+<div>
+<div class="ex"><div class="q">Convert 6, 15 and 963 to binary.</div><div class="sol">6: 6÷2 = 3 r0, 3÷2 = 1 r1 ⇒ <span class="ans">(110)<sub>2</sub></span><br>
+15: r1, r1, r1, last quotient 1 ⇒ <span class="ans">(1111)<sub>2</sub></span><br>
+963: remainders 1,1,0,0,0,0,1,1,1 (top→bottom), last quotient 1 ⇒ <span class="ans">(1111000011)<sub>2</sub></span><br>
+Check: 512+256+128+64+2+1 = 963 ✓</div></div>
+<div class="ex"><div class="q">Practice Q13: 49, 267, 1024, 4103.</div><div class="sol">49 = 32+16+1 ⇒ <span class="ans">110001</span>; 267 = 256+8+2+1 ⇒ <span class="ans">100001011</span>; 1024 = 2<sup>10</sup> ⇒ <span class="ans">10000000000</span> (1 followed by ten 0s); 4103 = 4096+4+2+1 ⇒ <span class="ans">1000000000111</span></div></div>
+</div></div>
+
+<h4 class="ssh">1.1.3 Binary → Decimal (expand in powers of 2)</h4>
+<div class="fbig">(x<sub>n</sub> x<sub>n−1</sub> … x<sub>1</sub> x<sub>0</sub>)<sub>2</sub> = x<sub>n</sub>·2<sup>n</sup> + x<sub>n−1</sub>·2<sup>n−1</sup> + … + x<sub>1</sub>·2<sup>1</sup> + x<sub>0</sub>·2<sup>0</sup></div>
+<div class="two">
+<div class="ex"><div class="q">Convert (1010101010)<sub>2</sub> to decimal.</div><div class="sol">= 1·2<sup>9</sup>+0·2<sup>8</sup>+1·2<sup>7</sup>+0·2<sup>6</sup>+1·2<sup>5</sup>+0·2<sup>4</sup>+1·2<sup>3</sup>+0·2<sup>2</sup>+1·2<sup>1</sup>+0·2<sup>0</sup><br>= 512 + 128 + 32 + 8 + 2 = <span class="ans">(682)<sub>10</sub></span></div></div>
+<div class="ex"><div class="q">Convert (101011)<sub>2</sub>, (11001)<sub>2</sub>, (10011001)<sub>2</sub>.</div><div class="sol">(101011)<sub>2</sub> = 32+0+8+0+2+1 = <span class="ans">43</span><br>(11001)<sub>2</sub> = 16+8+1 = <span class="ans">25</span><br>(10011001)<sub>2</sub> = 128+16+8+1 = <span class="ans">153</span></div></div>
+</div>
+<table class="c"><tr><th>n</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+<tr><th>2<sup>n</sup></th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td><td>2048</td><td>4096</td><td>8192</td><td>16384</td></tr></table>
+
+<h4 class="ssh">1.1.4 Applications of the binary system</h4>
+<div class="two"><ol>
+<li><b>Native language of computers</b> — CPU and ALU process instructions as binary machine code (calculation, storage, logic).</li>
+<li><b>Storage</b> — hard disks, SSDs, pen drives, CDs, memory cards store binary patterns.</li>
+<li><b>Digital electronics</b> — logic gates AND, OR, NOT, NAND, NOR, XOR, XNOR work on binary inputs.</li></ol>
+<ol start="4"><li><b>Communication</b> — mobile, Wi-Fi, Bluetooth, optical fibre: bits sent as voltage / light pulses.</li>
+<li><b>Multimedia</b> — images, audio, video.</li>
+<li><b>Cryptography &amp; cyber security</b> — encryption algorithms.</li></ol></div>
+<p><b>Why binary is preferred:</b> simple to implement, <b>low error rate</b>, highly reliable and efficient for digital systems.</p>
+
+<div class="three">
+<div class="memo"><h4>🧠 D→B mnemonic</h4><span class="big">"DIVIDE, then READ UP"</span><br>Remainders are read from the bottom (last) to the top (first).</div>
+<div class="memo"><h4>🧠 Quick check</h4>Odd number ⇒ binary ends in <b>1</b>; even ⇒ ends in <b>0</b>. 2<sup>k</sup> = 1 followed by k zeros.</div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Reading remainders top→bottom.</li><li>Forgetting the last quotient 1 (it is the leading bit).</li><li>Starting powers at 2<sup>1</sup> instead of 2<sup>0</sup> for the right-most bit.</li></ul></div>
+</div>
+<div class="ex"><div class="q">Assertion–Reason. A: The decimal number 13 is represented as 1101 in binary. R: Binary representation is formed by expressing a number as a sum of powers of 2.</div><div class="sol">13 = 8 + 4 + 1 = 2<sup>3</sup>+2<sup>2</sup>+2<sup>0</sup> ⇒ (1101)<sub>2</sub>. A true, R true and R explains A ⇒ <span class="ans">(a)</span></div></div>
+
+<!-- ===================== 2. INDICES ===================== -->
+<h3 class="sh">1.2 Indices (Powers / Exponents)</h3>
+<div class="def"><div class="dt">Terms</div>In <span class="f">a<sup>n</sup> = a·a·a…(n times)</span>, <b>a</b> = base, <b>n</b> = <span class="k">index</span> = <span class="k">exponent</span> (how many times the base is multiplied by itself). "<b>Power</b>" may mean the whole expression (5<sup>9</sup> is a power) or its value. e.g. 3<sup>4</sup> = 3×3×3×3 = 81 (4 is the exponent); 2<sup>4</sup> = 16; a<sup>1</sup> = a.</div>
+<div class="two">
+<div class="card"><h3>Definitions (a ≠ 0)</h3>
+<div class="fgrid"><span class="f">a<sup>0</sup> = 1 (e.g. 4<sup>0</sup> = 1)</span><span class="f">0<sup>0</sup> is NOT defined</span>
+<span class="f">a<sup>−n</sup> = <span class="fr"><span>1</span><span>a<sup>n</sup></span></span></span><span class="f">2<sup>−1</sup>=½, 2<sup>−2</sup>=¼, 2<sup>−3</sup>=⅛</span>
+<span class="f">a<sup>1/n</sup> = <sup>n</sup>√a</span><span class="f">9<sup>1/2</sup>=3, 8<sup>1/3</sup>=2</span>
+<span class="f">a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup></span><span class="f">27<sup>2/3</sup> = 3<sup>2</sup> = 9</span></div>
+<p style="font-size:.9em">0<sup>0</sup> is called an <b>indeterminate form</b>.</p></div>
+<div class="card"><h3>Laws of indices (a, b real; m, n rational)</h3>
+<table><tr><th>Law</th><th>Rule</th><th>Example</th></tr>
+<tr><td>1 Product</td><td><span class="f">a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup></span></td><td>2<sup>3</sup>·2<sup>2</sup> = 2<sup>5</sup> = 32</td></tr>
+<tr><td>2 Quotient</td><td><span class="f">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></span></td><td>2<sup>2</sup>/2<sup>3</sup> = 2<sup>−1</sup> = ½</td></tr>
+<tr><td>3 Power</td><td><span class="f">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></span></td><td>(2<sup>2</sup>)<sup>3</sup> = 2<sup>6</sup> = 64</td></tr>
+<tr><td>4 Product power</td><td><span class="f">(ab)<sup>m</sup> = a<sup>m</sup>b<sup>m</sup></span></td><td>3<sup>2</sup>·4<sup>2</sup> = 12<sup>2</sup> = 144</td></tr>
+<tr><td>5 Quotient power</td><td><span class="f">(a/b)<sup>m</sup> = a<sup>m</sup>/b<sup>m</sup></span>, b≠0</td><td>6<sup>2</sup>/2<sup>2</sup> = 3<sup>2</sup> = 9</td></tr></table>
+<p style="font-size:.9em">Note a<sup>m</sup>/a<sup>m</sup> = a<sup>0</sup> = 1 — this is <i>why</i> a<sup>0</sup> = 1.</p></div>
+</div>
+
+<h4 class="ssh">Worked examples — indices (book Ex 4 + exercise types)</h4>
+<div class="two">
+<div class="ex"><div class="q">(a) 4(6<sup>3/2</sup>)<sup>2/3</sup> + (4)<sup>¾×4</sup> + 2×(3<sup>5</sup>)<sup>1/5</sup></div><div class="sol">= 4×6<sup>1</sup> + 4<sup>3</sup> + 2×3<sup>1</sup> = 24 + 64 + 6 = <span class="ans">94</span></div></div>
+<div class="ex"><div class="q">(b) √<span class="sq">¼</span> + (0.01)<sup>−1/2</sup> − 27<sup>2/3</sup></div><div class="sol">√¼ = ½; (0.01)<sup>−1/2</sup> = (10<sup>−2</sup>)<sup>−1/2</sup> = 10; 27<sup>2/3</sup> = (3<sup>3</sup>)<sup>2/3</sup> = 9<br>= ½ + 10 − 9 = <span class="ans">3/2</span></div></div>
+<div class="ex"><div class="q">(c) <span class="fr"><span>5<sup>n+2</sup> − 6·5<sup>n+1</sup></span><span>13·5<sup>n</sup> − 2·5<sup>n+1</sup></span></span></div><div class="sol">Take 5<sup>n</sup> common: <span class="fr"><span>5<sup>n</sup>(25 − 30)</span><span>5<sup>n</sup>(13 − 10)</span></span> = <span class="ans">−5/3</span></div></div>
+<div class="ex"><div class="q">(d) 16 − 3×2<sup>2</sup> + ((4/3)<sup>2</sup>)<sup>1/2</sup></div><div class="sol">= 16 − 12 + 4/3 = <span class="ans">16/3</span></div></div>
+<div class="ex"><div class="q">MCQ: 6561<sup>0.14</sup> × 6561<sup>0.11</sup> = ? (a)16 (b)9 (c)4 (d)1</div><div class="sol">= 6561<sup>0.25</sup> = (3<sup>8</sup>)<sup>1/4</sup> = 3<sup>2</sup> = <span class="ans">9 (b)</span></div></div>
+<div class="ex"><div class="q">MCQ: If (√3)<sup>n</sup> = 6561, then n<sup>3/2</sup> = ? (a) 64 (b) 64√3 (c) 16√3 (d) 16</div><div class="sol">(3)<sup>n/2</sup> = 3<sup>8</sup> ⇒ n = 16; 16<sup>3/2</sup> = 4<sup>3</sup> = <span class="ans">64 (a)</span><br><i>Book key prints (d) — correct answer is (a).</i></div></div>
+<div class="ex"><div class="q">If 3<sup>n+4</sup> − 3<sup>n+2</sup> = 8, find n.</div><div class="sol">3<sup>n</sup>(81 − 9) = 8 ⇒ 3<sup>n</sup> = 8/72 = 1/9 = 3<sup>−2</sup> ⇒ <span class="ans">n = −2</span></div></div>
+<div class="ex"><div class="q">36<sup>120</sup> = (36x)<sup>40</sup>. Find x.</div><div class="sol">Take 40th root: 36<sup>3</sup> = 36x ⇒ x = 36<sup>2</sup> = <span class="ans">1296</span></div></div>
+<div class="ex"><div class="q">If 5<sup>x</sup> × 2<sup>3</sup> = 36, find 5<sup>x+1</sup>.</div><div class="sol">5<sup>x</sup> = 36/8 = 4.5 ⇒ 5<sup>x+1</sup> = 5 × 4.5 = <span class="ans">22.5</span></div></div>
+<div class="ex"><div class="q">[(3<sup>−2</sup> − 5<sup>−2</sup>)<sup>17</sup> ÷ (3<sup>−2</sup> − 5<sup>−2</sup>)<sup>18</sup>]<sup>1/2</sup></div><div class="sol">= [(3<sup>−2</sup> − 5<sup>−2</sup>)<sup>−1</sup>]<sup>1/2</sup>; 1/9 − 1/25 = 16/225 ⇒ (225/16)<sup>1/2</sup> = <span class="ans">15/4</span></div></div>
+<div class="ex"><div class="q">Simplify <span class="fr"><span>(1024)<sup>n/5</sup> × 4<sup>2n+1</sup></span><span>16<sup>n</sup> × 4<sup>n−1</sup></span></span></div><div class="sol">Write all as powers of 2: 2<sup>2n</sup>·2<sup>4n+2</sup> ÷ (2<sup>4n</sup>·2<sup>2n−2</sup>) = 2<sup>6n+2−6n+2</sup> = 2<sup>4</sup> = <span class="ans">16</span></div></div>
+<div class="ex"><div class="q">If 2<sup>x</sup> = 3<sup>y</sup> = 12<sup>z</sup>, prove x = <span class="fr"><span>2yz</span><span>y − z</span></span>.</div><div class="sol">Let each = k: 2 = k<sup>1/x</sup>, 3 = k<sup>1/y</sup>, 12 = k<sup>1/z</sup>. Since 12 = 2<sup>2</sup>·3: k<sup>1/z</sup> = k<sup>2/x + 1/y</sup> ⇒ 1/z = 2/x + 1/y ⇒ 2/x = (y − z)/(yz) ⇒ <span class="ans">x = 2yz/(y − z)</span></div></div>
+</div>
+<div class="ex"><div class="q">(a/b)<sup>x−2</sup> = (b/a)<sup>x−7</sup>. Find x. &nbsp;&nbsp;|&nbsp;&nbsp; 7<sup>x−y</sup> = 343, 7<sup>x+y</sup> = 16807. Find x. &nbsp;&nbsp;|&nbsp;&nbsp; (0.04)<sup>−2.5</sup> = ?</div><div class="sol">(b/a)<sup>x−7</sup> = (a/b)<sup>7−x</sup> ⇒ x − 2 = 7 − x ⇒ <span class="ans">x = 4.5</span>. &nbsp;|&nbsp; x − y = 3, x + y = 5 ⇒ <span class="ans">x = 4, y = 1</span>. &nbsp;|&nbsp; 0.04 = 1/25 = 5<sup>−2</sup> ⇒ 5<sup>5</sup> = <span class="ans">3125</span>.</div></div>
+<div class="three">
+<div class="memo"><h4>🧠 Laws in 3 words</h4><span class="big">× → ADD · ÷ → SUBTRACT · ( )<sup>n</sup> → MULTIPLY</span> (only for the SAME base)</div>
+<div class="tip"><h4>💡 Method</h4>Convert every number to a <b>prime base</b> (2, 3, 5 …), apply laws, then compare indices: if a<sup>x</sup> = a<sup>y</sup> (a ≠ 0, ±1) then x = y.</div>
+<div class="trap"><h4>🪤 Traps</h4><ul><li>a<sup>m</sup> + a<sup>n</sup> ≠ a<sup>m+n</sup>; (a+b)<sup>2</sup> ≠ a<sup>2</sup>+b<sup>2</sup></li><li>a<sup>−n</sup> is NOT negative; it is 1/a<sup>n</sup>.</li><li>−3<sup>2</sup> = −9 but (−3)<sup>2</sup> = 9.</li></ul></div>
+</div>
+
+<!-- ===================== 3. LOGARITHMS ===================== -->
+<h3 class="sh">1.3 Logarithm and Antilogarithm</h3>
+<p>Every positive real number can be written as a power of a suitable base: 10<sup>0</sup>=1, 10<sup>1</sup>=10, 10<sup>2</sup>=100, 10<sup>−1</sup>=0.1, 10<sup>−2</sup>=0.01. If 10<sup>x</sup> = b then x = log<sub>10</sub> b, so b = 10<sup>log<sub>10</sub> b</sup>. Base 10 is not special: for any base b &gt; 0, b ≠ 1 and a &gt; 0, <span class="f">a = b<sup>log<sub>b</sub> a</sup></span>. <b>Logarithms are the inverse operation of indices.</b></p>
+<div class="def"><div class="dt">Definition (1.3.1)</div>The logarithm of a positive number N to the base b (b &gt; 0, b ≠ 1) is the exponent to which b must be raised to get N:
+<div class="fbig">b<sup>x</sup> = N &nbsp;⇔&nbsp; log<sub>b</sub> N = x</div>
+e.g. log<sub>10</sub> 0.01 = −2 (as 10<sup>−2</sup> = 0.01); log<sub>2</sub> √2 = ½ (as 2<sup>1/2</sup> = √2); log<sub>b</sub> b = 1; log<sub>b</sub> 1 = 0.</div>
+<div class="two">
+<div class="card"><h3>Systems of logarithms</h3><ul>
+<li><b>Natural logarithm</b> (discovered by <b>Napier</b>): base <b>e ≈ 2.718</b>; log<sub>e</sub>x written <b>ln x</b>.</li>
+<li><b>Common logarithm</b>: base <b>10</b> (log x means log<sub>10</sub> x; used in log tables).</li>
+<li>Conversion: <span class="f">ln N = 2.303 log<sub>10</sub> N</span>; <span class="f">log<sub>10</sub> N = 0.4343 ln N</span> <span style="font-size:.85em">(book misprints 0.43131)</span>.</li></ul></div>
+<div class="card"><h3>Facts about logs</h3><ol>
+<li>Defined only for <b>positive</b> real numbers (log 0, log(−5) undefined).</li>
+<li>Base must be positive and ≠ 1.</li>
+<li>a, b are never negative, but the <b>value</b> log<sub>b</sub> a can be negative (log<sub>10</sub> 0.01 = −2).</li>
+<li>Same base, different numbers ⇒ different logs: log<sub>b</sub> a = log<sub>b</sub> c ⇒ a = c.</li>
+<li>Same number, different bases ⇒ different logs.</li></ol></div>
+</div>
+
+<div class="two">
+<div class="card"><h3>Laws / properties of logarithms</h3>
+<table><tr><th>Law</th><th>Formula</th></tr>
+<tr><td>Product</td><td><span class="f">log<sub>b</sub>(MN) = log<sub>b</sub>M + log<sub>b</sub>N</span></td></tr>
+<tr><td>Many factors</td><td><span class="f">log(A·B·C·D) = log A + log B + log C + log D</span></td></tr>
+<tr><td>Quotient</td><td><span class="f">log<sub>b</sub>(M/N) = log<sub>b</sub>M − log<sub>b</sub>N</span></td></tr>
+<tr><td>Power</td><td><span class="f">log<sub>b</sub>(M<sup>p</sup>) = p·log<sub>b</sub>M</span></td></tr>
+<tr><td>Change of base</td><td><span class="f">log<sub>a</sub>M = <span class="fr"><span>log<sub>c</sub>M</span><span>log<sub>c</sub>a</span></span></span>; book form: log<sub>b<sub>2</sub></sub>N = (log<sub>b<sub>1</sub></sub>N)(log<sub>b<sub>2</sub></sub>b<sub>1</sub>)</td></tr>
+<tr><td>Special</td><td><span class="f">log<sub>b</sub>b = 1, log<sub>b</sub>1 = 0, b<sup>log<sub>b</sub>a</sup> = a</span></td></tr>
+<tr><td>Reciprocal</td><td><span class="f">log<sub>a</sub>b · log<sub>b</sub>a = 1</span></td></tr></table>
+<p style="font-size:.9em">Each law comes from a law of indices: product ← b<sup>m+n</sup> = b<sup>m</sup>b<sup>n</sup>; quotient ← b<sup>m−n</sup> = b<sup>m</sup>/b<sup>n</sup>. e.g. log<sub>2</sub>(4×8) = 2+3 = 5; log<sub>2</sub>(3<sup>100</sup>) = 100 log<sub>2</sub>3; log<sub>3</sub>(81/8) = 4 − 3 log<sub>3</sub>2.</p></div>
+<div class="fig"><svg width="230" height="215" viewBox="0 0 230 215" font-family="Inter, DejaVu Sans" font-size="9.5">
+<line x1="5" y1="130" x2="222" y2="130" stroke="#555"/><line x1="70" y1="208" x2="70" y2="5" stroke="#555"/>
+<text x="216" y="142" fill="#555">x</text><text x="74" y="12" fill="#555">y</text>
+<line x1="5" y1="195" x2="190" y2="10" stroke="#999" stroke-dasharray="4 3"/>
+<path d="M5,125 L12,125 L18,124 L24,122 L31,121 L38,119 L44,117 L50,115 L57,112 L64,108 L70,104 L76,99 L83,93 L90,86 L96,78 L102,68 L109,56 L116,43 L122,26" fill="none" stroke="#e11d48" stroke-width="2"/>
+<path d="M75,190 L76,182 L78,175 L80,164 L83,156 L86,149 L90,141 L96,130 L102,122 L109,115 L122,104 L135,96 L148,89 L161,83 L174,78 L187,74" fill="none" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="70" cy="104" r="2.8" fill="#e11d48"/><circle cx="96" cy="130" r="2.8" fill="#4f46e5"/>
+<circle cx="96" cy="78" r="2.8" fill="#e11d48"/><circle cx="122" cy="104" r="2.8" fill="#4f46e5"/>
+<text x="40" y="101" fill="#e11d48">(0,1)</text><text x="99" y="142" fill="#4f46e5">(1,0)</text>
+<text x="100" y="76" fill="#e11d48">(1,2)</text><text x="124" y="116" fill="#4f46e5">(2,1)</text>
+<text x="124" y="30" fill="#e11d48" font-weight="700">y = 2<tspan dy="-4" font-size="7.5">x</tspan></text><text x="160" y="68" fill="#4f46e5" font-weight="700">y = log<tspan dy="3" font-size="7.5">2</tspan><tspan dy="-3">x</tspan></text>
+<text x="166" y="28" fill="#777">y = x</text>
+</svg><div class="cap">Exponential and log are inverses: mirror images in y = x. log x &lt; 0 for 0 &lt; x &lt; 1; log 1 = 0.</div></div>
+</div>
+
+<h4 class="ssh">1.3.2 Exponential ⇄ Logarithmic form</h4>
+<div class="two">
+<table><tr><th colspan="2">a<sup>b</sup> = c ⇒ log<sub>a</sub>c = b (Ex 5)</th></tr>
+<tr><td>2<sup>5</sup> = 32</td><td>log<sub>2</sub>32 = 5</td></tr><tr><td>10<sup>3</sup> = 1000</td><td>log<sub>10</sub>1000 = 3</td></tr>
+<tr><td>5<sup>2</sup> = 25</td><td>log<sub>5</sub>25 = 2</td></tr><tr><td>3<sup>−2</sup> = 1/9</td><td>log<sub>3</sub>(1/9) = −2</td></tr>
+<tr><td>4<sup>1/2</sup> = 2</td><td>log<sub>4</sub>2 = ½</td></tr><tr><td>(0.2)<sup>3</sup> = 0.008</td><td>log<sub>0.2</sub>0.008 = 3</td></tr>
+<tr><td>(81)<sup>3/4</sup> = 27</td><td>log<sub>81</sub>27 = ¾</td></tr></table>
+<table><tr><th colspan="2">log<sub>a</sub>c = b ⇒ a<sup>b</sup> = c (Ex 6)</th></tr>
+<tr><td>log<sub>3</sub>81 = 4</td><td>3<sup>4</sup> = 81</td></tr><tr><td>log<sub>10</sub>0.01 = −2</td><td>10<sup>−2</sup> = 0.01</td></tr>
+<tr><td>log<sub>2</sub>(1/8) = −3</td><td>2<sup>−3</sup> = 1/8</td></tr><tr><td>log<sub>7</sub>49 = 2</td><td>7<sup>2</sup> = 49</td></tr>
+<tr><td>log<sub>4</sub>64 = 3</td><td>4<sup>3</sup> = 64</td></tr><tr><td>log<sub>27</sub>9 = 2/3</td><td>27<sup>2/3</sup> = 9</td></tr>
+<tr><td>log<sub>10</sub>0.001 = −3</td><td>10<sup>−3</sup> = 0.001</td></tr></table>
+</div>
+
+<h4 class="ssh">Worked examples — laws of logarithms</h4>
+<div class="two">
+<div class="ex"><div class="q">Express as a single log: 2 log(9/14) + log(35/24) − log(15/16) (Ex 7)</div><div class="sol">2 log(9/14) = log(81/196) [n log a = log a<sup>n</sup>]<br>= log[(81/196)·(35/24)·(16/15)] = log[(81/196)·(14/9)] = log(9·1/14) = <span class="ans">log(9/14)</span></div></div>
+<div class="ex"><div class="q">Simplify (3/2) log 4 + ⅓ log 27 + 2 log 5 − log 6 − 2</div><div class="sol">= log 8 + log 3 + log 25 − log 6 − 2 = log(8·3·25/6) − 2 = log 100 − 2 = 2 − 2 = <span class="ans">0</span></div></div>
+<div class="ex"><div class="q">Prove log 500 = 2 log 2 + 3 log 5; and log(x<sup>2</sup>/yz) + log(y<sup>2</sup>/zx) + log(z<sup>2</sup>/xy) = 0.</div><div class="sol">500 = 2<sup>2</sup>·5<sup>3</sup> ⇒ log 500 = 2 log 2 + 3 log 5 ✓.<br>Sum = log[(x<sup>2</sup>y<sup>2</sup>z<sup>2</sup>)/(yz·zx·xy)] = log 1 = <span class="ans">0</span> ✓</div></div>
+<div class="ex"><div class="q">Expand log<sub>b</sub>(4x<sup>6</sup>/9y<sup>7</sup>) and log<sub>b</sub>(a<sup>a</sup>b<sup>b</sup>/c<sup>c</sup>d<sup>d</sup>).</div><div class="sol"><span class="ans">2 log<sub>b</sub>2 + 6 log<sub>b</sub>x − 2 log<sub>b</sub>3 − 7 log<sub>b</sub>y</span>;<br><span class="ans">a log<sub>b</sub>a + b log<sub>b</sub>b − c log<sub>b</sub>c − d log<sub>b</sub>d</span> (= a log<sub>b</sub>a + b − …, since log<sub>b</sub>b = 1)</div></div>
+<div class="ex"><div class="q">Simplify log<sub>a</sub>a − log<sub>b</sub>b<sup>2</sup> + log<sub>c</sub>c<sup>3</sup> − log<sub>d</sub>d<sup>4</sup>; log 25 + log 200; log<sub>5</sub>(x<sup>2</sup>−1) − log<sub>5</sub>(x−1).</div><div class="sol">1 − 2 + 3 − 4 = <span class="ans">−2</span>; log 5000 = <span class="ans">3 + log 5</span>; log<sub>5</sub>[(x−1)(x+1)/(x−1)] = <span class="ans">log<sub>5</sub>(x+1)</span></div></div>
+<div class="ex"><div class="q">If log x = m + n, log y = m − n, express log(10x/y<sup>2</sup>).</div><div class="sol">= log 10 + log x − 2 log y = 1 + (m+n) − 2(m−n) = <span class="ans">1 − m + 3n</span></div></div>
+<div class="ex"><div class="q">Solve: (i) log<sub>3</sub>x = 2 (ii) log<sub>0.2</sub>(x+1) = −2 (iii) log<sub>2</sub>(x<sup>2</sup>−1) = 3 (iv) log<sub>10</sub>(x−10) = 1</div><div class="sol">(i) x = 3<sup>2</sup> = <span class="ans">9</span> (ii) x+1 = 0.2<sup>−2</sup> = 25 ⇒ <span class="ans">x = 24</span><br>(iii) x<sup>2</sup>−1 = 8 ⇒ <span class="ans">x = ±3</span> (both keep x<sup>2</sup>−1 &gt; 0) (iv) x−10 = 10 ⇒ <span class="ans">x = 20</span></div></div>
+<div class="ex"><div class="q">Solve log<sub>2</sub>x + log<sub>4</sub>x + log<sub>16</sub>x = 21/4.</div><div class="sol">Change base to 2: log<sub>4</sub>x = ½log<sub>2</sub>x, log<sub>16</sub>x = ¼log<sub>2</sub>x ⇒ (7/4) log<sub>2</sub>x = 21/4 ⇒ log<sub>2</sub>x = 3 ⇒ <span class="ans">x = 8</span></div></div>
+<div class="ex"><div class="q">If 100<sup>0.20</sup> = x, 10<sup>0.60</sup> = y and x<sup>z</sup> = y<sup>2</sup>, find z.</div><div class="sol">x = 10<sup>0.40</sup>; x<sup>z</sup> = 10<sup>0.4z</sup> = y<sup>2</sup> = 10<sup>1.2</sup> ⇒ <span class="ans">z = 3</span><br><i>(Book key prints 4 — that is an error.)</i></div></div>
+<div class="ex"><div class="q">Single log: (a) log(75/16) − 2log(5/9) + log(32/243) (b) 2log(15/18) − log(25/162) + log(4/9)</div><div class="sol">(a) (75/16)·(81/25)·(32/243) = 2 ⇒ <span class="ans">log 2</span><br>(b) (225/324)·(162/25)·(4/9) = 2 ⇒ <span class="ans">log 2</span></div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">MCQ: Which is NOT correct? (a) log(2×4×6) = log2+log4+log6 (b) log<sub>5</sub>1 = 0 (c) log(3+4) = log(3×4) (d) log<sub>5</sub>5 = 1. &nbsp;Also: log<sub>5</sub>0 = ?</div><div class="sol">log(3+4) = log 7 ≠ log 12 ⇒ <span class="ans">(c)</span>. log<sub>5</sub>0 is <span class="ans">not defined</span>.</div></div>
+<div class="ex"><div class="q">A–R: A: log(x<sup>2</sup> − 9) = log(x − 3) + log(x + 3) is valid for all real x ≠ ±3. R: log of a product = sum of logs.</div><div class="sol">For x &lt; −3 both x−3, x+3 are negative, so RHS is undefined ⇒ A false; R true ⇒ <span class="ans">(d)</span>.<br>Similarly: A: log x + log y = 0 ⇒ xy = 1, R: log(xy) = log x + log y ⇒ <span class="ans">(a)</span>. A: log(log x) defined ⇒ x &gt; 1 (needs log x &gt; 0), R: argument must be positive ⇒ <span class="ans">(a)</span>.</div></div>
+</div>
+<div class="three">
+<div class="memo"><h4>🧠 Log = "which power?"</h4><span class="big">BASE ^ ANSWER = NUMBER</span><br>log<sub>2</sub>8 asks "2 to what power is 8?" → 3. Read log<sub>b</sub>N = x as "b<sup>x</sup> = N" — the base stays the base.</div>
+<div class="trap"><h4>🪤 Log traps</h4><ul><li>log(M+N) ≠ log M + log N</li><li>log(M/N) ≠ log M / log N</li><li>(log M)<sup>p</sup> ≠ p log M</li><li>After solving, check argument &gt; 0 and base &gt; 0, ≠ 1.</li></ul></div>
+<div class="tip"><h4>💡 Exam tip</h4>In "express as single log" / "prove" questions, write the <b>law used</b> in brackets at each step ([log a<sup>n</sup> = n log a]) — CBSE gives step marks.</div>
+</div>
+
+<!-- ===================== LOG TABLES ===================== -->
+<h3 class="sh">1.3.3 Logarithmic Tables — Characteristic &amp; Mantissa</h3>
+<p>Before calculators, log tables simplified computation in navigation, surveying, astronomy. A common log has two parts:</p>
+<div class="two">
+<div class="def"><div class="dt">Characteristic</div>The <b>integral part</b> of log N. May be positive, zero or negative. Write N in standard form <span class="f">N = m × 10<sup>p</sup></span> (1 ≤ m &lt; 10): <b>characteristic = p</b>.</div>
+<div class="def"><div class="dt">Mantissa</div>The <b>fractional (decimal) part</b> of log N — <b>always taken positive</b>; read from the log table. Decimal point and leading/trailing zeros are ignored (log 2, log 20, log 0.002 all have mantissa .3010).</div>
+</div>
+<div class="two">
+<table class="c"><tr><th>N</th><th>Standard form</th><th>Characteristic</th></tr>
+<tr><td>1297.3</td><td>1.2973 × 10<sup>3</sup></td><td>3</td></tr><tr><td>129.73</td><td>1.2973 × 10<sup>2</sup></td><td>2</td></tr>
+<tr><td>1.2973</td><td>1.2973 × 10<sup>0</sup></td><td>0</td></tr><tr><td>0.12973</td><td>1.2973 × 10<sup>−1</sup></td><td>−1 (<span style="text-decoration:overline">1</span>)</td></tr>
+<tr><td>0.0012973</td><td>1.2973 × 10<sup>−3</sup></td><td>−3 (<span style="text-decoration:overline">3</span>)</td></tr>
+<tr><td>23.84 / 384.76 / 9.857</td><td>—</td><td>1 / 2 / 0</td></tr>
+<tr><td>0.00035 / 0.00002356</td><td>3.5×10<sup>−4</sup> / 2.356×10<sup>−5</sup></td><td>−4 / −5</td></tr></table>
+<div class="memo"><h4>🧠 Characteristic shortcut</h4>N ≥ 1: <span class="big">(digits before point) − 1</span><br>0 &lt; N &lt; 1: <span class="big">−(zeros right after point + 1)</span><br>e.g. 0.00035 → 3 zeros → −4.<br><b>Number of digits in N = characteristic + 1</b>.</div>
+</div>
+
+<h4 class="ssh">Negative logarithm → bar form (Example 8)</h4>
+<div class="ex"><div class="q">log N = −1.2572. Write with a positive mantissa.</div><div class="sol">−1.2572 = −1 − 0.2572 = (−1 − 1) + (1 − 0.2572) [add and subtract 1] = −2 + 0.7428 = <span class="ans"><span style="text-decoration:overline">2</span>.7428</span><br>Bar means only the characteristic is negative: <span style="text-decoration:overline">2</span>.7428 = −2 + 0.7428. Similarly <span style="text-decoration:overline">1</span>.3692 = −1 + 0.3692 = −0.6308.</div></div>
+
+<h4 class="ssh">Reading the log table — steps (book's example log 1297)</h4>
+<div class="two"><div><ol>
+<li>Round the number to <b>4 significant digits</b> (1297).</li>
+<li>Locate the <b>first two digits</b> (12) in the first column.</li>
+<li>Move along that row to the column of the <b>third digit</b> (9) → <b>1106</b>.</li>
+<li>In the same row, read the <b>mean difference</b> under the <b>fourth digit</b> (7) → <b>24</b>.</li>
+<li>Mantissa = 0.1106 + 0.0024 = <b>0.1130</b>; characteristic = 3 ⇒ <b>log 1297 = 3.1130</b>.</li></ol></div>
+<div><table class="c" style="font-size:.82em"><tr><th></th><th>0</th><th>…</th><th>8</th><th>9</th><th>MD 1</th><th>…</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td><b>12</b></td><td>0792</td><td>…</td><td>1072</td><td><b>1106</b></td><td>3</td><td>…</td><td><b>24</b></td><td>28</td><td>31</td></tr>
+<tr><td><b>20</b></td><td><b>3010</b></td><td>…</td><td>3181</td><td>3201</td><td>2</td><td>…</td><td>15</td><td>17</td><td>19</td></tr>
+<tr><td><b>56</b></td><td><b>7482</b></td><td>…</td><td>7543</td><td>7551</td><td>1</td><td>…</td><td>5</td><td>6</td><td>7</td></tr></table>
+<p style="font-size:.85em">Excerpt of a 4-figure log table (rows 12, 20, 56).</p></div></div>
+<div class="two">
+<div class="ex"><div class="q">Find log 2 and log 0.056 (Ex 10).</div><div class="sol">log 2: 2 = 2.000 × 10<sup>0</sup> ⇒ char 0; row 20, col 0 → 3010 ⇒ <span class="ans">log 2 = 0.3010</span><br>log 0.056: 5.6 × 10<sup>−2</sup> ⇒ char −2; 5600 → row 56, col 0 → 7482 ⇒ <span class="ans">log 0.056 = <span style="text-decoration:overline">2</span>.7482</span> (= −1.2518)</div></div>
+<div class="ex"><div class="q">Mantissa / log values (Practice Q19–20).</div><div class="sol">Mantissa: 24.6 → .3909; 348.56 → .5423; 2.768 → .4422; 0.0056 → .7482.<br>log 5 = <span class="ans">0.6990</span>; log 67 = <span class="ans">1.8261</span>; log 734.5 = <span class="ans">2.8660</span>; log 0.0056 = <span class="ans"><span style="text-decoration:overline">3</span>.7482</span> (= −2.2518).</div></div>
+</div>
+
+<h4 class="ssh">1.3.4 Antilogarithm</h4>
+<div class="def"><div class="dt">Antilog</div>Inverse of the logarithm: if <span class="f">log<sub>b</sub> y = x</span> then <span class="f">y = antilog x</span> (= b<sup>x</sup>). It gives back the original number. e.g. log 2 = 0.3010 ⇒ antilog 0.3010 = 2; log 0.056 = <span style="text-decoration:overline">2</span>.7482 ⇒ antilog <span style="text-decoration:overline">2</span>.7482 = 0.056. (Natural logs/antilogs have base 2.7183; common ↔ natural: multiply by 2.303.)</div>
+<div class="two">
+<div><b>Steps (antilog table):</b><ol>
+<li>Read the antilog table for the <b>mantissa</b> (row = first two digits ".ab", column = third digit, add mean difference for fourth digit).</li>
+<li>Characteristic <b>n ≥ 0</b>: put the decimal point after <b>(n + 1) digits</b> from the left.</li>
+<li>Characteristic <b>negative (<span style="text-decoration:overline">n</span>)</b>: after the decimal point write <b>(n − 1) zeros</b>, then the digits.</li></ol>
+<div class="memo"><h4>🧠 Antilog decimal</h4><span class="big">char + 1 = digits before point</span><br><span style="text-decoration:overline">3</span> → 0.00xxxx (two zeros)</div></div>
+<div><table class="c" style="font-size:.82em"><tr><th></th><th>0</th><th>1</th><th>…</th><th>4</th><th>MD 1</th><th>2</th><th>…</th></tr>
+<tr><td><b>.30</b></td><td>1995</td><td><b>2000</b></td><td>…</td><td>2014</td><td>0</td><td>1</td><td>…</td></tr>
+<tr><td><b>.97</b></td><td>9333</td><td>9354</td><td>…</td><td><b>9419</b></td><td>2</td><td><b>4</b></td><td>…</td></tr></table>
+<p style="font-size:.85em">Excerpt of antilog table (rows .30 and .97).</p></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Find antilog 2.3010 (Ex 12).</div><div class="sol">Char 2, mantissa .3010: row .30, col 1 → 2000; MD col 0 → 0 ⇒ 2000.<br>Decimal after 2 + 1 = 3 digits ⇒ <span class="ans">200.0</span></div></div>
+<div class="ex"><div class="q">If log x = −2.0258, find x (Ex 13).</div><div class="sol">−2.0258 = (−2 − 1) + (1 − 0.0258) = <span style="text-decoration:overline">3</span>.9742.<br>Row .97, col 4 → 9419; MD col 2 → 4 ⇒ 9423. Char −3 ⇒ 2 zeros after point ⇒ <span class="ans">x = 0.009423</span></div></div>
+<div class="ex"><div class="q">Find √320 using logs (Ex 14).</div><div class="sol">log x = ½ log 320 = ½(2.5051) = 1.2525 ⇒ x = antilog 1.2525 = <span class="ans">17.88</span> (✓ √320 = 17.889)</div></div>
+<div class="ex"><div class="q">Evaluate (23.42)<sup>1/2</sup> × 73.9 / 0.234 (Ex 15).</div><div class="sol">log x = ½(1.3692) + 1.8685 − (<span style="text-decoration:overline">1</span>.3692)<br>= 0.6846 + 1.8685 + 0.6308 = 3.1839 ⇒ <span class="ans">x = antilog 3.1839 ≈ 1528</span></div></div>
+<div class="ex"><div class="q">Given log x = <span style="text-decoration:overline">1</span>.4914, log y = 2.4669, find xy, x/y, x<sup>3</sup>/y<sup>2</sup> (CYP 1.4).</div><div class="sol">log x = −0.5086. log(xy) = 1.9583 ⇒ <span class="ans">xy ≈ 90.85</span>; log(x/y) = −2.9755 = <span style="text-decoration:overline">3</span>.0245 ⇒ <span class="ans">x/y ≈ 0.001058</span>; log(x<sup>3</sup>/y<sup>2</sup>) = −6.4596 = <span style="text-decoration:overline">7</span>.5404 ⇒ <span class="ans">≈ 3.47 × 10<sup>−7</sup></span>.<br><i>Book key prints 0.9090, 0.106, 0.347 — the digits match but decimal places are wrong.</i></div></div>
+<div class="ex"><div class="q">How many digits does 2<sup>32</sup> have? (log 2 = 0.3010)</div><div class="sol">log 2<sup>32</sup> = 32 × 0.3010 = 9.632 ⇒ characteristic 9 ⇒ digits = 9 + 1 = <span class="ans">10</span> (2<sup>32</sup> = 4 294 967 296)</div></div>
+</div>
+<div class="ex"><div class="q">Practice Q21 &amp; Q34 — antilog / evaluate using tables.</div><div class="sol">log x = 1.5647 ⇒ x ≈ <span class="ans">36.70</span>; 2.9031 ⇒ <span class="ans">800.0</span>; 2.4567 ⇒ <span class="ans">286.2</span>; −2.1304 = <span style="text-decoration:overline">3</span>.8696 ⇒ <span class="ans">0.007406</span>.<br>(2.463)<sup>3</sup>(72.42)<sup>1/2</sup>/(34.59)<sup>1/3</sup> ≈ <span class="ans">39.02</span>; √[(238.2)<sup>3</sup>×86.34/92.3] ≈ <span class="ans">3556</span> (table answers may differ in the last digit).</div></div>
+<div class="trap"><h4>🪤 Log-table traps</h4><ul><li>Never write a negative mantissa: −1.2572 is <b>not</b> <span style="text-decoration:overline">1</span>.2572; it is <span style="text-decoration:overline">2</span>.7428.</li><li>When subtracting a bar log, convert it to an ordinary negative number first (<span style="text-decoration:overline">1</span>.3692 = −0.6308).</li><li>Half of a bar log: make the characteristic divisible first, e.g. ½(<span style="text-decoration:overline">3</span>.4) = ½(<span style="text-decoration:overline">4</span> + 1.4) = <span style="text-decoration:overline">2</span>.7.</li></ul></div>
+
+<!-- ===================== APPLICATIONS ===================== -->
+<h3 class="sh">1.3.5 Importance / Applications of Logarithms</h3>
+<p>Logs solve exponential equations and compress huge ranges into small scales: <b>Richter scale</b> (earthquakes), <b>decibels</b> (sound), <b>pH</b> (chemistry), brightness of stars. Richter magnitude <span class="f">R = log<sub>10</sub>(A/A<sub>0</sub>)</span> (A = wave amplitude, A<sub>0</sub> = reference amplitude). Up to 4.9 — usually no damage; 6–6.9 and above — major damage; strongest recorded: Chile 1960, magnitude 9.5.</p>
+<div class="two">
+<div class="ex"><div class="q">An earthquake has wave amplitude 2020 times the reference wave. Find its Richter magnitude (2 d.p.).</div><div class="sol">A = 2020 A<sub>0</sub> ⇒ R = log<sub>10</sub> 2020 = 3 + 0.3054 ⇒ <span class="ans">R ≈ 3.31</span> (book rounds to 3.3)</div></div>
+<div class="ex"><div class="q">Bacteria double every 20 hours, starting with 200 cells: b = 200·2<sup>t/20</sup>. When will there be 500 cells?</div><div class="sol">500 = 200·2<sup>t/20</sup> ⇒ (t/20) log 2 = log 2.5 ⇒ t = 20 × 0.3979/0.3010 ≈ <span class="ans">26.4 hours</span>.<br><i>Book note: the book writes b = 200(√2)<sup>t/20</sup> (which actually doubles every 40 h) and gets t = 40 × 1.322 = 52.88 h, then prints "23 hours" — inconsistent. Use the formula as given in the exam question.</i></div></div>
+<div class="ex"><div class="q">Case study: World population P = 4.7(1.02)<sup>t</sup> billion, t years after 2010. (i) Population in 2029? (ii) Year when it is double that of 2020?</div><div class="sol">(i) t = 19: log P = log 4.7 + 19 log 1.02 = 0.6721 + 19(0.0086) = 0.8355 ⇒ P ≈ 6.847 billion ≈ <span class="ans">6847 million</span><br>(ii) 4.7(1.02)<sup>t</sup> = 2 × 4.7(1.02)<sup>10</sup> ⇒ (t − 10) log 1.02 = log 2 ⇒ t − 10 = 0.3010/0.0086 ≈ 35 ⇒ t = 45 ⇒ <span class="ans">year 2055</span></div></div>
+<div class="tip"><h4>💡 Method for growth problems</h4><ol style="margin:0"><li>Write the equation (e.g. A = P(1+r)<sup>t</sup>).</li><li>Take log of both sides.</li><li>Use product/power laws to isolate the unknown.</li><li>Use table values (log 2 = 0.3010, log 3 = 0.4771, log 5 = 0.6990, log 7 = 0.8451).</li></ol></div>
+</div>
+
+<!-- ===================== BHARTIYA ===================== -->
+<h3 class="sh">1.4 Bhāratīya System of Numeration</h3>
+<p>India pioneered the <b>decimal place-value system</b> with digits 1–9 and <b>zero</b>; Āryabhaṭa, Brahmagupta and Bhāskara used it for arithmetic. Ancient Indians also encoded numbers as <b>words / syllables</b> (in poetic verse, easy to memorise): <b>Bhūta-saṅkhyā</b>, <b>Āryabhaṭa</b> and <b>Kaṭapayādi</b> systems. <span class="k">Key convention: Sanskrit numerals are read from RIGHT to LEFT</span> (aṅkānāṁ vāmato gatiḥ).</p>
+
+<h4 class="ssh">A. Āryabhaṭa (Āryabhaṭīya paddhati) system</h4>
+<div class="two">
+<div><table class="c" style="font-size:.86em"><tr><th colspan="10">Table 1 — 33 consonants (varga 1–25, avarga 30–100)</th></tr>
+<tr><td>क k<br>1</td><td>ख kh<br>2</td><td>ग g<br>3</td><td>घ gh<br>4</td><td>ङ ṅ<br>5</td><td>च c<br>6</td><td>छ ch<br>7</td><td>ज j<br>8</td><td>झ jh<br>9</td><td>ञ ñ<br>10</td></tr>
+<tr><td>ट ṭ<br>11</td><td>ठ ṭh<br>12</td><td>ड ḍ<br>13</td><td>ढ ḍh<br>14</td><td>ण ṇ<br>15</td><td>त t<br>16</td><td>थ th<br>17</td><td>द d<br>18</td><td>ध dh<br>19</td><td>न n<br>20</td></tr>
+<tr><td>प p<br>21</td><td>फ ph<br>22</td><td>ब b<br>23</td><td>भ bh<br>24</td><td>म m<br>25</td><td colspan="5">varga: k=1 … m=25 (in order)</td></tr>
+<tr><td>य y<br>30</td><td>र r<br>40</td><td>ल l<br>50</td><td>व v<br>60</td><td>श ś<br>70</td><td>ष ṣ<br>80</td><td>स s<br>90</td><td>ह h<br>100</td><td colspan="2">avarga</td></tr></table>
+<table class="c" style="font-size:.86em"><tr><th colspan="9">Table 2 — 9 vowels (even powers of 10)</th></tr>
+<tr><td>अ/आ a</td><td>इ/ई i</td><td>उ/ऊ u</td><td>ऋ ṛ</td><td>ऌ ḷ</td><td>ए e</td><td>ऐ ai</td><td>ओ o</td><td>औ au</td></tr>
+<tr><td>10<sup>0</sup></td><td>10<sup>2</sup></td><td>10<sup>4</sup></td><td>10<sup>6</sup></td><td>10<sup>8</sup></td><td>10<sup>10</sup></td><td>10<sup>12</sup></td><td>10<sup>14</sup></td><td>10<sup>16</sup></td></tr></table>
+<p style="font-size:.85em">(The book's table lists ओ before ऐ (o = 10<sup>12</sup>, ai = 10<sup>14</sup>); the traditional Āryabhaṭīya order is ai = 10<sup>12</sup>, o = 10<sup>14</sup>. Questions normally use only a, i, u, ṛ, ḷ, e.)</p></div>
+<div>
+<div class="flow"><span class="step">Split word into syllables</span><span class="arr">→</span><span class="step">Σ consonant values × vowel value</span><span class="arr">→</span><span class="step">Add all syllables</span></div>
+<div class="ex"><div class="q">guṇa</div><div class="sol">gu = 3 × 10<sup>4</sup> = 30000; ṇa = 15 × 10<sup>0</sup> = 15 ⇒ <span class="ans">30015</span></div></div>
+<div class="ex"><div class="q">vyakti (व्यक्ति) — Ex 17(i)</div><div class="sol">vya = (v + y) × 10<sup>0</sup> = (60 + 30) = 90; kti = (k + t) × 10<sup>2</sup> = (1 + 16) × 100 = 1700 ⇒ <span class="ans">1790</span></div></div>
+<div class="ex"><div class="q">khyughṛ (ख्युघृ) — Ex 17(ii); Āryabhaṭa's number of solar revolutions in a yuga</div><div class="sol">khyu = (2 + 30) × 10<sup>4</sup> = 3,20,000; ghṛ = 4 × 10<sup>6</sup> = 40,00,000 ⇒ <span class="ans">43,20,000</span></div></div>
+<div class="ex"><div class="q">kṛṣṇā, mukti, jyeṣṭha; and 3 × 10<sup>8</sup> (CYP 1.5)</div><div class="sol">kṛ = 1×10<sup>6</sup>; ṣṇā = (80+15)×1 = 95 ⇒ <span class="ans">10,00,095</span><br>mu = 25×10<sup>4</sup>; kti = 17×10<sup>2</sup> ⇒ <span class="ans">2,51,700</span><br>jye = (8+30)×10<sup>10</sup>; ṣṭha = (80+12)×1 ⇒ <span class="ans">380000000092</span> <i>(book prints 300000000100 — error)</i><br>3×10<sup>8</sup> = g (3) with ḷ (10<sup>8</sup>) ⇒ <span class="ans">gḷ (गॢ)</span></div></div>
+</div></div>
+
+<h4 class="ssh">B. Bhūta-saṅkhyā system (extra knowledge)</h4>
+<div class="two">
+<div><p>Familiar <b>words</b> stand for numbers: things that come in that number. Used in Vedic &amp; post-Vedic texts; formalised by astronomers.</p>
+<table style="font-size:.88em"><tr><th>No.</th><th>Words</th></tr>
+<tr><td>0</td><td>kha, ākāśa, ambara, pūrṇa (sky/void)</td></tr><tr><td>1</td><td>candra, indu, śaśi, soma, rāja (moon)</td></tr>
+<tr><td>2</td><td>netra, bāhu, karṇa, pakṣa (eyes, hands)</td></tr><tr><td>3</td><td>agni, rāma, trilocana, guṇa, kāla</td></tr>
+<tr><td>4</td><td>veda, yuga, sāgara</td></tr><tr><td>5</td><td>bhūta, bāṇa, parva, indriya</td></tr>
+<tr><td>6</td><td>śāstra, ṛtu (seasons), rasa, darśana</td></tr><tr><td>7</td><td>ṛṣi, parvata, dvīpa</td></tr>
+<tr><td>8</td><td>mātaṅga, vasu, dikpālaka</td></tr><tr><td>9</td><td>graha, ratna, aṅka, nidhi</td></tr></table></div>
+<div class="card t6"><h3>Mādhava's value of π (Nīlakaṇṭha's Āryabhaṭīyabhāṣya)</h3>
+<p><i>vibudha-netra-gaja-ahi-hutāśana-tri-guṇa-veda-bha-vāraṇa-bāhavaḥ, nava-nikharva-mite vṛttivistare paridhimānam…</i></p>
+<p>vibudha 33, netra 2, gaja 8, ahi 8, hutāśana 3, tri 3, guṇa 3, veda 4, bha 27, vāraṇa 8, bāhavaḥ 2 → read <b>right to left</b>: circumference = <b>2827433388233</b>; diameter = nava (9) × nikharva (10<sup>11</sup>) = 9 × 10<sup>11</sup>.</p>
+<div class="fbig">π ≈ 2827433388233 / 9×10<sup>11</sup> = 3.14159265359…</div>
+<p>Correct to <b>11 decimal places</b>.</p></div>
+</div>
+
+<h4 class="ssh">C. Kaṭapayādi system (Kerala: Haridatta's Grahacāranibandhana, Devācārya's Karaṇaratna)</h4>
+<div class="two">
+<table class="c" style="font-size:.88em"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>0</th></tr><tr><td>क<br>ka</td><td>ख<br>kha</td><td>ग<br>ga</td><td>घ<br>gha</td><td>ङ<br>ṅa</td><td>च<br>ca</td><td>छ<br>cha</td><td>ज<br>ja</td><td>झ<br>jha</td><td>ञ<br>ña</td></tr><tr><td>ट<br>ṭa</td><td>ठ<br>ṭha</td><td>ड<br>ḍa</td><td>ढ<br>ḍha</td><td>ण<br>ṇa</td><td>त<br>ta</td><td>थ<br>tha</td><td>द<br>da</td><td>ध<br>dha</td><td>न<br>na</td></tr><tr><td>प<br>pa</td><td>फ<br>pha</td><td>ब<br>ba</td><td>भ<br>bha</td><td>म<br>ma</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>य<br>ya</td><td>र<br>ra</td><td>ल<br>la</td><td>व<br>va</td><td>श<br>śa</td><td>ष<br>ṣa</td><td>स<br>sa</td><td>ह<br>ha</td><td>–</td><td>–</td></tr></table>
+<div><b>Rules:</b> consonants = digits 1…9, 0 (vowels with consonants have no value).<ul>
+<li>Conjunct syllable → value of the consonant <b>just before the vowel</b>.</li>
+<li><b>Stand-alone vowel = 0</b>; stand-alone consonant (no vowel) is ignored.</li>
+<li>Arrange digits <b>right to left</b>.</li></ul>
+<div class="ex"><div class="q">gaṇita; agni</div><div class="sol">ga-ṇi-ta = 3-5-6 ⇒ <span class="ans">653</span>. agni: a (vowel) = 0, gni → ni = 0 ⇒ <span class="ans">0</span></div></div></div>
+</div>
+
+<h4 class="ssh">D. Tamil svara-based (vowel-based) system</h4>
+<div class="two">
+<table class="c" style="font-size:.88em"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>0</th></tr>
+<tr><td>a அ</td><td>ā ஆ</td><td>i இ</td><td>ī ஈ</td><td>u உ</td><td>ū ஊ</td><td>ê எ</td><td>e ஏ</td><td>ai ஐ</td><td>ô ஒ, o ஓ, au ஔ</td></tr></table>
+<div><b>Rules:</b> (a) every vowel — alone or with a consonant — codes the number above; (b) consonants without a vowel are ignored; (c) place syllable values <b>right to left</b>. Consonants have <b>no</b> value (opposite of Kaṭapayādi).
+<div class="ex"><div class="q">parahitam; uḷḷamuḍaiyān</div><div class="sol">pa-ra-hi-ta-(m) = 1,1,3,1 ⇒ <span class="ans">1311</span>; u-ḷḷa-mu-ḍai-yā-(n) = 5,1,5,9,2 ⇒ <span class="ans">29515</span></div></div></div>
+</div>
+<table><tr><th>System</th><th>What carries value</th><th>How combined</th><th>Example</th></tr>
+<tr><td>Āryabhaṭa</td><td>Consonants (1–100) × vowels (powers of 100)</td><td>Add syllable values</td><td>khyughṛ = 43,20,000</td></tr>
+<tr><td>Bhūta-saṅkhyā</td><td>Whole words (objects)</td><td>Digits right → left</td><td>Mādhava's π</td></tr>
+<tr><td>Kaṭapayādi</td><td>Consonants (0–9)</td><td>Digits right → left</td><td>gaṇita = 653</td></tr>
+<tr><td>Tamil svara</td><td>Vowels (0–9)</td><td>Digits right → left</td><td>parahitam = 1311</td></tr></table>
+<div class="trap"><h4>🪤 Bhartiya-system traps</h4><ul><li>Āryabhaṭa: conjunct consonants are <b>added</b> then multiplied by the vowel (vya = (60+30)×1), the syllable values are <b>added</b> — not written side-by-side.</li><li>Kaṭapayādi / Tamil / Bhūta-saṅkhyā: write digits and then <b>reverse</b> (right-to-left).</li></ul></div>
+
+<!-- ===================== ANSWER KEY NOTES ===================== -->
+<h3 class="sh">Practice exercise — verified MCQ key &amp; book corrections</h3>
+<table class="c" style="font-size:.9em"><tr><th>Q</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+<tr><td>Ans</td><td>b (9)</td><td>a (not defined)</td><td><b>a (64)</b></td><td>d (22.5)</td><td>d (1296)</td><td>c (93)</td><td>c</td><td>d (36)</td><td>a (6×7<sup>−15</sup>)</td><td>c (−2)</td><td>c (10/7)</td><td>a (15/4)</td></tr></table>
+<ul style="font-size:.92em">
+<li>Q6: 6561<sup>1/2</sup> + 6561<sup>1/4</sup> + 6561<sup>1/8</sup> = 81 + 9 + 3 = 93. Q8: 5<sup>a+b</sup> = 5<sup>1+2+3</sup> ⇒ a+b = 6 ⇒ 36. Q9: 7<sup>−14</sup> − 7<sup>−15</sup> = 7<sup>−15</sup>(7 − 1). Q11: 2<sup>x</sup> = 1024<sup>1/7</sup> = 2<sup>10/7</sup>.</li>
+<li>Q24(b): 6<sup>6.5</sup>·6<sup>9</sup> ÷ 6<sup>13.5</sup> = 6<sup>2</sup> ⇒ ? = 2. Q25: m<sup>n</sup> = 196 = 14<sup>2</sup> ⇒ (m − 3)<sup>n+1</sup> = 11<sup>3</sup> = <b>1331</b> (book prints 113). Q29: both parts simplify to <b>1</b>.</li>
+<li>Q32 as intended, (a/b)<sup>x−4</sup> = (b/a)<sup>x−8</sup> ⇒ x − 4 = 8 − x ⇒ <b>x = 6</b>. Q33: z = <b>3</b> (book 4). CYP 1.1 Q2 last number: (246809753)<sub>10</sub> = (1110101101100000010010011001)<sub>2</sub> (book's answer is for 2468097531).</li></ul>
+
+<div class="check"><h4>✅ Self-check</h4><ol>
+<li>Convert 100 to binary. <span class="a">→ (1100100)<sub>2</sub></span></li>
+<li>(111111)<sub>2</sub> = ? <span class="a">→ 63</span></li>
+<li>Simplify (x<sup>5/3</sup>)<sup>6</sup> and x<sup>3</sup>y<sup>4</sup>/(x<sup>5</sup>y<sup>2</sup>). <span class="a">→ x<sup>10</sup>; y<sup>2</sup>/x<sup>2</sup></span></li>
+<li>Evaluate 81<sup>−3/4</sup>. <span class="a">→ 1/27</span></li>
+<li>log<sub>√2</sub> 8 = ? <span class="a">→ 6</span></li>
+<li>Expand log(a<sup>3</sup>b<sup>2</sup>/c). <span class="a">→ 3 log a + 2 log b − log c</span></li>
+<li>Characteristic of log 0.0004567 and number of digits in 3<sup>20</sup> (log 3 = 0.4771). <span class="a">→ −4 (<span style="text-decoration:overline">4</span>); 20×0.4771 = 9.542 ⇒ 10 digits</span></li>
+<li>Write −3.6 with positive mantissa. <span class="a">→ <span style="text-decoration:overline">4</span>.4</span></li>
+<li>Antilog <span style="text-decoration:overline">2</span>.3010 = ? <span class="a">→ 0.02</span></li>
+<li>Āryabhaṭa value of "khi"; Kaṭapayādi value of "rāma". <span class="a">→ 2×10<sup>2</sup> = 200; ra = 2, ma = 5 ⇒ 52</span></li>
+</ol></div>
+
+<h3 class="sh">📌 Formula &amp; key-points recap</h3>
+<div class="two">
+<div class="card"><ul>
+<li>Binary: base 2, digits 0/1, bit; 8 bits = byte. D→B: ÷2, remainders bottom→top. B→D: Σ x<sub>k</sub>2<sup>k</sup>.</li>
+<li>a<sup>0</sup> = 1, a<sup>−n</sup> = 1/a<sup>n</sup>, a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup>, 0<sup>0</sup> undefined.</li>
+<li>a<sup>m</sup>a<sup>n</sup> = a<sup>m+n</sup>; a<sup>m</sup>/a<sup>n</sup> = a<sup>m−n</sup>; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>; (ab)<sup>m</sup> = a<sup>m</sup>b<sup>m</sup>; (a/b)<sup>m</sup> = a<sup>m</sup>/b<sup>m</sup>.</li>
+<li>b<sup>x</sup> = N ⇔ log<sub>b</sub>N = x (N &gt; 0, b &gt; 0, b ≠ 1).</li></ul></div>
+<div class="card"><ul>
+<li>log MN = log M + log N; log M/N = log M − log N; log M<sup>p</sup> = p log M; log<sub>a</sub>M = log<sub>c</sub>M / log<sub>c</sub>a.</li>
+<li>ln N = 2.303 log N; log N = 0.4343 ln N.</li>
+<li>Characteristic = p in m × 10<sup>p</sup>; mantissa always +ve; digits = char + 1.</li>
+<li>Antilog: char n ≥ 0 → point after n+1 digits; <span style="text-decoration:overline">n</span> → (n−1) zeros after point.</li>
+<li>Āryabhaṭa: consonant × vowel, add. Kaṭapayādi (consonants), Tamil svara (vowels), Bhūta-saṅkhyā (words): read right → left.</li></ul></div>
+</div>
+</section>

@@ -1,0 +1,49 @@
+<section class="chap t5">
+  <div class="chead"><div><div class="cnum">Chapter 11 · Unit V Descriptive Statistics</div><h2>Correlation Analysis — Cheat Sheet</h2>
+    <div class="sub">Types · Scatter diagram · Karl Pearson’s r · Spearman’s r<sub>s</sub></div></div><div class="cmeta">Unit V · 10 marks</div></div>
+<div class="cols">
+<div class="card"><h3>📌 Correlation</h3>Degree of relationship between two variables; measures <b>strength &amp; direction</b> of a <b>linear</b> relation. Symbol <span class="f">r</span>, <span class="f">−1 ≤ r ≤ 1</span>.
+<table><tr><th>r</th><th>Meaning</th></tr><tr><td>+1</td><td>perfect positive</td></tr><tr><td>&gt; 0</td><td>positive (direct)</td></tr><tr><td>0</td><td>no (linear) correlation</td></tr><tr><td>&lt; 0</td><td>negative (inverse)</td></tr><tr><td>−1</td><td>perfect negative</td></tr></table>
+<b>Spurious (non-sense)</b> correlation: moves together, no cause–effect. Correlation ≠ causation.</div>
+
+<div class="card t7"><h3>📈 Scatter diagram</h3>Plot (x<sub>i</sub>, y<sub>i</sub>); visual method — direction &amp; degree but <b>no exact value</b>.
+<div class="fig">{{perfpos}}{{lowneg}}</div>
+<ul><li>upward trend → +ve; downward → −ve</li><li>less scatter → higher |r|; no trend → r = 0</li><li>all on a line → r = ±1</li></ul></div>
+
+<div class="card t1"><h3>🧮 Karl Pearson’s r — 3 forms</h3>
+<b>① Direct</b> (x = X − X̄, y = Y − Ȳ):
+<div class="fbig">r = <span class="fr"><span>∑xy</span><span>√<span class="sq">∑x<sup>2</sup> ∑y<sup>2</sup></span></span></span></div>
+<b>② Actual values:</b>
+<div class="fbig" style="font-size:1em">r = <span class="fr"><span>n∑XY − ∑X∑Y</span><span>√<span class="sq">n∑X<sup>2</sup> − (∑X)<sup>2</sup></span> √<span class="sq">n∑Y<sup>2</sup> − (∑Y)<sup>2</sup></span></span></span></div>
+<b>③ Assumed mean</b> (d<sub>x</sub> = X − a<sub>x</sub>, d<sub>y</sub> = Y − a<sub>y</sub>): same as ② with X → d<sub>x</sub>, Y → d<sub>y</sub>.<br>
+Also <span class="f">r = <span class="fr"><span>Cov(x, y)</span><span>σ<sub>x</sub>σ<sub>y</sub></span></span> = <span class="fr"><span>∑xy</span><span>Nσ<sub>x</sub>σ<sub>y</sub></span></span></span>. Excel: <span class="f">=CORREL( )</span>, <span class="f">=PEARSON( )</span></div>
+
+<div class="card t4"><h3>⚙️ Properties of r</h3><ul>
+<li><span class="f">|r| ≤ 1</span>; pure number (no units); <span class="f">r<sub>xy</sub> = r<sub>yx</sub></span></li>
+<li><b>Independent of change of origin &amp; scale</b> (assumed-mean method works) — a negative scale factor only flips the sign</li>
+<li><span class="f">r<sup>2</sup></span> = explained variation, <span class="f">1 − r<sup>2</sup></span> = unexplained</li>
+<li>r = 0 ⇒ no <i>linear</i> relation (U-shape possible)</li></ul></div>
+
+<div class="card t2"><h3>🏅 Spearman’s rank correlation</h3>
+Ranks instead of values; for qualitative data, outliers, non-normal data. Gives an <b>estimate</b>. (C. E. Spearman, 1904)
+<div class="fbig">r<sub>s</sub> = 1 − <span class="fr"><span>6∑d<sup>2</sup></span><span>n(n<sup>2</sup> − 1)</span></span></div>
+<b>Repeated ranks:</b>
+<div class="fbig">r<sub>s</sub> = 1 − <span class="fr"><span>6[∑d<sup>2</sup> + ∑<span class="fr"><span>m(m<sup>2</sup>−1)</span><span>12</span></span>]</span><span>n(n<sup>2</sup> − 1)</span></span></div>
+d = R<sub>x</sub> − R<sub>y</sub>; m = times a value repeats; one CF per tie group (x and y). m = 2 → 0.5, m = 3 → 2, m = 4 → 5.<br>Steps: rank (same order both) → d → d<sup>2</sup> → formula. Ties get <b>average</b> rank. Excel: <span class="f">=CORREL(rank ranges)</span></div>
+
+<div class="card t6"><h3>⚖️ Pearson vs Spearman</h3><table><tr><th></th><th>Pearson</th><th>Spearman</th></tr><tr><td>uses</td><td>actual values</td><td>ranks</td></tr><tr><td>outliers</td><td>sensitive</td><td>not sensitive</td></tr><tr><td>result</td><td>exact</td><td>estimate</td></tr><tr><td>data</td><td>quantitative</td><td>qualitative too</td></tr></table></div>
+
+<div class="memo"><h4>🧠 Tricks</h4><ul style="margin:0"><li><b>Wrong pairs</b>: correct total = wrong − wrong values + correct values (for ∑x, ∑y, ∑x<sup>2</sup>, ∑y<sup>2</sup>, ∑xy).</li>
+<li><b>Find n</b> from r<sub>s</sub>: solve n(n<sup>2</sup>−1) = 6∑d<sup>2</sup>/(1 − r<sub>s</sub>) — try 10·99 = 990, 9·80 = 720, 8·63 = 504, 7·48 = 336.</li>
+<li>Check: ∑d = 0; |r| &gt; 1 ⇒ error.</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul>
+<li><span class="f">∑X<sup>2</sup> ≠ (∑X)<sup>2</sup></span>; minus × minus in <span class="f">−∑d<sub>x</sub>∑d<sub>y</sub></span></li>
+<li>Ties need the correction factor in <b>both</b> variables</li>
+<li>“1 − 6∑D<sup>2</sup>” all over N(N<sup>2</sup>−1) is a <b>wrong</b> formula</li>
+<li>Always write interpretation: direction + degree</li></ul></div>
+
+<div class="card t3"><h3>✅ Quick answers (book)</h3>
+Ex 2: r = 0.977 · Ex 3: −0.766 · Ex 4: 0.48 · Ex 5: 0.775 · Ex 6: r<sub>s</sub> = −0.115 · Ex 7: 0.43 · Ex 8 (ties): −0.2 · r<sub>s</sub> = 0.8, ∑d<sup>2</sup> = 33 ⇒ n = 10 · ICC ratings r<sub>s</sub> = 0.78 · A–R: r(x/2, y/2) = r(x, y).</div>
+</div>
+</section>

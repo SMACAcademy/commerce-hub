@@ -1,0 +1,269 @@
+<section class="chap t5">
+  <div class="chead"><div><div class="cnum">Chapter 12 · Unit V Descriptive Statistics · NEW in 2026</div><h2>Regression Analysis</h2>
+    <div class="sub">Dependent &amp; independent variables · Line of best fit (least squares) · Regression coefficients b<sub>yx</sub>, b<sub>xy</sub> · Regression equations · Properties</div></div><div class="cmeta">Unit V · 10 marks</div></div>
+
+<div class="two">
+<div class="card"><h3>🎯 Learning outcomes</h3><ul>
+<li><b>Explain relationships</b> – strength and direction of association between the independent and dependent variable.</li>
+<li><b>Forecasting</b> – estimate the (future) value of the dependent variable for a known value of the independent variable.</li>
+<li><b>Quantify impact</b> – change in one variable for a <b>unit change</b> in the other.</li></ul></div>
+<div class="card"><h3>📜 Introduction</h3>Simple linear regression models the relation between a <b>dependent</b> variable Y and an <b>independent</b> variable X. Correlation measures the <i>strength</i> of the relation; regression <b>predicts / estimates</b> one variable from the other.<br><b>Sir Francis Galton</b> (1822–1911) proposed regression while studying heredity: children of very tall or short parents tend to <b>“regress”</b> (step back) towards the average height.</div>
+</div>
+<div class="two">
+<div class="card t4"><h3>Applications of correlation (strength &amp; direction)</h3><ul>
+<li><b>Business</b> – marketing budget vs sales revenue</li><li><b>Finance</b> – interest rate vs stock prices</li><li><b>Healthcare</b> – improvement in health vs medication dosage</li><li><b>Social sciences</b> – educational qualification vs income</li></ul></div>
+<div class="card t6"><h3>Applications of regression (prediction &amp; modelling)</h3><ul>
+<li><b>Forecasting</b> – sales, revenue, indices, weather</li><li><b>Environmental science</b> – greenhouse gases vs global temperature</li><li><b>Trend analysis</b> – patterns over time</li><li><b>Risk assessment</b> – risk factors with change in parameters</li></ul></div>
+</div>
+
+<h3 class="sh">1. Regression analysis — dependent &amp; independent variables (12.1)</h3>
+<div class="def"><div class="dt">Regression</div>Regression analysis is the <b>mathematical measure of the average relationship</b> between the variables. The statistical method which helps us to <b>estimate one variable from the known value of the other related variable</b> is called regression.</div>
+<div class="two">
+<div class="def" style="margin:0"><div class="dt">Dependent variable</div>The variable whose value is to be <b>estimated / predicted</b> (explained variable, “Y” in Y on X).</div>
+<div class="def" style="margin:0"><div class="dt">Independent variable</div>The other variable, which takes <b>random (given) values</b> (explanatory variable, “X” in Y on X).</div>
+</div>
+<p><b>Examples:</b> profit for a given investment (profit depends on investment) · quantity demanded for a given price · foot-fall in a shopping centre if the day’s sales revenue is given.</p>
+
+<h3 class="sh">2. Line of best fit &amp; least squares (12.1.2)</h3>
+<div class="two">
+<div>
+<p>We fit a straight line <span class="f">Ŷ = a + bX</span> (simple linear regression). Some points lie above the line, some below, so errors are positive and negative. To make all errors small together, we <b>minimise the sum of squared errors (SSE)</b> — the <b>method of least squares</b>. The resulting line is the <b>regression line of y on x</b> (line of best fit), used to predict y for a known x.</p>
+<div class="fbig">Error (residual) e<sub>i</sub> = Y<sub>i</sub> − Ŷ<sub>i</sub><br>SSE = ∑ e<sub>i</sub><sup>2</sup> = ∑ (Y<sub>i</sub> − Ŷ<sub>i</sub>)<sup>2</sup> → minimum</div>
+<p>Y<sub>i</sub> = actual (observed) value; Ŷ<sub>i</sub> = estimated (predicted) value on the line.</p>
+</div>
+<div class="fig"><svg width="320" height="210" viewBox="0 0 320 210" font-family="Inter,DejaVu Sans,sans-serif"><rect x="0.5" y="0.5" width="319" height="209" rx="8" fill="#fff" stroke="#cbd5e1"/><line x1="40.0" y1="12" x2="40.0" y2="178" stroke="#eef2f7"/><text x="40.0" y="189" font-size="8" text-anchor="middle" fill="#334155">0</text><line x1="78.3" y1="12" x2="78.3" y2="178" stroke="#eef2f7"/><text x="78.3" y="189" font-size="8" text-anchor="middle" fill="#334155">1</text><line x1="116.6" y1="12" x2="116.6" y2="178" stroke="#eef2f7"/><text x="116.6" y="189" font-size="8" text-anchor="middle" fill="#334155">2</text><line x1="154.9" y1="12" x2="154.9" y2="178" stroke="#eef2f7"/><text x="154.9" y="189" font-size="8" text-anchor="middle" fill="#334155">3</text><line x1="193.1" y1="12" x2="193.1" y2="178" stroke="#eef2f7"/><text x="193.1" y="189" font-size="8" text-anchor="middle" fill="#334155">4</text><line x1="231.4" y1="12" x2="231.4" y2="178" stroke="#eef2f7"/><text x="231.4" y="189" font-size="8" text-anchor="middle" fill="#334155">5</text><line x1="269.7" y1="12" x2="269.7" y2="178" stroke="#eef2f7"/><text x="269.7" y="189" font-size="8" text-anchor="middle" fill="#334155">6</text><line x1="308.0" y1="12" x2="308.0" y2="178" stroke="#eef2f7"/><text x="308.0" y="189" font-size="8" text-anchor="middle" fill="#334155">7</text><line x1="40" y1="178.0" x2="308" y2="178.0" stroke="#eef2f7"/><text x="36" y="181.0" font-size="8" text-anchor="end" fill="#334155">0</text><line x1="40" y1="154.3" x2="308" y2="154.3" stroke="#eef2f7"/><text x="36" y="157.3" font-size="8" text-anchor="end" fill="#334155">1</text><line x1="40" y1="130.6" x2="308" y2="130.6" stroke="#eef2f7"/><text x="36" y="133.6" font-size="8" text-anchor="end" fill="#334155">2</text><line x1="40" y1="106.9" x2="308" y2="106.9" stroke="#eef2f7"/><text x="36" y="109.9" font-size="8" text-anchor="end" fill="#334155">3</text><line x1="40" y1="83.1" x2="308" y2="83.1" stroke="#eef2f7"/><text x="36" y="86.1" font-size="8" text-anchor="end" fill="#334155">4</text><line x1="40" y1="59.4" x2="308" y2="59.4" stroke="#eef2f7"/><text x="36" y="62.4" font-size="8" text-anchor="end" fill="#334155">5</text><line x1="40" y1="35.7" x2="308" y2="35.7" stroke="#eef2f7"/><text x="36" y="38.7" font-size="8" text-anchor="end" fill="#334155">6</text><line x1="40" y1="12.0" x2="308" y2="12.0" stroke="#eef2f7"/><text x="36" y="15.0" font-size="8" text-anchor="end" fill="#334155">7</text><line x1="40" y1="178" x2="308" y2="178" stroke="#334155" stroke-width="1.2"/><line x1="40" y1="178" x2="40" y2="12" stroke="#334155" stroke-width="1.2"/><text x="174.0" y="204" font-size="9" text-anchor="middle" fill="#334155">X</text><text x="11" y="95.0" font-size="9" text-anchor="middle" fill="#334155" transform="rotate(-90 11 95.0)">Y</text><line x1="40.0" y1="111.6" x2="308.0" y2="54.7" stroke="#e11d48" stroke-width="1.4"/><circle cx="116.6" cy="83.1" r="3" fill="#0891b2"/><circle cx="154.9" cy="59.4" r="3" fill="#0891b2"/><circle cx="78.3" cy="106.9" r="3" fill="#0891b2"/><circle cx="231.4" cy="83.1" r="3" fill="#0891b2"/><circle cx="269.7" cy="35.7" r="3" fill="#0891b2"/><circle cx="193.1" cy="130.6" r="3" fill="#0891b2"/><line x1="116.6" y1="83.1" x2="116.6" y2="95.3" stroke="#059669" stroke-width="2"/><circle cx="116.6" cy="95.3" r="2" fill="#fff" stroke="#e11d48"/><line x1="154.9" y1="59.4" x2="154.9" y2="87.2" stroke="#059669" stroke-width="2"/><circle cx="154.9" cy="87.2" r="2" fill="#fff" stroke="#e11d48"/><line x1="78.3" y1="106.9" x2="78.3" y2="103.5" stroke="#d97706" stroke-width="2"/><circle cx="78.3" cy="103.5" r="2" fill="#fff" stroke="#e11d48"/><line x1="231.4" y1="83.1" x2="231.4" y2="70.9" stroke="#d97706" stroke-width="2"/><circle cx="231.4" cy="70.9" r="2" fill="#fff" stroke="#e11d48"/><line x1="269.7" y1="35.7" x2="269.7" y2="62.8" stroke="#059669" stroke-width="2"/><circle cx="269.7" cy="62.8" r="2" fill="#fff" stroke="#e11d48"/><line x1="193.1" y1="130.6" x2="193.1" y2="79.1" stroke="#d97706" stroke-width="2"/><circle cx="193.1" cy="79.1" r="2" fill="#fff" stroke="#e11d48"/><text x="159.9" y="68.9" font-size="9" fill="#059669" font-weight="700">e = +1.17 (above)</text><text x="198.1" y="116.3" font-size="9" fill="#b45309" font-weight="700">e = −2.17 (below)</text><text x="204.6" y="21.5" font-size="9.5" fill="#e11d48" font-weight="700">Ŷ = 2.8 + 0.343X</text></svg><div class="cap">Least-squares line for Ex 1 data. Green: e &gt; 0 (point above line); amber: e &lt; 0 (below). ∑e = 0, SSE = 7.94 is the least possible.</div></div>
+</div>
+<div class="two">
+<div class="card"><h3>Normal equations (minimising SSE)</h3>
+<div class="fbig">∑y = na + b∑x<br>∑xy = a∑x + b∑x<sup>2</sup></div>
+<b>Trick:</b> 1st = “sum of y = a + bx”; 2nd = “multiply y = a + bx by x, then sum”.</div>
+<div class="card"><h3>Least-squares estimates</h3>
+<div class="fbig">a = ȳ − b x̄ &nbsp;(intercept)<br>b = <span class="fr"><span>cov(x, y)</span><span>S<sub>x</sub><sup>2</sup></span></span> = r <span class="fr"><span>S<sub>y</sub></span><span>S<sub>x</sub></span></span> &nbsp;(slope)</div>
+In <span class="f">y = a + bx</span>: <b>a</b> = intercept (value of y at x = 0), <b>b</b> = slope = average change in y per unit change in x. Since a = ȳ − bx̄, the line always passes through <b>(x̄, ȳ)</b>.</div>
+</div>
+<div class="ex"><div class="q">Fit y = a + bx by least squares (normal equations) for x: 2, 3, 1, 5, 6, 4; y: 4, 5, 3, 4, 6, 2.</div>
+<div class="sol">n = 6, ∑x = 21, ∑y = 24, ∑x<sup>2</sup> = 91, ∑xy = 90.<br>
+Normal equations: <span class="f">24 = 6a + 21b</span> … (1), <span class="f">90 = 21a + 91b</span> … (2).<br>
+(1) × 3.5: 84 = 21a + 73.5b; subtract from (2): 6 = 17.5b ⇒ b = 12/35 = 0.343; then 6a = 24 − 21(0.343) = 16.8 ⇒ a = 2.8.<br>
+<span class="ans">Ŷ = 2.8 + 0.343x</span>. Check: x̄ = 3.5, ȳ = 4 and 2.8 + 0.343(3.5) = 4 ✓. Residuals: 0.51, 1.17, −0.14, −0.51, 1.14, −2.17 (sum = 0).</div></div>
+<p>Since there are <b>two</b> regression lines (y on x and x on y), there are two <b>regression equations</b>. The equation of y on x is used to find y for a given x, and vice-versa.</p>
+
+<h3 class="sh">3. Regression coefficients (12.2)</h3>
+<div class="def"><div class="dt">Regression coefficient</div>A regression coefficient represents the <b>average change in the dependent variable for a unit change in the independent variable</b>. E.g. <span class="f">b<sub>yx</sub> = 1.2</span> ⇒ for a unit change in x, y changes by 1.2 units on average.<br>
+<span class="f">b<sub>yx</sub></span> = regression coefficient of <b>y on x</b> (slope of y on x line); <span class="f">b<sub>xy</sub></span> = regression coefficient of <b>x on y</b>.</div>
+<div class="two">
+<div class="card"><h3>Interpreting (12.2.1)</h3><ul>
+<li><b>Direction (sign):</b> positive ⇒ as the independent variable increases, the dependent variable also increases on average; negative ⇒ it decreases on average.</li>
+<li><b>Magnitude (absolute value):</b> large |b| ⇒ a change in the independent variable has a large impact on the dependent variable; small |b| ⇒ weak impact.</li>
+<li>|b<sub>yx</sub>| &lt; 1 ⇒ change in Y is <b>less</b> than a unit change in X; &gt; 1 ⇒ more.</li></ul></div>
+<div class="memo" style="margin:0"><h4>🧠 Which σ goes on top?</h4>The <b>first subscript is on top</b>:
+<br><span class="big">b<sub>yx</sub> = r·σ<sub>y</sub>/σ<sub>x</sub></span><br><span class="big">b<sub>xy</sub> = r·σ<sub>x</sub>/σ<sub>y</sub></span><br>In the ∑ forms, the denominator uses the <b>second</b> subscript (the independent variable): b<sub>yx</sub> → ∑x<sup>2</sup>, b<sub>xy</sub> → ∑y<sup>2</sup>. “<b>Y on X</b>” = Y depends on X = predict Y.</div>
+</div>
+<h4 class="ssh">Formulas (12.2.2)</h4>
+<table>
+<tr><th style="width:22%">Data given</th><th>b<sub>yx</sub> (y on x)</th><th>b<sub>xy</sub> (x on y)</th></tr>
+<tr><td>(i) r, σ<sub>x</sub>, σ<sub>y</sub></td><td><span class="f">b<sub>yx</sub> = r<sub>xy</sub> <span class="fr"><span>σ<sub>y</sub></span><span>σ<sub>x</sub></span></span></span></td><td><span class="f">b<sub>xy</sub> = r<sub>xy</sub> <span class="fr"><span>σ<sub>x</sub></span><span>σ<sub>y</sub></span></span></span></td></tr>
+<tr><td>(ii) deviations from actual means (x = X − X̄, y = Y − Ȳ)</td><td><span class="f">b<sub>yx</sub> = <span class="fr"><span>∑xy</span><span>∑x<sup>2</sup></span></span></span></td><td><span class="f">b<sub>xy</sub> = <span class="fr"><span>∑xy</span><span>∑y<sup>2</sup></span></span></span></td></tr>
+<tr><td>(iii) actual values</td><td><span class="f">b<sub>yx</sub> = <span class="fr"><span>n∑XY − ∑X∑Y</span><span>n∑X<sup>2</sup> − (∑X)<sup>2</sup></span></span></span></td><td><span class="f">b<sub>xy</sub> = <span class="fr"><span>n∑XY − ∑X∑Y</span><span>n∑Y<sup>2</sup> − (∑Y)<sup>2</sup></span></span></span></td></tr>
+<tr><td>(iv) deviations from assumed means (d<sub>x</sub> = x − a<sub>x</sub>, d<sub>y</sub> = y − a<sub>y</sub>)</td><td><span class="f">b<sub>yx</sub> = <span class="fr"><span>n∑d<sub>x</sub>d<sub>y</sub> − ∑d<sub>x</sub>∑d<sub>y</sub></span><span>n∑d<sub>x</sub><sup>2</sup> − (∑d<sub>x</sub>)<sup>2</sup></span></span></span></td><td><span class="f">b<sub>xy</sub> = <span class="fr"><span>n∑d<sub>x</sub>d<sub>y</sub> − ∑d<sub>x</sub>∑d<sub>y</sub></span><span>n∑d<sub>y</sub><sup>2</sup> − (∑d<sub>y</sub>)<sup>2</sup></span></span></span></td></tr>
+</table>
+<p>Note: numerators of b<sub>yx</sub> and b<sub>xy</sub> are the <b>same</b>; only the denominator changes. (No square roots, unlike r!)</p>
+
+<div class="ex"><div class="q">(Book Ex 1) Find b<sub>yx</sub>: X: 2, 3, 1, 5, 6, 4; Y: 4, 5, 3, 4, 6, 2.</div>
+<div class="sol">∑X = 21, ∑Y = 24, ∑X<sup>2</sup> = 91, ∑Y<sup>2</sup> = 106, ∑XY = 90, n = 6.<br>
+<span class="f">b<sub>yx</sub> = <span class="fr"><span>6(90) − 21(24)</span><span>6(91) − 21<sup>2</sup></span></span> = <span class="fr"><span>540 − 504</span><span>546 − 441</span></span> = <span class="fr"><span>36</span><span>105</span></span></span> = <span class="ans">0.34</span></div></div>
+<div class="ex"><div class="q">(Book Ex 2) Ages of husband X: 25, 28, 32, 36, 38, 40, 42, 50 and wife Y: 22, 25, 30, 32, 35, 40, 37, 48. Find b<sub>xy</sub> and interpret.</div>
+<div class="sol">a<sub>x</sub> = 36, a<sub>y</sub> = 35: ∑d<sub>x</sub> = 3, ∑d<sub>y</sub> = −11, ∑d<sub>x</sub><sup>2</sup> = 453, ∑d<sub>y</sub><sup>2</sup> = 501, ∑d<sub>x</sub>d<sub>y</sub> = 457, n = 8.<br>
+<span class="f">b<sub>xy</sub> = <span class="fr"><span>8(457) − (3)(−11)</span><span>8(501) − (−11)<sup>2</sup></span></span> = <span class="fr"><span>3656 + 33</span><span>4008 − 121</span></span> = <span class="fr"><span>3689</span><span>3887</span></span></span> = <span class="ans">0.95</span><br>For every 1-year increase in the wife’s age, the husband’s age increases by 0.95 year on average.</div></div>
+<div class="ex"><div class="q">(Book Ex 3 — wrong pairs) ∑XY = 414, ∑X = 120, ∑Y = 90, ∑X<sup>2</sup> = 600, ∑Y<sup>2</sup> = 300, n = 30. Pairs (12, 11), (6, 8) were wrongly taken as (10, 9), (8, 10). Find correct b<sub>yx</sub>; direct or indirect relation? Is the change in Y more or less than a unit change in X?</div>
+<div class="sol">∑XY = 414 − (90 + 80) + (132 + 48) = 424; ∑X = 120 − 18 + 18 = 120; ∑Y = 90 − 19 + 19 = 90; ∑X<sup>2</sup> = 600 − (100 + 64) + (144 + 36) = 616.<br>
+<span class="f">b<sub>yx</sub> = <span class="fr"><span>30(424) − 120(90)</span><span>30(616) − 120<sup>2</sup></span></span> = <span class="fr"><span>12720 − 10800</span><span>18480 − 14400</span></span> = <span class="fr"><span>1920</span><span>4080</span></span></span> = <span class="ans">0.47 &gt; 0 ⇒ direct relation; Y changes by 0.47 (&lt; 1 unit) per unit change in X</span></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 4) Variances: share A (x) 9, share B (y) 36; r = 0.8. Find both coefficients and verify r is their G.M.</div>
+<div class="sol">σ<sub>x</sub> = 3, σ<sub>y</sub> = 6. <span class="f">b<sub>yx</sub> = 0.8 × 6/3 = 1.6</span>; <span class="f">b<sub>xy</sub> = 0.8 × 3/6 = 0.4</span>.<br>
+<span class="f">b<sub>xy</sub> · b<sub>yx</sub> = 0.64 = (0.8)<sup>2</sup></span> ⇒ <span class="ans">r = √0.64 = 0.8 ✓</span></div></div>
+<div class="ex"><div class="q">(CYP 12.1 Q2) Capital X: mean 72, σ = 5; profit Y: mean 3, σ = 8; r = 0.9. (i) b<sub>xy</sub>, b<sub>yx</sub> (ii) average increase in profit per unit capital (iii) which is more variable?</div>
+<div class="sol">(i) <span class="f">b<sub>xy</sub> = 0.9 × 5/8 = 0.56</span>; <span class="f">b<sub>yx</sub> = 0.9 × 8/5 = 1.44</span> (ii) <span class="ans">1.44 crore</span> (iii) σ<sub>y</sub> &gt; σ<sub>x</sub> ⇒ <span class="ans">profit (Y)</span> (also CV<sub>y</sub> = 8/3 ≫ CV<sub>x</sub> = 5/72).</div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">(CYP 12.1 Q5) ∑(X−60)<sup>2</sup> = 36, ∑(Y−79)<sup>2</sup> = 44, ∑(X−60)(Y−79) = 24, ∑(X−60) = 0 = ∑(Y−79). Find b’s; which variable changes more for unit change in the other?</div>
+<div class="sol">Deviations sum to 0 ⇒ 60, 79 are the actual means. <span class="f">b<sub>yx</sub> = 24/36 = 0.67</span>, <span class="f">b<sub>xy</sub> = 24/44 = 0.55</span> ⇒ <span class="ans">Y changes more</span></div></div>
+<div class="ex"><div class="q">(CYP 12.1 Q1) Age X: 20, 25, …, 50 (step 5); glucose Y: 60, 72, 75, 80, 85, 90, 93. Find b<sub>xy</sub>, b<sub>yx</sub>.</div>
+<div class="sol">n = 7, ∑X = 245, ∑Y = 555, ∑X<sup>2</sup> = 9275, ∑Y<sup>2</sup> = 44783, ∑XY = 20150.<br>Common numerator = 7(20150) − 245(555) = 5075.<br><span class="f">b<sub>yx</sub> = <span class="fr"><span>5075</span><span>7(9275) − 245<sup>2</sup></span></span> = <span class="fr"><span>5075</span><span>4900</span></span></span> = <span class="ans">1.04</span>; <span class="f">b<sub>xy</sub> = <span class="fr"><span>5075</span><span>7(44783) − 555<sup>2</sup></span></span> = <span class="fr"><span>5075</span><span>5456</span></span></span> = <span class="ans">0.93</span></div></div>
+</div>
+
+<h3 class="sh">4. Regression equations (12.3)</h3>
+<p>If Y depends on X, the regression line Y on X is <span class="f">Y = a + bX</span>; a and b are the <b>regression parameters</b>, and b = <span class="f">b<sub>yx</sub></span>.</p>
+<table>
+<tr><th></th><th>Regression line of Y on X</th><th>Regression line of X on Y</th></tr>
+<tr><td><b>Equation</b></td><td><span class="f">Y − Ȳ = b<sub>yx</sub>(X − X̄)</span></td><td><span class="f">X − X̄ = b<sub>xy</sub>(Y − Ȳ)</span></td></tr>
+<tr><td><b>Form</b></td><td><span class="f">Y = a + bX</span></td><td><span class="f">X = a + bY</span></td></tr>
+<tr><td><b>Used to</b></td><td>estimate <b>Y</b> for a given <b>X</b></td><td>estimate <b>X</b> for a given <b>Y</b></td></tr>
+<tr><td><b>Dependent / independent</b></td><td>Y / X</td><td>X / Y</td></tr>
+<tr><td><b>Minimises</b></td><td>sum of squares of <b>vertical</b> deviations</td><td>sum of squares of <b>horizontal</b> deviations</td></tr>
+</table>
+<p><b>a</b> = intercept = value of the dependent variable when the independent variable is 0; <b>b</b> = slope = average change in the dependent variable per unit change in the independent variable.</p>
+<h4 class="ssh">Steps to find a regression line and estimate</h4>
+<div class="flow"><span class="step">1. Decide which variable is to be estimated (dependent)</span><span class="arr">→</span><span class="step">2. find X̄, Ȳ</span><span class="arr">→</span><span class="step">3. find b<sub>yx</sub> or b<sub>xy</sub></span><span class="arr">→</span><span class="step">4. write Y − Ȳ = b<sub>yx</sub>(X − X̄)</span><span class="arr">→</span><span class="step">5. simplify to Y = a + bX</span><span class="arr">→</span><span class="step">6. substitute given value</span></div>
+
+<div class="ex"><div class="q">(Book Ex 5) P/E ratio x: 10, 12, 15, 17, 12, 22, 18; growth % y: 15, 20, 30, 25, 30, 20, 40. Find b<sub>yx</sub> and the regression line of y on x.</div>
+<div class="sol">a<sub>x</sub> = 15, a<sub>y</sub> = 30: d<sub>x</sub> = −5, −3, 0, 2, −3, 7, 3; d<sub>y</sub> = −15, −10, 0, −5, 0, −10, <b>+10</b>.<br>
+∑d<sub>x</sub> = 1, ∑d<sub>y</sub> = −30, ∑d<sub>x</sub><sup>2</sup> = 105, ∑d<sub>x</sub>d<sub>y</sub> = 75 + 30 + 0 − 10 + 0 − 70 + 30 = 55, n = 7.<br>
+<span class="f">b<sub>yx</sub> = <span class="fr"><span>7(55) − (1)(−30)</span><span>7(105) − 1<sup>2</sup></span></span> = <span class="fr"><span>415</span><span>734</span></span> = 0.565</span>; x̄ = 106/7 = 15.14, ȳ = 180/7 = 25.71.<br>
+<span class="f">y − 25.71 = 0.565(x − 15.14)</span> ⇒ <span class="ans">y = 0.565x + 17.15</span><br>
+<i>Book erratum:</i> the book takes d<sub>y</sub> = −10 for y = 40 (should be +10), getting ∑d<sub>y</sub> = −50, ∑d<sub>x</sub>d<sub>y</sub> = −5, b<sub>yx</sub> = 15/734 = 0.02 and y = 0.02x + 25.407. The method is right; use correct arithmetic.</div></div>
+<div class="ex"><div class="q">(Book Ex 6) Advertisement x (₹’000): 18, 20, 20, 24, 30; sales y (₹ lakh): 24, 50, 48, 64, 99. Estimate sales when ₹40,000 is spent.</div>
+<div class="sol">a<sub>x</sub> = 20, a<sub>y</sub> = 50: ∑d<sub>x</sub> = 12, ∑d<sub>y</sub> = 35, ∑d<sub>x</sub><sup>2</sup> = 120, ∑d<sub>y</sub><sup>2</sup> = 3277, ∑d<sub>x</sub>d<sub>y</sub> = 598.<br>
+<span class="f">b<sub>yx</sub> = <span class="fr"><span>5(598) − 12(35)</span><span>5(120) − 12<sup>2</sup></span></span> = <span class="fr"><span>2570</span><span>456</span></span> ≈ 5.6</span>; x̄ = 112/5 = 22.4, ȳ = 285/5 = 57.<br>
+y − 57 = 5.6(x − 22.4); x = 40 ⇒ y = 57 + 5.6(17.6) = 57 + 98.56 = <span class="ans">155.56 lakh ≈ ₹1,55,56,000</span> (with unrounded b = 5.636, y ≈ 156.19 lakh).</div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 9) Share A (x): mean ₹100, variance 9; share B (y): mean ₹120, variance 16; r = 0.48. Most likely price of A when B is ₹150?</div>
+<div class="sol">Estimate x ⇒ x on y. <span class="f">b<sub>xy</sub> = 0.48 × 3/4 = 0.36</span>.<br>x − 100 = 0.36(y − 120) = 0.36(30) = 10.8 ⇒ <span class="ans">x = ₹110.80</span></div></div>
+<div class="ex"><div class="q">(Book Ex 10) n = 5, ∑X = 15, ∑Y = 25, ∑X<sup>2</sup> = 55, ∑Y<sup>2</sup> = 135, ∑XY = 85. Find the regression lines; estimate Y when X = 23.</div>
+<div class="sol">X̄ = 3, Ȳ = 5. <span class="f">b<sub>yx</sub> = <span class="fr"><span>5(85) − 15(25)</span><span>5(55) − 225</span></span> = <span class="fr"><span>50</span><span>50</span></span> = 1</span>; b<sub>xy</sub> = 50/(675 − 625) = 1.<br>Y on X: Y − 5 = X − 3; X on Y: X − 3 = Y − 5 (same line, r = 1). X = 23 ⇒ <span class="ans">Y = 25</span></div></div>
+</div>
+<div class="ex"><div class="q">(Book Ex 11) Price x (₹): 10, 12, 13, 12, 16, 15; quantity y (kg): 40, 38, 43, 45, 37, 43. Find b<sub>xy</sub>, the line x on y, and the likely price when demand is 50 kg.</div>
+<div class="sol">a<sub>x</sub> = 12, a<sub>y</sub> = 40: ∑d<sub>x</sub> = 6, ∑d<sub>y</sub> = 6, ∑d<sub>y</sub><sup>2</sup> = 56, ∑d<sub>x</sub>d<sub>y</sub> = 0, n = 6.<br>
+x̄ = a<sub>x</sub> + ∑d<sub>x</sub>/n = 12 + 1 = 13; ȳ = 40 + 1 = 41. <span class="f">b<sub>xy</sub> = <span class="fr"><span>6(0) − 6(6)</span><span>6(56) − 36</span></span> = <span class="fr"><span>−36</span><span>300</span></span> = −0.12</span><br>
+x − 13 = −0.12(y − 41) ⇒ x = −0.12y + 17.92; y = 50 ⇒ <span class="ans">x = 17.92 − 6 = ₹11.92</span> (negative b: price and demand move in opposite directions).</div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 12) Sales X (₹ cr): mean 40, σ 10; advertisement Y (₹ cr): mean 6, σ 1.5; r = 0.9. Advertisement needed for sales of ₹64 crore?</div>
+<div class="sol">Estimate Y ⇒ Y on X. <span class="f">b<sub>yx</sub> = 0.9 × 1.5/10 = 0.135</span>.<br>Y − 6 = 0.135(X − 40) ⇒ Y = 0.135X + 0.6; X = 64 ⇒ <span class="ans">Y = ₹9.24 crore</span></div></div>
+<div class="ex"><div class="q">(Book Ex 14) Capital X (₹’00 cr): mean 54, variance 25; profit Y (₹’00 cr): mean 12, variance 16; r = 0.81. Profit if capital is ₹6400 crore?</div>
+<div class="sol">σ<sub>x</sub> = 5, σ<sub>y</sub> = 4; <span class="f">b<sub>yx</sub> = 0.81 × 4/5 = 0.648</span>. X = 64: Y − 12 = 0.648(10) ⇒ Y = 18.48 ⇒ <span class="ans">₹1848 crore</span></div></div>
+</div>
+<div class="trap"><h4>🪤 Common mistakes in regression</h4><ul>
+<li>Using the Y on X line to estimate X (or vice-versa). <b>To estimate X, use X on Y.</b> (Ex 9: estimate share A = x ⇒ x on y.)</li>
+<li>Swapping σ’s: b<sub>yx</sub> = r σ<sub>y</sub>/σ<sub>x</sub>, not r σ<sub>x</sub>/σ<sub>y</sub>.</li>
+<li>Given <b>variance</b>, take the square root to get σ before using b = rσ/σ.</li>
+<li>Assumed-mean method: the mean is <span class="f">x̄ = a<sub>x</sub> + ∑d<sub>x</sub>/n</span>, not a<sub>x</sub>.</li>
+<li>Sign slips in d<sub>y</sub> columns (see the book’s Ex 5 erratum!) — check each d by mental subtraction.</li>
+<li>Answers must carry units (₹ crore, kg, cm) — and multiply back if data is in ’000/lakh.</li></ul></div>
+
+<h3 class="sh">5. Properties of regression coefficients &amp; regression lines (12.4)</h3>
+<div class="fig"><svg width="200" height="170" viewBox="0 0 200 170" font-family="Inter,DejaVu Sans,sans-serif"><rect x="0.5" y="0.5" width="199" height="169" rx="8" fill="#fff" stroke="#cbd5e1"/><line x1="14" y1="140" x2="192" y2="140" stroke="#334155"/><line x1="14" y1="140" x2="14" y2="8" stroke="#334155"/><line x1="57.1" y1="110.4" x2="142.9" y2="41.6" stroke="#e11d48" stroke-width="1.8" /><text x="142.9" y="41.6" font-size="8.5" fill="#e11d48" font-weight="700"></text><line x1="57.1" y1="110.4" x2="142.9" y2="41.6" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 4"/><text x="62.9" y="35.6" font-size="8.5" fill="#2563eb" font-weight="700">Y on X = X on Y</text><circle cx="100.0" cy="76.0" r="3.2" fill="#1f2333"/><text x="105.0" y="89.0" font-size="8.5" fill="#1f2333">(X̄, Ȳ)</text><text x="100.0" y="155" font-size="9.5" font-weight="700" fill="#1f2333" text-anchor="middle">r = ±1</text><text x="100.0" y="166" font-size="8.5" fill="#0e7490" text-anchor="middle">lines coincide</text></svg> <svg width="200" height="170" viewBox="0 0 200 170" font-family="Inter,DejaVu Sans,sans-serif"><rect x="0.5" y="0.5" width="199" height="169" rx="8" fill="#fff" stroke="#cbd5e1"/><line x1="14" y1="140" x2="192" y2="140" stroke="#334155"/><line x1="14" y1="140" x2="14" y2="8" stroke="#334155"/><line x1="49.8" y1="98.6" x2="150.2" y2="53.4" stroke="#e11d48" stroke-width="1.8" /><text x="142.2" y="49.4" font-size="8.5" fill="#e11d48" font-weight="700">Y on X</text><line x1="77.4" y1="126.2" x2="122.6" y2="25.8" stroke="#2563eb" stroke-width="1.8" /><text x="126.6" y="33.8" font-size="8.5" fill="#2563eb" font-weight="700">X on Y</text><circle cx="100.0" cy="76.0" r="3.2" fill="#1f2333"/><text x="105.0" y="89.0" font-size="8.5" fill="#1f2333">(X̄, Ȳ)</text><text x="100.0" y="155" font-size="9.5" font-weight="700" fill="#1f2333" text-anchor="middle">0 < |r| < 1</text><text x="100.0" y="166" font-size="8.5" fill="#0e7490" text-anchor="middle">lines cut at (X̄, Ȳ)</text></svg> <svg width="200" height="170" viewBox="0 0 200 170" font-family="Inter,DejaVu Sans,sans-serif"><rect x="0.5" y="0.5" width="199" height="169" rx="8" fill="#fff" stroke="#cbd5e1"/><line x1="14" y1="140" x2="192" y2="140" stroke="#334155"/><line x1="14" y1="140" x2="14" y2="8" stroke="#334155"/><line x1="45.0" y1="76.0" x2="155.0" y2="76.0" stroke="#e11d48" stroke-width="1.8" /><text x="141.0" y="71.0" font-size="8.5" fill="#e11d48" font-weight="700">Y = Ȳ</text><line x1="100.0" y1="21.0" x2="100.0" y2="131.0" stroke="#2563eb" stroke-width="1.8" /><text x="104.0" y="139.0" font-size="8.5" fill="#2563eb" font-weight="700">X = X̄</text><circle cx="100.0" cy="76.0" r="3.2" fill="#1f2333"/><text x="105.0" y="89.0" font-size="8.5" fill="#1f2333">(X̄, Ȳ)</text><text x="100.0" y="155" font-size="9.5" font-weight="700" fill="#1f2333" text-anchor="middle">r = 0</text><text x="100.0" y="166" font-size="8.5" fill="#0e7490" text-anchor="middle">lines perpendicular</text></svg><div class="cap">The two regression lines always pass through (X̄, Ȳ); they coincide when r = ±1 and are perpendicular when r = 0.</div></div>
+<ol>
+<li>The two lines of regression (Y on X and X on Y) <b>intersect at (X̄, Ȳ)</b> — solving the two equations simultaneously gives the means.</li>
+<li>If one regression coefficient is <b>greater than unity</b>, the other must be <b>less than unity</b> (since <span class="f">b<sub>yx</sub> · b<sub>xy</sub> = r<sup>2</sup> ≤ 1</span>; numerically). Both may be less than 1.</li>
+<li><b>Same sign:</b> b<sub>yx</sub>, b<sub>xy</sub> and r<sub>xy</sub> are all positive or all negative.</li>
+<li><b>r is the geometric mean</b> of the regression coefficients: <span class="f">r<sub>xy</sub> = ±√<span class="sq">b<sub>yx</sub> × b<sub>xy</sub></span></span> (take the common sign). E.g. b<sub>xy</sub> = 10, r = 1 ⇒ 10 × b<sub>yx</sub> = 1 ⇒ b<sub>yx</sub> = 1/10.</li>
+<li><b>Independent of change of origin:</b> adding/subtracting constants does not affect them. E.g. b<sub>yx</sub> = 1.6, b<sub>xy</sub> = 0.4; U = x + 2, V = y − 3 ⇒ b<sub>VU</sub> = 1.6, b<sub>UV</sub> = 0.4.</li>
+<li><b>Not independent of change of scale:</b> if U = aX, V = bY (or U = aX + c, V = bY + d) then <span class="f">b<sub>UV</sub> = <span class="fr"><span>a</span><span>b</span></span> b<sub>XY</sub></span> and <span class="f">b<sub>VU</sub> = <span class="fr"><span>b</span><span>a</span></span> b<sub>YX</sub></span>. <i>(The book writes “±a/b according as ab &gt; 0 or &lt; 0”; the plain a/b — which keeps the sign — is the correct result, as MCQ 4 confirms.)</i></li>
+<li>The two lines <b>coincide</b> when r = ±1 (perfect correlation) and are <b>perpendicular</b> when r = 0 (lines X = X̄ and Y = Ȳ).</li>
+</ol>
+<div class="two">
+<div class="card"><h3>Angle between the regression lines (A–R Q13)</h3>
+<div class="fbig">tan θ = <span class="fr"><span>1 − r<sup>2</sup></span><span>|r|</span></span> · <span class="fr"><span>σ<sub>x</sub>σ<sub>y</sub></span><span>σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup></span></span></div>
+r = 0 ⇒ tan θ = ∞ ⇒ θ = 90°; r = ±1 ⇒ θ = 0 (coincide). Smaller angle ⇒ stronger correlation.</div>
+<div class="card"><h3>Correlation vs regression</h3><table>
+<tr><th>Correlation</th><th>Regression</th></tr>
+<tr><td>degree &amp; direction of relation</td><td>nature of relation; predicts values</td></tr>
+<tr><td>r<sub>xy</sub> = r<sub>yx</sub> (symmetric)</td><td>b<sub>yx</sub> ≠ b<sub>xy</sub> in general</td></tr>
+<tr><td>−1 ≤ r ≤ 1, unit-free</td><td>b can exceed 1; has units</td></tr>
+<tr><td>independent of origin &amp; scale</td><td>independent of origin only</td></tr>
+</table></div>
+</div>
+
+<h4 class="ssh">Given two regression lines — find means, identify lines, r and σ</h4>
+<ol><li><b>Means:</b> solve the two equations simultaneously → (X̄, Ȳ).</li>
+<li><b>Assume</b> one line is Y on X: write it as Y = … + b<sub>yx</sub>X; write the other as X = … + b<sub>xy</sub>Y.</li>
+<li><b>Check:</b> b<sub>yx</sub> · b<sub>xy</sub> ≤ 1 (and same signs). If the product &gt; 1, the assumption is wrong — swap the lines.</li>
+<li><span class="f">r = ±√<span class="sq">b<sub>yx</sub>b<sub>xy</sub></span></span> with the common sign. Then use b<sub>yx</sub> = rσ<sub>y</sub>/σ<sub>x</sub> for an unknown σ.</li></ol>
+<div class="ex"><div class="q">(Book Ex 7/15) Regression lines 2y − x = 50 and 3y − 2x = 10. (i) means (ii) identify y on x (iii) r (iv) σ<sub>y</sub> if variance of x is 9.</div>
+<div class="sol">(i) Solving: <span class="ans">x̄ = 130, ȳ = 90</span>.<br>(ii) Assume 2y − x = 50 is y on x: y = ½x + 25 ⇒ b<sub>yx</sub> = ½. Other: 2x = 3y − 10 ⇒ x = <span class="fr"><span>3</span><span>2</span></span>y − 5 ⇒ b<sub>xy</sub> = 3/2. Product = 3/4 ≤ 1 ✓ so <span class="ans">2y − x = 50 is y on x</span>.<br>
+(iii) r<sup>2</sup> = 3/4 ⇒ <span class="ans">r = √3/2 ≈ 0.87</span> (both b’s positive).<br>(iv) σ<sub>x</sub> = 3; b<sub>xy</sub> = rσ<sub>x</sub>/σ<sub>y</sub> ⇒ 3/2 = (√3/2)(3)/σ<sub>y</sub> ⇒ <span class="ans">σ<sub>y</sub> = √3</span></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 8) 20X − 9Y = 107 and 4X − 5Y + 33 = 0. Find X̄, Ȳ, b<sub>xy</sub>, b<sub>yx</sub>, r.</div>
+<div class="sol">Eq(1) − 5 × Eq(2): 16Y = 272 ⇒ Ȳ = 17; 20X = 107 + 153 ⇒ X̄ = 13.<br>Assume 20X − 9Y = 107 is X on Y: X = (9/20)Y + 107/20 ⇒ b<sub>xy</sub> = 9/20; 4X − 5Y = −33 ⇒ Y = (4/5)X + 33/5 ⇒ b<sub>yx</sub> = 4/5. Product = 0.36 ≤ 1 ✓<br><span class="ans">r = √0.36 = 0.6</span></div></div>
+<div class="ex"><div class="q">(Book Ex 13) Lines (moderate correlation): 3X − 2Y = 5 and X − 4Y = 7. Find b’s and r.</div>
+<div class="sol">Take X − 4Y = 7 as Y on X: Y = ¼X − 7/4 ⇒ b<sub>yx</sub> = ¼. 3X − 2Y = 5 as X on Y: X = ⅔Y + 5/3 ⇒ b<sub>xy</sub> = ⅔ (both &lt; 1, product 1/6 ✓).<br><span class="ans">r = √(1/6) = 1/√6 ≈ 0.41</span>
+<br><i>(Other way: b<sub>yx</sub> = 3/2, b<sub>xy</sub> = 4, product 6 &gt; 1 ✗.)</i></div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">(Practice Q23) 2x = 8 − 3y and 2y = 5 − x. (i) means (ii) y on x (iii) r (iv) σ<sub>y</sub> if var(x) = 16.</div>
+<div class="sol">(i) x̄ = 1, ȳ = 2. (ii) 2y = 5 − x as y on x: b<sub>yx</sub> = −½; 2x = 8 − 3y: b<sub>xy</sub> = −3/2; product 3/4 ✓ ⇒ <span class="ans">2y = 5 − x is y on x</span>.<br>(iii) <span class="ans">r = −√3/2</span> (negative b’s). (iv) σ<sub>x</sub> = 4; −½ = (−√3/2)σ<sub>y</sub>/4 ⇒ <span class="ans">σ<sub>y</sub> = 4/√3 ≈ 2.31</span></div></div>
+<div class="ex"><div class="q">(Practice Q24) 8x + 10y = 25 and 16x + 5y = 12; var(x) = 25. Find σ<sub>y</sub>.</div>
+<div class="sol">Try 8x + 10y = 25 as y on x: b<sub>yx</sub> = −8/10; 16x + 5y = 12 as x on y: b<sub>xy</sub> = −5/16; product = 1/4 ✓ ⇒ r = −½.<br>b<sub>yx</sub> = rσ<sub>y</sub>/σ<sub>x</sub>: −0.8 = (−0.5)σ<sub>y</sub>/5 ⇒ <span class="ans">σ<sub>y</sub> = 8</span></div></div>
+</div>
+<div class="memo"><h4>🧠 Identify the lines in 5 seconds</h4>Just remember: <span class="big">PRODUCT OF b’s MUST BE ≤ 1</span><br>Write line-1 as “Y = …X”, line-2 as “X = …Y”, multiply the two slopes. ≤ 1 → correct guess; &gt; 1 → swap.</div>
+
+<h3 class="sh">6. Objective questions (A–R · MCQ)</h3>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 16 · A–R) A: In the scatter diagram (income x vs rent y, ₹’000), each ₹1 increase in average monthly income is associated with a ₹0.3 increase in average rent. R: Slope of the fitted regression line is 0.3.</div>
+<div class="sol"><svg width="320" height="200" viewBox="0 0 320 200" font-family="Inter,DejaVu Sans,sans-serif"><rect x="0.5" y="0.5" width="319" height="199" rx="8" fill="#fff" stroke="#cbd5e1"/><line x1="40.0" y1="12" x2="40.0" y2="168" stroke="#eef2f7"/><text x="40.0" y="179" font-size="8" text-anchor="middle" fill="#334155">0</text><line x1="81.9" y1="12" x2="81.9" y2="168" stroke="#eef2f7"/><text x="81.9" y="179" font-size="8" text-anchor="middle" fill="#334155">50</text><line x1="123.8" y1="12" x2="123.8" y2="168" stroke="#eef2f7"/><text x="123.8" y="179" font-size="8" text-anchor="middle" fill="#334155">100</text><line x1="165.6" y1="12" x2="165.6" y2="168" stroke="#eef2f7"/><text x="165.6" y="179" font-size="8" text-anchor="middle" fill="#334155">150</text><line x1="207.5" y1="12" x2="207.5" y2="168" stroke="#eef2f7"/><text x="207.5" y="179" font-size="8" text-anchor="middle" fill="#334155">200</text><line x1="249.4" y1="12" x2="249.4" y2="168" stroke="#eef2f7"/><text x="249.4" y="179" font-size="8" text-anchor="middle" fill="#334155">250</text><line x1="291.2" y1="12" x2="291.2" y2="168" stroke="#eef2f7"/><text x="291.2" y="179" font-size="8" text-anchor="middle" fill="#334155">300</text><line x1="40" y1="168.0" x2="308" y2="168.0" stroke="#eef2f7"/><text x="36" y="171.0" font-size="8" text-anchor="end" fill="#334155">0</text><line x1="40" y1="124.7" x2="308" y2="124.7" stroke="#eef2f7"/><text x="36" y="127.7" font-size="8" text-anchor="end" fill="#334155">25</text><line x1="40" y1="81.3" x2="308" y2="81.3" stroke="#eef2f7"/><text x="36" y="84.3" font-size="8" text-anchor="end" fill="#334155">50</text><line x1="40" y1="38.0" x2="308" y2="38.0" stroke="#eef2f7"/><text x="36" y="41.0" font-size="8" text-anchor="end" fill="#334155">75</text><line x1="40" y1="168" x2="308" y2="168" stroke="#334155" stroke-width="1.2"/><line x1="40" y1="168" x2="40" y2="12" stroke="#334155" stroke-width="1.2"/><text x="174.0" y="194" font-size="9" text-anchor="middle" fill="#334155">Income per month x (₹ '000)</text><text x="11" y="90.0" font-size="9" text-anchor="middle" fill="#334155" transform="rotate(-90 11 90.0)">Rent y (₹ '000)</text><line x1="81.9" y1="168.0" x2="299.6" y2="32.8" stroke="#e11d48" stroke-width="1.4"/><circle cx="165.6" cy="110.8" r="3" fill="#0891b2"/><circle cx="194.9" cy="108.2" r="3" fill="#0891b2"/><circle cx="199.1" cy="86.5" r="3" fill="#0891b2"/><circle cx="207.5" cy="95.2" r="3" fill="#0891b2"/><circle cx="207.5" cy="86.5" r="3" fill="#0891b2"/><circle cx="236.8" cy="61.4" r="3" fill="#0891b2"/><circle cx="236.8" cy="78.7" r="3" fill="#0891b2"/><circle cx="241.0" cy="62.3" r="3" fill="#0891b2"/><circle cx="249.4" cy="67.5" r="3" fill="#0891b2"/><circle cx="266.1" cy="62.3" r="3" fill="#0891b2"/><circle cx="278.7" cy="33.7" r="3" fill="#0891b2"/><circle cx="282.9" cy="48.4" r="3" fill="#0891b2"/><circle cx="291.2" cy="31.1" r="3" fill="#0891b2"/><circle cx="291.2" cy="39.7" r="3" fill="#0891b2"/><line x1="123.75" y1="142.0" x2="165.625" y2="142.0" stroke="#7c3aed" stroke-dasharray="3 2"/><line x1="165.625" y1="142.0" x2="165.625" y2="116.0" stroke="#7c3aed" stroke-dasharray="3 2"/><text x="144.6875" y="153.0" font-size="8.5" fill="#7c3aed" text-anchor="middle">Δx = 50</text><text x="169.625" y="129.86666666666667" font-size="8.5" fill="#7c3aed">Δy = 15</text><circle cx="123.75" cy="142.0" r="2.5" fill="#7c3aed"/><circle cx="165.625" cy="116.0" r="2.5" fill="#7c3aed"/><text x="90.25" y="46.66666666666667" font-size="9" fill="#e11d48" font-weight="700">slope = 15/50 = 0.3</text></svg><br>Δy/Δx = (30,000 − 15,000)/(1,50,000 − 1,00,000) = 15,000/50,000 = 0.3 = slope = tan θ ⇒ both true, R explains A ⇒ <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">(Book Ex 17 · A–R) A: Elephant age x (yr) vs shoulder height y (ft): line of best fit y = 3 + 0.175x, so height at birth is 3 ft. R: The y-intercept gives the height of a one-year-old elephant.</div>
+<div class="sol"><svg width="320" height="190" viewBox="0 0 320 190" font-family="Inter,DejaVu Sans,sans-serif"><rect x="0.5" y="0.5" width="319" height="189" rx="8" fill="#fff" stroke="#cbd5e1"/><line x1="40.0" y1="12" x2="40.0" y2="158" stroke="#eef2f7"/><text x="40.0" y="169" font-size="8" text-anchor="middle" fill="#334155">0</text><line x1="107.0" y1="12" x2="107.0" y2="158" stroke="#eef2f7"/><text x="107.0" y="169" font-size="8" text-anchor="middle" fill="#334155">5</text><line x1="174.0" y1="12" x2="174.0" y2="158" stroke="#eef2f7"/><text x="174.0" y="169" font-size="8" text-anchor="middle" fill="#334155">10</text><line x1="241.0" y1="12" x2="241.0" y2="158" stroke="#eef2f7"/><text x="241.0" y="169" font-size="8" text-anchor="middle" fill="#334155">15</text><line x1="308.0" y1="12" x2="308.0" y2="158" stroke="#eef2f7"/><text x="308.0" y="169" font-size="8" text-anchor="middle" fill="#334155">20</text><line x1="40" y1="158.0" x2="308" y2="158.0" stroke="#eef2f7"/><text x="36" y="161.0" font-size="8" text-anchor="end" fill="#334155">0</text><line x1="40" y1="121.5" x2="308" y2="121.5" stroke="#eef2f7"/><text x="36" y="124.5" font-size="8" text-anchor="end" fill="#334155">2</text><line x1="40" y1="85.0" x2="308" y2="85.0" stroke="#eef2f7"/><text x="36" y="88.0" font-size="8" text-anchor="end" fill="#334155">4</text><line x1="40" y1="48.5" x2="308" y2="48.5" stroke="#eef2f7"/><text x="36" y="51.5" font-size="8" text-anchor="end" fill="#334155">6</text><line x1="40" y1="12.0" x2="308" y2="12.0" stroke="#eef2f7"/><text x="36" y="15.0" font-size="8" text-anchor="end" fill="#334155">8</text><line x1="40" y1="158" x2="308" y2="158" stroke="#334155" stroke-width="1.2"/><line x1="40" y1="158" x2="40" y2="12" stroke="#334155" stroke-width="1.2"/><text x="174.0" y="184" font-size="9" text-anchor="middle" fill="#334155">Age x (years)</text><text x="11" y="85.0" font-size="9" text-anchor="middle" fill="#334155" transform="rotate(-90 11 85.0)">Shoulder height y (ft)</text><line x1="40.0" y1="103.2" x2="308.0" y2="39.4" stroke="#e11d48" stroke-width="1.4"/><circle cx="66.8" cy="102.0" r="3" fill="#0891b2"/><circle cx="93.6" cy="88.9" r="3" fill="#0891b2"/><circle cx="107.0" cy="97.9" r="3" fill="#0891b2"/><circle cx="133.8" cy="76.7" r="3" fill="#0891b2"/><circle cx="160.6" cy="67.2" r="3" fill="#0891b2"/><circle cx="174.0" cy="74.2" r="3" fill="#0891b2"/><circle cx="200.8" cy="62.2" r="3" fill="#0891b2"/><circle cx="227.6" cy="56.9" r="3" fill="#0891b2"/><circle cx="241.0" cy="57.9" r="3" fill="#0891b2"/><circle cx="267.8" cy="54.5" r="3" fill="#0891b2"/><circle cx="294.6" cy="55.6" r="3" fill="#0891b2"/><circle cx="40.0" cy="103.25" r="4" fill="none" stroke="#7c3aed" stroke-width="2"/><text x="48.0" y="117.25" font-size="8.5" fill="#7c3aed" font-weight="700">intercept a = 3 ft (x = 0, birth)</text><text x="133.8" y="24.775000000000006" font-size="9" fill="#e11d48" font-weight="700">y = 3 + 0.175x</text></svg><br>At birth x = 0 ⇒ y = 3 ft (A true). One-year-old: y = 3 + 0.175 = 3.175 ft, not the intercept (R false) ⇒ <span class="ans">(c)</span></div></div>
+</div>
+<table>
+<tr><th style="width:52%">Practice MCQ / A–R</th><th>Working</th><th style="width:9%">Ans</th></tr>
+<tr><td>Q1. 8x + 5y = 240 is x on y, ȳ = 32. x̄ = ?</td><td>(X̄, Ȳ) lies on it: 8x̄ = 240 − 160 ⇒ x̄ = 10</td><td>(a) 10</td></tr>
+<tr><td>Q2. r for p: 2, 4, 6, 8, 12 and x: 12, 15, 18, 21, 27</td><td>x = 1.5p + 9 exactly (perfect linear)</td><td>(d) 1</td></tr>
+<tr><td>Q3. Lines 9x + 5y = 74, x + 4y = 34. Most likely y at x = 6</td><td>x + 4y = 34 is y on x (b<sub>yx</sub> = −¼, b<sub>xy</sub> = −5/9, product 0.14 ✓); y = 28/4</td><td>(b) 7</td></tr>
+<tr><td>Q4. u = 2x + 5, v = −2y − 3, b<sub>yx</sub> = 1.5. b<sub>vu</sub> = ?</td><td>b<sub>vu</sub> = (−2/2) × 1.5</td><td>(c) −3/2</td></tr>
+<tr><td>Q5. b<sub>yx</sub> = −2, b<sub>xy</sub> = −1/8. r = ?</td><td>−√(2/8) = −√¼</td><td>(c) −0.5</td></tr>
+<tr><td>Q6. 4y − 5x = 15 is y on x, r = 3/4. b<sub>xy</sub> = ?</td><td>b<sub>yx</sub> = 5/4; b<sub>xy</sub> = r<sup>2</sup>/b<sub>yx</sub> = (9/16)(4/5)</td><td>(a) 9/20</td></tr>
+<tr><td>Q7. r = 0.6, σ<sub>x</sub><sup>2</sup> = 9, b<sub>xy</sub> = 9/20. σ<sub>y</sub> = ?</td><td>9/20 = 0.6 × 3/σ<sub>y</sub> ⇒ σ<sub>y</sub> = 1.8 × 20/9</td><td>(b) 4</td></tr>
+<tr><td>Q8. 2Y − X = 50, 3Y − 2X = 10. 2Ȳ − X̄ = ?</td><td>(X̄, Ȳ) satisfies 2Y − X = 50 directly</td><td>(c) 50</td></tr>
+<tr><td>Q9. Y = 32 + 1.8X (°F on °C): 1.8 is</td><td>slope of Y on X</td><td>(d) b<sub>yx</sub></td></tr>
+<tr><td>Q10. b<sub>xy</sub> = −1.3, ∑(X−X̄)(Y−Ȳ) = −26. ∑(Y−Ȳ)<sup>2</sup> = ?</td><td>b<sub>xy</sub> = ∑xy/∑y<sup>2</sup> ⇒ −26/−1.3</td><td>(a) 20</td></tr>
+<tr><td>Q11. Slope of Y = 11.9 + 0.65X means</td><td>average change in Y per unit change in X</td><td>(c)</td></tr>
+<tr><td>Q12. A: b<sub>yx</sub> cannot be found from the X on Y equation. R: dependent &amp; independent variables interchange.</td><td>both true; R is not the full reason (key: b)</td><td>(b)</td></tr>
+<tr><td>Q13. A: angle 90° ⇒ r = 0. R: tan θ formula above.</td><td>r = 0 ⇒ tan θ → ∞</td><td>(a)</td></tr>
+<tr><td>Q14. A: b<sub>yx</sub> &gt; 1 ⇒ b<sub>xy</sub> &gt; 1. R: r is the G.M. of the b’s.</td><td>A false (product ≤ 1), R true</td><td>(d)</td></tr>
+<tr><td>Q15. A: b<sub>xy</sub>, b<sub>yx</sub>, r have the same sign. R: if one b &lt; 1 the other is always &gt; 1.</td><td>A true; R false (0.5 &amp; 0.5 possible)</td><td>(c)</td></tr>
+</table>
+
+<h4 class="ssh">Subjective practice — verified answers</h4>
+<table>
+<tr><th style="width:4%">Q</th><th>Question (short)</th><th>Answer</th></tr>
+<tr><td>16</td><td>Statistics X: 25, 35, 32, 31, 36, 34, 42, 45; Maths Y: 43, 44, 49, 41, 35, 30, 32, 46. (a) r (b) X when Y = 48</td><td>(a) r = −0.17 (b) X̄ = 35, Ȳ = 40, b<sub>xy</sub> = ∑xy/∑y<sup>2</sup> = −52/332 = −0.157 ⇒ X = 35 − 0.157(8) ≈ 33.7 <i>(book key prints 37.56 — does not match the data)</i></td></tr>
+<tr><td>17</td><td>Mothers X: 148, 149, 150, 152, 153, 155, 157, 160; daughters Y: 120, 125, 122, 128, 130, 140, 133, 150. X on Y; X at Y = 145</td><td>X − 153 = 0.386(Y − 131); X = 158.4 cm</td></tr>
+<tr><td>18</td><td>Height X (in) &amp; weight Y (lb) of 10 students; weight at 70 in</td><td>X̄ = 64.5, Ȳ = 121.2, b<sub>yx</sub> = 2.266 ⇒ Y = 133.7 lb</td></tr>
+<tr><td>19</td><td>N = 10, ∑X = 80, ∑Y = 40, ∑X<sup>2</sup> = 1680, ∑Y<sup>2</sup> = 320, ∑XY = 480</td><td>b<sub>yx</sub> = 1600/10400 = 2/13: Y − 4 = (2/13)(X − 8); b<sub>xy</sub> = 1600/1600 = 1: X = Y + 4</td></tr>
+<tr><td>20</td><td>Rainfall X: mean 25, σ 4; yield Y: mean 40, σ 6; r = 0.9; yield at 36 in</td><td>b<sub>yx</sub> = 1.35 ⇒ Y = 40 + 1.35(11) = 54.85 q/acre</td></tr>
+<tr><td>21</td><td>Same as Ex 10 but ∑XY = 83; estimate X at Y = 12</td><td>b<sub>xy</sub> = 40/50 = 0.8: X − 3 = 0.8(Y − 5) ⇒ X = 8.6</td></tr>
+<tr><td>22</td><td>2Y − X − 50 = 0, 3Y − 2X − 10 = 0</td><td>X̄ = 130, Ȳ = 90, r = √3/2 ≈ 0.87</td></tr>
+</table>
+<div class="ex"><div class="q">(Case study — American Express) 25 cardholders: X = distance travelled (miles), Y = card charges ($); scatter plot rises steadily. ∑X = 79, ∑Y = 107, ∑X<sup>2</sup> = 293427, ∑Y<sup>2</sup> = 521441, ∑XY = 390185 (values in ’000). (i) Comment on direction &amp; degree from the scatter diagram (ii) regression equation of Y on X (iii) predict Y for X = 6000 miles.</div>
+<div class="sol">(i) Points rise from left to right and lie close to a line ⇒ <b>positive (direct), very high degree</b>.<br>
+(ii) X̄ = 79/25 = 3.16, Ȳ = 107/25 = 4.28. <span class="f">b<sub>yx</sub> = <span class="fr"><span>25(390185) − 79(107)</span><span>25(293427) − 79<sup>2</sup></span></span> = <span class="fr"><span>9746172</span><span>7329434</span></span> ≈ 1.33</span><br>
+Y − 4.28 = 1.33(X − 3.16) ⇒ <span class="ans">Y = 1.33X + 0.08</span> &nbsp;(iii) X = 6 (thousand miles) ⇒ Y = 7.98 + 0.08 = 8.06 thousand ⇒ <span class="ans">$8060</span><br>
+<i>Note:</i> the printed ∑X<sup>2</sup>, ∑XY are on a different scale from ∑X, ∑Y (the correction term 79 × 107 is negligible), so the result is effectively ∑XY/∑X<sup>2</sup>; follow the book’s working in the exam.</div></div>
+
+<div class="tip"><h4>💡 Exam presentation</h4><ul>
+<li>State clearly “Let x = …, y = …” and <b>which line</b> you need (“to estimate x, use x on y”).</li>
+<li>Show the table with all five totals, the b formula, the means, the line in the form <span class="f">Y − Ȳ = b<sub>yx</sub>(X − X̄)</span>, then the simplified <span class="f">Y = a + bX</span>, then the estimate with units.</li>
+<li>When identifying lines, <b>write the check</b> “b<sub>yx</sub>·b<sub>xy</sub> = … ≤ 1, hence assumption correct” — it carries a mark.</li>
+<li>Interpretation of b: “for every unit increase in X, Y increases/decreases by b units on average”.</li></ul></div>
+
+<div class="check"><h4>✅ Self-check</h4><ol>
+<li>b<sub>yx</sub> = 0.8, b<sub>xy</sub> = 0.45. r = ? <span class="a">→ √0.36 = 0.6</span></li>
+<li>b<sub>yx</sub> = 1.6 and b<sub>xy</sub> = 0.9 — possible? <span class="a">→ No: product 1.44 &gt; 1</span></li>
+<li>r = 0.5, σ<sub>x</sub> = 2, σ<sub>y</sub> = 6. b<sub>yx</sub>, b<sub>xy</sub>? <span class="a">→ 1.5 and 1/6</span></li>
+<li>Lines x + 2y = 5 and 2x + 3y = 8 — means? <span class="a">→ x̄ = 1, ȳ = 2</span></li>
+<li>X̄ = 10, Ȳ = 20, b<sub>yx</sub> = 1.5. Estimate Y at X = 14. <span class="a">→ 20 + 1.5(4) = 26</span></li>
+<li>b<sub>yx</sub> = 2; U = X/3, V = Y/2. b<sub>VU</sub> = ? <span class="a">→ (1/2)/(1/3) × 2 = 3</span></li>
+<li>U = X − 5, V = Y + 7, b<sub>xy</sub> = 0.4. b<sub>UV</sub>? <span class="a">→ 0.4 (origin change only)</span></li>
+<li>∑xy = 60, ∑x<sup>2</sup> = 40, ∑y<sup>2</sup> = 100 (deviations from means). b<sub>yx</sub>, b<sub>xy</sub>, r? <span class="a">→ 1.5, 0.6, √0.9 = 0.95</span></li>
+<li>In y = 3 + 0.175x, what does 0.175 mean? <span class="a">→ height increases by 0.175 ft per year of age, on average</span></li>
+<li>When are the two regression lines perpendicular? <span class="a">→ r = 0</span></li>
+</ol></div>
+
+<h3 class="sh">7. Formula &amp; key-points recap</h3>
+<div class="fgrid">
+<span class="f">Y on X: Y − Ȳ = b<sub>yx</sub>(X − X̄)</span>
+<span class="f">X on Y: X − X̄ = b<sub>xy</sub>(Y − Ȳ)</span>
+<span class="f">b<sub>yx</sub> = rσ<sub>y</sub>/σ<sub>x</sub> = ∑xy/∑x<sup>2</sup></span>
+<span class="f">b<sub>xy</sub> = rσ<sub>x</sub>/σ<sub>y</sub> = ∑xy/∑y<sup>2</sup></span>
+<span class="f">b<sub>yx</sub> = (n∑XY − ∑X∑Y)/(n∑X<sup>2</sup> − (∑X)<sup>2</sup>)</span>
+<span class="f">b<sub>xy</sub> = (n∑XY − ∑X∑Y)/(n∑Y<sup>2</sup> − (∑Y)<sup>2</sup>)</span>
+<span class="f">Assumed mean: replace X, Y by d<sub>x</sub>, d<sub>y</sub></span>
+<span class="f">r = ±√(b<sub>yx</sub>·b<sub>xy</sub>), same sign as b’s</span>
+<span class="f">Normal eqns: ∑y = na + b∑x; ∑xy = a∑x + b∑x<sup>2</sup></span>
+<span class="f">a = ȳ − bx̄; b = cov(x,y)/S<sub>x</sub><sup>2</sup> = rS<sub>y</sub>/S<sub>x</sub></span>
+<span class="f">e<sub>i</sub> = Y<sub>i</sub> − Ŷ<sub>i</sub>; SSE = ∑e<sub>i</sub><sup>2</sup> minimum</span>
+<span class="f">b<sub>UV</sub> = (a/b)b<sub>XY</sub> for U = aX + c, V = bY + d</span>
+</div>
+<ul><li>Lines meet at (X̄, Ȳ); coincide if r = ±1; perpendicular if r = 0.</li>
+<li>If one b &gt; 1, the other &lt; 1; b’s and r share sign; b’s independent of origin, not of scale.</li></ul>
+</section>

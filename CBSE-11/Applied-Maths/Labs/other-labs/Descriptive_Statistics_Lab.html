@@ -1,0 +1,1197 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Descriptive Statistics Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky topic tabs, a shared dataset bar, then stacked calculation panels; every chart is a live SVG. */
+:root{
+  --bg:#F2F4F3; --paper:#FFFFFF; --ink:#16202B; --muted:#5B6773; --line:#D6DCDB; --grid:#E8ECEB;
+  --accent:#2747A6; --accent-soft:#E2E8F8; --hl:#FFF0BD; --hl-ink:#6B5200;
+  --mean:#C2410C; --median:#0F7B63; --mode:#7B3FD6;
+  --pos:#1F7A4D; --neg:#B4233A; --pos-soft:rgba(31,122,77,.09); --neg-soft:rgba(180,35,58,.09);
+  --f-display:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body:'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-mono:'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1418; --paper:#162027; --ink:#E5EBEE; --muted:#9AA7B1; --line:#2A3740; --grid:#1E2930;
+  --accent:#93A9FF; --accent-soft:#1E2A4A; --hl:#3B3414; --hl-ink:#F3D77A;
+  --mean:#FF8D52; --median:#40CDA6; --mode:#B994FF;
+  --pos:#52C78F; --neg:#FF6E84; --pos-soft:rgba(82,199,143,.12); --neg-soft:rgba(255,110,132,.12);
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1418; --paper:#162027; --ink:#E5EBEE; --muted:#9AA7B1; --line:#2A3740; --grid:#1E2930;
+  --accent:#93A9FF; --accent-soft:#1E2A4A; --hl:#3B3414; --hl-ink:#F3D77A;
+  --mean:#FF8D52; --median:#40CDA6; --mode:#B994FF;
+  --pos:#52C78F; --neg:#FF6E84; --pos-soft:rgba(82,199,143,.12); --neg-soft:rgba(255,110,132,.12);
+  color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.005em}
+h2{font-size:22px;line-height:1.2}
+h3{font-size:17px;line-height:1.25}
+p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:26px 10px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.top h1{font-size:clamp(28px,4.4vw,42px);line-height:1.02}
+.top .sub{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.top .key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.key i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .in{max-width:1180px;margin:0 auto;padding-inline:14px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;border:0;background:none;font-weight:500;font-size:14px;color:var(--muted);padding:12px 11px 10px;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:16px 70px;display:flex;flex-direction:column;gap:16px}
+main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.lede{color:var(--muted);max-width:72ch}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.chart .axis{stroke:var(--ink);stroke-width:1}
+.chart .tick{stroke:var(--ink);stroke-width:1}
+.chart .gridl{stroke:var(--grid);stroke-width:1}
+.chart .dot{fill:var(--accent);stroke:var(--paper);stroke-width:1}
+.chart .dot.hl{fill:var(--mode)}
+.chart .dot.dim{opacity:.35}
+.chart .bar{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.chart .bar.modebar{fill:var(--mode);fill-opacity:.22;stroke:var(--mode)}
+.chart .bar.medbar{stroke:var(--median);stroke-width:2.5}
+.chart .cnt{fill:var(--ink);font-size:10.5px}
+.chart .mk line{stroke-width:2}
+.chart .mk text{font-weight:500;font-size:11.5px}
+.chart .mk.mean line{stroke:var(--mean)} .chart .mk.mean text{fill:var(--mean)}
+.chart .mk.median line{stroke:var(--median);stroke-dasharray:6 3} .chart .mk.median text{fill:var(--median)}
+.chart .mk.mode line{stroke:var(--mode);stroke-dasharray:2 3} .chart .mk.mode text{fill:var(--mode)}
+.chart .mk.acc line{stroke:var(--accent)} .chart .mk.acc text{fill:var(--accent)}
+.chart .mk.ink line{stroke:var(--ink);stroke-dasharray:3 3} .chart .mk.ink text{fill:var(--ink)}
+.chart .band{fill:var(--mean);fill-opacity:.07}
+.chart .band.b2{fill-opacity:.04}
+.chart .band.q{fill:var(--accent);fill-opacity:.08}
+.chart .bandlbl{font-size:10px;fill:var(--mean)}
+.chart .box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.chart .whisk{stroke:var(--accent);stroke-width:1.5}
+.chart .medline{stroke:var(--median);stroke-width:3}
+.chart .qpos{fill:var(--pos-soft)} .chart .qneg{fill:var(--neg-soft)}
+.chart .pt{stroke:var(--paper);stroke-width:1.2;cursor:pointer}
+.chart .pt.pos{fill:var(--pos)} .chart .pt.neg{fill:var(--neg)} .chart .pt.zero{fill:var(--muted)}
+.chart .meanline{stroke:var(--ink);stroke-dasharray:4 4;stroke-width:1}
+.chart .stick.pos{stroke:var(--pos);stroke-width:2} .chart .stick.neg{stroke:var(--neg);stroke-width:2}
+.chart .ogive{fill:none;stroke:var(--accent);stroke-width:2}
+.chart .ogpt{fill:var(--accent)}
+.chart .guide{stroke:var(--median);stroke-dasharray:5 4;stroke-width:1.5}
+.chart .curve{fill:none;stroke:var(--mean);stroke-width:2}
+.chart .axlbl{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+#scatter{cursor:crosshair}
+.dsbar .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dsbar select{min-width:0;max-width:100%;flex:1 1 280px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.badge.big{background:var(--hl);color:var(--hl-ink)}
+.badge.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.badge.warn{background:var(--neg-soft);color:var(--neg)}
+.why{border-left:3px solid var(--accent);padding-left:12px;color:var(--ink);max-width:90ch}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.primary:hover{color:var(--paper);filter:brightness(1.08)}
+.btn.small{padding:4px 9px;font-size:13px}
+details{width:100%}
+details summary{cursor:pointer;color:var(--accent);font-weight:500;font-size:14px;padding:4px 0}
+textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:var(--f-mono);font-size:13px;resize:vertical}
+.err{color:var(--neg);font-size:13px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;background:var(--paper)}
+.calc>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.calc .res{font-family:var(--f-mono);font-size:20px;font-weight:500;white-space:nowrap}
+.calc.mean .res{color:var(--mean)} .calc.median .res{color:var(--median)} .calc.mode .res{color:var(--mode)} .calc.acc .res{color:var(--accent)}
+.calc.mean{border-top:3px solid var(--mean)} .calc.median{border-top:3px solid var(--median)} .calc.mode{border-top:3px solid var(--mode)} .calc.acc{border-top:3px solid var(--accent)}
+.formula{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:16px;overflow-x:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.formula .f{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.25}
+.frac>span{padding:0 4px}
+.frac>.den{border-top:1.5px solid currentColor}
+.sqrt{display:inline-flex;align-items:stretch}
+.sqrt>.rad{border-top:1.5px solid currentColor;padding:0 3px;display:inline-flex;align-items:center}
+.ov{text-decoration:overline}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.steps li{padding-left:2px}
+.steps li::marker{color:var(--muted);font-family:var(--f-mono);font-size:13px}
+.mono{font-family:var(--f-mono);font-size:.93em}
+.meaning{font-size:14px;color:var(--muted)}
+.meaning b{color:var(--ink);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th{font-weight:600;background:var(--bg);color:var(--ink);font-size:12.5px;position:sticky;top:0}
+td{font-family:var(--f-mono);font-size:13px}
+td.txt,th.txt{text-align:left;font-family:var(--f-body);white-space:normal}
+tr.total td{font-weight:600;border-top:2px solid var(--line);background:var(--bg)}
+tr.row-med td{background:color-mix(in srgb,var(--median) 12%,transparent)}
+tr.row-mode td:first-child{box-shadow:inset 3px 0 0 var(--mode)}
+tr.row-mode td{background:color-mix(in srgb,var(--mode) 10%,transparent)}
+tr.row-med.row-mode td{background:color-mix(in srgb,var(--median) 10%,color-mix(in srgb,var(--mode) 10%,transparent))}
+td input{width:64px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:right;font-family:var(--f-mono);font-size:13px}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-flex;flex-direction:column;align-items:center;min-width:38px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-family:var(--f-mono);font-size:13px;line-height:1.2}
+.chip small{font-size:9.5px;color:var(--muted)}
+.chip.med{border-color:var(--median);background:color-mix(in srgb,var(--median) 14%,transparent)}
+.chip.mo{box-shadow:inset 0 -3px 0 var(--mode)}
+.chip.gap{border-style:dashed;color:var(--muted);font-family:var(--f-body);font-size:12px;justify-content:center}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat span{font-size:12px;color:var(--muted)}
+.stat b{font-family:var(--f-mono);font-size:18px;font-weight:500}
+.verdict{background:var(--hl);color:var(--hl-ink);border-radius:8px;padding:10px 14px;font-size:14.5px}
+.verdict b{font-weight:600}
+.note{font-size:13.5px;color:var(--muted);max-width:90ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctrl label{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctrl input[type=range]{width:min(260px,60vw);accent-color:var(--accent)}
+.ctrl input[type=number],.ctrl select{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:auto;max-width:100%}
+.ctrl input[type=number]{width:90px}
+.val{font-family:var(--f-mono);font-weight:500;min-width:3ch;display:inline-block}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.mapcard{appearance:none;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.mapcard:hover{border-color:var(--accent)}
+.mapcard .q{font-family:var(--f-display);font-size:17px;line-height:1.25}
+.mapcard .t{font-size:13px;color:var(--muted)}
+.mapcard .go{font-size:13px;color:var(--accent);font-weight:500;margin-top:auto}
+.scale{position:relative;height:38px;margin:4px 0 18px}
+.scale .track{position:absolute;left:0;right:0;top:14px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--neg),var(--grid) 50%,var(--pos))}
+.scale .pin{position:absolute;top:6px;width:4px;height:26px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.scale .lab{position:absolute;top:40px;font-family:var(--f-mono);font-size:11px;color:var(--muted);transform:translateX(-50%)}
+.quarters{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative;font-size:12.5px}
+.quarters div{padding:8px;text-align:center;border-right:1px solid var(--line);color:var(--muted)}
+.quarters div:last-child{border-right:0}
+.quarters div.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.legendline{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+@media (max-width:560px){ .wrap,.top{padding-inline:16px} .panel{padding:14px} .calc{padding:12px} .formula{font-size:15px} h2{font-size:20px} }
+@media (prefers-reduced-motion:no-preference){ .pin{transition:left .25s ease} }
+</style>
+
+<header class="top">
+  <div>
+    <div class="sub">CBSE Class 11 Applied Mathematics · Unit V</div>
+    <h1>Descriptive Statistics Lab</h1>
+  </div>
+  <div class="key" aria-label="Colour key">
+    <span><i style="background:var(--mean)"></i>Mean</span>
+    <span><i style="background:var(--median)"></i>Median</span>
+    <span><i style="background:var(--mode)"></i>Mode</span>
+  </div>
+</header>
+<nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
+<div class="wrap">
+  <section id="dsbar" class="panel dsbar" aria-label="Dataset"></section>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const sum = a => a.reduce((s, x) => s + x, 0);
+const sorted = a => [...a].sort((x, y) => x - y);
+const rd = (x, d = 0) => Number(x.toFixed(d));
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r){ let u = 0; while (u === 0) u = r(); const v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function gen(seed, n, f){ const r = rng(seed); return Array.from({length:n}, (_, i) => f(r, i)); }
+function fmt(x, d = 2){
+  if (x == null || !isFinite(x)) return '—';
+  let r = Math.round(x * 10 ** d) / 10 ** d; if (Object.is(r, -0)) r = 0;
+  return r.toLocaleString('en-IN', {maximumFractionDigits:d}).replace('-', '−');
+}
+const p = (x, d = 2) => x < 0 ? `(${fmt(x, d)})` : fmt(x, d);
+const XB = '<span class="ov">x</span>', YB = '<span class="ov">y</span>';
+const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const SQ = x => `<span class="sqrt">√<span class="rad">${x}</span></span>`;
+const f = s => `<span class="f">${s}</span>`;
+function ord(n){ if (!Number.isInteger(n)) return fmt(n) + 'th'; const v = n % 100; if (v >= 11 && v <= 13) return n + 'th'; return n + (['th','st','nd','rd'][n % 10] || 'th'); }
+function sumList(arr, d = 2, max = 12){
+  if (arr.length <= max) return arr.map((x, i) => i ? p(x, d) : fmt(x, d)).join(' + ');
+  return arr.slice(0, 5).map((x, i) => i ? p(x, d) : fmt(x, d)).join(' + ') + ' + … + ' + arr.slice(-2).map(x => p(x, d)).join(' + ') + ` <span class="note">(${arr.length} terms)</span>`;
+}
+function niceStep(x){ const e = Math.pow(10, Math.floor(Math.log10(x))); const m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
+function niceTicks(lo, hi, count = 6){
+  const span = hi - lo || 1; let step = Math.pow(10, Math.floor(Math.log10(span / count))); const err = span / count / step;
+  if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+  const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) t.push(rd(v, 10)); return t;
+}
+function median(s){ const n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
+function modes(a){
+  const m = new Map(); a.forEach(v => m.set(v, (m.get(v) || 0) + 1));
+  let max = 0; m.forEach(c => max = Math.max(max, c));
+  const list = [...m].filter(([, c]) => c === max).map(([v]) => v).sort((x, y) => x - y);
+  return {max, list, counts:m, distinct:m.size};
+}
+function pctl(s, k){
+  const n = s.length, pos = k * (n + 1) / 100;
+  if (pos <= 1) return {pos, value:s[0], clamp:'low'};
+  if (pos >= n) return {pos, value:s[n - 1], clamp:'high'};
+  const lo = Math.floor(pos), fr = pos - lo;
+  return {pos, lo, fr, a:s[lo - 1], b:s[lo], value:s[lo - 1] + fr * (s[lo] - s[lo - 1])};
+}
+function stats(v){
+  const n = v.length, s = sorted(v), Sx = sum(v), m = Sx / n, med = median(s), mo = modes(v);
+  const dev = v.map(x => x - m);
+  const m2 = sum(dev.map(d => d * d)) / n, m3 = sum(dev.map(d => d ** 3)) / n, m4 = sum(dev.map(d => d ** 4)) / n;
+  const sd = Math.sqrt(m2), q1 = pctl(s, 25).value, q3 = pctl(s, 75).value;
+  const modeOK = mo.max > 1 && mo.list.length === 1;
+  return {n, s, Sx, Sx2:sum(v.map(x => x * x)), mean:m, median:med, mo, modeOK,
+    min:s[0], max:s[n - 1], range:s[n - 1] - s[0], q1, q3, qd:(q3 - q1) / 2,
+    mdMean:sum(v.map(x => Math.abs(x - m))) / n, mdMed:sum(v.map(x => Math.abs(x - med))) / n,
+    m2, m3, m4, variance:m2, sd, cv:sd / m * 100, beta2:m2 ? m4 / (m2 * m2) : NaN,
+    skP1:modeOK && sd ? (m - mo.list[0]) / sd : NaN, skP2:sd ? 3 * (m - med) / sd : NaN,
+    skB:(q3 - q1) ? (q3 + q1 - 2 * med) / (q3 - q1) : NaN};
+}
+function modeDesc(st){ if (st.mo.max === 1) return 'none'; if (st.mo.list.length > 3) return `${st.mo.list.length} values tie`; return st.mo.list.map(x => fmt(x)).join(', '); }
+function parseNums(t){ return t.split(/[\s,;]+/).filter(Boolean).map(Number).filter(x => isFinite(x)); }
+
+/* ================= datasets ================= */
+const expand = obj => Object.entries(obj).flatMap(([v, c]) => Array(c).fill(Number(v)));
+const DS = [
+ {id:'batA', name:'Batsman A: runs in 5 innings', unit:'runs', values:[50,48,52,49,51], story:'A steady batsman. Every score sits close to 50.', teach:'Tiny spread, σ ≈ 1.4', why:'Same mean as Batsman B, but a captain picks A for a must-not-fail match. Only a measure of spread (range, σ, CV) captures that.'},
+ {id:'batB', name:'Batsman B: runs in 5 innings', unit:'runs', values:[10,95,0,100,45], story:'A hit-or-miss batsman: either a hero or a duck.', teach:'Same mean as A, huge spread', why:'The mean (50) hides the fact that B is unreliable. σ ≈ 41.6 shows a typical innings is about 42 runs away from 50.'},
+ {id:'shop', name:'Units sold in a shop over 8 days', unit:'units', values:[4,7,8,9,10,12,13,17], story:'Worked example 1 from the guide.', teach:'Mean deviation step by step', why:'Mean deviation answers: on a typical day, how far are sales from the average? Here, about 3 units.'},
+ {id:'marks7', name:'Marks of 7 students', unit:'marks', values:[42,55,61,48,55,70,37], story:'Worked example F1. n is odd and one value repeats.', teach:'Odd-n median, a clear mode', why:'With 7 values you can find the median by counting. With 700 you need the position formula (n + 1)/2.'},
+ {id:'commute', name:'Commute times of 11 employees', unit:'min', values:[12,15,18,20,22,25,28,30,33,35,40], story:'Worked example 7: quartiles and the 90th percentile.', teach:'Quartiles and P90', why:'"90% commute less than 39 minutes" is a statement about position. A company planning shuttle timings needs exactly this.'},
+ {id:'q3', name:'Practice set (Q3 in the guide)', unit:'', values:[2,4,4,4,5,5,7,9], story:'Practice question 3: variance 4, σ = 2.', teach:'Check your variance answer', why:'Use it to check both variance formulas give the same answer: Σ(x − x̄)²/n and Σx²/n − x̄².'},
+ {id:'fundX', name:'Fund X: yearly returns, 5 years', unit:'%', values:[8,16,12,7,17], story:'A mutual fund that averages 12% a year.', teach:'Lower return, steadier', why:'Compare with Fund Y in the Dispersion tab. CV tells you which fund gives more return per unit of risk.'},
+ {id:'fundY', name:'Fund Y: yearly returns, 5 years', unit:'%', values:[3,27,15,6,24], story:'A mutual fund that averages 15% a year, with big swings.', teach:'Higher return, riskier', why:'Higher mean, but a much higher CV. An investor who cannot afford a bad year should prefer Fund X.'},
+ {id:'rain', name:'Chennai monthly rainfall, Jan–Dec (approx.)', unit:'mm', values:[25,6,4,15,52,56,92,128,119,280,350,140], story:'Approximate long-term monthly averages. October and November bring the north-east monsoon.', teach:'Strong right skew', why:'Average monthly rainfall is about 106 mm, yet 8 of 12 months get less than that. Two monsoon months pull the mean up.'},
+ {id:'temps', name:'Daily maximum temperature, 30 days', unit:'°C', values:gen(7,30,r => rd(33 + gauss(r) * 1.4, 1)), story:'Afternoon temperatures over one month.', teach:'Small spread, near-symmetric', why:'Weather reports quote the mean, and here that is fair: mean and median are almost equal.'},
+ {id:'house', name:'Family size in 30 homes', unit:'persons', values:[4,3,5,4,2,6,4,3,4,5,3,4,7,2,4,3,5,4,4,6,3,4,5,2,4,3,8,4,5,3], story:'Number of people living in each home on a street.', teach:'Discrete data, mode = 4', why:'A builder designing flats for this street plans for the mode (the most common family size), not a mean of 4.1 people.'},
+ {id:'shoe', name:'Shoe sizes sold in one day (40 pairs)', unit:'UK size', values:expand({5:3,6:6,7:10,8:12,9:6,10:3}), story:'Sizes of the 40 pairs a shop sold on a Saturday.', teach:'Why shops stock the mode', why:'A mean size of 7.5 does not exist on a shelf. The mode (size 8) tells the shop what to stock most.'},
+ {id:'salary', name:'Monthly salaries in a company of 40', unit:'₹ thousand', values:gen(11,37,r => Math.round(Math.max(18, 34 + gauss(r) * 7))).concat([95,140,260]), story:'37 staff plus 3 senior managers who earn far more.', teach:'Mean pulled up; median is fairer', why:'Three big salaries lift the mean well above what most people earn. This is why government income reports quote the median.'},
+ {id:'marks60', name:'Maths marks of a class of 60', unit:'marks', values:gen(21,60,r => Math.round(Math.min(100, Math.max(8, 62 + gauss(r) * 14)))), story:'Term-end marks out of 100.', teach:'Good data to group into classes', why:'Sixty raw marks are hard to read. Grouped into 10-mark classes they become a short table and a clear histogram.'},
+ {id:'easy50', name:'Marks in an easy test (50 students)', unit:'marks', values:gen(31,50,r => Math.round(Math.min(100, Math.max(12, 97 - Math.abs(gauss(r)) * 8 - (r() < 0.14 ? 28 + r() * 40 : 0))))), story:'Most students scored high; a few scored very low.', teach:'Negative (left) skew', why:'The few low scores drag the mean below the median. The tail is on the left, so Sk is negative.'},
+ {id:'heights', name:'Heights of 120 adults', unit:'cm', values:gen(65,120,r => Math.round(166 + gauss(r) * 7.5)), story:'Heights measured at a health camp.', teach:'Nearly normal: β₂ close to 3', why:'Heights of a large group follow the normal curve: mean ≈ median ≈ mode, skewness near 0, kurtosis near 3.'},
+ {id:'phone', name:'Last digit of 100 phone numbers', unit:'digit', values:gen(51,100,r => Math.floor(r() * 10)), story:'Each digit 0–9 is about equally likely.', teach:'Flat (platykurtic), β₂ < 3', why:'There is no peak at all. β₂ comes out well below 3, the signature of a flat distribution.'},
+ {id:'delivery', name:'Food-delivery times, 200 orders', unit:'min', values:gen(61,200,r => Math.round(14 - 9 * Math.log(1 - r()) - 6 * Math.log(1 - r()))), story:'Minutes from order to doorstep.', teach:'Right skew, long tail', why:'An app that promises the mean time will be late for most customers who hit the long tail. Percentiles (P90) set honest promises.'},
+ {id:'returns', name:'Daily stock returns, 250 trading days', unit:'%', values:gen(71,250,r => rd(r() < 0.9 ? 0.06 + gauss(r) * 0.7 : gauss(r) * 2.8, 2)), story:'Daily % change in a share price over a year.', teach:'Peaked, fat tails: β₂ > 3', why:'Most days are calm and a few days crash or jump. β₂ well above 3 warns that extreme days happen more often than a normal curve predicts.'},
+ {id:'cuet', name:'Entrance test scores of 500 candidates', unit:'score', values:gen(81,500,r => Math.round(Math.min(800, Math.max(150, 500 + gauss(r) * 105)))), story:'Scores out of 800 in a national entrance test.', teach:'Percentile rank in a big group', why:'Your raw score means little on its own. Your percentile rank says what share of 500 candidates you beat.'},
+];
+DS.forEach(d => d.size = d.values.length <= 15 ? 'small' : 'large');
+
+const GP = [
+ {id:'gmarks', name:'Marks of 40 students (worked example 3)', unit:'marks', start:10, width:10, f:[2,3,8,14,8,3,2]},
+ {id:'gwages', name:'Daily wages of 35 workers (worked example F2)', unit:'₹ hundred', start:10, width:10, f:[4,12,9,6,3,1]},
+ {id:'gbills', name:'Monthly electricity bills of 60 homes', unit:'₹', start:0, width:500, f:[4,10,18,14,8,4,2]},
+];
+
+const BV = [
+ {id:'study', name:'Study hours vs test marks (5 students)', xl:'Study hours per week', yl:'Marks', pairs:[[2,50],[4,55],[6,65],[8,70],[10,85]], note:'Worked example 9: r ≈ 0.98.'},
+ {id:'q10', name:'Practice Q10 (x: 1–5)', xl:'x', yl:'y', pairs:[[1,2],[2,4],[3,5],[4,4],[5,5]], note:'Answer key says r ≈ 0.77.'},
+ {id:'bill', name:'Quantity bought vs bill, fixed price', xl:'Kg of rice', yl:'Bill (₹)', pairs:[1,2,3,4,5,6,7,8].map(x => [x, 40 * x]), note:'Price is fixed at ₹40/kg, so every point lies on one line: r = +1.'},
+ {id:'price', name:'Price vs quantity demanded', xl:'Price (₹)', yl:'Quantity demanded', pairs:[[10,120],[15,105],[20,98],[25,80],[30,72],[35,60],[40,50],[45,45]], note:'As price rises, demand falls: strong negative correlation.'},
+ {id:'adv', name:'Advertising vs sales, 12 months', xl:'Ad spend (₹ lakh)', yl:'Sales (₹ lakh)', pairs:gen(91,12,(r,i) => { const x = rd(2 + i * 0.9 + r() * 0.8, 1); return [x, rd(25 + 4.2 * x + gauss(r) * 4, 1)]; }), note:'More advertising, more sales, but not perfectly.'},
+ {id:'ice', name:'Temperature vs ice-cream sales, 30 days', xl:'Temperature (°C)', yl:'Cones sold', pairs:gen(92,30,r => { const x = rd(25 + r() * 13, 1); return [x, Math.round(-180 + 13 * x + gauss(r) * 28)]; }), note:'Strong positive correlation. Drowning cases also rise in summer, but ice cream does not cause drowning: hot weather drives both.'},
+ {id:'hw', name:'Height vs weight of 50 students', xl:'Height (cm)', yl:'Weight (kg)', pairs:gen(93,50,r => { const h = Math.round(158 + gauss(r) * 8); return [h, Math.round(0.85 * h - 85 + gauss(r) * 5.5)]; }), note:'A large set: the hand table would have 50 rows. The pattern is clear from the scatter at a glance.'},
+ {id:'shoeMarks', name:'Shoe size vs marks, 15 students', xl:'Shoe size', yl:'Marks', pairs:gen(94,15,r => [5 + Math.floor(r() * 6), 40 + Math.floor(r() * 55)]), note:'No reason for these to be linked: r should be close to 0.'},
+ {id:'curve', name:'A curved pattern: y = x²', xl:'x', yl:'y = x²', pairs:[-3,-2,-1,0,1,2,3].map(x => [x, x * x]), note:'y depends completely on x, yet r = 0. r only measures straight-line relationships.'},
+ {id:'judges', name:'Two judges rank 6 debaters', xl:'Judge A rank', yl:'Judge B rank', pairs:[[1,2],[2,1],[3,4],[4,3],[5,6],[6,5]], ranks:true, labels:['P','Q','R','S','T','U'], note:'Worked example 10: the data are already ranks, so use Spearman. R ≈ 0.83.'},
+ {id:'mathsStats', name:'Maths vs Statistics marks (with a tie)', xl:'Maths marks', yl:'Statistics marks', pairs:[[85,80],[70,75],[70,60],[60,65],[55,50],[40,45]], note:'Worked example 11: two students tie at 70 in Maths, so each gets rank 2.5. R ≈ 0.89.'},
+];
+
+/* ================= state ================= */
+const TABS = [['overview','Start here'],['averages','Mean · Median · Mode'],['grouped','Grouped data'],['dispersion','Dispersion'],['shape','Skewness & kurtosis'],['position','Percentiles & quartiles'],['correlation','Correlation'],['formulas','Formula sheet']];
+const S = {tab:'overview', ds:'shop', values:null, prev:null, showAll:{}, g:{src:'gmarks', f:GP[0].f.slice(), Ai:null, cs:null, cw:null},
+  cmpA:'batA', cmpB:'batB', oa:2, ob:10, k:90, prv:null, bv:'study', pairs:null, wx:12, wc:8, tr:{a:0, h:1, b:0, k:1}, eps:0.6, tail:1};
+const dsById = id => DS.find(d => d.id === id);
+function loadDS(id){ S.ds = id; S.values = dsById(id).values.slice(); S.prev = null; S.g.cs = null; S.g.cw = null; S.prv = null; }
+function loadBV(id){ S.bv = id; S.pairs = BV.find(b => b.id === id).pairs.map(q => q.slice()); }
+loadDS('shop'); loadBV('study');
+try { const t = localStorage.getItem('dsl-tab'); if (t && TABS.some(x => x[0] === t)) S.tab = t; } catch(e){}
+if (location.hash && TABS.some(x => x[0] === location.hash.slice(1))) S.tab = location.hash.slice(1);
+
+/* ================= charts ================= */
+function CW(){ const m = document.getElementById('main'); const w = m ? m.clientWidth : 760; return Math.max(300, Math.min(1100, w - 44)); }
+function placeLabels(items, X, W, L, R){
+  const rows = []; const out = [];
+  items.slice().sort((a, b) => a.v - b.v).forEach(m => {
+    const w = m.label.length * 6.9 + 10; let x = X(m.v); const lx = Math.min(Math.max(x, L + w / 2), W - R - w / 2);
+    let r = 0; while (rows[r] !== undefined && rows[r] > lx - w / 2) r++; rows[r] = lx + w / 2;
+    out.push({...m, x, lx, r});
+  });
+  return {out, rows:rows.length};
+}
+function distChart(vals, o = {}){
+  const W = o.w || CW(), L = 14, R = 14, B = 30;
+  const s = sorted(vals), n = s.length;
+  const mk = (o.markers || []).filter(m => isFinite(m.v));
+  let lo, hi;
+  if (o.domain){ [lo, hi] = o.domain; }
+  else {
+    lo = s[0]; hi = s[n - 1];
+    mk.forEach(m => { lo = Math.min(lo, m.v); hi = Math.max(hi, m.v); });
+    (o.bands || []).forEach(b => { lo = Math.min(lo, b.lo); hi = Math.max(hi, b.hi); });
+    if (lo === hi){ lo -= 1; hi += 1; }
+    const pd = (hi - lo) * 0.05; lo -= pd; hi += pd;
+  }
+  const X = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  const lab = placeLabels(mk, X, W, L, R);
+  const T = 10 + lab.rows * 15 + (lab.rows ? 6 : 0);
+  const H = (o.h || 200) + T;
+  let g = '';
+  (o.bands || []).forEach(b => { g += `<rect class="band ${b.cls || ''}" x="${X(b.lo)}" y="${T}" width="${Math.max(0, X(b.hi) - X(b.lo))}" height="${H - B - T}"/>`; if (b.label) g += `<text class="bandlbl" x="${X(b.lo) + 4}" y="${H - B - 6}">${b.label}</text>`; });
+  const ticks = niceTicks(lo, hi, Math.max(4, Math.round(W / 110))).filter(t => t >= lo && t <= hi);
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
+  ticks.forEach(t => g += `<line class="tick" x1="${X(t)}" x2="${X(t)}" y1="${H - B}" y2="${H - B + 5}"/><text x="${X(t)}" y="${H - B + 18}" text-anchor="middle">${fmt(t)}</text>`);
+  const useDot = o.mode === 'dot' || (o.mode !== 'hist' && n <= 60);
+  const avail = H - B - T - 4;
+  if (useDot){
+    const small = n <= 20, bins = small ? 0 : 72, binW = (hi - lo) / 72;
+    const stacks = new Map();
+    s.forEach(v => { const key = small ? v : Math.round((v - lo) / binW); if (!stacks.has(key)) stacks.set(key, []); stacks.get(key).push(v); });
+    let maxS = 0; stacks.forEach(a => maxS = Math.max(maxS, a.length));
+    const binPx = (W - L - R) / 72;
+    const r = Math.max(2, Math.min(small ? 9 : binPx * 0.48, avail / (2 * maxS) - 0.5));
+    stacks.forEach((a, key) => a.forEach((v, i) => {
+      const cx = small ? X(v) : X(lo + key * binW);
+      const cls = o.dotCls ? o.dotCls(v) : '';
+      g += `<circle class="dot ${cls}" cx="${cx}" cy="${H - B - r - 1 - i * (2 * r + 0.8)}" r="${r}"><title>${fmt(v)}</title></circle>`;
+    }));
+  } else {
+    const k = o.bins || Math.min(36, Math.ceil(Math.log2(n) + 1) * (n > 150 ? 2 : 1));
+    const bw = (s[n - 1] - s[0]) / k || 1, cnt = Array(k).fill(0);
+    s.forEach(v => cnt[Math.min(k - 1, Math.floor((v - s[0]) / bw))]++);
+    const mx = Math.max(...cnt);
+    cnt.forEach((c, i) => { const x0 = X(s[0] + i * bw), x1 = X(s[0] + (i + 1) * bw), h = c / mx * avail;
+      g += `<rect class="bar" x="${x0}" y="${H - B - h}" width="${Math.max(0, x1 - x0 - 1)}" height="${h}"><title>${fmt(s[0] + i * bw)} to ${fmt(s[0] + (i + 1) * bw)}: ${c}</title></rect>`;
+      if (k <= 16 && c) g += `<text class="cnt" x="${(x0 + x1) / 2}" y="${H - B - h - 4}" text-anchor="middle">${c}</text>`; });
+  }
+  lab.out.forEach(m => { const y = 12 + m.r * 15;
+    g += `<g class="mk ${m.cls}"><line x1="${m.x}" x2="${m.x}" y1="${y + 4}" y2="${H - B}"/><text x="${m.lx}" y="${y}" text-anchor="middle">${m.label}</text></g>`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${o.aria || 'Distribution of the data'}">${g}</svg>`;
+}
+function boxPlot(st, o = {}){
+  const W = o.w || CW(), L = 14, R = 14;
+  let lo = st.min, hi = st.max; const mk = (o.markers || []).filter(m => isFinite(m.v));
+  mk.forEach(m => { lo = Math.min(lo, m.v); hi = Math.max(hi, m.v); });
+  if (lo === hi){ lo -= 1; hi += 1; } const pd = (hi - lo) * 0.05; lo -= pd; hi += pd;
+  const X = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  const lab = placeLabels(mk, X, W, L, R); const T = 10 + lab.rows * 15 + (lab.rows ? 6 : 0);
+  const cy = T + 30, H = T + 120;
+  let g = `<line class="whisk" x1="${X(st.min)}" x2="${X(st.q1)}" y1="${cy}" y2="${cy}"/><line class="whisk" x1="${X(st.q3)}" x2="${X(st.max)}" y1="${cy}" y2="${cy}"/>`;
+  g += `<line class="whisk" x1="${X(st.min)}" x2="${X(st.min)}" y1="${cy - 10}" y2="${cy + 10}"/><line class="whisk" x1="${X(st.max)}" x2="${X(st.max)}" y1="${cy - 10}" y2="${cy + 10}"/>`;
+  g += `<rect class="box" x="${X(st.q1)}" y="${cy - 20}" width="${Math.max(1, X(st.q3) - X(st.q1))}" height="40" rx="3"/><line class="medline" x1="${X(st.median)}" x2="${X(st.median)}" y1="${cy - 20}" y2="${cy + 20}"/>`;
+  const five = [{v:st.min, label:'Min ' + fmt(st.min)}, {v:st.q1, label:'Q1 ' + fmt(st.q1)}, {v:st.median, label:'Q2 ' + fmt(st.median)}, {v:st.q3, label:'Q3 ' + fmt(st.q3)}, {v:st.max, label:'Max ' + fmt(st.max)}];
+  const fl = placeLabels(five, X, W, L, R);
+  fl.out.forEach(m => g += `<line class="gridl" x1="${m.x}" x2="${m.lx}" y1="${cy + 24}" y2="${cy + 40 + m.r * 15}"/><text x="${m.lx}" y="${cy + 52 + m.r * 15}" text-anchor="middle">${m.label}</text>`);
+  lab.out.forEach(m => { const y = 12 + m.r * 15; g += `<g class="mk ${m.cls}"><line x1="${m.x}" x2="${m.x}" y1="${y + 4}" y2="${cy + 22}"/><text x="${m.lx}" y="${y}" text-anchor="middle">${m.label}</text></g>`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H + fl.rows * 8}" width="${W}" height="${H + fl.rows * 8}" role="img" aria-label="Box plot">${g}</svg>`;
+}
+function sticksChart(vals, m, sd){
+  const W = CW(), L = 14, R = 14, s = sorted(vals), n = s.length;
+  const rowH = Math.max(9, Math.min(20, 320 / n)), T = 26, B = 30, H = T + rowH * n + B;
+  let lo = Math.min(s[0], m - sd), hi = Math.max(s[n - 1], m + sd); const pd = (hi - lo) * 0.05 || 1; lo -= pd; hi += pd;
+  const X = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  let g = `<rect class="band" x="${X(m - sd)}" y="${T - 6}" width="${X(m + sd) - X(m - sd)}" height="${rowH * n + 6}"/>`;
+  g += `<text class="bandlbl" x="${X(m + sd) + 4}" y="${T + 6}">x̄ + σ</text><text class="bandlbl" x="${X(m - sd) - 4}" y="${T + 6}" text-anchor="end">x̄ − σ</text>`;
+  s.forEach((v, i) => { const y = T + i * rowH + rowH / 2; const c = v >= m ? 'pos' : 'neg';
+    g += `<line class="stick ${c}" x1="${X(m)}" x2="${X(v)}" y1="${y}" y2="${y}"/><circle class="dot" cx="${X(v)}" cy="${y}" r="${Math.min(5, rowH / 2 - 1)}"><title>${fmt(v)}: deviation ${fmt(v - m)}</title></circle>`; });
+  g += `<g class="mk mean"><line x1="${X(m)}" x2="${X(m)}" y1="${T - 10}" y2="${H - B}"/><text x="${X(m)}" y="${T - 14}" text-anchor="middle">x̄ = ${fmt(m)}</text></g>`;
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
+  niceTicks(lo, hi, Math.max(4, Math.round(W / 110))).filter(t => t >= lo && t <= hi).forEach(t => g += `<line class="tick" x1="${X(t)}" x2="${X(t)}" y1="${H - B}" y2="${H - B + 5}"/><text x="${X(t)}" y="${H - B + 18}" text-anchor="middle">${fmt(t)}</text>`);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Deviation of each value from the mean">${g}</svg>`;
+}
+function scatterChart(pairs, o = {}){
+  const W = CW(), H = Math.round(Math.min(430, Math.max(280, W * 0.52))), L = 56, R = 16, T = 16, B = 48;
+  const xs = pairs.map(q => q[0]), ys = pairs.map(q => q[1]);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (x0 === x1){ x0 -= 1; x1 += 1; } if (y0 === y1){ y0 -= 1; y1 += 1; }
+  const px = (x1 - x0) * 0.08, py = (y1 - y0) * 0.1; x0 -= px; x1 += px; y0 -= py; y1 += py;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => H - B - (v - y0) / (y1 - y0) * (H - B - T);
+  const mx = sum(xs) / xs.length, my = sum(ys) / ys.length;
+  let g = '';
+  g += `<rect class="qpos" x="${X(mx)}" y="${T}" width="${W - R - X(mx)}" height="${Y(my) - T}"/><rect class="qpos" x="${L}" y="${Y(my)}" width="${X(mx) - L}" height="${H - B - Y(my)}"/>`;
+  g += `<rect class="qneg" x="${L}" y="${T}" width="${X(mx) - L}" height="${Y(my) - T}"/><rect class="qneg" x="${X(mx)}" y="${Y(my)}" width="${W - R - X(mx)}" height="${H - B - Y(my)}"/>`;
+  const xt = niceTicks(x0, x1, Math.max(4, Math.round(W / 120))).filter(t => t >= x0 && t <= x1), yt = niceTicks(y0, y1, 6).filter(t => t >= y0 && t <= y1);
+  xt.forEach(t => g += `<line class="gridl" x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - B}"/><text x="${X(t)}" y="${H - B + 17}" text-anchor="middle">${fmt(t)}</text>`);
+  yt.forEach(t => g += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${fmt(t)}</text>`);
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/>`;
+  g += `<line class="meanline" x1="${X(mx)}" x2="${X(mx)}" y1="${T}" y2="${H - B}"/><line class="meanline" x1="${L}" x2="${W - R}" y1="${Y(my)}" y2="${Y(my)}"/>`;
+  g += `<text x="${X(mx) + 4}" y="${T + 12}">x̄ = ${fmt(mx)}</text><text x="${W - R - 4}" y="${Y(my) - 5}" text-anchor="end">ȳ = ${fmt(my)}</text>`;
+  pairs.forEach((q, i) => { const pr = (q[0] - mx) * (q[1] - my); const c = Math.abs(pr) < 1e-9 ? 'zero' : pr > 0 ? 'pos' : 'neg';
+    g += `<circle class="pt ${c}" data-i="${i}" cx="${X(q[0])}" cy="${Y(q[1])}" r="${pairs.length > 40 ? 5 : 7}"><title>(${fmt(q[0])}, ${fmt(q[1])}) · dx·dy = ${fmt(pr)} · click to remove</title></circle>`; });
+  g += `<text class="axlbl" x="${(L + W - R) / 2}" y="${H - 10}" text-anchor="middle">${o.xl || 'x'}</text><text class="axlbl" transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${o.yl || 'y'}</text>`;
+  return {svg:`<svg id="scatter" class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Scatter diagram">${g}</svg>`, inv:(sx, sy) => [x0 + (sx - L) / (W - L - R) * (x1 - x0), y0 + (H - B - sy) / (H - B - T) * (y1 - y0)], xt, yt};
+}
+function groupedChart(G, markers){
+  const W = CW(), L = 14, R = 14, B = 30, k = G.f.length, lo = G.start, hi = G.start + k * G.w;
+  const X = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  const lab = placeLabels(markers, X, W, L, R); const T = 10 + lab.rows * 15 + 6, H = T + 200, avail = H - B - T - 16;
+  const mx = Math.max(...G.f, 1); let g = '';
+  G.f.forEach((c, i) => { const x0 = X(lo + i * G.w), x1 = X(lo + (i + 1) * G.w), h = c / mx * avail;
+    const cls = (i === G.mi ? ' medbar' : '') + (i === G.moi ? ' modebar' : '');
+    g += `<rect class="bar${cls}" x="${x0 + 0.5}" y="${H - B - h}" width="${Math.max(0, x1 - x0 - 1)}" height="${h}"/>`;
+    if (c) g += `<text class="cnt" x="${(x0 + x1) / 2}" y="${H - B - h - 4}" text-anchor="middle">${c}</text>`; });
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
+  const every = Math.ceil((k + 1) / Math.max(4, Math.floor(W / 60)));
+  for (let i = 0; i <= k; i++) if (i % every === 0 || i === k) g += `<line class="tick" x1="${X(lo + i * G.w)}" x2="${X(lo + i * G.w)}" y1="${H - B}" y2="${H - B + 5}"/><text x="${X(lo + i * G.w)}" y="${H - B + 18}" text-anchor="middle">${fmt(lo + i * G.w)}</text>`;
+  lab.out.forEach(m => { const y = 12 + m.r * 15; g += `<g class="mk ${m.cls}"><line x1="${m.x}" x2="${m.x}" y1="${y + 4}" y2="${H - B}"/><text x="${m.lx}" y="${y}" text-anchor="middle">${m.label}</text></g>`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Histogram of the frequency table">${g}</svg>`;
+}
+function ogiveChart(G){
+  const W = CW(), L = 44, R = 14, T = 14, B = 32, H = 240, k = G.f.length, lo = G.start, hi = G.start + k * G.w;
+  const X = v => L + (v - lo) / (hi - lo) * (W - L - R), Y = v => H - B - v / G.N * (H - B - T);
+  const pts = [[lo, 0], ...G.cf.map((c, i) => [lo + (i + 1) * G.w, c])];
+  let g = '';
+  niceTicks(0, G.N, 5).filter(t => t <= G.N).forEach(t => g += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${fmt(t)}</text>`);
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/>`;
+  const every = Math.ceil((k + 1) / Math.max(4, Math.floor(W / 60)));
+  for (let i = 0; i <= k; i++) if (i % every === 0 || i === k) g += `<text x="${X(lo + i * G.w)}" y="${H - B + 17}" text-anchor="middle">${fmt(lo + i * G.w)}</text>`;
+  g += `<polyline class="ogive" points="${pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' ')}"/>`;
+  pts.forEach(q => g += `<circle class="ogpt" cx="${X(q[0])}" cy="${Y(q[1])}" r="3.5"/>`);
+  g += `<line class="guide" x1="${L}" x2="${X(G.median)}" y1="${Y(G.N / 2)}" y2="${Y(G.N / 2)}"/><line class="guide" x1="${X(G.median)}" x2="${X(G.median)}" y1="${Y(G.N / 2)}" y2="${H - B}"/>`;
+  g += `<text x="${L + 6}" y="${Y(G.N / 2) - 6}" style="fill:var(--median)">N/2 = ${fmt(G.N / 2)}</text><text x="${X(G.median) + 5}" y="${H - B - 6}" style="fill:var(--median)">Median ≈ ${fmt(G.median)}</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Ogive: cumulative frequency curve">${g}</svg>`;
+}
+
+/* ================= building blocks ================= */
+function calc(title, cls, formula, steps, result, meaning){
+  return `<section class="calc ${cls}"><header><h3>${title}</h3><div class="res">${result}</div></header>
+  ${formula ? `<div class="formula">${formula}</div>` : ''}
+  ${steps && steps.length ? `<ol class="steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}
+  ${meaning ? `<p class="meaning">${meaning}</p>` : ''}</section>`;
+}
+function table(head, rows, total, key, limit = 12, rowCls){
+  const all = S.showAll[key]; const show = all || rows.length <= limit + 3 ? rows : rows.slice(0, limit);
+  const tr = (r, i) => `<tr class="${rowCls ? rowCls(i) : ''}">${r.map((c, j) => `<td class="${j === 0 && typeof c === 'string' && /[a-z]/i.test(c) ? 'txt' : ''}">${c}</td>`).join('')}</tr>`;
+  let h = `<div class="tablewrap"><table><thead><tr>${head.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${show.map(tr).join('')}`;
+  if (show.length < rows.length) h += `<tr><td class="txt" colspan="${head.length}" style="text-align:center;color:var(--muted)">… ${rows.length - show.length} more rows …</td></tr>`;
+  if (total) h += `<tr class="total">${total.map(c => `<td>${c}</td>`).join('')}</tr>`;
+  h += `</tbody></table></div>`;
+  if (rows.length > limit + 3) h += `<div><button class="btn small" data-act="toggle" data-key="${key}">${all ? 'Show fewer rows' : `Show all ${rows.length} rows`}</button></div>`;
+  return h;
+}
+const unitOf = () => dsById(S.ds).unit;
+const U = x => { const u = unitOf(); return u ? `${x} ${u}` : x; };
+
+/* ================= dataset bar ================= */
+function renderDsBar(){
+  const bar = $('#dsbar');
+  const show = ['averages','grouped','dispersion','shape','position'].includes(S.tab);
+  bar.hidden = !show; if (!show) return;
+  const d = dsById(S.ds), n = S.values.length;
+  const edited = S.values.length !== d.values.length || S.values.some((v, i) => v !== d.values[i]);
+  const opt = sz => DS.filter(x => x.size === sz).map(x => `<option value="${x.id}" ${x.id === S.ds ? 'selected' : ''}>${x.name} (n = ${x.values.length})</option>`).join('');
+  bar.innerHTML = `
+  <div class="row"><label class="lbl" for="dsSel">Dataset</label>
+    <select id="dsSel"><optgroup label="Small: easy to check by hand">${opt('small')}</optgroup><optgroup label="Large: shows why formulas matter">${opt('large')}</optgroup></select>
+    <span class="badge ${n > 15 ? 'big' : ''}">${n > 15 ? 'Large' : 'Small'} · n = ${n}</span>
+    ${d.unit ? `<span class="badge ghost">unit: ${d.unit}</span>` : ''}
+    ${edited ? '<span class="badge warn">edited</span>' : ''}</div>
+  <p>${d.story} <span class="note">Teaches: ${d.teach}.</span></p>
+  <p class="why"><b>Why it matters.</b> ${d.why}</p>
+  <div class="actions">
+    <span class="lbl">Experiment</span>
+    <button class="btn" data-act="outlier">Add an extreme value</button>
+    <button class="btn" data-act="dropmax">Remove the largest</button>
+    <button class="btn" data-act="reset">Reset to original</button>
+  </div>
+  <details ${S.editOpen ? 'open' : ''} id="dsDet"><summary>Edit or paste your own values</summary>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+      <textarea id="dsText" aria-label="Values separated by commas or spaces">${S.values.join(', ')}</textarea>
+      <div class="actions"><button class="btn primary" data-act="apply">Apply values</button><span class="err" id="dsErr"></span></div>
+    </div></details>`;
+}
+$('#dsbar').addEventListener('change', e => { if (e.target.id === 'dsSel'){ loadDS(e.target.value); render(); } });
+$('#dsbar').addEventListener('toggle', e => { if (e.target.id === 'dsDet') S.editOpen = e.target.open; }, true);
+$('#dsbar').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const before = stats(S.values);
+  if (b.dataset.act === 'outlier'){ const st = before; S.values.push(rd(st.max + 2 * (st.range || Math.abs(st.max) || 10), 2)); }
+  else if (b.dataset.act === 'dropmax'){ if (S.values.length <= 2) return; const i = S.values.indexOf(Math.max(...S.values)); S.values.splice(i, 1); }
+  else if (b.dataset.act === 'reset'){ loadDS(S.ds); render(); return; }
+  else if (b.dataset.act === 'apply'){ const v = parseNums($('#dsText').value); if (v.length < 2){ $('#dsErr').textContent = 'Enter at least two numbers, separated by commas or spaces.'; return; } S.values = v; }
+  S.prev = before; S.g.cs = null; S.g.cw = null; S.prv = null; render();
+});
+
+/* ================= tabs ================= */
+const VIEWS = {};
+
+VIEWS.overview = () => {
+  const A = dsById('batA').values, B = dsById('batB').values, a = stats(A), b = stats(B);
+  const row = (lbl, x, y, u = ' runs') => `<tr><td class="txt">${lbl}</td><td>${x}${u}</td><td>${y}${u}</td></tr>`;
+  const cards = [
+    ['averages','Foundation','Where is the centre?','Mean, median and mode: every other measure is built on them.'],
+    ['grouped','Foundation','What if there are hundreds of values?','Frequency tables, mid-values, cumulative frequency, interpolation.'],
+    ['dispersion','Question 1','How scattered are the values?','Range, quartile and mean deviation, variance, σ, CV.'],
+    ['shape','Question 2','Is the data lopsided or peaked?','Karl Pearson and Bowley skewness, kurtosis β₂.'],
+    ['position','Question 3','Where does one value stand?','Percentiles, quartiles, percentile rank, quartile rank.'],
+    ['correlation','Question 4','Do two variables move together?','Scatter diagram, Karl Pearson r, Spearman R with ties.'],
+  ];
+  const gal = DS.map(d => `<tr><td class="txt">${d.name}</td><td>${d.values.length}</td><td class="txt">${d.teach}</td><td><button class="btn small" data-act="open" data-id="${d.id}">Open</button></td></tr>`).join('');
+  return `
+  <section class="panel">
+    <div class="eyebrow">Why averages alone are not enough</div>
+    <h2>Two batsmen, both averaging 50 runs</h2>
+    <p class="lede">A captain needs a batsman who will not fail. The averages are identical, so the average cannot help. The pictures can.</p>
+    <div class="grid2">
+      <div><h3>Batsman A: 50, 48, 52, 49, 51</h3>${distChart(A, {domain:[-5, 105], h:90, markers:[{v:a.mean, label:'Mean 50', cls:'mean'}]})}</div>
+      <div><h3>Batsman B: 10, 95, 0, 100, 45</h3>${distChart(B, {domain:[-5, 105], h:90, markers:[{v:b.mean, label:'Mean 50', cls:'mean'}]})}</div>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th class="txt">Measure</th><th>Batsman A</th><th>Batsman B</th></tr></thead><tbody>
+      ${row('Mean', fmt(a.mean), fmt(b.mean))}${row('Range (L − S)', fmt(a.range), fmt(b.range))}${row('Standard deviation σ', fmt(a.sd), fmt(b.sd))}${row('Coefficient of variation', fmt(a.cv), fmt(b.cv), '%')}
+    </tbody></table></div>
+    <p class="verdict"><b>Same centre, very different spread.</b> A almost always scores near 50; B is a hero or a duck. Dispersion is the number that captures this difference.</p>
+  </section>
+  <section class="panel">
+    <h2>Every question in this unit is one of four kinds</h2>
+    <p class="lede">Start with the two foundation topics, then work through the four questions. Each tab works on live data: pick a dataset, change values, and watch every formula recompute with the numbers substituted in.</p>
+    <div class="map">${cards.map(c => `<button class="mapcard" data-act="go" data-tab="${c[0]}"><span class="eyebrow">${c[1]}</span><span class="q">${c[2]}</span><span class="t">${c[3]}</span><span class="go">Open →</span></button>`).join('')}</div>
+  </section>
+  <section class="panel">
+    <h2>The 20 sample datasets</h2>
+    <p class="lede">Small sets (n ≤ 15) come straight from the guide's worked examples, so you can check every step on paper. Large sets (30 to 500 values) show why the formulas exist: nobody can eyeball 500 numbers, but a mean, a σ and a percentile summarise them in three lines.</p>
+    <div class="tablewrap"><table><thead><tr><th class="txt">Dataset</th><th>n</th><th class="txt">What it teaches</th><th></th></tr></thead><tbody>${gal}</tbody></table></div>
+  </section>`;
+};
+
+VIEWS.averages = () => {
+  const v = S.values, st = stats(v), n = st.n, s = st.s;
+  const modeMk = st.mo.max > 1 && st.mo.list.length <= 3 ? st.mo.list.map(m => ({v:m, label:'Mode ' + fmt(m), cls:'mode'})) : [];
+  const chart = distChart(v, {markers:[{v:st.mean, label:'Mean ' + fmt(st.mean), cls:'mean'}, {v:st.median, label:'Median ' + fmt(st.median), cls:'median'}, ...modeMk],
+    dotCls:x => st.mo.max > 1 && st.mo.list.length <= 3 && st.mo.list.includes(x) ? 'hl' : ''});
+  // moved
+  let moved = '';
+  if (S.prev){ const pr = S.prev, dm = st.mean - pr.mean, dmed = st.median - pr.median;
+    const ratio = Math.abs(dmed) > 1e-9 ? Math.abs(dm / dmed) : Infinity;
+    moved = `<section class="panel"><div class="eyebrow">What your change did</div>
+      <div class="stats-row">
+        <div class="stat"><span>Mean</span><b style="color:var(--mean)">${fmt(pr.mean)} → ${fmt(st.mean)}</b><span>${dm >= 0 ? '+' : ''}${fmt(dm)}</span></div>
+        <div class="stat"><span>Median</span><b style="color:var(--median)">${fmt(pr.median)} → ${fmt(st.median)}</b><span>${dmed >= 0 ? '+' : ''}${fmt(dmed)}</span></div>
+        <div class="stat"><span>Mode</span><b style="color:var(--mode)">${modeDesc(pr)} → ${modeDesc(st)}</b><span>&nbsp;</span></div>
+      </div>
+      <p class="verdict">${Math.abs(dm) > Math.abs(dmed) * 1.5 ? `<b>The mean moved ${ratio === Infinity ? 'while the median stayed put' : fmt(ratio, 1) + ' times as far as the median'}.</b> The mean uses the size of every value, so one extreme value drags it. The median only cares about the middle position, so it barely shifts. This is why the median is preferred for incomes and house prices.` : `<b>Mean and median moved by similar amounts.</b> Try “Add an extreme value” to see them separate.`}</p></section>`; }
+  // mean
+  const meanB = calc('Mean (arithmetic average)', 'mean', f(`${XB} = ${F('Σx', 'n')}`),
+    [`Add all ${n} values: Σx = ${sumList(v)} = <b>${fmt(st.Sx)}</b>`, `Count the values: n = <b>${n}</b>`, `Divide: ${XB} = ${F(fmt(st.Sx), n)} = <b>${fmt(st.mean)}</b>`],
+    fmt(st.mean), `<b>Meaning:</b> if the total of ${fmt(st.Sx)} were shared equally among ${n} items, each would get ${U(fmt(st.mean))}. Uses every value, so extreme values pull it.`);
+  // median
+  let medSteps = [`Arrange the values in ascending order (see the sorted strip below).`];
+  if (n % 2){ const k = (n + 1) / 2; medSteps.push(`n = ${n} is odd, so the median is the ${F('n + 1', 2)} = ${F(n + 1, 2)} = <b>${ord(k)}</b> item.`, `The ${ord(k)} item is <b>${fmt(s[k - 1])}</b>.`); }
+  else { const k = n / 2; medSteps.push(`n = ${n} is even, so the median is the average of the ${F('n', 2)} = <b>${ord(k)}</b> and ${F('n', 2)} + 1 = <b>${ord(k + 1)}</b> items.`, `M = ${F(`${fmt(s[k - 1])} + ${fmt(s[k])}`, 2)} = <b>${fmt(st.median)}</b>`); }
+  const medB = calc('Median (middle value)', 'median', f(n % 2 ? `M = value of the (${F('n + 1', 2)})<sup>th</sup> item` : `M = average of the (${F('n', 2)})<sup>th</sup> and (${F('n', 2)} + 1)<sup>th</sup> items`), medSteps, fmt(st.median),
+    `<b>Meaning:</b> half the values are at or below ${fmt(st.median)}, half at or above. Extreme values do not move it.`);
+  // mode
+  const top = [...st.mo.counts].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 6);
+  const freqTbl = `<div class="tablewrap"><table><thead><tr><th>Value</th><th>Frequency</th><th class="txt" style="width:45%"></th></tr></thead><tbody>${top.map(([val, c]) => `<tr><td>${fmt(val)}</td><td>${c}</td><td class="txt"><span style="display:inline-block;height:8px;border-radius:4px;background:var(--mode);opacity:${c === st.mo.max ? 1 : .35};width:${c / st.mo.max * 100}%"></span></td></tr>`).join('')}</tbody></table></div>`;
+  let moRes, moMean;
+  if (st.mo.max === 1){ moRes = 'none'; moMean = `<b>No value repeats</b>, so there is no mode. With data like this, group the values into classes and use the grouped mode formula (Grouped data tab).`; }
+  else if (st.mo.list.length > 3){ moRes = `${st.mo.list.length} tie`; moMean = `${st.mo.list.length} values each appear ${st.mo.max} times. When so many values tie, the raw mode is not useful; the grouped mode gives a better estimate.`; }
+  else if (st.mo.list.length > 1){ moRes = st.mo.list.map(x => fmt(x)).join(' & '); moMean = `<b>Bimodal${st.mo.list.length === 3 ? ' (here trimodal)' : ''}:</b> these values each appear ${st.mo.max} times. A mode may not be unique.`; }
+  else { moRes = fmt(st.mo.list[0]); moMean = `<b>Meaning:</b> ${fmt(st.mo.list[0])} is the most typical single value. It appears ${st.mo.max} times out of ${n}.`; }
+  const many = st.mo.distinct > n * 0.6 && n > 20 ? `<p class="note">With ${st.mo.distinct} different values among ${n}, repeats happen almost by chance. That is why large continuous data is grouped before finding the mode.</p>` : '';
+  const moB = calc('Mode (most frequent value)', 'mode', f('Mo = the value with the highest frequency'), [`Count how often each value appears (top ${top.length} shown).`, `Highest frequency = <b>${st.mo.max}</b>.`], moRes, moMean) .replace('</ol>', '</ol>' + freqTbl + many);
+  // sorted strip
+  const medPos = n % 2 ? [(n + 1) / 2] : [n / 2, n / 2 + 1];
+  const chip = i => `<span class="chip ${medPos.includes(i + 1) ? 'med' : ''} ${st.mo.max > 1 && st.mo.list.length <= 3 && st.mo.list.includes(s[i]) ? 'mo' : ''}"><small>${i + 1}</small>${fmt(s[i])}</span>`;
+  let strip = '';
+  if (n <= 48) strip = s.map((_, i) => chip(i)).join('');
+  else { const mid = Math.floor(n / 2); const idx = new Set([...Array(8).keys(), ...[mid - 3, mid - 2, mid - 1, mid, mid + 1, mid + 2], ...Array.from({length:8}, (_, i) => n - 8 + i)]);
+    let last = -1; [...idx].sort((a, b) => a - b).forEach(i => { if (i - last > 1) strip += `<span class="chip gap">… ${i - last - 1} values …</span>`; strip += chip(i); last = i; }); }
+  // which average
+  const gap = st.sd ? (st.mean - st.median) / st.sd : 0;
+  const which = Math.abs(gap) < 0.1 ? `<b>Mean ≈ median.</b> The data is roughly symmetric, so the mean is a fair summary and it uses every value.`
+    : `<b>Mean ${gap > 0 ? 'is above' : 'is below'} the median by ${fmt(Math.abs(st.mean - st.median))}.</b> A ${gap > 0 ? 'long right tail (a few large values)' : 'long left tail (a few small values)'} pulls the mean. The median is the fairer “typical” value here. You will measure this lopsidedness in the Skewness tab.`;
+  return `
+  <section class="panel"><div class="eyebrow">Foundation</div><h2>Where is the centre of the data?</h2>
+    <p class="lede">Each dot is one value. Watch where the three averages land, then use the Experiment buttons above to add an extreme value and see which average moves.</p>
+    ${chart}<p class="verdict">${which}</p></section>
+  ${moved}
+  <div class="grid3">${meanB}${medB}${moB}</div>
+  <section class="panel"><h3>Sorted strip: positions 1 to ${n}</h3>
+    <p class="note">Small grey numbers are positions. The median position${medPos.length > 1 ? 's are' : ' is'} shaded green${st.mo.max > 1 && st.mo.list.length <= 3 ? ', and the mode has a violet underline' : ''}.${n > 48 ? ` With ${n} values the full strip is too long to read. That is the practical reason the position formula exists.` : ''}</p>
+    <div class="chips">${strip}</div></section>
+  <section class="panel"><h3>Which average should you use?</h3>
+    <div class="tablewrap"><table><thead><tr><th class="txt">Average</th><th class="txt">Strength</th><th class="txt">Weakness</th><th class="txt">Typical use</th></tr></thead><tbody>
+    <tr><td class="txt" style="color:var(--mean)">Mean</td><td class="txt">Uses every value; basis of σ and r</td><td class="txt">Pulled by extreme values</td><td class="txt">A batsman's average</td></tr>
+    <tr><td class="txt" style="color:var(--median)">Median</td><td class="txt">Not affected by extremes</td><td class="txt">Ignores the size of other values</td><td class="txt">Typical salary in a company</td></tr>
+    <tr><td class="txt" style="color:var(--mode)">Mode</td><td class="txt">Shows the most typical case</td><td class="txt">May not exist or may not be unique</td><td class="txt">Shoe size a shop should stock most</td></tr>
+    </tbody></table></div></section>`;
+};
+
+function groupData(values, start, w){
+  const mx = Math.max(...values); let k = Math.max(1, Math.ceil((mx - start) / w + 1e-9)); if (start + k * w <= mx) k++;
+  k = Math.min(k, 40); const fr = Array(k).fill(0);
+  values.forEach(v => { const i = Math.min(k - 1, Math.max(0, Math.floor((v - start) / w))); fr[i]++; });
+  return fr;
+}
+function autoGroup(values){
+  const s = sorted(values), n = s.length, k = Math.ceil(Math.log2(n) + 1);
+  const w = niceStep((s[n - 1] - s[0]) / k || 1), start = Math.floor(s[0] / w) * w;
+  return {start, w};
+}
+function groupedCalc(start, w, fr, Ai){
+  const k = fr.length, mids = fr.map((_, i) => start + i * w + w / 2), N = sum(fr);
+  const fx = fr.map((c, i) => c * mids[i]); const cf = []; fr.reduce((a, c, i) => (cf[i] = a + c), 0);
+  const mean = sum(fx) / N;
+  if (Ai == null || Ai >= k) Ai = Math.floor((k - 1) / 2);
+  const A = mids[Ai], d = mids.map(x => (x - A) / w), fd = fr.map((c, i) => c * d[i]), fd2 = fr.map((c, i) => c * d[i] * d[i]);
+  const Sfd = sum(fd), Sfd2 = sum(fd2);
+  const qf = target => { const i = cf.findIndex(c => c >= target); const L = start + i * w, cfb = i > 0 ? cf[i - 1] : 0; return {i, L, cfb, f:fr[i], value:L + (target - cfb) / fr[i] * w}; };
+  const med = qf(N / 2), Q1 = qf(N / 4), Q3 = qf(3 * N / 4);
+  let moi = 0; fr.forEach((c, i) => { if (c > fr[moi]) moi = i; });
+  const f1 = fr[moi], f0 = moi > 0 ? fr[moi - 1] : 0, f2 = moi < k - 1 ? fr[moi + 1] : 0, den = 2 * f1 - f0 - f2;
+  const Lmo = start + moi * w, mode = den ? Lmo + (f1 - f0) / den * w : Lmo + w / 2;
+  const absd = mids.map(x => Math.abs(x - mean)), fabs = fr.map((c, i) => c * absd[i]);
+  const sd = w * Math.sqrt(Math.max(0, Sfd2 / N - (Sfd / N) ** 2));
+  const absM = mids.map(x => Math.abs(x - med.value)), fabsM = fr.map((c, i) => c * absM[i]);
+  return {start, w, f:fr, k, mids, N, fx, cf, mean, Ai, A, d, fd, fd2, Sfd, Sfd2, med, Q1, Q3, median:med.value, mi:med.i, moi, f1, f0, f2, den, Lmo, mode, absd, fabs, md:sum(fabs) / N, absM, fabsM, mdM:sum(fabsM) / N, sd};
+}
+
+VIEWS.grouped = () => {
+  const g = S.g; let start, w, fr, unit, title, exact = null;
+  if (g.src === 'current'){
+    const ag = autoGroup(S.values); if (g.cw == null){ g.cw = ag.w; g.cs = ag.start; }
+    start = g.cs; w = g.cw; fr = groupData(S.values, start, w); unit = unitOf(); title = dsById(S.ds).name; exact = stats(S.values);
+  } else { const P = GP.find(x => x.id === g.src); start = P.start; w = P.width; if (!g.f || g.f.length !== P.f.length) g.f = P.f.slice(); fr = g.f; unit = P.unit; title = P.name; }
+  const N0 = sum(fr);
+  const srcSel = `<div class="ctrl"><label for="gSrc"><span class="lbl">Frequency table</span>
+    <select id="gSrc">${GP.map(x => `<option value="${x.id}" ${g.src === x.id ? 'selected' : ''}>${x.name}</option>`).join('')}<option value="current" ${g.src === 'current' ? 'selected' : ''}>Group the dataset chosen above (${dsById(S.ds).name})</option></select></label>
+    ${g.src === 'current' ? `<label for="gStart">Start <input type="number" id="gStart" value="${start}" step="any"></label><label for="gW">Class width h <input type="number" id="gW" value="${w}" step="any" min="0"></label>` : `<button class="btn small" data-act="gReset">Reset frequencies</button>`}</div>`;
+  if (!N0) return `<section class="panel">${srcSel}<p class="err">All frequencies are zero. Enter at least one frequency.</p></section>`;
+  const G = groupedCalc(start, w, fr, g.Ai);
+  const cls = i => `${fmt(start + i * w)}–${fmt(start + (i + 1) * w)}`;
+  const editable = g.src !== 'current';
+  const rows = fr.map((c, i) => [cls(i), editable ? `<input type="number" min="0" step="1" id="gf-${i}" value="${c}" aria-label="Frequency of class ${cls(i)}">` : c, fmt(G.mids[i]), fmt(G.fx[i]), G.cf[i], fmt(G.d[i]), fmt(G.fd[i]), fmt(G.fd2[i]), fmt(G.absd[i]), fmt(G.fabs[i]), fmt(G.absM[i]), fmt(G.fabsM[i])]);
+  const tbl = table(['Class', 'f', 'Mid-value x', 'fx', 'cf', `d = (x − ${fmt(G.A)})/${fmt(w)}`, 'fd', 'fd²', `|x − ${XB}|`, `f|x − ${XB}|`, '|x − M|', 'f|x − M|'], rows,
+    ['Total', `N = ${G.N}`, '', `Σfx = ${fmt(G.fx.reduce((a, b) => a + b, 0))}`, '', '', `Σfd = ${fmt(G.Sfd)}`, `Σfd² = ${fmt(G.Sfd2)}`, '', `Σf|x − ${XB}| = ${fmt(sum(G.fabs))}`, '', `Σf|x − M| = ${fmt(sum(G.fabsM))}`], 'gtbl', 40,
+    i => (i === G.mi ? 'row-med ' : '') + (i === G.moi ? 'row-mode' : ''));
+  const Asel = `<label for="gA">Assumed mean A <select id="gA">${G.mids.map((m, i) => `<option value="${i}" ${i === G.Ai ? 'selected' : ''}>${fmt(m)}</option>`).join('')}</select></label>`;
+  const u = x => unit ? `${x} ${unit}` : x;
+  const meanD = calc('Mean, direct method', 'mean', f(`${XB} = ${F('Σfx', 'N')}`),
+    [`Multiply each mid-value by its frequency (column fx). Mid-value = (lower + upper)/2.`, `Σfx = <b>${fmt(sum(G.fx))}</b>, N = Σf = <b>${G.N}</b>`, `${XB} = ${F(fmt(sum(G.fx)), G.N)} = <b>${fmt(G.mean)}</b>`], fmt(G.mean), '');
+  const meanS = calc('Mean, step-deviation method', 'mean', f(`${XB} = A + h × ${F('Σfd', 'N')}`) + f(`d = ${F('x − A', 'h')}`),
+    [`Choose A = <b>${fmt(G.A)}</b> (change it below the table) and h = <b>${fmt(w)}</b>. The d column becomes small whole numbers.`, `Σfd = <b>${fmt(G.Sfd)}</b>`, `${XB} = ${fmt(G.A)} + ${fmt(w)} × ${F(p(G.Sfd), G.N)} = <b>${fmt(G.A + w * G.Sfd / G.N)}</b>`],
+    fmt(G.A + w * G.Sfd / G.N), `Same answer as the direct method, whichever A you pick. Small d values make hand arithmetic far easier with large numbers.`);
+  const M = G.med;
+  const medB = calc('Median, by interpolation', 'median', f(`M = L + ${F(`${F('N', 2)} − cf`, 'f')} × h`),
+    [`${F('N', 2)} = ${F(G.N, 2)} = <b>${fmt(G.N / 2)}</b>`, `The first cumulative frequency to reach ${fmt(G.N / 2)} is <b>${G.cf[M.i]}</b>, so the median class is <b>${cls(M.i)}</b> (green row).`, `L = ${fmt(M.L)}, cf of the class before = ${M.cfb}, f = ${M.f}, h = ${fmt(w)}`, `M = ${fmt(M.L)} + ${F(`${fmt(G.N / 2)} − ${M.cfb}`, M.f)} × ${fmt(w)} = <b>${fmt(G.median)}</b>`],
+    fmt(G.median), `Interpolation assumes the ${M.f} values in the median class are spread evenly across it.`);
+  const moB = calc('Mode, by formula', 'mode', f(`Mo = L + ${F('f₁ − f₀', '2f₁ − f₀ − f₂')} × h`),
+    [`Highest frequency = <b>${G.f1}</b>, so the modal class is <b>${cls(G.moi)}</b> (violet edge). Not chosen from cf.`, `L = ${fmt(G.Lmo)}, f₁ = ${G.f1}, f₀ = ${G.f0} (class before), f₂ = ${G.f2} (class after)`,
+     G.den ? `Mo = ${fmt(G.Lmo)} + ${F(`${G.f1} − ${G.f0}`, `${2 * G.f1} − ${G.f0} − ${G.f2}`)} × ${fmt(w)} = ${fmt(G.Lmo)} + ${F(G.f1 - G.f0, G.den)} × ${fmt(w)} = <b>${fmt(G.mode)}</b>` : `The denominator 2f₁ − f₀ − f₂ is 0, so the formula breaks down. Take the class mid-point: <b>${fmt(G.mode)}</b>.`],
+    fmt(G.mode), `The mode leans towards whichever neighbouring class is bigger.`);
+  const qB = calc('Quartiles, same method as the median', 'acc', f(`Q₁ = L + ${F(`${F('N', 4)} − cf`, 'f')} × h`) + f(`Q₃ = L + ${F(`${F('3N', 4)} − cf`, 'f')} × h`),
+    [`Q₁: ${F('N', 4)} = <b>${fmt(G.N / 4)}</b> → class ${cls(G.Q1.i)}: ${fmt(G.Q1.L)} + ${F(`${fmt(G.N / 4)} − ${G.Q1.cfb}`, G.Q1.f)} × ${fmt(w)} = <b>${fmt(G.Q1.value)}</b>`,
+     `Q₃: ${F('3N', 4)} = <b>${fmt(3 * G.N / 4)}</b> → class ${cls(G.Q3.i)}: ${fmt(G.Q3.L)} + ${F(`${fmt(3 * G.N / 4)} − ${G.Q3.cfb}`, G.Q3.f)} × ${fmt(w)} = <b>${fmt(G.Q3.value)}</b>`,
+     `Quartile deviation = ${F('Q₃ − Q₁', 2)} = <b>${fmt((G.Q3.value - G.Q1.value) / 2)}</b>`], `${fmt(G.Q1.value)} · ${fmt(G.Q3.value)}`, '');
+  const sdB = calc('Standard deviation, step-deviation', 'acc', f(`σ = h × ${SQ(`${F('Σfd²', 'N')} − (${F('Σfd', 'N')})²`)}`),
+    [`From the table: Σfd² = <b>${fmt(G.Sfd2)}</b>, Σfd = <b>${fmt(G.Sfd)}</b>, N = ${G.N}`, `${F(fmt(G.Sfd2), G.N)} − (${F(p(G.Sfd), G.N)})² = ${fmt(G.Sfd2 / G.N, 4)} − ${fmt((G.Sfd / G.N) ** 2, 4)} = ${fmt(G.Sfd2 / G.N - (G.Sfd / G.N) ** 2, 4)}`,
+     `σ = ${fmt(w)} × ${SQ(fmt(G.Sfd2 / G.N - (G.Sfd / G.N) ** 2, 4))} = <b>${fmt(G.sd)}</b>`], u(fmt(G.sd)), `Do not forget to multiply by h at the end. That is one of the most common lost marks.`);
+  const mdB = calc('Mean deviation about the mean', 'mean', f(`MD(${XB}) = ${F(`Σf|x − ${XB}|`, 'N')}`) + f(`Coefficient = ${F(`MD(${XB})`, XB)}`),
+    [`Centre = mean ${XB} = <b>${fmt(G.mean)}</b> (from Σfx/N).`, `Find each |x − ${fmt(G.mean)}| using the mid-values and weight it by f (column f|x − ${XB}|).`, `Σf|x − ${XB}| = <b>${fmt(sum(G.fabs))}</b>`, `MD(${XB}) = ${F(fmt(sum(G.fabs)), G.N)} = <b>${fmt(G.md)}</b>`, `Coefficient of MD = ${F(fmt(G.md), fmt(G.mean))} = <b>${G.mean ? fmt(G.md / G.mean, 3) : '—'}</b>`],
+    u(fmt(G.md)), `<b>Meaning:</b> on average, a value is about ${u(fmt(G.md))} away from the mean.`);
+  const mdMB = calc('Mean deviation about the median', 'median', f(`MD(M) = ${F('Σf|x − M|', 'N')}`) + f(`Coefficient = ${F('MD(M)', 'M')}`),
+    [`Centre = median M = <b>${fmt(G.median)}</b> (from the interpolation formula above).`, `Find each |x − ${fmt(G.median)}| using the mid-values and weight it by f (column f|x − M|).`, `Σf|x − M| = <b>${fmt(sum(G.fabsM))}</b>`, `MD(M) = ${F(fmt(sum(G.fabsM)), G.N)} = <b>${fmt(G.mdM)}</b>`, `Coefficient of MD = ${F(fmt(G.mdM), fmt(G.median))} = <b>${G.median ? fmt(G.mdM / G.median, 3) : '—'}</b>`],
+    u(fmt(G.mdM)), `<b>Meaning:</b> on average, a value is about ${u(fmt(G.mdM))} away from the median.`);
+  const mdDiff = G.md - G.mdM;
+  const mdCmp = `<p class="verdict">${Math.abs(G.mean - G.median) < 1e-9 ? `<b>Mean = median = ${fmt(G.mean)} here, so both mean deviations are equal (${fmt(G.md)}).</b> Pick a skewed table such as the daily wages to see them separate.` : `<b>MD about the median = ${fmt(G.mdM)}; MD about the mean = ${fmt(G.md)}.</b> ${mdDiff >= -1e-9 ? 'The median gives the smaller (or equal) value, as the rule says: mean deviation is least when taken about the median.' : 'Here the mean version is very slightly smaller. That can happen with grouped data, because every value is placed at its class mid-point and the interpolated median is only an estimate. With raw data the rule always holds.'} The gap between the two (${fmt(Math.abs(mdDiff))}) comes from the gap between mean and median (${fmt(Math.abs(G.mean - G.median))}), which is a sign of skewness.`}</p>`;
+  const ord3 = G.mean > G.median + 1e-6 && G.median > G.mode + 1e-6 ? 'Mean > Median > Mode: <b>positively skewed</b>. A long right tail stretches the mean upwards.'
+    : G.mean < G.median - 1e-6 && G.median < G.mode - 1e-6 ? 'Mean < Median < Mode: <b>negatively skewed</b>. A long left tail drags the mean down.'
+    : Math.abs(G.mean - G.median) < 0.01 * (w) && Math.abs(G.median - G.mode) < 0.01 * w ? 'Mean = Median = Mode: <b>symmetric</b>.' : 'The three averages are close but not in a strict order: roughly symmetric, mild skew at most.';
+  let whyGroup = '';
+  if (exact){ whyGroup = `<section class="panel"><h3>Why group? What you gain and what you lose</h3>
+    <p>${exact.n} raw values became a table of ${G.k} rows. The table is easier to read and to calculate with, but each class is treated as if all its values sat at the mid-point, so answers are estimates.</p>
+    <div class="tablewrap"><table><thead><tr><th class="txt">Measure</th><th>From raw data (exact)</th><th>From the grouped table</th><th>Difference</th></tr></thead><tbody>
+    <tr><td class="txt">Mean</td><td>${fmt(exact.mean)}</td><td>${fmt(G.mean)}</td><td>${fmt(G.mean - exact.mean)}</td></tr>
+    <tr><td class="txt">Median</td><td>${fmt(exact.median)}</td><td>${fmt(G.median)}</td><td>${fmt(G.median - exact.median)}</td></tr>
+    <tr><td class="txt">Standard deviation</td><td>${fmt(exact.sd)}</td><td>${fmt(G.sd)}</td><td>${fmt(G.sd - exact.sd)}</td></tr>
+    </tbody></table></div><p class="note">Try a smaller class width: the estimates get closer to the exact values, but the table gets longer. Try a very wide class: the table is short but the estimates drift.</p></section>`; }
+  return `
+  <section class="panel"><div class="eyebrow">Foundation</div><h2>Grouped (frequency) data</h2>
+    <p class="lede">When there are many values, list them as classes with frequencies. For the mean, use each class's mid-value. For the median and quartiles, find the right class with cumulative frequency and interpolate inside it. For the mode, find the class with the highest frequency.</p>
+    ${srcSel}<p class="note">${editable ? 'Edit any frequency in the f column and press Enter: every column, chart and formula updates.' : 'Change the start or the class width to regroup the data.'}</p></section>
+  <section class="panel"><h3>${title}</h3>${groupedChart(G, [{v:G.mean, label:'Mean ' + fmt(G.mean), cls:'mean'}, {v:G.median, label:'Median ' + fmt(G.median), cls:'median'}, {v:G.mode, label:'Mode ' + fmt(G.mode), cls:'mode'}])}
+    <div class="legendline"><span><span class="sw" style="background:var(--mode);opacity:.5"></span>Modal class (highest f)</span><span><span class="sw" style="border:2px solid var(--median)"></span>Median class (from cf)</span></div>
+    <p class="verdict">${ord3}</p></section>
+  <section class="panel"><h3>Working table</h3>${tbl}<div class="ctrl">${Asel}</div></section>
+  <div class="grid2">${meanD}${meanS}</div>
+  <div class="grid2">${medB}${moB}</div>
+  <section class="panel"><h3>Reading the median off an ogive</h3><p class="note">The ogive plots cumulative frequency at each upper class boundary. Go across from N/2 to the curve, then down: you land on the median. This is the picture behind the interpolation formula.</p>${ogiveChart(G)}</section>
+  <div class="grid2">${qB}${sdB}</div>
+  <section class="panel"><h3>Mean deviation: about the mean and about the median</h3>
+    <p class="note">Mean deviation can be measured from either centre. The steps are the same; only the centre changes. Both use the mid-values, and both divide by N = Σf.</p>
+    <div class="grid2">${mdB}${mdMB}</div>${mdCmp}</section>
+  ${whyGroup}`;
+};
+
+VIEWS.dispersion = () => {
+  const v = S.values, st = stats(v), n = st.n, s = st.s, m = st.mean;
+  const dev = v.map(x => x - m), absd = dev.map(Math.abs), sq = dev.map(d => d * d), absM = v.map(x => Math.abs(x - st.median));
+  const chart = n <= 30 ? sticksChart(v, m, st.sd) : distChart(v, {mode:'hist', bands:[{lo:m - 2 * st.sd, hi:m + 2 * st.sd, cls:'b2', label:'x̄ ± 2σ'}, {lo:m - st.sd, hi:m + st.sd, label:'x̄ ± σ'}], markers:[{v:m, label:'x̄ = ' + fmt(m), cls:'mean'}]});
+  const inside = v.filter(x => Math.abs(x - m) <= st.sd).length;
+  const q1p = pctl(s, 25), q3p = pctl(s, 75);
+  const qpos = (pp, k) => pp.clamp ? `position ${fmt(pp.pos)} → ${pp.clamp === 'low' ? 'smallest' : 'largest'} value ${fmt(pp.value)}` : Number.isInteger(pp.pos) ? `${ord(pp.pos)} item = ${fmt(pp.value)}` : `${ord(pp.pos)} item = ${fmt(pp.a)} + ${fmt(pp.fr)} × (${fmt(pp.b)} − ${fmt(pp.a)}) = ${fmt(pp.value)}`;
+  const cvOK = m > 0 && Math.abs(m) > st.sd * 0.05;
+  const blocks = [
+    calc('Range', 'acc', f('Range = L − S') + f(`Coefficient = ${F('L − S', 'L + S')}`),
+      [`Largest L = <b>${fmt(st.max)}</b>, smallest S = <b>${fmt(st.min)}</b>`, `Range = ${fmt(st.max)} − ${p(st.min)} = <b>${fmt(st.range)}</b>`, `Coefficient of range = ${F(fmt(st.range), `${fmt(st.max)} + ${p(st.min)}`)} = <b>${st.max + st.min ? fmt(st.range / (st.max + st.min), 3) : '—'}</b>`],
+      U(fmt(st.range)), `Uses only two values. Press “Add an extreme value” and watch the range jump while most other values are unchanged.`),
+    calc('Quartile deviation', 'acc', f(`QD = ${F('Q₃ − Q₁', 2)}`),
+      [`Q₁ = P₂₅ at position ${F(`25(n + 1)`, 100)} = ${fmt(q1p.pos)}: ${qpos(q1p)}`, `Q₃ = P₇₅ at position ${F(`75(n + 1)`, 100)} = ${fmt(q3p.pos)}: ${qpos(q3p)}`, `QD = ${F(`${fmt(st.q3)} − ${p(st.q1)}`, 2)} = <b>${fmt(st.qd)}</b>`],
+      U(fmt(st.qd)), `Measures the spread of the middle half only, so it ignores extreme values.`),
+    calc('Mean deviation about the mean', 'mean', f(`MD(${XB}) = ${F(`Σ|x − ${XB}|`, 'n')}`),
+      [`Mean ${XB} = <b>${fmt(m)}</b>`, `Distances |x − ${fmt(m)}|: ${sumList(absd)} = <b>${fmt(sum(absd))}</b>`, `MD = ${F(fmt(sum(absd)), n)} = <b>${fmt(st.mdMean)}</b>`, `Coefficient of MD = ${F('MD', XB)} = ${F(fmt(st.mdMean), fmt(m))} = <b>${m ? fmt(st.mdMean / m, 3) : '—'}</b>`],
+      U(fmt(st.mdMean)), `<b>Why the modulus?</b> Signed deviations always add to zero: here Σ(x − ${XB}) = ${fmt(sum(dev), 6)}. Ignoring signs keeps the distances.`),
+    calc('Mean deviation about the median', 'median', f(`MD(M) = ${F('Σ|x − M|', 'n')}`),
+      [`Median M = <b>${fmt(st.median)}</b>`, `Σ|x − ${fmt(st.median)}| = <b>${fmt(sum(absM))}</b>`, `MD(M) = ${F(fmt(sum(absM)), n)} = <b>${fmt(st.mdMed)}</b>`],
+      U(fmt(st.mdMed)), `<b>Self-check:</b> MD about the median (${fmt(st.mdMed)}) ≤ MD about the mean (${fmt(st.mdMean)}). ${st.mdMed <= st.mdMean + 1e-9 ? '✓ holds.' : ''}`),
+    calc('Variance σ²', 'acc', f(`σ² = ${F(`Σ(x − ${XB})²`, 'n')}`) + f(`= ${F('Σx²', 'n')} − ${XB}²`),
+      [`Square each deviation: Σ(x − ${XB})² = ${sumList(sq)} = <b>${fmt(sum(sq))}</b>`, `σ² = ${F(fmt(sum(sq)), n)} = <b>${fmt(st.variance, 4)}</b>`, `Check with the second form: ${F(fmt(st.Sx2), n)} − ${p(m, 4)}² = ${fmt(st.Sx2 / n, 4)} − ${fmt(m * m, 4)} = <b>${fmt(st.Sx2 / n - m * m, 4)}</b>`],
+      fmt(st.variance), `Squaring removes signs and gives extra weight to values far from the mean. The unit is squared (${unitOf() ? unitOf() + '²' : 'units²'}), so we take a square root next.`),
+    calc('Standard deviation σ', 'acc', f(`σ = ${SQ('σ²')}`),
+      [`σ = ${SQ(fmt(st.variance, 4))} = <b>${fmt(st.sd)}</b>`, `${inside} of ${n} values (${fmt(inside / n * 100, 0)}%) lie within one σ of the mean (${fmt(m - st.sd)} to ${fmt(m + st.sd)}).`],
+      U(fmt(st.sd)), `<b>Meaning:</b> a typical value lies about ${U(fmt(st.sd))} away from the mean. σ = 0 only when all values are equal.`),
+    calc('Coefficient of variation', 'mean', f(`CV = ${F('σ', XB)} × 100`),
+      cvOK ? [`CV = ${F(fmt(st.sd), fmt(m))} × 100 = <b>${fmt(st.cv)}%</b>`] : [`The mean (${fmt(m)}) is ${m <= 0 ? 'zero or negative' : 'close to zero'}, so dividing by it gives a meaningless CV. CV only makes sense for positive data with a meaningful zero.`],
+      cvOK ? fmt(st.cv) + '%' : '—', `Unit-free, so it can compare datasets with different means or units. <b>Lower CV = more consistent.</b>`),
+  ];
+  const rows = v.map((x, i) => [fmt(x), fmt(dev[i]), fmt(absd[i]), fmt(sq[i]), fmt(absM[i])]);
+  const tbl = table(['x', `x − ${XB}`, `|x − ${XB}|`, `(x − ${XB})²`, '|x − M|'], rows, [`Σx = ${fmt(st.Sx)}`, `${fmt(sum(dev), 6)}`, fmt(sum(absd)), fmt(sum(sq)), fmt(sum(absM))], 'dtbl');
+  const opts = sel => DS.map(d => `<option value="${d.id}" ${d.id === sel ? 'selected' : ''}>${d.name}</option>`).join('');
+  return `
+  <section class="panel"><div class="eyebrow">Question 1</div><h2>How scattered are the values around the average?</h2>
+    <p class="lede">${n <= 30 ? 'Each row is one value, with a bar from the mean to the value: green above, red below. The shaded band is one standard deviation either side of the mean.' : 'The histogram shows the whole spread. The darker band is x̄ ± σ, the lighter band x̄ ± 2σ.'}</p>
+    ${chart}
+    <div class="stats-row">
+      <div class="stat"><span>Range</span><b>${fmt(st.range)}</b></div><div class="stat"><span>Quartile dev.</span><b>${fmt(st.qd)}</b></div>
+      <div class="stat"><span>MD (mean)</span><b>${fmt(st.mdMean)}</b></div><div class="stat"><span>Variance</span><b>${fmt(st.variance)}</b></div>
+      <div class="stat"><span>Std dev σ</span><b>${fmt(st.sd)}</b></div><div class="stat"><span>CV</span><b>${cvOK ? fmt(st.cv) + '%' : '—'}</b></div>
+    </div>
+    <p class="note">Absolute measures (range, QD, MD, σ) keep the data's unit. Relative measures (coefficients, CV) are unit-free, so they can compare different datasets.</p></section>
+  <div class="grid3">${blocks.join('')}</div>
+  <section class="panel"><h3>Working table</h3><p class="note">The ${`x − ${XB}`} column always totals 0 (apart from rounding). That is the reason mean deviation uses the modulus and variance uses squares.</p>${tbl}</section>
+  <section class="panel"><div class="eyebrow">Why square?</div><h2>Absolute value or square: why σ squares and then takes a square root</h2>
+    <p class="lede">Taking |x − x̄| also removes the signs, and it gives a real measure: mean deviation. Squaring was chosen for σ because it brings extra benefits. These three pictures show them. Teal = absolute distances |d|; orange = squares with area d².</p>
+    <h3>1. Lines vs squares: how each reacts to one far-off value</h3>
+    <p class="note">Data: 8, 9, 10, 11 and one value you control. Drag it away from the others. A deviation 3 times larger counts 3 times as much as a line, but 9 times as much as a square.</p>
+    <div class="ctrl"><label for="wx">Last value = <span class="val" id="wxV">${S.wx}</span><input type="range" id="wx" min="12" max="30" step="1" value="${S.wx}"></label></div>
+    <div id="why1"></div>
+    <p class="verdict"><b>Variance is the area of the average square; σ is its side.</b> The square root brings the unit back from ${unitOf() ? unitOf() + '²' : 'units²'} to ${unitOf() || 'the data’s unit'}, so σ can sit on the same number line as the data.</p>
+    <h3>2. Same mean deviation, different σ</h3>
+    <p class="note">Both bowlers average 10 wickets per series. P misses by 2 every time; Q is spot-on twice but misses by 4 twice.</p>
+    <div id="why2"></div>
+    <p class="verdict"><b>MD calls them equally consistent (2 and 2). σ says Q is riskier (2 vs 2.83)</b>, because squaring gives the big misses extra weight. Banks, medicine factories and selectors fear one disaster more than several small slips, and σ reflects that. The cost: one freak value inflates σ more than MD.</p>
+    <h3>3. Which centre does each method prefer?</h3>
+    <p class="note">Data: 2, 3, 4, 5, 16. Move a trial centre c and add up the distances from every value to it. Find each curve's lowest point.</p>
+    <div class="ctrl"><label for="wc">Trial centre c = <span class="val" id="wcV">${S.wc}</span><input type="range" id="wc" min="0" max="12" step="0.5" value="${S.wc}"></label></div>
+    <div id="why3"></div>
+    <p class="verdict"><b>Total absolute distance is lowest at the median (4); total squared distance is lowest at the mean (6).</b> So σ is the natural partner of the mean, and MD the partner of the median (this is why MD is least about the median). The squared curve is also a smooth U, while the absolute curve has corners, and that is what makes squares easy to handle in algebra.</p>
+    <div class="tablewrap"><table><thead><tr><th class="txt"></th><th class="txt">Absolute value (MD)</th><th class="txt">Square, then √ (σ)</th></tr></thead><tbody>
+      <tr><td class="txt">Signs removed?</td><td class="txt">Yes</td><td class="txt">Yes</td></tr>
+      <tr><td class="txt">Unit of the answer</td><td class="txt">Same as data</td><td class="txt">Same as data, after the √</td></tr>
+      <tr><td class="txt">Weight of big deviations</td><td class="txt">In proportion</td><td class="txt">Extra (squared)</td></tr>
+      <tr><td class="txt">Effect of one outlier</td><td class="txt">Smaller</td><td class="txt">Larger</td></tr>
+      <tr><td class="txt">Natural centre</td><td class="txt">Median</td><td class="txt">Mean</td></tr>
+      <tr><td class="txt">Short-cut formulas</td><td class="txt">None: every |x − x̄| by hand</td><td class="txt">Σx²/n − x̄², and step deviation with Σfd², because (x − A)² can be expanded</td></tr>
+      <tr><td class="txt">Used later in</td><td class="txt">Mostly stops here</td><td class="txt">CV, skewness, β₂, correlation r, the normal curve</td></tr>
+    </tbody></table></div></section>
+  <section class="panel"><h3>Compare two datasets: who is more consistent?</h3>
+    <div class="ctrl"><label for="cmpA">A <select id="cmpA">${opts(S.cmpA)}</select></label><label for="cmpB">B <select id="cmpB">${opts(S.cmpB)}</select></label></div>
+    <div id="cmpOut"></div></section>
+  <section class="panel"><h3>Change of origin and scale: y = a·x + b</h3>
+    <p class="note">Transform every value of the current dataset. Adding b shifts everything (origin), so the spread does not change. Multiplying by a stretches everything (scale), so σ is multiplied by |a| and the variance by a².</p>
+    <div class="ctrl"><label for="oa">a = <span class="val" id="oaV">${S.oa}</span><input type="range" id="oa" min="-3" max="3" step="0.5" value="${S.oa}"></label>
+      <label for="ob">b = <span class="val" id="obV">${S.ob}</span><input type="range" id="ob" min="-100" max="100" step="5" value="${S.ob}"></label></div>
+    <div id="osOut"></div></section>`;
+};
+const WT = (x, y, s, o = '') => `<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const WSVG = (h, g, lbl) => `<svg class="chart" viewBox="0 0 680 ${h}" style="max-width:760px" role="img" aria-label="${lbl}">${g}</svg>`;
+function why1Out(){
+  const x5 = S.wx; $('#wxV').textContent = x5;
+  const v = [8, 9, 10, 11, x5], n = 5, m = sum(v) / n, d = v.map(x => x - m), ad = d.map(Math.abs), sq = d.map(x => x * x);
+  const md = sum(ad) / n, va = sum(sq) / n, sd = Math.sqrt(va), Mv = median(sorted(v)), mdM = sum(v.map(x => Math.abs(x - Mv))) / n;
+  const X = u => 30 + (u - 6) * (620 / 26);
+  let g = `<line class="axis" x1="30" x2="650" y1="120" y2="120"/>`;
+  for (let u = 6; u <= 32; u += 2) g += `<line class="tick" x1="${X(u)}" x2="${X(u)}" y1="120" y2="125"/>` + WT(X(u), 138, u, 'text-anchor="middle"');
+  v.forEach((x, i) => { const y = 22 + i * 16;
+    g += `<line x1="${X(m)}" x2="${X(x)}" y1="${y}" y2="${y}" style="stroke:var(--median);stroke-width:3;stroke-linecap:round"/>` + WT(Math.max(X(m), X(x)) + 6, y + 4, '|d| = ' + fmt(ad[i], 1));
+    g += `<circle cx="${X(x)}" cy="120" r="6" style="fill:${i === 4 ? 'var(--mean)' : 'var(--accent)'}"/>`; });
+  g += `<g class="mk ink"><line x1="${X(m)}" x2="${X(m)}" y1="10" y2="120"/><text x="${X(m)}" y="154" text-anchor="middle">mean ${fmt(m, 1)}</text></g>`;
+  const s = Math.min(9, 190 / Math.max(...ad, 1)), base = 390; let cx = 30;
+  g += WT(30, 176, 'Each square has side |d| and area d². Numbers above the squares are the areas.');
+  d.forEach((_, i) => { const a = ad[i] * s;
+    g += `<rect x="${cx}" y="${base - a}" width="${a}" height="${a}" style="fill:var(--mean);fill-opacity:.16;stroke:var(--mean)"/>` + WT(cx, base - a - 5, fmt(sq[i], 1));
+    cx += Math.max(a, 24) + 10; });
+  const a = sd * s, ax = Math.max(cx + 30, 440);
+  g += `<rect x="${ax}" y="${base - a}" width="${a}" height="${a}" style="fill:none;stroke:var(--ink);stroke-dasharray:5 3"/>`;
+  g += `<text x="${ax}" y="${base - a - 22}" style="fill:var(--ink)">average square: area σ² = ${fmt(va, 1)}</text><text x="${ax}" y="${base - a - 7}" style="fill:var(--ink)">its side σ = ${fmt(sd)}</text>`;
+  $('#why1').innerHTML = WSVG(400, g, 'Absolute deviations drawn as lines and squared deviations drawn as squares') +
+    `<div class="stats-row"><div class="stat"><span>MD about the mean Σ|x − x̄|/n</span><b style="color:var(--median)">${fmt(md)}</b></div>
+     <div class="stat"><span>MD about the median (M = ${fmt(Mv)}) Σ|x − M|/n</span><b style="color:var(--median)">${fmt(mdM)}</b></div>
+     <div class="stat"><span>σ = √(Σd²/n)</span><b style="color:var(--mean)">${fmt(sd)}</b></div>
+     <div class="stat"><span>Last value’s share of Σ|d|</span><b>${fmt(ad[4] / sum(ad) * 100, 0)}%</b></div>
+     <div class="stat"><span>Last value’s share of Σd²</span><b>${fmt(sq[4] / sum(sq) * 100, 0)}%</b></div></div>`;
+}
+function why2Out(){
+  const sets = [['Bowler P: 8, 8, 12, 12', [8, 8, 12, 12], 'MD = 2    σ = 2'], ['Bowler Q: 6, 10, 10, 14', [6, 10, 10, 14], 'MD = 2    σ = 2.83']];
+  let g = '';
+  sets.forEach((st, k) => { const ox = k * 345, X = u => ox + 20 + (u - 4) * (300 / 12), m = 10;
+    g += `<text x="${ox + 20}" y="18" class="axlbl" style="font-weight:600">${st[0]}</text><line class="axis" x1="${ox + 20}" x2="${ox + 320}" y1="80" y2="80"/>`;
+    [4, 6, 8, 10, 12, 14, 16].forEach(u => g += WT(X(u), 96, u, 'text-anchor="middle"'));
+    st[1].forEach((x, i) => { const y = 32 + i * 11; g += `<line x1="${X(m)}" x2="${X(x)}" y1="${y}" y2="${y}" style="stroke:var(--median);stroke-width:3;stroke-linecap:round"/><circle cx="${X(x)}" cy="80" r="5" style="fill:var(--accent)"/>`; });
+    g += `<g class="mk ink"><line x1="${X(m)}" x2="${X(m)}" y1="26" y2="80"/></g>`;
+    g += WT(ox + 20, 116, 'Lines total: ' + st[1].map(x => Math.abs(x - m)).join(' + ') + ' = 8');
+    let cx = ox + 20;
+    st[1].forEach(x => { const a = Math.abs(x - m) * 13;
+      if (a){ g += `<rect x="${cx}" y="${215 - a}" width="${a}" height="${a}" style="fill:var(--mean);fill-opacity:.16;stroke:var(--mean)"/>` + WT(cx, 210 - a, (x - m) ** 2); cx += a + 10; }
+      else { g += WT(cx, 212, '0'); cx += 20; } });
+    g += WT(ox + 20, 236, 'Squares total: ' + st[1].map(x => (x - m) ** 2).join(' + ') + ' = ' + st[1].reduce((q, x) => q + (x - m) ** 2, 0));
+    g += `<text x="${ox + 20}" y="254" class="axlbl" style="font-weight:600">${st[2]}</text>`; });
+  $('#why2').innerHTML = WSVG(262, g, 'Two datasets with equal mean deviation but different standard deviation');
+}
+function why3Out(){
+  const c = S.wc; $('#wcV').textContent = c;
+  const v = [2, 3, 4, 5, 16], A = x => v.reduce((q, u) => q + Math.abs(u - x), 0), Q = x => v.reduce((q, u) => q + (u - x) ** 2, 0);
+  let g = '';
+  [[A, 'var(--median)', 'Σ|x − c|: lowest at the median, 4', 4], [Q, 'var(--mean)', 'Σ(x − c)²: lowest at the mean, 6', 6]].forEach(([fn, col, lab, best], k) => {
+    const ox = k * 345, W = 300, H = 170, top = 40; let mx = 0; for (let x = 0; x <= 12; x += 0.25) mx = Math.max(mx, fn(x));
+    const X = x => ox + 20 + x / 12 * W, Y = y => top + H - y / mx * H; let pts = ''; for (let x = 0; x <= 12; x += 0.25) pts += X(x) + ',' + Y(fn(x)) + ' ';
+    g += `<text x="${ox + 20}" y="20" class="axlbl" style="font-weight:600">${lab}</text><line class="axis" x1="${ox + 20}" x2="${ox + 20 + W}" y1="${top + H}" y2="${top + H}"/>`;
+    [0, 2, 4, 6, 8, 10, 12].forEach(u => g += WT(X(u), top + H + 15, u, 'text-anchor="middle"'));
+    g += `<polyline points="${pts}" style="fill:none;stroke:${col};stroke-width:2.5;stroke-linejoin:round"/>`;
+    g += `<line x1="${X(best)}" x2="${X(best)}" y1="${Y(fn(best))}" y2="${top + H}" style="stroke:${col};stroke-dasharray:3 3"/>`;
+    g += `<g class="mk ink"><line x1="${X(c)}" x2="${X(c)}" y1="${top}" y2="${top + H}"/></g><circle cx="${X(c)}" cy="${Y(fn(c))}" r="5" style="fill:${col}"/>`;
+    g += `<text x="${Math.min(X(c) + 6, ox + W - 30)}" y="${Math.max(Y(fn(c)) - 8, top + 10)}" style="fill:var(--ink)">${fmt(fn(c), 1)}</text>`; });
+  $('#why3').innerHTML = WSVG(232, g, 'Total absolute distance is lowest at the median; total squared distance is lowest at the mean');
+}
+function cmpOut(){
+  const A = dsById(S.cmpA), B = dsById(S.cmpB), a = stats(A.values), b = stats(B.values);
+  const ok = st => st.mean > 0 && st.mean > st.sd * 0.05;
+  let verdict;
+  if (!ok(a) || !ok(b)) verdict = 'One dataset has a mean at or near zero, so CV cannot be used for this pair.';
+  else { const win = a.cv <= b.cv ? A : B, lose = win === A ? B : A;
+    const sdSays = a.sd <= b.sd ? A : B;
+    verdict = `<b>${win.name}</b> is more consistent (CV ${fmt(Math.min(a.cv, b.cv))}% vs ${fmt(Math.max(a.cv, b.cv))}%).` + (sdSays !== win ? ` Notice that σ alone would have picked the other one. σ has units and depends on the size of the mean, so comparing σ across different means misleads you. Always compare CV.` : ''); }
+  $('#cmpOut').innerHTML = `<div class="tablewrap"><table><thead><tr><th class="txt">Measure</th><th>A: ${A.name}</th><th>B: ${B.name}</th></tr></thead><tbody>
+    <tr><td class="txt">Mean ${XB}</td><td>${fmt(a.mean)} ${A.unit}</td><td>${fmt(b.mean)} ${B.unit}</td></tr>
+    <tr><td class="txt">Standard deviation σ</td><td>${fmt(a.sd)} ${A.unit}</td><td>${fmt(b.sd)} ${B.unit}</td></tr>
+    <tr><td class="txt">CV = σ / ${XB} × 100</td><td>${ok(a) ? fmt(a.cv) + '%' : '—'}</td><td>${ok(b) ? fmt(b.cv) + '%' : '—'}</td></tr></tbody></table></div>
+    <p class="verdict">${verdict}</p><p class="note">Try Fund X vs Fund Y: Y earns more on average, X is steadier. An investor who cannot afford a bad year prefers X. Try Heights vs Maths marks to see why σ alone can mislead.</p>`;
+}
+function osOut(){
+  const a = S.oa, b = S.ob, x = stats(S.values), yv = S.values.map(t => a * t + b), y = stats(yv);
+  $('#oaV').textContent = a; $('#obV').textContent = b;
+  $('#osOut').innerHTML = `<div class="tablewrap"><table><thead><tr><th class="txt"></th><th>x (original)</th><th>y = ${fmt(a)}x ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b))}</th><th class="txt">Rule</th></tr></thead><tbody>
+    <tr><td class="txt">Mean</td><td>${fmt(x.mean)}</td><td>${fmt(y.mean)}</td><td class="txt">ȳ = a${XB} + b = ${p(a)} × ${p(x.mean)} + ${p(b)} = ${fmt(a * x.mean + b)}</td></tr>
+    <tr><td class="txt">Standard deviation</td><td>${fmt(x.sd)}</td><td>${fmt(y.sd)}</td><td class="txt">σ<sub>y</sub> = |a| × σ<sub>x</sub> = ${fmt(Math.abs(a))} × ${fmt(x.sd)} = ${fmt(Math.abs(a) * x.sd)}</td></tr>
+    <tr><td class="txt">Variance</td><td>${fmt(x.variance)}</td><td>${fmt(y.variance)}</td><td class="txt">σ²<sub>y</sub> = a² × σ²<sub>x</sub> = ${fmt(a * a)} × ${fmt(x.variance)} = ${fmt(a * a * x.variance)}</td></tr>
+    </tbody></table></div>
+    <p class="note">The value of b never appears in the σ rule. Exam check: if σ of x is 4, σ of y = −3x + 7 is |−3| × 4 = 12.</p>`;
+}
+
+VIEWS.shape = () => {
+  const v = S.values, st = stats(v), n = st.n;
+  const ag = autoGroup(v), G = groupedCalc(ag.start, ag.w, groupData(v, ag.start, ag.w));
+  const discrete = st.mo.distinct <= 15;
+  const useRaw = st.modeOK && (discrete || n <= 15);
+  const modeV = useRaw ? st.mo.list[0] : G.mode;
+  const modeSrc = useRaw ? 'the most frequent value' : `the grouped mode (classes of width ${fmt(ag.w)}), because raw values rarely repeat in data like this`;
+  const sk1 = st.sd ? (st.mean - modeV) / st.sd : NaN;
+  const kind = x => !isFinite(x) ? '—' : Math.abs(x) < 0.1 ? 'roughly symmetric' : (x > 0 ? 'positive (tail to the right)' : 'negative (tail to the left)') + (Math.abs(x) < 0.5 ? ', mild' : Math.abs(x) < 1 ? ', moderate' : ', strong');
+  const chart = distChart(v, {mode:n > 40 ? 'hist' : 'dot', markers:[{v:st.mean, label:'Mean ' + fmt(st.mean), cls:'mean'}, {v:st.median, label:'Median ' + fmt(st.median), cls:'median'}, {v:modeV, label:(useRaw ? 'Mode ' : 'Mode≈ ') + fmt(modeV), cls:'mode'}]});
+  const b2 = st.beta2, kurt = !isFinite(b2) ? '—' : Math.abs(b2 - 3) < 0.35 ? 'mesokurtic (close to normal)' : b2 > 3 ? 'leptokurtic (tall and thin, fat tails)' : 'platykurtic (flat and wide)';
+  const dev = v.map(x => x - st.mean);
+  const skB1 = calc('Karl Pearson: using the mode', 'mean', f(`Sk<sub>P</sub> = ${F('Mean − Mode', 'σ')}`),
+    [`Mean = ${fmt(st.mean)}, Mode = ${fmt(modeV)} (${modeSrc}), σ = ${fmt(st.sd)}`, `Sk = ${F(`${fmt(st.mean)} − ${p(modeV)}`, fmt(st.sd))} = <b>${fmt(sk1, 3)}</b>`], fmt(sk1, 3), `Type: <b>${kind(sk1)}</b>.`);
+  const skB2 = calc('Karl Pearson: using the median', 'median', f(`Sk<sub>P</sub> = ${F('3(Mean − Median)', 'σ')}`),
+    [`Use this form when the mode is ill-defined. It comes from the empirical relation Mode = 3 Median − 2 Mean.`, `Sk = ${F(`3(${fmt(st.mean)} − ${p(st.median)})`, fmt(st.sd))} = ${F(fmt(3 * (st.mean - st.median)), fmt(st.sd))} = <b>${fmt(st.skP2, 3)}</b>`, `Empirical mode = 3 × ${fmt(st.median)} − 2 × ${fmt(st.mean)} = ${fmt(3 * st.median - 2 * st.mean)}`],
+    fmt(st.skP2, 3), `Type: <b>${kind(st.skP2)}</b>. Usually lies between −3 and +3.`);
+  const skB3 = calc('Bowley: using quartiles', 'acc', f(`Sk<sub>B</sub> = ${F('Q₃ + Q₁ − 2Q₂', 'Q₃ − Q₁')}`),
+    [`Q₁ = ${fmt(st.q1)}, Q₂ = ${fmt(st.median)}, Q₃ = ${fmt(st.q3)}`, `Sk<sub>B</sub> = ${F(`${fmt(st.q3)} + ${p(st.q1)} − 2 × ${p(st.median)}`, `${fmt(st.q3)} − ${p(st.q1)}`)} = <b>${fmt(st.skB, 3)}</b>`],
+    fmt(st.skB, 3), `Always between −1 and +1. If Q₃ is further from the median than Q₁, the upper half is more spread out: positive skew. Check whether your textbook includes Bowley.`);
+  const kB = calc('Kurtosis β₂ from central moments', 'mode', f(`μ<sub>r</sub> = ${F(`Σ(x − ${XB})<sup>r</sup>`, 'n')}`) + f(`β₂ = ${F('μ₄', 'μ₂²')}`),
+    [`μ₂ = ${F(`Σ(x − ${XB})²`, n)} = ${F(fmt(sum(dev.map(d => d * d)), 3), n)} = <b>${fmt(st.m2, 4)}</b> (this is the variance)`, `μ₄ = ${F(`Σ(x − ${XB})⁴`, n)} = ${F(fmt(sum(dev.map(d => d ** 4)), 2), n)} = <b>${fmt(st.m4, 4)}</b>`, `β₂ = ${F(fmt(st.m4, 4), `${fmt(st.m2, 4)}²`)} = <b>${fmt(b2, 3)}</b>; excess kurtosis γ₂ = β₂ − 3 = ${fmt(b2 - 3, 3)}`],
+    fmt(b2, 3), `Type: <b>${kurt}</b>. β₂ = 3 normal; > 3 more peaked; < 3 flatter.${n < 30 ? ` <b>Caution:</b> with only ${n} values, β₂ is unreliable. Fourth powers are dominated by one or two values, which is why kurtosis is only meaningful for large data.` : ''}`);
+  return `
+  <section class="panel"><div class="eyebrow">Question 2</div><h2>Is the data lopsided or sharply peaked?</h2>
+    <p class="lede">Dispersion says how much the data spreads; skewness and kurtosis describe its shape. Memory trick: <b>the mean is pulled towards the long tail</b>, because extreme values affect the mean but hardly move the median or the mode.</p>
+    ${chart}
+    <p class="verdict">Order here: ${[['Mean', st.mean], ['Median', st.median], ['Mode', modeV]].sort((a, b) => b[1] - a[1]).map(x => `${x[0]} (${fmt(x[1])})`).join(' &gt; ')}. Skewness: <b>${kind(st.skP2)}</b>. Kurtosis: <b>${kurt}</b>.</p></section>
+  <div class="grid3">${skB1}${skB2}${skB3}</div>
+  <div class="grid2">${kB}
+    <section class="calc"><h3>Reading the shape</h3>
+      <div class="tablewrap"><table><thead><tr><th class="txt">Type</th><th class="txt">Order of averages</th><th class="txt">Real-life example</th></tr></thead><tbody>
+      <tr><td class="txt">Symmetric, Sk = 0</td><td class="txt">Mean = Median = Mode</td><td class="txt">Heights of adults in a large group</td></tr>
+      <tr><td class="txt">Positive skew, Sk &gt; 0</td><td class="txt">Mean &gt; Median &gt; Mode</td><td class="txt">Incomes; delivery times; rainfall</td></tr>
+      <tr><td class="txt">Negative skew, Sk &lt; 0</td><td class="txt">Mean &lt; Median &lt; Mode</td><td class="txt">Marks in an easy test</td></tr>
+      <tr><td class="txt">Leptokurtic, β₂ &gt; 3</td><td class="txt">Tall peak, fat tails</td><td class="txt">Daily stock returns</td></tr>
+      <tr><td class="txt">Platykurtic, β₂ &lt; 3</td><td class="txt">Flat and wide</td><td class="txt">Last digit of phone numbers</td></tr>
+      </tbody></table></div>
+      <p class="note">Try these datasets above: Salaries or Delivery times (positive), Easy test (negative), Heights (normal), Phone digits (platykurtic), Stock returns (leptokurtic).</p></section></div>
+  <section class="panel"><h3>Shape playground: 600 simulated values</h3>
+    <p class="note">Push the tail to either side and watch the mean chase it while the median lags behind. Raise the tail weight to make the curve tall and thin with extreme values (β₂ above 3); lower it to flatten the curve (β₂ below 3).</p>
+    <div class="ctrl"><label for="eps">Skew push <span class="val" id="epsV">${S.eps}</span><input type="range" id="eps" min="-1.2" max="1.2" step="0.1" value="${S.eps}"></label>
+      <label for="tail">Tail weight <span class="val" id="tailV">${S.tail}</span><input type="range" id="tail" min="0.6" max="1.8" step="0.1" value="${S.tail}"></label></div>
+    <div id="playOut"></div></section>`;
+};
+const ZBASE = gen(101, 600, r => gauss(r));
+function playOut(){
+  $('#epsV').textContent = S.eps; $('#tailV').textContent = S.tail;
+  const v = ZBASE.map(z => rd(50 + 10 * Math.sinh(S.tail * Math.asinh(z) + S.eps), 2)), st = stats(v);
+  const ag = autoGroup(v), G = groupedCalc(ag.start, ag.w, groupData(v, ag.start, ag.w));
+  $('#playOut').innerHTML = distChart(v, {mode:'hist', bins:40, markers:[{v:st.mean, label:'Mean ' + fmt(st.mean, 1), cls:'mean'}, {v:st.median, label:'Median ' + fmt(st.median, 1), cls:'median'}, {v:G.mode, label:'Mode≈ ' + fmt(G.mode, 1), cls:'mode'}]}) +
+    `<div class="stats-row"><div class="stat"><span>Pearson Sk = 3(x̄ − M)/σ</span><b>${fmt(st.skP2, 3)}</b></div><div class="stat"><span>Bowley Sk</span><b>${fmt(st.skB, 3)}</b></div><div class="stat"><span>β₂</span><b>${fmt(st.beta2, 2)}</b></div><div class="stat"><span>Mean − Median</span><b>${fmt(st.mean - st.median)}</b></div></div>`;
+}
+
+VIEWS.position = () => {
+  const st = stats(S.values), s = st.s, n = st.n;
+  if (S.prv == null) S.prv = s[Math.min(n - 1, Math.floor(n * 0.8))];
+  const step = Number.isInteger(st.min) && Number.isInteger(st.max) && S.values.every(Number.isInteger) ? 1 : niceStep(st.range / 400 || 0.01);
+  const rows = [['Q₁ = P₂₅', 25], ['Q₂ = P₅₀ (median)', 50], ['Q₃ = P₇₅', 75], ['P₉₀', 90]].map(([lbl, k]) => { const pp = pctl(s, k);
+    return [lbl, `${F(`${k} × ${n + 1}`, 100)} = ${fmt(pp.pos)}`, pp.clamp ? `${pp.clamp === 'low' ? 'below 1st: take smallest' : `beyond ${ord(n)}: take largest`}` : Number.isInteger(pp.pos) ? `${ord(pp.pos)} item` : `${fmt(pp.a)} + ${fmt(pp.fr)} × (${fmt(pp.b)} − ${fmt(pp.a)})`, fmt(pp.value)]; });
+  return `
+  <section class="panel"><div class="eyebrow">Question 3</div><h2>Where does one value stand in the group?</h2>
+    <p class="lede">A percentile tells you a position, not marks. 98 percentile in CUET means you did better than 98% of candidates, whatever your raw score. Arrange the values in ascending order; the k-th percentile sits at position k(n + 1)/100.</p>
+    <div id="boxOut"></div></section>
+  <div class="grid2">
+    <section class="calc acc"><header><h3>Any percentile P<sub>k</sub></h3><div class="res" id="pkRes"></div></header>
+      <div class="formula">${f(`P<sub>k</sub> = value of the ${F('k(n + 1)', 100)}<sup>th</sup> item`)}</div>
+      <div class="ctrl"><label for="kS">k = <span class="val" id="kV">${S.k}</span><input type="range" id="kS" min="1" max="99" step="1" value="${S.k}"></label></div>
+      <ol class="steps" id="pkSteps"></ol><p class="meaning" id="pkMean"></p></section>
+    <section class="calc mode"><header><h3>Percentile rank of a value</h3><div class="res" id="prRes"></div></header>
+      <div class="formula">${f(`PR = ${F('number of values below x', 'N')} × 100`)}</div>
+      <div class="ctrl"><label for="prS">x = <input type="number" id="prN" value="${S.prv}" step="${step}" aria-label="Value"></label><input type="range" id="prS" min="${st.min}" max="${st.max}" step="${step}" value="${S.prv}" aria-label="Value slider"></div>
+      <ol class="steps" id="prSteps"></ol>
+      <div class="quarters" id="qBand"><div>1st quartile<br>PR 0–25</div><div>2nd quartile<br>above 25–50</div><div>3rd quartile<br>above 50–75</div><div>4th quartile<br>above 75–100</div></div>
+      <p class="meaning" id="prMean"></p></section></div>
+  <section class="panel"><h3>The standard positions</h3>
+    <div class="tablewrap"><table><thead><tr><th class="txt">Measure</th><th>Position k(n + 1)/100</th><th>Interpolation</th><th>Value</th></tr></thead><tbody>${rows.map(r => `<tr><td class="txt">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join('')}</tbody></table></div>
+    <p class="verdict">The middle half of the values lies between ${fmt(st.q1)} and ${fmt(st.q3)}. Quartile deviation = (Q₃ − Q₁)/2 = <b>${fmt(st.qd)}</b>, a measure of spread that ignores extreme values.</p>
+    <p class="note">Practical uses: schools compare students across sections with different papers; paediatricians check a child's growth on height and weight percentile charts; delivery apps promise the P90 time, not the mean.</p></section>`;
+};
+function posOut(){
+  const st = stats(S.values), s = st.s, n = st.n, k = S.k, pp = pctl(s, k);
+  $('#kV').textContent = k;
+  $('#boxOut').innerHTML = boxPlot(st, {markers:[{v:pp.value, label:`P${k} = ${fmt(pp.value)}`, cls:'acc'}, {v:S.prv, label:`x = ${fmt(S.prv)}`, cls:'mode'}]}) + distChart(S.values, {h:110, markers:[], mode:n > 60 ? 'hist' : 'dot', dotCls:x => x < S.prv ? '' : 'dim'}) + `<p class="note">Dots in solid blue are below x = ${fmt(S.prv)}; they are the ones counted for its percentile rank.</p>`;
+  $('#pkRes').textContent = fmt(pp.value);
+  const st2 = [`Arrange the ${n} values in ascending order.`, `Position = ${F(`${k} × (${n} + 1)`, 100)} = <b>${fmt(pp.pos)}</b>`];
+  if (pp.clamp) st2.push(`The position is ${pp.clamp === 'low' ? 'below the 1st item, so take the smallest value' : `beyond the ${ord(n)} item, so take the largest value`}: <b>${fmt(pp.value)}</b>. With so few values, extreme percentiles cannot be pinned down: another reason large data matters.`);
+  else if (Number.isInteger(pp.pos)) st2.push(`The ${ord(pp.pos)} item is <b>${fmt(pp.value)}</b>.`);
+  else st2.push(`It falls between the ${ord(pp.lo)} item (${fmt(pp.a)}) and the ${ord(pp.lo + 1)} item (${fmt(pp.b)}), so interpolate:`, `P<sub>${k}</sub> = ${fmt(pp.a)} + ${fmt(pp.fr)} × (${fmt(pp.b)} − ${p(pp.a)}) = <b>${fmt(pp.value)}</b>`);
+  $('#pkSteps').innerHTML = st2.map(x => `<li>${x}</li>`).join('');
+  $('#pkMean').innerHTML = `<b>Meaning:</b> about ${k}% of the values are below ${U(fmt(pp.value))}.`;
+  const x = S.prv, below = S.values.filter(t => t < x).length, eq = S.values.filter(t => t === x).length, pr = below / n * 100;
+  const qr = pr <= 25 ? 0 : pr <= 50 ? 1 : pr <= 75 ? 2 : 3;
+  $('#prRes').textContent = fmt(pr, 1);
+  $('#prSteps').innerHTML = [`Count the values strictly below ${fmt(x)}: <b>${below}</b> of N = ${n}${eq ? ` (${eq} value${eq > 1 ? 's are' : ' is'} equal to it)` : ''}.`, `PR = ${F(below, n)} × 100 = <b>${fmt(pr, 1)}</b>`,
+    eq ? `If your textbook counts “equal to or below”: ${F(below + eq, n)} × 100 = ${fmt((below + eq) / n * 100, 1)}. State the definition you use.` : `Quartile rank from the table below: <b>${['1st', '2nd', '3rd', '4th'][qr]} quartile</b>.`].map(t => `<li>${t}</li>`).join('');
+  [...$('#qBand').children].forEach((d, i) => d.classList.toggle('on', i === qr));
+  $('#prMean').innerHTML = `<b>Meaning:</b> ${fmt(x)} beats ${fmt(pr, 1)}% of the group, so it is in the <b>${['bottom quarter', 'second quarter (below the median)', 'third quarter (above the median)', 'top quarter'][qr]}</b>.`;
+}
+
+function corr(pairs){
+  const n = pairs.length, xs = pairs.map(q => q[0]), ys = pairs.map(q => q[1]), mx = sum(xs) / n, my = sum(ys) / n;
+  const dx = xs.map(x => x - mx), dy = ys.map(y => y - my), dxdy = dx.map((d, i) => d * dy[i]);
+  const Sdxdy = sum(dxdy), Sdx2 = sum(dx.map(d => d * d)), Sdy2 = sum(dy.map(d => d * d));
+  const Sx = sum(xs), Sy = sum(ys), Sxy = sum(pairs.map(q => q[0] * q[1])), Sx2 = sum(xs.map(x => x * x)), Sy2 = sum(ys.map(y => y * y));
+  return {n, xs, ys, mx, my, dx, dy, dxdy, Sdxdy, Sdx2, Sdy2, r:Sdxdy / Math.sqrt(Sdx2 * Sdy2), Sx, Sy, Sxy, Sx2, Sy2};
+}
+function rankDesc(arr){
+  const idx = arr.map((_, i) => i).sort((a, b) => arr[b] - arr[a]); const r = Array(arr.length); const groups = []; let i = 0;
+  while (i < idx.length){ let j = i; while (j + 1 < idx.length && arr[idx[j + 1]] === arr[idx[i]]) j++;
+    const avg = (i + 1 + j + 1) / 2; for (let k = i; k <= j; k++) r[idx[k]] = avg;
+    if (j > i) groups.push({value:arr[idx[i]], m:j - i + 1, from:i + 1, to:j + 1, avg}); i = j + 1; }
+  return {r, groups};
+}
+function givenRanks(arr){ const m = new Map(); arr.forEach(v => m.set(v, (m.get(v) || 0) + 1)); return {r:arr.slice(), groups:[...m].filter(([, c]) => c > 1).map(([v, c]) => ({value:v, m:c, avg:v}))}; }
+const degree = r => { const a = Math.abs(r); if (!isFinite(r)) return '—'; const s = r > 0 ? 'positive' : 'negative'; if (a > 0.9999) return `perfect ${s}`; if (a >= 0.75) return `high degree of ${s}`; if (a >= 0.5) return `moderate degree of ${s}`; if (a >= 0.25) return `low degree of ${s}`; return 'very low; close to no linear'; };
+
+VIEWS.correlation = () => {
+  const B = BV.find(b => b.id === S.bv);
+  return `
+  <section class="panel"><div class="eyebrow">Question 4</div><h2>Do two variables rise or fall together, and how strongly?</h2>
+    <p class="lede">Correlation runs from −1 to +1. Always draw the scatter diagram first: the pattern shows the direction and roughly the strength before any calculation.</p>
+    <div class="ctrl"><label for="bvSel"><span class="lbl">Paired data</span><select id="bvSel">${BV.map(b => `<option value="${b.id}" ${b.id === S.bv ? 'selected' : ''}>${b.name} (n = ${b.pairs.length})</option>`).join('')}</select></label>
+      <button class="btn small" data-act="bvReset">Reset</button></div>
+    <p class="why" id="bvNote">${B.note}</p>
+    <div id="scOut"></div>
+    <div class="legendline"><span><span class="sw" style="background:var(--pos)"></span>dx·dy &gt; 0: pushes r up</span><span><span class="sw" style="background:var(--neg)"></span>dx·dy &lt; 0: pushes r down</span><span>Click an empty spot to add a point; click a point to remove it.</span></div>
+    <details><summary>Edit or paste pairs (one “x, y” per line)</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:6px"><textarea id="bvText" aria-label="Pairs"></textarea><div class="actions"><button class="btn primary" data-act="bvApply">Apply pairs</button><span class="err" id="bvErr"></span></div></div></details>
+  </section>
+  <div id="corrOut" style="display:flex;flex-direction:column;gap:16px"></div>
+  <section class="panel"><h3>Change of origin and scale does not change r</h3>
+    <p class="note">u = (x − a)/h and v = (y − b)/k. Shifting (a, b) never changes r. Scaling by positive h and k never changes r. If exactly one of h, k is negative, only the sign flips.</p>
+    <div class="ctrl"><label for="tra">a <input type="number" id="tra" value="${S.tr.a}" step="any"></label><label for="trh">h <select id="trh">${[-10, -2, -1, 0.5, 1, 2, 10].map(x => `<option ${x === S.tr.h ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label for="trb">b <input type="number" id="trb" value="${S.tr.b}" step="any"></label><label for="trk">k <select id="trk">${[-10, -2, -1, 0.5, 1, 2, 10].map(x => `<option ${x === S.tr.k ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>
+    <div id="trOut"></div></section>
+  <section class="panel"><h3>Correlation is not causation</h3>
+    <p>Ice-cream sales and drowning cases both rise in summer, so they are positively correlated. Ice cream does not cause drowning: hot weather drives both. Always ask whether a third factor could explain the link, and write “is associated with”, not “causes”.</p></section>`;
+};
+let SC = null;
+function corrOut(){
+  const B = BV.find(b => b.id === S.bv), P = S.pairs;
+  $('#bvText').value = P.map(q => q.join(', ')).join('\n');
+  if (P.length < 3){ $('#scOut').innerHTML = '<p class="err">Add at least 3 points.</p>'; $('#corrOut').innerHTML = ''; $('#trOut').innerHTML = ''; return; }
+  SC = scatterChart(P, {xl:B.xl, yl:B.yl}); $('#scOut').innerHTML = SC.svg;
+  const c = corr(P), n = c.n;
+  if (!isFinite(c.r)){ $('#corrOut').innerHTML = `<section class="panel"><p class="err">All x values (or all y values) are equal, so σ is 0 and r cannot be computed.</p></section>`; $('#trOut').innerHTML = ''; return; }
+  const rows = P.map((q, i) => [fmt(q[0]), fmt(q[1]), fmt(c.dx[i]), fmt(c.dy[i]), `<span class="${c.dxdy[i] > 1e-9 ? 'pos' : c.dxdy[i] < -1e-9 ? 'neg' : ''}">${fmt(c.dxdy[i])}</span>`, fmt(c.dx[i] ** 2), fmt(c.dy[i] ** 2)]);
+  const tbl = table(['x', 'y', `dx = x − ${fmt(c.mx)}`, `dy = y − ${fmt(c.my)}`, 'dx·dy', 'dx²', 'dy²'], rows, [`Σx = ${fmt(c.Sx)}`, `Σy = ${fmt(c.Sy)}`, fmt(sum(c.dx), 6), fmt(sum(c.dy), 6), fmt(c.Sdxdy), fmt(c.Sdx2), fmt(c.Sdy2)], 'ctbl');
+  const den1 = n * c.Sx2 - c.Sx ** 2, den2 = n * c.Sy2 - c.Sy ** 2;
+  const pB = calc('Karl Pearson’s coefficient r', 'acc', f(`r = ${F(`Σ(x − ${XB})(y − ${YB})`, SQ(`Σ(x − ${XB})² · Σ(y − ${YB})²`))}`),
+    [`Means: ${XB} = ${F(fmt(c.Sx), n)} = <b>${fmt(c.mx)}</b>, ${YB} = ${F(fmt(c.Sy), n)} = <b>${fmt(c.my)}</b>`, `From the table: Σdx·dy = <b>${fmt(c.Sdxdy)}</b>, Σdx² = <b>${fmt(c.Sdx2)}</b>, Σdy² = <b>${fmt(c.Sdy2)}</b>`,
+     `r = ${F(fmt(c.Sdxdy), SQ(`${fmt(c.Sdx2)} × ${fmt(c.Sdy2)}`))} = ${F(fmt(c.Sdxdy), fmt(Math.sqrt(c.Sdx2 * c.Sdy2)))} = <b>${fmt(c.r, 3)}</b>`],
+    fmt(c.r, 3), `<b>Interpretation:</b> r = ${fmt(c.r, 2)}, a ${degree(c.r)} correlation between ${B.xl.toLowerCase()} and ${B.yl.toLowerCase()}.`);
+  const dB = calc('Same r, direct form', 'acc', f(`r = ${F('nΣxy − Σx·Σy', SQ('nΣx² − (Σx)²') + ' · ' + SQ('nΣy² − (Σy)²'))}`),
+    [`n = ${n}, Σx = ${fmt(c.Sx)}, Σy = ${fmt(c.Sy)}, Σxy = ${fmt(c.Sxy)}, Σx² = ${fmt(c.Sx2)}, Σy² = ${fmt(c.Sy2)}`,
+     `Numerator = ${n} × ${fmt(c.Sxy)} − ${fmt(c.Sx)} × ${p(c.Sy)} = <b>${fmt(n * c.Sxy - c.Sx * c.Sy)}</b>`, `Denominator = ${SQ(fmt(den1))} × ${SQ(fmt(den2))} = <b>${fmt(Math.sqrt(den1 * den2))}</b>`, `r = <b>${fmt((n * c.Sxy - c.Sx * c.Sy) / Math.sqrt(den1 * den2), 3)}</b>`],
+    fmt((n * c.Sxy - c.Sx * c.Sy) / Math.sqrt(den1 * den2), 3), `Useful when the means are not whole numbers, so deviations would be messy.`);
+  // Spearman
+  const rx = B.ranks ? givenRanks(c.xs) : rankDesc(c.xs), ry = B.ranks ? givenRanks(c.ys) : rankDesc(c.ys);
+  const d = rx.r.map((r, i) => r - ry.r[i]), d2 = d.map(t => t * t), Sd2 = sum(d2);
+  const groups = [...rx.groups.map(g => ({...g, v:'x'})), ...ry.groups.map(g => ({...g, v:'y'}))];
+  const corrT = sum(groups.map(g => (g.m ** 3 - g.m) / 12));
+  const R = 1 - 6 * (Sd2 + corrT) / (n * (n * n - 1));
+  const lbls = B.labels || P.map((_, i) => i + 1);
+  const srows = P.map((q, i) => [String(lbls[i]), fmt(q[0]), fmt(q[1]), fmt(rx.r[i]), fmt(ry.r[i]), fmt(d[i]), fmt(d2[i])]);
+  const stbl = table([B.labels ? 'Item' : '#', 'x', 'y', B.ranks ? 'Rank x (given)' : 'Rank x (highest = 1)', B.ranks ? 'Rank y (given)' : 'Rank y (highest = 1)', 'd', 'd²'], srows, ['Total', '', '', '', '', fmt(sum(d), 6), fmt(Sd2)], 'stbl');
+  const tieSteps = groups.length ? [`Tied groups: ${groups.map(g => `${g.m} items tie in ${g.v}${B.ranks ? '' : ` at ${fmt(g.value)} (ranks ${g.from}–${g.to} → each ${fmt(g.avg)})`}`).join('; ')}.`, `Correction = Σ ${F('m³ − m', 12)} = ${groups.map(g => F(`${g.m ** 3} − ${g.m}`, 12)).join(' + ')} = <b>${fmt(corrT, 3)}</b>`] : [`No ties, so no correction is needed.`];
+  const sB = calc('Spearman’s rank correlation R', 'mode', f(`R = 1 − ${F(`6[Σd² + Σ${F('m³ − m', 12)}]`, 'n(n² − 1)')}`),
+    [B.ranks ? `The data are already ranks.` : `Rank x and y separately in the same direction (highest = 1). Tied values share the average of the ranks they would occupy.`, `d = rank x − rank y. Check: Σd = ${fmt(sum(d), 6)} (must be 0). Σd² = <b>${fmt(Sd2)}</b>`, ...tieSteps,
+     `R = 1 − ${F(`6 × (${fmt(Sd2)} + ${fmt(corrT, 3)})`, `${n} × (${n * n} − 1)`)} = 1 − ${F(fmt(6 * (Sd2 + corrT), 3), n * (n * n - 1))} = <b>${fmt(R, 3)}</b>`],
+    fmt(R, 3), `<b>Interpretation:</b> ${degree(R)} agreement between the two rankings.`);
+  const diff = Math.abs(R - c.r);
+  $('#corrOut').innerHTML = `
+    <section class="panel"><h3>Where does r = ${fmt(c.r, 3)} sit on the scale?</h3>
+      <div class="scale"><div class="track"></div><div class="pin" style="left:${(c.r + 1) / 2 * 100}%"></div>${[-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].map(t => `<span class="lab" style="left:${(t + 1) / 2 * 100}%">${fmt(t)}</span>`).join('')}</div>
+      <p class="verdict"><b>${degree(c.r).replace(/^./, ch => ch.toUpperCase())} correlation.</b> ${c.r > 0 ? 'Points mostly sit in the green quadrants: when x is above its mean, y tends to be above its mean too.' : c.r < 0 ? 'Points mostly sit in the red quadrants: when x is above its mean, y tends to be below its mean.' : ''}</p>
+      <div class="tablewrap"><table><thead><tr><th class="txt">|r|</th><th class="txt">Interpretation</th></tr></thead><tbody><tr><td class="txt">1</td><td class="txt">Perfect</td></tr><tr><td class="txt">0.75 to below 1</td><td class="txt">High degree</td></tr><tr><td class="txt">0.50 to 0.75</td><td class="txt">Moderate degree</td></tr><tr><td class="txt">0.25 to 0.50</td><td class="txt">Low degree</td></tr><tr><td class="txt">below 0.25</td><td class="txt">Very low; near 0 = no linear correlation</td></tr></tbody></table></div></section>
+    <section class="panel"><h3>Working table for r</h3><p class="note">The dx·dy column is the heart of r: each point's contribution is positive in the green quadrants and negative in the red ones.${n > 15 ? ` With ${n} pairs this table is long, which is exactly why the scatter diagram is drawn first.` : ''}</p>${tbl}</section>
+    <div class="grid2">${pB}${dB}</div>
+    <section class="panel"><h3>Spearman’s rank correlation</h3><p class="note">Use Spearman for ranks or qualities that can be ordered but not measured (debate performance, brand preference), or when a few extreme values distort the data.</p>${stbl}</section>
+    ${sB}
+    <section class="panel"><h3>Pearson or Spearman?</h3><p>Here r = <b>${fmt(c.r, 3)}</b> and R = <b>${fmt(R, 3)}</b>. ${diff > 0.1 ? 'They differ noticeably. Ranks ignore how far apart values are, so extreme points or a curved but steady pattern affect the two differently.' : 'They are close, as expected for a roughly straight-line pattern without extreme points.'} Try adding one far-away point on the scatter and compare how much each changes.</p>
+      <div class="tablewrap"><table><thead><tr><th class="txt">Situation</th><th class="txt">Use</th></tr></thead><tbody><tr><td class="txt">Exact numerical values, roughly linear relation</td><td class="txt">Karl Pearson’s r</td></tr><tr><td class="txt">Ranks, opinions, qualities</td><td class="txt">Spearman’s R</td></tr><tr><td class="txt">A few extreme values distort the data</td><td class="txt">Spearman’s R</td></tr></tbody></table></div></section>`;
+  trOut(c);
+}
+function trOut(c){
+  c = c || corr(S.pairs); const {a, h, b, k} = S.tr;
+  const uv = S.pairs.map(q => [(q[0] - a) / h, (q[1] - b) / k]), c2 = corr(uv);
+  $('#trOut').innerHTML = `<div class="stats-row"><div class="stat"><span>r(x, y)</span><b>${fmt(c.r, 4)}</b></div><div class="stat"><span>r(u, v)</span><b>${fmt(c2.r, 4)}</b></div><div class="stat"><span>Signs of h, k</span><b>${h > 0 ? '+' : '−'} , ${k > 0 ? '+' : '−'}</b></div></div>
+    <p class="note">${(h > 0) === (k > 0) ? 'h and k have the same sign, so r is unchanged.' : 'Exactly one of h, k is negative, so r(u, v) = −r(x, y). This is the trap in the assertion–reason question 12.'}</p>`;
+}
+
+VIEWS.formulas = () => {
+  const R = (a, b, c) => `<tr><td class="txt">${a}</td><td class="txt">${b}</td><td class="txt">${c}</td></tr>`;
+  return `
+  <section class="panel"><div class="eyebrow">Revise the night before</div><h2>Formula sheet</h2>
+    <p class="lede">For frequency data, multiply each term by f and divide by N = Σf. For class intervals, x is the mid-value.</p>
+    <div class="tablewrap"><table><thead><tr><th class="txt">Measure</th><th class="txt">Formula</th><th class="txt">Remember</th></tr></thead><tbody>
+    ${R('Mean (grouped)', 'Σfx ÷ N, or A + h × Σfd ÷ N', 'Mid-values for classes')}
+    ${R('Median (grouped)', 'L + [(N/2 − cf) ÷ f] × h', 'Class found from cumulative frequency')}
+    ${R('Mode (grouped)', 'L + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h', 'Class with the highest frequency')}
+    ${R('Quartiles (grouped)', 'Replace N/2 by N/4 (Q₁) or 3N/4 (Q₃)', 'Same method as median')}
+    ${R('Range', 'L − S', 'Uses only 2 values')}
+    ${R('Coefficient of range', '(L − S) ÷ (L + S)', 'Unit-free')}
+    ${R('Quartile deviation', '(Q₃ − Q₁) ÷ 2', 'Ignores extremes')}
+    ${R('Mean deviation', 'Σ|x − A| ÷ n, A = mean or median', 'Least about the median')}
+    ${R('MD (frequency)', 'Σf|x − A| ÷ N', '')}
+    ${R('Coefficient of MD', 'MD ÷ A', 'Unit-free')}
+    ${R('Variance', 'Σ(x − x̄)² ÷ n = Σx² ÷ n − x̄²', 'Square of σ')}
+    ${R('Standard deviation', 'σ = √variance', 'Same unit as data')}
+    ${R('SD, step deviation', 'h × √[Σfd² ÷ N − (Σfd ÷ N)²], d = (x − A) ÷ h', 'Saves effort with big numbers')}
+    ${R('Effect of y = ax + b', 'σ<sub>y</sub> = |a| × σ<sub>x</sub>', 'Origin no effect, scale matters')}
+    ${R('Coefficient of variation', '(σ ÷ x̄) × 100', 'Lower = more consistent')}
+    ${R('Pearson’s skewness', '(Mean − Mode) ÷ σ, or 3(Mean − Median) ÷ σ', 'Sign = direction of tail')}
+    ${R('Bowley’s skewness', '(Q₃ + Q₁ − 2Q₂) ÷ (Q₃ − Q₁)', 'Between −1 and +1')}
+    ${R('Empirical relation', 'Mode = 3 Median − 2 Mean', 'Moderately skewed data')}
+    ${R('Kurtosis', 'β₂ = μ₄ ÷ μ₂²', '3 normal, more peaked > 3, flatter < 3')}
+    ${R('k-th percentile', 'Value at k(n + 1) ÷ 100 th item', 'Q₁ = P₂₅, Q₂ = P₅₀, Q₃ = P₇₅')}
+    ${R('Percentile rank', '(Values below x ÷ N) × 100', 'Position, not marks')}
+    ${R('Pearson’s r', 'Σdx·dy ÷ √(Σdx² × Σdy²)', '−1 ≤ r ≤ 1')}
+    ${R('Spearman’s R', '1 − 6Σd² ÷ [n(n² − 1)]', 'Σd = 0 always')}
+    ${R('Tie correction', 'add Σ(m³ − m) ÷ 12 to Σd²', 'm = size of each tie group')}
+    </tbody></table></div></section>
+  <div class="grid2">
+    <section class="panel"><h3>Mistakes to avoid</h3><div class="tablewrap"><table><thead><tr><th class="txt">Mistake</th><th class="txt">Correct approach</th></tr></thead><tbody>
+      ${[['Forgetting the modulus in mean deviation', 'Use |x − x̄|; signed deviations always sum to 0'], ['Using class limits instead of mid-values', 'x = (lower + upper) ÷ 2 for every class'], ['Dividing by n instead of N = Σf', 'In frequency tables, divide by the total frequency'], ['Forgetting to square-root the variance', 'σ = √variance; state both if asked'], ['Dropping h in the step-deviation formula', 'Multiply by h at the end'], ['Comparing σ of datasets with different means', 'Compare CV instead'], ['Saying “higher CV is better”', 'Lower CV means more consistent'], ['Ranking X and Y in different directions', 'Use the same rule (highest = 1) for both'], ['Giving tied items different ranks', 'Average the ranks, then add the tie correction'], ['Writing r = 1.2 or R = −1.5', 'Both must lie between −1 and +1; recheck'], ['Concluding cause from correlation', 'Say “associated with”, not “causes”']].map(r => `<tr><td class="txt">${r[0]}</td><td class="txt">${r[1]}</td></tr>`).join('')}
+    </tbody></table></div></section>
+    <section class="panel"><h3>Tips for full marks</h3><ul class="clean">
+      <li>Always draw the working table with a Total row. Examiners give step marks for f, fx, fd² even if the final answer slips.</li>
+      <li>Write the formula first, then substitute. A correct formula often earns a mark on its own.</li>
+      <li>Give units with dispersion answers (runs, ₹, minutes) and a % sign with CV.</li>
+      <li>End every numerical answer with one interpretation line, e.g. “r = 0.98, a very high positive correlation between study hours and marks.”</li>
+      <li>Self-checks: Σd = 0 in Spearman; Σ(x − x̄) = 0; σ ≥ 0; MD about the median ≤ MD about the mean.</li>
+      <li>Round only at the final step, normally to 2 decimal places.</li>
+      <li>For assertion–reason and MCQs, memorise the order of averages in skewed curves and the β₂ = 3 benchmark.</li>
+    </ul></section></div>`;
+};
+
+/* ================= render + events ================= */
+function renderTabs(){ $('#tabs').innerHTML = TABS.map(([id, l]) => `<button role="tab" aria-selected="${S.tab === id}" data-tab="${id}">${l}</button>`).join(''); }
+function render(){
+  renderTabs(); renderDsBar();
+  $('#main').innerHTML = VIEWS[S.tab]();
+  if (S.tab === 'dispersion'){ why1Out(); why2Out(); why3Out(); cmpOut(); osOut(); }
+  if (S.tab === 'shape') playOut();
+  if (S.tab === 'position') posOut();
+  if (S.tab === 'correlation') corrOut();
+}
+function go(tab){ S.tab = tab; try { localStorage.setItem('dsl-tab', tab); } catch(e){} render(); window.scrollTo({top:0}); }
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+$('#main').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b){ const a = b.dataset.act;
+    if (a === 'go') return go(b.dataset.tab);
+    if (a === 'open'){ loadDS(b.dataset.id); return go('averages'); }
+    if (a === 'toggle'){ S.showAll[b.dataset.key] = !S.showAll[b.dataset.key]; const y = window.scrollY; S.tab === 'correlation' ? corrOut() : render(); window.scrollTo({top:y}); return; }
+    if (a === 'gReset'){ S.g.f = GP.find(x => x.id === S.g.src).f.slice(); return render(); }
+    if (a === 'bvReset'){ loadBV(S.bv); return corrOut(); }
+    if (a === 'bvApply'){ const lines = $('#bvText').value.split(/\n+/).map(l => parseNums(l)).filter(q => q.length >= 2).map(q => [q[0], q[1]]);
+      if (lines.length < 3){ $('#bvErr').textContent = 'Enter at least 3 lines, each with an x and a y value.'; return; } S.pairs = lines; return corrOut(); }
+  }
+  const svg = e.target.closest('#scatter');
+  if (svg && SC){
+    const pt = e.target.closest('circle.pt');
+    if (pt){ if (S.pairs.length > 3) S.pairs.splice(Number(pt.dataset.i), 1); }
+    else { const P = svg.createSVGPoint(); P.x = e.clientX; P.y = e.clientY; const loc = P.matrixTransform(svg.getScreenCTM().inverse()); const [x, y] = SC.inv(loc.x, loc.y);
+      const dx = (SC.xt[1] - SC.xt[0]) / 10 || 0.1, dy = (SC.yt[1] - SC.yt[0]) / 10 || 0.1;
+      const r2 = (v, st) => Number((Math.round(v / st) * st).toFixed(6));
+      S.pairs.push([r2(x, dx), r2(y, dy)]); }
+    corrOut();
+  }
+});
+$('#main').addEventListener('input', e => {
+  const t = e.target, id = t.id;
+  if (id === 'oa'){ S.oa = Number(t.value); osOut(); }
+  else if (id === 'ob'){ S.ob = Number(t.value); osOut(); }
+  else if (id === 'wx'){ S.wx = Number(t.value); why1Out(); }
+  else if (id === 'wc'){ S.wc = Number(t.value); why3Out(); }
+  else if (id === 'eps'){ S.eps = Number(t.value); playOut(); }
+  else if (id === 'tail'){ S.tail = Number(t.value); playOut(); }
+  else if (id === 'kS'){ S.k = Number(t.value); posOut(); }
+  else if (id === 'prS'){ S.prv = Number(t.value); $('#prN').value = S.prv; posOut(); }
+});
+$('#main').addEventListener('change', e => {
+  const t = e.target, id = t.id;
+  if (id === 'cmpA'){ S.cmpA = t.value; cmpOut(); }
+  else if (id === 'cmpB'){ S.cmpB = t.value; cmpOut(); }
+  else if (id === 'prN'){ const v = Number(t.value); if (isFinite(v)){ S.prv = v; $('#prS').value = v; posOut(); } }
+  else if (id === 'gSrc'){ S.g.src = t.value; S.g.Ai = null; if (t.value !== 'current') S.g.f = GP.find(x => x.id === t.value).f.slice(); else { S.g.cs = null; S.g.cw = null; } render(); }
+  else if (id === 'gStart'){ const v = Number(t.value); if (isFinite(v) && v <= Math.min(...S.values)) S.g.cs = v; render(); }
+  else if (id === 'gW'){ const v = Number(t.value); const rng0 = Math.max(...S.values) - Math.min(...S.values); if (v > 0 && (rng0 / v) <= 40) S.g.cw = v; render(); }
+  else if (id === 'gA'){ S.g.Ai = Number(t.value); render(); }
+  else if (id.startsWith('gf-')){ const i = Number(id.slice(3)); S.g.f[i] = Math.max(0, Math.round(Number(t.value) || 0)); render(); }
+  else if (id === 'bvSel'){ loadBV(t.value); $('#bvNote').textContent = BV.find(b => b.id === S.bv).note; corrOut(); }
+  else if (['tra', 'trb', 'trh', 'trk'].includes(id)){ const key = id.slice(2); const v = Number(t.value); if (isFinite(v) && v !== 0) S.tr[key] = v; trOut(); }
+});
+let lastW = 0, rt;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const w = $('#main').clientWidth; if (Math.abs(w - lastW) > 30){ lastW = w; const y = window.scrollY; render(); window.scrollTo({top:y}); } }, 200); });
+render(); lastW = $('#main').clientWidth;
+</script>
+
+</body></html>

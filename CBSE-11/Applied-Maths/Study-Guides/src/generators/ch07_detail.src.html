@@ -1,0 +1,452 @@
+<section class="chap t3">
+<div class="chead"><div><div class="cnum">Chapter 7 · Unit III Calculus</div><h2>Calculus</h2>
+<div class="sub">functions · domain &amp; range · types &amp; graphs · operations &amp; composition · limits (LHL/RHL, methods, standard limits) · continuity · derivative (first principle) · algebra of derivatives · chain rule · applications</div></div><div class="cmeta">Unit III · 12 marks</div></div>
+
+<div class="card"><h3>🎯 What the book expects you to do (Learning Outcomes)</h3>
+<div class="two"><ol style="margin:0">
+<li>Identify a function; find its <b>domain</b> and <b>range</b>.</li>
+<li>Classify functions: polynomial, rational, exponential, logarithmic, greatest integer, modulus, signum …</li>
+<li>Draw a function's graph &amp; identify the function from a graph.</li>
+<li>Explain <b>limit</b> and <b>continuity</b>.</li></ol>
+<ol start="5" style="margin:0">
+<li>Explain the derivative as the <b>instantaneous rate of change</b>.</li>
+<li>Find derivatives of algebraic functions by <b>first principle</b>.</li>
+<li>Differentiate sum, difference, product, quotient (and composite) functions.</li>
+<li>Apply differentiation in real-life &amp; business contexts.</li></ol></div>
+<div class="flow"><span class="step">Functions</span><span class="arr">→</span><span class="step">Limits</span><span class="arr">→</span><span class="step">Continuity</span><span class="arr">→</span><span class="step">Derivative (1st principle)</span><span class="arr">→</span><span class="step">Rules: + − × ÷, chain</span><span class="arr">→</span><span class="step">Applications</span></div>
+<p style="margin-top:3px"><b>Notation used by the book:</b> <span class="f">log x</span> means the natural log <span class="f">log<sub>e</sub>x</span> (so <span class="f">d/dx log x = 1/x</span>, <span class="f">d/dx a<sup>x</sup> = a<sup>x</sup> log a</span>).</p></div>
+
+<!-- ====================================================== -->
+<h3 class="sh">1. Functions (7.1)</h3>
+<p><span class="k">Variables</span> are quantities that change (temperature, speed). When a change in one quantity triggers a response in another (hours worked → wages, side of square → area, price → demand), the connection is the "seed" of a function.</p>
+<div class="two">
+<div><div class="lbl">Relation that is NOT a function (book's table)</div>
+<table class="c"><tr><th>Hours</th><th>Earnings (₹)</th></tr><tr><td>1</td><td>150</td></tr><tr><td>1</td><td>500</td></tr><tr><td>1</td><td>10000</td></tr><tr><td>2</td><td>125000</td></tr><tr><td>3</td><td>227000</td></tr></table>
+<p style="font-size:.92em">Same input (1 hour) → different outputs ⇒ relation, <b>not</b> a function (it can't predict earnings).</p></div>
+<div><div class="def"><div class="dt">Function</div>When two variables are connected by a <b>rule</b> so that the value of one can be predicted from the other, the relation is a <b>function</b>. Think of an <b>input–output machine</b>: input <span class="f">x</span> (from the domain) → output <span class="f">f(x)</span> (in the range).</div>
+<div class="flow" style="justify-content:center"><span class="step">input x</span><span class="arr">→</span><span class="step" style="background:var(--bg)">⚙ f</span><span class="arr">→</span><span class="step">output f(x)</span></div>
+<b>Properties of the machine</b><ol><li>Every input must produce <b>exactly one</b> output.</li><li>The same input cannot give different outputs.</li><li>Two different inputs <b>may</b> give the same output.</li></ol></div></div>
+
+<h4 class="ssh">7.1.1 Dependent and independent variables</h4>
+<div class="two"><div>
+<table class="c"><tr><th>x (side)</th><td>5</td><td>6</td><td>8</td><td>9</td><td>10</td><td>22</td></tr><tr><th>y = x<sup>2</sup> (area)</th><td>25</td><td>36</td><td>64</td><td>81</td><td>100</td><td>484</td></tr></table>
+<p>y depends on x: area of a square depends on its side.</p></div>
+<div><ul><li><span class="k">Independent variable (x)</span>: the value you set / manipulate — the <b>input</b>.</li>
+<li><span class="k">Dependent variable (y)</span>: the result; its value depends on x — the <b>output</b>.</li>
+<li>Book Ex 1: In <span class="f">A = πr<sup>2</sup></span>, radius r is independent, area A is dependent.</li></ul></div></div>
+
+<h4 class="ssh">7.1.2 Domain, co-domain and range</h4>
+<div class="def"><div class="dt">Domain · Range · Co-domain</div>
+<b>Domain</b> = set of all possible values of the independent variable x (all inputs for which f(x) is defined).<br>
+<b>Range</b> = complete set of all resulting values of the dependent variable y after substituting the domain.<br>
+<b>Co-domain</b> = the larger set in which the outputs lie; <b>range ⊆ co-domain</b>.<br>
+For one input there cannot be many outputs, but one output can come from more than one input.</div>
+<div class="two">
+<div class="fig">{{sqrt}}<div class="cap">f(x) = √(x+4): domain x ≥ −4 (can't take √ of a negative), range y ≥ 0 (graph on/above x-axis)</div></div>
+<div><div class="lbl">How to find the domain (real functions)</div>
+<table><tr><th>If f(x) contains…</th><th>Condition</th></tr>
+<tr><td>polynomial only</td><td>domain = R</td></tr>
+<tr><td>denominator g(x)</td><td>g(x) ≠ 0</td></tr>
+<tr><td>even root √(g(x))</td><td>g(x) ≥ 0</td></tr>
+<tr><td>log g(x)</td><td>g(x) &gt; 0</td></tr></table>
+<p><b>Book examples:</b> domain of <span class="f">x<sup>2</sup></span> = R; domain of <span class="f">1/x</span> = R − {0}.</p>
+<p><b>Range:</b> solve y = f(x) for x / use the graph / use facts like <span class="f">x<sup>2</sup> ≥ 0</span>, <span class="f">|x| ≥ 0</span>, <span class="f">√ ≥ 0</span>, <span class="f">a<sup>x</sup> &gt; 0</span>.</p></div></div>
+
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 2) f(x) = x<sup>2</sup> + 1. Find f(0) and f(−1).</div><div class="sol">f(0) = 0<sup>2</sup> + 1 = <span class="ans">1</span>; f(−1) = (−1)<sup>2</sup> + 1 = <span class="ans">2</span></div></div>
+<div class="ex"><div class="q">(Book Ex 4) f(x) = x<sup>2</sup> − 2, domain {−1, −2, 0, 2}. List f as ordered pairs. Is it a function?</div><div class="sol">f(−1) = −1, f(−2) = 2, f(0) = −2, f(2) = 2<br>f = {(−1, −1), (−2, 2), (0, −2), (2, 2)} — <span class="ans">function</span> (each element has exactly one image; −2 and 2 sharing image 2 is allowed).</div></div></div>
+
+<div class="ex"><div class="q">(Book Ex 3) State whether each mapping is a function; if yes give domain and range.</div>
+<div class="sol"><div class="two" style="align-items:center"><div class="fig" style="display:flex;gap:4px;justify-content:center">{{map1}}{{map2}}</div>
+<div>(i) <b>Function</b>: every element of X = {1, 2, 3, 4} has exactly one image (2 and 3 both → b is fine).<br>Domain = {1, 2, 3, 4}, <span class="ans">Range = {a, b, c}</span><br>(ii) <span class="ans">NOT a function</span>: element 3 has two images (2 and 4).</div></div></div></div>
+
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 5) f = {(1, 1), (2, 3), (0, −1), (−1, −3), …}, f(x) = ax + b. Find a, b.</div><div class="sol">(1, 1): a + b = 1 … (1)<br>(2, 3): 2a + b = 3 … (2)<br>(2) − (1): a = 2 ⇒ b = −1<br><span class="ans">a = 2, b = −1; f(x) = 2x − 1</span> (check: f(0) = −1 ✓, f(−1) = −3 ✓)</div></div>
+<div class="ex"><div class="q">(Book Ex 6) n(A) = p, n(B) = q. Number of functions from A to B?</div><div class="sol">Each of the p elements of A has q choices in B ⇒ q × q × … (p times) = <span class="ans">q<sup>p</sup></span>.<br>e.g. n(A) = 3, n(B) = 2 ⇒ 2<sup>3</sup> = 8 functions.</div></div></div>
+
+<div class="two">
+<div class="ex"><div class="q">(Practice 12) Domain and range of f(x) = √(25 − x<sup>2</sup>).</div><div class="sol">Need 25 − x<sup>2</sup> ≥ 0 ⇒ x<sup>2</sup> ≤ 25 ⇒ −5 ≤ x ≤ 5.<br>Max value at x = 0: √25 = 5; min at x = ±5: 0.<br><span class="ans">Domain [−5, 5], Range [0, 5]</span></div></div>
+<div class="ex"><div class="q">(Practice 8, MCQ) Domain and range of f(x) = (4 − x)/(x − 4).</div><div class="sol">x ≠ 4. For x ≠ 4, (4 − x)/(x − 4) = −(x − 4)/(x − 4) = −1.<br><span class="ans">Domain R − {4}, Range {−1} → (C)</span></div></div></div>
+
+<div class="two">
+<div><h4 class="ssh">Vertical Line Test</h4>
+<p>A graph represents a function <b>iff no vertical line cuts it at more than one point</b>. If some vertical line meets the curve at 2 or more points, one x has many y's ⇒ not a function.</p>
+<p style="font-size:.92em">Book CYP 7.3 answer: graphs A (zig-zag going back) and B (circle) are <b>not</b> functions; C and D are functions.</p></div>
+<div class="fig" style="display:flex;gap:4px;justify-content:center;align-items:flex-end">{{vlt1}}{{vlt2}}</div></div>
+
+<div class="trap"><h4>🪤 Common mistakes — functions</h4><ul>
+<li>"Two inputs share an output ⇒ not a function" ✗ — that is allowed. Only <b>one input → two outputs</b> breaks it.</li>
+<li>Relation {(1,21), (1,31), (2,41)} is <b>not</b> a function (1 has two images). "A person and their mobile numbers" — not a function (a person may have many numbers). "Student → roll number" — function.</li>
+<li>Range is not always the co-domain: f(x) = x<sup>2</sup> from R to R has range [0, ∞), not R.</li></ul></div>
+
+<!-- ====================================================== -->
+<h3 class="sh">2. Types of functions &amp; their graphs (7.1.3)</h3>
+<p>A graph shows how a function behaves, how one quantity changes with another, and the domain &amp; range visually.</p>
+<div class="def"><div class="dt">(a) Polynomial function</div>
+f : R → R, <span class="f">f(x) = a<sub>0</sub>x<sup>n</sup> + a<sub>1</sub>x<sup>n−1</sup> + a<sub>2</sub>x<sup>n−2</sup> + … + a<sub>n−1</sub>x + a<sub>n</sub></span>, where a<sub>0</sub>, a<sub>1</sub>, … are real numbers and <b>n is a non-negative integer</b>. Degree = n if a<sub>0</sub> ≠ 0.<br>
+✔ <span class="f">x<sup>3</sup> − x<sup>2</sup> + √2 x + 3</span> (degree 3) &nbsp; ✔ <span class="f">3x + 1</span> (linear) &nbsp; ✔ <span class="f">−7x<sup>0</sup></span> (degree 0, constant) &nbsp; ✘ <span class="f">x<sup>3/2</sup> + 2x + 1</span> (power not a whole number)<br>
+Special cases: <b>constant</b> f(x) = c (degree 0, horizontal line, range {c}); <b>identity</b> f(x) = x (line y = x through O, range R); square x<sup>2</sup> (parabola, range [0, ∞)); cube x<sup>3</sup> (range R).</div>
+<div class="def"><div class="dt">(b) Rational function</div>
+Quotient of two polynomials: <span class="f">f(x) = <span class="fr"><span>h(x)</span><span>g(x)</span></span>, g(x) ≠ 0</span>. Domain = R minus the zeros of the denominator.<br>
+Book: <span class="f">f(x) = <span class="fr"><span>2x<sup>3</sup> + x + 5</span><span>x<sup>2</sup> − 3x</span></span></span> — not defined at x = 0 and x = 3 (since x<sup>2</sup> − 3x = x(x − 3) = 0 there) ⇒ <b>domain = R − {0, 3}</b>. Simplest example: 1/x (hyperbola, domain &amp; range R − {0}).</div>
+<div class="def"><div class="dt">(c) Exponential function</div>
+<span class="f">f(x) = a<sup>x</sup></span>, x ∈ R, base <b>a &gt; 0, a ≠ 1</b>. &nbsp; a &gt; 1 ⇒ <b>strictly increasing</b>; 0 &lt; a &lt; 1 ⇒ <b>strictly decreasing</b>; (a = 1 gives the horizontal line y = 1).<br>
+Domain = R; <b>Range = (0, ∞)</b> — a<sup>x</sup> is always positive; every graph passes through (0, 1). Most important: <span class="f">e<sup>x</sup></span> (e ≈ 2.718).
+<span style="font-size:.9em;color:#b91c1c"> Book misprint: it says "range of a<sup>x</sup> is R"; correct is the set of positive reals (0, ∞), as its own words "always positive" show.</span></div>
+<div class="def"><div class="dt">(d) Logarithmic function</div>
+Inverse of the exponential: <span class="f">y = log<sub>a</sub>x ⇔ x = a<sup>y</sup></span>, a &gt; 0, a ≠ 1. Domain = (0, ∞) (x &gt; 0), Range = R. Every graph passes through (1, 0) since log<sub>a</sub>1 = 0. Book shows bases 2, e and 10.</div>
+<div class="def"><div class="dt">(e) Greatest integer (step) function</div>
+<span class="f">f(x) = [x]</span> = greatest integer ≤ x. &nbsp; [2.7] = 2, [5] = 5, [0.4] = 0, <b>[−2.3] = −3</b>, [−1] = −1. Domain R, range Z (integers). Graph = steps: closed dot at left end, open dot at right end; jumps at every integer.</div>
+<div class="two">
+<div class="def"><div class="dt">(f) Modulus (absolute value)</div>
+<span class="f">f(x) = |x| = { x, if x ≥ 0 ; −x, if x &lt; 0 }</span><br>Domain R, range [0, ∞). V-shaped graph, vertex at O.</div>
+<div class="def"><div class="dt">(g) Signum function</div>
+<span class="f">sgn(x) = { −1, x &lt; 0 ; 0, x = 0 ; 1, x &gt; 0 }</span><br>Domain R, range {−1, 0, 1}. Also sgn x = |x|/x for x ≠ 0.</div></div>
+
+<div class="three">
+<div class="fig">{{const}}<div class="cap">Constant f(x) = c · range {c}</div></div>
+<div class="fig">{{ident}}<div class="cap">Identity f(x) = x · range R</div></div>
+<div class="fig">{{square}}<div class="cap">Polynomial x<sup>2</sup>: parabola, symmetric about y-axis, lowest point (0,0)</div></div>
+<div class="fig">{{cube}}<div class="cap">Polynomial x<sup>3</sup> · domain &amp; range R</div></div>
+<div class="fig">{{recip}}<div class="cap">Rational 1/x: hyperbola, never touches axes, break at x = 0</div></div>
+<div class="fig">{{sqrtx}}<div class="cap">√x · domain [0, ∞), range [0, ∞)</div></div>
+<div class="fig">{{expo}}<div class="cap">a<sup>x</sup>: a &gt; 1 increasing, 0 &lt; a &lt; 1 decreasing, all through (0, 1)</div></div>
+<div class="fig">{{logs}}<div class="cap">log<sub>2</sub>x, log<sub>e</sub>x, log<sub>10</sub>x: all through (1, 0), only x &gt; 0</div></div>
+<div class="fig">{{gif}}<div class="cap">[x]: ● included, ○ excluded; breaks at every integer</div></div>
+<div class="fig">{{modf}}<div class="cap">|x|: V-shape, range [0, ∞)</div></div>
+<div class="fig">{{sgn}}<div class="cap">sgn x: −1, 0, 1</div></div>
+<div><table style="font-size:.86em"><tr><th>f(x)</th><th>Domain</th><th>Range</th></tr>
+<tr><td>c</td><td>R</td><td>{c}</td></tr><tr><td>x, x<sup>3</sup></td><td>R</td><td>R</td></tr><tr><td>x<sup>2</sup>, |x|</td><td>R</td><td>[0, ∞)</td></tr><tr><td>1/x</td><td>R−{0}</td><td>R−{0}</td></tr><tr><td>√x</td><td>[0, ∞)</td><td>[0, ∞)</td></tr><tr><td>a<sup>x</sup></td><td>R</td><td>(0, ∞)</td></tr><tr><td>log<sub>a</sub>x</td><td>(0, ∞)</td><td>R</td></tr><tr><td>[x]</td><td>R</td><td>Z</td></tr><tr><td>sgn x</td><td>R</td><td>{−1,0,1}</td></tr></table></div>
+</div>
+
+<div class="memo"><h4>🧠 Recognise a graph in 2 seconds</h4>
+<b>Horizontal line</b> → constant · <b>line through O at 45°</b> → identity · <b>U</b> → x<sup>2</sup> · <b>V</b> → |x| · <b>staircase</b> → [x] · <b>three pieces −1, 0, 1</b> → signum · <b>through (0,1), hugs x-axis</b> → a<sup>x</sup> · <b>through (1,0), hugs y-axis</b> → log x · <b>two branches in opposite quadrants</b> → 1/x.<br>
+Exponential vs log: <span class="big">EXP → (0,1) · LOG → (1,0)</span> (they swap, because they are inverses). Bigger base ⇒ e<sup>x</sup>, 10<sup>x</sup> rise faster than 2<sup>x</sup> for x &gt; 0 (CYP 7.2: steepest = 10<sup>x</sup>, then e<sup>x</sup>, then 2<sup>x</sup>).</div>
+
+<div class="trap"><h4>🪤 Common mistakes — types</h4><ul>
+<li>[−2.3] = −3, not −2 (go <b>down</b> to the integer on the left on the number line).</li>
+<li>x<sup>3/2</sup>, √x, 1/x are <b>not</b> polynomials (powers must be 0, 1, 2, …).</li>
+<li>a<sup>x</sup> never touches 0 ⇒ range is (0, ∞), not [0, ∞) and not R.</li></ul></div>
+
+<!-- ====================================================== -->
+<h3 class="sh">3. Operations on functions &amp; composite functions (7.1.4–7.1.5)</h3>
+<table><tr><th>Operation</th><th>Rule</th><th>Domain</th><th>Book example (f = x<sup>2</sup>, g = 3x)</th></tr>
+<tr><td>Sum</td><td>(f + g)(x) = f(x) + g(x)</td><td>common domain D<sub>f</sub> ∩ D<sub>g</sub></td><td>x<sup>2</sup> + 3x, domain R</td></tr>
+<tr><td>Difference</td><td>(f − g)(x) = f(x) − g(x)</td><td>D<sub>f</sub> ∩ D<sub>g</sub></td><td>x<sup>2</sup> − 3x</td></tr>
+<tr><td>Product</td><td>(f.g)(x) = f(x).g(x)</td><td>D<sub>f</sub> ∩ D<sub>g</sub></td><td>x<sup>2</sup>.3x = 3x<sup>3</sup>, domain R</td></tr>
+<tr><td>Quotient</td><td>(f/g)(x) = f(x)/g(x)</td><td>D<sub>f</sub> ∩ D<sub>g</sub> minus {x : g(x) = 0}</td><td>x<sup>2</sup>/3x = x/3, <b>x ≠ 0</b></td></tr>
+<tr><td>Composite</td><td>(fog)(x) = f(g(x))</td><td>x in D<sub>g</sub> with g(x) in D<sub>f</sub></td><td>output of g becomes input of f</td></tr></table>
+<div class="two">
+<div>
+<div class="ex"><div class="q">(Book Ex 7) f(x) = √x, g(x) = x − 2. Domain of f + g.</div><div class="sol">D<sub>f</sub>: x ≥ 0; D<sub>g</sub> = R. (f + g)(x) = √x + x − 2, defined where both are defined: <span class="ans">x ≥ 0, i.e. [0, ∞)</span><br><span style="font-size:.9em;color:#b91c1c">(Book prints "x &gt; 0" in one line — x = 0 is allowed; book's own answer to Practice 11 is [0, ∞).)</span></div></div>
+<div class="ex"><div class="q">(Book Ex 11) f(x) = x + 1, g(x) = x − 2. Find f/g.</div><div class="sol">(f/g)(x) = <span class="fr"><span>x + 1</span><span>x − 2</span></span>; denominator is 0 at x = 2 ⇒ <span class="ans">domain R − {2}</span></div></div>
+<div class="ex"><div class="q">(Book Ex 12) f(x) = x<sup>2</sup>, g(x) = x + 1. Find fog.</div><div class="sol">(fog)(x) = f(g(x)) = f(x + 1) = <span class="ans">(x + 1)<sup>2</sup></span>, domain R. Graph: parabola y = x<sup>2</sup> shifted <b>left</b> by 1 unit.</div></div>
+</div>
+<div><div class="fig">{{ops}}<div class="cap">Adding g(x) = x shifts &amp; tilts the parabola (vertex (−½, −¼)); composing with x + 1 shifts it 1 unit left (vertex (−1, 0)). Product x·x = x<sup>2</sup>: a line becomes a curve.</div></div>
+<div class="tip"><h4>💡 Graph observations the book asks for</h4>y = x<sup>2</sup>: parabola opening up, symmetric about y-axis, lowest point (0, 0), range y ≥ 0. Sum changes shape &amp; position; product can introduce curvature; quotient 1/x has a break at x = 0; composite (x+1)<sup>2</sup> is x<sup>2</sup> shifted left.</div></div></div>
+
+<div class="ex"><div class="q">(Book "Quick Practice") f(x) = x<sup>2</sup>, g(x) = 3x + 1. Find (a) f + g (b) f − g (c) f.g (d) f/g (e) fog (f) gof, with domains.</div>
+<div class="sol"><div class="fgrid c3"><span class="f">(a) x<sup>2</sup> + 3x + 1, R</span><span class="f">(b) x<sup>2</sup> − 3x − 1, R</span><span class="f">(c) 3x<sup>3</sup> + x<sup>2</sup>, R</span><span class="f">(d) x<sup>2</sup>/(3x + 1), R − {−1/3}</span><span class="f">(e) f(3x+1) = (3x + 1)<sup>2</sup>, R</span><span class="f">(f) g(x<sup>2</sup>) = 3x<sup>2</sup> + 1, R</span></div>
+(e) ≠ (f) ⇒ <span class="ans">in general fog ≠ gof</span> (Practice Q6 answer: fog = (3x + 1)<sup>2</sup> → (B)).</div></div>
+
+<div class="trap"><h4>🪤 Composite-function traps</h4><ul><li>fog means <b>g first, then f</b>: (fog)(x) = f(g(x)). Read from the right.</li><li>For f/g remove zeros of g(x) from the domain <b>before</b> cancelling (x<sup>2</sup>/3x = x/3 still needs x ≠ 0).</li></ul></div>
+
+<!-- ====================================================== -->
+<h3 class="sh">4. Limit of a function (7.2.1)</h3>
+<div class="two"><div>
+<p><b>Idea:</b> the limit describes the behaviour of f(x) when x gets <b>very close</b> to a value a (not necessarily equal to a). Historically: a circle is the limit of regular polygons with more and more sides.</p>
+<p>Area of regular polygon = ½ × perimeter × (distance of centre from a side). As side → 0, perimeter → 2πr and distance → r:</p>
+<div class="fbig">A = ½ × 2πr × r = πr<sup>2</sup></div></div>
+<div class="fig">{{polyc}}<div class="cap">More sides ⇒ polygon → circle (limiting case)</div></div></div>
+
+<p>Book shows three graphs that are all undefined at x = 2 but behave differently near 2: (a) <span class="f">(x<sup>2</sup> − 4)/(x − 2)</span> — a line with a hole (approaches 4); (b) <span class="f">|x − 2|/(x − 2)</span> — jumps from −1 to 1; (c) <span class="f">1/(x − 2)<sup>2</sup></span> — shoots up to ∞. "Undefined at 2" doesn't tell the full story — the <b>limit</b> does.</p>
+<div class="two"><div>
+<table class="c" style="font-size:.88em"><tr><th>x</th><td>0.9</td><td>0.99</td><td><b>1</b></td><td>1.01</td><td>1.1</td></tr><tr><th>f(x) = <span class="fr"><span>x<sup>2</sup> − 1</span><span>x − 1</span></span></th><td>1.9</td><td>1.99</td><td><b>undef.</b></td><td>2.01</td><td>2.1</td></tr></table>
+<p>As x → 1 (from either side), f(x) → 2, though f(1) is not defined:</p>
+<div class="fbig">lim<sub>x→1</sub> <span class="fr"><span>x<sup>2</sup> − 1</span><span>x − 1</span></span> = 2</div></div>
+<div class="fig">{{hole}}<div class="cap">Graph is the line y = x + 1 with a hole at (1, 2)</div></div></div>
+
+<div class="def"><div class="dt">Limit, LHL and RHL</div>
+<span class="f">lim<sub>x→a</sub> f(x) = L</span> means f(x) gets as close as we like to L when x is close to (but ≠) a.<br>
+<b>LHL</b> <span class="f">lim<sub>x→a<sup>−</sup></sub> f(x)</span>: x approaches a from values <b>less than a</b> (from the left). &nbsp; <b>RHL</b> <span class="f">lim<sub>x→a<sup>+</sup></sub> f(x)</span>: from values <b>greater than a</b> (from the right).<br>
+<b>The limit exists ⇔ LHL and RHL both exist (finite) and LHL = RHL</b>; then lim = common value. If LHL ≠ RHL ⇒ <b>limit does not exist</b>.</div>
+
+<h4 class="ssh">Algebra of limits (if both limits on the right exist and are finite)</h4>
+<div class="fgrid"><span class="f">lim (f + g)(x) = lim f(x) + lim g(x)</span><span class="f">lim (f − g)(x) = lim f(x) − lim g(x)</span><span class="f">lim (f.g)(x) = lim f(x) . lim g(x)</span><span class="f">lim (f/g)(x) = lim f(x) / lim g(x), lim g(x) ≠ 0</span></div>
+<p style="font-size:.92em">(all limits as x → a; also lim k·f(x) = k·lim f(x).)</p>
+
+<h4 class="ssh">Methods of evaluating limits</h4>
+<div class="flow"><span class="step">1. Substitute x = a</span><span class="arr">→</span><span class="step">finite number? ⇒ that's the limit</span><span class="arr">→</span><span class="step">0/0? ⇒ factorise / rationalise / standard formula</span><span class="arr">→</span><span class="step">piecewise, |x|, [x]? ⇒ LHL &amp; RHL</span></div>
+<table><tr><th>Method</th><th>When</th><th>How</th></tr>
+<tr><td><b>Direct substitution</b></td><td>f is defined (polynomial, rational with non-zero denominator…)</td><td>lim = f(a). Book Ex 13: lim<sub>x→3</sub> 4x = 12.</td></tr>
+<tr><td><b>Factorisation</b></td><td>rational f/g gives <b>0/0</b> at x = a</td><td>(x − a) is a factor of both; factorise, cancel (x − a), then substitute.</td></tr>
+<tr><td><b>Rationalisation</b></td><td>square roots give 0/0</td><td>multiply num. &amp; den. by the conjugate (√A + B), simplify, cancel, substitute.</td></tr>
+<tr><td><b>Standard formula</b></td><td>form (x<sup>n</sup> − a<sup>n</sup>)/(x − a)</td><td>lim = n a<sup>n−1</sup></td></tr>
+<tr><td><b>Standard results</b></td><td>e<sup>x</sup>, a<sup>x</sup>, log forms</td><td>convert to (e<sup>□</sup> − 1)/□ etc. (table below)</td></tr>
+<tr><td><b>LHL/RHL</b></td><td>piecewise, |x|, [x], x/|x|</td><td>compute each side using the correct piece; compare.</td></tr></table>
+
+<div class="card"><h3>📌 Standard limits (book list)</h3>
+<div class="fgrid c3">
+<span class="f">lim<sub>x→a</sub> <span class="fr"><span>x<sup>n</sup> − a<sup>n</sup></span><span>x − a</span></span> = n a<sup>n−1</sup></span>
+<span class="f">lim<sub>x→0</sub> e<sup>x</sup> = 1; lim<sub>x→c</sub> e<sup>x</sup> = e<sup>c</sup></span>
+<span class="f">lim<sub>x→0</sub> a<sup>x</sup> = 1; lim<sub>x→c</sub> a<sup>x</sup> = a<sup>c</sup></span>
+<span class="f">lim<sub>x→c</sub> log x = log c, c &gt; 0</span>
+<span class="f">lim<sub>x→0</sub> (1 + x)<sup>1/x</sup> = e</span>
+<span class="f">lim<sub>x→0</sub> <span class="fr"><span>log(1 + x)</span><span>x</span></span> = 1</span>
+<span class="f">lim<sub>x→0</sub> <span class="fr"><span>e<sup>x</sup> − 1</span><span>x</span></span> = 1</span>
+<span class="f">lim<sub>x→0</sub> <span class="fr"><span>a<sup>x</sup> − 1</span><span>x</span></span> = log a</span>
+<span class="f">(a &gt; 0, a ≠ 1 for a<sup>x</sup>)</span></div>
+<p style="margin-top:3px">Useful extension: <span class="f">lim<sub>x→0</sub> (e<sup>kx</sup> − 1)/x = k</span>, <span class="f">lim<sub>x→0</sub> (a<sup>kx</sup> − 1)/x = k log a</span> (multiply and divide by k).</p></div>
+
+<h4 class="ssh">Worked examples — substitution &amp; factorisation</h4>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 13) lim<sub>x→0</sub> <span class="fr"><span>6x<sup>2</sup> − 7x</span><span>x</span></span></div><div class="sol">Substitution gives 0/0. <span class="fr"><span>x(6x − 7)</span><span>x</span></span> = 6x − 7 (x ≠ 0)<br>lim<sub>x→0</sub>(6x − 7) = <span class="ans">−7</span></div></div>
+<div class="ex"><div class="q">(Book Ex 18 i) lim<sub>x→1</sub> <span class="fr"><span>x<sup>2</sup> + 2x − 3</span><span>x − 1</span></span></div><div class="sol">At x = 1: (1 + 2 − 3)/(1 − 1) = 0/0. x<sup>2</sup> + 2x − 3 = (x − 1)(x + 3)<br>lim<sub>x→1</sub>(x + 3) = 1 + 3 = <span class="ans">4</span></div></div></div>
+<div class="ex"><div class="q">(Book Ex 18 ii) lim<sub>x→1</sub> <span class="fr"><span>(2x − 3)(√x − 1)</span><span>2x<sup>2</sup> + x − 3</span></span></div><div class="sol">0/0 at x = 1. Factorise: 2x<sup>2</sup> + x − 3 = (2x + 3)(x − 1), and x − 1 = (√x − 1)(√x + 1).<br>
+= lim<sub>x→1</sub> <span class="fr"><span>(2x − 3)(√x − 1)</span><span>(2x + 3)(√x − 1)(√x + 1)</span></span> = lim<sub>x→1</sub> <span class="fr"><span>2x − 3</span><span>(2x + 3)(√x + 1)</span></span> = <span class="fr"><span>−1</span><span>(5)(2)</span></span> = <span class="ans">−1/10</span></div></div>
+
+<h4 class="ssh">Worked examples — standard formula (xⁿ − aⁿ)/(x − a)</h4>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 15 i) lim<sub>x→2</sub> <span class="fr"><span>x<sup>4</sup> − 16</span><span>x − 2</span></span></div><div class="sol">= lim <span class="fr"><span>x<sup>4</sup> − 2<sup>4</sup></span><span>x − 2</span></span> = 4(2)<sup>3</sup> = <span class="ans">32</span></div></div>
+<div class="ex"><div class="q">(Book Ex 15 ii) lim<sub>x→1</sub> <span class="fr"><span>x<sup>12</sup> − 1</span><span>x<sup>9</sup> − 1</span></span></div><div class="sol">Divide num. &amp; den. by (x − 1): = <span class="fr"><span>12(1)<sup>11</sup></span><span>9(1)<sup>8</sup></span></span> = 12/9 = <span class="ans">4/3</span></div></div>
+<div class="ex"><div class="q">(Book Ex 15 iii) lim<sub>x→−2</sub> <span class="fr"><span>x<sup>3</sup> + 8</span><span>x<sup>5</sup> + 32</span></span></div><div class="sol">x<sup>3</sup> + 8 = x<sup>3</sup> − (−2)<sup>3</sup>, x<sup>5</sup> + 32 = x<sup>5</sup> − (−2)<sup>5</sup>. Divide each by x − (−2):<br>= <span class="fr"><span>3(−2)<sup>2</sup></span><span>5(−2)<sup>4</sup></span></span> = 12/80 = <span class="ans">3/20</span><br><span style="font-size:.9em;color:#b91c1c">Book misprints the limit as x → −3; the working (and answer 3/20) is for x → −2.</span></div></div>
+<div class="ex"><div class="q">(Book Ex 15 iv) lim<sub>x→0</sub> <span class="fr"><span>(1 + x)<sup>5</sup> − 1</span><span>x</span></span></div><div class="sol">Put 1 + x = h; x → 0 ⇒ h → 1:<br>lim<sub>h→1</sub> <span class="fr"><span>h<sup>5</sup> − 1<sup>5</sup></span><span>h − 1</span></span> = 5(1)<sup>4</sup> = <span class="ans">5</span></div></div>
+<div class="ex"><div class="q">(Book Ex 16) lim<sub>x→2</sub> <span class="fr"><span>x<sup>n</sup> − 2<sup>n</sup></span><span>x − 2</span></span> = 80, n ∈ N. Find n.</div><div class="sol">n·2<sup>n−1</sup> = 80. Try n = 5: 5 × 2<sup>4</sup> = 80 ✓ ⇒ <span class="ans">n = 5</span></div></div>
+<div class="ex"><div class="q">(Practice 16) lim<sub>x→a</sub> <span class="fr"><span>x<sup>5</sup> − a<sup>5</sup></span><span>x − a</span></span> = 405. Find a.</div><div class="sol">5a<sup>4</sup> = 405 ⇒ a<sup>4</sup> = 81 ⇒ <span class="ans">a = 3 or −3</span></div></div>
+<div class="ex"><div class="q">(CYP 7.4 Q3) lim<sub>x→2</sub> <span class="fr"><span>x<sup>10</sup> − 1024</span><span>x<sup>5</sup> − 32</span></span></div><div class="sol">= <span class="fr"><span>10·2<sup>9</sup></span><span>5·2<sup>4</sup></span></span> = 5120/80 = <span class="ans">64</span></div></div>
+<div class="ex"><div class="q">(CYP 7.4 Q1a) lim<sub>x→1</sub> ( <span class="fr"><span>2</span><span>1 − x<sup>2</sup></span></span> + <span class="fr"><span>1</span><span>x − 1</span></span> )</div><div class="sol">1/(x − 1) = −(1 + x)/(1 − x<sup>2</sup>). Sum = <span class="fr"><span>2 − 1 − x</span><span>1 − x<sup>2</sup></span></span> = <span class="fr"><span>1 − x</span><span>(1 − x)(1 + x)</span></span> = <span class="fr"><span>1</span><span>1 + x</span></span> → <span class="ans">1/2</span></div></div></div>
+
+<h4 class="ssh">Worked examples — rationalisation and exponential/log limits</h4>
+<div class="two">
+<div class="ex"><div class="q">(Practice 15) lim<sub>x→1</sub> <span class="fr"><span>√(3 + x) − √(5 − x)</span><span>x<sup>2</sup> − 1</span></span></div><div class="sol">Multiply by conjugate √(3+x) + √(5−x): numerator → (3 + x) − (5 − x) = 2(x − 1).<br>= lim <span class="fr"><span>2(x − 1)</span><span>(x − 1)(x + 1)(√(3+x) + √(5−x))</span></span> = <span class="fr"><span>2</span><span>2(2 + 2)</span></span> = <span class="ans">1/4</span></div></div>
+<div class="ex"><div class="q">(Book Ex 27) lim<sub>x→0</sub> <span class="fr"><span>e<sup>5x</sup> − 1</span><span>x</span></span></div><div class="sol">= lim <span class="fr"><span>e<sup>5x</sup> − 1</span><span>5x</span></span> × 5 = 5 × 1 = <span class="ans">5</span></div></div>
+<div class="ex"><div class="q">(Book Ex 28 i) lim<sub>x→0</sub> <span class="fr"><span>c<sup>x</sup> − 1</span><span>d<sup>x</sup> − 1</span></span></div><div class="sol">Divide num. &amp; den. by x: = <span class="fr"><span>lim (c<sup>x</sup> − 1)/x</span><span>lim (d<sup>x</sup> − 1)/x</span></span> = <span class="ans"><span class="fr"><span>log c</span><span>log d</span></span></span></div></div>
+<div class="ex"><div class="q">(Book Ex 28 ii) lim<sub>x→0</sub> <span class="fr"><span>e<sup>3x</sup> − e<sup>2x</sup></span><span>x</span></span></div><div class="sol">= lim [ <span class="fr"><span>e<sup>3x</sup> − 1</span><span>3x</span></span>·3 − <span class="fr"><span>e<sup>2x</sup> − 1</span><span>2x</span></span>·2 ] = 3 × 1 − 2 × 1 = <span class="ans">1</span></div></div>
+<div class="ex"><div class="q">(Book Ex 28 iii) lim<sub>x→0</sub> <span class="fr"><span>2<sup>x</sup> − 1</span><span>√(1 + x) − 1</span></span></div><div class="sol">× <span class="fr"><span>√(1+x) + 1</span><span>√(1+x) + 1</span></span>: denominator → (1 + x) − 1 = x.<br>= lim <span class="fr"><span>2<sup>x</sup> − 1</span><span>x</span></span> · (√(1+x) + 1) = log 2 · (1 + 1) = <span class="ans">2 log 2</span></div></div>
+<div class="ex"><div class="q">(CYP 7.4 Q4) lim<sub>x→0</sub> <span class="fr"><span>log(3 + x) − log(3 − x)</span><span>x</span></span></div><div class="sol">log(3 + x) = log 3 + log(1 + x/3). Numerator = log(1 + x/3) − log(1 − x/3).<br>= <span class="fr"><span>1</span><span>3</span></span>·1 + <span class="fr"><span>1</span><span>3</span></span>·1 = <span class="ans">2/3</span> (using lim log(1+t)/t = 1)</div></div>
+<div class="ex"><div class="q">(Practice 17) lim<sub>x→0</sub> <span class="fr"><span>e<sup>x</sup> − e<sup>−x</sup></span><span>x</span></span></div><div class="sol">= lim <span class="fr"><span>e<sup>x</sup> − 1</span><span>x</span></span> + lim <span class="fr"><span>e<sup>−x</sup> − 1</span><span>−x</span></span> = 1 + 1 = <span class="ans">2</span></div></div>
+<div class="ex"><div class="q">(CYP 7.4 Q2) lim<sub>x→5</sub> <span class="fr"><span>3<sup>x</sup> − 3<sup>5</sup></span><span>x − 5</span></span></div><div class="sol">Put x = 5 + h: <span class="fr"><span>3<sup>5</sup>(3<sup>h</sup> − 1)</span><span>h</span></span> → <span class="ans">3<sup>5</sup> log 3</span></div></div></div>
+
+<h4 class="ssh">Worked examples — LHL and RHL</h4>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 17) f(x) = x + 2 (x &lt; 1); 3x − 1 (x ≥ 1). Find LHL, RHL, lim at x = 1.</div><div class="sol">LHL = lim<sub>x→1<sup>−</sup></sub>(x + 2) = 3; RHL = lim<sub>x→1<sup>+</sup></sub>(3x − 1) = 2.<br>3 ≠ 2 ⇒ <span class="ans">lim<sub>x→1</sub> f(x) does not exist</span></div></div>
+<div class="fig">{{jump}}<div class="cap">Ex 17: a jump at x = 1 ⇒ no limit</div></div>
+<div class="ex"><div class="q">(Book Ex 18, LHL/RHL) f(x) = 2x + 1 (x &lt; 2); x + 3 (x ≥ 2). lim<sub>x→2</sub> f(x)?</div><div class="sol">LHL = 2(2) + 1 = 5; RHL = 2 + 3 = 5 ⇒ <span class="ans">limit = 5</span></div></div>
+<div class="ex"><div class="q">(Book Ex 19) lim<sub>x→0</sub> |x|</div><div class="sol">|x| = −x (x &lt; 0), x (x ≥ 0). LHL = lim(−x) = 0, RHL = lim x = 0 ⇒ <span class="ans">0</span></div></div>
+<div class="ex"><div class="q">(Book Ex 20) lim<sub>x→0</sub> <span class="fr"><span>|x|</span><span>x</span></span></div><div class="sol">|x|/x = −1 (x &lt; 0), 1 (x &gt; 0). LHL = −1, RHL = 1, −1 ≠ 1 ⇒ <span class="ans">does not exist</span> (same for x/|x|, Practice 14).</div></div>
+<div class="fig">{{absx}}<div class="cap">|x|/x: −1 on the left, +1 on the right</div></div>
+<div class="ex"><div class="q">(Book Ex 21) lim<sub>x→2<sup>−</sup></sub>[x] and lim<sub>x→2<sup>+</sup></sub>[x]</div><div class="sol">x = 1.9, 1.99 … ⇒ [x] = 1 ⇒ LHL = 1. x = 2.1, 2.01 … ⇒ [x] = 2 ⇒ RHL = 2.<br>1 ≠ 2 ⇒ <span class="ans">lim<sub>x→2</sub>[x] does not exist</span> (true at every integer).</div></div>
+<div class="ex"><div class="q">(Book Ex 22/23/24) Find lim at the joining point.</div><div class="sol">Ex 22: x<sup>2</sup> − 1 (x ≤ 1), 2x − 2 (x &gt; 1): LHL = 0 = RHL ⇒ <span class="ans">0</span><br>Ex 23: x<sup>2</sup> + 1 (x &lt; 0), x + 1 (x ≥ 0): LHL = 1 = RHL ⇒ <span class="ans">1</span><br>Ex 24: x<sup>2</sup> + 2x (x &lt; 1), 3x − 1 (x ≥ 1): 3 ≠ 2 ⇒ <span class="ans">DNE</span></div></div>
+<div class="ex"><div class="q">(Book Ex 25) f(x) = 2x + k (x &lt; 3); x + 5 (x ≥ 3); lim<sub>x→3</sub> f(x) exists. Find k.</div><div class="sol">LHL = 6 + k, RHL = 8. Limit exists ⇒ 6 + k = 8 ⇒ <span class="ans">k = 2</span></div></div>
+<div class="ex"><div class="q">(Book Ex 26) f(x) = x<sup>2</sup> − 1 (x ≤ 1); −x<sup>2</sup> − 1 (x &gt; 1). Does lim<sub>x→1</sub> f(x) exist?</div><div class="sol">LHL = 1 − 1 = 0; RHL = −1 − 1 = −2. 0 ≠ −2 ⇒ <span class="ans">limit does not exist</span>.<br><span style="font-size:.9em;color:#b91c1c">Book's last line wrongly writes "LHL = RHL, limit exists" — its own numbers 0 and −2 differ.</span></div></div>
+<div class="ex"><div class="q">(CYP 7.4 Q5) f(x) = (x − |x|)/x (x ≠ 0), −2 (x = 0). lim<sub>x→0</sub> f(x)?</div><div class="sol">x &lt; 0: |x| = −x ⇒ f = 2x/x = 2 (LHL = 2). x &gt; 0: f = 0 (RHL = 0). ⇒ <span class="ans">does not exist</span></div></div>
+</div>
+
+<div class="memo"><h4>🧠 Limit-solving order</h4><span class="big">S · F · R · S · L</span> — <b>S</b>ubstitute → <b>F</b>actorise → <b>R</b>ationalise → <b>S</b>tandard formula → <b>L</b>HL/RHL. "0/0" is a signal to <i>simplify</i>, never an answer. For a piece-wise function, the <b>&lt;</b> piece gives LHL, the <b>&gt;</b> piece gives RHL.</div>
+<div class="trap"><h4>🪤 Common mistakes — limits</h4><ul>
+<li>Writing "limit = 0/0" or "undefined" — 0/0 is an <b>indeterminate form</b>; simplify first.</li>
+<li>The limit at a does not care about f(a): lim<sub>x→2</sub>(x<sup>2</sup> − 4)/(x − 2) = 4 even though f(2) is undefined.</li>
+<li>(x<sup>n</sup> − a<sup>n</sup>)/(x − a) → n a<sup>n−1</sup> (power drops by one): for x<sup>3</sup> − 8 at 2 it is 3·2<sup>2</sup> = 12, not 3·2<sup>3</sup>.</li>
+<li>For [x] approaching 2 from the left, [x] = 1 (not 2).</li></ul></div>
+
+<!-- ====================================================== -->
+<h3 class="sh">5. Continuity of a function (7.2.2)</h3>
+<div class="two"><div>
+<p>For f(x) = (x<sup>2</sup> − 1)/(x − 1) the value approached at 1 is the same (2) from both sides. That is not always so — in the book's graph, LHL at 2 is 2 but RHL is 1, so the limit does not exist and the graph <b>breaks</b> at x = 2: the function is <b>discontinuous</b>. For f(x) = x<sup>2</sup>, lim<sub>x→a</sub> f(x) = f(a) at every a — a smooth curve with no break: <b>continuous</b>.</p>
+<div class="def"><div class="dt">Continuity at x = a</div>f is continuous at x = a if its finite value at a equals its limiting value at a:
+<div class="fbig">lim<sub>x→a<sup>−</sup></sub> f(x) = lim<sub>x→a<sup>+</sup></sub> f(x) = f(a)</div>
+i.e. <b>LHL = RHL = value of the function</b>. Three checks: (1) f(a) is defined; (2) lim<sub>x→a</sub> f(x) exists; (3) lim<sub>x→a</sub> f(x) = f(a).</div></div>
+<div class="fig">{{piece}}<div class="cap">Book's graph: LHL = 2 ≠ RHL = 1 at x = 2 ⇒ discontinuous at 2</div></div></div>
+
+<table><tr><th>Situation at x = a</th><th>Continuous?</th><th>Book example</th></tr>
+<tr><td>polynomial / rational with denominator ≠ 0</td><td>✔ (just substitute)</td><td>Ex 29 x<sup>2</sup> + 3x + 2 at 1: f(1) = 6 = lim; Ex 30 (x+2)/(x−3) at 1: −3/2 both</td></tr>
+<tr><td>f(a) not defined, limit exists</td><td>✘ (removable: define f(a) = limit)</td><td>Ex 31 (x<sup>2</sup> − 4)/(x − 2) at 2: lim = 4, f(2) undefined; set f(2) = 4 to make it continuous</td></tr>
+<tr><td>LHL ≠ RHL (jump)</td><td>✘</td><td>Ex 33 x + 1 (x &lt; 2), x + 3 (x ≥ 2): 3 ≠ 5; Ex 38 [x] at 2</td></tr>
+<tr><td>lim exists but ≠ f(a)</td><td>✘</td><td>Ex 34 f = x<sup>2</sup> (x ≠ 2), 5 (x = 2): lim 4 ≠ 5</td></tr>
+<tr><td>LHL = RHL = f(a)</td><td>✔</td><td>Ex 32 x + 2 / 3 / 2x + 1 at 1: 3 = 3 = 3; Ex 37 |x − 3| at 3: 0 = 0</td></tr></table>
+
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 32) f(x) = x + 2 (x &lt; 1); 3 (x = 1); 2x + 1 (x &gt; 1). Continuous at x = 1?</div><div class="sol">LHL = 1 + 2 = 3; RHL = 2(1) + 1 = 3; f(1) = 3.<br>LHL = RHL = f(1) ⇒ <span class="ans">continuous at x = 1</span></div></div>
+<div class="ex"><div class="q">(Book Ex 35) f(x) = x<sup>2</sup> + k (x ≤ 1); 2x + 1 (x &gt; 1) continuous at x = 1. Find k.</div><div class="sol">LHL = 1 + k (= f(1)); RHL = 2 + 1 = 3.<br>1 + k = 3 ⇒ <span class="ans">k = 2</span></div></div>
+<div class="ex"><div class="q">(Book Ex 36) f(x) = ax + b (x &lt; 2); 5 (x = 2); 3x − 1 (x &gt; 2) continuous at 2. Find the condition on a, b.</div><div class="sol">f(2) = 5; RHL = 3(2) − 1 = 5; LHL = 2a + b.<br>⇒ <span class="ans">2a + b = 5</span> (one more condition is needed to find a, b uniquely).</div></div>
+<div class="ex"><div class="q">(Book Ex 38) Is [x] continuous at x = 2?</div><div class="sol">LHL = 1 (x slightly less than 2), RHL = 2 ⇒ LHL ≠ RHL ⇒ <span class="ans">not continuous at 2</span>. [x] is discontinuous at <b>every integer</b> (CYP 7.4 Q8: all integral points).</div></div>
+<div class="ex"><div class="q">(Book Ex 39) Is f(x) = √x (domain x ≥ 0) continuous at x = 0?</div><div class="sol">Only the right side exists: f(0) = 0, lim<sub>x→0<sup>+</sup></sub> √x = 0 ⇒ lim<sub>x→0<sup>+</sup></sub> f(x) = f(0) ⇒ <span class="ans">continuous at 0</span> (from the right).</div></div>
+<div class="ex"><div class="q">(CYP 7.4 Q7) f(x) = ax + 1 (x ≤ 3); bx + 3 (x &gt; 3) continuous at 3. Relation between a, b?</div><div class="sol">LHL = f(3) = 3a + 1; RHL = 3b + 3 ⇒ 3a + 1 = 3b + 3 ⇒ <span class="ans">3a = 3b + 2</span></div></div>
+<div class="ex"><div class="q">(Practice 18) f(x) = (x<sup>2</sup> − x − 6)/(x − 3) (x ≠ 3), 5 (x = 3). Show f is continuous at 3.</div><div class="sol">x<sup>2</sup> − x − 6 = (x − 3)(x + 2) ⇒ lim<sub>x→3</sub> (x + 2) = 5 = f(3) ⇒ <span class="ans">continuous</span></div></div>
+<div class="ex"><div class="q">(Practice 19) f(x) = kx + 1 (x ≤ 5); 3x − 5 (x &gt; 5) continuous at 5. Find k.</div><div class="sol">5k + 1 = 3(5) − 5 = 10 ⇒ <span class="ans">k = 9/5</span></div></div>
+<div class="ex"><div class="q">(Practice 20) f(x) = |x| + 3 (x ≤ −3); −2x (−3 &lt; x &lt; 3); 6x + 2 (x &gt; 3). Points of discontinuity?</div><div class="sol">At −3: LHL = f(−3) = 3 + 3 = 6, RHL = −2(−3) = 6 ✓ continuous.<br>At 3: LHL = −6, RHL = 20 ⇒ jump (f(3) is not even defined). <span class="ans">Discontinuous only at x = 3</span></div></div>
+<div class="ex"><div class="q">(CYP 7.4 Q6) Continuity of f(x) = x − |x| at x = 0.</div><div class="sol">LHL: x − (−x) = 2x → 0; RHL: x − x = 0; f(0) = 0 ⇒ <span class="ans">continuous</span></div></div></div>
+
+<div class="card t4"><h3>📌 Points to remember (book)</h3><ol style="margin:0">
+<li>A constant function f(x) = c is continuous everywhere.</li><li>f(x) = x<sup>n</sup>, n ∈ N is continuous on R.</li><li>f(x) = |x| is continuous on R (even though its graph has a corner at 0).</li><li>Polynomial functions are always continuous; a rational function is continuous wherever its denominator ≠ 0.</li>
+<li>[x] is discontinuous at every integer; sgn x and |x|/x are discontinuous at 0.</li></ol></div>
+<div class="tip"><h4>💡 How marks are given in continuity / "find k" questions</h4>Write three separate lines — <b>LHL = …</b>, <b>RHL = …</b>, <b>f(a) = …</b> — then the condition "for continuity LHL = RHL = f(a)" and solve. Each line usually carries a step mark. In the f(a) line use the piece that has the "=" sign (≤ or ≥).</div>
+
+<!-- ====================================================== -->
+<h3 class="sh">6. Differentiation — instantaneous rate of change (7.3)</h3>
+<p><b>Differentiation</b> is the process of finding how a function changes. The <b>derivative</b> is the <b>instantaneous rate of change</b>, i.e. the <b>slope of the tangent</b> to the curve at a point.</p>
+<div class="two">
+<div><h4 class="ssh">7.3.1 Motion of a particle</h4>
+<p>A particle moves on a straight line from fixed point O; distance s depends on time t: s = s(t). With constant velocity 22 m/s, <span class="f">s = 22t</span> and the slope is the same everywhere:</p>
+<div class="fbig">velocity = <span class="fr"><span>Δs</span><span>Δt</span></span> = 22 m/s</div>
+<p>If velocity is not constant, Δs/Δt gives only the <b>average</b> velocity over Δt. Velocity at an instant is the limiting value as Δt → 0:</p>
+<div class="fbig">v(t) = lim<sub>Δt→0</sub> <span class="fr"><span>Δs</span><span>Δt</span></span> = <span class="fr"><span>ds</span><span>dt</span></span></div>
+<p>= slope of the tangent at t. Instantaneous velocity = derivative of s w.r.t. t.</p></div>
+<div><div class="fig">{{s22}}<div class="cap">s = 22t: equal Δs for equal Δt ⇒ constant slope 22</div></div>
+<div class="fig">{{tangent}}<div class="cap">As h → 0, Q → P and the secant becomes the tangent</div></div></div></div>
+
+<h4 class="ssh">7.3.2 Derivative by first principle (definition)</h4>
+<div class="def"><div class="dt">Derivative</div>The derivative of y = f(x) measures the rate at which y changes with respect to x.
+<div class="two"><div class="fbig">f′(a) = lim<sub>h→0</sub> <span class="fr"><span>f(a + h) − f(a)</span><span>h</span></span></div><div class="fbig">f′(x) = <span class="fr"><span>dy</span><span>dx</span></span> = lim<sub>h→0</sub> <span class="fr"><span>f(x + h) − f(x)</span><span>h</span></span></div></div>
+When this limit exists, f is <b>differentiable</b> at a. Notations: f′(x), dy/dx, df/dx, y′. Using this definition = <b>first principle</b> (ab-initio).</div>
+<div class="flow"><span class="step">① write f(x+h)</span><span class="arr">→</span><span class="step">② f(x+h) − f(x), simplify</span><span class="arr">→</span><span class="step">③ divide by h, cancel h</span><span class="arr">→</span><span class="step">④ put h → 0</span></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 40) y = 2x<sup>2</sup> + 3x by first principle.</div><div class="sol">f(x + h) = 2(x + h)<sup>2</sup> + 3(x + h) = 2x<sup>2</sup> + 4xh + 2h<sup>2</sup> + 3x + 3h<br>f(x + h) − f(x) = 4xh + 2h<sup>2</sup> + 3h<br>f′(x) = lim<sub>h→0</sub> <span class="fr"><span>4xh + 2h<sup>2</sup> + 3h</span><span>h</span></span> = lim(4x + 2h + 3) = <span class="ans">4x + 3</span></div></div>
+<div class="ex"><div class="q">f(x) = 1/x by first principle.</div><div class="sol">f(x + h) − f(x) = <span class="fr"><span>1</span><span>x + h</span></span> − <span class="fr"><span>1</span><span>x</span></span> = <span class="fr"><span>−h</span><span>x(x + h)</span></span><br>f′(x) = lim<sub>h→0</sub> <span class="fr"><span>−1</span><span>x(x + h)</span></span> = <span class="ans">−1/x<sup>2</sup></span></div></div>
+<div class="ex"><div class="q">f(x) = √x by first principle.</div><div class="sol"><span class="fr"><span>√(x+h) − √x</span><span>h</span></span> × <span class="fr"><span>√(x+h) + √x</span><span>√(x+h) + √x</span></span> = <span class="fr"><span>h</span><span>h(√(x+h) + √x)</span></span><br>h → 0: f′(x) = <span class="ans">1/(2√x)</span> (rationalisation!)</div></div>
+<div class="ex"><div class="q">f(x) = x<sup>2</sup> by first principle; slope of tangent at x = 3.</div><div class="sol">(x + h)<sup>2</sup> − x<sup>2</sup> = 2xh + h<sup>2</sup> ⇒ f′(x) = lim(2x + h) = 2x.<br>Slope at x = 3: <span class="ans">6</span></div></div></div>
+
+<div class="card"><h3>📌 Standard derivatives (derived from first principle)</h3>
+<table class="c"><tr><th>f(x)</th><td>c</td><td>x<sup>n</sup></td><td>x</td><td>x<sup>2</sup></td><td>√x</td><td>1/x</td><td>e<sup>x</sup></td><td>a<sup>x</sup></td><td>log x</td><td>log<sub>a</sub>x</td><td>log|x|</td></tr>
+<tr><th>f′(x)</th><td>0</td><td>n x<sup>n−1</sup></td><td>1</td><td>2x</td><td><span class="fr"><span>1</span><span>2√x</span></span></td><td>−<span class="fr"><span>1</span><span>x<sup>2</sup></span></span></td><td>e<sup>x</sup></td><td>a<sup>x</sup> log a</td><td><span class="fr"><span>1</span><span>x</span></span></td><td><span class="fr"><span>1</span><span>x log a</span></span></td><td><span class="fr"><span>1</span><span>x</span></span>, x ≠ 0</td></tr></table>
+<p style="margin-top:2px">Also d/dx(k·f) = k·f′ ⇒ d/dx(kx<sup>n</sup>) = knx<sup>n−1</sup>. log|x|: d/dx|x| = x/|x| ⇒ d/dx log|x| = <span class="fr"><span>1</span><span>|x|</span></span>·<span class="fr"><span>x</span><span>|x|</span></span> = x/|x|<sup>2</sup> = x/x<sup>2</sup> = 1/x.</p></div>
+<div class="ex"><div class="q">(Book Ex 41) Differentiate (i) x<sup>7</sup> (ii) √x (iii) x<sup>−4</sup></div><div class="sol">(i) <span class="ans">7x<sup>6</sup></span> &nbsp; (ii) x<sup>1/2</sup> ⇒ ½x<sup>−1/2</sup> = <span class="ans">1/(2√x)</span> &nbsp; (iii) <span class="ans">−4x<sup>−5</sup> = −4/x<sup>5</sup></span></div></div>
+
+<!-- ====================================================== -->
+<h3 class="sh">7. Algebra of derivatives (7.4)</h3>
+<div class="def"><div class="dt">Rules (f, g differentiable on a common domain; u = f(x), v = g(x))</div>
+<table><tr><th>Rule</th><th>Function form</th><th>Short form (u = f(x), v = g(x))</th></tr>
+<tr><td>(i) Sum</td><td class="f">d/dx [f(x) + g(x)] = f′(x) + g′(x)</td><td class="f">(u + v)′ = u′ + v′</td></tr>
+<tr><td>(ii) Difference</td><td class="f">d/dx [f(x) − g(x)] = f′(x) − g′(x)</td><td class="f">(u − v)′ = u′ − v′</td></tr>
+<tr><td>(iii) Product</td><td class="f">d/dx [f(x).g(x)] = f′(x).g(x) + f(x).g′(x)</td><td class="f">(uv)′ = u′v + v′u</td></tr>
+<tr><td>(iv) Quotient</td><td class="f">d/dx <span class="fr"><span>f(x)</span><span>g(x)</span></span> = <span class="fr"><span>f′(x).g(x) − f(x).g′(x)</span><span>(g(x))<sup>2</sup></span></span></td><td class="f"><span class="fr"><span>u</span><span>v</span></span>′ = <span class="fr"><span>u′v − v′u</span><span>v<sup>2</sup></span></span></td></tr></table></div>
+<div class="def"><div class="dt">7.4.2 Chain rule (function of a function)</div>
+If y = f(u) and u = g(x), i.e. y = f(g(x)):
+<div class="fbig"><span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>dy</span><span>du</span></span> · <span class="fr"><span>du</span><span>dx</span></span> &nbsp;&nbsp; i.e. &nbsp; <span class="fr"><span>d</span><span>dx</span></span>[f(g(x))] = f′(g(x)) · g′(x)</div>
+Differentiate the <b>outer</b> function (keeping the inner unchanged) × derivative of the <b>inner</b>. e.g. y = (3x<sup>2</sup> + 1)<sup>5</sup> ⇒ dy/dx = 5(3x<sup>2</sup> + 1)<sup>4</sup> × 6x = <b>30x(3x<sup>2</sup> + 1)<sup>4</sup></b>.</div>
+<div class="fgrid c3"><span class="f">d/dx [g(x)]<sup>n</sup> = n[g(x)]<sup>n−1</sup>·g′(x)</span><span class="f">d/dx e<sup>g(x)</sup> = e<sup>g(x)</sup>·g′(x)</span><span class="f">d/dx log g(x) = g′(x)/g(x)</span><span class="f">d/dx √g(x) = g′(x)/(2√g(x))</span><span class="f">d/dx a<sup>g(x)</sup> = a<sup>g(x)</sup> log a · g′(x)</span><span class="f">d/dx (ax + b)<sup>n</sup> = na(ax + b)<sup>n−1</sup></span></div>
+
+<div class="memo"><h4>🧠 Remember the rules</h4>
+Product: <span class="big">"first × d(second) + second × d(first)"</span><br>
+Quotient: <span class="big">"Low d-High minus High d-Low, over Low squared"</span> — v·u′ − u·v′ over v<sup>2</sup>. The <b>minus</b> makes the order matter (start with the denominator × derivative of numerator).<br>
+Chain: <span class="big">"Outside-in: derivative of outer × derivative of inner"</span></div>
+
+<div class="lbl">Book Ex 42 — 14 quick derivatives (all verified)</div>
+<table><tr><th>y</th><th>dy/dx</th><th>y</th><th>dy/dx</th></tr>
+<tr><td>(i) 2/x</td><td>−2/x<sup>2</sup></td><td>(viii) 1/√(3 − x) = (3 − x)<sup>−1/2</sup></td><td>1/[2(3 − x)<sup>3/2</sup>] (chain: inner derivative −1)</td></tr>
+<tr><td>(ii) 1/√x = x<sup>−1/2</sup></td><td>−1/(2x<sup>3/2</sup>)</td><td>(ix) x<sup>2</sup> + x + 3</td><td>2x + 1</td></tr>
+<tr><td>(iii) 1/x<sup>3</sup> = x<sup>−3</sup></td><td>−3/x<sup>4</sup></td><td>(x) (x + 2)<sup>3</sup></td><td>3(x + 2)<sup>2</sup></td></tr>
+<tr><td>(iv) (x<sup>2</sup> + 1)/x = x + 1/x</td><td>1 − 1/x<sup>2</sup></td><td>(xi) x<sup>3</sup> + 4x<sup>2</sup> + 3x + 2</td><td>3x<sup>2</sup> + 8x + 3</td></tr>
+<tr><td>(v) (x<sup>2</sup> − 1)/x = x − 1/x</td><td>1 + 1/x<sup>2</sup></td><td>(xii) (x<sup>2</sup> + 1)(x − 5) = x<sup>3</sup> − 5x<sup>2</sup> + x − 5</td><td>3x<sup>2</sup> − 10x + 1</td></tr>
+<tr><td>(vi) (x + 1)/(x + 2)</td><td>[(x+2) − (x+1)]/(x+2)<sup>2</sup> = 1/(x + 2)<sup>2</sup></td><td>(xiii) √(2x<sup>2</sup> + 1)</td><td>½(2x<sup>2</sup>+1)<sup>−1/2</sup>·4x = 2x/√(2x<sup>2</sup> + 1)</td></tr>
+<tr><td>(vii) kx<sup>n</sup></td><td>knx<sup>n−1</sup></td><td>(xiv) (2x + 3)/(x − 2)</td><td>[2(x−2) − (2x+3)]/(x−2)<sup>2</sup> = −7/(x − 2)<sup>2</sup></td></tr></table>
+
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 45 i) √(2x − 3), x &gt; 3/2</div><div class="sol">f′ = ½(2x − 3)<sup>−1/2</sup> · 2 = <span class="ans">1/√(2x − 3)</span></div></div>
+<div class="ex"><div class="q">(Book Ex 45 ii) (3x<sup>2</sup> − 5x + 1)<sup>7</sup></div><div class="sol">dy/dx = 7(3x<sup>2</sup> − 5x + 1)<sup>6</sup> · d/dx(3x<sup>2</sup> − 5x + 1) = <span class="ans">7(3x<sup>2</sup> − 5x + 1)<sup>6</sup>(6x − 5)</span></div></div>
+<div class="ex"><div class="q">(Book Ex 47 i) 5<sup>x</sup> + log x</div><div class="sol">= <span class="ans">5<sup>x</sup> log 5 + 1/x</span></div></div>
+<div class="ex"><div class="q">(Book Ex 47 ii) 8<sup>x</sup>/x<sup>8</sup></div><div class="sol">y = 8<sup>x</sup>·x<sup>−8</sup>. Product rule: 8<sup>x</sup> log 8 · x<sup>−8</sup> + 8<sup>x</sup>(−8x<sup>−9</sup>) = 8<sup>x</sup>x<sup>−9</sup>(x log 8 − 8) = <span class="ans">8<sup>x</sup>(x log 8 − 8)/x<sup>9</sup></span></div></div>
+<div class="ex"><div class="q">(CYP 7.5 1ii) (x<sup>2</sup> + 1)(x<sup>3</sup> − 2x + 5) — product rule</div><div class="sol">u′v + uv′ = 2x(x<sup>3</sup> − 2x + 5) + (x<sup>2</sup> + 1)(3x<sup>2</sup> − 2)<br>= 2x<sup>4</sup> − 4x<sup>2</sup> + 10x + 3x<sup>4</sup> + x<sup>2</sup> − 2 = <span class="ans">5x<sup>4</sup> − 3x<sup>2</sup> + 10x − 2</span><br><span style="font-size:.9em;color:#b91c1c">Book's answer key prints x<sup>4</sup> − 3x<sup>2</sup> + 10x − 2; the coefficient 5 is missing.</span></div></div>
+<div class="ex"><div class="q">(CYP 7.5 Q2) y = (x<sup>2</sup> − x + 1)/(x<sup>2</sup> + x + 1) — quotient rule</div><div class="sol">Num. = (2x − 1)(x<sup>2</sup> + x + 1) − (x<sup>2</sup> − x + 1)(2x + 1) = (2x<sup>3</sup> + x<sup>2</sup> + x − 1) − (2x<sup>3</sup> − x<sup>2</sup> + x + 1) = 2x<sup>2</sup> − 2<br>dy/dx = <span class="ans">(2x<sup>2</sup> − 2)/(x<sup>2</sup> + x + 1)<sup>2</sup></span></div></div>
+<div class="ex"><div class="q">(CYP 7.5 1iv, v) (iv) x e<sup>x</sup> log x &nbsp; (v) log(x<sup>2</sup> + 5x + 6)</div><div class="sol">(iv) three factors: (1)e<sup>x</sup>log x + x e<sup>x</sup> log x + x e<sup>x</sup>(1/x) = <span class="ans">e<sup>x</sup> log x + x e<sup>x</sup> log x + e<sup>x</sup></span><br>(v) chain: <span class="ans">(2x + 5)/(x<sup>2</sup> + 5x + 6)</span></div></div>
+<div class="ex"><div class="q">(CYP 7.5 Q3, Q4) f(x) = 2<sup>−x</sup> + x<sup>3</sup> − 3; and f(x) = kx<sup>2</sup> − 3x + 7 with f′(3) = 37</div><div class="sol">Q3: f′(x) = <span class="ans">−2<sup>−x</sup> log 2 + 3x<sup>2</sup></span><br>Q4: f′(x) = 2kx − 3 ⇒ 6k − 3 = 37 ⇒ <span class="ans">k = 20/3</span><br><span style="font-size:.9em;color:#b91c1c">Book's answer key says 7; check: k = 7 gives f′(3) = 39 ≠ 37, so 20/3 is correct.</span></div></div>
+<div class="ex"><div class="q">(Practice 21) (i) x<sup>4</sup>/4 − 2√x + 5/x<sup>2</sup> (ii) (1 + log x)/(1 − log x) (iii) e<sup>x</sup>(1 − x<sup>2</sup>) (iv) 3<sup>x log x</sup></div><div class="sol">(i) <span class="ans">x<sup>3</sup> − 1/√x − 10/x<sup>3</sup></span><br>(ii) [(1/x)(1 − log x) + (1 + log x)(1/x)]/(1 − log x)<sup>2</sup> = <span class="ans">2/[x(1 − log x)<sup>2</sup>]</span><br>(iii) e<sup>x</sup>(1 − x<sup>2</sup>) + e<sup>x</sup>(−2x) = <span class="ans">e<sup>x</sup>(1 − 2x − x<sup>2</sup>)</span><br>(iv) 3<sup>x log x</sup> log 3 · d/dx(x log x) = <span class="ans">(1 + log x) 3<sup>x log x</sup> log 3</span></div></div>
+<div class="ex"><div class="q">(Book Ex 46) y = <span class="fr"><span>√(x<sup>2</sup> + 1) − x</span><span>√(x<sup>2</sup> + 1) + x</span></span></div><div class="sol">Rationalise (× √(x<sup>2</sup>+1) − x): denominator (x<sup>2</sup> + 1) − x<sup>2</sup> = 1 ⇒ y = 2x<sup>2</sup> + 1 − 2x√(x<sup>2</sup> + 1).<br>d/dx[x√(x<sup>2</sup>+1)] = x<sup>2</sup>/√(x<sup>2</sup>+1) + √(x<sup>2</sup>+1) = (2x<sup>2</sup>+1)/√(x<sup>2</sup>+1)<br>dy/dx = <span class="ans">4x − 2(2x<sup>2</sup> + 1)/√(x<sup>2</sup> + 1)</span></div></div>
+<div class="ex"><div class="q">(Book Ex 43) y = 1 + x/1! + x<sup>2</sup>/2! + x<sup>3</sup>/3! + … Show dy/dx = y.</div><div class="sol">Term by term: 0 + 1 + 2x/2! + 3x<sup>2</sup>/3! + … = 1 + x + x<sup>2</sup>/2! + … = y. <span class="ans">∴ dy/dx = y</span><br>Alternative: the series is e<sup>x</sup> and d/dx e<sup>x</sup> = e<sup>x</sup>.</div></div>
+<div class="ex"><div class="q">(Book Ex 44) y = 1 + x/1! + … + x<sup>n</sup>/n!. Show dy/dx − y + x<sup>n</sup>/n! = 0.</div><div class="sol">dy/dx = 1 + x/1! + … + x<sup>n−1</sup>/(n−1)! (the last term n x<sup>n−1</sup>/n! = x<sup>n−1</sup>/(n−1)!), i.e. y without its last term: dy/dx = y − x<sup>n</sup>/n! ⇒ <span class="ans">dy/dx − y + x<sup>n</sup>/n! = 0</span></div></div>
+<div class="ex"><div class="q">(CYP 7.5 Q5) y = √x + 1/√x. Prove 2x dy/dx + y = 2√x.</div><div class="sol">dy/dx = 1/(2√x) − 1/(2x√x). 2x·dy/dx = √x − 1/√x.<br>Add y: √x − 1/√x + √x + 1/√x = <span class="ans">2√x</span> ✓</div></div>
+<div class="ex"><div class="q">(Practice 22) y = √(x/a) + √(a/x). Prove 2xy dy/dx = x/a − a/x.</div><div class="sol">y<sup>2</sup> = x/a + a/x + 2. Differentiate: 2y dy/dx = 1/a − a/x<sup>2</sup>.<br>Multiply by x: <span class="ans">2xy dy/dx = x/a − a/x</span> ✓</div></div></div>
+
+<div class="trap"><h4>🪤 Common mistakes — derivatives</h4><ul>
+<li>(uv)′ ≠ u′v′ and (u/v)′ ≠ u′/v′. Use the full rules.</li>
+<li>Quotient rule order: <b>u′v − uv′</b> (not uv′ − u′v), and the denominator is <b>v<sup>2</sup></b>.</li>
+<li>Forgetting the inner derivative in the chain rule: d/dx (3 − x)<sup>−1/2</sup> = −½(3 − x)<sup>−3/2</sup>·(<b>−1</b>).</li>
+<li>d/dx a<sup>x</sup> = a<sup>x</sup> log a (not x a<sup>x−1</sup>); d/dx e<sup>x</sup> = e<sup>x</sup>; d/dx(constant) = 0, e.g. d/dx(log 5) = 0.</li>
+<li>Rewrite roots/reciprocals as powers first: 1/√x = x<sup>−1/2</sup>, 5/x<sup>2</sup> = 5x<sup>−2</sup>.</li></ul></div>
+
+<!-- ====================================================== -->
+<h3 class="sh">8. Applications of differentiation (business &amp; real life)</h3>
+<div class="two">
+<table><tr><th>Use</th><th>What the derivative tells</th></tr>
+<tr><td>1. Measuring rate of change</td><td>dP/dx = how profit P grows when units produced x increase</td></tr>
+<tr><td>2. Max profit / min cost</td><td>find critical points of the function (where slope = 0)</td></tr>
+<tr><td>3. Marginal analysis</td><td><b>Marginal Cost</b> MC = dC/dx (extra cost of one more unit); <b>Marginal Revenue</b> MR = dR/dx (extra revenue from one more unit) — to decide optimal output</td></tr>
+<tr><td>4. Forecasting &amp; financial modelling</td><td>growth of portfolios, changes in interest rates, risk sensitivity</td></tr>
+<tr><td>5. Business decisions</td><td>best price, optimal production level, maximum-revenue point</td></tr></table>
+<div><div class="ex"><div class="q">C(x) = 0.5x<sup>2</sup> + 10x + 500 (₹), R(x) = 200x − x<sup>2</sup>. Find MC and MR when x = 50.</div><div class="sol">MC = dC/dx = x + 10 ⇒ at x = 50: <span class="ans">₹60</span><br>MR = dR/dx = 200 − 2x ⇒ at x = 50: <span class="ans">₹100</span><br>MR &gt; MC ⇒ producing one more unit still adds to profit.</div></div>
+<div class="tip"><h4>💡 Case-study answers</h4>Always attach <b>units</b> ("₹ per unit", "thousand ₹ per year", "m/s") to a rate of change; it is the derivative evaluated at the given point.</div></div></div>
+
+<div class="ex"><div class="q">(Case study 23) "Swift-Post" fee f(w) = 10|w − 5| (w = weight in kg). (i) type of function (ii) fee for 5 kg (iii) graph (iv) continuous at w = 5?</div>
+<div class="sol"><div class="two" style="align-items:center"><div>(i) <span class="ans">Modulus (absolute value) function</span><br>(ii) f(5) = 10|0| = <span class="ans">₹0</span><br>(iii) V-shaped graph with vertex (5, 0), slopes −10 and +10.<br>(iv) LHL = lim 10(5 − w) = 0, RHL = lim 10(w − 5) = 0, f(5) = 0 ⇒ <span class="ans">Yes, continuous</span></div><div class="fig">{{fee}}</div></div></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Case study 24) C(A) = A<sup>2</sup>, A(x) = 3x + 2. (i) C(x) (ii) C′(x) (iii) rate at x = 10 (iv) C(12).</div><div class="sol">(i) C(x) = (CoA)(x) = <span class="ans">(3x + 2)<sup>2</sup></span><br>(ii) C′(x) = 2(3x + 2)·3 = <span class="ans">18x + 12</span><br>(iii) C′(10) = 180 + 12 = <span class="ans">192</span><br>(iv) C(12) = (38)<sup>2</sup> = <span class="ans">1444</span></div></div>
+<div class="ex"><div class="q">(Case study 25) V(t) = 100e<sup>0.1t</sup> (thousand ₹, t in years). (i) nature of graph (ii) V′(t) (iii) V(0) (iv) rate at t = 10.</div><div class="sol">(i) <span class="ans">Increasing</span> exponential (base e &gt; 1)<br>(ii) V′(t) = 100e<sup>0.1t</sup>·0.1 = <span class="ans">10e<sup>0.1t</sup></span><br>(iii) V(0) = 100e<sup>0</sup> = <span class="ans">100 (₹1,00,000)</span><br>(iv) V′(10) = 10e ≈ <span class="ans">27.18 thousand ₹ per year</span></div></div></div>
+
+<!-- ====================================================== -->
+<h3 class="sh">9. Book's MCQ &amp; Assertion–Reason practice — solved</h3>
+<table style="font-size:.9em"><tr><th>#</th><th>Question (short)</th><th>Ans</th><th>Why</th></tr>
+<tr><td>1</td><td>Domain of √(4 − x)</td><td>(D) x ≤ 4</td><td>4 − x ≥ 0</td></tr>
+<tr><td>2</td><td>a &gt; 1 ⇒ a<sup>x</sup> is</td><td>(B) increasing</td><td>base &gt; 1</td></tr>
+<tr><td>3</td><td>Range of |x|</td><td>(A) x ≥ 0</td><td>|x| is never negative</td></tr>
+<tr><td>4</td><td>Rule to differentiate x e<sup>x</sup></td><td>(B) product</td><td>product of x and e<sup>x</sup></td></tr>
+<tr><td>5</td><td>Vertical line test checks</td><td>(B)</td><td>whether a graph represents a function</td></tr>
+<tr><td>6</td><td>f = x<sup>2</sup>, g = 3x + 1: fog</td><td>(B) (3x + 1)<sup>2</sup></td><td>f(g(x))</td></tr>
+<tr><td>7</td><td>lim<sub>x→2</sub>(x<sup>3</sup> − 8)/(x − 2)</td><td>(D) 12</td><td>3·2<sup>2</sup></td></tr>
+<tr><td>8</td><td>Domain, range of (4 − x)/(x − 4)</td><td>(C)</td><td>R − {4}, {−1}</td></tr>
+<tr><td>9</td><td>g(x) = |x − 2|/(x − 2) is</td><td>(B)</td><td>discontinuous only at 2 (LHL −1 ≠ RHL 1)</td></tr>
+<tr><td>10</td><td>Slope of tangent to (x + 1)/(x − 2) at x = 3</td><td>(A) −3</td><td>f′ = −3/(x − 2)<sup>2</sup> = −3</td></tr></table>
+<div class="card t6"><h3>Assertion–Reason (a) both true, R explains A · (b) both true, R doesn't explain · (c) A true, R false · (d) A false, R true</h3>
+<table style="font-size:.9em"><tr><th>#</th><th>Assertion / Reason</th><th>Ans</th></tr>
+<tr><td>26</td><td>A: {(1,11), (1,13)} is a function. R: one input cannot give many outputs.</td><td>(d) — A false (1 has two images), R true</td></tr>
+<tr><td>27</td><td>A: lim<sub>x→2</sub>(x<sup>2</sup> − 4)/(x − 2) = 4. R: the function is defined at x = 2.</td><td>(c) — limit is 4, but f(2) = 0/0 is undefined</td></tr>
+<tr><td>28</td><td>A: a<sup>x</sup> always positive. R: range of a<sup>x</sup> is the set of non-negative reals.</td><td>Book: (a). Strictly, range is (0, ∞) (positive, 0 excluded), so R is loosely worded — follow the book's key (a) in the exam, but know that 0 is never attained.</td></tr>
+<tr><td>29</td><td>A: (fog)(x) ≠ (gof)(x) for all x (in general). R: composition of two continuous functions is continuous.</td><td>(b) — both true, unrelated</td></tr>
+<tr><td>30</td><td>A: [x] is discontinuous at every integer. R: at integers, LHL ≠ RHL for [x].</td><td>(a)</td></tr></table></div>
+<div class="tip"><h4>💡 Exam strategy for this unit (12 marks)</h4><ul style="margin:0">
+<li>Limits: show the <b>0/0 check</b>, the method used (factorise / rationalise / formula), then the final value — step marks.</li>
+<li>First-principle questions: write the definition first, then f(x+h) − f(x); never skip "h → 0".</li>
+<li>When a question says "differentiate", simplify first (e.g. (x<sup>2</sup>+1)/x = x + 1/x) — fewer chances of error. State which rule you are using.</li>
+<li>Case studies mix types: identify function type, compute value, check continuity, differentiate.</li></ul></div>
+
+<div class="card t2"><h3>📝 Book errata noted while preparing this guide</h3><ul style="margin:0;font-size:.92em">
+<li>p.142: "range of a<sup>x</sup> is R" → correct: (0, ∞). &nbsp; p.145: domain of √x + x − 2 printed "x &gt; 0" → x ≥ 0. &nbsp; p.149: "parabola y = x shifted" → y = x<sup>2</sup>.</li>
+<li>Ex 15(iii): x → −3 should be x → −2. &nbsp; Ex 26: LHL 0 ≠ RHL −2 ⇒ limit does <b>not</b> exist. &nbsp; Example numbers 18 repeat (factorisation and LHL example).</li>
+<li>Answer key: CYP 7.5 1(ii) = 5x<sup>4</sup> − 3x<sup>2</sup> + 10x − 2; CYP 7.5 Q4 k = 20/3; Practice 13: x − [x] → 1 from the left and 3x − 5 → 1 from the right, so the limit <b>exists and equals 1</b> (f is still discontinuous at 2 since f(2) = 4).</li></ul></div>
+
+<div class="check"><h4>✅ Self-check (cover the answers!)</h4><ol>
+<li>[−4.2] = ? &nbsp;&nbsp; sgn(−7) = ? <span class="a">→ −5; −1</span></li>
+<li>Domain of (x + 1)/(x<sup>2</sup> − 9)? <span class="a">→ R − {−3, 3}</span></li>
+<li>n(A) = 3, n(B) = 2: number of functions A → B? <span class="a">→ 2<sup>3</sup> = 8</span></li>
+<li>f(x) = x<sup>2</sup>, g(x) = x − 1: fog and gof? <span class="a">→ (x − 1)<sup>2</sup>; x<sup>2</sup> − 1</span></li>
+<li>lim<sub>x→3</sub> (x<sup>2</sup> − 9)/(x − 3) <span class="a">→ 6</span></li>
+<li>lim<sub>x→1</sub> (x<sup>7</sup> − 1)/(x − 1) <span class="a">→ 7</span></li>
+<li>lim<sub>x→0</sub> (e<sup>4x</sup> − 1)/x <span class="a">→ 4</span></li>
+<li>f(x) = kx + 1 (x ≤ 2), 3x − 1 (x &gt; 2) continuous at 2 ⇒ k? <span class="a">→ 2k + 1 = 5 ⇒ k = 2</span></li>
+<li>d/dx (x e<sup>x</sup>) <span class="a">→ e<sup>x</sup>(1 + x)</span></li>
+<li>d/dx [x/(x + 1)] <span class="a">→ 1/(x + 1)<sup>2</sup></span></li>
+<li>d/dx (2x + 1)<sup>4</sup> <span class="a">→ 8(2x + 1)<sup>3</sup></span></li>
+<li>Derivative of x<sup>2</sup> − 3x by first principle at x = 2 (slope)? <span class="a">→ 2x − 3 = 1</span></li></ol></div>
+
+<div class="card"><h3>🔁 Formula &amp; key-points recap</h3>
+<div class="fgrid">
+<span class="f">Function: each input → exactly one output</span>
+<span class="f">No. of functions A→B = q<sup>p</sup> (p = n(A), q = n(B))</span>
+<span class="f">Domain: den ≠ 0, √(·) ≥ 0, log(·) &gt; 0</span>
+<span class="f">(fog)(x) = f(g(x)); fog ≠ gof in general</span>
+<span class="f">[x] = greatest integer ≤ x; [−2.3] = −3</span>
+<span class="f">|x| = x (x ≥ 0), −x (x &lt; 0); sgn: −1, 0, 1</span>
+<span class="f">a<sup>x</sup>: domain R, range (0, ∞), through (0, 1)</span>
+<span class="f">log<sub>a</sub>x: domain (0, ∞), range R, through (1, 0)</span>
+<span class="f">lim exists ⇔ LHL = RHL</span>
+<span class="f">Continuous at a ⇔ LHL = RHL = f(a)</span>
+<span class="f">lim (x<sup>n</sup> − a<sup>n</sup>)/(x − a) = n a<sup>n−1</sup></span>
+<span class="f">lim<sub>x→0</sub> (e<sup>x</sup> − 1)/x = 1; (a<sup>x</sup> − 1)/x = log a</span>
+<span class="f">lim<sub>x→0</sub> log(1 + x)/x = 1; (1 + x)<sup>1/x</sup> → e</span>
+<span class="f">f′(x) = lim<sub>h→0</sub> [f(x + h) − f(x)]/h</span>
+<span class="f">(x<sup>n</sup>)′ = n x<sup>n−1</sup>; (√x)′ = 1/(2√x); (1/x)′ = −1/x<sup>2</sup></span>
+<span class="f">(e<sup>x</sup>)′ = e<sup>x</sup>; (a<sup>x</sup>)′ = a<sup>x</sup> log a; (log x)′ = 1/x</span>
+<span class="f">(uv)′ = u′v + uv′</span>
+<span class="f">(u/v)′ = (u′v − uv′)/v<sup>2</sup></span>
+<span class="f">dy/dx = (dy/du)(du/dx)</span>
+<span class="f">MC = dC/dx, MR = dR/dx</span></div></div>
+</section>

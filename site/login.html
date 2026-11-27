@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in · {{TITLE}}</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="site/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="site/icons/icon-192.png">
+<link rel="manifest" href="site/manifest.webmanifest">
+<style>
+  :root{--bg:#F2F4F3;--paper:#FFFFFF;--ink:#16202B;--muted:#5B6773;--line:#D6DCDB;--accent:#2747A6;--neg:#B4233A;--neg-soft:rgba(180,35,58,.09)}
+  @media (prefers-color-scheme: dark){:root{--bg:#0E1418;--paper:#162027;--ink:#E5EBEE;--muted:#9AA7B1;--line:#2A3740;--accent:#93A9FF;--neg:#FF6E84;--neg-soft:rgba(255,110,132,.12);color-scheme:dark}}
+  *{box-sizing:border-box} html,body{margin:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;padding:20px}
+  form{width:100%;max-width:360px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 22px;display:flex;flex-direction:column;gap:14px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .brand img{width:46px;height:46px;border-radius:12px}
+  h1{font-family:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;font-size:26px;margin:0;line-height:1.1}
+  p{margin:0;color:var(--muted);font-size:14px}
+  label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600}
+  input{font:inherit;font-size:16px;font-weight:400;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  input:focus{outline:none;border-color:var(--accent)}
+  button{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:9px;padding:11px;background:var(--accent);color:#fff;cursor:pointer}
+  @media (prefers-color-scheme: dark){button{color:#0E1418}}
+  .err{background:var(--neg-soft);color:var(--neg);border-radius:8px;padding:8px 10px;font-size:13.5px}
+</style>
+</head>
+<body>
+<form method="post" action="login">
+  <div class="brand"><img src="site/icons/icon.svg" alt=""><div><h1>{{TITLE}}</h1><p>Sign in to study</p></div></div>
+  {{ERROR}}
+  <input type="hidden" name="next" value="{{NEXT}}">
+  <label>Name<input name="name" autocomplete="username" autocapitalize="none" required autofocus></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button type="submit">Sign in</button>
+  <p>You stay signed in on this device for 30 days.</p>
+</form>
+</body>
+</html>

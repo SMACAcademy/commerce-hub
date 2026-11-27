@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reader · Study Hub</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script>try{var t=localStorage.getItem('hub:theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+<style>
+  body{background:var(--grid)}
+  .vbar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-left,0px));display:flex;gap:8px;align-items:center}
+  .vbar .ttl{flex:1;min-width:0;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vbar .grp{display:flex;gap:4px;align-items:center;flex:none}
+  .vb{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:8px;min-width:34px;height:34px;padding:0 9px;cursor:pointer;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+  .vb:hover{border-color:var(--accent);color:var(--accent)}
+  .pg{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .pg input{width:46px;height:32px;border:1px solid var(--line);border-radius:7px;text-align:center;background:var(--paper);font-size:14px}
+  #pages{padding:12px 8px 60px;display:flex;flex-direction:column;align-items:center;gap:12px;overflow-x:auto}
+  .page{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:2px;position:relative;flex:none}
+  .page canvas{display:block;width:100%;height:100%}
+  .page .no{position:absolute;right:6px;bottom:4px;font-size:11px;color:#8a949c;font-family:var(--f-mono)}
+  .load{max-width:520px;margin:60px auto;padding:0 20px;text-align:center;color:var(--muted)}
+  .load .track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:12px}
+  .load .track i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:13.5px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);z-index:9}
+  .toast button{appearance:none;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}
+  @media (max-width:520px){ .hide-s{display:none !important} .vbar{gap:5px} .vb{min-width:32px;height:32px;padding:0 7px} }
+</style>
+</head>
+<body>
+<div class="vbar">
+  <a class="vb" href="../" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
+  <div class="ttl" id="ttl">Loading…</div>
+  <div class="grp pg"><input id="pno" type="number" min="1" value="1" inputmode="numeric" aria-label="Page number"><span id="pcount">/ –</span></div>
+  <div class="grp"><button class="vb" id="zout" type="button" title="Smaller" aria-label="Zoom out">−</button><button class="vb hide-s" id="zfit" type="button" title="Fit to width">Fit</button><button class="vb" id="zin" type="button" title="Bigger" aria-label="Zoom in">+</button></div>
+  <a class="vb hide-s" id="dl" href="#" download title="Download this PDF">⤓</a>
+</div>
+<div id="pages"><div class="load" id="load"><div id="lmsg">Opening the PDF…</div><div class="track"><i id="lbar"></i></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="vendor/pdfjs/pdf.min.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

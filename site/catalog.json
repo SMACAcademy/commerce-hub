@@ -1,0 +1,4987 @@
+{
+ "title": "Commerce Study Hub",
+ "tagline": "One place for commerce students — Class 11 to Class 12 to CA and CMA: study guides, cheat sheets and interactive labs.",
+ "built": "2026-11-27 08:09",
+ "sections": [
+  {
+   "id": "maths",
+   "title": "Applied Mathematics",
+   "short": "Maths",
+   "code": "CBSE XI · 241",
+   "accent": "a3",
+   "labs": [
+    {
+     "path": "CBSE-11/Applied-Maths/Labs/Applied_Maths_Lab_Complete.html",
+     "ext": "html",
+     "kb": 1103,
+     "title": "All Applied Maths labs",
+     "note": "13 labs · hub with progress"
+    }
+   ],
+   "guides": [
+    {
+     "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Complete_Study_Guide.pdf",
+     "ext": "pdf",
+     "kb": 6121,
+     "title": "Complete Study Guide",
+     "pages": 150,
+     "kind": "detail"
+    },
+    {
+     "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Topic_Cheat_Sheets.pdf",
+     "ext": "pdf",
+     "kb": 1587,
+     "title": "Topic Cheat Sheets",
+     "pages": 26,
+     "kind": "cheat"
+    },
+    {
+     "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_One_Glance_Formula_Summary.pdf",
+     "ext": "pdf",
+     "kb": 440,
+     "title": "One-Glance Formula Summary",
+     "pages": 5,
+     "kind": "quick"
+    }
+   ],
+   "chapters": [
+    {
+     "id": "maths-ch1",
+     "num": 1,
+     "title": "Numbers and Quantification",
+     "unit": "Chapter 1 · Unit I Numbers, Quantification & Numerical Applications",
+     "sub": "Binary numbers · Indices · Logarithms & antilogarithms · Log tables · Bhartiya systems of numeration",
+     "marks": "Unit I · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_cheat.pdf",
+       "ext": "pdf",
+       "kb": 307,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
+       "ext": "pdf",
+       "kb": 761,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_quick.pdf",
+       "ext": "pdf",
+       "kb": 107,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Numbers_Binary_Logs_Lab.html",
+       "title": "Numbers, Binary & Logarithms Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch01-detail.html",
+      "cheat": "site/read/maths/ch01-cheat.html",
+      "quick": "site/read/maths/ch01-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1.1 Binary Number System",
+       "h": "site/read/maths/ch01-detail.html#1-1-binary-number-system",
+       "l": 1
+      },
+      {
+       "t": "Binary expansion (book's box)",
+       "h": "site/read/maths/ch01-detail.html#binary-expansion-book-s-box",
+       "l": 2
+      },
+      {
+       "t": "1.1.2 Decimal → Binary (repeated division by 2)",
+       "h": "site/read/maths/ch01-detail.html#1-1-2-decimal-binary-repeated-division-by-2",
+       "l": 2
+      },
+      {
+       "t": "1.1.3 Binary → Decimal (expand in powers of 2)",
+       "h": "site/read/maths/ch01-detail.html#1-1-3-binary-decimal-expand-in-powers-of-2",
+       "l": 2
+      },
+      {
+       "t": "1.1.4 Applications of the binary system",
+       "h": "site/read/maths/ch01-detail.html#1-1-4-applications-of-the-binary-system",
+       "l": 2
+      },
+      {
+       "t": "1.2 Indices (Powers / Exponents)",
+       "h": "site/read/maths/ch01-detail.html#1-2-indices-powers-exponents",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — indices (book Ex 4 + exercise types)",
+       "h": "site/read/maths/ch01-detail.html#worked-examples-indices-book-ex-4-exercise-types",
+       "l": 2
+      },
+      {
+       "t": "1.3 Logarithm and Antilogarithm",
+       "h": "site/read/maths/ch01-detail.html#1-3-logarithm-and-antilogarithm",
+       "l": 1
+      },
+      {
+       "t": "1.3.2 Exponential ⇄ Logarithmic form",
+       "h": "site/read/maths/ch01-detail.html#1-3-2-exponential-logarithmic-form",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — laws of logarithms",
+       "h": "site/read/maths/ch01-detail.html#worked-examples-laws-of-logarithms",
+       "l": 2
+      },
+      {
+       "t": "1.3.3 Logarithmic Tables — Characteristic & Mantissa",
+       "h": "site/read/maths/ch01-detail.html#1-3-3-logarithmic-tables-characteristic-mantissa",
+       "l": 1
+      },
+      {
+       "t": "Negative logarithm → bar form (Example 8)",
+       "h": "site/read/maths/ch01-detail.html#negative-logarithm-bar-form-example-8",
+       "l": 2
+      },
+      {
+       "t": "Reading the log table — steps (book's example log 1297)",
+       "h": "site/read/maths/ch01-detail.html#reading-the-log-table-steps-book-s-example-log-1",
+       "l": 2
+      },
+      {
+       "t": "1.3.4 Antilogarithm",
+       "h": "site/read/maths/ch01-detail.html#1-3-4-antilogarithm",
+       "l": 2
+      },
+      {
+       "t": "1.3.5 Importance / Applications of Logarithms",
+       "h": "site/read/maths/ch01-detail.html#1-3-5-importance-applications-of-logarithms",
+       "l": 1
+      },
+      {
+       "t": "1.4 Bhāratīya System of Numeration",
+       "h": "site/read/maths/ch01-detail.html#1-4-bh-rat-ya-system-of-numeration",
+       "l": 1
+      },
+      {
+       "t": "A. Āryabhaṭa (Āryabhaṭīya paddhati) system",
+       "h": "site/read/maths/ch01-detail.html#a-ryabha-a-ryabha-ya-paddhati-system",
+       "l": 2
+      },
+      {
+       "t": "B. Bhūta-saṅkhyā system (extra knowledge)",
+       "h": "site/read/maths/ch01-detail.html#b-bh-ta-sa-khy-system-extra-knowledge",
+       "l": 2
+      },
+      {
+       "t": "C. Kaṭapayādi system (Kerala: Haridatta's Grahacāranibandhana, Devācārya's Karaṇaratna)",
+       "h": "site/read/maths/ch01-detail.html#c-ka-apay-di-system-kerala-haridatta-s-grahac-ra",
+       "l": 2
+      },
+      {
+       "t": "D. Tamil svara-based (vowel-based) system",
+       "h": "site/read/maths/ch01-detail.html#d-tamil-svara-based-vowel-based-system",
+       "l": 2
+      },
+      {
+       "t": "Practice exercise — verified MCQ key & book corrections",
+       "h": "site/read/maths/ch01-detail.html#practice-exercise-verified-mcq-key-book-correcti",
+       "l": 1
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths/ch01-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch2",
+     "num": 2,
+     "title": "Numbers in Day-to-Day Life",
+     "unit": "Chapter 2 · Unit I Numbers, Quantification & Numerical Applications",
+     "sub": "Clocks · Calendar · Time & work (pipes & cisterns) · Speed, distance & time · Seating arrangement",
+     "marks": "Unit I · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_cheat.pdf",
+       "ext": "pdf",
+       "kb": 285,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_detail.pdf",
+       "ext": "pdf",
+       "kb": 707,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_quick.pdf",
+       "ext": "pdf",
+       "kb": 89,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Daily_Life_Maths_Lab.html",
+       "title": "Daily-life Maths Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch02-detail.html",
+      "cheat": "site/read/maths/ch02-cheat.html",
+      "quick": "site/read/maths/ch02-quick.html"
+     },
+     "topics": [
+      {
+       "t": "2.1 Clocks",
+       "h": "site/read/maths/ch02-detail.html#2-1-clocks",
+       "l": 1
+      },
+      {
+       "t": "Speeds of the hands",
+       "h": "site/read/maths/ch02-detail.html#speeds-of-the-hands",
+       "l": 2
+      },
+      {
+       "t": "Book's formula for time & angle",
+       "h": "site/read/maths/ch02-detail.html#book-s-formula-for-time-angle",
+       "l": 2
+      },
+      {
+       "t": "Coinciding hands (collisions)",
+       "h": "site/read/maths/ch02-detail.html#coinciding-hands-collisions",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — clocks",
+       "h": "site/read/maths/ch02-detail.html#worked-examples-clocks",
+       "l": 2
+      },
+      {
+       "t": "2.2 Calendar",
+       "h": "site/read/maths/ch02-detail.html#2-2-calendar",
+       "l": 1
+      },
+      {
+       "t": "Odd days in a century (book's 4-step illustration: day on 31 Dec 100 AD)",
+       "h": "site/read/maths/ch02-detail.html#odd-days-in-a-century-book-s-4-step-illustration",
+       "l": 2
+      },
+      {
+       "t": "Method: day of the week for a given date",
+       "h": "site/read/maths/ch02-detail.html#method-day-of-the-week-for-a-given-date",
+       "l": 2
+      },
+      {
+       "t": "2.3 Time and Work",
+       "h": "site/read/maths/ch02-detail.html#2-3-time-and-work",
+       "l": 1
+      },
+      {
+       "t": "2.4 Speed, Distance and Time",
+       "h": "site/read/maths/ch02-detail.html#2-4-speed-distance-and-time",
+       "l": 1
+      },
+      {
+       "t": "2.5 Seating Arrangement",
+       "h": "site/read/maths/ch02-detail.html#2-5-seating-arrangement",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — seating",
+       "h": "site/read/maths/ch02-detail.html#worked-examples-seating",
+       "l": 2
+      },
+      {
+       "t": "Practice exercise — verified MCQ key",
+       "h": "site/read/maths/ch02-detail.html#practice-exercise-verified-mcq-key",
+       "l": 1
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths/ch02-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch3",
+     "num": 3,
+     "title": "Mathematical Logic",
+     "unit": "Chapter 3 · Unit II Algebra",
+     "sub": "Odd Man Out · Syllogism · Blood Relations · Coding–Decoding",
+     "marks": "Unit II · 18 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_cheat.pdf",
+       "ext": "pdf",
+       "kb": 196,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_detail.pdf",
+       "ext": "pdf",
+       "kb": 599,
+       "pages": 6
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_quick.pdf",
+       "ext": "pdf",
+       "kb": 79,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Logical_Reasoning_Lab.html",
+       "title": "Logical Reasoning Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch03-detail.html",
+      "cheat": "site/read/maths/ch03-cheat.html",
+      "quick": "site/read/maths/ch03-quick.html"
+     },
+     "topics": [
+      {
+       "t": "3.1 Odd Man Out (Classification)",
+       "h": "site/read/maths/ch03-detail.html#3-1-odd-man-out-classification",
+       "l": 1
+      },
+      {
+       "t": "Method",
+       "h": "site/read/maths/ch03-detail.html#method",
+       "l": 2
+      },
+      {
+       "t": "Patterns to test (checklist)",
+       "h": "site/read/maths/ch03-detail.html#patterns-to-test-checklist",
+       "l": 2
+      },
+      {
+       "t": "3.2 Syllogism (Categorical Syllogism)",
+       "h": "site/read/maths/ch03-detail.html#3-2-syllogism-categorical-syllogism",
+       "l": 1
+      },
+      {
+       "t": "The four kinds of statements and their Venn pictures",
+       "h": "site/read/maths/ch03-detail.html#the-four-kinds-of-statements-and-their-venn-pict",
+       "l": 2
+      },
+      {
+       "t": "How to answer (book's format)",
+       "h": "site/read/maths/ch03-detail.html#how-to-answer-book-s-format",
+       "l": 2
+      },
+      {
+       "t": "3.3 Blood Relations",
+       "h": "site/read/maths/ch03-detail.html#3-3-blood-relations",
+       "l": 1
+      },
+      {
+       "t": "3.4 Coding – Decoding",
+       "h": "site/read/maths/ch03-detail.html#3-4-coding-decoding",
+       "l": 1
+      },
+      {
+       "t": "Alphabet positions (must know)",
+       "h": "site/read/maths/ch03-detail.html#alphabet-positions-must-know",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "maths-ch4",
+     "num": 4,
+     "title": "Sets",
+     "unit": "Chapter 4 · Unit II Algebra",
+     "sub": "set · roster & set-builder · types · subsets · power set · universal set · intervals · Venn diagrams · operations · laws · counting problems",
+     "marks": "Unit II · 18 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_cheat.pdf",
+       "ext": "pdf",
+       "kb": 271,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_detail.pdf",
+       "ext": "pdf",
+       "kb": 741,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_quick.pdf",
+       "ext": "pdf",
+       "kb": 91,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Sets_Relations_Lab.html",
+       "title": "Sets & Relations Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch04-detail.html",
+      "cheat": "site/read/maths/ch04-cheat.html",
+      "quick": "site/read/maths/ch04-quick.html"
+     },
+     "topics": [
+      {
+       "t": "4.1 What is a Set?",
+       "h": "site/read/maths/ch04-detail.html#4-1-what-is-a-set",
+       "l": 1
+      },
+      {
+       "t": "4.2 Representation of Sets",
+       "h": "site/read/maths/ch04-detail.html#4-2-representation-of-sets",
+       "l": 1
+      },
+      {
+       "t": "4.3 Types of Sets",
+       "h": "site/read/maths/ch04-detail.html#4-3-types-of-sets",
+       "l": 1
+      },
+      {
+       "t": "4.4 Subsets, Power Set, Universal Set",
+       "h": "site/read/maths/ch04-detail.html#4-4-subsets-power-set-universal-set",
+       "l": 1
+      },
+      {
+       "t": "Power set",
+       "h": "site/read/maths/ch04-detail.html#power-set",
+       "l": 2
+      },
+      {
+       "t": "4.5 Intervals as Subsets of R",
+       "h": "site/read/maths/ch04-detail.html#4-5-intervals-as-subsets-of-r",
+       "l": 1
+      },
+      {
+       "t": "Table 4.1 — Summary of intervals",
+       "h": "site/read/maths/ch04-detail.html#table-4-1-summary-of-intervals",
+       "l": 2
+      },
+      {
+       "t": "4.6 Venn Diagrams",
+       "h": "site/read/maths/ch04-detail.html#4-6-venn-diagrams",
+       "l": 1
+      },
+      {
+       "t": "4.7 Operations on Sets (Table 4.2)",
+       "h": "site/read/maths/ch04-detail.html#4-7-operations-on-sets-table-4-2",
+       "l": 1
+      },
+      {
+       "t": "Properties / Laws (Table 4.2)",
+       "h": "site/read/maths/ch04-detail.html#properties-laws-table-4-2",
+       "l": 2
+      },
+      {
+       "t": "4.8 Practical Problems on Operations on Sets (Counting)",
+       "h": "site/read/maths/ch04-detail.html#4-8-practical-problems-on-operations-on-sets-cou",
+       "l": 1
+      },
+      {
+       "t": "MCQ & Assertion–Reason practice (book)",
+       "h": "site/read/maths/ch04-detail.html#mcq-assertion-reason-practice-book",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "maths-ch5",
+     "num": 5,
+     "title": "Relations",
+     "unit": "Chapter 5 · Unit II Algebra",
+     "sub": "ordered pairs · Cartesian product · relations · domain, range, co-domain · arrow diagrams · number of relations · empty & universal relations",
+     "marks": "Unit II · 18 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_cheat.pdf",
+       "ext": "pdf",
+       "kb": 227,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_detail.pdf",
+       "ext": "pdf",
+       "kb": 523,
+       "pages": 5
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_quick.pdf",
+       "ext": "pdf",
+       "kb": 85,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Sets_Relations_Lab.html",
+       "title": "Sets & Relations Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch05-detail.html",
+      "cheat": "site/read/maths/ch05-cheat.html",
+      "quick": "site/read/maths/ch05-quick.html"
+     },
+     "topics": [
+      {
+       "t": "5.1 Ordered Pair",
+       "h": "site/read/maths/ch05-detail.html#5-1-ordered-pair",
+       "l": 1
+      },
+      {
+       "t": "5.2 Cartesian Product of Two Sets",
+       "h": "site/read/maths/ch05-detail.html#5-2-cartesian-product-of-two-sets",
+       "l": 1
+      },
+      {
+       "t": "5.3 Relations",
+       "h": "site/read/maths/ch05-detail.html#5-3-relations",
+       "l": 1
+      },
+      {
+       "t": "Number of relations",
+       "h": "site/read/maths/ch05-detail.html#number-of-relations",
+       "l": 2
+      },
+      {
+       "t": "5.4 Types of Relations",
+       "h": "site/read/maths/ch05-detail.html#5-4-types-of-relations",
+       "l": 1
+      },
+      {
+       "t": "Practice — every question type in the book",
+       "h": "site/read/maths/ch05-detail.html#practice-every-question-type-in-the-book",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch6",
+     "num": 6,
+     "title": "Sequences and Series",
+     "unit": "Chapter 6 · Unit II Algebra",
+     "sub": "Sequence · Series · A.P. recap · Arithmetic Mean(s) · G.P. — general term, selection of terms, sum of n terms · Geometric Mean(s) · A.M. ≥ G.M. · Infinite G.P. · Real-life applications",
+     "marks": "Unit II · 18 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_cheat.pdf",
+       "ext": "pdf",
+       "kb": 267,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_detail.pdf",
+       "ext": "pdf",
+       "kb": 647,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_quick.pdf",
+       "ext": "pdf",
+       "kb": 73,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Sequences_Series_Lab.html",
+       "title": "Sequences & Series Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch06-detail.html",
+      "cheat": "site/read/maths/ch06-cheat.html",
+      "quick": "site/read/maths/ch06-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Sequence, Series and Progression (6.1)",
+       "h": "site/read/maths/ch06-detail.html#1-sequence-series-and-progression-6-1",
+       "l": 1
+      },
+      {
+       "t": "Real-life applications listed in the book",
+       "h": "site/read/maths/ch06-detail.html#real-life-applications-listed-in-the-book",
+       "l": 2
+      },
+      {
+       "t": "2. Arithmetic Progression — recap from Class X (used throughout the book)",
+       "h": "site/read/maths/ch06-detail.html#2-arithmetic-progression-recap-from-class-x-used",
+       "l": 1
+      },
+      {
+       "t": "3. Arithmetic Mean (6.2)",
+       "h": "site/read/maths/ch06-detail.html#3-arithmetic-mean-6-2",
+       "l": 1
+      },
+      {
+       "t": "4. Geometric Progression — Definition & General Term (6.3.1, 6.3.2)",
+       "h": "site/read/maths/ch06-detail.html#4-geometric-progression-definition-general-term-",
+       "l": 1
+      },
+      {
+       "t": "5. Selection of Terms of a G.P. (6.3.3)",
+       "h": "site/read/maths/ch06-detail.html#5-selection-of-terms-of-a-g-p-6-3-3",
+       "l": 1
+      },
+      {
+       "t": "6. Sum of n Terms of a G.P. (6.3.4)",
+       "h": "site/read/maths/ch06-detail.html#6-sum-of-n-terms-of-a-g-p-6-3-4",
+       "l": 1
+      },
+      {
+       "t": "Special series: 4 + 44 + 444 + … / 7 + 77 + 777 + … (not a G.P. — convert!)",
+       "h": "site/read/maths/ch06-detail.html#special-series-4-44-444-7-77-777-not-a-g-p-conve",
+       "l": 2
+      },
+      {
+       "t": "7. Geometric Mean (6.3.5)",
+       "h": "site/read/maths/ch06-detail.html#7-geometric-mean-6-3-5",
+       "l": 1
+      },
+      {
+       "t": "8. Relationship between A.M. and G.M. (6.4)",
+       "h": "site/read/maths/ch06-detail.html#8-relationship-between-a-m-and-g-m-6-4",
+       "l": 1
+      },
+      {
+       "t": "9. Infinite Geometric Progression (6.5)",
+       "h": "site/read/maths/ch06-detail.html#9-infinite-geometric-progression-6-5",
+       "l": 1
+      },
+      {
+       "t": "10. Applications (Growth, Depreciation, Finance, Physics)",
+       "h": "site/read/maths/ch06-detail.html#10-applications-growth-depreciation-finance-phys",
+       "l": 1
+      },
+      {
+       "t": "11. Proof-type questions (from the book's exercise)",
+       "h": "site/read/maths/ch06-detail.html#11-proof-type-questions-from-the-book-s-exercise",
+       "l": 1
+      },
+      {
+       "t": "12. Assertion–Reason (book style)",
+       "h": "site/read/maths/ch06-detail.html#12-assertion-reason-book-style",
+       "l": 1
+      },
+      {
+       "t": "13. Book MCQs — answer key with one-line reasons",
+       "h": "site/read/maths/ch06-detail.html#13-book-mcqs-answer-key-with-one-line-reasons",
+       "l": 1
+      },
+      {
+       "t": "14. A.P. vs G.P. at a glance",
+       "h": "site/read/maths/ch06-detail.html#14-a-p-vs-g-p-at-a-glance",
+       "l": 1
+      },
+      {
+       "t": "15. Formula & key-points recap",
+       "h": "site/read/maths/ch06-detail.html#15-formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch7",
+     "num": 7,
+     "title": "Calculus",
+     "unit": "Chapter 7 · Unit III Calculus",
+     "sub": "functions · domain & range · types & graphs · operations & composition · limits (LHL/RHL, methods, standard limits) · continuity · derivative (first principle) · algebra of derivatives · chain rule · applications",
+     "marks": "Unit III · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_cheat.pdf",
+       "ext": "pdf",
+       "kb": 294,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_detail.pdf",
+       "ext": "pdf",
+       "kb": 1129,
+       "pages": 16
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_quick.pdf",
+       "ext": "pdf",
+       "kb": 54,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/other-labs/Functions_Domain_Range_Lab.html",
+       "title": "Functions, Domain & Range Lab",
+       "foundation": true
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Calculus_Limits_Derivatives_Lab.html",
+       "title": "Limits, Continuity & Derivatives Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch07-detail.html",
+      "cheat": "site/read/maths/ch07-cheat.html",
+      "quick": "site/read/maths/ch07-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Functions (7.1)",
+       "h": "site/read/maths/ch07-detail.html#1-functions-7-1",
+       "l": 1
+      },
+      {
+       "t": "7.1.1 Dependent and independent variables",
+       "h": "site/read/maths/ch07-detail.html#7-1-1-dependent-and-independent-variables",
+       "l": 2
+      },
+      {
+       "t": "7.1.2 Domain, co-domain and range",
+       "h": "site/read/maths/ch07-detail.html#7-1-2-domain-co-domain-and-range",
+       "l": 2
+      },
+      {
+       "t": "Vertical Line Test",
+       "h": "site/read/maths/ch07-detail.html#vertical-line-test",
+       "l": 2
+      },
+      {
+       "t": "2. Types of functions & their graphs (7.1.3)",
+       "h": "site/read/maths/ch07-detail.html#2-types-of-functions-their-graphs-7-1-3",
+       "l": 1
+      },
+      {
+       "t": "3. Operations on functions & composite functions (7.1.4–7.1.5)",
+       "h": "site/read/maths/ch07-detail.html#3-operations-on-functions-composite-functions-7-",
+       "l": 1
+      },
+      {
+       "t": "4. Limit of a function (7.2.1)",
+       "h": "site/read/maths/ch07-detail.html#4-limit-of-a-function-7-2-1",
+       "l": 1
+      },
+      {
+       "t": "Algebra of limits (if both limits on the right exist and are finite)",
+       "h": "site/read/maths/ch07-detail.html#algebra-of-limits-if-both-limits-on-the-right-ex",
+       "l": 2
+      },
+      {
+       "t": "Methods of evaluating limits",
+       "h": "site/read/maths/ch07-detail.html#methods-of-evaluating-limits",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — substitution & factorisation",
+       "h": "site/read/maths/ch07-detail.html#worked-examples-substitution-factorisation",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — standard formula (xⁿ − aⁿ)/(x − a)",
+       "h": "site/read/maths/ch07-detail.html#worked-examples-standard-formula-x-a-x-a",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — rationalisation and exponential/log limits",
+       "h": "site/read/maths/ch07-detail.html#worked-examples-rationalisation-and-exponential-",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — LHL and RHL",
+       "h": "site/read/maths/ch07-detail.html#worked-examples-lhl-and-rhl",
+       "l": 2
+      },
+      {
+       "t": "5. Continuity of a function (7.2.2)",
+       "h": "site/read/maths/ch07-detail.html#5-continuity-of-a-function-7-2-2",
+       "l": 1
+      },
+      {
+       "t": "6. Differentiation — instantaneous rate of change (7.3)",
+       "h": "site/read/maths/ch07-detail.html#6-differentiation-instantaneous-rate-of-change-7",
+       "l": 1
+      },
+      {
+       "t": "7.3.1 Motion of a particle",
+       "h": "site/read/maths/ch07-detail.html#7-3-1-motion-of-a-particle",
+       "l": 2
+      },
+      {
+       "t": "7.3.2 Derivative by first principle (definition)",
+       "h": "site/read/maths/ch07-detail.html#7-3-2-derivative-by-first-principle-definition",
+       "l": 2
+      },
+      {
+       "t": "7. Algebra of derivatives (7.4)",
+       "h": "site/read/maths/ch07-detail.html#7-algebra-of-derivatives-7-4",
+       "l": 1
+      },
+      {
+       "t": "8. Applications of differentiation (business & real life)",
+       "h": "site/read/maths/ch07-detail.html#8-applications-of-differentiation-business-real-",
+       "l": 1
+      },
+      {
+       "t": "9. Book's MCQ & Assertion–Reason practice — solved",
+       "h": "site/read/maths/ch07-detail.html#9-book-s-mcq-assertion-reason-practice-solved",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch8",
+     "num": 8,
+     "title": "Combinatorics",
+     "unit": "Chapter 8 · Unit IV Combinatorics & Probability",
+     "sub": "Factorial · Fundamental principle of counting · Permutations (distinct, repetition, identical, restricted) · Combinations · Combinations with repetition",
+     "marks": "Unit IV · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_cheat.pdf",
+       "ext": "pdf",
+       "kb": 210,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_detail.pdf",
+       "ext": "pdf",
+       "kb": 647,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_quick.pdf",
+       "ext": "pdf",
+       "kb": 90,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Counting_Probability_Lab.html",
+       "title": "Counting & Probability Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch08-detail.html",
+      "cheat": "site/read/maths/ch08-cheat.html",
+      "quick": "site/read/maths/ch08-quick.html"
+     },
+     "topics": [
+      {
+       "t": "Bhāratīya tradition of combinatorics (book's introduction)",
+       "h": "site/read/maths/ch08-detail.html#bh-rat-ya-tradition-of-combinatorics-book-s-intr",
+       "l": 2
+      },
+      {
+       "t": "8.1 Factorial Notation",
+       "h": "site/read/maths/ch08-detail.html#8-1-factorial-notation",
+       "l": 1
+      },
+      {
+       "t": "8.2 Fundamental Principle of Counting",
+       "h": "site/read/maths/ch08-detail.html#8-2-fundamental-principle-of-counting",
+       "l": 1
+      },
+      {
+       "t": "8.3 Permutations",
+       "h": "site/read/maths/ch08-detail.html#8-3-permutations",
+       "l": 1
+      },
+      {
+       "t": "8.3.1 When all objects are different",
+       "h": "site/read/maths/ch08-detail.html#8-3-1-when-all-objects-are-different",
+       "l": 2
+      },
+      {
+       "t": "Restricted permutations — the standard techniques",
+       "h": "site/read/maths/ch08-detail.html#restricted-permutations-the-standard-techniques",
+       "l": 2
+      },
+      {
+       "t": "8.3.2 When all objects are not different (identical objects)",
+       "h": "site/read/maths/ch08-detail.html#8-3-2-when-all-objects-are-not-different-identic",
+       "l": 2
+      },
+      {
+       "t": "8.4 Combinations",
+       "h": "site/read/maths/ch08-detail.html#8-4-combinations",
+       "l": 1
+      },
+      {
+       "t": "8.4.1 Properties (all different objects)",
+       "h": "site/read/maths/ch08-detail.html#8-4-1-properties-all-different-objects",
+       "l": 2
+      },
+      {
+       "t": "Selection problems",
+       "h": "site/read/maths/ch08-detail.html#selection-problems",
+       "l": 2
+      },
+      {
+       "t": "Geometry counting",
+       "h": "site/read/maths/ch08-detail.html#geometry-counting",
+       "l": 2
+      },
+      {
+       "t": "8.4.2 Combinations with repetition",
+       "h": "site/read/maths/ch08-detail.html#8-4-2-combinations-with-repetition",
+       "l": 2
+      },
+      {
+       "t": "Summary table of the four basic formulas (book)",
+       "h": "site/read/maths/ch08-detail.html#summary-table-of-the-four-basic-formulas-book",
+       "l": 2
+      },
+      {
+       "t": "Mixed problems — select first (C), then arrange (P)",
+       "h": "site/read/maths/ch08-detail.html#mixed-problems-select-first-c-then-arrange-p",
+       "l": 1
+      },
+      {
+       "t": "Other practice-type results",
+       "h": "site/read/maths/ch08-detail.html#other-practice-type-results",
+       "l": 2
+      },
+      {
+       "t": "Case studies (book style)",
+       "h": "site/read/maths/ch08-detail.html#case-studies-book-style",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "maths-ch9",
+     "num": 9,
+     "title": "Probability",
+     "unit": "Chapter 9 · Unit IV Combinatorics & Probability",
+     "sub": "Random experiment · Outcome · Sample space · Trial · Events & their probability · Complement · Types of events (independent/dependent, impossible/sure, mutually exclusive, exhaustive) · Conditional probability",
+     "marks": "Unit IV · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_cheat.pdf",
+       "ext": "pdf",
+       "kb": 270,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_detail.pdf",
+       "ext": "pdf",
+       "kb": 718,
+       "pages": 7
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_quick.pdf",
+       "ext": "pdf",
+       "kb": 75,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Counting_Probability_Lab.html",
+       "title": "Counting & Probability Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch09-detail.html",
+      "cheat": "site/read/maths/ch09-cheat.html",
+      "quick": "site/read/maths/ch09-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Random Experiment and Sample Space (9.1)",
+       "h": "site/read/maths/ch09-detail.html#1-random-experiment-and-sample-space-9-1",
+       "l": 1
+      },
+      {
+       "t": "Two standard sample spaces you must know",
+       "h": "site/read/maths/ch09-detail.html#two-standard-sample-spaces-you-must-know",
+       "l": 2
+      },
+      {
+       "t": "2. Event and its Probability (9.2)",
+       "h": "site/read/maths/ch09-detail.html#2-event-and-its-probability-9-2",
+       "l": 1
+      },
+      {
+       "t": "3. Types of Events (9.2.1, 9.2.2)",
+       "h": "site/read/maths/ch09-detail.html#3-types-of-events-9-2-1-9-2-2",
+       "l": 1
+      },
+      {
+       "t": "(i) Independent and dependent events",
+       "h": "site/read/maths/ch09-detail.html#i-independent-and-dependent-events",
+       "l": 2
+      },
+      {
+       "t": "(ii) Impossible and sure events",
+       "h": "site/read/maths/ch09-detail.html#ii-impossible-and-sure-events",
+       "l": 2
+      },
+      {
+       "t": "(iii) Mutually exclusive and exhaustive events",
+       "h": "site/read/maths/ch09-detail.html#iii-mutually-exclusive-and-exhaustive-events",
+       "l": 2
+      },
+      {
+       "t": "4. Working rules used in the exercises",
+       "h": "site/read/maths/ch09-detail.html#4-working-rules-used-in-the-exercises",
+       "l": 1
+      },
+      {
+       "t": "5. Conditional Probability (9.3)",
+       "h": "site/read/maths/ch09-detail.html#5-conditional-probability-9-3",
+       "l": 1
+      },
+      {
+       "t": "Case studies (book Q23–Q26)",
+       "h": "site/read/maths/ch09-detail.html#case-studies-book-q23-q26",
+       "l": 2
+      },
+      {
+       "t": "6. Book MCQs — answer key",
+       "h": "site/read/maths/ch09-detail.html#6-book-mcqs-answer-key",
+       "l": 1
+      },
+      {
+       "t": "7. Formula & key-points recap",
+       "h": "site/read/maths/ch09-detail.html#7-formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch10",
+     "num": 10,
+     "title": "Measures of Dispersion and Percentiles",
+     "unit": "Chapter 10 · Unit V Descriptive Statistics",
+     "sub": "Dispersion · Range · Quartile deviation · Mean deviation · Variance · Standard deviation · Percentile & percentile rank",
+     "marks": "Unit V · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_cheat.pdf",
+       "ext": "pdf",
+       "kb": 204,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_detail.pdf",
+       "ext": "pdf",
+       "kb": 741,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_quick.pdf",
+       "ext": "pdf",
+       "kb": 82,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
+       "title": "Descriptive Statistics Lab",
+       "foundation": true
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Dispersion_Correlation_Regression_Lab.html",
+       "title": "Dispersion, Correlation & Regression Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch10-detail.html",
+      "cheat": "site/read/maths/ch10-cheat.html",
+      "quick": "site/read/maths/ch10-quick.html"
+     },
+     "topics": [
+      {
+       "t": "10.1 Dispersion",
+       "h": "site/read/maths/ch10-detail.html#10-1-dispersion",
+       "l": 1
+      },
+      {
+       "t": "10.2.1 Range",
+       "h": "site/read/maths/ch10-detail.html#10-2-1-range",
+       "l": 1
+      },
+      {
+       "t": "10.2.2 Quartile Deviation",
+       "h": "site/read/maths/ch10-detail.html#10-2-2-quartile-deviation",
+       "l": 1
+      },
+      {
+       "t": "10.2.3 Mean Deviation (MD)",
+       "h": "site/read/maths/ch10-detail.html#10-2-3-mean-deviation-md",
+       "l": 1
+      },
+      {
+       "t": "10.2.4 Variance",
+       "h": "site/read/maths/ch10-detail.html#10-2-4-variance",
+       "l": 1
+      },
+      {
+       "t": "10.2.5 Standard Deviation",
+       "h": "site/read/maths/ch10-detail.html#10-2-5-standard-deviation",
+       "l": 1
+      },
+      {
+       "t": "Properties of standard deviation (book)",
+       "h": "site/read/maths/ch10-detail.html#properties-of-standard-deviation-book",
+       "l": 2
+      },
+      {
+       "t": "SD of frequency distributions",
+       "h": "site/read/maths/ch10-detail.html#sd-of-frequency-distributions",
+       "l": 2
+      },
+      {
+       "t": "Correcting a wrong observation",
+       "h": "site/read/maths/ch10-detail.html#correcting-a-wrong-observation",
+       "l": 2
+      },
+      {
+       "t": "Comparing the measures (book's \"Use of measures\" + summary)",
+       "h": "site/read/maths/ch10-detail.html#comparing-the-measures-book-s-use-of-measures-su",
+       "l": 2
+      },
+      {
+       "t": "10.3 Percentile and Percentile Rank",
+       "h": "site/read/maths/ch10-detail.html#10-3-percentile-and-percentile-rank",
+       "l": 1
+      },
+      {
+       "t": "10.3.1 Percentile rank — ungrouped data",
+       "h": "site/read/maths/ch10-detail.html#10-3-1-percentile-rank-ungrouped-data",
+       "l": 2
+      },
+      {
+       "t": "10.3.2 Percentile rank — grouped data",
+       "h": "site/read/maths/ch10-detail.html#10-3-2-percentile-rank-grouped-data",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "maths-ch11",
+     "num": 11,
+     "title": "Correlation Analysis",
+     "unit": "Chapter 11 · Unit V Descriptive Statistics",
+     "sub": "Correlation & types · Scatter diagram · Karl Pearson’s r (3 methods) · Spearman’s rank correlation (distinct & repeated ranks) · Interpretation",
+     "marks": "Unit V · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_cheat.pdf",
+       "ext": "pdf",
+       "kb": 267,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_detail.pdf",
+       "ext": "pdf",
+       "kb": 717,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_quick.pdf",
+       "ext": "pdf",
+       "kb": 73,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
+       "title": "Descriptive Statistics Lab",
+       "foundation": true
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Dispersion_Correlation_Regression_Lab.html",
+       "title": "Dispersion, Correlation & Regression Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch11-detail.html",
+      "cheat": "site/read/maths/ch11-cheat.html",
+      "quick": "site/read/maths/ch11-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Correlation — meaning & types",
+       "h": "site/read/maths/ch11-detail.html#1-correlation-meaning-types",
+       "l": 1
+      },
+      {
+       "t": "2. Scatter diagram",
+       "h": "site/read/maths/ch11-detail.html#2-scatter-diagram",
+       "l": 1
+      },
+      {
+       "t": "3. Karl Pearson’s coefficient of correlation (product-moment r)",
+       "h": "site/read/maths/ch11-detail.html#3-karl-pearson-s-coefficient-of-correlation-prod",
+       "l": 1
+      },
+      {
+       "t": "Steps (assumed-mean method — the most used in exams)",
+       "h": "site/read/maths/ch11-detail.html#steps-assumed-mean-method-the-most-used-in-exams",
+       "l": 2
+      },
+      {
+       "t": "Properties of r",
+       "h": "site/read/maths/ch11-detail.html#properties-of-r",
+       "l": 2
+      },
+      {
+       "t": "Worked examples",
+       "h": "site/read/maths/ch11-detail.html#worked-examples",
+       "l": 2
+      },
+      {
+       "t": "4. Spearman’s rank correlation coefficient (rs)",
+       "h": "site/read/maths/ch11-detail.html#4-spearman-s-rank-correlation-coefficient-rs",
+       "l": 1
+      },
+      {
+       "t": "Steps",
+       "h": "site/read/maths/ch11-detail.html#steps",
+       "l": 2
+      },
+      {
+       "t": "5. Objective questions (MCQ · Assertion–Reason)",
+       "h": "site/read/maths/ch11-detail.html#5-objective-questions-mcq-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "6. Formula & key-points recap",
+       "h": "site/read/maths/ch11-detail.html#6-formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch12",
+     "num": 12,
+     "title": "Regression Analysis",
+     "unit": "Chapter 12 · Unit V Descriptive Statistics · NEW in 2026",
+     "sub": "Dependent & independent variables · Line of best fit (least squares) · Regression coefficients byx, bxy · Regression equations · Properties",
+     "marks": "Unit V · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_cheat.pdf",
+       "ext": "pdf",
+       "kb": 267,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_detail.pdf",
+       "ext": "pdf",
+       "kb": 694,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_quick.pdf",
+       "ext": "pdf",
+       "kb": 73,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
+       "title": "Descriptive Statistics Lab",
+       "foundation": true
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Dispersion_Correlation_Regression_Lab.html",
+       "title": "Dispersion, Correlation & Regression Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch12-detail.html",
+      "cheat": "site/read/maths/ch12-cheat.html",
+      "quick": "site/read/maths/ch12-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Regression analysis — dependent & independent variables (12.1)",
+       "h": "site/read/maths/ch12-detail.html#1-regression-analysis-dependent-independent-vari",
+       "l": 1
+      },
+      {
+       "t": "2. Line of best fit & least squares (12.1.2)",
+       "h": "site/read/maths/ch12-detail.html#2-line-of-best-fit-least-squares-12-1-2",
+       "l": 1
+      },
+      {
+       "t": "3. Regression coefficients (12.2)",
+       "h": "site/read/maths/ch12-detail.html#3-regression-coefficients-12-2",
+       "l": 1
+      },
+      {
+       "t": "Formulas (12.2.2)",
+       "h": "site/read/maths/ch12-detail.html#formulas-12-2-2",
+       "l": 2
+      },
+      {
+       "t": "4. Regression equations (12.3)",
+       "h": "site/read/maths/ch12-detail.html#4-regression-equations-12-3",
+       "l": 1
+      },
+      {
+       "t": "Steps to find a regression line and estimate",
+       "h": "site/read/maths/ch12-detail.html#steps-to-find-a-regression-line-and-estimate",
+       "l": 2
+      },
+      {
+       "t": "5. Properties of regression coefficients & regression lines (12.4)",
+       "h": "site/read/maths/ch12-detail.html#5-properties-of-regression-coefficients-regressi",
+       "l": 1
+      },
+      {
+       "t": "Given two regression lines — find means, identify lines, r and σ",
+       "h": "site/read/maths/ch12-detail.html#given-two-regression-lines-find-means-identify-l",
+       "l": 2
+      },
+      {
+       "t": "6. Objective questions (A–R · MCQ)",
+       "h": "site/read/maths/ch12-detail.html#6-objective-questions-a-r-mcq",
+       "l": 1
+      },
+      {
+       "t": "Subjective practice — verified answers",
+       "h": "site/read/maths/ch12-detail.html#subjective-practice-verified-answers",
+       "l": 2
+      },
+      {
+       "t": "7. Formula & key-points recap",
+       "h": "site/read/maths/ch12-detail.html#7-formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch13",
+     "num": 13,
+     "title": "Interests and Annuities",
+     "unit": "Chapter 13 · Unit VI Basics of Financial Mathematics",
+     "sub": "Interest & interest rates · Nominal / effective / real rate · Simple & compound interest · Effective rate · Annuities (ordinary, due, deferred) · FV & PV of annuities",
+     "marks": "Unit VI · 15 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_cheat.pdf",
+       "ext": "pdf",
+       "kb": 200,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_detail.pdf",
+       "ext": "pdf",
+       "kb": 673,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_quick.pdf",
+       "ext": "pdf",
+       "kb": 80,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Interest_Annuities_Lab.html",
+       "title": "Interest & Annuities Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch13-detail.html",
+      "cheat": "site/read/maths/ch13-cheat.html",
+      "quick": "site/read/maths/ch13-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Interest and Interest Rates (13.1)",
+       "h": "site/read/maths/ch13-detail.html#1-interest-and-interest-rates-13-1",
+       "l": 1
+      },
+      {
+       "t": "13.1.1 Types of interest rates",
+       "h": "site/read/maths/ch13-detail.html#13-1-1-types-of-interest-rates",
+       "l": 2
+      },
+      {
+       "t": "2. Simple Interest (13.1.2 (i))",
+       "h": "site/read/maths/ch13-detail.html#2-simple-interest-13-1-2-i",
+       "l": 1
+      },
+      {
+       "t": "3. Compound Interest (13.1.2 (ii))",
+       "h": "site/read/maths/ch13-detail.html#3-compound-interest-13-1-2-ii",
+       "l": 1
+      },
+      {
+       "t": "4. Effective Rate of Interest (13.1.3)",
+       "h": "site/read/maths/ch13-detail.html#4-effective-rate-of-interest-13-1-3",
+       "l": 1
+      },
+      {
+       "t": "5. Annuities (13.2)",
+       "h": "site/read/maths/ch13-detail.html#5-annuities-13-2",
+       "l": 1
+      },
+      {
+       "t": "13.2.1 Types of annuities (based on when the payment is made)",
+       "h": "site/read/maths/ch13-detail.html#13-2-1-types-of-annuities-based-on-when-the-paym",
+       "l": 2
+      },
+      {
+       "t": "13.2.2 Future value (FV) of annuities",
+       "h": "site/read/maths/ch13-detail.html#13-2-2-future-value-fv-of-annuities",
+       "l": 2
+      },
+      {
+       "t": "13.2.3 Present value (PV) of annuities",
+       "h": "site/read/maths/ch13-detail.html#13-2-3-present-value-pv-of-annuities",
+       "l": 2
+      },
+      {
+       "t": "6. Practice set — book's case-study, MCQ & A-R types",
+       "h": "site/read/maths/ch13-detail.html#6-practice-set-book-s-case-study-mcq-a-r-types",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch14",
+     "num": 14,
+     "title": "Tax and Utility Bills",
+     "unit": "Chapter 14 · Unit VI Basics of Financial Mathematics",
+     "sub": "Direct & indirect tax · GST (CGST, SGST, IGST, UTGST, ITC) · Income tax — new regime FY 2025-26 · Electricity, water & PNG bills (slab tariffs)",
+     "marks": "Unit VI · 15 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_cheat.pdf",
+       "ext": "pdf",
+       "kb": 242,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_detail.pdf",
+       "ext": "pdf",
+       "kb": 797,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_quick.pdf",
+       "ext": "pdf",
+       "kb": 84,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Tax_Utility_Bills_Lab.html",
+       "title": "Tax & Utility Bills Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch14-detail.html",
+      "cheat": "site/read/maths/ch14-cheat.html",
+      "quick": "site/read/maths/ch14-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Basic Concept of Tax (14.1)",
+       "h": "site/read/maths/ch14-detail.html#1-basic-concept-of-tax-14-1",
+       "l": 1
+      },
+      {
+       "t": "2. Goods and Services Tax — GST (14.1.2)",
+       "h": "site/read/maths/ch14-detail.html#2-goods-and-services-tax-gst-14-1-2",
+       "l": 1
+      },
+      {
+       "t": "Input Tax Credit (ITC) — the heart of GST",
+       "h": "site/read/maths/ch14-detail.html#input-tax-credit-itc-the-heart-of-gst",
+       "l": 2
+      },
+      {
+       "t": "How to utilise ITC (order of set-off)",
+       "h": "site/read/maths/ch14-detail.html#how-to-utilise-itc-order-of-set-off",
+       "l": 2
+      },
+      {
+       "t": "Rates, Council, registration & terms",
+       "h": "site/read/maths/ch14-detail.html#rates-council-registration-terms",
+       "l": 2
+      },
+      {
+       "t": "GST calculations — method",
+       "h": "site/read/maths/ch14-detail.html#gst-calculations-method",
+       "l": 2
+      },
+      {
+       "t": "3. Income Tax (14.1.3)",
+       "h": "site/read/maths/ch14-detail.html#3-income-tax-14-1-3",
+       "l": 1
+      },
+      {
+       "t": "Steps to calculate income tax (book)",
+       "h": "site/read/maths/ch14-detail.html#steps-to-calculate-income-tax-book",
+       "l": 2
+      },
+      {
+       "t": "4. Utility Bills (14.2)",
+       "h": "site/read/maths/ch14-detail.html#4-utility-bills-14-2",
+       "l": 1
+      },
+      {
+       "t": "14.2.1 Electricity bill — unit: kWh (1 kWh = 1 unit)",
+       "h": "site/read/maths/ch14-detail.html#14-2-1-electricity-bill-unit-kwh-1-kwh-1-unit",
+       "l": 2
+      },
+      {
+       "t": "14.2.2 Water bill — unit: kilolitre (kL)",
+       "h": "site/read/maths/ch14-detail.html#14-2-2-water-bill-unit-kilolitre-kl",
+       "l": 2
+      },
+      {
+       "t": "14.2.3 Piped Natural Gas (PNG) bill — unit: Standard Cubic Metre (SCM)",
+       "h": "site/read/maths/ch14-detail.html#14-2-3-piped-natural-gas-png-bill-unit-standard-",
+       "l": 2
+      },
+      {
+       "t": "5. MCQ & Assertion–Reason (book)",
+       "h": "site/read/maths/ch14-detail.html#5-mcq-assertion-reason-book",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-ch15",
+     "num": 15,
+     "title": "Straight Lines",
+     "unit": "Chapter 15 · Unit VII Coordinate Geometry",
+     "sub": "Inclination & slope · parallel/perpendicular lines · slope from two points · forms of the equation of a line · general form · demand–supply & cost applications",
+     "marks": "Unit VII · 5 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_cheat.pdf",
+       "ext": "pdf",
+       "kb": 233,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_detail.pdf",
+       "ext": "pdf",
+       "kb": 707,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_quick.pdf",
+       "ext": "pdf",
+       "kb": 73,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Lines_Circles_Parabola_Lab.html",
+       "title": "Lines, Circles & Parabola Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch15-detail.html",
+      "cheat": "site/read/maths/ch15-cheat.html",
+      "quick": "site/read/maths/ch15-quick.html"
+     },
+     "topics": [
+      {
+       "t": "0. Toolkit from coordinate geometry (used in the case studies)",
+       "h": "site/read/maths/ch15-detail.html#0-toolkit-from-coordinate-geometry-used-in-the-c",
+       "l": 1
+      },
+      {
+       "t": "1. Straight line & its equation (15.1)",
+       "h": "site/read/maths/ch15-detail.html#1-straight-line-its-equation-15-1",
+       "l": 1
+      },
+      {
+       "t": "2. Slope (gradient) of a line (15.2)",
+       "h": "site/read/maths/ch15-detail.html#2-slope-gradient-of-a-line-15-2",
+       "l": 1
+      },
+      {
+       "t": "2.1 Slope of a line through two points (15.2.3)",
+       "h": "site/read/maths/ch15-detail.html#2-1-slope-of-a-line-through-two-points-15-2-3",
+       "l": 2
+      },
+      {
+       "t": "2.2 Parallel and perpendicular lines (15.2.1, 15.2.2)",
+       "h": "site/read/maths/ch15-detail.html#2-2-parallel-and-perpendicular-lines-15-2-1-15-2",
+       "l": 2
+      },
+      {
+       "t": "3. Various forms of the equation of a line (15.3)",
+       "h": "site/read/maths/ch15-detail.html#3-various-forms-of-the-equation-of-a-line-15-3",
+       "l": 1
+      },
+      {
+       "t": "5. Point-slope form",
+       "h": "site/read/maths/ch15-detail.html#5-point-slope-form",
+       "l": 2
+      },
+      {
+       "t": "6. Two-point form",
+       "h": "site/read/maths/ch15-detail.html#6-two-point-form",
+       "l": 2
+      },
+      {
+       "t": "7. Slope-intercept form",
+       "h": "site/read/maths/ch15-detail.html#7-slope-intercept-form",
+       "l": 2
+      },
+      {
+       "t": "8. Intercept form",
+       "h": "site/read/maths/ch15-detail.html#8-intercept-form",
+       "l": 2
+      },
+      {
+       "t": "9. General form — Theorem",
+       "h": "site/read/maths/ch15-detail.html#9-general-form-theorem",
+       "l": 2
+      },
+      {
+       "t": "Reducing Ax + By + C = 0 to other forms",
+       "h": "site/read/maths/ch15-detail.html#reducing-ax-by-c-0-to-other-forms",
+       "l": 2
+      },
+      {
+       "t": "Worked examples (book & exercise types)",
+       "h": "site/read/maths/ch15-detail.html#worked-examples-book-exercise-types",
+       "l": 2
+      },
+      {
+       "t": "4. Applications — economics & business",
+       "h": "site/read/maths/ch15-detail.html#4-applications-economics-business",
+       "l": 1
+      },
+      {
+       "t": "Case studies (book Practice Q11–Q14)",
+       "h": "site/read/maths/ch15-detail.html#case-studies-book-practice-q11-q14",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason (book Q15–18)",
+       "h": "site/read/maths/ch15-detail.html#assertion-reason-book-q15-18",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "maths-ch16",
+     "num": 16,
+     "title": "Circles and Parabola",
+     "unit": "Chapter 16 · Unit VII Coordinate Geometry",
+     "sub": "Circle: standard, central, diameter & general forms · properties · Parabola: standard forms, focus, directrix, axis, vertex, latus rectum",
+     "marks": "Unit VII · 5 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_cheat.pdf",
+       "ext": "pdf",
+       "kb": 254,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_detail.pdf",
+       "ext": "pdf",
+       "kb": 711,
+       "pages": 7
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_quick.pdf",
+       "ext": "pdf",
+       "kb": 71,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Lines_Circles_Parabola_Lab.html",
+       "title": "Lines, Circles & Parabola Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths/ch16-detail.html",
+      "cheat": "site/read/maths/ch16-cheat.html",
+      "quick": "site/read/maths/ch16-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Circle (16.1)",
+       "h": "site/read/maths/ch16-detail.html#1-circle-16-1",
+       "l": 1
+      },
+      {
+       "t": "16.1.1 Standard form (centre at origin)",
+       "h": "site/read/maths/ch16-detail.html#16-1-1-standard-form-centre-at-origin",
+       "l": 2
+      },
+      {
+       "t": "16.1.2 Central form (centre (h, k))",
+       "h": "site/read/maths/ch16-detail.html#16-1-2-central-form-centre-h-k",
+       "l": 2
+      },
+      {
+       "t": "16.1.3 Diameter form",
+       "h": "site/read/maths/ch16-detail.html#16-1-3-diameter-form",
+       "l": 2
+      },
+      {
+       "t": "16.1.4 General form",
+       "h": "site/read/maths/ch16-detail.html#16-1-4-general-form",
+       "l": 2
+      },
+      {
+       "t": "2. Properties of circles (16.2)",
+       "h": "site/read/maths/ch16-detail.html#2-properties-of-circles-16-2",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — circle",
+       "h": "site/read/maths/ch16-detail.html#worked-examples-circle",
+       "l": 2
+      },
+      {
+       "t": "Case studies & Assertion–Reason (circle)",
+       "h": "site/read/maths/ch16-detail.html#case-studies-assertion-reason-circle",
+       "l": 2
+      },
+      {
+       "t": "3. Parabola (16.3)",
+       "h": "site/read/maths/ch16-detail.html#3-parabola-16-3",
+       "l": 1
+      },
+      {
+       "t": "16.3.1 Derivation of y2 = 4ax",
+       "h": "site/read/maths/ch16-detail.html#16-3-1-derivation-of-y2-4ax",
+       "l": 2
+      },
+      {
+       "t": "16.3.2 Latus rectum",
+       "h": "site/read/maths/ch16-detail.html#16-3-2-latus-rectum",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — parabola",
+       "h": "site/read/maths/ch16-detail.html#worked-examples-parabola",
+       "l": 2
+      }
+     ]
+    }
+   ],
+   "units": [],
+   "readIndex": "site/read/maths/index.html",
+   "readCss": "CBSE-11/Applied-Maths/Study-Guides/src/style.css",
+   "extras": [
+    {
+     "id": "maths-prac",
+     "title": "Practical & Project Work",
+     "unit": "Internal Assessment",
+     "sub": "Marks scheme · 7 suggested practicals · project guidelines · spreadsheet interface & functions (SUM, AVERAGE, AVERAGEA, AVERAGEIF, FV…) · charts & pictographs · GeoGebra graphs",
+     "files": {
+      "detail": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/prac_detail.pdf",
+       "ext": "pdf",
+       "kb": 590,
+       "pages": 5
+      },
+      "quick": {
+       "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/prac_quick.pdf",
+       "ext": "pdf",
+       "kb": 94,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "read": {
+      "detail": "site/read/maths/prac-detail.html",
+      "quick": "site/read/maths/prac-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Suggested practicals — what to do & what to know",
+       "h": "site/read/maths/prac-detail.html#1-suggested-practicals-what-to-do-what-to-know",
+       "l": 1
+      },
+      {
+       "t": "2. Project work — guidelines & assessment",
+       "h": "site/read/maths/prac-detail.html#2-project-work-guidelines-assessment",
+       "l": 1
+      },
+      {
+       "t": "3. Spreadsheet basics",
+       "h": "site/read/maths/prac-detail.html#3-spreadsheet-basics",
+       "l": 1
+      },
+      {
+       "t": "4. Functions & formulas demonstrated in the book",
+       "h": "site/read/maths/prac-detail.html#4-functions-formulas-demonstrated-in-the-book",
+       "l": 1
+      },
+      {
+       "t": "AVERAGE vs AVERAGEA vs AVERAGEIF(S)",
+       "h": "site/read/maths/prac-detail.html#average-vs-averagea-vs-averageif-s",
+       "l": 2
+      },
+      {
+       "t": "Simple and compound interest in a sheet",
+       "h": "site/read/maths/prac-detail.html#simple-and-compound-interest-in-a-sheet",
+       "l": 2
+      },
+      {
+       "t": "5. Charts: column chart, pictograph, pie chart",
+       "h": "site/read/maths/prac-detail.html#5-charts-column-chart-pictograph-pie-chart",
+       "l": 1
+      },
+      {
+       "t": "6. Central tendency in a spreadsheet",
+       "h": "site/read/maths/prac-detail.html#6-central-tendency-in-a-spreadsheet",
+       "l": 1
+      },
+      {
+       "t": "7. Visualising functions in GeoGebra",
+       "h": "site/read/maths/prac-detail.html#7-visualising-functions-in-geogebra",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths-errata",
+     "title": "Book slips (errata) — where the book key is wrong",
+     "unit": "",
+     "sub": "",
+     "files": {},
+     "labs": [],
+     "read": {
+      "detail": "site/read/maths/errata-detail.html"
+     },
+     "topics": [
+      {
+       "t": "Ch 1 · Numbers & Quantification",
+       "h": "site/read/maths/errata-detail.html#ch-1-numbers-quantification",
+       "l": 1
+      },
+      {
+       "t": "Ch 2 · Numbers in Day-to-Day Life",
+       "h": "site/read/maths/errata-detail.html#ch-2-numbers-in-day-to-day-life",
+       "l": 1
+      },
+      {
+       "t": "Ch 3 · Mathematical Logic",
+       "h": "site/read/maths/errata-detail.html#ch-3-mathematical-logic",
+       "l": 1
+      },
+      {
+       "t": "Ch 4 · Sets",
+       "h": "site/read/maths/errata-detail.html#ch-4-sets",
+       "l": 1
+      },
+      {
+       "t": "Ch 5 · Relations",
+       "h": "site/read/maths/errata-detail.html#ch-5-relations",
+       "l": 1
+      },
+      {
+       "t": "Ch 6 · Sequences & Series",
+       "h": "site/read/maths/errata-detail.html#ch-6-sequences-series",
+       "l": 1
+      },
+      {
+       "t": "Ch 7 · Calculus",
+       "h": "site/read/maths/errata-detail.html#ch-7-calculus",
+       "l": 1
+      },
+      {
+       "t": "Ch 8 · Combinatorics",
+       "h": "site/read/maths/errata-detail.html#ch-8-combinatorics",
+       "l": 1
+      },
+      {
+       "t": "Ch 9 · Probability",
+       "h": "site/read/maths/errata-detail.html#ch-9-probability",
+       "l": 1
+      },
+      {
+       "t": "Ch 10 · Dispersion & Percentiles",
+       "h": "site/read/maths/errata-detail.html#ch-10-dispersion-percentiles",
+       "l": 1
+      },
+      {
+       "t": "Ch 11 · Correlation",
+       "h": "site/read/maths/errata-detail.html#ch-11-correlation",
+       "l": 1
+      },
+      {
+       "t": "Ch 12 · Regression",
+       "h": "site/read/maths/errata-detail.html#ch-12-regression",
+       "l": 1
+      },
+      {
+       "t": "Ch 13 · Interests & Annuities",
+       "h": "site/read/maths/errata-detail.html#ch-13-interests-annuities",
+       "l": 1
+      },
+      {
+       "t": "Ch 14 · Tax & Utility Bills",
+       "h": "site/read/maths/errata-detail.html#ch-14-tax-utility-bills",
+       "l": 1
+      },
+      {
+       "t": "Ch 15 · Straight Lines",
+       "h": "site/read/maths/errata-detail.html#ch-15-straight-lines",
+       "l": 1
+      },
+      {
+       "t": "Ch 16 · Circle & Parabola",
+       "h": "site/read/maths/errata-detail.html#ch-16-circle-parabola",
+       "l": 1
+      }
+     ]
+    }
+   ],
+   "appFiles": [],
+   "more": [
+    {
+     "path": "CBSE-11/Applied-Maths/Statistics-Revision/Pearson_vs_Spearman_Correlation.pdf",
+     "ext": "pdf",
+     "kb": 338,
+     "title": "Pearson vs Spearman — revision sheet",
+     "pages": 3
+    },
+    {
+     "path": "CBSE-11/Applied-Maths/Statistics-Revision/Correlation_Pearson_vs_Spearman.xlsx",
+     "ext": "xlsx",
+     "kb": 27,
+     "title": "Correlation workbook (Excel — download)"
+    },
+    {
+     "path": "CBSE-11/Applied-Maths/Statistics-Revision/Correlation_Pearson_vs_Spearman.pdf",
+     "ext": "pdf",
+     "kb": 179,
+     "title": "Correlation workbook — printed copy",
+     "pages": 14
+    }
+   ]
+  },
+  {
+   "id": "acc",
+   "title": "Accountancy",
+   "short": "Accounts",
+   "code": "CBSE XI · 055",
+   "accent": "a2",
+   "labs": [
+    {
+     "path": "CBSE-11/Accountancy/Labs/Accountancy_Lab_Complete.html",
+     "ext": "html",
+     "kb": 852,
+     "title": "All Accountancy labs",
+     "note": "11 labs · hub with progress"
+    },
+    {
+     "path": "Accounting-Universe/app/index.html",
+     "ext": "html",
+     "kb": 3,
+     "title": "Accounting Universe",
+     "note": "run a business · watch every transaction flow · endless demos and error hunts"
+    }
+   ],
+   "guides": [
+    {
+     "path": "CBSE-11/Accountancy/Accountancy_XI_Complete_Study_Guide.pdf",
+     "ext": "pdf",
+     "kb": 6045,
+     "title": "Complete Study Guide",
+     "pages": 200,
+     "kind": "detail"
+    },
+    {
+     "path": "CBSE-11/Accountancy/Accountancy_XI_Chapter_Cheat_Sheets.pdf",
+     "ext": "pdf",
+     "kb": 1201,
+     "title": "Chapter Cheat Sheets",
+     "pages": 24,
+     "kind": "cheat"
+    },
+    {
+     "path": "CBSE-11/Accountancy/Accountancy_XI_One_Glance_Revision.pdf",
+     "ext": "pdf",
+     "kb": 388,
+     "title": "One-Glance Revision",
+     "pages": 6,
+     "kind": "quick"
+    }
+   ],
+   "chapters": [
+    {
+     "id": "acc-ch1",
+     "num": 1,
+     "title": "Introduction to Accounting",
+     "unit": "Chapter 1 · Unit 1 Theoretical Framework",
+     "sub": "Meaning · process · objectives · book-keeping vs accounting · branches · users · qualitative characteristics · role · advantages · limitations",
+     "marks": "Unit 1 · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch01_cheat.pdf",
+       "ext": "pdf",
+       "kb": 183,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch01_detail.pdf",
+       "ext": "pdf",
+       "kb": 435,
+       "pages": 6
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch01_quick.pdf",
+       "ext": "pdf",
+       "kb": 80,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Foundations_Lab.html",
+       "title": "Foundations Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/exam?ch=1",
+       "what": "Exam Practice — trap questions"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch01-detail.html",
+      "cheat": "site/read/acc/ch01-cheat.html",
+      "quick": "site/read/acc/ch01-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1.1 Business, transactions and the need for accounting",
+       "h": "site/read/acc/ch01-detail.html#1-1-business-transactions-and-the-need-for-accou",
+       "l": 1
+      },
+      {
+       "t": "1.2 Meaning and definitions of accounting",
+       "h": "site/read/acc/ch01-detail.html#1-2-meaning-and-definitions-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "Attributes (features) of accounting — from the definitions",
+       "h": "site/read/acc/ch01-detail.html#attributes-features-of-accounting-from-the-defin",
+       "l": 2
+      },
+      {
+       "t": "1.3 Book-keeping, Accounting and Accountancy",
+       "h": "site/read/acc/ch01-detail.html#1-3-book-keeping-accounting-and-accountancy",
+       "l": 1
+      },
+      {
+       "t": "1.4 Accounting as an information system",
+       "h": "site/read/acc/ch01-detail.html#1-4-accounting-as-an-information-system",
+       "l": 1
+      },
+      {
+       "t": "1.5 Objectives of accounting",
+       "h": "site/read/acc/ch01-detail.html#1-5-objectives-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "1.6 Branches (sub-fields) of accounting",
+       "h": "site/read/acc/ch01-detail.html#1-6-branches-sub-fields-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "1.7 Users of accounting information",
+       "h": "site/read/acc/ch01-detail.html#1-7-users-of-accounting-information",
+       "l": 1
+      },
+      {
+       "t": "1.8 Role of accounting",
+       "h": "site/read/acc/ch01-detail.html#1-8-role-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "1.9 Qualitative characteristics of accounting information",
+       "h": "site/read/acc/ch01-detail.html#1-9-qualitative-characteristics-of-accounting-in",
+       "l": 1
+      },
+      {
+       "t": "1.10 Advantages of accounting",
+       "h": "site/read/acc/ch01-detail.html#1-10-advantages-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "1.11 Limitations of accounting",
+       "h": "site/read/acc/ch01-detail.html#1-11-limitations-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "1.12 Accounting — art or science? and the basic accounting cycle",
+       "h": "site/read/acc/ch01-detail.html#1-12-accounting-art-or-science-and-the-basic-acc",
+       "l": 1
+      },
+      {
+       "t": "1.13 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/acc/ch01-detail.html#1-13-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "1.14 Assertion–Reason",
+       "h": "site/read/acc/ch01-detail.html#1-14-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "1.15 Case-based / competency-based questions",
+       "h": "site/read/acc/ch01-detail.html#1-15-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "1.16 Short- and long-answer questions (with key points)",
+       "h": "site/read/acc/ch01-detail.html#1-16-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch2",
+     "num": 2,
+     "title": "Basic Accounting Terms",
+     "unit": "Chapter 2 · Unit 1 Theoretical Framework",
+     "sub": "Entity · transaction · capital · drawings · liabilities · assets · expenditure · expense · income · profit · gain · loss · purchases · sales · goods · stock · debtors · creditors · voucher · discount",
+     "marks": "Unit 1 · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch02_cheat.pdf",
+       "ext": "pdf",
+       "kb": 163,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch02_detail.pdf",
+       "ext": "pdf",
+       "kb": 439,
+       "pages": 7
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch02_quick.pdf",
+       "ext": "pdf",
+       "kb": 81,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Foundations_Lab.html",
+       "title": "Foundations Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/exam?ch=2",
+       "what": "Exam Practice — trap questions"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch02-detail.html",
+      "cheat": "site/read/acc/ch02-cheat.html",
+      "quick": "site/read/acc/ch02-quick.html"
+     },
+     "topics": [
+      {
+       "t": "2.1 Entity and business transaction",
+       "h": "site/read/acc/ch02-detail.html#2-1-entity-and-business-transaction",
+       "l": 1
+      },
+      {
+       "t": "2.2 Capital and drawings",
+       "h": "site/read/acc/ch02-detail.html#2-2-capital-and-drawings",
+       "l": 1
+      },
+      {
+       "t": "2.3 Liabilities",
+       "h": "site/read/acc/ch02-detail.html#2-3-liabilities",
+       "l": 1
+      },
+      {
+       "t": "2.4 Assets",
+       "h": "site/read/acc/ch02-detail.html#2-4-assets",
+       "l": 1
+      },
+      {
+       "t": "2.5 Expenditure, expense, income",
+       "h": "site/read/acc/ch02-detail.html#2-5-expenditure-expense-income",
+       "l": 1
+      },
+      {
+       "t": "2.6 Profit, gain and loss",
+       "h": "site/read/acc/ch02-detail.html#2-6-profit-gain-and-loss",
+       "l": 1
+      },
+      {
+       "t": "2.7 Goods, purchases, sales and stock",
+       "h": "site/read/acc/ch02-detail.html#2-7-goods-purchases-sales-and-stock",
+       "l": 1
+      },
+      {
+       "t": "2.8 Debtors and creditors",
+       "h": "site/read/acc/ch02-detail.html#2-8-debtors-and-creditors",
+       "l": 1
+      },
+      {
+       "t": "2.9 Voucher",
+       "h": "site/read/acc/ch02-detail.html#2-9-voucher",
+       "l": 1
+      },
+      {
+       "t": "2.10 Discount — trade discount and cash discount",
+       "h": "site/read/acc/ch02-detail.html#2-10-discount-trade-discount-and-cash-discount",
+       "l": 1
+      },
+      {
+       "t": "2.11 Other useful terms",
+       "h": "site/read/acc/ch02-detail.html#2-11-other-useful-terms",
+       "l": 1
+      },
+      {
+       "t": "2.12 Key differences in one place",
+       "h": "site/read/acc/ch02-detail.html#2-12-key-differences-in-one-place",
+       "l": 1
+      },
+      {
+       "t": "2.13 Classification practice — Asset / Liability / Capital / Revenue / Expense",
+       "h": "site/read/acc/ch02-detail.html#2-13-classification-practice-asset-liability-cap",
+       "l": 1
+      },
+      {
+       "t": "2.14 MCQs",
+       "h": "site/read/acc/ch02-detail.html#2-14-mcqs",
+       "l": 1
+      },
+      {
+       "t": "2.15 Assertion–Reason key: (a) both true, R explains · (b) both true, R doesn't explain · (c) A true R false · (d) A false R true",
+       "h": "site/read/acc/ch02-detail.html#2-15-assertion-reason-key-a-both-true-r-explains",
+       "l": 1
+      },
+      {
+       "t": "2.16 Case-based questions",
+       "h": "site/read/acc/ch02-detail.html#2-16-case-based-questions",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch3",
+     "num": 3,
+     "title": "Theory Base of Accounting, Accounting Standards and Ind AS",
+     "unit": "Chapter 3 · Unit 1 Theoretical Framework",
+     "sub": "GAAP · 13 basic accounting concepts · systems of accounting · Accounting Standards in India · IFRS & Ind AS · GST: characteristics & advantages",
+     "marks": "Unit 1 · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch03_cheat.pdf",
+       "ext": "pdf",
+       "kb": 147,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch03_detail.pdf",
+       "ext": "pdf",
+       "kb": 502,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch03_quick.pdf",
+       "ext": "pdf",
+       "kb": 86,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Foundations_Lab.html",
+       "title": "Foundations Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/exam?ch=3",
+       "what": "Exam Practice — which concept?"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch03-detail.html",
+      "cheat": "site/read/acc/ch03-cheat.html",
+      "quick": "site/read/acc/ch03-quick.html"
+     },
+     "topics": [
+      {
+       "t": "3.1 Theory base and GAAP",
+       "h": "site/read/acc/ch03-detail.html#3-1-theory-base-and-gaap",
+       "l": 1
+      },
+      {
+       "t": "Features of accounting principles (GAAP)",
+       "h": "site/read/acc/ch03-detail.html#features-of-accounting-principles-gaap",
+       "l": 2
+      },
+      {
+       "t": "3.2 The basic accounting concepts",
+       "h": "site/read/acc/ch03-detail.html#3-2-the-basic-accounting-concepts",
+       "l": 1
+      },
+      {
+       "t": "1. Business Entity Concept",
+       "h": "site/read/acc/ch03-detail.html#1-business-entity-concept",
+       "l": 2
+      },
+      {
+       "t": "2. Money Measurement Concept",
+       "h": "site/read/acc/ch03-detail.html#2-money-measurement-concept",
+       "l": 2
+      },
+      {
+       "t": "3. Going Concern Concept",
+       "h": "site/read/acc/ch03-detail.html#3-going-concern-concept",
+       "l": 2
+      },
+      {
+       "t": "4. Accounting Period Concept",
+       "h": "site/read/acc/ch03-detail.html#4-accounting-period-concept",
+       "l": 2
+      },
+      {
+       "t": "5. Cost Concept (Historical Cost)",
+       "h": "site/read/acc/ch03-detail.html#5-cost-concept-historical-cost",
+       "l": 2
+      },
+      {
+       "t": "6. Dual Aspect (Duality) Concept",
+       "h": "site/read/acc/ch03-detail.html#6-dual-aspect-duality-concept",
+       "l": 2
+      },
+      {
+       "t": "7. Revenue Recognition (Realisation) Concept",
+       "h": "site/read/acc/ch03-detail.html#7-revenue-recognition-realisation-concept",
+       "l": 2
+      },
+      {
+       "t": "8. Matching Concept",
+       "h": "site/read/acc/ch03-detail.html#8-matching-concept",
+       "l": 2
+      },
+      {
+       "t": "9. Full Disclosure Concept",
+       "h": "site/read/acc/ch03-detail.html#9-full-disclosure-concept",
+       "l": 2
+      },
+      {
+       "t": "10. Consistency Concept",
+       "h": "site/read/acc/ch03-detail.html#10-consistency-concept",
+       "l": 2
+      },
+      {
+       "t": "11. Conservatism (Prudence) Concept",
+       "h": "site/read/acc/ch03-detail.html#11-conservatism-prudence-concept",
+       "l": 2
+      },
+      {
+       "t": "12. Materiality Concept",
+       "h": "site/read/acc/ch03-detail.html#12-materiality-concept",
+       "l": 2
+      },
+      {
+       "t": "13. Objectivity (Verifiability) Concept",
+       "h": "site/read/acc/ch03-detail.html#13-objectivity-verifiability-concept",
+       "l": 2
+      },
+      {
+       "t": "3.3 Identify the concept — the most-asked question type",
+       "h": "site/read/acc/ch03-detail.html#3-3-identify-the-concept-the-most-asked-question",
+       "l": 1
+      },
+      {
+       "t": "3.4 Systems of accounting",
+       "h": "site/read/acc/ch03-detail.html#3-4-systems-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "3.5 Basis of accounting (link to Chapter 4)",
+       "h": "site/read/acc/ch03-detail.html#3-5-basis-of-accounting-link-to-chapter-4",
+       "l": 1
+      },
+      {
+       "t": "3.6 Accounting Standards (AS)",
+       "h": "site/read/acc/ch03-detail.html#3-6-accounting-standards-as",
+       "l": 1
+      },
+      {
+       "t": "Objectives / need of Accounting Standards",
+       "h": "site/read/acc/ch03-detail.html#objectives-need-of-accounting-standards",
+       "l": 2
+      },
+      {
+       "t": "How an AS is made (procedure of ASB, ICAI)",
+       "h": "site/read/acc/ch03-detail.html#how-an-as-is-made-procedure-of-asb-icai",
+       "l": 2
+      },
+      {
+       "t": "Applicability of Accounting Standards in the Indian context",
+       "h": "site/read/acc/ch03-detail.html#applicability-of-accounting-standards-in-the-ind",
+       "l": 2
+      },
+      {
+       "t": "List of Accounting Standards in force (AS — Indian GAAP)",
+       "h": "site/read/acc/ch03-detail.html#list-of-accounting-standards-in-force-as-indian-",
+       "l": 2
+      },
+      {
+       "t": "3.7 IFRS and Indian Accounting Standards (Ind AS)",
+       "h": "site/read/acc/ch03-detail.html#3-7-ifrs-and-indian-accounting-standards-ind-as",
+       "l": 1
+      },
+      {
+       "t": "Need for convergence with IFRS",
+       "h": "site/read/acc/ch03-detail.html#need-for-convergence-with-ifrs",
+       "l": 2
+      },
+      {
+       "t": "Applicability of Ind AS (roadmap — concept level)",
+       "h": "site/read/acc/ch03-detail.html#applicability-of-ind-as-roadmap-concept-level",
+       "l": 2
+      },
+      {
+       "t": "3.8 Goods and Services Tax (GST) — characteristics and advantages",
+       "h": "site/read/acc/ch03-detail.html#3-8-goods-and-services-tax-gst-characteristics-a",
+       "l": 1
+      },
+      {
+       "t": "Types (components) of GST — dual GST model",
+       "h": "site/read/acc/ch03-detail.html#types-components-of-gst-dual-gst-model",
+       "l": 2
+      },
+      {
+       "t": "Characteristics (features) of GST",
+       "h": "site/read/acc/ch03-detail.html#characteristics-features-of-gst",
+       "l": 2
+      },
+      {
+       "t": "Advantages (benefits) of GST",
+       "h": "site/read/acc/ch03-detail.html#advantages-benefits-of-gst",
+       "l": 2
+      },
+      {
+       "t": "3.9 MCQs",
+       "h": "site/read/acc/ch03-detail.html#3-9-mcqs",
+       "l": 1
+      },
+      {
+       "t": "3.10 Assertion–Reason key: (a) both true, R explains · (b) both true, R doesn't explain · (c) A true R false · (d) A false R true",
+       "h": "site/read/acc/ch03-detail.html#3-10-assertion-reason-key-a-both-true-r-explains",
+       "l": 1
+      },
+      {
+       "t": "3.11 Case-based and competency-based questions",
+       "h": "site/read/acc/ch03-detail.html#3-11-case-based-and-competency-based-questions",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch4",
+     "num": 4,
+     "title": "Bases of Accounting",
+     "unit": "Chapter 4 · Unit 1 Theoretical Framework",
+     "sub": "Cash basis · accrual (mercantile) basis · merits & demerits · differences · profit under each basis · conversion of cash profit to accrual profit",
+     "marks": "Unit 1 · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch04_cheat.pdf",
+       "ext": "pdf",
+       "kb": 130,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch04_detail.pdf",
+       "ext": "pdf",
+       "kb": 424,
+       "pages": 4
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch04_quick.pdf",
+       "ext": "pdf",
+       "kb": 73,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Foundations_Lab.html",
+       "title": "Foundations Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/exam?ch=4",
+       "what": "Exam Practice — bases, standards, GST"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch04-detail.html",
+      "cheat": "site/read/acc/ch04-cheat.html",
+      "quick": "site/read/acc/ch04-quick.html"
+     },
+     "topics": [
+      {
+       "t": "4.1 Meaning of basis of accounting",
+       "h": "site/read/acc/ch04-detail.html#4-1-meaning-of-basis-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "4.2 Cash basis of accounting",
+       "h": "site/read/acc/ch04-detail.html#4-2-cash-basis-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "4.3 Accrual (mercantile) basis of accounting",
+       "h": "site/read/acc/ch04-detail.html#4-3-accrual-mercantile-basis-of-accounting",
+       "l": 1
+      },
+      {
+       "t": "4.4 Difference between cash basis and accrual basis",
+       "h": "site/read/acc/ch04-detail.html#4-4-difference-between-cash-basis-and-accrual-ba",
+       "l": 1
+      },
+      {
+       "t": "4.5 Worked illustrations — profit under each basis",
+       "h": "site/read/acc/ch04-detail.html#4-5-worked-illustrations-profit-under-each-basis",
+       "l": 1
+      },
+      {
+       "t": "4.6 MCQs",
+       "h": "site/read/acc/ch04-detail.html#4-6-mcqs",
+       "l": 1
+      },
+      {
+       "t": "4.7 Assertion–Reason key: (a) both true, R explains · (b) both true, R doesn't explain · (c) A true R false · (d) A false R true",
+       "h": "site/read/acc/ch04-detail.html#4-7-assertion-reason-key-a-both-true-r-explains-",
+       "l": 1
+      },
+      {
+       "t": "4.8 Case-based questions",
+       "h": "site/read/acc/ch04-detail.html#4-8-case-based-questions",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch5",
+     "num": 5,
+     "title": "Accounting Equation",
+     "unit": "Chapter 5 · Unit 2 Accounting Process",
+     "sub": "A = L + C · dual aspect · effect of transactions in tabular form · drawings, profit/loss on goods, outstanding & prepaid items · missing-value questions · balance sheet from the equation",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch05_cheat.pdf",
+       "ext": "pdf",
+       "kb": 149,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch05_detail.pdf",
+       "ext": "pdf",
+       "kb": 427,
+       "pages": 6
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch05_quick.pdf",
+       "ext": "pdf",
+       "kb": 78,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Accounting_Equation_DrCr_Lab.html",
+       "title": "Accounting Equation & Debit–Credit Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/equation",
+       "what": "Accounting Equation Simulator"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch05-detail.html",
+      "cheat": "site/read/acc/ch05-cheat.html",
+      "quick": "site/read/acc/ch05-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Meaning of Accounting Equation",
+       "h": "site/read/acc/ch05-detail.html#1-meaning-of-accounting-equation",
+       "l": 1
+      },
+      {
+       "t": "2. Key terms used in the equation",
+       "h": "site/read/acc/ch05-detail.html#2-key-terms-used-in-the-equation",
+       "l": 1
+      },
+      {
+       "t": "3. Effect of transactions on the accounting equation",
+       "h": "site/read/acc/ch05-detail.html#3-effect-of-transactions-on-the-accounting-equat",
+       "l": 1
+      },
+      {
+       "t": "Special items — how to put them in the equation",
+       "h": "site/read/acc/ch05-detail.html#special-items-how-to-put-them-in-the-equation",
+       "l": 2
+      },
+      {
+       "t": "4. Illustration 1 — transaction-by-transaction table (15 transactions)",
+       "h": "site/read/acc/ch05-detail.html#4-illustration-1-transaction-by-transaction-tabl",
+       "l": 1
+      },
+      {
+       "t": "5. Illustration 2 — advanced items (profit on sale, discounts, advance, depreciation)",
+       "h": "site/read/acc/ch05-detail.html#5-illustration-2-advanced-items-profit-on-sale-d",
+       "l": 1
+      },
+      {
+       "t": "6. \"Find the missing value\" questions",
+       "h": "site/read/acc/ch05-detail.html#6-find-the-missing-value-questions",
+       "l": 1
+      },
+      {
+       "t": "7. Practice — theory questions",
+       "h": "site/read/acc/ch05-detail.html#7-practice-theory-questions",
+       "l": 1
+      },
+      {
+       "t": "MCQs",
+       "h": "site/read/acc/ch05-detail.html#mcqs",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch05-detail.html#assertion-reason",
+       "l": 2
+      },
+      {
+       "t": "Case-based / competency",
+       "h": "site/read/acc/ch05-detail.html#case-based-competency",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch6",
+     "num": 6,
+     "title": "Accounting Procedures: Rules of Debit and Credit",
+     "unit": "Chapter 6 · Unit 2 Accounting Process",
+     "sub": "account & T-account · debit and credit · accounting-equation (modern) approach · traditional approach: personal, real, nominal & golden rules · classification exercises · decision diagram",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch06_cheat.pdf",
+       "ext": "pdf",
+       "kb": 164,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch06_detail.pdf",
+       "ext": "pdf",
+       "kb": 430,
+       "pages": 6
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch06_quick.pdf",
+       "ext": "pdf",
+       "kb": 78,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Accounting_Equation_DrCr_Lab.html",
+       "title": "Accounting Equation & Debit–Credit Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/drcr",
+       "what": "Debit & Credit Laboratory"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch06-detail.html",
+      "cheat": "site/read/acc/ch06-cheat.html",
+      "quick": "site/read/acc/ch06-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Account, Debit and Credit",
+       "h": "site/read/acc/ch06-detail.html#1-account-debit-and-credit",
+       "l": 1
+      },
+      {
+       "t": "2. Two approaches to the rules of debit and credit",
+       "h": "site/read/acc/ch06-detail.html#2-two-approaches-to-the-rules-of-debit-and-credi",
+       "l": 1
+      },
+      {
+       "t": "3. Accounting Equation (Modern) Approach",
+       "h": "site/read/acc/ch06-detail.html#3-accounting-equation-modern-approach",
+       "l": 1
+      },
+      {
+       "t": "Special accounts under the modern approach",
+       "h": "site/read/acc/ch06-detail.html#special-accounts-under-the-modern-approach",
+       "l": 2
+      },
+      {
+       "t": "4. Traditional Approach — Personal, Real, Nominal",
+       "h": "site/read/acc/ch06-detail.html#4-traditional-approach-personal-real-nominal",
+       "l": 1
+      },
+      {
+       "t": "Decision diagram — which rule applies?",
+       "h": "site/read/acc/ch06-detail.html#decision-diagram-which-rule-applies",
+       "l": 2
+      },
+      {
+       "t": "5. Classification exercise (both approaches)",
+       "h": "site/read/acc/ch06-detail.html#5-classification-exercise-both-approaches",
+       "l": 1
+      },
+      {
+       "t": "6. Worked analysis — applying both approaches",
+       "h": "site/read/acc/ch06-detail.html#6-worked-analysis-applying-both-approaches",
+       "l": 1
+      },
+      {
+       "t": "Posting the cash effects — Cash Account (T-form)",
+       "h": "site/read/acc/ch06-detail.html#posting-the-cash-effects-cash-account-t-form",
+       "l": 2
+      },
+      {
+       "t": "7. Modern vs Traditional approach",
+       "h": "site/read/acc/ch06-detail.html#7-modern-vs-traditional-approach",
+       "l": 1
+      },
+      {
+       "t": "8. Practice — theory questions",
+       "h": "site/read/acc/ch06-detail.html#8-practice-theory-questions",
+       "l": 1
+      },
+      {
+       "t": "MCQs",
+       "h": "site/read/acc/ch06-detail.html#mcqs",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch06-detail.html#assertion-reason",
+       "l": 2
+      },
+      {
+       "t": "Competency-based",
+       "h": "site/read/acc/ch06-detail.html#competency-based",
+       "l": 2
+      },
+      {
+       "t": "Case-based question",
+       "h": "site/read/acc/ch06-detail.html#case-based-question",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch7",
+     "num": 7,
+     "title": "Origin of Transactions: Source Documents and Preparation of Vouchers",
+     "unit": "Chapter 7 · Unit 2 Accounting Process",
+     "sub": "source documents — cash memo, invoice/bill, GST tax invoice, receipt, pay-in-slip, cheque, debit & credit note · accounting vouchers — cash (debit/credit), non-cash/transfer, journal, compound & complex · formats & preparation",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch07_cheat.pdf",
+       "ext": "pdf",
+       "kb": 178,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch07_detail.pdf",
+       "ext": "pdf",
+       "kb": 521,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch07_quick.pdf",
+       "ext": "pdf",
+       "kb": 79,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Journal_GST_Lab.html",
+       "title": "Journal & GST Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/playground",
+       "what": "Transaction Playground — every transaction starts from its source document"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch07-detail.html",
+      "cheat": "site/read/acc/ch07-cheat.html",
+      "quick": "site/read/acc/ch07-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Where does accounting begin?",
+       "h": "site/read/acc/ch07-detail.html#1-where-does-accounting-begin",
+       "l": 1
+      },
+      {
+       "t": "2. Source Documents",
+       "h": "site/read/acc/ch07-detail.html#2-source-documents",
+       "l": 1
+      },
+      {
+       "t": "(a) Cash Memo",
+       "h": "site/read/acc/ch07-detail.html#a-cash-memo",
+       "l": 2
+      },
+      {
+       "t": "(b) Invoice or Bill — and the GST Tax Invoice",
+       "h": "site/read/acc/ch07-detail.html#b-invoice-or-bill-and-the-gst-tax-invoice",
+       "l": 2
+      },
+      {
+       "t": "(c) Receipt",
+       "h": "site/read/acc/ch07-detail.html#c-receipt",
+       "l": 2
+      },
+      {
+       "t": "(d) Pay-in-slip",
+       "h": "site/read/acc/ch07-detail.html#d-pay-in-slip",
+       "l": 2
+      },
+      {
+       "t": "(e) Cheque",
+       "h": "site/read/acc/ch07-detail.html#e-cheque",
+       "l": 2
+      },
+      {
+       "t": "(f) Debit Note and Credit Note",
+       "h": "site/read/acc/ch07-detail.html#f-debit-note-and-credit-note",
+       "l": 2
+      },
+      {
+       "t": "3. Accounting Vouchers",
+       "h": "site/read/acc/ch07-detail.html#3-accounting-vouchers",
+       "l": 1
+      },
+      {
+       "t": "Types of accounting vouchers",
+       "h": "site/read/acc/ch07-detail.html#types-of-accounting-vouchers",
+       "l": 2
+      },
+      {
+       "t": "4. Preparation of vouchers — steps",
+       "h": "site/read/acc/ch07-detail.html#4-preparation-of-vouchers-steps",
+       "l": 1
+      },
+      {
+       "t": "5. Illustration — preparing vouchers for M/s Arora Electronics (April 2026)",
+       "h": "site/read/acc/ch07-detail.html#5-illustration-preparing-vouchers-for-m-s-arora-",
+       "l": 1
+      },
+      {
+       "t": "6. Practice — theory questions",
+       "h": "site/read/acc/ch07-detail.html#6-practice-theory-questions",
+       "l": 1
+      },
+      {
+       "t": "MCQs",
+       "h": "site/read/acc/ch07-detail.html#mcqs",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch07-detail.html#assertion-reason",
+       "l": 2
+      },
+      {
+       "t": "Case-based / competency",
+       "h": "site/read/acc/ch07-detail.html#case-based-competency",
+       "l": 2
+      },
+      {
+       "t": "Quick drill — name the voucher and the entry",
+       "h": "site/read/acc/ch07-detail.html#quick-drill-name-the-voucher-and-the-entry",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch8",
+     "num": 8,
+     "title": "Journal",
+     "unit": "Chapter 8 · Unit 2 Accounting Process",
+     "sub": "Book of original entry · format · journalising steps · simple, compound & opening entries · every standard transaction · GST entries (CGST/SGST/IGST) · 4 big solved illustrations · practice",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch08_cheat.pdf",
+       "ext": "pdf",
+       "kb": 232,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch08_detail.pdf",
+       "ext": "pdf",
+       "kb": 692,
+       "pages": 20
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch08_quick.pdf",
+       "ext": "pdf",
+       "kb": 92,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Journal_GST_Lab.html",
+       "title": "Journal & GST Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/journal",
+       "what": "Journal & Ledger Simulator"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch08-detail.html",
+      "cheat": "site/read/acc/ch08-cheat.html",
+      "quick": "site/read/acc/ch08-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Books of original entry and the Journal",
+       "h": "site/read/acc/ch08-detail.html#1-books-of-original-entry-and-the-journal",
+       "l": 1
+      },
+      {
+       "t": "Advantages (utility) of the journal",
+       "h": "site/read/acc/ch08-detail.html#advantages-utility-of-the-journal",
+       "l": 2
+      },
+      {
+       "t": "2. Format of the Journal",
+       "h": "site/read/acc/ch08-detail.html#2-format-of-the-journal",
+       "l": 1
+      },
+      {
+       "t": "3. Steps in journalising",
+       "h": "site/read/acc/ch08-detail.html#3-steps-in-journalising",
+       "l": 1
+      },
+      {
+       "t": "4. Simple, compound and opening entries",
+       "h": "site/read/acc/ch08-detail.html#4-simple-compound-and-opening-entries",
+       "l": 1
+      },
+      {
+       "t": "Opening entry — capital is the balancing figure",
+       "h": "site/read/acc/ch08-detail.html#opening-entry-capital-is-the-balancing-figure",
+       "l": 2
+      },
+      {
+       "t": "5. Ready reckoner — journal entries for every standard transaction",
+       "h": "site/read/acc/ch08-detail.html#5-ready-reckoner-journal-entries-for-every-stand",
+       "l": 1
+      },
+      {
+       "t": "A. Capital, drawings and personal expenses",
+       "h": "site/read/acc/ch08-detail.html#a-capital-drawings-and-personal-expenses",
+       "l": 2
+      },
+      {
+       "t": "B. Purchases, sales and returns",
+       "h": "site/read/acc/ch08-detail.html#b-purchases-sales-and-returns",
+       "l": 2
+      },
+      {
+       "t": "C. Trade discount vs cash discount",
+       "h": "site/read/acc/ch08-detail.html#c-trade-discount-vs-cash-discount",
+       "l": 2
+      },
+      {
+       "t": "D. Freight, cartage, carriage and other expenses",
+       "h": "site/read/acc/ch08-detail.html#d-freight-cartage-carriage-and-other-expenses",
+       "l": 2
+      },
+      {
+       "t": "E. Debtors and creditors — settlement, bad debts, dishonour",
+       "h": "site/read/acc/ch08-detail.html#e-debtors-and-creditors-settlement-bad-debts-dis",
+       "l": 2
+      },
+      {
+       "t": "F. Goods lost or used for purposes other than sale",
+       "h": "site/read/acc/ch08-detail.html#f-goods-lost-or-used-for-purposes-other-than-sal",
+       "l": 2
+      },
+      {
+       "t": "G. Assets and loans",
+       "h": "site/read/acc/ch08-detail.html#g-assets-and-loans",
+       "l": 2
+      },
+      {
+       "t": "H. Bank transactions",
+       "h": "site/read/acc/ch08-detail.html#h-bank-transactions",
+       "l": 2
+      },
+      {
+       "t": "I. Year-end (adjustment) entries",
+       "h": "site/read/acc/ch08-detail.html#i-year-end-adjustment-entries",
+       "l": 2
+      },
+      {
+       "t": "6. Journal entries with GST (basics)",
+       "h": "site/read/acc/ch08-detail.html#6-journal-entries-with-gst-basics",
+       "l": 1
+      },
+      {
+       "t": "Accounts used",
+       "h": "site/read/acc/ch08-detail.html#accounts-used",
+       "l": 2
+      },
+      {
+       "t": "Simple GST payable after input tax credit (set-off basics)",
+       "h": "site/read/acc/ch08-detail.html#simple-gst-payable-after-input-tax-credit-set-of",
+       "l": 2
+      },
+      {
+       "t": "7. Solved Illustrations",
+       "h": "site/read/acc/ch08-detail.html#7-solved-illustrations",
+       "l": 1
+      },
+      {
+       "t": "Illustration 1 — 22 transactions without GST",
+       "h": "site/read/acc/ch08-detail.html#illustration-1-22-transactions-without-gst",
+       "l": 2
+      },
+      {
+       "t": "Illustration 2 — 19 transactions with GST (intra- and inter-state)",
+       "h": "site/read/acc/ch08-detail.html#illustration-2-19-transactions-with-gst-intra-an",
+       "l": 2
+      },
+      {
+       "t": "Illustration 3 — 21 special and year-end entries",
+       "h": "site/read/acc/ch08-detail.html#illustration-3-21-special-and-year-end-entries",
+       "l": 2
+      },
+      {
+       "t": "Illustration 4 — 16 calculation-based transactions (discounts, GST-inclusive, mixed payments)",
+       "h": "site/read/acc/ch08-detail.html#illustration-4-16-calculation-based-transactions",
+       "l": 2
+      },
+      {
+       "t": "8. Practice — theory, MCQ, Assertion–Reason, case & competency",
+       "h": "site/read/acc/ch08-detail.html#8-practice-theory-mcq-assertion-reason-case-comp",
+       "l": 1
+      },
+      {
+       "t": "Short-answer questions (with model answers)",
+       "h": "site/read/acc/ch08-detail.html#short-answer-questions-with-model-answers",
+       "l": 2
+      },
+      {
+       "t": "MCQs (answer in brackets)",
+       "h": "site/read/acc/ch08-detail.html#mcqs-answer-in-brackets",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch08-detail.html#assertion-reason",
+       "l": 2
+      },
+      {
+       "t": "Case-based question",
+       "h": "site/read/acc/ch08-detail.html#case-based-question",
+       "l": 2
+      },
+      {
+       "t": "Competency-based questions",
+       "h": "site/read/acc/ch08-detail.html#competency-based-questions",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch9",
+     "num": 9,
+     "title": "Ledger",
+     "unit": "Chapter 9 · Unit 2 Accounting Process",
+     "sub": "Meaning & utility · format (T-account) · L.F./J.F. · posting from journal · balancing (c/d, b/d) · classification · journal vs ledger · 4 journal → ledger → balancing illustrations · practice",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch09_cheat.pdf",
+       "ext": "pdf",
+       "kb": 177,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch09_detail.pdf",
+       "ext": "pdf",
+       "kb": 637,
+       "pages": 17
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch09_quick.pdf",
+       "ext": "pdf",
+       "kb": 76,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Ledger_Trial_Balance_Lab.html",
+       "title": "Ledger & Trial Balance Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/journal",
+       "what": "Journal & Ledger Simulator"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch09-detail.html",
+      "cheat": "site/read/acc/ch09-cheat.html",
+      "quick": "site/read/acc/ch09-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Meaning of Ledger and Account",
+       "h": "site/read/acc/ch09-detail.html#1-meaning-of-ledger-and-account",
+       "l": 1
+      },
+      {
+       "t": "Utility (advantages) of the ledger",
+       "h": "site/read/acc/ch09-detail.html#utility-advantages-of-the-ledger",
+       "l": 2
+      },
+      {
+       "t": "2. Format of a ledger account",
+       "h": "site/read/acc/ch09-detail.html#2-format-of-a-ledger-account",
+       "l": 1
+      },
+      {
+       "t": "3. Posting from the journal to the ledger",
+       "h": "site/read/acc/ch09-detail.html#3-posting-from-the-journal-to-the-ledger",
+       "l": 1
+      },
+      {
+       "t": "Steps (NCERT)",
+       "h": "site/read/acc/ch09-detail.html#steps-ncert",
+       "l": 2
+      },
+      {
+       "t": "Posting compound entries and the opening entry",
+       "h": "site/read/acc/ch09-detail.html#posting-compound-entries-and-the-opening-entry",
+       "l": 2
+      },
+      {
+       "t": "4. Balancing an account",
+       "h": "site/read/acc/ch09-detail.html#4-balancing-an-account",
+       "l": 1
+      },
+      {
+       "t": "Nature of balances",
+       "h": "site/read/acc/ch09-detail.html#nature-of-balances",
+       "l": 2
+      },
+      {
+       "t": "5. Classification of ledger accounts",
+       "h": "site/read/acc/ch09-detail.html#5-classification-of-ledger-accounts",
+       "l": 1
+      },
+      {
+       "t": "6. Journal vs Ledger",
+       "h": "site/read/acc/ch09-detail.html#6-journal-vs-ledger",
+       "l": 1
+      },
+      {
+       "t": "7. Solved Illustrations",
+       "h": "site/read/acc/ch09-detail.html#7-solved-illustrations",
+       "l": 1
+      },
+      {
+       "t": "Illustration 1 — Journalise, post to ledger and balance the accounts (13 accounts)",
+       "h": "site/read/acc/ch09-detail.html#illustration-1-journalise-post-to-ledger-and-bal",
+       "l": 2
+      },
+      {
+       "t": "Illustration 2 — Opening entry, transactions, posting and balancing",
+       "h": "site/read/acc/ch09-detail.html#illustration-2-opening-entry-transactions-postin",
+       "l": 2
+      },
+      {
+       "t": "Illustration 3 — Posting GST entries (compound entries)",
+       "h": "site/read/acc/ch09-detail.html#illustration-3-posting-gst-entries-compound-entr",
+       "l": 2
+      },
+      {
+       "t": "Illustration 4 — Preparing selected accounts directly from transactions",
+       "h": "site/read/acc/ch09-detail.html#illustration-4-preparing-selected-accounts-direc",
+       "l": 2
+      },
+      {
+       "t": "8. Practice — theory, MCQ, Assertion–Reason, case & competency",
+       "h": "site/read/acc/ch09-detail.html#8-practice-theory-mcq-assertion-reason-case-comp",
+       "l": 1
+      },
+      {
+       "t": "Short-answer questions",
+       "h": "site/read/acc/ch09-detail.html#short-answer-questions",
+       "l": 2
+      },
+      {
+       "t": "MCQs (answer in brackets)",
+       "h": "site/read/acc/ch09-detail.html#mcqs-answer-in-brackets",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch09-detail.html#assertion-reason",
+       "l": 2
+      },
+      {
+       "t": "Case-based question",
+       "h": "site/read/acc/ch09-detail.html#case-based-question",
+       "l": 2
+      },
+      {
+       "t": "Competency-based / missing figure",
+       "h": "site/read/acc/ch09-detail.html#competency-based-missing-figure",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch10",
+     "num": 10,
+     "title": "Special Purpose Books I: Cash Book",
+     "unit": "Chapter 10 · Unit 2 Accounting Process",
+     "sub": "Meaning & features · simple (single-column) cash book · cash book with bank column · contra entries & ‘C’ · cheques received, deposited, endorsed, dishonoured · bank charges & overdraft · GST in cash book · petty cash book (imprest, analytical) · posting to ledger",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch10_cheat.pdf",
+       "ext": "pdf",
+       "kb": 194,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch10_detail.pdf",
+       "ext": "pdf",
+       "kb": 739,
+       "pages": 13
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch10_quick.pdf",
+       "ext": "pdf",
+       "kb": 84,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Cash_Book_Subsidiary_Books_Lab.html",
+       "title": "Cash Book & Subsidiary Books Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/daybooks",
+       "what": "Subsidiary Books Lab — the Cash Book"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch10-detail.html",
+      "cheat": "site/read/acc/ch10-cheat.html",
+      "quick": "site/read/acc/ch10-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Why special purpose books?",
+       "h": "site/read/acc/ch10-detail.html#1-why-special-purpose-books",
+       "l": 1
+      },
+      {
+       "t": "2. Cash Book — meaning and features",
+       "h": "site/read/acc/ch10-detail.html#2-cash-book-meaning-and-features",
+       "l": 1
+      },
+      {
+       "t": "Kinds of cash book (CBSE syllabus)",
+       "h": "site/read/acc/ch10-detail.html#kinds-of-cash-book-cbse-syllabus",
+       "l": 2
+      },
+      {
+       "t": "3. Simple (Single Column) Cash Book",
+       "h": "site/read/acc/ch10-detail.html#3-simple-single-column-cash-book",
+       "l": 1
+      },
+      {
+       "t": "Format",
+       "h": "site/read/acc/ch10-detail.html#format",
+       "l": 2
+      },
+      {
+       "t": "Posting the cash book to the ledger",
+       "h": "site/read/acc/ch10-detail.html#posting-the-cash-book-to-the-ledger",
+       "l": 2
+      },
+      {
+       "t": "4. Cash Book with Bank Column (Double Column Cash Book)",
+       "h": "site/read/acc/ch10-detail.html#4-cash-book-with-bank-column-double-column-cash-",
+       "l": 1
+      },
+      {
+       "t": "Where does each transaction go?",
+       "h": "site/read/acc/ch10-detail.html#where-does-each-transaction-go",
+       "l": 2
+      },
+      {
+       "t": "Contra entries and the letter ‘C’",
+       "h": "site/read/acc/ch10-detail.html#contra-entries-and-the-letter-c",
+       "l": 2
+      },
+      {
+       "t": "Bank overdraft in the cash book",
+       "h": "site/read/acc/ch10-detail.html#bank-overdraft-in-the-cash-book",
+       "l": 2
+      },
+      {
+       "t": "5. Petty Cash Book",
+       "h": "site/read/acc/ch10-detail.html#5-petty-cash-book",
+       "l": 1
+      },
+      {
+       "t": "Cash book vs petty cash book; simple vs double column",
+       "h": "site/read/acc/ch10-detail.html#cash-book-vs-petty-cash-book-simple-vs-double-co",
+       "l": 2
+      },
+      {
+       "t": "6. Posting from the cash book — summary",
+       "h": "site/read/acc/ch10-detail.html#6-posting-from-the-cash-book-summary",
+       "l": 1
+      },
+      {
+       "t": "7. Practice — theory & competency questions",
+       "h": "site/read/acc/ch10-detail.html#7-practice-theory-competency-questions",
+       "l": 1
+      },
+      {
+       "t": "MCQs",
+       "h": "site/read/acc/ch10-detail.html#mcqs",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch10-detail.html#assertion-reason",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch11",
+     "num": 11,
+     "title": "Special Purpose Books II: Other Books",
+     "unit": "Chapter 11 · Unit 2 Accounting Process",
+     "sub": "Purchases book · sales book · purchases return book · sales return book · debit & credit notes · journal proper · what goes in / stays out · trade discount & GST columns · posting to ledger",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch11_cheat.pdf",
+       "ext": "pdf",
+       "kb": 156,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch11_detail.pdf",
+       "ext": "pdf",
+       "kb": 641,
+       "pages": 12
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch11_quick.pdf",
+       "ext": "pdf",
+       "kb": 82,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Cash_Book_Subsidiary_Books_Lab.html",
+       "title": "Cash Book & Subsidiary Books Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/daybooks",
+       "what": "Subsidiary Books Lab — the day books"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch11-detail.html",
+      "cheat": "site/read/acc/ch11-cheat.html",
+      "quick": "site/read/acc/ch11-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. The subsidiary books at a glance",
+       "h": "site/read/acc/ch11-detail.html#1-the-subsidiary-books-at-a-glance",
+       "l": 1
+      },
+      {
+       "t": "2. Purchases Book (Purchases Journal)",
+       "h": "site/read/acc/ch11-detail.html#2-purchases-book-purchases-journal",
+       "l": 1
+      },
+      {
+       "t": "3. Sales Book (Sales Journal)",
+       "h": "site/read/acc/ch11-detail.html#3-sales-book-sales-journal",
+       "l": 1
+      },
+      {
+       "t": "4. Subsidiary books with GST",
+       "h": "site/read/acc/ch11-detail.html#4-subsidiary-books-with-gst",
+       "l": 1
+      },
+      {
+       "t": "5. Purchases Return Book and Sales Return Book",
+       "h": "site/read/acc/ch11-detail.html#5-purchases-return-book-and-sales-return-book",
+       "l": 1
+      },
+      {
+       "t": "6. Journal Proper (Journal Residual)",
+       "h": "site/read/acc/ch11-detail.html#6-journal-proper-journal-residual",
+       "l": 1
+      },
+      {
+       "t": "7. Practice — theory & competency questions",
+       "h": "site/read/acc/ch11-detail.html#7-practice-theory-competency-questions",
+       "l": 1
+      },
+      {
+       "t": "MCQs",
+       "h": "site/read/acc/ch11-detail.html#mcqs",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch11-detail.html#assertion-reason",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch12",
+     "num": 12,
+     "title": "Accounting of Goods and Services Tax (GST)",
+     "unit": "Chapter 12 · Unit 2 Accounting Process",
+     "sub": "Meaning · characteristics · advantages · CGST/SGST/UTGST/IGST · taxable value · input tax credit · set-off order · GST accounts · journal entries & ledger",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch12_cheat.pdf",
+       "ext": "pdf",
+       "kb": 180,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch12_detail.pdf",
+       "ext": "pdf",
+       "kb": 777,
+       "pages": 13
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch12_quick.pdf",
+       "ext": "pdf",
+       "kb": 109,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Journal_GST_Lab.html",
+       "title": "Journal & GST Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/gst",
+       "what": "GST Lab"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch12-detail.html",
+      "cheat": "site/read/acc/ch12-cheat.html",
+      "quick": "site/read/acc/ch12-quick.html"
+     },
+     "topics": [
+      {
+       "t": "12.1 Meaning of GST",
+       "h": "site/read/acc/ch12-detail.html#12-1-meaning-of-gst",
+       "l": 1
+      },
+      {
+       "t": "12.2 Characteristics (features) of GST",
+       "h": "site/read/acc/ch12-detail.html#12-2-characteristics-features-of-gst",
+       "l": 1
+      },
+      {
+       "t": "12.3 Advantages of GST",
+       "h": "site/read/acc/ch12-detail.html#12-3-advantages-of-gst",
+       "l": 1
+      },
+      {
+       "t": "Why \"no cascading\" — a quick numerical feel",
+       "h": "site/read/acc/ch12-detail.html#why-no-cascading-a-quick-numerical-feel",
+       "l": 2
+      },
+      {
+       "t": "12.4 Types (components) of GST",
+       "h": "site/read/acc/ch12-detail.html#12-4-types-components-of-gst",
+       "l": 1
+      },
+      {
+       "t": "12.5 GST rates and taxable value",
+       "h": "site/read/acc/ch12-detail.html#12-5-gst-rates-and-taxable-value",
+       "l": 1
+      },
+      {
+       "t": "12.6 Input Tax Credit (ITC)",
+       "h": "site/read/acc/ch12-detail.html#12-6-input-tax-credit-itc",
+       "l": 1
+      },
+      {
+       "t": "12.7 Order of set-off (utilisation) of Input Tax Credit",
+       "h": "site/read/acc/ch12-detail.html#12-7-order-of-set-off-utilisation-of-input-tax-c",
+       "l": 1
+      },
+      {
+       "t": "12.8 GST accounts to be opened",
+       "h": "site/read/acc/ch12-detail.html#12-8-gst-accounts-to-be-opened",
+       "l": 1
+      },
+      {
+       "t": "12.9 Journal entries with GST — ready reckoner",
+       "h": "site/read/acc/ch12-detail.html#12-9-journal-entries-with-gst-ready-reckoner",
+       "l": 1
+      },
+      {
+       "t": "12.10 Fully worked illustrations",
+       "h": "site/read/acc/ch12-detail.html#12-10-fully-worked-illustrations",
+       "l": 1
+      },
+      {
+       "t": "Ledger — GST accounts of Gupta Enterprises",
+       "h": "site/read/acc/ch12-detail.html#ledger-gst-accounts-of-gupta-enterprises",
+       "l": 2
+      },
+      {
+       "t": "12.11 Theory question practice",
+       "h": "site/read/acc/ch12-detail.html#12-11-theory-question-practice",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch13",
+     "num": 13,
+     "title": "Bank Reconciliation Statement",
+     "unit": "Chapter 13 · Unit 2 Accounting Process",
+     "sub": "Cash book vs pass book · meaning & need · causes of difference (timing & errors) · preparation from cash book / pass book · overdraft · plus–minus method · amended cash book",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch13_cheat.pdf",
+       "ext": "pdf",
+       "kb": 138,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch13_detail.pdf",
+       "ext": "pdf",
+       "kb": 632,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch13_quick.pdf",
+       "ext": "pdf",
+       "kb": 75,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Bank_Reconciliation_Lab.html",
+       "title": "Bank Reconciliation Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/brs",
+       "what": "Bank Reconciliation Lab"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch13-detail.html",
+      "cheat": "site/read/acc/ch13-cheat.html",
+      "quick": "site/read/acc/ch13-quick.html"
+     },
+     "topics": [
+      {
+       "t": "13.1 Cash book (bank column) and pass book — mirror images",
+       "h": "site/read/acc/ch13-detail.html#13-1-cash-book-bank-column-and-pass-book-mirror-",
+       "l": 1
+      },
+      {
+       "t": "13.2 Meaning of Bank Reconciliation Statement",
+       "h": "site/read/acc/ch13-detail.html#13-2-meaning-of-bank-reconciliation-statement",
+       "l": 1
+      },
+      {
+       "t": "13.3 Need and importance of BRS",
+       "h": "site/read/acc/ch13-detail.html#13-3-need-and-importance-of-brs",
+       "l": 1
+      },
+      {
+       "t": "13.4 Causes of difference",
+       "h": "site/read/acc/ch13-detail.html#13-4-causes-of-difference",
+       "l": 1
+      },
+      {
+       "t": "(A) Timing differences",
+       "h": "site/read/acc/ch13-detail.html#a-timing-differences",
+       "l": 2
+      },
+      {
+       "t": "(B) Errors",
+       "h": "site/read/acc/ch13-detail.html#b-errors",
+       "l": 2
+      },
+      {
+       "t": "13.5 Preparing a BRS — the logic and the rules",
+       "h": "site/read/acc/ch13-detail.html#13-5-preparing-a-brs-the-logic-and-the-rules",
+       "l": 1
+      },
+      {
+       "t": "Steps (NCERT)",
+       "h": "site/read/acc/ch13-detail.html#steps-ncert",
+       "l": 2
+      },
+      {
+       "t": "13.6 Fully worked illustrations",
+       "h": "site/read/acc/ch13-detail.html#13-6-fully-worked-illustrations",
+       "l": 1
+      },
+      {
+       "t": "BRS after preparing the Amended (corrected) Cash Book",
+       "h": "site/read/acc/ch13-detail.html#brs-after-preparing-the-amended-corrected-cash-b",
+       "l": 2
+      },
+      {
+       "t": "BRS from extracts of the Cash Book and the Pass Book (matching method)",
+       "h": "site/read/acc/ch13-detail.html#brs-from-extracts-of-the-cash-book-and-the-pass-",
+       "l": 2
+      },
+      {
+       "t": "13.7 Theory question practice",
+       "h": "site/read/acc/ch13-detail.html#13-7-theory-question-practice",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch14",
+     "num": 14,
+     "title": "Trial Balance",
+     "unit": "Chapter 14 · Unit 2 Accounting Process",
+     "sub": "Meaning · objectives · features · limitations · balance method · Dr/Cr classification of 55 items · closing stock rules · worked TBs · correcting an incorrect TB",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch14_cheat.pdf",
+       "ext": "pdf",
+       "kb": 185,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch14_detail.pdf",
+       "ext": "pdf",
+       "kb": 689,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch14_quick.pdf",
+       "ext": "pdf",
+       "kb": 90,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Ledger_Trial_Balance_Lab.html",
+       "title": "Ledger & Trial Balance Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/tb",
+       "what": "Trial Balance Laboratory"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch14-detail.html",
+      "cheat": "site/read/acc/ch14-cheat.html",
+      "quick": "site/read/acc/ch14-quick.html"
+     },
+     "topics": [
+      {
+       "t": "14.1 Meaning of Trial Balance",
+       "h": "site/read/acc/ch14-detail.html#14-1-meaning-of-trial-balance",
+       "l": 1
+      },
+      {
+       "t": "14.2 Objectives of Preparing a Trial Balance",
+       "h": "site/read/acc/ch14-detail.html#14-2-objectives-of-preparing-a-trial-balance",
+       "l": 1
+      },
+      {
+       "t": "14.3 Features of a Trial Balance",
+       "h": "site/read/acc/ch14-detail.html#14-3-features-of-a-trial-balance",
+       "l": 1
+      },
+      {
+       "t": "14.4 Limitations — errors a Trial Balance does NOT disclose",
+       "h": "site/read/acc/ch14-detail.html#14-4-limitations-errors-a-trial-balance-does-not",
+       "l": 1
+      },
+      {
+       "t": "14.5 Methods of preparing a Trial Balance — only the BALANCE method is in syllabus",
+       "h": "site/read/acc/ch14-detail.html#14-5-methods-of-preparing-a-trial-balance-only-t",
+       "l": 1
+      },
+      {
+       "t": "Format (Balance method)",
+       "h": "site/read/acc/ch14-detail.html#format-balance-method",
+       "l": 2
+      },
+      {
+       "t": "Steps",
+       "h": "site/read/acc/ch14-detail.html#steps",
+       "l": 2
+      },
+      {
+       "t": "14.6 Which balance goes where? (DEAD CLIC)",
+       "h": "site/read/acc/ch14-detail.html#14-6-which-balance-goes-where-dead-clic",
+       "l": 1
+      },
+      {
+       "t": "Big classification table — 56 common items",
+       "h": "site/read/acc/ch14-detail.html#big-classification-table-56-common-items",
+       "l": 2
+      },
+      {
+       "t": "14.7 Special items — rules examiners test",
+       "h": "site/read/acc/ch14-detail.html#14-7-special-items-rules-examiners-test",
+       "l": 1
+      },
+      {
+       "t": "14.8 Worked Illustrations",
+       "h": "site/read/acc/ch14-detail.html#14-8-worked-illustrations",
+       "l": 1
+      },
+      {
+       "t": "14.9 Locating errors when the TB does not agree",
+       "h": "site/read/acc/ch14-detail.html#14-9-locating-errors-when-the-tb-does-not-agree",
+       "l": 1
+      },
+      {
+       "t": "14.10 Practice — MCQs",
+       "h": "site/read/acc/ch14-detail.html#14-10-practice-mcqs",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch15",
+     "num": 15,
+     "title": "Depreciation",
+     "unit": "Chapter 15 · Unit 2 Accounting Process",
+     "sub": "Meaning · features · causes · need · factors · depletion & amortisation · SLM & WDV · recording (asset a/c / provision a/c) · disposal · part-year · multi-year ledgers",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch15_cheat.pdf",
+       "ext": "pdf",
+       "kb": 174,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch15_detail.pdf",
+       "ext": "pdf",
+       "kb": 641,
+       "pages": 14
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch15_quick.pdf",
+       "ext": "pdf",
+       "kb": 92,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Depreciation_Provisions_Reserves_Lab.html",
+       "title": "Depreciation, Provisions & Reserves Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/depreciation",
+       "what": "Depreciation Lab"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch15-detail.html",
+      "cheat": "site/read/acc/ch15-cheat.html",
+      "quick": "site/read/acc/ch15-quick.html"
+     },
+     "topics": [
+      {
+       "t": "15.1 Meaning of Depreciation",
+       "h": "site/read/acc/ch15-detail.html#15-1-meaning-of-depreciation",
+       "l": 1
+      },
+      {
+       "t": "15.2 Features of Depreciation (NCERT)",
+       "h": "site/read/acc/ch15-detail.html#15-2-features-of-depreciation-ncert",
+       "l": 1
+      },
+      {
+       "t": "15.3 Causes of Depreciation",
+       "h": "site/read/acc/ch15-detail.html#15-3-causes-of-depreciation",
+       "l": 1
+      },
+      {
+       "t": "15.4 Need for (Objectives of) Depreciation",
+       "h": "site/read/acc/ch15-detail.html#15-4-need-for-objectives-of-depreciation",
+       "l": 1
+      },
+      {
+       "t": "15.5 Factors Affecting the Amount of Depreciation",
+       "h": "site/read/acc/ch15-detail.html#15-5-factors-affecting-the-amount-of-depreciatio",
+       "l": 1
+      },
+      {
+       "t": "15.6 Depreciation, Depletion and Amortisation",
+       "h": "site/read/acc/ch15-detail.html#15-6-depreciation-depletion-and-amortisation",
+       "l": 1
+      },
+      {
+       "t": "15.7 Methods of Calculating Depreciation",
+       "h": "site/read/acc/ch15-detail.html#15-7-methods-of-calculating-depreciation",
+       "l": 1
+      },
+      {
+       "t": "A. Straight Line Method (SLM)",
+       "h": "site/read/acc/ch15-detail.html#a-straight-line-method-slm",
+       "l": 2
+      },
+      {
+       "t": "B. Written Down Value Method (WDV)",
+       "h": "site/read/acc/ch15-detail.html#b-written-down-value-method-wdv",
+       "l": 2
+      },
+      {
+       "t": "C. Difference between SLM and WDV",
+       "h": "site/read/acc/ch15-detail.html#c-difference-between-slm-and-wdv",
+       "l": 2
+      },
+      {
+       "t": "15.8 Depreciation for Part of a Year",
+       "h": "site/read/acc/ch15-detail.html#15-8-depreciation-for-part-of-a-year",
+       "l": 1
+      },
+      {
+       "t": "15.9 Methods of Recording Depreciation",
+       "h": "site/read/acc/ch15-detail.html#15-9-methods-of-recording-depreciation",
+       "l": 1
+      },
+      {
+       "t": "A. Charging Depreciation to Asset Account",
+       "h": "site/read/acc/ch15-detail.html#a-charging-depreciation-to-asset-account",
+       "l": 2
+      },
+      {
+       "t": "B. Creating Provision for Depreciation / Accumulated Depreciation Account",
+       "h": "site/read/acc/ch15-detail.html#b-creating-provision-for-depreciation-accumulate",
+       "l": 2
+      },
+      {
+       "t": "15.10 Disposal (Sale) of an Asset",
+       "h": "site/read/acc/ch15-detail.html#15-10-disposal-sale-of-an-asset",
+       "l": 1
+      },
+      {
+       "t": "(a) Direct method — sale recorded in the asset account itself (asset account method)",
+       "h": "site/read/acc/ch15-detail.html#a-direct-method-sale-recorded-in-the-asset-accou",
+       "l": 2
+      },
+      {
+       "t": "(b) Asset Disposal Account method",
+       "h": "site/read/acc/ch15-detail.html#b-asset-disposal-account-method",
+       "l": 2
+      },
+      {
+       "t": "15.11 Multi-year Worked Illustrations",
+       "h": "site/read/acc/ch15-detail.html#15-11-multi-year-worked-illustrations",
+       "l": 1
+      },
+      {
+       "t": "15.12 Practice — Theory and Competency Questions",
+       "h": "site/read/acc/ch15-detail.html#15-12-practice-theory-and-competency-questions",
+       "l": 1
+      },
+      {
+       "t": "MCQs",
+       "h": "site/read/acc/ch15-detail.html#mcqs",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch15-detail.html#assertion-reason",
+       "l": 2
+      },
+      {
+       "t": "Case-based",
+       "h": "site/read/acc/ch15-detail.html#case-based",
+       "l": 2
+      },
+      {
+       "t": "Competency-based",
+       "h": "site/read/acc/ch15-detail.html#competency-based",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch16",
+     "num": 16,
+     "title": "Provisions and Reserves",
+     "unit": "Chapter 16 · Unit 2 Accounting Process",
+     "sub": "Provisions · provision for doubtful debts · reserves — revenue/capital, general/specific · secret reserve · reserve fund · differences · journal entries",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch16_cheat.pdf",
+       "ext": "pdf",
+       "kb": 150,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch16_detail.pdf",
+       "ext": "pdf",
+       "kb": 482,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch16_quick.pdf",
+       "ext": "pdf",
+       "kb": 82,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Depreciation_Provisions_Reserves_Lab.html",
+       "title": "Depreciation, Provisions & Reserves Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/provisions",
+       "what": "Provisions & Reserves Lab"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch16-detail.html",
+      "cheat": "site/read/acc/ch16-cheat.html",
+      "quick": "site/read/acc/ch16-quick.html"
+     },
+     "topics": [
+      {
+       "t": "16.1 Provisions — Meaning",
+       "h": "site/read/acc/ch16-detail.html#16-1-provisions-meaning",
+       "l": 1
+      },
+      {
+       "t": "Objectives / importance of provisions",
+       "h": "site/read/acc/ch16-detail.html#objectives-importance-of-provisions",
+       "l": 2
+      },
+      {
+       "t": "16.2 Provision for Doubtful Debts — Basics",
+       "h": "site/read/acc/ch16-detail.html#16-2-provision-for-doubtful-debts-basics",
+       "l": 1
+      },
+      {
+       "t": "16.3 Reserves — Meaning",
+       "h": "site/read/acc/ch16-detail.html#16-3-reserves-meaning",
+       "l": 1
+      },
+      {
+       "t": "16.4 Difference between Provision and Reserve",
+       "h": "site/read/acc/ch16-detail.html#16-4-difference-between-provision-and-reserve",
+       "l": 1
+      },
+      {
+       "t": "16.5 Types of Reserves",
+       "h": "site/read/acc/ch16-detail.html#16-5-types-of-reserves",
+       "l": 1
+      },
+      {
+       "t": "A. Revenue Reserve",
+       "h": "site/read/acc/ch16-detail.html#a-revenue-reserve",
+       "l": 2
+      },
+      {
+       "t": "B. Capital Reserve",
+       "h": "site/read/acc/ch16-detail.html#b-capital-reserve",
+       "l": 2
+      },
+      {
+       "t": "16.6 Difference between Revenue Reserve and Capital Reserve",
+       "h": "site/read/acc/ch16-detail.html#16-6-difference-between-revenue-reserve-and-capi",
+       "l": 1
+      },
+      {
+       "t": "16.7 Difference between General Reserve and Specific Reserve",
+       "h": "site/read/acc/ch16-detail.html#16-7-difference-between-general-reserve-and-spec",
+       "l": 1
+      },
+      {
+       "t": "16.8 Secret Reserve",
+       "h": "site/read/acc/ch16-detail.html#16-8-secret-reserve",
+       "l": 1
+      },
+      {
+       "t": "16.9 Reserve vs Reserve Fund",
+       "h": "site/read/acc/ch16-detail.html#16-9-reserve-vs-reserve-fund",
+       "l": 1
+      },
+      {
+       "t": "16.10 Journal Entries — Summary & Illustration",
+       "h": "site/read/acc/ch16-detail.html#16-10-journal-entries-summary-illustration",
+       "l": 1
+      },
+      {
+       "t": "16.11 Importance of Reserves",
+       "h": "site/read/acc/ch16-detail.html#16-11-importance-of-reserves",
+       "l": 1
+      },
+      {
+       "t": "16.12 Practice Questions",
+       "h": "site/read/acc/ch16-detail.html#16-12-practice-questions",
+       "l": 1
+      },
+      {
+       "t": "MCQs",
+       "h": "site/read/acc/ch16-detail.html#mcqs",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch16-detail.html#assertion-reason",
+       "l": 2
+      },
+      {
+       "t": "Case-based",
+       "h": "site/read/acc/ch16-detail.html#case-based",
+       "l": 2
+      },
+      {
+       "t": "Competency-based",
+       "h": "site/read/acc/ch16-detail.html#competency-based",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "acc-ch17",
+     "num": 17,
+     "title": "Rectification of Errors",
+     "unit": "Chapter 17 · Unit 2 Accounting Process",
+     "sub": "Types of errors · errors affecting / not affecting TB · detection · rectification before TB, after TB (Suspense A/c), next year · effect on profit · worked illustrations",
+     "marks": "Unit 2 · 44 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch17_cheat.pdf",
+       "ext": "pdf",
+       "kb": 151,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch17_detail.pdf",
+       "ext": "pdf",
+       "kb": 682,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch17_quick.pdf",
+       "ext": "pdf",
+       "kb": 83,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Rectification_Lab.html",
+       "title": "Rectification of Errors Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/rectify",
+       "what": "Rectification Lab"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch17-detail.html",
+      "cheat": "site/read/acc/ch17-cheat.html",
+      "quick": "site/read/acc/ch17-quick.html"
+     },
+     "topics": [
+      {
+       "t": "17.1 Meaning of Errors and Rectification",
+       "h": "site/read/acc/ch17-detail.html#17-1-meaning-of-errors-and-rectification",
+       "l": 1
+      },
+      {
+       "t": "17.2 Types of Errors (NCERT classification)",
+       "h": "site/read/acc/ch17-detail.html#17-2-types-of-errors-ncert-classification",
+       "l": 1
+      },
+      {
+       "t": "17.3 Errors affecting and not affecting the Trial Balance",
+       "h": "site/read/acc/ch17-detail.html#17-3-errors-affecting-and-not-affecting-the-tria",
+       "l": 1
+      },
+      {
+       "t": "Errors NOT affecting TB (two-sided errors)",
+       "h": "site/read/acc/ch17-detail.html#errors-not-affecting-tb-two-sided-errors",
+       "l": 2
+      },
+      {
+       "t": "Errors affecting TB (one-sided errors)",
+       "h": "site/read/acc/ch17-detail.html#errors-affecting-tb-one-sided-errors",
+       "l": 2
+      },
+      {
+       "t": "17.4 Detection (location) of errors",
+       "h": "site/read/acc/ch17-detail.html#17-4-detection-location-of-errors",
+       "l": 1
+      },
+      {
+       "t": "17.5 Stages of Rectification",
+       "h": "site/read/acc/ch17-detail.html#17-5-stages-of-rectification",
+       "l": 1
+      },
+      {
+       "t": "The 3-step method for every rectifying entry",
+       "h": "site/read/acc/ch17-detail.html#the-3-step-method-for-every-rectifying-entry",
+       "l": 2
+      },
+      {
+       "t": "17.6 Stage 1 — Rectification before preparation of Trial Balance",
+       "h": "site/read/acc/ch17-detail.html#17-6-stage-1-rectification-before-preparation-of",
+       "l": 1
+      },
+      {
+       "t": "17.7 Suspense Account",
+       "h": "site/read/acc/ch17-detail.html#17-7-suspense-account",
+       "l": 1
+      },
+      {
+       "t": "17.8 Stage 2 — Rectification after Trial Balance but before Final Accounts",
+       "h": "site/read/acc/ch17-detail.html#17-8-stage-2-rectification-after-trial-balance-b",
+       "l": 1
+      },
+      {
+       "t": "Statement showing correct net profit",
+       "h": "site/read/acc/ch17-detail.html#statement-showing-correct-net-profit",
+       "l": 2
+      },
+      {
+       "t": "Effect on net profit",
+       "h": "site/read/acc/ch17-detail.html#effect-on-net-profit",
+       "l": 2
+      },
+      {
+       "t": "17.9 Effect of rectification on profit",
+       "h": "site/read/acc/ch17-detail.html#17-9-effect-of-rectification-on-profit",
+       "l": 1
+      },
+      {
+       "t": "17.10 Stage 3 — Errors found in the next accounting period (P&L Adjustment A/c)",
+       "h": "site/read/acc/ch17-detail.html#17-10-stage-3-errors-found-in-the-next-accountin",
+       "l": 1
+      },
+      {
+       "t": "17.11 Practice — MCQs",
+       "h": "site/read/acc/ch17-detail.html#17-11-practice-mcqs",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch18",
+     "num": 18,
+     "title": "Financial Statements of Sole Proprietorship",
+     "unit": "Chapter 18 · Unit 3 Financial Statements of Sole Proprietorship",
+     "sub": "Meaning · objectives · users · capital vs revenue · deferred revenue expenditure · Trading A/c · P&L A/c · operating profit · Balance Sheet (grouping & marshalling) · opening & closing entries",
+     "marks": "Unit 3 · 24 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch18_cheat.pdf",
+       "ext": "pdf",
+       "kb": 179,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch18_detail.pdf",
+       "ext": "pdf",
+       "kb": 626,
+       "pages": 12
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch18_quick.pdf",
+       "ext": "pdf",
+       "kb": 93,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Final_Accounts_Lab.html",
+       "title": "Final Accounts Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/statements",
+       "what": "Financial Statements Studio"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch18-detail.html",
+      "cheat": "site/read/acc/ch18-cheat.html",
+      "quick": "site/read/acc/ch18-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Meaning of Financial Statements",
+       "h": "site/read/acc/ch18-detail.html#1-meaning-of-financial-statements",
+       "l": 1
+      },
+      {
+       "t": "2. Objectives and Importance (Need)",
+       "h": "site/read/acc/ch18-detail.html#2-objectives-and-importance-need",
+       "l": 1
+      },
+      {
+       "t": "Users of financial statements",
+       "h": "site/read/acc/ch18-detail.html#users-of-financial-statements",
+       "l": 2
+      },
+      {
+       "t": "3. Capital and Revenue — Expenditure and Receipts",
+       "h": "site/read/acc/ch18-detail.html#3-capital-and-revenue-expenditure-and-receipts",
+       "l": 1
+      },
+      {
+       "t": "4. From Trial Balance to Financial Statements",
+       "h": "site/read/acc/ch18-detail.html#4-from-trial-balance-to-financial-statements",
+       "l": 1
+      },
+      {
+       "t": "5. Trading Account",
+       "h": "site/read/acc/ch18-detail.html#5-trading-account",
+       "l": 1
+      },
+      {
+       "t": "6. Profit and Loss Account",
+       "h": "site/read/acc/ch18-detail.html#6-profit-and-loss-account",
+       "l": 1
+      },
+      {
+       "t": "Gross profit, operating profit and net profit",
+       "h": "site/read/acc/ch18-detail.html#gross-profit-operating-profit-and-net-profit",
+       "l": 2
+      },
+      {
+       "t": "7. Balance Sheet",
+       "h": "site/read/acc/ch18-detail.html#7-balance-sheet",
+       "l": 1
+      },
+      {
+       "t": "Classification of assets and liabilities",
+       "h": "site/read/acc/ch18-detail.html#classification-of-assets-and-liabilities",
+       "l": 2
+      },
+      {
+       "t": "8. Opening Entry and Closing Entries",
+       "h": "site/read/acc/ch18-detail.html#8-opening-entry-and-closing-entries",
+       "l": 1
+      },
+      {
+       "t": "9. Comprehensive Illustration (no adjustments except closing stock)",
+       "h": "site/read/acc/ch18-detail.html#9-comprehensive-illustration-no-adjustments-exce",
+       "l": 1
+      },
+      {
+       "t": "10. Practice — Objective, Assertion–Reason and Case-based",
+       "h": "site/read/acc/ch18-detail.html#10-practice-objective-assertion-reason-and-case-",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch19",
+     "num": 19,
+     "title": "Adjustments in Preparation of Financial Statements",
+     "unit": "Chapter 19 · Unit 3 Financial Statements of Sole Proprietorship",
+     "sub": "Need · two-effect rule · master table · closing stock · outstanding/prepaid · accrued/advance income · depreciation · bad debts · PDD · provision for discount · abnormal loss · goods for personal use/samples/staff welfare · interest on capital & drawings · manager's commission · 4 full problems",
+     "marks": "Unit 3 · 24 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch19_cheat.pdf",
+       "ext": "pdf",
+       "kb": 181,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch19_detail.pdf",
+       "ext": "pdf",
+       "kb": 670,
+       "pages": 16
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch19_quick.pdf",
+       "ext": "pdf",
+       "kb": 95,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Final_Accounts_Lab.html",
+       "title": "Final Accounts Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/adjust",
+       "what": "Adjustments Lab"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch19-detail.html",
+      "cheat": "site/read/acc/ch19-cheat.html",
+      "quick": "site/read/acc/ch19-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Need for Adjustments",
+       "h": "site/read/acc/ch19-detail.html#1-need-for-adjustments",
+       "l": 1
+      },
+      {
+       "t": "2. Master Table of Adjustments",
+       "h": "site/read/acc/ch19-detail.html#2-master-table-of-adjustments",
+       "l": 1
+      },
+      {
+       "t": "3. Each Adjustment with a Worked Effect",
+       "h": "site/read/acc/ch19-detail.html#3-each-adjustment-with-a-worked-effect",
+       "l": 1
+      },
+      {
+       "t": "(1) Closing stock",
+       "h": "site/read/acc/ch19-detail.html#1-closing-stock",
+       "l": 2
+      },
+      {
+       "t": "(2) Outstanding expenses",
+       "h": "site/read/acc/ch19-detail.html#2-outstanding-expenses",
+       "l": 2
+      },
+      {
+       "t": "(3) Prepaid expenses",
+       "h": "site/read/acc/ch19-detail.html#3-prepaid-expenses",
+       "l": 2
+      },
+      {
+       "t": "(4) Accrued income",
+       "h": "site/read/acc/ch19-detail.html#4-accrued-income",
+       "l": 2
+      },
+      {
+       "t": "(5) Income received in advance",
+       "h": "site/read/acc/ch19-detail.html#5-income-received-in-advance",
+       "l": 2
+      },
+      {
+       "t": "(6) Depreciation",
+       "h": "site/read/acc/ch19-detail.html#6-depreciation",
+       "l": 2
+      },
+      {
+       "t": "(7) Bad debts and further bad debts",
+       "h": "site/read/acc/ch19-detail.html#7-bad-debts-and-further-bad-debts",
+       "l": 2
+      },
+      {
+       "t": "(8) Provision for doubtful debts (PDD)",
+       "h": "site/read/acc/ch19-detail.html#8-provision-for-doubtful-debts-pdd",
+       "l": 2
+      },
+      {
+       "t": "(9) Provision for discount on debtors",
+       "h": "site/read/acc/ch19-detail.html#9-provision-for-discount-on-debtors",
+       "l": 2
+      },
+      {
+       "t": "(10) Abnormal loss — goods lost by fire / theft / accident",
+       "h": "site/read/acc/ch19-detail.html#10-abnormal-loss-goods-lost-by-fire-theft-accide",
+       "l": 2
+      },
+      {
+       "t": "(11) Goods taken by the proprietor for personal use",
+       "h": "site/read/acc/ch19-detail.html#11-goods-taken-by-the-proprietor-for-personal-us",
+       "l": 2
+      },
+      {
+       "t": "(12) Goods distributed as free samples / given for staff welfare / charity",
+       "h": "site/read/acc/ch19-detail.html#12-goods-distributed-as-free-samples-given-for-s",
+       "l": 2
+      },
+      {
+       "t": "(13) Interest on capital",
+       "h": "site/read/acc/ch19-detail.html#13-interest-on-capital",
+       "l": 2
+      },
+      {
+       "t": "(14) Interest on drawings",
+       "h": "site/read/acc/ch19-detail.html#14-interest-on-drawings",
+       "l": 2
+      },
+      {
+       "t": "(15) Manager's commission",
+       "h": "site/read/acc/ch19-detail.html#15-manager-s-commission",
+       "l": 2
+      },
+      {
+       "t": "4. How to Solve a Final Accounts Question (Exam Method)",
+       "h": "site/read/acc/ch19-detail.html#4-how-to-solve-a-final-accounts-question-exam-me",
+       "l": 1
+      },
+      {
+       "t": "5. Full Worked Problems",
+       "h": "site/read/acc/ch19-detail.html#5-full-worked-problems",
+       "l": 1
+      },
+      {
+       "t": "Problem 1 — Outstanding, prepaid, accrued, advance, depreciation, interest on loan",
+       "h": "site/read/acc/ch19-detail.html#problem-1-outstanding-prepaid-accrued-advance-de",
+       "l": 2
+      },
+      {
+       "t": "Problem 2 — Bad debts, provision for doubtful debts, provision for discount on debtors",
+       "h": "site/read/acc/ch19-detail.html#problem-2-bad-debts-provision-for-doubtful-debts",
+       "l": 2
+      },
+      {
+       "t": "Problem 3 — Fire (partly insured), goods for personal use, free samples, interest on capital & drawings, manager's commission (after charging)",
+       "h": "site/read/acc/ch19-detail.html#problem-3-fire-partly-insured-goods-for-personal",
+       "l": 2
+      },
+      {
+       "t": "Problem 4 — Excess old provision written back, staff welfare, accrued interest, commission in advance, depreciation on addition, manager's commission (before charging)",
+       "h": "site/read/acc/ch19-detail.html#problem-4-excess-old-provision-written-back-staf",
+       "l": 2
+      },
+      {
+       "t": "6. Practice — MCQ, Assertion–Reason, Case and Competency-based",
+       "h": "site/read/acc/ch19-detail.html#6-practice-mcq-assertion-reason-case-and-compete",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "acc-ch20",
+     "num": 20,
+     "title": "Accounts from Incomplete Records: Single Entry System",
+     "unit": "Chapter 20 · Unit 3 Financial Statements of Sole Proprietorship",
+     "sub": "meaning · features · reasons · limitations · double vs single entry · Statement of Affairs vs Balance Sheet · profit by Statement of Affairs method · adjustments · missing figures",
+     "marks": "Unit 3 · 24 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch20_cheat.pdf",
+       "ext": "pdf",
+       "kb": 194,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch20_detail.pdf",
+       "ext": "pdf",
+       "kb": 452,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/ch20_quick.pdf",
+       "ext": "pdf",
+       "kb": 80,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Incomplete_Records_Lab.html",
+       "title": "Incomplete Records Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [
+      {
+       "title": "Accounting Universe",
+       "path": "Accounting-Universe/app/index.html",
+       "route": "#/exam?ch=20",
+       "what": "Exam Practice — incomplete records"
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/ch20-detail.html",
+      "cheat": "site/read/acc/ch20-cheat.html",
+      "quick": "site/read/acc/ch20-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. Meaning of incomplete records",
+       "h": "site/read/acc/ch20-detail.html#1-meaning-of-incomplete-records",
+       "l": 1
+      },
+      {
+       "t": "2. Features",
+       "h": "site/read/acc/ch20-detail.html#2-features",
+       "l": 1
+      },
+      {
+       "t": "3. Double entry system vs single entry system",
+       "h": "site/read/acc/ch20-detail.html#3-double-entry-system-vs-single-entry-system",
+       "l": 1
+      },
+      {
+       "t": "4. Ascertaining profit or loss: Statement of Affairs method",
+       "h": "site/read/acc/ch20-detail.html#4-ascertaining-profit-or-loss-statement-of-affai",
+       "l": 1
+      },
+      {
+       "t": "Steps",
+       "h": "site/read/acc/ch20-detail.html#steps",
+       "l": 2
+      },
+      {
+       "t": "Format: Statement of Profit or Loss",
+       "h": "site/read/acc/ch20-detail.html#format-statement-of-profit-or-loss",
+       "l": 2
+      },
+      {
+       "t": "5. Statement of Affairs vs Balance Sheet",
+       "h": "site/read/acc/ch20-detail.html#5-statement-of-affairs-vs-balance-sheet",
+       "l": 1
+      },
+      {
+       "t": "6. Fully worked illustrations",
+       "h": "site/read/acc/ch20-detail.html#6-fully-worked-illustrations",
+       "l": 1
+      },
+      {
+       "t": "\"Find the missing figure\" questions",
+       "h": "site/read/acc/ch20-detail.html#find-the-missing-figure-questions",
+       "l": 2
+      },
+      {
+       "t": "7. Exam-style practice",
+       "h": "site/read/acc/ch20-detail.html#7-exam-style-practice",
+       "l": 1
+      },
+      {
+       "t": "MCQs",
+       "h": "site/read/acc/ch20-detail.html#mcqs",
+       "l": 2
+      },
+      {
+       "t": "Assertion–Reason",
+       "h": "site/read/acc/ch20-detail.html#assertion-reason",
+       "l": 2
+      },
+      {
+       "t": "Case-based question",
+       "h": "site/read/acc/ch20-detail.html#case-based-question",
+       "l": 2
+      }
+     ]
+    }
+   ],
+   "units": [],
+   "readIndex": "site/read/acc/index.html",
+   "readCss": "CBSE-11/Accountancy/src/style.css",
+   "extras": [
+    {
+     "id": "acc-prac",
+     "title": "Accountancy Project (Class XI)",
+     "unit": "Part C · Project Work",
+     "sub": "3 CBSE options · step-by-step plans · fully worked sole-proprietor project with GST, charts · BRS project · source-documents checklist · report format · viva",
+     "files": {
+      "detail": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/prac_detail.pdf",
+       "ext": "pdf",
+       "kb": 515,
+       "pages": 13
+      },
+      "quick": {
+       "path": "CBSE-11/Accountancy/chapter-pdfs/prac_quick.pdf",
+       "ext": "pdf",
+       "kb": 115,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-11/Accountancy/Labs/chapter-labs/Project_Companion_Lab.html",
+       "title": "Project Companion",
+       "foundation": false
+      }
+     ],
+     "read": {
+      "detail": "site/read/acc/prac-detail.html",
+      "quick": "site/read/acc/prac-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. What Part C asks for",
+       "h": "site/read/acc/prac-detail.html#1-what-part-c-asks-for",
+       "l": 1
+      },
+      {
+       "t": "2. Step-by-step plan for each option",
+       "h": "site/read/acc/prac-detail.html#2-step-by-step-plan-for-each-option",
+       "l": 1
+      },
+      {
+       "t": "3. Option 3 fully worked: \"Thendral Sweets\", a sweet shop",
+       "h": "site/read/acc/prac-detail.html#3-option-3-fully-worked-thendral-sweets-a-sweet-",
+       "l": 1
+      },
+      {
+       "t": "Transactions for April 2026",
+       "h": "site/read/acc/prac-detail.html#transactions-for-april-2026",
+       "l": 2
+      },
+      {
+       "t": "Step 1 · Journal",
+       "h": "site/read/acc/prac-detail.html#step-1-journal",
+       "l": 2
+      },
+      {
+       "t": "Step 2 · Ledger",
+       "h": "site/read/acc/prac-detail.html#step-2-ledger",
+       "l": 2
+      },
+      {
+       "t": "Step 3 · Trial Balance (balance method)",
+       "h": "site/read/acc/prac-detail.html#step-3-trial-balance-balance-method",
+       "l": 2
+      },
+      {
+       "t": "Step 4 · Trading and Profit & Loss Account",
+       "h": "site/read/acc/prac-detail.html#step-4-trading-and-profit-loss-account",
+       "l": 2
+      },
+      {
+       "t": "Step 5 · Balance Sheet",
+       "h": "site/read/acc/prac-detail.html#step-5-balance-sheet",
+       "l": 2
+      },
+      {
+       "t": "Step 6 · Charts drawn from the final figures",
+       "h": "site/read/acc/prac-detail.html#step-6-charts-drawn-from-the-final-figures",
+       "l": 2
+      },
+      {
+       "t": "4. Option 2 outline: BRS project with 20 transactions",
+       "h": "site/read/acc/prac-detail.html#4-option-2-outline-brs-project-with-20-transacti",
+       "l": 1
+      },
+      {
+       "t": "5. Option 1 checklist: source documents and vouchers",
+       "h": "site/read/acc/prac-detail.html#5-option-1-checklist-source-documents-and-vouche",
+       "l": 1
+      },
+      {
+       "t": "6. Structure of the project report",
+       "h": "site/read/acc/prac-detail.html#6-structure-of-the-project-report",
+       "l": 1
+      },
+      {
+       "t": "7. Likely viva questions with answers",
+       "h": "site/read/acc/prac-detail.html#7-likely-viva-questions-with-answers",
+       "l": 1
+      }
+     ]
+    }
+   ],
+   "appFiles": [
+    "Accounting-Universe/app/adjlab.js",
+    "Accounting-Universe/app/app.css",
+    "Accounting-Universe/app/books.js",
+    "Accounting-Universe/app/brslab.js",
+    "Accounting-Universe/app/ceo.js",
+    "Accounting-Universe/app/core.js",
+    "Accounting-Universe/app/dashboard.js",
+    "Accounting-Universe/app/demos.js",
+    "Accounting-Universe/app/deplab.js",
+    "Accounting-Universe/app/drcr.js",
+    "Accounting-Universe/app/equation.js",
+    "Accounting-Universe/app/exam.js",
+    "Accounting-Universe/app/flow.js",
+    "Accounting-Universe/app/gstlab.js",
+    "Accounting-Universe/app/index.html",
+    "Accounting-Universe/app/journal.js",
+    "Accounting-Universe/app/jquiz.js",
+    "Accounting-Universe/app/playground.js",
+    "Accounting-Universe/app/provlab.js",
+    "Accounting-Universe/app/rectlab.js",
+    "Accounting-Universe/app/sblab.js",
+    "Accounting-Universe/app/studio.js",
+    "Accounting-Universe/app/tblab.js",
+    "Accounting-Universe/engine/accounts.js",
+    "Accounting-Universe/engine/actions.js",
+    "Accounting-Universe/engine/adjust.js",
+    "Accounting-Universe/engine/books.js",
+    "Accounting-Universe/engine/brs.js",
+    "Accounting-Universe/engine/business.js",
+    "Accounting-Universe/engine/daybooks.js",
+    "Accounting-Universe/engine/depreciation.js",
+    "Accounting-Universe/engine/errors.js",
+    "Accounting-Universe/engine/gst.js",
+    "Accounting-Universe/engine/money.js",
+    "Accounting-Universe/engine/provisions.js",
+    "Accounting-Universe/engine/rectify.js",
+    "Accounting-Universe/packs/class11.js",
+    "Accounting-Universe/packs/exam.js",
+    "Accounting-Universe/packs/generator.js",
+    "Accounting-Universe/packs/import_lab_quiz.js",
+    "Accounting-Universe/packs/labquiz.js",
+    "Accounting-Universe/packs/traps.js"
+   ],
+   "more": []
+  },
+  {
+   "id": "ca",
+   "title": "CA Foundation",
+   "short": "CA",
+   "code": "ICAI · revision sheets",
+   "accent": "accent",
+   "labs": [],
+   "guides": [
+    {
+     "path": "CA-Foundation/Business-Laws/Business_Laws_Cheat_Sheet_CA_Foundation.pdf",
+     "ext": "pdf",
+     "kb": 1448,
+     "title": "Business Laws",
+     "pages": 12,
+     "kind": "cheat"
+    },
+    {
+     "path": "CA-Foundation/Accounting/Accounting_Cheat_Sheet_CA_Foundation.pdf",
+     "ext": "pdf",
+     "kb": 591,
+     "title": "Accounting",
+     "pages": 8,
+     "kind": "cheat"
+    },
+    {
+     "path": "CA-Foundation/Quantitative-Aptitude/Quantitative_Aptitude_Cheat_Sheet_CA_Foundation.pdf",
+     "ext": "pdf",
+     "kb": 752,
+     "title": "Quantitative Aptitude",
+     "pages": 8,
+     "kind": "cheat"
+    },
+    {
+     "path": "CA-Foundation/Business-Economics/Business_Economics_Cheat_Sheet_CA_Foundation.pdf",
+     "ext": "pdf",
+     "kb": 587,
+     "title": "Business Economics",
+     "pages": 7,
+     "kind": "cheat"
+    }
+   ],
+   "chapters": [],
+   "units": [],
+   "extras": [],
+   "appFiles": [],
+   "more": []
+  }
+ ],
+ "featured": [
+  {
+   "title": "Accounting Universe",
+   "note": "Run a business and watch every transaction flow through the books — demos, labs and error hunts for Accountancy",
+   "path": "Accounting-Universe/app/index.html",
+   "icon": "🌐",
+   "sec": "acc"
+  }
+ ],
+ "counts": {
+  "pdf": 124,
+  "labs": 27,
+  "other": 1
+ }
+}

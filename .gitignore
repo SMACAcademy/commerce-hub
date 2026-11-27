@@ -1,0 +1,18 @@
+_preview/
+**/tests/shots*/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+*.pdf.html
+
+# ---- Source material for development: NEVER committed (this repository is public) ----
+# Put books, PDFs, class notes and anything else supplied for writing new content in _inputs/ .
+# The older reference folders below stay where the build notes expect them, and are ignored too.
+_inputs/
+**/reference/
+**/class-notes/
+
+# Study Hub logins (password hashes) stay on this computer only
+site/users.local.json
+*.local.json

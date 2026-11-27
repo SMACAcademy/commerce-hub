@@ -1,0 +1,77 @@
+<section class="chap t5">
+  <div class="chead"><div><div class="cnum">Chapter 10 · Unit V Descriptive Statistics</div><h2>Dispersion &amp; Percentiles — Cheat Sheet</h2>
+    <div class="sub">Range · QD · MD · Variance · SD · Percentile rank</div></div><div class="cmeta">Unit V · 10 marks</div></div>
+<div class="cols">
+
+<div class="card"><h3>1 · Dispersion &amp; Range</h3>
+<p><b>Dispersion</b> = spread of values around the central value. Same mean ≠ same spread (1,5,9,13,17 vs 7,8,9,10,11: both mean 9; SD 5.66 vs 1.41).</p>
+<div class="fgrid"><span class="f">Range = Max − Min</span><span class="f">Coeff. = (Max − Min)/(Max + Min)</span></div>
+<p>Excel =MAX(r) − MIN(r). Only 2 extremes → misleading with outliers.</p></div>
+
+<div class="card t7"><h3>2 · Quartile deviation</h3>
+<div class="fgrid"><span class="f">QD = (Q<sub>3</sub> − Q<sub>1</sub>)/2</span><span class="f">Coeff. QD = (Q<sub>3</sub> − Q<sub>1</sub>)/(Q<sub>3</sub> + Q<sub>1</sub>)</span>
+<span class="f">IQR = Q<sub>3</sub> − Q<sub>1</sub></span><span class="f">Outlier: &lt; Q<sub>1</sub> − 1.5 IQR or &gt; Q<sub>3</sub> + 1.5 IQR</span></div>
+<table>
+<tr><th>Data</th><th>Q<sub>1</sub></th><th>Q<sub>3</sub></th></tr>
+<tr><td>Ungrouped / discrete</td><td>(n + 1)/4 th value</td><td>3(n + 1)/4 th value</td></tr>
+<tr><td>Continuous</td><td><i>l</i> + (n/4 − cf)h/f</td><td><i>l</i> + (3n/4 − cf)h/f</td></tr>
+</table>
+<p>Ex: 15,20,22,27,28,35,44,48,50,55,60 → Q<sub>1</sub> = 22, Q<sub>3</sub> = 50, QD = 14. Grouped Ex: Q<sub>1</sub> 48.79, Q<sub>3</sub> 65.21, QD 8.21.</p>
+<p>Excel: PERCENTILE(r,0.25), MEDIAN(r), PERCENTILE(r,0.75).</p></div>
+
+<div class="card t2"><h3>3 · Mean deviation</h3>
+<table>
+<tr><th>Data</th><th>MD about A (A = x̄ or M)</th></tr>
+<tr><td>Ungrouped</td><td>∑|x<sub>i</sub> − A| / N</td></tr>
+<tr><td>Discrete</td><td>∑f<sub>i</sub>|x<sub>i</sub> − A| / N, N = ∑f</td></tr>
+<tr><td>Continuous</td><td>same, x<sub>i</sub> = mid-point; M = <i>l</i> + (N/2 − cf)h/f</td></tr>
+</table>
+<p>4,3,2,5,7,6,8: MD(x̄) = MD(M) = 12/7 = 1.71. MD is <b>least about the median</b> (school-site problem).</p></div>
+
+<div class="memo"><h4>🧠 Which measure goes with which average?</h4>
+Median → <b>QD</b> (and MD about M) · Mean → <b>SD</b> · Quick look → <b>Range</b><br><span class="big">Range = rough, QD = middle half, SD = best</span></div>
+
+<div class="card t6"><h3>4 · Variance &amp; SD</h3>
+<div class="fbig">σ<sup>2</sup> = <span class="fr"><span>∑(x − x̄)<sup>2</sup></span><span>N</span></span> = <span class="fr"><span>∑x<sup>2</sup></span><span>N</span></span> − x̄<sup>2</sup>, &nbsp; σ = √σ<sup>2</sup></div>
+<div class="fgrid"><span class="f">Discrete/continuous: σ = √[∑f(x − x̄)<sup>2</sup>/N]</span><span class="f">x = mid-point for classes</span></div>
+<div class="fbig">σ = <span class="fr"><span>h</span><span>N</span></span>√<span class="sq">N∑fy<sup>2</sup> − (∑fy)<sup>2</sup></span>, y = <span class="fr"><span>x − a</span><span>h</span></span></div>
+<p>Mean (step dev.) x̄ = a + h∑fy/N. Heights Ex: σ = (3/100)√(9700 − 225) = 2.92. Excel =STDEV(r) (sample; STDEV.P = book's σ).</p></div>
+
+<div class="card t3"><h3>5 · Effect of changes</h3>
+<table class="c">
+<tr><th>Each x</th><th>Mean</th><th>SD, MD, QD, Range</th><th>Var</th></tr>
+<tr><td>± k</td><td>± k</td><td>same</td><td>same</td></tr>
+<tr><td>× k</td><td>× k</td><td>× |k|</td><td>× k<sup>2</sup></td></tr>
+<tr><td>÷ k</td><td>÷ k</td><td>÷ |k|</td><td>÷ k<sup>2</sup></td></tr>
+</table>
+<p>SD ≥ 0; all values equal ⇒ SD = 0; ∑(x − x̄) = 0; outliers inflate SD sharply. Var 18, ×3 ⇒ 162. SD 12, ÷(−3) ⇒ 4.</p></div>
+
+<div class="card t4"><h3>6 · Corrected mean &amp; SD</h3>
+<p>∑x = n x̄; ∑x<sup>2</sup> = n(σ<sup>2</sup> + x̄<sup>2</sup>). Remove wrong, add right, recompute.</p>
+<p>n = 50, x̄ = 25, σ = 10, 50 read as 5: ∑x 1295 → x̄ 25.9; ∑x<sup>2</sup> 36250 − 25 + 2500 = 38725 → σ = √103.69 = 10.18.</p>
+<p>First n naturals: x̄ = (n + 1)/2, σ = √[(n<sup>2</sup> − 1)/12]. CV = σ/x̄ × 100 (lower = more consistent).</p></div>
+
+<div class="card t1"><h3>7 · Percentile &amp; percentile rank</h3>
+<p><b>P-th percentile</b> = value below which P% of observations lie. P<sub>25</sub> = Q<sub>1</sub>, P<sub>50</sub> = median, P<sub>75</sub> = Q<sub>3</sub>. Percentile = a <b>number</b>; PR = a <b>percentage</b>.</p>
+<div class="fbig">Ungrouped: PR = 100 − <span class="fr"><span>100R − 50</span><span>N</span></span></div>
+<p>R = rank from the <b>top</b> (highest = 1). Same as (B + ½E)/N × 100 (B below, E equal) — use this with ties/frequencies.</p>
+<div class="fbig">Grouped: PR = <span class="fr"><span>100</span><span>N</span></span>(cf + <span class="fr"><span>x</span><span>h</span></span> f), x = score − <i>l</i></div>
+<p>Score 12, 7th of 13 ⇒ PR 50. Score 66 in 63–67 (l 62.5, cf 19, f 7, N 59) ⇒ 40.51.</p></div>
+
+<div class="card t5"><h3>8 · Merits / demerits</h3>
+<ul>
+<li><b>Range</b>: simplest; uses only extremes.</li>
+<li><b>QD</b>: middle 50%, resists outliers; ignores 50% of data.</li>
+<li><b>MD</b>: all values, easy; ignores signs, weak for theory.</li>
+<li><b>SD</b>: all values, most precise, most used; affected by extremes.</li>
+<li><b>Variance</b>: square units.</li>
+</ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul>
+<li>Sort data first; (n + 1)/4 ungrouped, n/4 continuous.</li>
+<li><i>l</i> = class boundary (44.5); cf of the <b>preceding</b> class.</li>
+<li>MD uses |deviations|; σ never negative.</li>
+<li>Cumulative table? Convert to f first.</li>
+</ul></div>
+</div>
+</section>

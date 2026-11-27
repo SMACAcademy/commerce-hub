@@ -1,0 +1,83 @@
+{
+  "_help": "Hand-edited list of what the Study Hub shows. After editing, run: py -3.10 tools/build_site.py  (it writes site/catalog.json). Paths are relative to the repo root. See site/README.md.",
+  "title": "Commerce Study Hub",
+  "tagline": "One place for commerce students — Class 11 to Class 12 to CA and CMA: study guides, cheat sheets and interactive labs.",
+  "featured": [
+    {"title": "Accounting Universe", "note": "Run a business and watch every transaction flow through the books — demos, labs and error hunts for Accountancy", "path": "Accounting-Universe/app/index.html", "icon": "🌐", "sec": "acc"}
+  ],
+  "sections": [
+    {
+      "id": "maths",
+      "title": "Applied Mathematics",
+      "short": "Maths",
+      "code": "CBSE XI · 241",
+      "accent": "a3",
+      "labs": [
+        {"title": "All Applied Maths labs", "note": "13 labs · hub with progress", "path": "CBSE-11/Applied-Maths/Labs/Applied_Maths_Lab_Complete.html"}
+      ],
+      "guides": [
+        {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Complete_Study_Guide.pdf"},
+        {"kind": "cheat", "title": "Topic Cheat Sheets", "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Topic_Cheat_Sheets.pdf"},
+        {"kind": "quick", "title": "One-Glance Formula Summary", "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_One_Glance_Formula_Summary.pdf"}
+      ],
+      "chapters": {
+        "pdfs": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs",
+        "frags": "CBSE-11/Applied-Maths/Study-Guides/src/frag",
+        "labsJson": "CBSE-11/Applied-Maths/Labs/src/labs.json",
+        "labsDir": "CBSE-11/Applied-Maths/Labs/chapter-labs",
+        "skip": ["sample.pdf"],
+        "alsoRead": {"errata": "Book slips (errata) — where the book key is wrong"}
+      },
+      "more": [
+        {"title": "Pearson vs Spearman — revision sheet", "path": "CBSE-11/Applied-Maths/Statistics-Revision/Pearson_vs_Spearman_Correlation.pdf"},
+        {"title": "Correlation workbook (Excel — download)", "path": "CBSE-11/Applied-Maths/Statistics-Revision/Correlation_Pearson_vs_Spearman.xlsx"},
+        {"title": "Correlation workbook — printed copy", "path": "CBSE-11/Applied-Maths/Statistics-Revision/Correlation_Pearson_vs_Spearman.pdf"}
+      ]
+    },
+    {
+      "id": "acc",
+      "title": "Accountancy",
+      "short": "Accounts",
+      "code": "CBSE XI · 055",
+      "accent": "a2",
+      "labs": [
+        {"title": "All Accountancy labs", "note": "11 labs · hub with progress", "path": "CBSE-11/Accountancy/Labs/Accountancy_Lab_Complete.html"},
+        {"title": "Accounting Universe", "note": "run a business · watch every transaction flow · endless demos and error hunts", "path": "Accounting-Universe/app/index.html"}
+      ],
+      "guides": [
+        {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Accountancy/Accountancy_XI_Complete_Study_Guide.pdf"},
+        {"kind": "cheat", "title": "Chapter Cheat Sheets", "path": "CBSE-11/Accountancy/Accountancy_XI_Chapter_Cheat_Sheets.pdf"},
+        {"kind": "quick", "title": "One-Glance Revision", "path": "CBSE-11/Accountancy/Accountancy_XI_One_Glance_Revision.pdf"}
+      ],
+      "chapters": {
+        "pdfs": "CBSE-11/Accountancy/chapter-pdfs",
+        "frags": "CBSE-11/Accountancy/src/frag",
+        "labsJson": "CBSE-11/Accountancy/Labs/src/labs.json",
+        "labsDir": "CBSE-11/Accountancy/Labs/chapter-labs",
+        "apps": [
+          {"title": "Accounting Universe", "path": "Accounting-Universe/app/index.html",
+           "routes": {"1": "#/exam?ch=1", "2": "#/exam?ch=2", "3": "#/exam?ch=3", "4": "#/exam?ch=4", "5": "#/equation", "6": "#/drcr", "7": "#/playground", "8": "#/journal", "9": "#/journal", "10": "#/daybooks", "11": "#/daybooks", "12": "#/gst", "13": "#/brs", "14": "#/tb", "15": "#/depreciation", "16": "#/provisions", "17": "#/rectify", "18": "#/statements", "19": "#/adjust", "20": "#/exam?ch=20"},
+           "what": {"1": "Exam Practice — trap questions", "2": "Exam Practice — trap questions", "3": "Exam Practice — which concept?", "4": "Exam Practice — bases, standards, GST", "5": "Accounting Equation Simulator", "6": "Debit & Credit Laboratory", "7": "Transaction Playground — every transaction starts from its source document",
+                    "8": "Journal & Ledger Simulator", "9": "Journal & Ledger Simulator", "10": "Subsidiary Books Lab — the Cash Book", "11": "Subsidiary Books Lab — the day books", "12": "GST Lab", "13": "Bank Reconciliation Lab", "14": "Trial Balance Laboratory", "15": "Depreciation Lab", "16": "Provisions & Reserves Lab", "17": "Rectification Lab", "18": "Financial Statements Studio", "19": "Adjustments Lab", "20": "Exam Practice — incomplete records"},
+           "offline": ["Accounting-Universe/app", "Accounting-Universe/engine", "Accounting-Universe/packs"]}
+        ]
+      },
+      "more": []
+    },
+    {
+      "id": "ca",
+      "title": "CA Foundation",
+      "short": "CA",
+      "code": "ICAI · revision sheets",
+      "accent": "accent",
+      "labs": [],
+      "guides": [
+        {"kind": "cheat", "title": "Business Laws", "path": "CA-Foundation/Business-Laws/Business_Laws_Cheat_Sheet_CA_Foundation.pdf"},
+        {"kind": "cheat", "title": "Accounting", "path": "CA-Foundation/Accounting/Accounting_Cheat_Sheet_CA_Foundation.pdf"},
+        {"kind": "cheat", "title": "Quantitative Aptitude", "path": "CA-Foundation/Quantitative-Aptitude/Quantitative_Aptitude_Cheat_Sheet_CA_Foundation.pdf"},
+        {"kind": "cheat", "title": "Business Economics", "path": "CA-Foundation/Business-Economics/Business_Economics_Cheat_Sheet_CA_Foundation.pdf"}
+      ],
+      "more": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<section class="chap t5">
+  <div class="chead"><div><div class="cnum">Chapter 12 · Unit V Descriptive Statistics · NEW</div><h2>Regression Analysis — Cheat Sheet</h2>
+    <div class="sub">Least squares · b<sub>yx</sub>, b<sub>xy</sub> · regression equations · properties</div></div><div class="cmeta">Unit V · 10 marks</div></div>
+<div class="cols">
+<div class="card"><h3>📌 Basics</h3><b>Regression</b> = mathematical measure of the <b>average relationship</b>; estimates one variable from the known value of the other (Galton: “step back” to average).<br>
+<b>Dependent</b> = to be estimated; <b>independent</b> = takes given (random) values.<br>
+<b>“Y on X”</b>: Y dependent, used to estimate Y from X.</div>
+
+<div class="card t3"><h3>📏 Least squares (line of best fit)</h3>
+<span class="f">Ŷ = a + bX</span>; error <span class="f">e<sub>i</sub> = Y<sub>i</sub> − Ŷ<sub>i</sub></span>; minimise <span class="f">SSE = ∑e<sub>i</sub><sup>2</sup></span>.<br>
+<b>Normal equations:</b>
+<div class="fbig" style="font-size:1em">∑y = na + b∑x &nbsp;·&nbsp; ∑xy = a∑x + b∑x<sup>2</sup></div>
+<span class="f">a = ȳ − bx̄</span> (intercept), <span class="f">b = cov(x,y)/S<sub>x</sub><sup>2</sup> = rS<sub>y</sub>/S<sub>x</sub></span> (slope).<br>a = value of y at x = 0; b = average change in y per unit x.</div>
+
+<div class="card t1"><h3>🧮 Regression coefficients</h3>
+<table><tr><th>Given</th><th>b<sub>yx</sub></th><th>b<sub>xy</sub></th></tr>
+<tr><td>r, σ</td><td><span class="f">r σ<sub>y</sub>/σ<sub>x</sub></span></td><td><span class="f">r σ<sub>x</sub>/σ<sub>y</sub></span></td></tr>
+<tr><td>x = X−X̄</td><td><span class="f">∑xy/∑x<sup>2</sup></span></td><td><span class="f">∑xy/∑y<sup>2</sup></span></td></tr>
+<tr><td>actual</td><td><span class="f"><span class="fr"><span>n∑XY − ∑X∑Y</span><span>n∑X<sup>2</sup> − (∑X)<sup>2</sup></span></span></span></td><td><span class="f"><span class="fr"><span>n∑XY − ∑X∑Y</span><span>n∑Y<sup>2</sup> − (∑Y)<sup>2</sup></span></span></span></td></tr>
+<tr><td>assumed mean</td><td colspan="2">same as “actual” with X → d<sub>x</sub>, Y → d<sub>y</sub></td></tr></table>
+Meaning: <b>average change in dependent variable per unit change in independent</b>. Sign = direction; |b| = size of impact.</div>
+
+<div class="card t6"><h3>📐 Regression equations</h3>
+<div class="fbig" style="font-size:1em">Y on X: Y − Ȳ = b<sub>yx</sub>(X − X̄)<br>X on Y: X − X̄ = b<sub>xy</sub>(Y − Ȳ)</div>
+To estimate <b>Y</b> → Y on X; to estimate <b>X</b> → X on Y.<br>Assumed mean: <span class="f">x̄ = a<sub>x</sub> + ∑d<sub>x</sub>/n</span>.</div>
+
+<div class="card t4"><h3>⚙️ Properties (12.4)</h3><ol style="margin:0">
+<li>Lines intersect at <b>(X̄, Ȳ)</b> → solve the two equations for means.</li>
+<li>One b &gt; 1 ⇒ other b &lt; 1 (product = r<sup>2</sup> ≤ 1).</li>
+<li>b<sub>yx</sub>, b<sub>xy</sub>, r have the <b>same sign</b>.</li>
+<li><span class="f">r = ±√<span class="sq">b<sub>yx</sub> b<sub>xy</sub></span></span> (G.M.).</li>
+<li>Independent of change of <b>origin</b>…</li>
+<li>…but <b>not of scale</b>: U = aX + c, V = bY + d ⇒ <span class="f">b<sub>UV</sub> = (a/b) b<sub>XY</sub></span>, <span class="f">b<sub>VU</sub> = (b/a) b<sub>YX</sub></span>.</li>
+<li>r = ±1 ⇒ lines coincide; r = 0 ⇒ perpendicular.</li></ol>
+<span class="f">tan θ = <span class="fr"><span>1 − r<sup>2</sup></span><span>|r|</span></span>·<span class="fr"><span>σ<sub>x</sub>σ<sub>y</sub></span><span>σ<sub>x</sub><sup>2</sup> + σ<sub>y</sub><sup>2</sup></span></span></span></div>
+
+<div class="card t2"><h3>🔎 Which line is which?</h3>
+<div class="flow"><span class="step">solve → (X̄, Ȳ)</span><span class="arr">→</span><span class="step">assume L1 = Y on X</span><span class="arr">→</span><span class="step">b<sub>yx</sub>·b<sub>xy</sub> ≤ 1?</span><span class="arr">→</span><span class="step">yes ✓ / no → swap</span></div>
+e.g. 2y − x = 50 (y on x, b<sub>yx</sub> = ½), 3y − 2x = 10 (x on y, b<sub>xy</sub> = 3/2): means (130, 90), r = √3/2.</div>
+
+<div class="card t7"><h3>⚖️ Correlation vs regression</h3><table><tr><th>r</th><th>b</th></tr>
+<tr><td>degree &amp; direction</td><td>predicts values</td></tr><tr><td>r<sub>xy</sub> = r<sub>yx</sub></td><td>b<sub>yx</sub> ≠ b<sub>xy</sub></td></tr><tr><td>|r| ≤ 1, no units</td><td>may exceed 1; units</td></tr><tr><td>origin &amp; scale free</td><td>origin free only</td></tr></table></div>
+
+<div class="memo"><h4>🧠 Tricks</h4><ul style="margin:0">
+<li><b>First subscript on top</b>: b<sub>yx</sub> = rσ<sub>y</sub>/σ<sub>x</sub>.</li>
+<li>Same numerator for both b’s; denominator = the “on” (independent) variable.</li>
+<li>Variance given → take √ first.</li>
+<li>Wrong pairs: total − wrong + correct.</li>
+<li>b<sub>xy</sub>·b<sub>yx</sub> = r<sup>2</sup> ⇒ find any one from the other two.</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul>
+<li>Using Y on X to estimate X ✗</li>
+<li>Product of b’s &gt; 1 ⇒ wrong identification</li>
+<li>r takes the <b>sign of the b’s</b> (not always +)</li>
+<li>Slope ≠ intercept: in y = 3 + 0.175x, 3 is value at x = 0</li>
+<li>Give units; convert lakh/’000 back</li></ul></div>
+
+<div class="card t5"><h3>✅ Quick answers (book)</h3>
+Ex 1: b<sub>yx</sub> = 0.34 · Ex 2: b<sub>xy</sub> = 0.95 · Ex 4: 1.6, 0.4 · Ex 8: means (13, 17), r = 0.6 · Ex 9: ₹110.80 · Ex 11: ₹11.92 · Ex 12: ₹9.24 cr · Ex 13: r = 1/√6 · Ex 14: ₹1848 cr · Ex 5 corrected: y = 0.565x + 17.15.</div>
+</div>
+</section>

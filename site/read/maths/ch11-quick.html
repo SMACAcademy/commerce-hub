@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 11 · Correlation Analysis — One-glance · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="quick reader" data-path="site/read/maths/ch11-quick.html" data-title="Ch 11 · Correlation Analysis — One-glance" data-sec="Maths" data-kind="One-glance">
+<header class="rbar">
+  <a class="rbtn" href="../../../" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
+  <div class="rttl"><small>Applied Mathematics</small><b>Ch 11 · Correlation Analysis</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-11%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch11_quick.pdf&amp;t=Ch%2011%20%C2%B7%20Correlation%20Analysis%20%E2%80%94%20One-glance" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab" href="ch11-detail.html">📘 Notes</a><a class="rtab" href="ch11-cheat.html">🗂️ Cheat sheet</a><a class="rtab on" href="ch11-quick.html">⚡ One-glance</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this one-glance</div><ol><li class="l1"><a href="#ch-11correlation-analysis">Ch 11Correlation Analysis</a></li></ol></nav>
+  <main class="rmain ">
+<div class="qchap t5"><h3 id="ch-11correlation-analysis"><span class="n">Ch 11</span>Correlation Analysis</h3>
+<div class="fgrid">
+<span class="f">−1 ≤ r ≤ 1; r = ±1 perfect; r = 0 none</span>
+<span class="f">r = Cov(x,y)/(σ<sub>x</sub>σ<sub>y</sub>) = ∑xy/(Nσ<sub>x</sub>σ<sub>y</sub>)</span>
+<span class="f">Direct: r = ∑xy / √(∑x<sup>2</sup>·∑y<sup>2</sup>), x = X − X̄, y = Y − Ȳ</span>
+<span class="f">Actual: r = (n∑XY − ∑X∑Y) / [√(n∑X<sup>2</sup> − (∑X)<sup>2</sup>)·√(n∑Y<sup>2</sup> − (∑Y)<sup>2</sup>)]</span>
+<span class="f">Assumed mean: same with d<sub>x</sub> = X − a<sub>x</sub>, d<sub>y</sub> = Y − a<sub>y</sub></span>
+<span class="f">r<sub>s</sub> = 1 − 6∑d<sup>2</sup> / [n(n<sup>2</sup> − 1)], d = R<sub>x</sub> − R<sub>y</sub></span>
+<span class="f">Ties: add ∑m(m<sup>2</sup>−1)/12 to ∑d<sup>2</sup> (m=2→0.5, 3→2, 4→5)</span>
+<span class="f">Excel: =CORREL(), =PEARSON(); r<sup>2</sup> = explained variation</span>
+</div>
+<ul><li>Scatter: upward → +ve, downward → −ve, less scatter → higher degree; gives no exact value.</li>
+<li>r is independent of change of origin &amp; scale (negative factor flips sign only); r<sub>xy</sub> = r<sub>yx</sub>; unit-free.</li>
+<li>Spearman: ranks (same order for both), average rank for ties, ∑d = 0; qualitative data/outliers; gives an estimate. Correlation ≠ causation (spurious).</li></ul>
+</div>
+
+    <nav class="pn"><a class="pn-prev" href="ch10-quick.html"><small>Previous</small><b>← Ch 10 · Measures of Dispersion and Percentiles</b></a><a class="pn-next" href="ch12-quick.html"><small>Next</small><b>→ Ch 12 · Regression Analysis</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

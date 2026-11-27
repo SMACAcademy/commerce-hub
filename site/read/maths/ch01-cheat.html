@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 1 · Numbers and Quantification — Cheat sheet · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/maths/ch01-cheat.html" data-title="Ch 1 · Numbers and Quantification — Cheat sheet" data-sec="Maths" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
+  <div class="rttl"><small>Applied Mathematics</small><b>Ch 1 · Numbers and Quantification</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-11%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch01_cheat.pdf&amp;t=Ch%201%20%C2%B7%20Numbers%20and%20Quantification%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab" href="ch01-detail.html">📘 Notes</a><a class="rtab on" href="ch01-cheat.html">🗂️ Cheat sheet</a><a class="rtab" href="ch01-quick.html">⚡ One-glance</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#binary-number-system-base-2">💻 Binary number system (base 2)</a></li><li class="l1"><a href="#indices">⚡ Indices</a></li><li class="l1"><a href="#logarithm-definition">📐 Logarithm — definition</a></li><li class="l1"><a href="#laws-of-logarithms">📏 Laws of logarithms</a></li><li class="l1"><a href="#log-tables">📖 Log tables</a></li><li class="l1"><a href="#antilog">🔁 Antilog</a></li><li class="l1"><a href="#applications">🌋 Applications</a></li><li class="l1"><a href="#bhartiya-numeration">🕉️ Bhartiya numeration</a></li></ol></nav>
+  <main class="rmain t1">
+<section class="chap t1">
+  <div class="chead"><div><div class="cnum">Chapter 1 · Unit I Numbers, Quantification &amp; Numerical Applications</div><h2>Numbers and Quantification — Cheat Sheet</h2>
+    <div class="sub">Binary · Indices · Logarithms · Log &amp; antilog tables · Bhartiya numeration</div></div><div class="cmeta">Unit I · 10 marks</div></div>
+<div class="cols">
+
+<div class="card t1"><h3 id="binary-number-system-base-2">💻 Binary number system (base 2)</h3>
+<ul><li>Digits <b>0, 1</b> = OFF/ON of circuits. One digit = <b>bit</b>; 8 bits = <b>byte</b>.</li>
+<li>Place values (from right): 2<sup>0</sup>=1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024.</li>
+<li>Binary expansion = sum of powers of 2. Trailing 0s = power of 2 dividing the number (23456 = (101101110100000)<sub>2</sub>, five 0s ⇒ 2<sup>5</sup>).</li></ul>
+<div class="lbl">Decimal → Binary</div>
+<div class="flow"><span class="step">÷2 repeatedly</span><span class="arr">→</span><span class="step">stop at quotient 1</span><span class="arr">→</span><span class="step">read 1 + remainders BOTTOM→TOP</span></div>
+<div class="lbl">Binary → Decimal</div>
+<div class="fbig" style="font-size:1em">(x<sub>n</sub>…x<sub>1</sub>x<sub>0</sub>)<sub>2</sub> = Σ x<sub>k</sub>·2<sup>k</sup></div>
+<div class="tw"><table class="c"><tr><th>Dec</th><td>6</td><td>15</td><td>43</td><td>239</td><td>682</td><td>963</td></tr>
+<tr><th>Bin</th><td>110</td><td>1111</td><td>101011</td><td>11101111</td><td>1010101010</td><td>1111000011</td></tr></table></div>
+<p><b>Uses:</b> CPU/ALU machine code · storage (HDD, SSD, pen drive) · logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR) · Wi-Fi/Bluetooth/optical fibre · multimedia · cryptography. Preferred: simple, low error, reliable.</p></div>
+
+<div class="card t2"><h3 id="indices">⚡ Indices</h3>
+<div class="fgrid">
+<span class="f">a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup></span><span class="f">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></span>
+<span class="f">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></span><span class="f">(ab)<sup>m</sup> = a<sup>m</sup>b<sup>m</sup></span>
+<span class="f">(a/b)<sup>m</sup> = a<sup>m</sup>/b<sup>m</sup></span><span class="f">a<sup>0</sup> = 1 (a ≠ 0)</span>
+<span class="f">a<sup>−n</sup> = 1/a<sup>n</sup></span><span class="f">a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup></span></div>
+<p>0<sup>0</sup> not defined (indeterminate). Base = a, index/exponent = n.</p>
+<p><b>Method:</b> reduce to prime bases → compare exponents (a<sup>x</sup> = a<sup>y</sup> ⇒ x = y).</p>
+<p>e.g. 6561<sup>0.25</sup> = 9 · 27<sup>2/3</sup> = 9 · (0.01)<sup>−1/2</sup> = 10 · (5<sup>n+2</sup> − 6·5<sup>n+1</sup>)/(13·5<sup>n</sup> − 2·5<sup>n+1</sup>) = −5/3.</p></div>
+
+<div class="memo"><h4>🧠 Laws in one line</h4><span class="big">×→ADD · ÷→SUBTRACT · power of power→MULTIPLY</span> — same base only!</div>
+
+<div class="card t4"><h3 id="logarithm-definition">📐 Logarithm — definition</h3>
+<div class="fbig">b<sup>x</sup> = N ⇔ log<sub>b</sub>N = x</div>
+<ul><li>N &gt; 0; base b &gt; 0, b ≠ 1. Value of log may be negative.</li>
+<li>log<sub>b</sub>b = 1 · log<sub>b</sub>1 = 0 · b<sup>log<sub>b</sub>a</sup> = a</li>
+<li><b>Common</b> log: base 10. <b>Natural</b> (Napier): base e ≈ 2.718, ln x.</li>
+<li>ln N = 2.303 log N; log N = 0.4343 ln N.</li>
+<li>Exponential &amp; log are inverse (graphs mirror in y = x).</li></ul></div>
+
+<div class="card t5"><h3 id="laws-of-logarithms">📏 Laws of logarithms</h3>
+<div class="fgrid">
+<span class="f">log MN = log M + log N</span><span class="f">log (M/N) = log M − log N</span>
+<span class="f">log M<sup>p</sup> = p log M</span><span class="f">log<sub>a</sub>M = log<sub>c</sub>M / log<sub>c</sub>a</span>
+<span class="f">log<sub>a</sub>b · log<sub>b</sub>a = 1</span><span class="f">log<sub>b<sub>2</sub></sub>N = log<sub>b<sub>1</sub></sub>N · log<sub>b<sub>2</sub></sub>b<sub>1</sub></span></div>
+<p>e.g. 2log(9/14)+log(35/24)−log(15/16) = log(9/14); log<sub>2</sub>x+log<sub>4</sub>x+log<sub>16</sub>x = 21/4 ⇒ x = 8; log(10x/y<sup>2</sup>) = 1 − m + 3n if log x = m+n, log y = m−n.</p></div>
+
+<div class="trap"><h4>🪤 Never write</h4><ul><li>log(M+N) = log M + log N ✗ · log(M/N) = log M/log N ✗</li><li>(log M)<sup>2</sup> = 2 log M ✗ · log 0 or log(−x) ✗ (undefined)</li><li>a<sup>m</sup>+a<sup>n</sup> = a<sup>m+n</sup> ✗ · −1.2572 = <span style="text-decoration:overline">1</span>.2572 ✗</li></ul></div>
+
+<div class="card t6"><h3 id="log-tables">📖 Log tables</h3>
+<ul><li><b>Characteristic</b> = integral part = p in N = m × 10<sup>p</sup> (1 ≤ m &lt; 10).<br>N ≥ 1: digits before point − 1. N &lt; 1: −(zeros after point + 1).</li>
+<li><b>Mantissa</b> = fractional part, <b>always positive</b>, from table (ignore decimal point &amp; zeros).</li>
+<li>Table reading: first 2 digits → row; 3rd digit → column; 4th digit → mean difference (add).<br>log 1297: 1106 + 24 ⇒ 3.1130.</li>
+<li>Negative log → bar: −1.2572 = −2 + 0.7428 = <span style="text-decoration:overline">2</span>.7428.</li>
+<li>Digits in N = characteristic + 1 (2<sup>32</sup>: 32×0.3010 = 9.63 ⇒ 10 digits).</li></ul>
+<div class="tw"><table class="c"><tr><th>N</th><td>1297.3</td><td>1.2973</td><td>0.12973</td><td>0.0012973</td></tr><tr><th>Char</th><td>3</td><td>0</td><td><span style="text-decoration:overline">1</span></td><td><span style="text-decoration:overline">3</span></td></tr></table></div></div>
+
+<div class="card t3"><h3 id="antilog">🔁 Antilog</h3>
+<ul><li>log y = x ⇒ y = antilog x. Read antilog table with <b>mantissa</b>.</li>
+<li>Char n ≥ 0 ⇒ decimal point after <b>(n+1)</b> digits.</li>
+<li>Char <span style="text-decoration:overline">n</span> ⇒ write <b>(n−1)</b> zeros after the point, then digits.</li></ul>
+<p>antilog 2.3010 = 200 · log x = −2.0258 = <span style="text-decoration:overline">3</span>.9742 ⇒ x = 0.009423 · √320 = antilog 1.2525 = 17.88</p></div>
+
+<div class="card t7"><h3 id="applications">🌋 Applications</h3>
+<ul><li>Richter R = log<sub>10</sub>(A/A<sub>0</sub>): A = 2020A<sub>0</sub> ⇒ R ≈ 3.31.</li>
+<li>Growth: P = P<sub>0</sub>(1+r)<sup>t</sup> → take logs. P = 4.7(1.02)<sup>t</sup>: 2029 ≈ 6847 million; doubles 2020's value in 2055.</li>
+<li>Decibel, pH, star brightness, algorithm complexity, compound interest.</li></ul></div>
+
+<div class="card t1"><h3 id="bhartiya-numeration">🕉️ Bhartiya numeration</h3>
+<ul><li>India: decimal place value + zero (Āryabhaṭa, Brahmagupta, Bhāskara). Word-numerals read <b>right → left</b>.</li>
+<li><b>Āryabhaṭa</b>: consonants k…m = 1…25; y=30, r=40, l=50, v=60, ś=70, ṣ=80, s=90, h=100. Vowels a=1, i=10<sup>2</sup>, u=10<sup>4</sup>, ṛ=10<sup>6</sup>, ḷ=10<sup>8</sup>, e=10<sup>10</sup>, ai=10<sup>12</sup>, o=10<sup>14</sup>, au=10<sup>16</sup>. Syllable = (Σ consonants) × vowel; <b>add</b> syllables.<br>guṇa = 30015 · vyakti = 1790 · khyughṛ = 43,20,000 · 3×10<sup>8</sup> = gḷ</li>
+<li><b>Bhūta-saṅkhyā</b>: words for numbers (netra/bāhu 2, agni/guṇa 3, veda 4, ṛtu/rasa 6, graha 9, kha/pūrṇa 0). Mādhava: π = 2827433388233 / 9×10<sup>11</sup> (11 d.p.).</li>
+<li><b>Kaṭapayādi</b>: ka/ṭa/pa/ya rows start at 1 (ña, na = 0); vowel alone = 0; conjunct → consonant before vowel; digits right→left. gaṇita = 653.</li>
+<li><b>Tamil svara</b>: vowels carry digits (a1 ā2 i3 ī4 u5 ū6 ê7 e8 ai9 ô/o/au 0); consonants ignored. parahitam = 1311, uḷḷamuḍaiyān = 29515.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>Show the division ladder for binary — it carries marks.</li><li>Write the law used at each log step.</li><li>For A–R on logs, test negative x (log(x<sup>2</sup>−9) ≠ log(x−3)+log(x+3) for x &lt; −3 ⇒ A false).</li><li>Watch book-key slips: (√3)<sup>n</sup>=6561 ⇒ n<sup>3/2</sup> = 64; 100<sup>0.2</sup>=x, 10<sup>0.6</sup>=y, x<sup>z</sup>=y<sup>2</sup> ⇒ z = 3.</li></ul></div>
+</div>
+</section>
+
+    <nav class="pn"><a class="pn-next" href="ch02-cheat.html"><small>Next</small><b>→ Ch 2 · Numbers in Day-to-Day Life</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

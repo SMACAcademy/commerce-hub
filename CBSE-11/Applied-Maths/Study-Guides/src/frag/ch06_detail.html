@@ -1,0 +1,410 @@
+<section class="chap t2">
+  <div class="chead"><div><div class="cnum">Chapter 6 · Unit II Algebra</div><h2>Sequences and Series</h2>
+    <div class="sub">Sequence · Series · A.P. recap · Arithmetic Mean(s) · G.P. — general term, selection of terms, sum of n terms · Geometric Mean(s) · A.M. ≥ G.M. · Infinite G.P. · Real-life applications</div></div><div class="cmeta">Unit II · 18 marks</div></div>
+
+<div class="tip"><h4>💡 What the board expects (Learning Outcomes)</h4>
+<ul><li>Differentiate <b>sequence, series, progression</b>; identify &amp; distinguish <b>A.P. and G.P.</b></li>
+<li>Derive &amp; apply <b>general term</b> and <b>sum of n terms</b> of A.P./G.P.; find <b>A.M.s and G.M.s</b>; use <b>A.M. ≥ G.M.</b></li>
+<li>Apply A.P./G.P. to <b>compound interest, loans/EMI, investment, depreciation, population growth, multiplier effect</b>.</li></ul>
+Book sections: 6.1 Sequences · 6.2 Arithmetic Mean · 6.3 G.P. (6.3.1 Definition, 6.3.2 General term, 6.3.3 Selection of terms, 6.3.4 Sum of n terms, 6.3.5 Geometric mean) · 6.4 Relation between AM &amp; GM · 6.5 Infinite G.P.</div>
+
+<h3 class="sh">1. Sequence, Series and Progression (6.1)</h3>
+<div class="def"><div class="dt">Sequence</div>An <b>ordered arrangement of numbers</b> (according to some rule) — we can identify the 1st, 2nd, 3rd … member.
+Terms are written <span class="f">a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>, …, a<sub>n</sub></span>; the subscript is the <b>position</b>.
+<span class="f">a<sub>n</sub></span> (the n<sup>th</sup> term) is called the <span class="k">general term</span>.</div>
+<div class="two">
+<div class="def"><div class="dt">Finite / Infinite sequence</div><b>Finite</b>: countable (limited) number of terms, e.g. TV production 1200, 1400, 1600, 1800, 2000.<br><b>Infinite</b>: not finite — never ends, e.g. 2, 4, 8, 16, …</div>
+<div class="def"><div class="dt">Series</div>If <span class="f">a<sub>1</sub>, a<sub>2</sub>, …, a<sub>n</sub>, …</span> is a sequence, then the expression
+<span class="f">a<sub>1</sub> + a<sub>2</sub> + a<sub>3</sub> + … + a<sub>n</sub> + …</span> is the <b>series</b> associated with it. (Sequence = list; Series = sum.)</div>
+</div>
+<div class="def"><div class="dt">Progression</div>A sequence that follows a <b>specific pattern</b>. Two patterns in this chapter:
+<b>A.P.</b> — add a fixed number <span class="f">d</span> (common difference) each time; <b>G.P.</b> — multiply by a fixed non-zero number <span class="f">r</span> (common ratio) each time.</div>
+
+<div class="two">
+<div>
+<div class="ex"><div class="q">(Book) A TV maker produces 1200 TVs in year 1 and production rises by 200 every year. Find production in year 5.</div>
+<div class="sol">1200, 1400, 1600, 1800, 2000 → it is an A.P. with a = 1200, d = 200.<br>a<sub>5</sub> = 1200 + 4(200) = <span class="ans">2000 TVs</span></div></div>
+<div class="ex"><div class="q">(Book) A child has 2 parents, 4 grandparents, 8 great-grandparents … What kind of sequence?</div>
+<div class="sol">2, 4, 8, … each term = previous × 2 → <span class="ans">G.P., a = 2, r = 2</span></div></div>
+</div>
+<div class="fig"><svg width="320" height="190" viewBox="0 0 320 190" font-family="Inter,DejaVu Sans" font-size="9">
+<line x1="40" y1="160" x2="300" y2="160" stroke="#444"/><line x1="40" y1="160" x2="40" y2="12" stroke="#444"/>
+<g stroke="#e5e7eb"><line x1="40" y1="125" x2="300" y2="125"/><line x1="40" y1="90" x2="300" y2="90"/><line x1="40" y1="55" x2="300" y2="55"/><line x1="40" y1="20" x2="300" y2="20"/></g>
+<g fill="#555" text-anchor="end"><text x="35" y="163">0</text><text x="35" y="128">8</text><text x="35" y="93">16</text><text x="35" y="58">24</text><text x="35" y="23">32</text></g>
+<g fill="#555" text-anchor="middle"><text x="70" y="173">1</text><text x="115" y="173">2</text><text x="160" y="173">3</text><text x="205" y="173">4</text><text x="250" y="173">5</text><text x="295" y="173">6</text><text x="170" y="186">term number n</text></g>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="70,151.25 115,142.5 160,133.75 205,125 250,116.25 295,107.5"/>
+<g fill="#2563eb"><circle cx="70" cy="151.25" r="3"/><circle cx="115" cy="142.5" r="3"/><circle cx="160" cy="133.75" r="3"/><circle cx="205" cy="125" r="3"/><circle cx="250" cy="116.25" r="3"/><circle cx="295" cy="107.5" r="3"/></g>
+<polyline fill="none" stroke="#e11d48" stroke-width="2" points="70,155.6 115,151.25 160,142.5 205,125 250,90 295,20"/>
+<g fill="#e11d48"><circle cx="70" cy="155.6" r="3"/><circle cx="115" cy="151.25" r="3"/><circle cx="160" cy="142.5" r="3"/><circle cx="205" cy="125" r="3"/><circle cx="250" cy="90" r="3"/><circle cx="295" cy="20" r="3"/></g>
+<text x="298" y="128" text-anchor="end" fill="#2563eb" font-weight="bold">A.P. (d = 2)</text><text x="298" y="139" text-anchor="end" fill="#2563eb">2, 4, 6, …, 12</text>
+<text x="150" y="40" fill="#e11d48" font-weight="bold">G.P. (r = 2)</text><text x="150" y="51" fill="#e11d48">1, 2, 4, 8, 16, 32</text>
+</svg><div class="cap">A.P. grows in a straight line (add d); G.P. grows explosively (multiply by r).</div></div>
+</div>
+
+<h4 class="ssh">Real-life applications listed in the book</h4>
+<table><tr><th>Application</th><th>Progression used</th></tr>
+<tr><td>Compound interest &amp; investment growth; asset depreciation (machinery, vehicles)</td><td>G.P.</td></tr>
+<tr><td>Loan &amp; EMI calculations; production targets / business planning</td><td>A.P.</td></tr>
+<tr><td>Economic stimulus &amp; <b>multiplier effect</b></td><td>Infinite G.P.</td></tr>
+<tr><td>Growing stock dividends (present value); population &amp; market growth forecasting</td><td>G.P.</td></tr></table>
+
+<h3 class="sh">2. Arithmetic Progression — recap from Class X (used throughout the book)</h3>
+<div class="def"><div class="dt">A.P.</div>Each term after the first is obtained by <b>adding a fixed number d</b> (common difference) to the previous term: <span class="f">a, a + d, a + 2d, …</span>; <span class="f">d = a<sub>n</sub> − a<sub>n−1</sub></span> (may be +, − or 0).</div>
+<div class="fgrid">
+<span class="f">n<sup>th</sup> term: a<sub>n</sub> = a + (n − 1)d</span>
+<span class="f">Sum: S<sub>n</sub> = <span class="fr"><span>n</span><span>2</span></span>[2a + (n − 1)d] = <span class="fr"><span>n</span><span>2</span></span>(a + l)</span>
+<span class="f">3 terms in A.P.: a − d, a, a + d</span>
+<span class="f">a, b, c in A.P. ⇔ 2b = a + c</span>
+<span class="f">a<sub>n</sub> = S<sub>n</sub> − S<sub>n−1</sub></span>
+<span class="f">1 + 3 + 5 + … (n odd numbers) = n<sup>2</sup></span>
+</div>
+<div class="ex"><div class="q">(Book case study 32) Terrace 1 is 20 m long; each higher terrace is 1.5 m shorter; 12 terraces. (i) sequence &amp; d (ii) topmost terrace (iii) cost of panelling all edges at ₹500/m (iv) how many terraces with exactly 118 m?</div>
+<div class="sol">(i) 20, 18.5, 17, … ; a = 20, <b>d = −1.5</b><br>
+(ii) a<sub>12</sub> = 20 + 11(−1.5) = <span class="ans">3.5 m</span><br>
+(iii) S<sub>12</sub> = 6[40 + 11(−1.5)] = 6 × 23.5 = 141 m → 141 × 500 = <span class="ans">₹70,500</span><br>
+(iv) <span class="fr"><span>n</span><span>2</span></span>[40 − 1.5(n − 1)] = 118 ⇒ 3n<sup>2</sup> − 83n + 472 = 0 ⇒ (n − 8)(3n − 59) = 0 ⇒ n = 8 (n = 59/3 not natural) → <span class="ans">8 terraces</span></div></div>
+<div class="ex"><div class="q">(Book Q16) Sums of n terms of two A.P.s are in the ratio (5n + 4) : (9n + 6). Find the ratio of their 18<sup>th</sup> terms.</div>
+<div class="sol">S<sub>n</sub>/S′<sub>n</sub> = [2a + (n−1)d]/[2a′ + (n−1)d′]. For the 18<sup>th</sup> term we need a + 17d, i.e. (n − 1)/2 = 17 ⇒ <b>n = 35</b>.<br>
+Ratio = (5·35 + 4) : (9·35 + 6) = <span class="ans">179 : 321</span></div></div>
+<div class="memo"><h4>🧠 Trick: ratio of m<sup>th</sup> terms from ratio of sums</h4>Replace n by <b>2m − 1</b> in the ratio of sums. (m = 18 ⇒ n = 35.)</div>
+
+<h3 class="sh">3. Arithmetic Mean (6.2)</h3>
+<div class="def"><div class="dt">A.M. of two numbers</div>If a, A, b are in A.P., A is the arithmetic mean of a and b:
+<span class="f">A − a = b − A ⇒ A = <span class="fr"><span>a + b</span><span>2</span></span></span> (their <b>average</b>). E.g. A.M. of 5 and 15 = <span class="f">(15 + 5)/2 = 10</span>.</div>
+<div class="def"><div class="dt">Inserting n A.M.s between a and b</div>
+If <span class="f">a, A<sub>1</sub>, A<sub>2</sub>, …, A<sub>n</sub>, b</span> is an A.P., the A<sub>i</sub> are the n A.M.s. The A.P. has <b>n + 2 terms</b>, so <span class="f">b = a + (n + 1)d</span>:
+<div class="fbig">d = <span class="fr"><span>b − a</span><span>n + 1</span></span> &nbsp;&nbsp;and&nbsp;&nbsp; A<sub>k</sub> = a + kd &nbsp;(k = 1, 2, …, n)</div>
+First A.M. = <b>2nd term</b>, second A.M. = 3rd term, and so on. Sum of the n A.M.s = <span class="f">n × <span class="fr"><span>a + b</span><span>2</span></span></span>.</div>
+
+<div class="ex"><div class="q">(Book Ex 1) Insert 6 numbers between 3 and 24 so that the sequence is an A.P.</div>
+<div class="sol">a = 3, total terms n = 8, a<sub>8</sub> = 24 ⇒ 3 + 7d = 24 ⇒ d = 3.<br>A<sub>1</sub> = 6, A<sub>2</sub> = 9, A<sub>3</sub> = 12, A<sub>4</sub> = 15, A<sub>5</sub> = 18, A<sub>6</sub> = 3 + 6×3 = 21 → <span class="ans">6, 9, 12, 15, 18, 21</span>
+<div class="fig"><svg width="440" height="38" viewBox="0 0 440 38" font-family="Inter,DejaVu Sans" font-size="10">
+<line x1="15" y1="16" x2="425" y2="16" stroke="#444"/>
+<g fill="#e11d48"><circle cx="20" cy="16" r="4"/><circle cx="420" cy="16" r="4"/></g>
+<g fill="#2563eb"><circle cx="77" cy="16" r="3.5"/><circle cx="134" cy="16" r="3.5"/><circle cx="191" cy="16" r="3.5"/><circle cx="249" cy="16" r="3.5"/><circle cx="306" cy="16" r="3.5"/><circle cx="363" cy="16" r="3.5"/></g>
+<g text-anchor="middle" fill="#333"><text x="20" y="34">3</text><text x="77" y="34">6</text><text x="134" y="34">9</text><text x="191" y="34">12</text><text x="249" y="34">15</text><text x="306" y="34">18</text><text x="363" y="34">21</text><text x="420" y="34">24</text></g>
+<g text-anchor="middle" fill="#2563eb" font-size="8.5"><text x="77" y="8">A<tspan font-size="6.5" dy="2">1</tspan></text><text x="134" y="8">A<tspan font-size="6.5" dy="2">2</tspan></text><text x="191" y="8">A<tspan font-size="6.5" dy="2">3</tspan></text><text x="249" y="8">A<tspan font-size="6.5" dy="2">4</tspan></text><text x="306" y="8">A<tspan font-size="6.5" dy="2">5</tspan></text><text x="363" y="8">A<tspan font-size="6.5" dy="2">6</tspan></text></g>
+</svg><div class="cap">6 A.M.s split the gap 3 → 24 into 7 equal steps of d = 3.</div></div></div></div>
+
+<div class="ex"><div class="q">(Book Ex 2) If <span class="fr"><span>a<sup>n</sup> + b<sup>n</sup></span><span>a<sup>n−1</sup> + b<sup>n−1</sup></span></span> is the A.M. between a and b, find n.</div>
+<div class="sol"><span class="fr"><span>a<sup>n</sup> + b<sup>n</sup></span><span>a<sup>n−1</sup> + b<sup>n−1</sup></span></span> = <span class="fr"><span>a + b</span><span>2</span></span> ⇒ 2a<sup>n</sup> + 2b<sup>n</sup> = a<sup>n</sup> + ab<sup>n−1</sup> + a<sup>n−1</sup>b + b<sup>n</sup><br>
+⇒ a<sup>n</sup> − a<sup>n−1</sup>b = ab<sup>n−1</sup> − b<sup>n</sup> ⇒ a<sup>n−1</sup>(a − b) = b<sup>n−1</sup>(a − b)<br>
+⇒ a<sup>n−1</sup> = b<sup>n−1</sup> (a ≠ b) ⇒ (a/b)<sup>n−1</sup> = 1 = (a/b)<sup>0</sup> ⇒ n − 1 = 0 ⇒ <span class="ans">n = 1</span></div></div>
+
+<div class="ex"><div class="q">(Book CYP 6.1 Q1) Insert n A.M.s between 1 and 31 such that (7<sup>th</sup> mean) : ((n − 1)<sup>th</sup> mean) = 5 : 9. Find n and the A.P.</div>
+<div class="sol">d = (31 − 1)/(n + 1) = 30/(n + 1). A<sub>7</sub> = 1 + 7d, A<sub>n−1</sub> = 1 + (n − 1)d.<br>
+9(1 + 7d) = 5(1 + (n − 1)d) ⇒ 4 + 63d = 5(n − 1)d … put d = 30/(n+1): 4(n + 1) + 1890 = 150(n − 1) ⇒ 146n = 2044 ⇒ <b>n = 14</b>, d = 2.<br>
+<span class="ans">n = 14; A.P.: 1, 3, 5, 7, …, 29, 31</span></div></div>
+
+<div class="two">
+<div class="ex"><div class="q">(Book CYP 6.1 Q2) A.M. of two numbers is 34. If one is increased by 6 and the other decreased by 4, the A.M. becomes 35. Their difference is 8. Find them.</div>
+<div class="sol">x + y = 68 (second condition gives x + y + 2 = 70, consistent); x − y = 8 ⇒ <span class="ans">38 and 30</span></div></div>
+<div class="ex"><div class="q">(Book CYP 6.1 Q3) Three numbers in A.P. have sum 27 and sum of squares 293. Find them.</div>
+<div class="sol">Take a − d, a, a + d: 3a = 27 ⇒ a = 9.<br>(9 − d)<sup>2</sup> + 81 + (9 + d)<sup>2</sup> = 293 ⇒ 243 + 2d<sup>2</sup> = 293 ⇒ d = ±5 → <span class="ans">4, 9, 14</span></div></div>
+</div>
+<div class="ex"><div class="q">(MCQ) If 7 A.M.s are inserted between 2 and 34, the 4<sup>th</sup> A.M. is: (a) 14 (b) 16 (c) 18 (d) 20</div>
+<div class="sol">d = (34 − 2)/8 = 4; A<sub>4</sub> = 2 + 4×4 = <span class="ans">18 → (c)</span>. (Also: the middle mean of an odd number of A.M.s = (a + b)/2 = 18.)</div></div>
+
+<h3 class="sh">4. Geometric Progression — Definition &amp; General Term (6.3.1, 6.3.2)</h3>
+<div class="def"><div class="dt">G.P.</div>A sequence <span class="f">a<sub>1</sub>, a<sub>2</sub>, …</span> is a G.P. if each term is <b>non-zero</b> and <span class="f"><span class="fr"><span>a<sub>k+1</sub></span><span>a<sub>k</sub></span></span> = r</span> (constant) for k ≥ 1.
+i.e. each term except the first = previous term × a <b>non-zero constant r</b> (common ratio). First term = <b>a</b>.
+G.P.: <span class="f">a, ar, ar<sup>2</sup>, ar<sup>3</sup>, …</span> e.g. 3, 6, 12, 24 … (a = 3, r = 6/3 = 2); &nbsp;<span class="f">½, −1/6, 1/18, …</span> (a = ½, r = −⅓).</div>
+<div class="fbig">General term: &nbsp; a<sub>n</sub> = ar<sup>n − 1</sup> &nbsp;&nbsp;(a<sub>1</sub> = ar<sup>0</sup>, a<sub>2</sub> = ar<sup>1</sup>, …, a<sub>17</sub> = ar<sup>16</sup>)</div>
+<p>Finite G.P.: a, ar, …, ar<sup>n−1</sup> → series a + ar + … + ar<sup>n−1</sup>. Infinite G.P.: a, ar, ar<sup>2</sup>, … → series a + ar + ar<sup>2</sup> + … </p>
+<table><tr><th>Check / property</th><th>Rule</th></tr>
+<tr><td>a, b, c in G.P.</td><td><span class="f">b<sup>2</sup> = ac</span> (b = G.M. of a and c)</td></tr>
+<tr><td>Equal powers / logs</td><td>a, b, c in G.P. ⇒ a<sup>k</sup>, b<sup>k</sup>, c<sup>k</sup> in G.P.; log a, log b, log c in A.P. (2 log b = log a + log c)</td></tr>
+<tr><td>Both A.P. and G.P.</td><td>Only a constant sequence: <b>a = b = c</b> (≠ 0)</td></tr></table>
+
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 3) Find the 10<sup>th</sup> and n<sup>th</sup> terms of 2, 4, 8, 16, …</div>
+<div class="sol">a = 2, r = 2. a<sub>10</sub> = 2·2<sup>9</sup> = 2<sup>10</sup> = <span class="ans">1024</span>; a<sub>n</sub> = 2·2<sup>n−1</sup> = <span class="ans">2<sup>n</sup></span></div></div>
+<div class="ex"><div class="q">(Book CYP 6.2 Q1) (i) 4, 12, 36, … 5<sup>th</sup> term (ii) 3, −1, ⅓, −1/9, … 4<sup>th</sup> and n<sup>th</sup> terms.</div>
+<div class="sol">(i) 4·3<sup>4</sup> = <span class="ans">324</span> (ii) r = −⅓: a<sub>4</sub> = 3(−⅓)<sup>3</sup> = <span class="ans">−1/9</span>; a<sub>n</sub> = 3(−⅓)<sup>n−1</sup> = <span class="ans">(−1)<sup>n−1</sup>/3<sup>n−2</sup></span></div></div>
+</div>
+<div class="ex"><div class="q">(Book CYP 6.2 Q2) Find the position n: (i) 5, 10, 20, … is 5120 (ii) 2, 2√2, 4, … is 128 (iii) 2, 1, ½, ¼, … is 1/128</div>
+<div class="sol">(i) 5·2<sup>n−1</sup> = 5120 ⇒ 2<sup>n−1</sup> = 1024 = 2<sup>10</sup> ⇒ <span class="ans">n = 11</span>
+(ii) 2(√2)<sup>n−1</sup> = 128 ⇒ (√2)<sup>n−1</sup> = 64 = (√2)<sup>12</sup> ⇒ <span class="ans">n = 13</span>
+(iii) 2(½)<sup>n−1</sup> = 1/128 ⇒ (½)<sup>n−1</sup> = 1/256 = (½)<sup>8</sup> ⇒ <span class="ans">n = 9</span></div></div>
+<div class="ex"><div class="q">(Book Ex 5) The m<sup>th</sup> and n<sup>th</sup> terms of a G.P. are n and m. Show that the (m + n)<sup>th</sup> term is (n<sup>m</sup>/m<sup>n</sup>)<sup>1/(m−n)</sup>.</div>
+<div class="sol">ar<sup>m−1</sup> = n …(1), ar<sup>n−1</sup> = m …(2). (1)÷(2): r<sup>m−n</sup> = n/m ⇒ r = (n/m)<sup>1/(m−n)</sup> …(3)<br>
+t<sub>m+n</sub> = ar<sup>m+n−1</sup> = ar<sup>m−1</sup> × r<sup>n</sup> = n × (n/m)<sup>n/(m−n)</sup> = n<sup>1 + n/(m−n)</sup> / m<sup>n/(m−n)</sup> = n<sup>m/(m−n)</sup>/m<sup>n/(m−n)</sup> = <span class="ans">(n<sup>m</sup>/m<sup>n</sup>)<sup>1/(m−n)</sup></span></div></div>
+<div class="ex"><div class="q">(Book Q14 MCQ) Which number added to 3, 7, 15 makes them a G.P.? (a) 1 (b) 2 (c) 3 (d) 4</div>
+<div class="sol">(7 + x)<sup>2</sup> = (3 + x)(15 + x) ⇒ 49 + 14x = 45 + 18x ⇒ x = 1 → <span class="ans">(a)</span> (4, 8, 16)</div></div>
+
+<h3 class="sh">5. Selection of Terms of a G.P. (6.3.3)</h3>
+<p>Used when the <b>product</b> of the terms is given — the middle terms make the product simple.</p>
+<div class="two">
+<table class="c"><tr><th>No. of terms</th><th>Terms</th><th>Common ratio</th></tr>
+<tr><td>3</td><td class="f">a/r, a, ar</td><td>r</td></tr>
+<tr><td>4</td><td class="f">a/r<sup>3</sup>, a/r, ar, ar<sup>3</sup></td><td>r<sup>2</sup></td></tr>
+<tr><td>5</td><td class="f">a/r<sup>2</sup>, a/r, a, ar, ar<sup>2</sup></td><td>r</td></tr>
+<tr><td>6</td><td class="f">a/r<sup>5</sup>, a/r<sup>3</sup>, a/r, ar, ar<sup>3</sup>, ar<sup>5</sup></td><td>r<sup>2</sup></td></tr></table>
+<div class="memo"><h4>🧠 Odd vs even</h4><b>Odd</b> number of terms: middle term = <b>a</b>, ratio = <b>r</b>.<br><b>Even</b> number: two middle terms = <b>a/r and ar</b>, ratio = <b>r<sup>2</sup></b>.<br>Product of the selected terms = <b>a<sup>(number of terms)</sup></b> → find a first!
+(Compare A.P.: a − d, a, a + d — use when <b>sum</b> is given.)</div>
+</div>
+<div class="ex"><div class="q">(Book Ex 4) The 3<sup>rd</sup> term of a G.P. is 12. Find the product of its first five terms.</div>
+<div class="sol">t<sub>3</sub> = ar<sup>2</sup> = 12. t<sub>1</sub>t<sub>2</sub>t<sub>3</sub>t<sub>4</sub>t<sub>5</sub> = a·ar·ar<sup>2</sup>·ar<sup>3</sup>·ar<sup>4</sup> = a<sup>5</sup>r<sup>10</sup> = (ar<sup>2</sup>)<sup>5</sup> = 12<sup>5</sup> = <span class="ans">248832</span>
+&nbsp;(MCQ version: t<sub>3</sub> = 6 ⇒ product = <b>6<sup>5</sup></b>)</div></div>
+<div class="ex"><div class="q">(Book Ex 8) Sum of three consecutive terms of a G.P. is 26 and their product is 216. Find r and the terms.</div>
+<div class="sol">Terms a/r, a, ar: product a<sup>3</sup> = 216 ⇒ a = 6.<br>6(1/r + 1 + r) = 26 ⇒ 6 + 6r + 6r<sup>2</sup> = 26r ⇒ 3r<sup>2</sup> − 10r + 3 = 0 ⇒ (3r − 1)(r − 3) = 0 ⇒ r = ⅓ or 3<br>
+<span class="ans">r = 3: 2, 6, 18 &nbsp;|&nbsp; r = ⅓: 18, 6, 2</span></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Q19) Sum of first three terms of a G.P. is 39/10 and product is 1. Find r and terms.</div>
+<div class="sol">a<sup>3</sup> = 1 ⇒ a = 1; 1/r + 1 + r = 39/10 ⇒ 10r<sup>2</sup> − 29r + 10 = 0 ⇒ (5r − 2)(2r − 5) = 0<br><span class="ans">r = 5/2 or 2/5; terms 2/5, 1, 5/2 or 5/2, 1, 2/5</span></div></div>
+<div class="ex"><div class="q">(Book Q20) Four numbers in G.P.: 3<sup>rd</sup> term exceeds 1<sup>st</sup> by 9 and 2<sup>nd</sup> exceeds 4<sup>th</sup> by 18.</div>
+<div class="sol">a(r<sup>2</sup> − 1) = 9, ar(1 − r<sup>2</sup>) = 18. Divide: −r = 2 ⇒ r = −2; a(4 − 1) = 9 ⇒ a = 3<br><span class="ans">3, −6, 12, −24</span></div></div>
+</div>
+
+<h3 class="sh">6. Sum of n Terms of a G.P. (6.3.4)</h3>
+<div class="def"><div class="dt">Derivation (write it if asked to "derive")</div>
+S<sub>n</sub> = a + ar + ar<sup>2</sup> + … + ar<sup>n−1</sup> …(1). If r ≠ 1, multiply by r: rS<sub>n</sub> = ar + ar<sup>2</sup> + … + ar<sup>n−1</sup> + ar<sup>n</sup> …(2).<br>
+(1) − (2): (1 − r)S<sub>n</sub> = a − ar<sup>n</sup> ⇒
+<div class="fbig">S<sub>n</sub> = <span class="fr"><span>a(1 − r<sup>n</sup>)</span><span>1 − r</span></span> &nbsp;(use when |r| &lt; 1) &nbsp;&nbsp; or &nbsp;&nbsp; S<sub>n</sub> = <span class="fr"><span>a(r<sup>n</sup> − 1)</span><span>r − 1</span></span> &nbsp;(use when r &gt; 1)</div>
+<b>Note:</b> if r = 1, S<sub>n</sub> = a + a + … (n terms) = <b>na</b>.</div>
+
+<div class="ex"><div class="q">(Book Ex 6) Find the sums: (i) 3, 6, 12, … : 10 terms and n terms; (ii) 1, −3, 9, −27, …: 8 terms and p terms.</div>
+<div class="sol">(i) a = 3, r = 2: S<sub>n</sub> = 3(2<sup>n</sup> − 1); S<sub>10</sub> = 3 × 1023 = <span class="ans">3069</span><br>
+(ii) a = 1, r = −3: S<sub>p</sub> = <span class="fr"><span>(−3)<sup>p</sup> − 1</span><span>−4</span></span> = <span class="fr"><span>1 − (−3)<sup>p</sup></span><span>4</span></span>; S<sub>8</sub> = (1 − 6561)/4 = <span class="ans">−1640</span><br>
+<i>Book note:</i> the book prints "3, 6, 9, …" but solves with r = 2 (3, 6, 12, …); 3, 6, 9 would be an A.P.</div></div>
+<div class="ex"><div class="q">(Book Ex 7) How many terms of 32, 16, 8, … give the sum 63¾?</div>
+<div class="sol">a = 32, r = ½, S<sub>n</sub> = 255/4. &nbsp;32[1 − (½)<sup>n</sup>]/(½) = 255/4 ⇒ 64[1 − (½)<sup>n</sup>] = 255/4<br>
+⇒ (½)<sup>n</sup> = 1 − 255/256 = 1/256 = (½)<sup>8</sup> ⇒ <span class="ans">n = 8</span></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Q7 MCQ) How many terms of 3, 3<sup>2</sup>, 3<sup>3</sup>, … give 120?</div>
+<div class="sol">3(3<sup>n</sup> − 1)/2 = 120 ⇒ 3<sup>n</sup> = 81 ⇒ <span class="ans">n = 4 (b)</span></div></div>
+<div class="ex"><div class="q">(Book Q6 MCQ) 1 + ⅓ + 1/9 + 1/27 + … up to 6 terms</div>
+<div class="sol">S<sub>6</sub> = (1 − 1/729)/(2/3) = (728/729)(3/2) = <span class="ans">364/243 (a)</span></div></div>
+</div>
+<div class="ex"><div class="q">(Book CYP 6.2 Q3) Sum: (i) √3, 3, 3√3, … 6 terms (ii) 0.15 + 0.015 + 0.0015 + … 20 terms.</div>
+<div class="sol">(i) r = √3: S<sub>6</sub> = √3[(√3)<sup>6</sup> − 1]/(√3 − 1) = 26√3/(√3 − 1) = 26√3(√3 + 1)/2 = 13(3 + √3) = <span class="ans">39 + 13√3</span><br>
+(ii) a = 0.15, r = 0.1: S<sub>20</sub> = 0.15[1 − (0.1)<sup>20</sup>]/0.9 = <span class="ans">⅙[1 − (0.1)<sup>20</sup>]</span></div></div>
+<div class="ex"><div class="q">(Book CYP 6.2 Q4) Evaluate <span class="f">∑<sub>k=1</sub><sup>10</sup> (3 + 2<sup>k</sup>)</span>.</div>
+<div class="sol">= ∑3 + ∑2<sup>k</sup> = 3×10 + 2(2<sup>10</sup> − 1)/(2 − 1) = 30 + 2046 = <span class="ans">2076 (= 28 + 2<sup>11</sup>)</span></div></div>
+<div class="ex"><div class="q">(Book Q17) The sum of the first two terms of a G.P. is 36 and (1<sup>st</sup> term)×(3<sup>rd</sup> term) = 9 × (2<sup>nd</sup> term). Find S<sub>8</sub>.</div>
+<div class="sol">a·ar<sup>2</sup> = 9ar ⇒ ar = 9; a + ar = 36 ⇒ a = 27, r = ⅓.<br>S<sub>8</sub> = 27(1 − 3<sup>−8</sup>)/(2/3) = (81/2)(6560/6561) = <span class="ans">3280/81</span></div></div>
+
+<h4 class="ssh">Special series: 4 + 44 + 444 + … / 7 + 77 + 777 + … (not a G.P. — convert!)</h4>
+<div class="ex"><div class="q">(Book Ex 9) Sum to n terms: 4, 44, 444, …</div>
+<div class="sol">S<sub>n</sub> = 4[1 + 11 + 111 + …] = <span class="fr"><span>4</span><span>9</span></span>[9 + 99 + 999 + …] = <span class="fr"><span>4</span><span>9</span></span>[(10 − 1) + (10<sup>2</sup> − 1) + (10<sup>3</sup> − 1) + …]<br>
+= <span class="fr"><span>4</span><span>9</span></span>[(10 + 10<sup>2</sup> + … n terms) − n] = <span class="fr"><span>4</span><span>9</span></span>[<span class="fr"><span>10(10<sup>n</sup> − 1)</span><span>9</span></span> − n] → <span class="ans">S<sub>n</sub> = <span class="fr"><span>40</span><span>81</span></span>(10<sup>n</sup> − 1) − <span class="fr"><span>4n</span><span>9</span></span></span> &nbsp;(check n = 3: 492 ✓)</div></div>
+<div class="ex"><div class="q">(Book Q18) Sum to n terms: 7, 77, 777, 7777, …</div>
+<div class="sol">Same method with 7: S<sub>n</sub> = <span class="fr"><span>7</span><span>9</span></span>[<span class="fr"><span>10(10<sup>n</sup> − 1)</span><span>9</span></span> − n] = <span class="ans"><span class="fr"><span>70</span><span>81</span></span>(10<sup>n</sup> − 1) − <span class="fr"><span>7n</span><span>9</span></span></span> &nbsp;(n = 3: 861 = 7 + 77 + 777 ✓)<br>
+Similarly 0.6 + 0.66 + 0.666 …: write 6/9 [0.9 + 0.99 + …] = 6/9 [(1 − 0.1) + (1 − 0.01) + …].</div></div>
+<div class="memo"><h4>🧠 Repeated-digit series recipe</h4><span class="big">DIGIT ÷ 9 → 9, 99, 999 → (10<sup>k</sup> − 1) → split → G.P. − n</span></div>
+
+<h3 class="sh">7. Geometric Mean (6.3.5)</h3>
+<div class="def"><div class="dt">G.M. of two positive numbers</div>G is the G.M. of positive a and b if a, G, b is a G.P.: <span class="f">G/a = b/G ⇒ G<sup>2</sup> = ab ⇒ <b>G = √<span class="sq">ab</span></b></span>. E.g. G.M. of 4 and 9 = √<span class="sq">36</span> = 6 (4, 6, 9 in G.P.).</div>
+<div class="def"><div class="dt">Inserting n G.M.s between a and b</div>a, G<sub>1</sub>, …, G<sub>n</sub>, b is a G.P. of n + 2 terms ⇒ b = ar<sup>n+1</sup>:
+<div class="fbig">r = (b/a)<sup>1/(n+1)</sup>, &nbsp;&nbsp; G<sub>k</sub> = ar<sup>k</sup>; &nbsp;&nbsp; product of the n G.M.s = (√<span class="sq">ab</span>)<sup>n</sup></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 14) Insert 3 numbers between 1 and 256 so that the sequence is a G.P.</div>
+<div class="sol">256 is the 5<sup>th</sup> term: 1·r<sup>4</sup> = 256 ⇒ r = 4 or −4.<br><span class="ans">4, 16, 64 &nbsp;or&nbsp; −4, 16, −64</span> (MCQ Q8 → (d) 4, 16, 64)</div></div>
+<div class="ex"><div class="q">(Book CYP 6.2 Q5) Insert 6 G.M.s between 27 and 1/81.</div>
+<div class="sol">8 terms: 27r<sup>7</sup> = 1/81 ⇒ r<sup>7</sup> = 1/2187 = (⅓)<sup>7</sup> ⇒ r = ⅓<br><span class="ans">9, 3, 1, ⅓, 1/9, 1/27</span></div></div>
+</div>
+<div class="ex"><div class="q">(MCQ Q15) The G.M. between 3 and 12 is: (a) 4 (b) 6 (c) 9 (d) 12</div>
+<div class="sol">√<span class="sq">36</span> = <span class="ans">6 → (b)</span></div></div>
+
+<h3 class="sh">8. Relationship between A.M. and G.M. (6.4)</h3>
+<div class="def"><div class="dt">Theorem: A ≥ G</div>For positive reals a, b with A = (a + b)/2 and G = √<span class="sq">ab</span>:
+<div class="fbig">A − G = <span class="fr"><span>a + b − 2√<span class="sq">ab</span></span><span>2</span></span> = <span class="fr"><span>(√a − √b)<sup>2</sup></span><span>2</span></span> ≥ 0 &nbsp;⇒&nbsp; <b>A ≥ G</b></div>
+<b>Notes:</b> (1) A = G holds <b>only if a = b</b>; for unequal numbers A &gt; G.
+(2) For three positive numbers: <span class="f"><span class="fr"><span>a + b + c</span><span>3</span></span> ≥ (abc)<sup>1/3</sup></span>; the result extends to n non-negative numbers.
+<br><i>Book note:</i> the book prints (a + b + c)/<b>2</b> — this is a misprint; the A.M. of three numbers divides by <b>3</b>.</div>
+<div class="memo"><h4>🧠 a and b from A and G</h4>a + b = 2A, ab = G<sup>2</sup> ⇒ a, b are roots of <span class="big">x<sup>2</sup> − 2Ax + G<sup>2</sup> = 0</span> ⇒ a, b = A ± √<span class="sq">(A + G)(A − G)</span></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 15) A.M. and G.M. of x, y are 13 and 12. Find x, y.</div>
+<div class="sol">x + y = 26, xy = 144 ⇒ x(26 − x) = 144 ⇒ x<sup>2</sup> − 26x + 144 = 0 ⇒ (x − 18)(x − 8) = 0<br><span class="ans">18 and 8</span> (shortcut: 13 ± √<span class="sq">25·1</span> = 13 ± 5)</div></div>
+<div class="ex"><div class="q">(Book Case 35 iii) A.M. of a, b is 25 and G.M. is 20. Find a, b; then insert 2 A.M.s between them.</div>
+<div class="sol">a, b = 25 ± √<span class="sq">45 × 5</span> = 25 ± 15 ⇒ <span class="ans">40 and 10</span>.<br>2 A.M.s between 10 and 40: d = 30/3 = 10 ⇒ <span class="ans">20, 30</span></div></div>
+</div>
+<div class="ex"><div class="q">(Book Ex 16) For positive a, b prove <span class="f">a/b + b/a ≥ 2</span>.</div>
+<div class="sol">Let x = a/b, y = b/a (both positive). A.M. ≥ G.M.: (x + y)/2 ≥ √<span class="sq">xy</span> ⇒ (a/b + b/a)/2 ≥ √<span class="sq">(a/b)(b/a)</span> = 1 ⇒ <span class="ans">a/b + b/a ≥ 2</span> ∎</div></div>
+<div class="ex"><div class="q">(Book Q21) If the A.M. of two unequal positive a, b (a &gt; b) is twice their G.M., show a : b = (2 + √3) : (2 − √3).</div>
+<div class="sol">(a + b)/2 = 2√<span class="sq">ab</span> ⇒ <span class="fr"><span>a + b</span><span>2√<span class="sq">ab</span></span></span> = <span class="fr"><span>2</span><span>1</span></span>. By componendo–dividendo: <span class="fr"><span>a + b + 2√<span class="sq">ab</span></span><span>a + b − 2√<span class="sq">ab</span></span></span> = <span class="fr"><span>3</span><span>1</span></span><br>
+⇒ (√a + √b)<sup>2</sup>/(√a − √b)<sup>2</sup> = 3 ⇒ (√a + √b)/(√a − √b) = √3/1 ⇒ (C–D again) √a/√b = (√3 + 1)/(√3 − 1)<br>
+⇒ a/b = (√3 + 1)<sup>2</sup>/(√3 − 1)<sup>2</sup> = (4 + 2√3)/(4 − 2√3) = <span class="ans">(2 + √3)/(2 − √3)</span> ∎</div></div>
+<div class="ex"><div class="q">(MCQ Q10) If A, G are the A.M. and G.M. of two positive numbers, then: (a) A &lt; G (b) A = G (c) A ≥ G (d) A &gt; G for unequal numbers</div>
+<div class="sol">The book's key is <span class="ans">(d)</span> (it is the most precise statement; (c) is also a true statement in general). Write "A ≥ G, equality iff a = b" in subjective answers.</div></div>
+
+<h3 class="sh">9. Infinite Geometric Progression (6.5)</h3>
+<div class="def"><div class="dt">Sum to infinity</div>For a, ar, ar<sup>2</sup>, …: S<sub>n</sub> = <span class="fr"><span>a</span><span>1 − r</span></span> − <span class="fr"><span>a</span><span>1 − r</span></span>r<sup>n</sup>. If <b>|r| &lt; 1</b>, r<sup>n</sup> → 0 as n → ∞, so S<sub>n</sub> → a/(1 − r):
+<div class="fbig">S<sub>∞</sub> = S = <span class="fr"><span>a</span><span>1 − r</span></span>, &nbsp;&nbsp; valid only for −1 &lt; r &lt; 1</div>
+If |r| ≥ 1 the sum to infinity does <b>not exist</b>. (<i>Book's summary prints "|r| ≤ 1" — misprint; must be strictly |r| &lt; 1.</i>)</div>
+<div class="fgrid">
+<span class="f">1 + ⅓ + 1/3<sup>2</sup> + … = 1/(1 − ⅓) = 3/2</span>
+<span class="f">1 − ½ + 1/2<sup>2</sup> − 1/2<sup>3</sup> + … = 1/(1 + ½) = 2/3</span>
+</div>
+<div class="ex"><div class="q">(Book Ex 17) Sum to infinity: (i) 10, −8, 6.4, … (ii) a, br, ar<sup>2</sup>, br<sup>3</sup>, ar<sup>4</sup>, br<sup>5</sup>, …; |r| &lt; 1</div>
+<div class="sol">(i) r = −8/10 = −4/5, |r| &lt; 1: S<sub>∞</sub> = 10/(1 + 4/5) = 10/(9/5) = <span class="ans">50/9</span><br>
+(ii) Split: a(1 + r<sup>2</sup> + r<sup>4</sup> + …) + br(1 + r<sup>2</sup> + r<sup>4</sup> + …) = a/(1 − r<sup>2</sup>) + br/(1 − r<sup>2</sup>) = <span class="ans">(a + br)/(1 − r<sup>2</sup>)</span></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 18) Express 0.3<span style="text-decoration:overline">4</span> as a rational number.</div>
+<div class="sol">S = 0.3444… = 3/10 + 4/100 + 4/1000 + … = 3/10 + (4/100)·1/(1 − 1/10) = 3/10 + 2/45 = <span class="ans">31/90</span></div></div>
+<div class="ex"><div class="q">(Book CYP 6.2 Q6) Express 0.4<span style="text-decoration:overline">73</span> as a rational number.</div>
+<div class="sol">0.47373… = 4/10 + 73/1000 + 73/10<sup>5</sup> + … = 4/10 + (73/1000)/(1 − 1/100) = 4/10 + 73/990 = <span class="ans">469/990</span></div></div>
+</div>
+<div class="ex"><div class="q">(Book Q9 MCQ) Sum of an infinite G.P. is 3 and the sum of the squares of its terms is also 3. Find a and r.</div>
+<div class="sol">a/(1 − r) = 3, a<sup>2</sup>/(1 − r<sup>2</sup>) = 3. Square the first and divide: (1 + r)/(1 − r) = 9/3 = 3 ⇒ r = ½, a = 3/2 → <span class="ans">(c) 3/2, ½</span></div></div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul>
+<li>Using S<sub>∞</sub> when |r| ≥ 1 (e.g. 1 + 3/2 + 9/4 + … has <b>no</b> sum; "−2" from the formula is wrong — Assertion–Reason Q38).</li>
+<li>Finding r as a<sub>1</sub>/a<sub>2</sub> instead of <b>a<sub>2</sub>/a<sub>1</sub></b>; forgetting the sign of r (10, −8 ⇒ r = −4/5).</li>
+<li>Counting terms: n means between a and b give <b>n + 2</b> terms, so use n + 1 in d or r.</li>
+<li>Recurring decimals: the non-repeating digit(s) must be kept outside the G.P.</li></ul></div>
+
+<h3 class="sh">10. Applications (Growth, Depreciation, Finance, Physics)</h3>
+<table><tr><th>Situation</th><th>Model</th><th>Key formula</th></tr>
+<tr><td>Growth at R% per period (population, CI, appreciation)</td><td>G.P., r = 1 + R/100</td><td>value after n periods = P(1 + R/100)<sup>n</sup></td></tr>
+<tr><td>Depreciation at R% on diminishing value</td><td>G.P., r = 1 − R/100</td><td>value after n years = P(1 − R/100)<sup>n</sup></td></tr>
+<tr><td>Doubling / tripling every period</td><td>G.P., r = 2 or 3</td><td>a<sub>n</sub> = ar<sup>n−1</sup>, S<sub>n</sub></td></tr>
+<tr><td>Fixed increase/decrease per period (production, patients, savings)</td><td>A.P.</td><td>a<sub>n</sub>, S<sub>n</sub> of A.P.</td></tr>
+<tr><td>Process continuing "indefinitely" (ball, pendulum, multiplier, nested figures)</td><td>Infinite G.P.</td><td>S<sub>∞</sub> = a/(1 − r)</td></tr></table>
+<div class="tip"><h4>💡 Counting the term correctly</h4>"<b>after n years</b>" / "<b>at the end of n years</b>" = n multiplications ⇒ <b>P·r<sup>n</sup></b> (it is the (n + 1)<sup>th</sup> term if P is the 1<sup>st</sup>). "In the n<sup>th</sup> generation / on day n" ⇒ <b>ar<sup>n−1</sup></b>.
+<i>Book Ex 11</i> computes "population in 5 years" as 114 × (1.1)<sup>4</sup> = 166.91 million (taking 114 as a<sub>1</sub> and finding a<sub>5</sub>); strictly "after 5 years" gives 114 × (1.1)<sup>5</sup> ≈ 183.60 million — state your interpretation clearly.</div>
+
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 10) Each insect generation is 2.5 times the previous. 10,000 in generation 1 — how many in generation 5?</div>
+<div class="sol">t<sub>5</sub> = ar<sup>4</sup> = 10000 × (2.5)<sup>4</sup> = <span class="ans">390625</span></div></div>
+<div class="ex"><div class="q">(Book Ex 12) A machine costs ₹56,200 and depreciates 20% p.a. Value at the end of 3 years?</div>
+<div class="sol">r = 0.8; value = a<sub>4</sub> = 56200 × (0.8)<sup>3</sup> = 56200 × 0.512 = <span class="ans">₹28,774.40</span></div></div>
+</div>
+<div class="ex"><div class="q">(Book Case 36) A crane costs ₹50,00,000 and depreciates 20% p.a. on diminishing value. (i) value after 1 year (ii) after n years (iii) end of 4<sup>th</sup> year (iv) sold as scrap when below ₹15,00,000 — after 5<sup>th</sup> or 6<sup>th</sup> year?</div>
+<div class="sol">(i) 50,00,000 × 0.8 = <span class="ans">₹40,00,000</span> (ii) <span class="ans">a(0.8)<sup>n</sup></span> (iii) 50,00,000 × 0.8<sup>4</sup> = <span class="ans">₹20,48,000</span><br>
+(iv) after 5 yrs: ₹16,38,400 (&gt; 15 L); after 6 yrs: ₹13,10,720 (&lt; 15 L) ⇒ <span class="ans">6<sup>th</sup> year</span></div></div>
+<div class="ex"><div class="q">(Book Ex 13) A man saves ₹500 in month 1 and doubles his saving each month for 6 months; from month 7 he saves ₹500 less than the previous month. Total savings for the year?</div>
+<div class="sol">Months 1–6 (G.P., r = 2): S<sub>6</sub> = 500(2<sup>6</sup> − 1) = ₹31,500. Month 6 saving = 500 × 2<sup>5</sup> = ₹16,000.<br>
+Months 7–12 (A.P., a = 15,500, d = −500): S = 6/2[2(15500) + 5(−500)] = 3 × 28500 = ₹85,500<br>Total = 31,500 + 85,500 = <span class="ans">₹1,17,000</span></div></div>
+<div class="ex"><div class="q">(Book Case 33) An app gets 10 downloads on day 1; daily new downloads triple every day. (i) G.P. &amp; r (ii) downloads on day 5 (iii) target ≥ 3,500 cumulative by day 6? (iv) first day new downloads exceed 5,000?</div>
+<div class="sol">(i) 10, 30, 90, …; r = 3 (ii) 10 × 3<sup>4</sup> = <span class="ans">810</span> (iii) S<sub>6</sub> = 10(3<sup>6</sup> − 1)/2 = <span class="ans">3640 ≥ 3500 → Yes</span><br>
+(iv) 10·3<sup>n−1</sup> &gt; 5000 ⇒ 3<sup>n−1</sup> &gt; 500; 3<sup>5</sup> = 243, 3<sup>6</sup> = 729 ⇒ n − 1 = 6 ⇒ <span class="ans">7<sup>th</sup> day</span></div></div>
+
+<div class="two">
+<div>
+<div class="ex"><div class="q">(Book Ex 22) A ball dropped from 90 ft rebounds ⅓ of the height each time. Distance when it hits the ground the 3<sup>rd</sup> time? Total distance before rest?</div>
+<div class="sol">3<sup>rd</sup> hit: 90 + 2(30) + 2(10) = <span class="ans">170 ft</span><br>
+Total: 90 + 2(30 + 10 + 10/3 + …) = 90 + 2 × 30/(1 − ⅓) = 90 + 90 = <span class="ans">180 ft</span></div></div>
+</div>
+<div class="fig"><svg width="300" height="160" viewBox="0 0 300 160" font-family="Inter,DejaVu Sans" font-size="10">
+<defs><marker id="ar6" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#e11d48"/></marker><marker id="ab6" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2563eb"/></marker></defs>
+<line x1="10" y1="145" x2="290" y2="145" stroke="#444" stroke-width="1.5"/>
+<line x1="40" y1="19" x2="40" y2="140" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ar6)"/>
+<line x1="100" y1="145" x2="100" y2="108" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab6)"/>
+<line x1="125" y1="103" x2="125" y2="140" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ar6)"/>
+<line x1="185" y1="145" x2="185" y2="135" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab6)"/>
+<line x1="205" y1="131" x2="205" y2="140" stroke="#e11d48" stroke-width="1.8" marker-end="url(#ar6)"/>
+<g fill="#333"><text x="46" y="80">90 ft</text><text x="70" y="120">30</text><text x="130" y="120">30</text><text x="168" y="128">10</text><text x="210" y="128">10</text></g>
+<g fill="#666" text-anchor="middle" font-size="9"><text x="40" y="157">hit 1</text><text x="125" y="157">hit 2</text><text x="205" y="157">hit 3</text></g>
+<text x="290" y="100" text-anchor="end" fill="#555" font-size="9">each bounce = ⅓ of fall</text>
+</svg><div class="cap">Every rebound height is travelled twice (up + down); the first drop only once.</div></div>
+</div>
+<div class="memo"><h4>🧠 Bouncing-ball formula</h4>Dropped from h, rebounds fraction r: <span class="big">Total = h + 2 · <span class="fr"><span>hr</span><span>1 − r</span></span> = h · <span class="fr"><span>1 + r</span><span>1 − r</span></span></span></div>
+<div class="ex"><div class="q">(Book Case 34 &amp; Q28) Superball from 80 m rebounds ¾: (i) 1<sup>st</sup> rebound (ii) after 2<sup>nd</sup> rebound (iii) total distance (iv) tennis ball rebounding ½ from 80 m. (Q28) Ball from 240 cm rebounding 4/5.</div>
+<div class="sol">(i) 80 × ¾ = <span class="ans">60 m</span> (ii) 60 × ¾ = <span class="ans">45 m</span> (iii) 80 × (1 + ¾)/(1 − ¾) = 80 × 7 = <span class="ans">560 m</span> (iv) 80 × (3/2)/(1/2) = <span class="ans">240 m</span><br>
+Q28: 240 × (9/5)/(1/5) = 240 × 9 = 2160 cm = <span class="ans">21.6 m</span></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 20) A pendulum swings 25 cm; each swing is 90% of the previous. 6<sup>th</sup> arc? Total distance before rest?</div>
+<div class="sol">6<sup>th</sup> arc = 25 × (0.9)<sup>5</sup> = <span class="ans">14.76 cm</span><br>Total = 25/(1 − 0.9) = <span class="ans">250 cm</span></div></div>
+<div class="ex"><div class="q">(Book Ex 19) 64 g decays to 32 g in 8 h, 16 g in 4 more h, 8 g in 2 more h, … Time until none remains?</div>
+<div class="sol">Halving times 8, 4, 2, … form a G.P. (a = 8, r = ½): S = 8/(1 − ½) = <span class="ans">16 hours</span> (book's model).</div></div>
+</div>
+<div class="two">
+<div>
+<div class="ex"><div class="q">(Book Ex 21) Squares are formed by joining mid-points repeatedly, starting with side 8 cm. Sum of areas of all squares?</div>
+<div class="sol">Sides: 8, 4√2, 4, … (each side × 1/√2). Areas: 64, 32, 16, … (r = ½)<br>S<sub>∞</sub> = 64/(1 − ½) = <span class="ans">128 cm<sup>2</sup></span></div></div>
+<div class="ex"><div class="q">(Book Q26) Equilateral triangle of side 24 cm; mid-points joined repeatedly. Sum of perimeters?</div>
+<div class="sol">Perimeters 72, 36, 18, … (r = ½): 72/(1 − ½) = <span class="ans">144 cm</span></div></div>
+</div>
+<div class="fig"><svg width="160" height="160" viewBox="0 0 160 160" font-family="Inter,DejaVu Sans" font-size="9">
+<rect x="16" y="16" width="128" height="128" fill="#fff0f3" stroke="#e11d48" stroke-width="1.6"/>
+<polygon points="80,16 144,80 80,144 16,80" fill="#ffe4ea" stroke="#e11d48" stroke-width="1.4"/>
+<rect x="48" y="48" width="64" height="64" fill="#fecdd6" stroke="#e11d48" stroke-width="1.2"/>
+<polygon points="80,48 112,80 80,112 48,80" fill="#fda4b4" stroke="#e11d48"/>
+<g fill="#333" text-anchor="middle"><text x="80" y="10">side 8 · area 64</text><text x="80" y="156">8 cm</text></g>
+<text x="26" y="34" fill="#9f1239">32</text><text x="56" y="62" fill="#9f1239">16</text><text x="80" y="83" fill="#9f1239" text-anchor="middle">8</text>
+</svg><div class="cap">Each new square has half the area of the previous one.</div></div>
+</div>
+<div class="ex"><div class="q">(Book Q23, Q25, Q27, Q29, Q30, Q31 — quick answers)</div>
+<div class="sol">Q23 ₹5000 at 8% CI for 10 yrs: <span class="ans">5000(1.08)<sup>10</sup> ≈ ₹10,794.62</span><br>
+Q25 Bacteria double every 20 min; 1 million now; after 3 h (9 doublings): 2<sup>9</sup> = <span class="ans">512 million</span><br>
+Q27 OPD patients 1000, falling by 50/day: 1000 − 50(n − 1) = 0 ⇒ <span class="ans">21<sup>st</sup> day</span> (A.P.)<br>
+Q29 Chain letter, 5 friends each, 50 paise/letter; up to the 8<sup>th</sup> set: 0.5(5 + 5<sup>2</sup> + … + 5<sup>8</sup>) = 0.5 × 488280 = <span class="ans">₹2,44,140</span> (book prints "₹24,4140.60" — misprint)<br>
+Q30 Extra ₹30,000, 70% re-spent each round (multiplier): 21000/(1 − 0.7) = <span class="ans">₹70,000</span><br>
+Q31 Machine worth ₹51,000 depreciates ⅕ p.a.: 51000 × (4/5)<sup>3</sup> = <span class="ans">₹26,112</span><br>
+MCQ 11 ₹9000 appreciating 10% for 3 yrs: 9000 × 1.331 = <span class="ans">₹11,979 (c)</span> · MCQ 12: 6% p.a. compounded half-yearly for 5 yrs = <span class="ans">5000(1.03)<sup>10</sup> (d)</span></div></div>
+
+<h3 class="sh">11. Proof-type questions (from the book's exercise)</h3>
+<div class="ex"><div class="q">(Book Q24) First term a and n<sup>th</sup> term b; P = product of n terms. Prove P<sup>2</sup> = (ab)<sup>n</sup>.</div>
+<div class="sol">P = a · ar · … · ar<sup>n−1</sup> = a<sup>n</sup>r<sup>0+1+…+(n−1)</sup> = a<sup>n</sup>r<sup>n(n−1)/2</sup> ⇒ P<sup>2</sup> = a<sup>2n</sup>r<sup>n(n−1)</sup> = [a · ar<sup>n−1</sup>]<sup>n</sup> = <span class="ans">(ab)<sup>n</sup></span> ∎</div></div>
+<div class="ex"><div class="q">(Book Q22) S = sum, P = product, R = sum of reciprocals of n terms of a G.P. Prove P<sup>2</sup>R<sup>n</sup> = S<sup>n</sup>.</div>
+<div class="sol">S = a(r<sup>n</sup> − 1)/(r − 1). Reciprocals 1/a, 1/(ar), … form a G.P. with ratio 1/r: R = (r<sup>n</sup> − 1)/[a r<sup>n−1</sup>(r − 1)] = S/(a<sup>2</sup>r<sup>n−1</sup>).<br>
+P<sup>2</sup> = a<sup>2n</sup>r<sup>n(n−1)</sup> = (a<sup>2</sup>r<sup>n−1</sup>)<sup>n</sup>. So P<sup>2</sup>R<sup>n</sup> = (a<sup>2</sup>r<sup>n−1</sup>)<sup>n</sup> · S<sup>n</sup>/(a<sup>2</sup>r<sup>n−1</sup>)<sup>n</sup> = <span class="ans">S<sup>n</sup></span> ∎</div></div>
+
+<h3 class="sh">12. Assertion–Reason (book style)</h3>
+<p style="font-size:.92em">(a) A, R true, R explains A · (b) A, R true, R doesn't explain A · (c) A true, R false · (d) A false, R true</p>
+<table><tr><th style="width:44%">Assertion (A)</th><th style="width:40%">Reason (R)</th><th>Ans</th></tr>
+<tr><td>x, y, z (positive) in G.P. ⇒ 2 log y = log x + log z — <b>true</b> (y<sup>2</sup> = xz)</td><td>a, b, c in G.P. ⇒ 2b = a + c — <b>false</b> (that is A.P.)</td><td><b>(c)</b></td></tr>
+<tr><td>1 + 3/2 + 9/4 + 27/8 + … = −2 — <b>false</b> (r = 3/2 &gt; 1, no sum)</td><td>S<sub>∞</sub> exists iff |r| &lt; 1 — <b>true</b></td><td><b>(d)</b></td></tr>
+<tr><td>A.P. a = 5, d = 2: S<sub>10</sub> = 5[10 + 18] = 140 — <b>true</b></td><td>Sum of first n odd numbers = n<sup>2</sup> — true, but not the reason</td><td><b>(b)</b></td></tr>
+<tr><td>a, b, c in G.P. ⇒ a<sup>2</sup>, b<sup>2</sup>, c<sup>2</sup> in G.P. — true</td><td>Equal powers of G.P. terms are in G.P. — true, explains</td><td><b>(a)</b></td></tr>
+<tr><td>5 + 55 + 555 + … can't be summed directly by the G.P. formula — true</td><td>5, 55, 555 have no constant ratio — true, explains</td><td><b>(a)</b></td></tr></table>
+
+<h3 class="sh">13. Book MCQs — answer key with one-line reasons</h3>
+<table><tr><th>Q</th><th>Reason</th><th>Ans</th><th>Q</th><th>Reason</th><th>Ans</th></tr>
+<tr><td>1</td><td>A.M. 17, one no. 12 ⇒ 34 − 12</td><td>(b) 22</td><td>9</td><td>a = 3/2, r = ½</td><td>(c)</td></tr>
+<tr><td>2</td><td>d = 4, A<sub>4</sub> = 18</td><td>(c)</td><td>10</td><td>A &gt; G for unequal numbers</td><td>(d)</td></tr>
+<tr><td>3</td><td>3·2<sup>4</sup> = 48</td><td>(b)</td><td>11</td><td>9000 × 1.1<sup>3</sup> = 11,979</td><td>(c)</td></tr>
+<tr><td>4</td><td>2·4<sup>n−1</sup> = 131072 ⇒ 4<sup>n−1</sup> = 4<sup>8</sup></td><td>(b) 9th</td><td>12</td><td>3% per half-year, 10 half-years</td><td>(d)</td></tr>
+<tr><td>5</td><td>(ar<sup>2</sup>)<sup>5</sup> = 6<sup>5</sup></td><td>(b)</td><td>13</td><td>A.P. &amp; G.P. ⇒ constant</td><td>(c) a = b = c</td></tr>
+<tr><td>6</td><td>364/243</td><td>(a)</td><td>14</td><td>add 1 → 4, 8, 16</td><td>(a)</td></tr>
+<tr><td>7</td><td>3<sup>n</sup> = 81</td><td>(b) 4</td><td>15</td><td>√36</td><td>(b) 6</td></tr>
+<tr><td>8</td><td>r = 4: 4, 16, 64</td><td>(d)</td><td></td><td></td><td></td></tr></table>
+
+<div class="tip"><h4>💡 Scoring full marks</h4><ul>
+<li>Always write: given values (a, r or d, n) → formula → substitution → answer with <b>unit/₹</b>. Each step carries marks.</li>
+<li>For G.P. sum, choose <span class="f">a(r<sup>n</sup> − 1)/(r − 1)</span> when r &gt; 1 and <span class="f">a(1 − r<sup>n</sup>)/(1 − r)</span> when r &lt; 1 — avoids negative signs.</li>
+<li>When a quadratic gives two values, check which is valid (natural n, positive terms) and reject the other <b>with a reason</b>.</li>
+<li>In "insert means" questions, list the final numbers clearly as the answer.</li></ul></div>
+
+<h3 class="sh">14. A.P. vs G.P. at a glance</h3>
+<table><tr><th>Feature</th><th>A.P.</th><th>G.P.</th></tr>
+<tr><td>Rule</td><td>add d</td><td>multiply by r (r ≠ 0, terms ≠ 0)</td></tr>
+<tr><td>Finding the constant</td><td>d = a<sub>2</sub> − a<sub>1</sub></td><td>r = a<sub>2</sub>/a<sub>1</sub></td></tr>
+<tr><td>n<sup>th</sup> term</td><td>a + (n − 1)d</td><td>ar<sup>n−1</sup></td></tr>
+<tr><td>Sum of n terms</td><td>n/2 [2a + (n − 1)d]</td><td>a(r<sup>n</sup> − 1)/(r − 1); na if r = 1</td></tr>
+<tr><td>Sum to infinity</td><td>does not exist (d ≠ 0)</td><td>a/(1 − r), |r| &lt; 1</td></tr>
+<tr><td>Mean of a, b</td><td>A = (a + b)/2</td><td>G = √<span class="sq">ab</span></td></tr>
+<tr><td>Three terms</td><td>a − d, a, a + d (sum given)</td><td>a/r, a, ar (product given)</td></tr>
+<tr><td>Middle-term test</td><td>2b = a + c</td><td>b<sup>2</sup> = ac</td></tr>
+<tr><td>n means between a and b</td><td>d = (b − a)/(n + 1)</td><td>r = (b/a)<sup>1/(n+1)</sup></td></tr>
+<tr><td>Real life</td><td>EMI, fixed increments, production</td><td>CI, depreciation, population, multiplier</td></tr></table>
+
+<div class="check"><h4>✅ Self-check</h4><ol>
+<li>Find the A.M. of 7 and 19. <span class="a">→ 13</span></li>
+<li>Insert 3 A.M.s between 4 and 20. <span class="a">→ 8, 12, 16</span></li>
+<li>8<sup>th</sup> term of 5, 10, 20, …? <span class="a">→ 5 × 2<sup>7</sup> = 640</span></li>
+<li>Sum of first 6 terms of 2, 6, 18, …? <span class="a">→ 2(3<sup>6</sup> − 1)/2 = 728</span></li>
+<li>Sum to infinity of 6 + 2 + ⅔ + …? <span class="a">→ 6/(1 − ⅓) = 9</span></li>
+<li>G.M. of 2 and 32? <span class="a">→ 8</span></li>
+<li>Express 0.<span style="text-decoration:overline">7</span> as a fraction. <span class="a">→ 0.7/(1 − 0.1) = 7/9</span></li>
+<li>A.M. and G.M. of two numbers are 10 and 8. Find them. <span class="a">→ 10 ± 6 = 16 and 4</span></li>
+<li>Product of first 7 terms of a G.P. whose 4<sup>th</sup> term is 2? <span class="a">→ 2<sup>7</sup> = 128</span></li>
+<li>A car worth ₹6,00,000 depreciates 10% p.a. Value after 2 years? <span class="a">→ 6,00,000 × 0.81 = ₹4,86,000</span></li>
+</ol></div>
+
+<h3 class="sh">15. Formula &amp; key-points recap</h3>
+<div class="fgrid">
+<span class="f">A.P.: a<sub>n</sub> = a + (n − 1)d</span>
+<span class="f">A.P.: S<sub>n</sub> = n/2 [2a + (n − 1)d] = n/2 (a + l)</span>
+<span class="f">A.M.: A = (a + b)/2</span>
+<span class="f">n A.M.s: d = (b − a)/(n + 1), A<sub>k</sub> = a + kd</span>
+<span class="f">G.P.: a<sub>n</sub> = ar<sup>n−1</sup>, r = a<sub>k+1</sub>/a<sub>k</sub></span>
+<span class="f">S<sub>n</sub> = a(1 − r<sup>n</sup>)/(1 − r) = a(r<sup>n</sup> − 1)/(r − 1); r = 1: na</span>
+<span class="f">G.M.: G = √<span class="sq">ab</span>, G<sup>2</sup> = ab</span>
+<span class="f">n G.M.s: r = (b/a)<sup>1/(n+1)</sup>, G<sub>k</sub> = ar<sup>k</sup></span>
+<span class="f">A ≥ G; A − G = (√a − √b)<sup>2</sup>/2; equality iff a = b</span>
+<span class="f">a, b = A ± √<span class="sq">A<sup>2</sup> − G<sup>2</sup></span></span>
+<span class="f">S<sub>∞</sub> = a/(1 − r), only if |r| &lt; 1</span>
+<span class="f">Growth: P(1 + R/100)<sup>n</sup>; depreciation: P(1 − R/100)<sup>n</sup></span>
+</div>
+</section>

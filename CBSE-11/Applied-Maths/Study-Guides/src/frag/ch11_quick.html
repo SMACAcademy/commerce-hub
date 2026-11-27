@@ -1,0 +1,15 @@
+<div class="qchap t5"><h3><span class="n">Ch 11</span>Correlation Analysis</h3>
+<div class="fgrid">
+<span class="f">−1 ≤ r ≤ 1; r = ±1 perfect; r = 0 none</span>
+<span class="f">r = Cov(x,y)/(σ<sub>x</sub>σ<sub>y</sub>) = ∑xy/(Nσ<sub>x</sub>σ<sub>y</sub>)</span>
+<span class="f">Direct: r = ∑xy / √(∑x<sup>2</sup>·∑y<sup>2</sup>), x = X − X̄, y = Y − Ȳ</span>
+<span class="f">Actual: r = (n∑XY − ∑X∑Y) / [√(n∑X<sup>2</sup> − (∑X)<sup>2</sup>)·√(n∑Y<sup>2</sup> − (∑Y)<sup>2</sup>)]</span>
+<span class="f">Assumed mean: same with d<sub>x</sub> = X − a<sub>x</sub>, d<sub>y</sub> = Y − a<sub>y</sub></span>
+<span class="f">r<sub>s</sub> = 1 − 6∑d<sup>2</sup> / [n(n<sup>2</sup> − 1)], d = R<sub>x</sub> − R<sub>y</sub></span>
+<span class="f">Ties: add ∑m(m<sup>2</sup>−1)/12 to ∑d<sup>2</sup> (m=2→0.5, 3→2, 4→5)</span>
+<span class="f">Excel: =CORREL(), =PEARSON(); r<sup>2</sup> = explained variation</span>
+</div>
+<ul><li>Scatter: upward → +ve, downward → −ve, less scatter → higher degree; gives no exact value.</li>
+<li>r is independent of change of origin &amp; scale (negative factor flips sign only); r<sub>xy</sub> = r<sub>yx</sub>; unit-free.</li>
+<li>Spearman: ranks (same order for both), average rank for ties, ∑d = 0; qualitative data/outliers; gives an estimate. Correlation ≠ causation (spurious).</li></ul>
+</div>

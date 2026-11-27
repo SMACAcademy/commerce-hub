@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 13 · Interests and Annuities — Cheat sheet · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/maths/ch13-cheat.html" data-title="Ch 13 · Interests and Annuities — Cheat sheet" data-sec="Maths" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
+  <div class="rttl"><small>Applied Mathematics</small><b>Ch 13 · Interests and Annuities</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-11%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch13_cheat.pdf&amp;t=Ch%2013%20%C2%B7%20Interests%20and%20Annuities%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab" href="ch13-detail.html">📘 Notes</a><a class="rtab on" href="ch13-cheat.html">🗂️ Cheat sheet</a><a class="rtab" href="ch13-quick.html">⚡ One-glance</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#interest-basics">Interest basics</a></li><li class="l1"><a href="#types-of-interest-rate">Types of interest rate</a></li><li class="l1"><a href="#simple-interest">Simple interest</a></li><li class="l1"><a href="#compound-interest">Compound interest</a></li><li class="l1"><a href="#si-vs-ci">SI vs CI</a></li><li class="l1"><a href="#effective-rate">Effective rate</a></li><li class="l1"><a href="#annuity-terms-types">Annuity — terms &amp; types</a></li><li class="l1"><a href="#fv-pv-of-annuity">FV &amp; PV of annuity</a></li><li class="l1"><a href="#book-results-to-remember">Book results to remember</a></li></ol></nav>
+  <main class="rmain t6">
+<section class="chap t6">
+  <div class="chead"><div><div class="cnum">Chapter 13 · Unit VI Basics of Financial Mathematics</div><h2>Interests and Annuities</h2>
+    <div class="sub">SI · CI · compounding periods · nominal / effective / real rate · annuities · FV &amp; PV</div></div><div class="cmeta">Unit VI · 15 marks</div></div>
+<div class="cols">
+<div class="card t6"><h3 id="interest-basics">Interest basics</h3>
+<ul><li><b>Interest</b> = fee for using borrowed money; paid to lender with principal.</li>
+<li><b>Earning interest</b> (saving → income) · <b>Paying interest</b> (borrowing → expense).</li>
+<li><b>Interest rate</b> = interest per period as % of principal.</li>
+<li>Low rates: good for borrowers, poor for savers; high rates: costly for business, good for savers.</li></ul></div>
+<div class="card t1"><h3 id="types-of-interest-rate">Types of interest rate</h3>
+<ul><li><b>Nominal</b> — stated/advertised annual rate.</li>
+<li><b>Effective</b> (Annual Equivalent Rate) — includes compounding; true annual return.</li>
+<li><b>Real</b> — adjusts nominal rate for inflation (≈ nominal − inflation).</li></ul></div>
+<div class="card t5"><h3 id="simple-interest">Simple interest</h3>
+<div class="fgrid"><span class="f">I = P × i × n</span><span class="f">SI = PRT/100</span><span class="f">A = P(1 + in)</span><span class="f">R = 100·SI/(PT)</span></div>
+Interest only on original principal → linear growth.<br>Amount A<sub>1</sub> after t<sub>1</sub>, A<sub>2</sub> after t<sub>2</sub> ⇒ SI per yr = (A<sub>2</sub> − A<sub>1</sub>)/(t<sub>2</sub> − t<sub>1</sub>).</div>
+<div class="card t2"><h3 id="compound-interest">Compound interest</h3>
+<div class="fbig">A = P(1 + i)<sup>n</sup>, CI = A − P</div>
+r% p.a. compounded m times/yr for t yrs: <span class="f">i = r/(100m), n = mt</span>
+<div class="tw"><table class="c"><tr><th>m</th><th>annual</th><th>half-yr</th><th>qtr</th><th>month</th></tr><tr><td>m</td><td>1</td><td>2</td><td>4</td><td>12</td></tr></table></div>
+Changing rates: <span class="f">A = P(1+i<sub>1</sub>)<sup>n<sub>1</sub></sup>(1+i<sub>2</sub>)<sup>n<sub>2</sub></sup></span><br>
+Time: <span class="f">n = log(A/P) / log(1 + i)</span> (in periods!)</div>
+<div class="memo"><h4>🧠 CI − SI shortcuts (annual, R%)</h4>
+2 yrs: <span class="f">P(R/100)<sup>2</sup></span> · 3 yrs: <span class="f">P(R/100)<sup>2</sup>(3 + R/100)</span><br>
+Year 1: SI = CI. After that CI &gt; SI.</div>
+<div class="card t3"><h3 id="si-vs-ci">SI vs CI</h3>
+<div class="tw"><table><tr><th></th><th>SI</th><th>CI</th></tr>
+<tr><td>On</td><td>principal only</td><td>principal + interest</td></tr>
+<tr><td>Per-period interest</td><td>constant</td><td>increasing</td></tr>
+<tr><td>Growth</td><td>linear (AP)</td><td>exponential (GP)</td></tr></table></div></div>
+<div class="card t4"><h3 id="effective-rate">Effective rate</h3>
+<div class="fbig">r<sub>eff</sub> = (1 + i/n)<sup>n</sup> − 1</div>
+i = nominal (decimal), n = compoundings/yr.
+<div class="tw"><table class="c"><tr><th>10% comp.</th><th>½-yr</th><th>qtr</th><th>month</th><th>daily</th></tr>
+<tr><td>r<sub>eff</sub></td><td>10.25</td><td>10.381</td><td>10.471</td><td>10.516</td></tr></table></div>
+<ul><li>More frequent compounding ⇒ higher r<sub>eff</sub>; ceiling at continuous compounding.</li>
+<li>r<sub>eff</sub> = nominal only when compounded <b>annually</b>.</li>
+<li>Nominal from r<sub>eff</sub>: i = n[(1 + r<sub>eff</sub>)<sup>1/n</sup> − 1].</li>
+<li>Invest: pick higher r<sub>eff</sub>; borrow: pick lower.</li></ul></div>
+<div class="card t6"><h3 id="annuity-terms-types">Annuity — terms &amp; types</h3>
+Annuity = equal periodic payments at equal intervals. <b>Payment interval</b>, <b>term</b>, <b>periodic payment R</b>.
+<div class="tw"><table><tr><th>Type</th><th>Payment at</th><th>e.g.</th></tr>
+<tr><td>Ordinary (immediate)</td><td>end of period</td><td>loans, mortgages, EMI</td></tr>
+<tr><td>Due</td><td>beginning</td><td>rent, insurance premium</td></tr>
+<tr><td>Deferred</td><td>after m periods</td><td>pension, edu-loan</td></tr></table></div></div>
+<div class="card t7"><h3 id="fv-pv-of-annuity">FV &amp; PV of annuity</h3>
+<div class="fgrid">
+<span class="f">FV<sub>ord</sub> = R·<span class="fr"><span>(1+i)<sup>n</sup> − 1</span><span>i</span></span></span>
+<span class="f">FV<sub>due</sub> = FV<sub>ord</sub> × (1+i)</span>
+<span class="f">PV<sub>ord</sub> = R·<span class="fr"><span>1 − (1+i)<sup>−n</sup></span><span>i</span></span></span>
+<span class="f">PV<sub>due</sub> = PV<sub>ord</sub> × (1+i)</span></div>
+<ul><li>FV = accumulated amount (RD, SIP, sinking fund, corpus).</li>
+<li>PV = worth today (loan amount, cash price, "invest now").</li>
+<li>Sinking fund: R = FV·i / [(1+i)<sup>n</sup> − 1].</li>
+<li>EMI = L·i / [1 − (1+i)<sup>−n</sup>].</li>
+<li>Deferred PV = PV<sub>ord</sub> × (1+i)<sup>−m</sup>.</li>
+<li>Interest earned = FV − nR.</li></ul></div>
+<div class="memo"><h4>🧠 Formula picker</h4>
+<span class="big">FUTURE → +n · PRESENT → −n · DUE → × (1+i)</span><br>
+Payment at <b>beginning</b>/"in advance" = due.</div>
+<div class="trap"><h4>🪤 Traps</h4><ul>
+<li>Not converting rate &amp; periods for half-yearly/quarterly/monthly.</li>
+<li>n from logs is in periods → convert to years; round "least years" <b>up</b>.</li>
+<li>Asked CI but wrote A (or vice versa).</li>
+<li>Forgetting × (1 + i) for annuity due.</li>
+<li>Book misprints: Ex 3 answer is ₹13,500; Ex 14 is √1.1025; Ex 18 rate is 3%/quarter.</li></ul></div>
+<div class="card t5"><h3 id="book-results-to-remember">Book results to remember</h3>
+<ul><li>₹1000 yearly, 5 yrs, 5% → FV ₹5,525.63 (due ₹5,801.91).</li>
+<li>Triple in 16 yrs at SI → 12.5%; double in 8 yrs → 12.5%; in 10 yrs → 10%.</li>
+<li>8% half-yearly → 8.16%; 12% quarterly → 12.55%; 18% monthly → 19.56%.</li>
+<li>A-R: eff ≥ nominal (a); SI = CI in yr 1 (b); doubling time doubles CI — false (d); FV ↑ with n (a).</li></ul></div>
+</div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch12-cheat.html"><small>Previous</small><b>← Ch 12 · Regression Analysis</b></a><a class="pn-next" href="ch14-cheat.html"><small>Next</small><b>→ Ch 14 · Tax and Utility Bills</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>
