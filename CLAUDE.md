@@ -146,6 +146,16 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
   contents page `toc_detail.html` is regenerated with real page numbers) or `python build_pdfs.py chapters`.
 - Then `py -3.10 tools/build_site.py` for the Study Hub reading pages (section id `bst`, accent `a1`).
 
+## 6c. Economics XI PDF pack (2026-11-28)
+
+`CBSE-11/Economics/` — same build as Business Studies (§6b): `src/SPEC.md` (CBSE 030 2026-27 scope per chapter, marks:
+Units 1–2 = 15, Unit 3 = 25, Units 4/5/6/7 = 4/14/14/8, project 20), `render.py`, `build_pdfs.py`, `frag/`. Hub chapters
+1–8 = NCERT *Statistics for Economics* Ch 1–8; 9–13 = NCERT *Introductory Microeconomics* Ch 1–5 (NCERT prints it as a
+Class XII book, CBSE examines it in Class XI); each chapter's sub-line names the book chapter. Sources in
+`_inputs/ncert-kest1/` and `_inputs/ncert-leec2/`. Every numerical was computed in Python and every diagram drawn from
+computed coordinates (the helper scripts lived in a temporary scratchpad; edit the fragments directly from now on).
+Hub section id `eco11` (accent a3). Build: `cd CBSE-11/Economics/src && python build_pdfs.py all [--png]`.
+
 ## 11b. Hub navigation: class → subject (2026-11-28)
 
 Every section in `site/library.json` has `"class"` ("11" | "12") and `"subject"` (acc | bst | eco | maths). The library
@@ -302,7 +312,7 @@ Do not add CA or CMA material to this hub. `tools/html2pdf.py` (print any self-c
 
 ## 9. Git
 
-- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `bst-pdf:`, `site:`, `au:`, `am:`, `docs:`.
+- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `bst-pdf:`, `eco-pdf:`, `site:`, `au:`, `am:`, `docs:`.
 - Commit the built outputs (PDFs, HTML labs) together with their sources so the folder is always usable.
 - **Public repository: source material is never committed.** Books, question papers, class notes, ICAI/NCERT/publisher
   PDFs and anything else supplied for writing content go in `_inputs/` (git-ignored); the older `**/reference/` and

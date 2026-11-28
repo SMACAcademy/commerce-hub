@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-11-28 19:09",
+ "built": "2026-11-28 19:57",
  "sections": [
   {
    "id": "maths",
@@ -6983,13 +6983,1750 @@
    "accent": "a3",
    "class": "11",
    "subject": "eco",
-   "planned": "Statistics for Economics and Introductory Microeconomics — notes, cheat sheets and one-glance sheets for every chapter — are being written next.",
+   "planned": "",
    "moreTitle": "",
    "labs": [],
-   "guides": [],
-   "chapters": [],
+   "guides": [
+    {
+     "path": "CBSE-11/Economics/Economics_XI_Complete_Study_Guide.pdf",
+     "ext": "pdf",
+     "kb": 10123,
+     "title": "Complete Study Guide",
+     "pages": 136,
+     "kind": "detail"
+    },
+    {
+     "path": "CBSE-11/Economics/Economics_XI_Chapter_Cheat_Sheets.pdf",
+     "ext": "pdf",
+     "kb": 5303,
+     "title": "Chapter Cheat Sheets",
+     "pages": 20,
+     "kind": "cheat"
+    },
+    {
+     "path": "CBSE-11/Economics/Economics_XI_One_Glance_Revision.pdf",
+     "ext": "pdf",
+     "kb": 385,
+     "title": "One-Glance Revision",
+     "pages": 3,
+     "kind": "quick"
+    }
+   ],
+   "chapters": [
+    {
+     "id": "eco11-ch1",
+     "num": 1,
+     "title": "Introduction",
+     "unit": "Chapter 1 · Unit 1 Introduction",
+     "sub": "NCERT Statistics Ch 1 · what is economics · scarcity and choice · consumption, production, distribution · meaning of statistics (plural and singular) · scope, functions, importance · limitations",
+     "marks": "Units 1–2 · 15 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch01_cheat.pdf",
+       "ext": "pdf",
+       "kb": 590,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch01_detail.pdf",
+       "ext": "pdf",
+       "kb": 1366,
+       "pages": 7
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch01_quick.pdf",
+       "ext": "pdf",
+       "kb": 74,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch01-detail.html",
+      "cheat": "site/read/eco11/ch01-cheat.html",
+      "quick": "site/read/eco11/ch01-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1.1 Why economics? — \"the ordinary business of life\"",
+       "h": "site/read/eco11/ch01-detail.html#1-1-why-economics-the-ordinary-business-of-life",
+       "l": 1
+      },
+      {
+       "t": "1.2 Scarcity and choice — we cannot get something for nothing",
+       "h": "site/read/eco11/ch01-detail.html#1-2-scarcity-and-choice-we-cannot-get-something-",
+       "l": 1
+      },
+      {
+       "t": "1.3 Consumption, production and distribution",
+       "h": "site/read/eco11/ch01-detail.html#1-3-consumption-production-and-distribution",
+       "l": 1
+      },
+      {
+       "t": "1.4 Meaning of statistics",
+       "h": "site/read/eco11/ch01-detail.html#1-4-meaning-of-statistics",
+       "l": 1
+      },
+      {
+       "t": "Characteristics of statistics in the plural sense (from Secrist's definition)",
+       "h": "site/read/eco11/ch01-detail.html#characteristics-of-statistics-in-the-plural-sens",
+       "l": 2
+      },
+      {
+       "t": "Stages of a statistical study (singular sense)",
+       "h": "site/read/eco11/ch01-detail.html#stages-of-a-statistical-study-singular-sense",
+       "l": 2
+      },
+      {
+       "t": "Quantitative and qualitative data",
+       "h": "site/read/eco11/ch01-detail.html#quantitative-and-qualitative-data",
+       "l": 2
+      },
+      {
+       "t": "1.5 Scope of statistics in economics",
+       "h": "site/read/eco11/ch01-detail.html#1-5-scope-of-statistics-in-economics",
+       "l": 1
+      },
+      {
+       "t": "1.6 Functions of statistics — what statistics does",
+       "h": "site/read/eco11/ch01-detail.html#1-6-functions-of-statistics-what-statistics-does",
+       "l": 1
+      },
+      {
+       "t": "1.7 Importance of statistics",
+       "h": "site/read/eco11/ch01-detail.html#1-7-importance-of-statistics",
+       "l": 1
+      },
+      {
+       "t": "1.8 Limitations of statistics — \"no substitute for common sense\"",
+       "h": "site/read/eco11/ch01-detail.html#1-8-limitations-of-statistics-no-substitute-for-",
+       "l": 1
+      },
+      {
+       "t": "1.9 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch01-detail.html#1-9-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "1.10 Assertion–Reason",
+       "h": "site/read/eco11/ch01-detail.html#1-10-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "1.11 Case-based / competency-based questions",
+       "h": "site/read/eco11/ch01-detail.html#1-11-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "1.12 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch01-detail.html#1-12-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch2",
+     "num": 2,
+     "title": "Collection of Data",
+     "unit": "Chapter 2 · Unit 2 Collection, Organisation and Presentation of Data",
+     "sub": "NCERT Statistics Ch 2 · data and variables · primary and secondary sources · questionnaire · modes of survey · pilot survey · census and sample · random and non-random sampling · errors · Census of India and NSS (NSO)",
+     "marks": "Units 1–2 · 15 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch02_cheat.pdf",
+       "ext": "pdf",
+       "kb": 574,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch02_detail.pdf",
+       "ext": "pdf",
+       "kb": 999,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch02_quick.pdf",
+       "ext": "pdf",
+       "kb": 97,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch02-detail.html",
+      "cheat": "site/read/eco11/ch02-cheat.html",
+      "quick": "site/read/eco11/ch02-quick.html"
+     },
+     "topics": [
+      {
+       "t": "2.1 Data, variables and observations",
+       "h": "site/read/eco11/ch02-detail.html#2-1-data-variables-and-observations",
+       "l": 1
+      },
+      {
+       "t": "2.2 Sources of data — primary and secondary",
+       "h": "site/read/eco11/ch02-detail.html#2-2-sources-of-data-primary-and-secondary",
+       "l": 1
+      },
+      {
+       "t": "2.3 How do we collect data? — the survey and its instrument",
+       "h": "site/read/eco11/ch02-detail.html#2-3-how-do-we-collect-data-the-survey-and-its-in",
+       "l": 1
+      },
+      {
+       "t": "Rules for drafting a good questionnaire",
+       "h": "site/read/eco11/ch02-detail.html#rules-for-drafting-a-good-questionnaire",
+       "l": 2
+      },
+      {
+       "t": "Kinds of questions",
+       "h": "site/read/eco11/ch02-detail.html#kinds-of-questions",
+       "l": 2
+      },
+      {
+       "t": "2.4 Modes of data collection",
+       "h": "site/read/eco11/ch02-detail.html#2-4-modes-of-data-collection",
+       "l": 1
+      },
+      {
+       "t": "2.5 Pilot survey (pre-testing)",
+       "h": "site/read/eco11/ch02-detail.html#2-5-pilot-survey-pre-testing",
+       "l": 1
+      },
+      {
+       "t": "2.6 Census and sample surveys",
+       "h": "site/read/eco11/ch02-detail.html#2-6-census-and-sample-surveys",
+       "l": 1
+      },
+      {
+       "t": "2.7 Random and non-random sampling",
+       "h": "site/read/eco11/ch02-detail.html#2-7-random-and-non-random-sampling",
+       "l": 1
+      },
+      {
+       "t": "Random sampling",
+       "h": "site/read/eco11/ch02-detail.html#random-sampling",
+       "l": 2
+      },
+      {
+       "t": "Non-random sampling",
+       "h": "site/read/eco11/ch02-detail.html#non-random-sampling",
+       "l": 2
+      },
+      {
+       "t": "2.8 Sampling and non-sampling errors",
+       "h": "site/read/eco11/ch02-detail.html#2-8-sampling-and-non-sampling-errors",
+       "l": 1
+      },
+      {
+       "t": "2.9 Important secondary sources — Census of India",
+       "h": "site/read/eco11/ch02-detail.html#2-9-important-secondary-sources-census-of-india",
+       "l": 1
+      },
+      {
+       "t": "2.10 National Sample Survey — now part of the National Statistics Office (NSO)",
+       "h": "site/read/eco11/ch02-detail.html#2-10-national-sample-survey-now-part-of-the-nati",
+       "l": 1
+      },
+      {
+       "t": "2.11 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch02-detail.html#2-11-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "2.12 Assertion–Reason",
+       "h": "site/read/eco11/ch02-detail.html#2-12-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "2.13 Case-based and numerical practice",
+       "h": "site/read/eco11/ch02-detail.html#2-13-case-based-and-numerical-practice",
+       "l": 1
+      },
+      {
+       "t": "2.14 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch02-detail.html#2-14-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch3",
+     "num": 3,
+     "title": "Organisation of Data",
+     "unit": "Chapter 3 · Unit 2 Collection, Organisation and Presentation of Data",
+     "sub": "NCERT Statistics Ch 3 · raw data · classification · continuous & discrete variables · frequency distribution · class limits, class mark · exclusive & inclusive methods · tally marks · cumulative frequency · unequal & open-end classes · loss of information · frequency array",
+     "marks": "Units 1–2 · 15 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch03_cheat.pdf",
+       "ext": "pdf",
+       "kb": 882,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch03_detail.pdf",
+       "ext": "pdf",
+       "kb": 1121,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch03_quick.pdf",
+       "ext": "pdf",
+       "kb": 84,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch03-detail.html",
+      "cheat": "site/read/eco11/ch03-cheat.html",
+      "quick": "site/read/eco11/ch03-quick.html"
+     },
+     "topics": [
+      {
+       "t": "3.1 Why organise data?",
+       "h": "site/read/eco11/ch03-detail.html#3-1-why-organise-data",
+       "l": 1
+      },
+      {
+       "t": "3.2 Raw data — a worked set used in this chapter",
+       "h": "site/read/eco11/ch03-detail.html#3-2-raw-data-a-worked-set-used-in-this-chapter",
+       "l": 1
+      },
+      {
+       "t": "3.3 Kinds of classification",
+       "h": "site/read/eco11/ch03-detail.html#3-3-kinds-of-classification",
+       "l": 1
+      },
+      {
+       "t": "3.4 Variables: continuous and discrete",
+       "h": "site/read/eco11/ch03-detail.html#3-4-variables-continuous-and-discrete",
+       "l": 1
+      },
+      {
+       "t": "3.5 Frequency distribution — the vocabulary",
+       "h": "site/read/eco11/ch03-detail.html#3-5-frequency-distribution-the-vocabulary",
+       "l": 1
+      },
+      {
+       "t": "3.6 Preparing a frequency distribution — step by step",
+       "h": "site/read/eco11/ch03-detail.html#3-6-preparing-a-frequency-distribution-step-by-s",
+       "l": 1
+      },
+      {
+       "t": "3.7 Exclusive and inclusive methods",
+       "h": "site/read/eco11/ch03-detail.html#3-7-exclusive-and-inclusive-methods",
+       "l": 1
+      },
+      {
+       "t": "3.8 Adjustment: converting inclusive classes into exclusive classes",
+       "h": "site/read/eco11/ch03-detail.html#3-8-adjustment-converting-inclusive-classes-into",
+       "l": 1
+      },
+      {
+       "t": "3.9 Cumulative frequency distribution",
+       "h": "site/read/eco11/ch03-detail.html#3-9-cumulative-frequency-distribution",
+       "l": 1
+      },
+      {
+       "t": "3.10 Equal and unequal class intervals",
+       "h": "site/read/eco11/ch03-detail.html#3-10-equal-and-unequal-class-intervals",
+       "l": 1
+      },
+      {
+       "t": "3.11 Open-end classes",
+       "h": "site/read/eco11/ch03-detail.html#3-11-open-end-classes",
+       "l": 1
+      },
+      {
+       "t": "3.12 Loss of information",
+       "h": "site/read/eco11/ch03-detail.html#3-12-loss-of-information",
+       "l": 1
+      },
+      {
+       "t": "3.13 Discrete frequency distribution (frequency array)",
+       "h": "site/read/eco11/ch03-detail.html#3-13-discrete-frequency-distribution-frequency-a",
+       "l": 1
+      },
+      {
+       "t": "3.14 Bivariate frequency distribution Read once — not named in the 2026-27 syllabus",
+       "h": "site/read/eco11/ch03-detail.html#3-14-bivariate-frequency-distribution-read-once-",
+       "l": 1
+      },
+      {
+       "t": "3.15 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch03-detail.html#3-15-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "3.16 Assertion–Reason",
+       "h": "site/read/eco11/ch03-detail.html#3-16-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "3.17 Case-based / data-based questions",
+       "h": "site/read/eco11/ch03-detail.html#3-17-case-based-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "3.18 Numerical practice (with answers)",
+       "h": "site/read/eco11/ch03-detail.html#3-18-numerical-practice-with-answers",
+       "l": 1
+      },
+      {
+       "t": "3.19 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch03-detail.html#3-19-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch4",
+     "num": 4,
+     "title": "Presentation of Data",
+     "unit": "Chapter 4 · Unit 2 Collection, Organisation and Presentation of Data",
+     "sub": "NCERT Statistics Ch 4 · textual and tabular presentation · parts of a table · bar diagrams (simple, multiple, component) · pie diagram · histogram (equal & unequal widths) · frequency polygon and curve · ogives and median · arithmetic line graph",
+     "marks": "Units 1–2 · 15 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch04_cheat.pdf",
+       "ext": "pdf",
+       "kb": 647,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch04_detail.pdf",
+       "ext": "pdf",
+       "kb": 1683,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch04_quick.pdf",
+       "ext": "pdf",
+       "kb": 85,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch04-detail.html",
+      "cheat": "site/read/eco11/ch04-cheat.html",
+      "quick": "site/read/eco11/ch04-quick.html"
+     },
+     "topics": [
+      {
+       "t": "4.1 Three ways of presenting data",
+       "h": "site/read/eco11/ch04-detail.html#4-1-three-ways-of-presenting-data",
+       "l": 1
+      },
+      {
+       "t": "4.2 Tabular presentation",
+       "h": "site/read/eco11/ch04-detail.html#4-2-tabular-presentation",
+       "l": 1
+      },
+      {
+       "t": "4.3 Parts of a table",
+       "h": "site/read/eco11/ch04-detail.html#4-3-parts-of-a-table",
+       "l": 1
+      },
+      {
+       "t": "4.4 Diagrammatic presentation — kinds and rules",
+       "h": "site/read/eco11/ch04-detail.html#4-4-diagrammatic-presentation-kinds-and-rules",
+       "l": 1
+      },
+      {
+       "t": "4.5 Bar diagrams",
+       "h": "site/read/eco11/ch04-detail.html#4-5-bar-diagrams",
+       "l": 1
+      },
+      {
+       "t": "4.6 Pie diagram",
+       "h": "site/read/eco11/ch04-detail.html#4-6-pie-diagram",
+       "l": 1
+      },
+      {
+       "t": "4.7 Frequency diagrams: histogram",
+       "h": "site/read/eco11/ch04-detail.html#4-7-frequency-diagrams-histogram",
+       "l": 1
+      },
+      {
+       "t": "Histogram with unequal class widths",
+       "h": "site/read/eco11/ch04-detail.html#histogram-with-unequal-class-widths",
+       "l": 2
+      },
+      {
+       "t": "4.8 Frequency polygon and frequency curve",
+       "h": "site/read/eco11/ch04-detail.html#4-8-frequency-polygon-and-frequency-curve",
+       "l": 1
+      },
+      {
+       "t": "4.9 Ogives (cumulative frequency curves)",
+       "h": "site/read/eco11/ch04-detail.html#4-9-ogives-cumulative-frequency-curves",
+       "l": 1
+      },
+      {
+       "t": "4.10 Arithmetic line graph (time-series graph)",
+       "h": "site/read/eco11/ch04-detail.html#4-10-arithmetic-line-graph-time-series-graph",
+       "l": 1
+      },
+      {
+       "t": "4.11 Which diagram for which data?",
+       "h": "site/read/eco11/ch04-detail.html#4-11-which-diagram-for-which-data",
+       "l": 1
+      },
+      {
+       "t": "4.12 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch04-detail.html#4-12-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "4.13 Assertion–Reason",
+       "h": "site/read/eco11/ch04-detail.html#4-13-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "4.14 Case-based / data-based questions",
+       "h": "site/read/eco11/ch04-detail.html#4-14-case-based-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "4.15 Numerical practice (with answers)",
+       "h": "site/read/eco11/ch04-detail.html#4-15-numerical-practice-with-answers",
+       "l": 1
+      },
+      {
+       "t": "4.16 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch04-detail.html#4-16-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch5",
+     "num": 5,
+     "title": "Measures of Central Tendency",
+     "unit": "Chapter 5 · Unit 3 Statistical Tools and Interpretation",
+     "sub": "NCERT Statistics Ch 5 · arithmetic mean (direct, assumed-mean, step-deviation; weighted; properties; missing frequency) · median (individual, discrete, continuous, ogives) · mode (inspection, formula, histogram) · quartiles (read once) · relative position · which average to use",
+     "marks": "Unit 3 · 25 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch05_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1238,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch05_detail.pdf",
+       "ext": "pdf",
+       "kb": 1743,
+       "pages": 13
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch05_quick.pdf",
+       "ext": "pdf",
+       "kb": 95,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch05-detail.html",
+      "cheat": "site/read/eco11/ch05-cheat.html",
+      "quick": "site/read/eco11/ch05-quick.html"
+     },
+     "topics": [
+      {
+       "t": "5.1 What is a measure of central tendency?",
+       "h": "site/read/eco11/ch05-detail.html#5-1-what-is-a-measure-of-central-tendency",
+       "l": 1
+      },
+      {
+       "t": "5.2 Arithmetic mean",
+       "h": "site/read/eco11/ch05-detail.html#5-2-arithmetic-mean",
+       "l": 1
+      },
+      {
+       "t": "(a) Individual series — all three methods",
+       "h": "site/read/eco11/ch05-detail.html#a-individual-series-all-three-methods",
+       "l": 2
+      },
+      {
+       "t": "(b) Discrete series — all three methods",
+       "h": "site/read/eco11/ch05-detail.html#b-discrete-series-all-three-methods",
+       "l": 2
+      },
+      {
+       "t": "(c) Continuous series — all three methods (this data set is used again for the median and the mode)",
+       "h": "site/read/eco11/ch05-detail.html#c-continuous-series-all-three-methods-this-data-",
+       "l": 2
+      },
+      {
+       "t": "(d) Properties of the arithmetic mean",
+       "h": "site/read/eco11/ch05-detail.html#d-properties-of-the-arithmetic-mean",
+       "l": 2
+      },
+      {
+       "t": "(e) Finding a missing frequency when the mean is known (standard CBSE type)",
+       "h": "site/read/eco11/ch05-detail.html#e-finding-a-missing-frequency-when-the-mean-is-k",
+       "l": 2
+      },
+      {
+       "t": "(f) Weighted arithmetic mean",
+       "h": "site/read/eco11/ch05-detail.html#f-weighted-arithmetic-mean",
+       "l": 2
+      },
+      {
+       "t": "5.3 Median",
+       "h": "site/read/eco11/ch05-detail.html#5-3-median",
+       "l": 1
+      },
+      {
+       "t": "(g) Median from ogives (graphical method)",
+       "h": "site/read/eco11/ch05-detail.html#g-median-from-ogives-graphical-method",
+       "l": 2
+      },
+      {
+       "t": "(h) Quartiles and percentiles Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco11/ch05-detail.html#h-quartiles-and-percentiles-not-in-2026-27-sylla",
+       "l": 2
+      },
+      {
+       "t": "5.4 Mode",
+       "h": "site/read/eco11/ch05-detail.html#5-4-mode",
+       "l": 1
+      },
+      {
+       "t": "5.5 Relative position of mean, median and mode",
+       "h": "site/read/eco11/ch05-detail.html#5-5-relative-position-of-mean-median-and-mode",
+       "l": 1
+      },
+      {
+       "t": "5.6 Comparing the three averages and choosing one",
+       "h": "site/read/eco11/ch05-detail.html#5-6-comparing-the-three-averages-and-choosing-on",
+       "l": 1
+      },
+      {
+       "t": "5.7 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch05-detail.html#5-7-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "5.8 Assertion–Reason",
+       "h": "site/read/eco11/ch05-detail.html#5-8-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "5.9 Case-based and data-based questions",
+       "h": "site/read/eco11/ch05-detail.html#5-9-case-based-and-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "5.10 Numerical practice (answers computed and checked)",
+       "h": "site/read/eco11/ch05-detail.html#5-10-numerical-practice-answers-computed-and-che",
+       "l": 1
+      },
+      {
+       "t": "5.11 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch05-detail.html#5-11-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch6",
+     "num": 6,
+     "title": "Correlation",
+     "unit": "Chapter 6 · Unit 3 Statistical Tools and Interpretation",
+     "sub": "NCERT Statistics Ch 6 · meaning, types and degrees · scatter diagram · Karl Pearson's r (actual-mean, direct, assumed-mean / step-deviation) · properties of r · Spearman's rank correlation (non-repeated and repeated ranks) · interpretation · correlation ≠ causation",
+     "marks": "Unit 3 · 25 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch06_cheat.pdf",
+       "ext": "pdf",
+       "kb": 793,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch06_detail.pdf",
+       "ext": "pdf",
+       "kb": 1261,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch06_quick.pdf",
+       "ext": "pdf",
+       "kb": 100,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch06-detail.html",
+      "cheat": "site/read/eco11/ch06-cheat.html",
+      "quick": "site/read/eco11/ch06-quick.html"
+     },
+     "topics": [
+      {
+       "t": "6.1 What correlation studies",
+       "h": "site/read/eco11/ch06-detail.html#6-1-what-correlation-studies",
+       "l": 1
+      },
+      {
+       "t": "6.2 Types and degrees of correlation",
+       "h": "site/read/eco11/ch06-detail.html#6-2-types-and-degrees-of-correlation",
+       "l": 1
+      },
+      {
+       "t": "Degree (intensity) — read from the size of r, ignoring the sign",
+       "h": "site/read/eco11/ch06-detail.html#degree-intensity-read-from-the-size-of-r-ignorin",
+       "l": 2
+      },
+      {
+       "t": "6.3 Scatter diagram",
+       "h": "site/read/eco11/ch06-detail.html#6-3-scatter-diagram",
+       "l": 1
+      },
+      {
+       "t": "6.4 Karl Pearson's coefficient of correlation (r)",
+       "h": "site/read/eco11/ch06-detail.html#6-4-karl-pearson-s-coefficient-of-correlation-r",
+       "l": 1
+      },
+      {
+       "t": "6.5 Properties of r",
+       "h": "site/read/eco11/ch06-detail.html#6-5-properties-of-r",
+       "l": 1
+      },
+      {
+       "t": "6.6 Spearman's rank correlation",
+       "h": "site/read/eco11/ch06-detail.html#6-6-spearman-s-rank-correlation",
+       "l": 1
+      },
+      {
+       "t": "6.7 Pearson or Spearman — which one?",
+       "h": "site/read/eco11/ch06-detail.html#6-7-pearson-or-spearman-which-one",
+       "l": 1
+      },
+      {
+       "t": "6.8 Interpreting r — and why correlation is not causation",
+       "h": "site/read/eco11/ch06-detail.html#6-8-interpreting-r-and-why-correlation-is-not-ca",
+       "l": 1
+      },
+      {
+       "t": "6.9 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch06-detail.html#6-9-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "6.10 Assertion–Reason",
+       "h": "site/read/eco11/ch06-detail.html#6-10-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "6.11 Case-based / competency-based questions",
+       "h": "site/read/eco11/ch06-detail.html#6-11-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "6.12 Numerical practice (answers computed)",
+       "h": "site/read/eco11/ch06-detail.html#6-12-numerical-practice-answers-computed",
+       "l": 1
+      },
+      {
+       "t": "6.13 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch06-detail.html#6-13-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch7",
+     "num": 7,
+     "title": "Index Numbers",
+     "unit": "Chapter 7 · Unit 3 Statistical Tools and Interpretation",
+     "sub": "NCERT Statistics Ch 7 · meaning · construction issues · simple aggregative method · average of price relatives · CPI, WPI, IIP, Sensex · uses · inflation, purchasing power and real wage",
+     "marks": "Unit 3 · 25 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch07_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1128,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch07_detail.pdf",
+       "ext": "pdf",
+       "kb": 1136,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch07_quick.pdf",
+       "ext": "pdf",
+       "kb": 96,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch07-detail.html",
+      "cheat": "site/read/eco11/ch07-cheat.html",
+      "quick": "site/read/eco11/ch07-quick.html"
+     },
+     "topics": [
+      {
+       "t": "7.1 Why we need index numbers",
+       "h": "site/read/eco11/ch07-detail.html#7-1-why-we-need-index-numbers",
+       "l": 1
+      },
+      {
+       "t": "7.2 Meaning of an index number",
+       "h": "site/read/eco11/ch07-detail.html#7-2-meaning-of-an-index-number",
+       "l": 1
+      },
+      {
+       "t": "7.3 Constructing an index number — issues to keep in mind",
+       "h": "site/read/eco11/ch07-detail.html#7-3-constructing-an-index-number-issues-to-keep-",
+       "l": 1
+      },
+      {
+       "t": "7.4 Simple aggregative method In the 2026-27 syllabus",
+       "h": "site/read/eco11/ch07-detail.html#7-4-simple-aggregative-method-in-the-2026-27-syl",
+       "l": 1
+      },
+      {
+       "t": "7.5 Simple average of price relatives",
+       "h": "site/read/eco11/ch07-detail.html#7-5-simple-average-of-price-relatives",
+       "l": 1
+      },
+      {
+       "t": "7.6 Weighted index numbers Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco11/ch07-detail.html#7-6-weighted-index-numbers-not-in-2026-27-syllab",
+       "l": 1
+      },
+      {
+       "t": "7.7 Important index numbers in India",
+       "h": "site/read/eco11/ch07-detail.html#7-7-important-index-numbers-in-india",
+       "l": 1
+      },
+      {
+       "t": "(a) Consumer Price Index (CPI) — the cost of living index",
+       "h": "site/read/eco11/ch07-detail.html#a-consumer-price-index-cpi-the-cost-of-living-in",
+       "l": 2
+      },
+      {
+       "t": "(b) Wholesale Price Index (WPI)",
+       "h": "site/read/eco11/ch07-detail.html#b-wholesale-price-index-wpi",
+       "l": 2
+      },
+      {
+       "t": "(c) Index of Industrial Production (IIP)",
+       "h": "site/read/eco11/ch07-detail.html#c-index-of-industrial-production-iip",
+       "l": 2
+      },
+      {
+       "t": "(d) Sensex and other indices",
+       "h": "site/read/eco11/ch07-detail.html#d-sensex-and-other-indices",
+       "l": 2
+      },
+      {
+       "t": "7.8 Uses of index numbers",
+       "h": "site/read/eco11/ch07-detail.html#7-8-uses-of-index-numbers",
+       "l": 1
+      },
+      {
+       "t": "7.9 Inflation and index numbers",
+       "h": "site/read/eco11/ch07-detail.html#7-9-inflation-and-index-numbers",
+       "l": 1
+      },
+      {
+       "t": "7.10 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch07-detail.html#7-10-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "7.11 Assertion–Reason",
+       "h": "site/read/eco11/ch07-detail.html#7-11-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "7.12 Case-based / competency-based questions",
+       "h": "site/read/eco11/ch07-detail.html#7-12-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "7.13 Numerical practice (answers computed)",
+       "h": "site/read/eco11/ch07-detail.html#7-13-numerical-practice-answers-computed",
+       "l": 1
+      },
+      {
+       "t": "7.14 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch07-detail.html#7-14-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch8",
+     "num": 8,
+     "title": "Use of Statistical Tools",
+     "unit": "Chapter 8 · Project support",
+     "sub": "NCERT Statistics Ch 8 · steps of a statistical project · a complete worked mini-project (fuel spending of 30 households) · choosing the right tool · suggested topics",
+     "marks": "Part C · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch08_cheat.pdf",
+       "ext": "pdf",
+       "kb": 582,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch08_detail.pdf",
+       "ext": "pdf",
+       "kb": 1074,
+       "pages": 7
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch08_quick.pdf",
+       "ext": "pdf",
+       "kb": 80,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch08-detail.html",
+      "cheat": "site/read/eco11/ch08-cheat.html",
+      "quick": "site/read/eco11/ch08-quick.html"
+     },
+     "topics": [
+      {
+       "t": "8.1 Why a statistical project?",
+       "h": "site/read/eco11/ch08-detail.html#8-1-why-a-statistical-project",
+       "l": 1
+      },
+      {
+       "t": "8.2 The steps of a statistical project",
+       "h": "site/read/eco11/ch08-detail.html#8-2-the-steps-of-a-statistical-project",
+       "l": 1
+      },
+      {
+       "t": "8.3 A complete worked mini-project: fuel spending of households",
+       "h": "site/read/eco11/ch08-detail.html#8-3-a-complete-worked-mini-project-fuel-spending",
+       "l": 1
+      },
+      {
+       "t": "Step 1 — Problem and objectives",
+       "h": "site/read/eco11/ch08-detail.html#step-1-problem-and-objectives",
+       "l": 2
+      },
+      {
+       "t": "Step 2 — Target group and sample",
+       "h": "site/read/eco11/ch08-detail.html#step-2-target-group-and-sample",
+       "l": 2
+      },
+      {
+       "t": "Step 3 — Questionnaire and pilot survey",
+       "h": "site/read/eco11/ch08-detail.html#step-3-questionnaire-and-pilot-survey",
+       "l": 2
+      },
+      {
+       "t": "Step 4a — Raw data (and the working for correlation)",
+       "h": "site/read/eco11/ch08-detail.html#step-4a-raw-data-and-the-working-for-correlation",
+       "l": 2
+      },
+      {
+       "t": "Step 4b — Organisation: a frequency distribution (Ch 3)",
+       "h": "site/read/eco11/ch08-detail.html#step-4b-organisation-a-frequency-distribution-ch",
+       "l": 2
+      },
+      {
+       "t": "Step 4c — Presentation: diagrams (Ch 4)",
+       "h": "site/read/eco11/ch08-detail.html#step-4c-presentation-diagrams-ch-4",
+       "l": 2
+      },
+      {
+       "t": "Step 5a — Analysis: mean, median and mode of the grouped data (Ch 5)",
+       "h": "site/read/eco11/ch08-detail.html#step-5a-analysis-mean-median-and-mode-of-the-gro",
+       "l": 2
+      },
+      {
+       "t": "Step 5b — Analysis: correlation between income and fuel spending (Ch 6)",
+       "h": "site/read/eco11/ch08-detail.html#step-5b-analysis-correlation-between-income-and-",
+       "l": 2
+      },
+      {
+       "t": "Step 5c — Extension: a fuel price index (Ch 7)",
+       "h": "site/read/eco11/ch08-detail.html#step-5c-extension-a-fuel-price-index-ch-7",
+       "l": 2
+      },
+      {
+       "t": "Step 6 — Conclusions and suggestions",
+       "h": "site/read/eco11/ch08-detail.html#step-6-conclusions-and-suggestions",
+       "l": 2
+      },
+      {
+       "t": "Step 7 — Bibliography (format)",
+       "h": "site/read/eco11/ch08-detail.html#step-7-bibliography-format",
+       "l": 2
+      },
+      {
+       "t": "8.4 Suggested project topics and how they use the tools",
+       "h": "site/read/eco11/ch08-detail.html#8-4-suggested-project-topics-and-how-they-use-th",
+       "l": 1
+      },
+      {
+       "t": "8.5 The NCERT sample project (toothpaste survey) — what to note",
+       "h": "site/read/eco11/ch08-detail.html#8-5-the-ncert-sample-project-toothpaste-survey-w",
+       "l": 1
+      },
+      {
+       "t": "8.6 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch08-detail.html#8-6-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "8.7 Assertion–Reason",
+       "h": "site/read/eco11/ch08-detail.html#8-7-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "8.8 Case-based / data-based questions",
+       "h": "site/read/eco11/ch08-detail.html#8-8-case-based-data-based-questions",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch9",
+     "num": 9,
+     "title": "Introduction to Microeconomics",
+     "unit": "Chapter 9 · Unit 4 Introduction",
+     "sub": "NCERT Microeconomics Ch 1 · scarcity and choice · what an economy is · central problems · PPC, opportunity cost, MRT · micro vs macro · positive vs normative · planned vs market economy",
+     "marks": "Unit 4 · 4 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch09_cheat.pdf",
+       "ext": "pdf",
+       "kb": 846,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch09_detail.pdf",
+       "ext": "pdf",
+       "kb": 864,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch09_quick.pdf",
+       "ext": "pdf",
+       "kb": 77,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch09-detail.html",
+      "cheat": "site/read/eco11/ch09-cheat.html",
+      "quick": "site/read/eco11/ch09-quick.html"
+     },
+     "topics": [
+      {
+       "t": "9.1 Scarcity, choice and the economic problem",
+       "h": "site/read/eco11/ch09-detail.html#9-1-scarcity-choice-and-the-economic-problem",
+       "l": 1
+      },
+      {
+       "t": "9.2 What is an economy?",
+       "h": "site/read/eco11/ch09-detail.html#9-2-what-is-an-economy",
+       "l": 1
+      },
+      {
+       "t": "9.3 Central problems of an economy",
+       "h": "site/read/eco11/ch09-detail.html#9-3-central-problems-of-an-economy",
+       "l": 1
+      },
+      {
+       "t": "9.4 Production possibility frontier (PPF / PPC)",
+       "h": "site/read/eco11/ch09-detail.html#9-4-production-possibility-frontier-ppf-ppc",
+       "l": 1
+      },
+      {
+       "t": "Worked schedule: wheat and cloth",
+       "h": "site/read/eco11/ch09-detail.html#worked-schedule-wheat-and-cloth",
+       "l": 2
+      },
+      {
+       "t": "Opportunity cost and marginal rate of transformation",
+       "h": "site/read/eco11/ch09-detail.html#opportunity-cost-and-marginal-rate-of-transforma",
+       "l": 2
+      },
+      {
+       "t": "Why is the PPC concave to the origin? (3 marks)",
+       "h": "site/read/eco11/ch09-detail.html#why-is-the-ppc-concave-to-the-origin-3-marks",
+       "l": 2
+      },
+      {
+       "t": "Points inside, on and outside the PPC",
+       "h": "site/read/eco11/ch09-detail.html#points-inside-on-and-outside-the-ppc",
+       "l": 2
+      },
+      {
+       "t": "Movement along the PPC vs shift of the PPC",
+       "h": "site/read/eco11/ch09-detail.html#movement-along-the-ppc-vs-shift-of-the-ppc",
+       "l": 2
+      },
+      {
+       "t": "9.5 Organisation of economic activities: planned, market and mixed economies",
+       "h": "site/read/eco11/ch09-detail.html#9-5-organisation-of-economic-activities-planned-",
+       "l": 1
+      },
+      {
+       "t": "9.6 Positive and normative economics",
+       "h": "site/read/eco11/ch09-detail.html#9-6-positive-and-normative-economics",
+       "l": 1
+      },
+      {
+       "t": "Sorting practice — positive (P) or normative (N)?",
+       "h": "site/read/eco11/ch09-detail.html#sorting-practice-positive-p-or-normative-n",
+       "l": 2
+      },
+      {
+       "t": "9.7 Microeconomics and macroeconomics",
+       "h": "site/read/eco11/ch09-detail.html#9-7-microeconomics-and-macroeconomics",
+       "l": 1
+      },
+      {
+       "t": "9.8 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch09-detail.html#9-8-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "9.9 Assertion–Reason",
+       "h": "site/read/eco11/ch09-detail.html#9-9-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "9.10 Case-based / competency-based questions",
+       "h": "site/read/eco11/ch09-detail.html#9-10-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "9.11 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch09-detail.html#9-11-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch10",
+     "num": 10,
+     "title": "Theory of Consumer Behaviour",
+     "unit": "Chapter 10 · Unit 5 Consumer's Equilibrium and Demand",
+     "sub": "NCERT Microeconomics Ch 2 · utility, TU & MU · consumer's equilibrium (MU and indifference-curve analysis) · budget line · demand & market demand · price elasticity of demand",
+     "marks": "Unit 5 · 14 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch10_cheat.pdf",
+       "ext": "pdf",
+       "kb": 974,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch10_detail.pdf",
+       "ext": "pdf",
+       "kb": 1864,
+       "pages": 16
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch10_quick.pdf",
+       "ext": "pdf",
+       "kb": 104,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch10-detail.html",
+      "cheat": "site/read/eco11/ch10-cheat.html",
+      "quick": "site/read/eco11/ch10-quick.html"
+     },
+     "topics": [
+      {
+       "t": "10.1 The consumer's problem and some words to know",
+       "h": "site/read/eco11/ch10-detail.html#10-1-the-consumer-s-problem-and-some-words-to-kn",
+       "l": 1
+      },
+      {
+       "t": "10.2 Utility, total utility and marginal utility",
+       "h": "site/read/eco11/ch10-detail.html#10-2-utility-total-utility-and-marginal-utility",
+       "l": 1
+      },
+      {
+       "t": "Law of diminishing marginal utility (DMU)",
+       "h": "site/read/eco11/ch10-detail.html#law-of-diminishing-marginal-utility-dmu",
+       "l": 2
+      },
+      {
+       "t": "10.3 Consumer's equilibrium — marginal utility analysis",
+       "h": "site/read/eco11/ch10-detail.html#10-3-consumer-s-equilibrium-marginal-utility-ana",
+       "l": 1
+      },
+      {
+       "t": "(a) One commodity: MUx = Px",
+       "h": "site/read/eco11/ch10-detail.html#a-one-commodity-mux-px",
+       "l": 2
+      },
+      {
+       "t": "(b) Two commodities: MUx/Px = MUy/Py = MUm",
+       "h": "site/read/eco11/ch10-detail.html#b-two-commodities-mux-px-muy-py-mum",
+       "l": 2
+      },
+      {
+       "t": "10.4 Ordinal approach (1): the consumer's budget",
+       "h": "site/read/eco11/ch10-detail.html#10-4-ordinal-approach-1-the-consumer-s-budget",
+       "l": 1
+      },
+      {
+       "t": "Changes in the budget line",
+       "h": "site/read/eco11/ch10-detail.html#changes-in-the-budget-line",
+       "l": 2
+      },
+      {
+       "t": "10.5 Ordinal approach (2): preferences and indifference curves",
+       "h": "site/read/eco11/ch10-detail.html#10-5-ordinal-approach-2-preferences-and-indiffer",
+       "l": 1
+      },
+      {
+       "t": "Properties of indifference curves",
+       "h": "site/read/eco11/ch10-detail.html#properties-of-indifference-curves",
+       "l": 2
+      },
+      {
+       "t": "10.6 Consumer's equilibrium — indifference-curve analysis",
+       "h": "site/read/eco11/ch10-detail.html#10-6-consumer-s-equilibrium-indifference-curve-a",
+       "l": 1
+      },
+      {
+       "t": "From equilibrium to the demand curve",
+       "h": "site/read/eco11/ch10-detail.html#from-equilibrium-to-the-demand-curve",
+       "l": 2
+      },
+      {
+       "t": "10.7 Demand, demand function and the law of demand",
+       "h": "site/read/eco11/ch10-detail.html#10-7-demand-demand-function-and-the-law-of-deman",
+       "l": 1
+      },
+      {
+       "t": "Determinants of demand (individual)",
+       "h": "site/read/eco11/ch10-detail.html#determinants-of-demand-individual",
+       "l": 2
+      },
+      {
+       "t": "10.8 Market demand",
+       "h": "site/read/eco11/ch10-detail.html#10-8-market-demand",
+       "l": 1
+      },
+      {
+       "t": "10.9 Normal and inferior goods; substitutes and complements",
+       "h": "site/read/eco11/ch10-detail.html#10-9-normal-and-inferior-goods-substitutes-and-c",
+       "l": 1
+      },
+      {
+       "t": "10.10 Movement along vs shift of the demand curve",
+       "h": "site/read/eco11/ch10-detail.html#10-10-movement-along-vs-shift-of-the-demand-curv",
+       "l": 1
+      },
+      {
+       "t": "10.11 Price elasticity of demand",
+       "h": "site/read/eco11/ch10-detail.html#10-11-price-elasticity-of-demand",
+       "l": 1
+      },
+      {
+       "t": "(a) Percentage (proportionate) method",
+       "h": "site/read/eco11/ch10-detail.html#a-percentage-proportionate-method",
+       "l": 2
+      },
+      {
+       "t": "(b) Degrees of price elasticity",
+       "h": "site/read/eco11/ch10-detail.html#b-degrees-of-price-elasticity",
+       "l": 2
+      },
+      {
+       "t": "(c) Total-expenditure (outlay) method",
+       "h": "site/read/eco11/ch10-detail.html#c-total-expenditure-outlay-method",
+       "l": 2
+      },
+      {
+       "t": "(d) Factors affecting price elasticity of demand",
+       "h": "site/read/eco11/ch10-detail.html#d-factors-affecting-price-elasticity-of-demand",
+       "l": 2
+      },
+      {
+       "t": "(e) Geometric (point) method Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco11/ch10-detail.html#e-geometric-point-method-not-in-2026-27-syllabus",
+       "l": 2
+      },
+      {
+       "t": "10.12 Book notes (NCERT reprint 2026-27)",
+       "h": "site/read/eco11/ch10-detail.html#10-12-book-notes-ncert-reprint-2026-27",
+       "l": 1
+      },
+      {
+       "t": "10.13 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch10-detail.html#10-13-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "10.14 Assertion–Reason",
+       "h": "site/read/eco11/ch10-detail.html#10-14-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "10.15 Case-based and numerical practice",
+       "h": "site/read/eco11/ch10-detail.html#10-15-case-based-and-numerical-practice",
+       "l": 1
+      },
+      {
+       "t": "10.16 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch10-detail.html#10-16-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch11",
+     "num": 11,
+     "title": "Production and Costs",
+     "unit": "Chapter 11 · Unit 6 Producer Behaviour and Supply",
+     "sub": "NCERT Microeconomics Ch 3 · production function · short run and long run · TP, AP, MP · returns to a factor (law of variable proportions) · short-run costs and their relationships · returns to scale and long-run costs (read once)",
+     "marks": "Unit 6 · 14 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch11_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1351,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch11_detail.pdf",
+       "ext": "pdf",
+       "kb": 1347,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch11_quick.pdf",
+       "ext": "pdf",
+       "kb": 86,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch11-detail.html",
+      "cheat": "site/read/eco11/ch11-cheat.html",
+      "quick": "site/read/eco11/ch11-quick.html"
+     },
+     "topics": [
+      {
+       "t": "11.1 Production and the production function",
+       "h": "site/read/eco11/ch11-detail.html#11-1-production-and-the-production-function",
+       "l": 1
+      },
+      {
+       "t": "11.2 Short run and long run",
+       "h": "site/read/eco11/ch11-detail.html#11-2-short-run-and-long-run",
+       "l": 1
+      },
+      {
+       "t": "11.3 Total, average and marginal product",
+       "h": "site/read/eco11/ch11-detail.html#11-3-total-average-and-marginal-product",
+       "l": 1
+      },
+      {
+       "t": "11.4 Relationships among TP, MP and AP",
+       "h": "site/read/eco11/ch11-detail.html#11-4-relationships-among-tp-mp-and-ap",
+       "l": 1
+      },
+      {
+       "t": "11.5 Returns to a factor — the law of variable proportions",
+       "h": "site/read/eco11/ch11-detail.html#11-5-returns-to-a-factor-the-law-of-variable-pro",
+       "l": 1
+      },
+      {
+       "t": "11.6 Finding missing values in a TP–AP–MP table",
+       "h": "site/read/eco11/ch11-detail.html#11-6-finding-missing-values-in-a-tp-ap-mp-table",
+       "l": 1
+      },
+      {
+       "t": "11.7 Returns to scale Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco11/ch11-detail.html#11-7-returns-to-scale-not-in-2026-27-syllabus-re",
+       "l": 1
+      },
+      {
+       "t": "11.8 Costs — meaning and short-run cost concepts",
+       "h": "site/read/eco11/ch11-detail.html#11-8-costs-meaning-and-short-run-cost-concepts",
+       "l": 1
+      },
+      {
+       "t": "11.9 A complete short-run cost table",
+       "h": "site/read/eco11/ch11-detail.html#11-9-a-complete-short-run-cost-table",
+       "l": 1
+      },
+      {
+       "t": "11.10 Shapes of the short-run cost curves",
+       "h": "site/read/eco11/ch11-detail.html#11-10-shapes-of-the-short-run-cost-curves",
+       "l": 1
+      },
+      {
+       "t": "11.11 Relationship between marginal cost and average costs",
+       "h": "site/read/eco11/ch11-detail.html#11-11-relationship-between-marginal-cost-and-ave",
+       "l": 1
+      },
+      {
+       "t": "11.12 Finding missing values in cost tables (worked)",
+       "h": "site/read/eco11/ch11-detail.html#11-12-finding-missing-values-in-cost-tables-work",
+       "l": 1
+      },
+      {
+       "t": "11.13 Long-run costs Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco11/ch11-detail.html#11-13-long-run-costs-not-in-2026-27-syllabus-rea",
+       "l": 1
+      },
+      {
+       "t": "11.14 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch11-detail.html#11-14-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "11.15 Assertion–Reason",
+       "h": "site/read/eco11/ch11-detail.html#11-15-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "11.16 Case-based / competency-based questions",
+       "h": "site/read/eco11/ch11-detail.html#11-16-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "11.17 Numerical practice (answers in brackets)",
+       "h": "site/read/eco11/ch11-detail.html#11-17-numerical-practice-answers-in-brackets",
+       "l": 1
+      },
+      {
+       "t": "11.18 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch11-detail.html#11-18-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch12",
+     "num": 12,
+     "title": "The Theory of the Firm under Perfect Competition",
+     "unit": "Chapter 12 · Unit 6 Producer Behaviour and Supply",
+     "sub": "NCERT Microeconomics Ch 4 · features of perfect competition · revenue (TR, AR, MR) · producer's equilibrium (MR = MC) · shut-down and break-even points · supply curve of a firm · market supply · movement vs shift · price elasticity of supply",
+     "marks": "Unit 6 · 14 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch12_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1251,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch12_detail.pdf",
+       "ext": "pdf",
+       "kb": 1400,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch12_quick.pdf",
+       "ext": "pdf",
+       "kb": 95,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch12-detail.html",
+      "cheat": "site/read/eco11/ch12-cheat.html",
+      "quick": "site/read/eco11/ch12-quick.html"
+     },
+     "topics": [
+      {
+       "t": "12.1 Perfect competition — defining features",
+       "h": "site/read/eco11/ch12-detail.html#12-1-perfect-competition-defining-features",
+       "l": 1
+      },
+      {
+       "t": "12.2 Revenue — TR, AR and MR",
+       "h": "site/read/eco11/ch12-detail.html#12-2-revenue-tr-ar-and-mr",
+       "l": 1
+      },
+      {
+       "t": "12.3 Revenue when price falls as more is sold beyond NCERT Ch 4",
+       "h": "site/read/eco11/ch12-detail.html#12-3-revenue-when-price-falls-as-more-is-sold-be",
+       "l": 1
+      },
+      {
+       "t": "12.4 Profit — normal and super-normal",
+       "h": "site/read/eco11/ch12-detail.html#12-4-profit-normal-and-super-normal",
+       "l": 1
+      },
+      {
+       "t": "12.5 Producer's equilibrium — the MR = MC approach",
+       "h": "site/read/eco11/ch12-detail.html#12-5-producer-s-equilibrium-the-mr-mc-approach",
+       "l": 1
+      },
+      {
+       "t": "12.6 Condition 3: shut-down point and break-even point",
+       "h": "site/read/eco11/ch12-detail.html#12-6-condition-3-shut-down-point-and-break-even-",
+       "l": 1
+      },
+      {
+       "t": "12.7 The supply curve of a firm",
+       "h": "site/read/eco11/ch12-detail.html#12-7-the-supply-curve-of-a-firm",
+       "l": 1
+      },
+      {
+       "t": "12.8 Supply — schedule, law, determinants and market supply",
+       "h": "site/read/eco11/ch12-detail.html#12-8-supply-schedule-law-determinants-and-market",
+       "l": 1
+      },
+      {
+       "t": "12.9 Movement along vs shift of the supply curve",
+       "h": "site/read/eco11/ch12-detail.html#12-9-movement-along-vs-shift-of-the-supply-curve",
+       "l": 1
+      },
+      {
+       "t": "12.10 Price elasticity of supply — percentage method",
+       "h": "site/read/eco11/ch12-detail.html#12-10-price-elasticity-of-supply-percentage-meth",
+       "l": 1
+      },
+      {
+       "t": "Geometric method read once",
+       "h": "site/read/eco11/ch12-detail.html#geometric-method-read-once",
+       "l": 2
+      },
+      {
+       "t": "12.11 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch12-detail.html#12-11-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "12.12 Assertion–Reason",
+       "h": "site/read/eco11/ch12-detail.html#12-12-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "12.13 Case-based / competency-based questions",
+       "h": "site/read/eco11/ch12-detail.html#12-13-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "12.14 Numerical practice (answers in brackets)",
+       "h": "site/read/eco11/ch12-detail.html#12-14-numerical-practice-answers-in-brackets",
+       "l": 1
+      },
+      {
+       "t": "12.15 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch12-detail.html#12-15-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco11-ch13",
+     "num": 13,
+     "title": "Market Equilibrium",
+     "unit": "Chapter 13 · Unit 7 Perfect Competition — Price Determination",
+     "sub": "NCERT Microeconomics Ch 5 · equilibrium price and quantity · excess demand and supply · shifts in demand, supply and both (9 cases) · linear numericals · price ceiling · price floor (MSP)",
+     "marks": "Unit 7 · 8 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch13_cheat.pdf",
+       "ext": "pdf",
+       "kb": 731,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch13_detail.pdf",
+       "ext": "pdf",
+       "kb": 1547,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/ch13_quick.pdf",
+       "ext": "pdf",
+       "kb": 88,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco11/ch13-detail.html",
+      "cheat": "site/read/eco11/ch13-cheat.html",
+      "quick": "site/read/eco11/ch13-quick.html"
+     },
+     "topics": [
+      {
+       "t": "13.1 What is market equilibrium?",
+       "h": "site/read/eco11/ch13-detail.html#13-1-what-is-market-equilibrium",
+       "l": 1
+      },
+      {
+       "t": "Worked schedule and diagram — the market for rice in a town",
+       "h": "site/read/eco11/ch13-detail.html#worked-schedule-and-diagram-the-market-for-rice-",
+       "l": 2
+      },
+      {
+       "t": "13.2 Excess demand, excess supply and how they are removed",
+       "h": "site/read/eco11/ch13-detail.html#13-2-excess-demand-excess-supply-and-how-they-ar",
+       "l": 1
+      },
+      {
+       "t": "13.3 Effect of a shift in demand (supply unchanged)",
+       "h": "site/read/eco11/ch13-detail.html#13-3-effect-of-a-shift-in-demand-supply-unchange",
+       "l": 1
+      },
+      {
+       "t": "13.4 Effect of a shift in supply (demand unchanged)",
+       "h": "site/read/eco11/ch13-detail.html#13-4-effect-of-a-shift-in-supply-demand-unchange",
+       "l": 1
+      },
+      {
+       "t": "13.5 Simultaneous shifts in demand and supply",
+       "h": "site/read/eco11/ch13-detail.html#13-5-simultaneous-shifts-in-demand-and-supply",
+       "l": 1
+      },
+      {
+       "t": "Both increase — the three possibilities (a favourite 6-mark question)",
+       "h": "site/read/eco11/ch13-detail.html#both-increase-the-three-possibilities-a-favourit",
+       "l": 2
+      },
+      {
+       "t": "13.6 Worked numericals (linear demand and supply)",
+       "h": "site/read/eco11/ch13-detail.html#13-6-worked-numericals-linear-demand-and-supply",
+       "l": 1
+      },
+      {
+       "t": "13.7 Applications: price ceiling",
+       "h": "site/read/eco11/ch13-detail.html#13-7-applications-price-ceiling",
+       "l": 1
+      },
+      {
+       "t": "13.8 Applications: price floor and minimum support price",
+       "h": "site/read/eco11/ch13-detail.html#13-8-applications-price-floor-and-minimum-suppor",
+       "l": 1
+      },
+      {
+       "t": "13.9 Free entry and exit, and the labour market Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco11/ch13-detail.html#13-9-free-entry-and-exit-and-the-labour-market-n",
+       "l": 1
+      },
+      {
+       "t": "13.10 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco11/ch13-detail.html#13-10-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "13.11 Assertion–Reason",
+       "h": "site/read/eco11/ch13-detail.html#13-11-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "13.12 Case-based / competency-based questions",
+       "h": "site/read/eco11/ch13-detail.html#13-12-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "13.13 Numerical practice (answers)",
+       "h": "site/read/eco11/ch13-detail.html#13-13-numerical-practice-answers",
+       "l": 1
+      },
+      {
+       "t": "13.14 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco11/ch13-detail.html#13-14-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      }
+     ]
+    }
+   ],
    "units": [],
-   "extras": [],
+   "readIndex": "site/read/eco11/index.html",
+   "readCss": "CBSE-11/Economics/src/style.css",
+   "extras": [
+    {
+     "id": "eco11-prac",
+     "title": "Economics Project (Class XI)",
+     "unit": "Part C · Project Work",
+     "sub": "What CBSE asks · how the 20 marks are given · the 7-step flow · suggested topics, each planned · data sources · file format · viva",
+     "files": {
+      "detail": {
+       "path": "CBSE-11/Economics/chapter-pdfs/prac_detail.pdf",
+       "ext": "pdf",
+       "kb": 476,
+       "pages": 3
+      },
+      "quick": {
+       "path": "CBSE-11/Economics/chapter-pdfs/prac_quick.pdf",
+       "ext": "pdf",
+       "kb": 84,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "read": {
+      "detail": "site/read/eco11/prac-detail.html",
+      "quick": "site/read/eco11/prac-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. What the project asks for",
+       "h": "site/read/eco11/prac-detail.html#1-what-the-project-asks-for",
+       "l": 1
+      },
+      {
+       "t": "2. The flow CBSE suggests",
+       "h": "site/read/eco11/prac-detail.html#2-the-flow-cbse-suggests",
+       "l": 1
+      },
+      {
+       "t": "3. The checklist examiners use",
+       "h": "site/read/eco11/prac-detail.html#3-the-checklist-examiners-use",
+       "l": 1
+      },
+      {
+       "t": "4. CBSE's suggested Class XI topics — planned for you",
+       "h": "site/read/eco11/prac-detail.html#4-cbse-s-suggested-class-xi-topics-planned-for-y",
+       "l": 1
+      },
+      {
+       "t": "5. Using the statistical tools correctly in the file",
+       "h": "site/read/eco11/prac-detail.html#5-using-the-statistical-tools-correctly-in-the-f",
+       "l": 1
+      },
+      {
+       "t": "6. Viva — questions examiners like (with answer hints)",
+       "h": "site/read/eco11/prac-detail.html#6-viva-questions-examiners-like-with-answer-hint",
+       "l": 1
+      }
+     ]
+    }
+   ],
    "appFiles": [],
    "more": []
   },
@@ -7032,7 +8769,7 @@
  ],
  "featured": [],
  "counts": {
-  "pdf": 158,
+  "pdf": 202,
   "labs": 27,
   "other": 17
  },

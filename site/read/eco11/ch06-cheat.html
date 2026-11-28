@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 6 · Correlation — Cheat sheet · Economics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Economics/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/eco11/ch06-cheat.html" data-title="Ch 6 · Correlation — Cheat sheet" data-sec="Eco 11" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
+  <div class="rttl"><small>Economics</small><b>Ch 6 · Correlation</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-11%2FEconomics%2Fchapter-pdfs%2Fch06_cheat.pdf&amp;t=Ch%206%20%C2%B7%20Correlation%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab" href="ch06-detail.html">📘 Notes</a><a class="rtab on" href="ch06-cheat.html">🗂️ Cheat sheet</a><a class="rtab" href="ch06-quick.html">⚡ One-glance</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#meaning">🔗 Meaning</a></li><li class="l1"><a href="#types-degrees">↗️ Types &amp; degrees</a></li><li class="l1"><a href="#scatter-diagram">📍 Scatter diagram</a></li><li class="l1"><a href="#karl-pearson-s-r-product-moment">🧮 Karl Pearson&#x27;s r (product moment)</a></li><li class="l1"><a href="#one-data-set-three-methods">✏️ One data set, three methods</a></li><li class="l1"><a href="#properties-of-r">📐 Properties of r</a></li><li class="l1"><a href="#spearman-s-rank-correlation">🏅 Spearman&#x27;s rank correlation</a></li><li class="l1"><a href="#ties-in-action">✏️ Ties in action</a></li><li class="l1"><a href="#pearson-vs-spearman">⚖️ Pearson vs Spearman</a></li><li class="l1"><a href="#interpreting">🗣️ Interpreting</a></li></ol></nav>
+  <main class="rmain t2">
+<section class="chap t2">
+<div class="chead"><div><div class="cnum">Chapter 6 · Unit 3 Statistical Tools and Interpretation</div><h2>Correlation — Cheat Sheet</h2>
+<div class="sub">NCERT Statistics Ch 6 · types · scatter diagram · Karl Pearson's r · properties · Spearman's rank correlation</div></div><div class="cmeta">Unit 3 · 25 marks</div></div>
+<div class="cols">
+<div class="card t2"><h3 id="meaning">🔗 Meaning</h3>Correlation = <b>direction + degree (intensity)</b> of the relation between <b>two variables</b>. Measures <b>covariation, not causation</b>. Assumed <b>linear</b> (a straight line on a graph).<br><b>Non-causal links:</b> coincidence (migratory birds &amp; births) · third variable (ice-cream &amp; drowning ← temperature) · reverse direction · time lag (doctors &amp; deaths in an epidemic).</div>
+<div class="card t2"><h3 id="types-degrees">↗️ Types &amp; degrees</h3><b>Positive</b>: same direction (income–consumption, temperature–ice-cream, coffee price–tea demand). <b>Negative</b>: opposite (price–demand, mandi arrivals–price, interest rate–loan demand). <b>Linear</b> (straight line) vs <b>non-linear</b> (curve).<br><b>Degree:</b> ±1 perfect · close to ±1 high · ±0.25 to ±0.75 moderate · close to 0 low / no linear relation.</div>
+<div class="card t2"><h3 id="scatter-diagram">📍 Scatter diagram</h3>Plot each (X, Y) as a dot; don't join. Upward cloud → +; downward → −; on a line → perfect ("in unity"); close → high; spread → low; no trend → zero; curve → non-linear.<br><b>Merit:</b> simple, visual, any shape, not hit by extremes. <b>Limit:</b> no numerical value. Draw it <b>before</b> computing r.</div>
+<div class="card t2"><h3 id="karl-pearson-s-r-product-moment">🧮 Karl Pearson's r (product moment)</h3>
+x = X − X̄, y = Y − Ȳ; Cov = Σxy/N; σ<sub>x</sub> = √(Σx<sup>2</sup>/N)<br>
+<b>(1)</b> r = Σxy / (Nσ<sub>x</sub>σ<sub>y</sub>) = Cov/(σ<sub>x</sub>σ<sub>y</sub>)<br>
+<b>(2) Actual mean:</b> r = Σxy / [√Σx<sup>2</sup> · √Σy<sup>2</sup>]<br>
+<b>(3) Direct:</b> r = [ΣXY − ΣXΣY/N] / [√(ΣX<sup>2</sup> − (ΣX)<sup>2</sup>/N) · √(ΣY<sup>2</sup> − (ΣY)<sup>2</sup>/N)]<br>
+&nbsp;&nbsp;&nbsp;= [NΣXY − ΣXΣY] / [√(NΣX<sup>2</sup> − (ΣX)<sup>2</sup>) · √(NΣY<sup>2</sup> − (ΣY)<sup>2</sup>)]<br>
+<b>(4) Step deviation:</b> U = (X − A)/B, V = (Y − C)/D (B, D same sign) → same formula with U, V; r<sub>XY</sub> = r<sub>UV</sub>.<br>
+<span class="k">Means whole → actual mean · small values → direct · big values / fractional means → step deviation.</span></div>
+<div class="card t2"><h3 id="one-data-set-three-methods">✏️ One data set, three methods</h3>X: 20, 30 … 80; Y: 300, 500, 400, 700, 600, 900, 800 (X̄ = 50, Ȳ = 600).<br>Actual mean: Σxy = 25,000, Σx<sup>2</sup> = 2,800, Σy<sup>2</sup> = 2,80,000 → r = 25,000/28,000.<br>Direct: ΣXY = 2,35,000, ΣX<sup>2</sup> = 20,300, ΣY<sup>2</sup> = 28,00,000 → 25,000/28,000.<br>Step (A 40, B 10, C 500, D 100): ΣU = ΣV = 7, ΣU<sup>2</sup> = ΣV<sup>2</sup> = 35, ΣUV = 32 → 25/28.<br><b>All give r = 0.893</b> — high positive.</div>
+<div class="card t2"><h3 id="properties-of-r">📐 Properties of r</h3>1. <b>No unit</b> (pure number). 2. <b>−1 ≤ r ≤ +1</b> (outside = error). 3. Sign = sign of Cov; − inverse, + direct. 4. <b>r = 0</b>: no <i>linear</i> relation (not independence; Y = X<sup>2</sup> on −3…3 gives r = 0). 5. ±1 perfect linear. 6. <b>Unaffected by change of origin and scale</b> (same-sign factors; opposite signs flip the sign). 7. r<sub>XY</sub> = r<sub>YX</sub>.</div>
+<div class="card t2"><h3 id="spearman-s-rank-correlation">🏅 Spearman's rank correlation</h3><b>Use when:</b> no measuring tool · qualitative attributes (honesty, beauty, taste) · non-linear but steady relation · extreme values.<br>
+<b>No ties:</b> r<sub>s</sub> = 1 − 6ΣD<sup>2</sup> / (n<sup>3</sup> − n)<br>
+<b>Ties:</b> r<sub>s</sub> = 1 − 6[ΣD<sup>2</sup> + Σ(m<sup>3</sup> − m)/12] / n(n<sup>2</sup> − 1) — one correction for <b>every</b> tie group in X and Y.<br>
+Tied values → average rank (places 8, 9 → 8.5 each; 2, 3, 4 → 3 each); next value takes the next unused place. Check <b>ΣD = 0</b>.<br>
+<b>Corrections:</b> m = 2 → 0.5 · 3 → 2 · 4 → 5 · 5 → 10.</div>
+<div class="card t2"><h3 id="ties-in-action">✏️ Ties in action</h3>10 brands, price vs packs sold: X has one pair tied (8.5, 8.5); Y has a triple (3, 3, 3) and a pair (5.5, 5.5). ΣD<sup>2</sup> = 314; correction 0.5 + 2 + 0.5 = 3; r<sub>s</sub> = 1 − 6(317)/990 = <b>−0.92</b> (−0.90 if you forget the correction).<br>Reverse: r<sub>s</sub> = 0.6, ΣD<sup>2</sup> = 66 → n<sup>3</sup> − n = 990 → n = 10.</div>
+<div class="card t2"><h3 id="pearson-vs-spearman">⚖️ Pearson vs Spearman</h3><div class="tw"><table style="font-size:.92em"><tr><th>Point</th><th>r</th><th>r<sub>s</sub></th></tr>
+<tr><td>Data</td><td>exact values</td><td>ranks only</td></tr>
+<tr><td>Outliers</td><td>affected</td><td>not affected</td></tr>
+<tr><td>Accuracy</td><td>higher (all information)</td><td>lower (gaps lost)</td></tr>
+<tr><td>Y = X<sup>3</sup>, X = 1…6</td><td>0.94</td><td>1</td></tr></table></div>Same range and reading. Equal only if first differences are constant.</div>
+<div class="card t2"><h3 id="interpreting">🗣️ Interpreting</h3>r = 0.9 (English–Stats marks): high in one → almost always high in the other. r = 0.1: weak. r = −0.9 (vegetable arrivals–price): big arrivals, big price fall; r = 0: no fall (transport moved the supply away). End every sum with one economic sentence.</div>
+<div class="trap"><h4>Classic traps &amp; book slips</h4>r = 0 ≠ independent · high r ≠ cause · B, D of opposite sign flip r · forgetting one tie group · ranking X high→low but Y low→high · |r| &gt; 1 = error.<br><b>Book:</b> Ex 3 judges B–C prints 0.9 (correct −0.4) · Ex 5 correction 2.5 (correct 3; r<sub>s</sub> still 0.30) · Ex 2 r = 0.987 ≈ 0.99 (printed 0.98; formula shows ΣU for ΣV) · Ex Q18 key 0.603 (correct 0.44).</div>
+</div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch05-cheat.html"><small>Previous</small><b>← Ch 5 · Measures of Central Tendency</b></a><a class="pn-next" href="ch07-cheat.html"><small>Next</small><b>→ Ch 7 · Index Numbers</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

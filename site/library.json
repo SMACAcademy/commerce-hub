@@ -129,9 +129,16 @@
       "short": "Eco 11",
       "code": "CBSE XI · 030",
       "accent": "a3",
-      "planned": "Statistics for Economics and Introductory Microeconomics — notes, cheat sheets and one-glance sheets for every chapter — are being written next.",
       "labs": [],
-      "guides": [],
+      "guides": [
+        {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Economics/Economics_XI_Complete_Study_Guide.pdf"},
+        {"kind": "cheat", "title": "Chapter Cheat Sheets", "path": "CBSE-11/Economics/Economics_XI_Chapter_Cheat_Sheets.pdf"},
+        {"kind": "quick", "title": "One-Glance Revision", "path": "CBSE-11/Economics/Economics_XI_One_Glance_Revision.pdf"}
+      ],
+      "chapters": {
+        "pdfs": "CBSE-11/Economics/chapter-pdfs",
+        "frags": "CBSE-11/Economics/src/frag"
+      },
       "more": []
     },
     {
