@@ -192,11 +192,13 @@
     const S4 = [
       {tag: ['ready', 'Ready now'], k: 'Class 11 · CBSE', h: 'Accountancy, Business Studies & Applied Maths',
         p: `${n(acc)} Accountancy, ${n(bst)} Business Studies and ${n(maths)} Applied Maths chapters — each with notes, a cheat sheet and a one-glance sheet — plus interactive labs and the Accounting Universe.`,
-        li: ['Accountancy (055): from the journal to final accounts — BRS, depreciation, GST, rectification', 'Business Studies (054): forms of business, services, finance, MSME, internal and international trade',
+        li: ['Accountancy (055): from the journal to final accounts — BRS, depreciation, GST, rectification',
+          'Accountancy Master: levels, fresh questions, written answers, viva and timed mock papers', 'Business Studies (054): forms of business, services, finance, MSME, internal and international trade',
           'Applied Maths (241): logs, interest and annuities, probability, statistics, calculus', 'Accounting Universe: run a business; Exam Practice names your mistakes'],
         go: [['acc', 'Open Accountancy'], ['bst', 'Open Business Studies'], ['maths', 'Open Applied Maths']]},
-      {tag: ['next', 'Coming next'], k: 'Class 12 · CBSE', h: 'Partnerships, companies and analysis',
-        p: 'Being written next, in the same style: Accountancy (partnership firms, company accounts, analysis of financial statements, cash flow statement) and Applied Maths for Class 12.'},
+      {tag: ['ready', 'Practice ready'], k: 'Class 12 · CBSE', h: 'Partnerships, companies and analysis',
+        p: `${n(sec('acc12')) || (sec('acc12').more || []).length} Class 12 Accountancy topics are ready to practise in Accountancy Master — partnership firms, shares and debentures, company accounts, analysis, ratios and cash flow. Notes and cheat sheets for Class 12, and Applied Maths 12, are being written next.`,
+        go: [['acc12', 'Open Class 12 Accountancy']]},
     ];
     $('#stops').innerHTML = S4.map(s => `<div class="stop"><span class="tagx ${s.tag[0]}">${s.tag[1]}</span><div class="eyebrow2" style="color:var(--muted)">${s.k}</div><h4>${s.h}</h4><p>${s.p}</p>${s.li ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${s.go ? `<div class="cta go">${s.go.map(([id, l]) => `<button class="btn2${id === s.go[0][0] ? ' main' : ''}" type="button" data-sec="${id}">${l} →</button>`).join('')}</div>` : ''}</div>`).join('');
     road();
@@ -246,7 +248,7 @@
     ${T(12, 120, '🚚 transport', 0)}${T(92, 120, '🏢 warehousing', .7)}${T(190, 120, '🏦 banking', 1.4)}
     ${T(12, 140, '🛡️ insurance', 2.1)}${T(92, 140, '📢 advertising', 2.8)}${T(190, 140, '🤝 trade', 3.5)}</svg>`;
   $('#worlds').innerHTML = [
-    ['acc', acct, 'Accountancy', 'Journal, ledger, trial balance, BRS, depreciation, final accounts — plus a business you can run.', 'Open Accountancy'],
+    ['acc', acct, 'Accountancy', 'Journal to final accounts, a business you can run, and Accountancy Master: practice and mock tests for Class 11 and 12.', 'Open Accountancy'],
     ['bst', bst, 'Business Studies', 'Forms of business, banking and insurance, sources of finance, MSME and start-ups, internal and international trade.', 'Open Business Studies'],
     ['maths', maths, 'Applied Mathematics', 'Interest and annuities, logs, probability, statistics and calculus — with sliders and step-by-step solutions.', 'Open Applied Maths'],
   ].map(([id, svg, t, s, go]) => `<button class="world reveal" type="button" data-sec="${id}">${svg}<b>${t}</b><span>${s}</span><span class="more">${go} →</span></button>`).join('');

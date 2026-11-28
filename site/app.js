@@ -7,7 +7,7 @@
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const KIND = {detail: ['📘', 'Notes'], cheat: ['🗂️', 'Cheat sheet'], quick: ['⚡', 'One-glance']};
-  const SHORT = {'Cheat sheet': 'Cheat', 'One-glance': 'Glance', 'Foundation lab': 'Basics lab'};
+  const SHORT = {'Cheat sheet': 'Cheat', 'One-glance': 'Glance', 'Foundation lab': 'Basics lab', 'Practise & test': 'Test'};
   const lbl2 = l => SHORT[l] ? `<span class="l">${l}</span><span class="s">${SHORT[l]}</span>` : l;
   const size = kb => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
   const pg = f => f && f.pages ? `${f.pages} page${f.pages > 1 ? 's' : ''}` : '';
@@ -44,7 +44,7 @@
     return `<a class="pill lab${seen.has(L.path) ? ' seen' : ''}" href="${esc(enc(L.path))}" ${rec(L.title, 'Lab', sec)} title="${esc(L.title)}">🧪 ${lbl2(L.foundation ? 'Foundation lab' : 'Lab')}</a>`;
   }
   function appPill(A, sec) {
-    return `<a class="pill app${seen.has(A.path + A.route) ? ' seen' : ''}" href="${esc(enc(A.path) + A.route)}" ${rec(A.what || A.title, 'Practise', sec)} title="${esc((A.what || 'Practise') + ' — ' + A.title)}">🌐 ${lbl2('Practise')}</a>`;
+    return `<a class="pill app${seen.has(A.path + A.route) ? ' seen' : ''}" href="${esc(enc(A.path) + A.route)}" ${rec(A.what || A.title, 'Practise', sec)} title="${esc((A.what || 'Practise') + ' — ' + A.title)}">${A.icon || '🌐'} ${lbl2(A.label || 'Practise')}</a>`;
   }
   function readPill(path, kind, title, sec) {
     const [ic, lbl] = KIND[kind];

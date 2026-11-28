@@ -94,6 +94,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=ROOT, **k)
 
+    # Accountancy Master is built (cd Accountancy-Master && AM_EXPORT=1 AM_BASE_PATH=/commerce-hub/accountancy npm run build)
+    # into Accountancy-Master/out; the website serves it at accountancy/ and the app asks for /commerce-hub/accountancy/...
+    APP_DIRS = {'/commerce-hub/accountancy': 'Accountancy-Master/out', '/accountancy': 'Accountancy-Master/out'}
+
+    def translate_path(self, path):
+        p = urllib.parse.urlsplit(path).path
+        for pre, d in self.APP_DIRS.items():
+            if p == pre or p.startswith(pre + '/'):
+                rest = [x for x in urllib.parse.unquote(p[len(pre):]).split('/') if x and x != '..']
+                fp = os.path.join(ROOT, *d.split('/'), *rest)
+                if not os.path.isfile(fp) and os.path.isfile(fp + '.html'):   # a clean URL (start → start.html), as GitHub Pages does
+                    fp += '.html'
+                elif os.path.isdir(fp):
+                    fp = os.path.join(fp, 'index.html')
+                return fp
+        return super().translate_path(path)
+
     # quieter log: only problems
     def log_message(self, fmt, *args):
         if len(args) >= 2 and str(args[1])[:1] in '45':

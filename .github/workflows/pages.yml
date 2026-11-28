@@ -1,6 +1,8 @@
 # Publish the Commerce Study Hub to GitHub Pages on every push to main.
-# tools/publish_site.py builds the site from the committed files and checks it (links, nothing private);
-# if a check fails, this run fails and the live site stays as it was.
+# 1. Accountancy Master (Accountancy-Master/, a Next.js app) is built as static files for /commerce-hub/accountancy/.
+#    Its build is cached by the hash of its sources, so a push that does not touch it skips the build (about 4 minutes).
+# 2. tools/publish_site.py builds the hub from the committed files, adds the app (--app), and checks it all
+#    (links, nothing private); if a check fails, this run fails and the live site stays as it was.
 name: Publish website
 
 on:
@@ -22,11 +24,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Reuse the app build if its sources did not change
+        id: am
+        uses: actions/cache@v4
+        with:
+          path: Accountancy-Master/out
+          key: am-out-${{ hashFiles('Accountancy-Master/src/**', 'Accountancy-Master/public/**', 'Accountancy-Master/scripts/**', 'Accountancy-Master/package-lock.json', 'Accountancy-Master/next.config.ts', 'Accountancy-Master/tsconfig.json', 'Accountancy-Master/postcss.config.mjs') }}
+      - uses: actions/setup-node@v4
+        if: steps.am.outputs.cache-hit != 'true'
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Accountancy-Master/package-lock.json
+      - name: Build Accountancy Master
+        if: steps.am.outputs.cache-hit != 'true'
+        working-directory: Accountancy-Master
+        env:
+          AM_EXPORT: '1'
+          AM_BASE_PATH: /commerce-hub/accountancy
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Build and check the website
-        run: python tools/publish_site.py --out "${{ runner.temp }}/site"
+        run: python tools/publish_site.py --out "${{ runner.temp }}/site" --app accountancy=Accountancy-Master/out
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/site

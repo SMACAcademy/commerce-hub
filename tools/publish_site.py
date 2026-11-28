@@ -35,6 +35,25 @@ CSSURL = re.compile(r'''url\(\s*["']?([^"')]+)["']?\s*\)''')
 JSFILE = re.compile(r'''["'`]([^"'`\s<>{}$]+\.(?:html|pdf|js|css|png|svg|webp|json|xlsx))["'`#?]''')
 
 
+def found(p, keys):
+    """a link target exists: the file itself, a clean URL of a page (x → x.html), or a folder's index page"""
+    return p in keys or p + '.html' in keys or (p.endswith('/') and p + 'index.html' in keys) or p + '/index.html' in keys
+
+
+def app_files(apps):
+    """PREFIX=DIR pairs → {published path: bytes} for apps built outside git (e.g. accountancy=Accountancy-Master/out)"""
+    out = {}
+    for spec in apps:
+        prefix, d = spec.split('=', 1)
+        d = os.path.join(ROOT, d) if not os.path.isabs(d) else d
+        if not os.path.isfile(os.path.join(d, 'index.html')): sys.exit(f'--app {spec}: no built app in {d} (run its build first)')
+        for dp, _, fs in os.walk(d):
+            for f in fs:
+                fp = os.path.join(dp, f)
+                out[prefix.strip('/') + '/' + os.path.relpath(fp, d).replace(os.sep, '/')] = open(fp, 'rb').read()
+    return out
+
+
 def private(p):
     return any(p == x or (x.endswith('/') and p.startswith(x)) or fnmatch.fnmatch(p, x) for x in PRIVATE)
 
@@ -82,45 +101,46 @@ def prune(o, keep, dropped):
     if isinstance(o, dict):
         for k in list(o):
             v = o[k]
-            if isinstance(v, dict) and isinstance(v.get('path'), str) and v['path'] not in keep: dropped.append(v['path']); del o[k]; continue
+            if isinstance(v, dict) and isinstance(v.get('path'), str) and not found(v['path'], keep): dropped.append(v['path']); del o[k]; continue
             if k == 'appFiles' and isinstance(v, list): o[k] = [x for x in v if x in keep]; continue
             prune(v, keep, dropped)
     elif isinstance(o, list):
         for x in list(o):
-            if isinstance(x, dict) and isinstance(x.get('path'), str) and x['path'] not in keep: dropped.append(x['path']); o.remove(x)
+            if isinstance(x, dict) and isinstance(x.get('path'), str) and not found(x['path'], keep): dropped.append(x['path']); o.remove(x)
             else: prune(x, keep, dropped)
 
 
-def build(url, repo):
+def build(url, repo, apps=()):
     files = committed()
+    built = app_files(apps); files.update(built)   # apps built by the workflow: published whole, checked by their own build
     cat = json.loads(files['site/catalog.json'].decode('utf-8'))
     base = urllib.parse.urlparse(url).path or '/'
 
     # 1. what the home page links to + the Hub shell, then everything they need
-    want = [p for p in files if any(fnmatch.fnmatch(p, g) for g in SHELL)] + list(catalog_paths(cat))
+    want = [p for p in files if any(fnmatch.fnmatch(p, g) for g in SHELL)] + list(catalog_paths(cat)) + list(built)
     keep, queue, blocked = set(), list(want), []
     while queue:
         p = queue.pop()
         if p in keep or p not in files: continue
         if private(p): blocked.append(p); continue
         keep.add(p)
-        if p.endswith(('.html', '.css', '.js')): queue += [r for r in refs(p, files[p]) if r in files and r not in keep]
-    missing = sorted({p for p in catalog_paths(cat) if p not in files})
+        if p.endswith(('.html', '.css', '.js')) and p not in built: queue += [r for r in refs(p, files[p]) if r in files and r not in keep]
+    missing = sorted({p for p in catalog_paths(cat) if not found(p, files)})
     if missing: sys.exit('catalog points at files that are not committed: ' + ', '.join(missing))
 
     # 2. the catalog without anything private; the public About line
     dropped = []; prune(cat, keep, dropped)
     cat['public'] = {'url': url, 'about': (
-        'Free study material for <b>commerce students</b> — CBSE Class XI Accountancy, Business Studies and Applied Mathematics and the Accounting Universe; '
-        'Class 12 is on the way. No sign-in: your progress stays on this device. '
+        'Free study material for <b>commerce students</b> — CBSE Class XI Accountancy, Business Studies and Applied Mathematics, the Accounting Universe, '
+        'and Accountancy Master for practice and tests in Class XI and XII. No sign-in: your progress stays on this device. '
         'Not an official CBSE or NCERT publication; always check the latest syllabus. '
-        'Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> — free to use and share for learning, not for sale. '
+        'Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> — free to use and share for learning, not for sale (app code: MIT). '
         f'<a href="{repo}">Source on GitHub</a>.')}
     out = {p: files[p] for p in keep}
     out['site/catalog.json'] = json.dumps(cat, ensure_ascii=False, indent=1).encode('utf-8')
 
     # 3. index.html: public marker (no sign-in call, no Sign out), link previews (WhatsApp, search engines)
-    desc = 'Free study guides, cheat sheets and interactive labs for commerce students: CBSE Class XI Accountancy, Business Studies and Applied Mathematics, and the Accounting Universe simulator.'
+    desc = 'Free study guides, cheat sheets, interactive labs and exam practice for commerce students: CBSE Class XI Accountancy, Business Studies and Applied Mathematics, Class XII Accountancy practice, and the Accounting Universe simulator.'
     h = out['index.html'].decode('utf-8')
     h = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{desc}">', h)
     h = h.replace('<a class="icon-btn" id="logout" href="logout" hidden>Sign out</a>', '')
@@ -142,7 +162,7 @@ main{{max-width:420px;padding:24px;text-align:center}}a{{display:inline-block;ma
 <body><main><h1>Page not found</h1><p>This page has moved or never existed. Everything is on the Commerce Study Hub home page.</p><a href="{base}">Open the Study Hub</a></main></body></html>
 '''.encode('utf-8')
     out['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {url}sitemap.xml\n'.encode('utf-8')
-    pages = sorted(p for p in out if p.endswith('.html') and p != '404.html' and not p.startswith('site/view'))
+    pages = sorted(p for p in out if p.endswith('.html') and p != '404.html' and not p.startswith('site/view') and not p.endswith('/404.html') and '/_not-found' not in p)
     out['sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                           + ''.join(f'<url><loc>{url}{urllib.parse.quote("" if p == "index.html" else p)}</loc></url>\n' for p in pages) + '</urlset>\n').encode('utf-8')
 
@@ -154,15 +174,15 @@ main{{max-width:420px;padding:24px;text-align:center}}a{{display:inline-block;ma
             t = d.decode('utf-8', 'replace').lower()
             problems += [f'private text "{w}" in {p}' for w in PRIVATE_WORDS if w.lower() in t]
             problems += [f'a private word (hash {x}) in {p}' for x in {sha(w) for w in set(WORD.findall(t))} & PRIVATE_HASHES]
-        if p.endswith(('.html', '.css')) and p != '404.html':
+        if p.endswith(('.html', '.css')) and p != '404.html' and p not in built:
             t = d.decode('utf-8', 'replace')
             for m in list(LINK.finditer(t)) + (list(CSSURL.finditer(t)) if p.endswith('.css') else []):
                 l = local(m.group(1))
                 if not l: continue
                 q = posixpath.normpath(posixpath.join(posixpath.dirname(p), l))
                 if q in ('.', '') or q.startswith('..'): continue
-                if q not in out and not any(x.startswith(q + '/') for x in out): problems.append(f'broken link in {p}: {l}')
-    problems += [f'catalog link to an unpublished file: {p}' for p in catalog_paths(cat) if p not in out]
+                if not found(q, out) and not any(x.startswith(q + '/') for x in out): problems.append(f'broken link in {p}: {l}')
+    problems += [f'catalog link to an unpublished file: {p}' for p in catalog_paths(cat) if not found(p, out)]
     return out, sorted(set(problems)), sorted(set(dropped)), sorted(set(blocked))
 
 
@@ -171,6 +191,8 @@ def main():
     ap.add_argument('--out', required=True, help='folder to write the website into (outside this repository); emptied first')
     ap.add_argument('--url', default='https://smacacademy.github.io/commerce-hub/', help='address of the published site')
     ap.add_argument('--repo', default='https://github.com/SMACAcademy/commerce-hub', help='repository page, for the About line')
+    ap.add_argument('--app', action='append', default=[], metavar='PREFIX=DIR',
+                    help='also publish an app built outside git, e.g. accountancy=Accountancy-Master/out (see .github/workflows/pages.yml)')
     a = ap.parse_args()
     url = a.url if a.url.endswith('/') else a.url + '/'
     od = os.path.abspath(a.out)
@@ -179,7 +201,7 @@ def main():
     dirty = subprocess.run(['git', '-C', ROOT, 'status', '--porcelain', '--untracked-files=no'], capture_output=True, text=True).stdout.strip()
     if dirty: print('note: uncommitted changes are NOT published (only HEAD is):\n  ' + dirty.replace('\n', '\n  '))
     head = subprocess.run(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
-    out, problems, dropped, blocked = build(url, a.repo)
+    out, problems, dropped, blocked = build(url, a.repo, a.app)
     if problems:
         print('\n'.join(problems[:60])); sys.exit(f'{len(problems)} problem(s) — nothing written')
 

@@ -2,6 +2,7 @@
   "_help": "Hand-edited list of what the Study Hub shows. After editing, run: py -3.10 tools/build_site.py  (it writes site/catalog.json). Paths are relative to the repo root. See site/README.md.",
   "title": "Commerce Study Hub",
   "tagline": "One place for commerce students — Class 11, then Class 12: study guides, cheat sheets and interactive labs.",
+  "built": {"accountancy/": "Accountancy-Master"},
   "featured": [
     {"title": "Accounting Universe", "note": "Run a business and watch every transaction flow through the books — demos, labs and error hunts for Accountancy", "path": "Accounting-Universe/app/index.html", "icon": "🌐", "sec": "acc"}
   ],
@@ -42,7 +43,8 @@
       "accent": "a2",
       "labs": [
         {"title": "All Accountancy labs", "note": "11 labs · hub with progress", "path": "CBSE-11/Accountancy/Labs/Accountancy_Lab_Complete.html"},
-        {"title": "Accounting Universe", "note": "run a business · watch every transaction flow · endless demos and error hunts", "path": "Accounting-Universe/app/index.html"}
+        {"title": "Accounting Universe", "note": "run a business · watch every transaction flow · endless demos and error hunts", "path": "Accounting-Universe/app/index.html"},
+        {"title": "Accountancy Master", "note": "practise & test · levels, fresh questions, written answers, viva, mock papers", "path": "accountancy/home"}
       ],
       "guides": [
         {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Accountancy/Accountancy_XI_Complete_Study_Guide.pdf"},
@@ -59,10 +61,39 @@
            "routes": {"1": "#/exam?ch=1", "2": "#/exam?ch=2", "3": "#/exam?ch=3", "4": "#/exam?ch=4", "5": "#/equation", "6": "#/drcr", "7": "#/playground", "8": "#/journal", "9": "#/journal", "10": "#/daybooks", "11": "#/daybooks", "12": "#/gst", "13": "#/brs", "14": "#/tb", "15": "#/depreciation", "16": "#/provisions", "17": "#/rectify", "18": "#/statements", "19": "#/adjust", "20": "#/exam?ch=20"},
            "what": {"1": "Exam Practice — trap questions", "2": "Exam Practice — trap questions", "3": "Exam Practice — which concept?", "4": "Exam Practice — bases, standards, GST", "5": "Accounting Equation Simulator", "6": "Debit & Credit Laboratory", "7": "Transaction Playground — every transaction starts from its source document",
                     "8": "Journal & Ledger Simulator", "9": "Journal & Ledger Simulator", "10": "Subsidiary Books Lab — the Cash Book", "11": "Subsidiary Books Lab — the day books", "12": "GST Lab", "13": "Bank Reconciliation Lab", "14": "Trial Balance Laboratory", "15": "Depreciation Lab", "16": "Provisions & Reserves Lab", "17": "Rectification Lab", "18": "Financial Statements Studio", "19": "Adjustments Lab", "20": "Exam Practice — incomplete records"},
-           "offline": ["Accounting-Universe/app", "Accounting-Universe/engine", "Accounting-Universe/packs"]}
+           "offline": ["Accounting-Universe/app", "Accounting-Universe/engine", "Accounting-Universe/packs"]},
+          {"title": "Accountancy Master", "path": "accountancy/", "icon": "🎯", "label": "Practise & test",
+           "what": {},
+           "routes": {"1": "topics/introduction-to-accounting", "2": "topics/introduction-to-accounting", "3": "topics/theory-base", "4": "topics/theory-base", "5": "topics/accounting-equation", "6": "topics/journal-entries", "7": "topics/journal-entries", "8": "topics/journal-entries", "9": "topics/ledger", "10": "topics/cash-book", "11": "topics/subsidiary-books", "13": "topics/bank-reconciliation", "14": "topics/trial-balance", "15": "topics/depreciation", "16": "topics/provisions-and-reserves", "17": "topics/rectification-of-errors", "18": "topics/final-accounts", "19": "topics/final-accounts-adjustments", "20": "topics/incomplete-records"}}
         ]
       },
       "more": []
+    },
+    {
+      "id": "acc12",
+      "title": "Accountancy · Class 12",
+      "short": "Acc 12",
+      "code": "CBSE XII · 055",
+      "accent": "a2",
+      "labs": [
+        {"title": "Accountancy Master — Class 12", "note": "13 topics · lessons, fresh questions, simulator labs, written answers, viva, mock papers", "path": "accountancy/home"}
+      ],
+      "guides": [],
+      "more": [
+        {"title": "Partnership Fundamentals", "path": "accountancy/topics/partnership-fundamentals"},
+        {"title": "Goodwill", "path": "accountancy/topics/goodwill"},
+        {"title": "Change in Profit-Sharing Ratio", "path": "accountancy/topics/change-in-profit-sharing-ratio"},
+        {"title": "Admission of a Partner", "path": "accountancy/topics/admission-of-a-partner"},
+        {"title": "Retirement and Death of a Partner", "path": "accountancy/topics/retirement-and-death-of-a-partner"},
+        {"title": "Dissolution of a Partnership Firm", "path": "accountancy/topics/dissolution-of-partnership"},
+        {"title": "Accounting for Share Capital", "path": "accountancy/topics/share-capital"},
+        {"title": "Issue of Debentures", "path": "accountancy/topics/debentures"},
+        {"title": "Financial Statements of a Company", "path": "accountancy/topics/company-financial-statements"},
+        {"title": "Analysis of Financial Statements", "path": "accountancy/topics/financial-statement-analysis"},
+        {"title": "Accounting Ratios", "path": "accountancy/topics/accounting-ratios"},
+        {"title": "Cash Flow Statement", "path": "accountancy/topics/cash-flow-statement"},
+        {"title": "Computerised Accounting (Part B option)", "path": "accountancy/topics/computerised-accounting"}
+      ]
     },
     {
       "id": "bst",

@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "One place for commerce students — Class 11, then Class 12: study guides, cheat sheets and interactive labs.",
- "built": "2026-11-28 12:01",
+ "built": "2026-11-28 13:14",
  "sections": [
   {
    "id": "maths",
@@ -2033,6 +2033,14 @@
      "kb": 3,
      "title": "Accounting Universe",
      "note": "run a business · watch every transaction flow · endless demos and error hunts"
+    },
+    {
+     "path": "accountancy/home",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Accountancy Master",
+     "note": "practise & test · levels, fresh questions, written answers, viva, mock papers"
     }
    ],
    "guides": [
@@ -2101,7 +2109,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/exam?ch=1",
-       "what": "Exam Practice — trap questions"
+       "what": "Exam Practice — trap questions",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/introduction-to-accounting",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -2236,7 +2254,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/exam?ch=2",
-       "what": "Exam Practice — trap questions"
+       "what": "Exam Practice — trap questions",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/introduction-to-accounting",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -2366,7 +2394,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/exam?ch=3",
-       "what": "Exam Practice — which concept?"
+       "what": "Exam Practice — which concept?",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/theory-base",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -2586,7 +2624,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/exam?ch=4",
-       "what": "Exam Practice — bases, standards, GST"
+       "what": "Exam Practice — bases, standards, GST",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/theory-base",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -2676,7 +2724,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/equation",
-       "what": "Accounting Equation Simulator"
+       "what": "Accounting Equation Simulator",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/accounting-equation",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -2781,7 +2839,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/drcr",
-       "what": "Debit & Credit Laboratory"
+       "what": "Debit & Credit Laboratory",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/journal-entries",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -2906,7 +2974,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/playground",
-       "what": "Transaction Playground — every transaction starts from its source document"
+       "what": "Transaction Playground — every transaction starts from its source document",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/journal-entries",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -3041,7 +3119,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/journal",
-       "what": "Journal & Ledger Simulator"
+       "what": "Journal & Ledger Simulator",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/journal-entries",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -3241,7 +3329,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/journal",
-       "what": "Journal & Ledger Simulator"
+       "what": "Journal & Ledger Simulator",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/ledger",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -3396,7 +3494,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/daybooks",
-       "what": "Subsidiary Books Lab — the Cash Book"
+       "what": "Subsidiary Books Lab — the Cash Book",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/cash-book",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -3526,7 +3634,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/daybooks",
-       "what": "Subsidiary Books Lab — the day books"
+       "what": "Subsidiary Books Lab — the day books",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/subsidiary-books",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -3621,7 +3739,9 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/gst",
-       "what": "GST Lab"
+       "what": "GST Lab",
+       "icon": "🌐",
+       "label": "Practise"
       }
      ],
      "read": {
@@ -3736,7 +3856,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/brs",
-       "what": "Bank Reconciliation Lab"
+       "what": "Bank Reconciliation Lab",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/bank-reconciliation",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -3846,7 +3976,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/tb",
-       "what": "Trial Balance Laboratory"
+       "what": "Trial Balance Laboratory",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/trial-balance",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -3961,7 +4101,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/depreciation",
-       "what": "Depreciation Lab"
+       "what": "Depreciation Lab",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/depreciation",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -4126,7 +4276,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/provisions",
-       "what": "Provisions & Reserves Lab"
+       "what": "Provisions & Reserves Lab",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/provisions-and-reserves",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -4271,7 +4431,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/rectify",
-       "what": "Rectification Lab"
+       "what": "Rectification Lab",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/rectification-of-errors",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -4401,7 +4571,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/statements",
-       "what": "Financial Statements Studio"
+       "what": "Financial Statements Studio",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/final-accounts",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -4516,7 +4696,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/adjust",
-       "what": "Adjustments Lab"
+       "what": "Adjustments Lab",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/final-accounts-adjustments",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -4691,7 +4881,17 @@
        "title": "Accounting Universe",
        "path": "Accounting-Universe/app/index.html",
        "route": "#/exam?ch=20",
-       "what": "Exam Practice — incomplete records"
+       "what": "Exam Practice — incomplete records",
+       "icon": "🌐",
+       "label": "Practise"
+      },
+      {
+       "title": "Accountancy Master",
+       "path": "accountancy/",
+       "route": "topics/incomplete-records",
+       "what": "",
+       "icon": "🎯",
+       "label": "Practise & test"
       }
      ],
      "read": {
@@ -4921,6 +5121,121 @@
     "Accounting-Universe/packs/traps.js"
    ],
    "more": []
+  },
+  {
+   "id": "acc12",
+   "title": "Accountancy · Class 12",
+   "short": "Acc 12",
+   "code": "CBSE XII · 055",
+   "accent": "a2",
+   "labs": [
+    {
+     "path": "accountancy/home",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Accountancy Master — Class 12",
+     "note": "13 topics · lessons, fresh questions, simulator labs, written answers, viva, mock papers"
+    }
+   ],
+   "guides": [],
+   "chapters": [],
+   "units": [],
+   "extras": [],
+   "appFiles": [],
+   "more": [
+    {
+     "path": "accountancy/topics/partnership-fundamentals",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Partnership Fundamentals"
+    },
+    {
+     "path": "accountancy/topics/goodwill",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Goodwill"
+    },
+    {
+     "path": "accountancy/topics/change-in-profit-sharing-ratio",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Change in Profit-Sharing Ratio"
+    },
+    {
+     "path": "accountancy/topics/admission-of-a-partner",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Admission of a Partner"
+    },
+    {
+     "path": "accountancy/topics/retirement-and-death-of-a-partner",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Retirement and Death of a Partner"
+    },
+    {
+     "path": "accountancy/topics/dissolution-of-partnership",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Dissolution of a Partnership Firm"
+    },
+    {
+     "path": "accountancy/topics/share-capital",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Accounting for Share Capital"
+    },
+    {
+     "path": "accountancy/topics/debentures",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Issue of Debentures"
+    },
+    {
+     "path": "accountancy/topics/company-financial-statements",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Financial Statements of a Company"
+    },
+    {
+     "path": "accountancy/topics/financial-statement-analysis",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Analysis of Financial Statements"
+    },
+    {
+     "path": "accountancy/topics/accounting-ratios",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Accounting Ratios"
+    },
+    {
+     "path": "accountancy/topics/cash-flow-statement",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Cash Flow Statement"
+    },
+    {
+     "path": "accountancy/topics/computerised-accounting",
+     "ext": "html",
+     "kb": 0,
+     "built": true,
+     "title": "Computerised Accounting (Part B option)"
+    }
+   ]
   },
   {
    "id": "bst",
@@ -6652,6 +6967,9 @@
  "counts": {
   "pdf": 158,
   "labs": 27,
-  "other": 1
- }
+  "other": 17
+ },
+ "builtApps": [
+  "accountancy/"
+ ]
 }

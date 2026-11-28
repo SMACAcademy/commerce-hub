@@ -40,7 +40,22 @@ def pdf_pages(path):
     return best or None
 
 
+# Folders of the website that are built by the publish workflow, not committed (library.json "built": {prefix: source}):
+# today the Accountancy Master app, built from Accountancy-Master/ into accountancy/. Links into them are taken as given.
+BUILT = {}
+
+
+def built(p):
+    return any(p.startswith(pre) for pre in BUILT)
+
+
 def fileinfo(p, title=None, **extra):
+    if built(p):
+        d = {'path': rel(p), 'ext': 'html', 'kb': 0, 'built': True}
+        if title:
+            d['title'] = title
+        d.update(extra)
+        return d
     fp = full(p)
     if not os.path.isfile(fp):
         errors.append(f'missing file: {p}')
@@ -111,12 +126,13 @@ def build_chapters(cfg, sec_id):
                     'labs': [{'path': L['path'], 'title': L['title'], 'foundation': L['foundation']} for L in lab_items if num in L['chapters']]})
     # apps (e.g. the Accounting Universe): a "Practise" link on each chapter that has a matching screen
     for app in cfg.get('apps', []):
-        if not os.path.isfile(full(app['path'])):
+        if not (built(app['path']) or os.path.isfile(full(app['path']))):
             errors.append(f"missing app: {app['path']}")
             continue
     for e in out:
-        e['apps'] = [{'title': a['title'], 'path': a['path'], 'route': a['routes'][str(e['num'])], 'what': a.get('what', {}).get(str(e['num']), '')}
-                     for a in cfg.get('apps', []) if str(e['num']) in a['routes'] and os.path.isfile(full(a['path']))]
+        e['apps'] = [{'title': a['title'], 'path': a['path'], 'route': a['routes'][str(e['num'])], 'what': a.get('what', {}).get(str(e['num']), ''),
+                      'icon': a.get('icon', '🌐'), 'label': a.get('label', 'Practise')}
+                     for a in cfg.get('apps', []) if str(e['num']) in a['routes'] and (built(a['path']) or os.path.isfile(full(a['path'])))]
     more = []
     for key in sorted(extra):
         meta = frag_meta(os.path.join(full(frag_dir), f'{key}_detail.html'))
@@ -210,7 +226,7 @@ def write_reader(cfg, sec, entries):
         tabs = ''.join(f'<a class="rtab{" on" if k == kind else ""}" href="{esc(os.path.basename(e["read"][k]))}">{ic} {l}</a>' for k, l, ic in KINDS if k in e['read'])
         pdf = e['files'].get(kind)
         pdf_link = f'<a class="rbtn" href="{up}site/view.html?f={esc(urllib_quote(pdf["path"]))}&amp;t={esc(urllib_quote(ctitle + " — " + label))}" title="Open the printable PDF">PDF</a>' if pdf else ''
-        app_link = ''.join(f'<a class="rbtn app" href="{up}{esc(a["path"])}{esc(a["route"])}" title="{esc(a["what"] or "Practise this chapter")} — {esc(a["title"])}">🌐 Practise</a>' for a in e.get('apps', []))
+        app_link = ''.join(f'<a class="rbtn app" href="{up}{esc(a["path"])}{esc(a["route"])}" title="{esc(a["what"] or "Practise this chapter")} — {esc(a["title"])}">{a.get("icon", "🌐")} {esc(a.get("label", "Practise"))}</a>' for a in e.get('apps', []))
         tocl = ''.join(f'<li class="l{lv}"><a href="#{i}">{esc(t)}</a></li>' for lv, i, t in toc)
         theme = re.search(r'<section class="chap (t\d)', body)
         page = f'''<!doctype html>
@@ -279,11 +295,12 @@ def urllib_quote(s):
 
 def main():
     lib = json.load(open(LIB, encoding='utf-8'))
+    BUILT.update(lib.get('built', {}))
     cat = {'title': lib['title'], 'tagline': lib.get('tagline', ''), 'built': time.strftime('%Y-%m-%d %H:%M'), 'sections': []}
     # featured apps shown at the top of the home page (under the search box)
     cat['featured'] = []
     for f in lib.get('featured', []):
-        if os.path.isfile(full(f['path'])):
+        if built(f['path']) or os.path.isfile(full(f['path'])):
             cat['featured'].append({k: f.get(k, '') for k in ('title', 'note', 'path', 'icon', 'sec')})
         else:
             errors.append(f"missing featured app: {f['path']}")
@@ -304,7 +321,7 @@ def main():
             gen_more = []
         sec['extras'] = gen_more
         # every file an app needs, so "Save for offline" can keep it working without the internet
-        sec['appFiles'] = sorted({os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, '/') for a in (s.get('chapters') or {}).get('apps', []) for d in a.get('offline', [])
+        sec['appFiles'] = sorted({os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, '/') for a in (s.get('chapters') or {}).get('apps', []) if not built(a['path']) for d in a.get('offline', [])
                                   for dp, _, fs in os.walk(full(d)) for f in fs if f.endswith(('.html', '.js', '.css'))})
         sec['more'] = [x for x in (fileinfo(m['path'], m['title']) for m in s.get('more', [])) if x]
         cat['sections'].append(sec)
@@ -324,6 +341,7 @@ def main():
         print('\n'.join('ERROR ' + e for e in errors))
         sys.exit(1)
     cat['counts'] = counts
+    cat['builtApps'] = sorted(BUILT)   # folders the publish workflow builds (tools/publish_site.py --app)
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
     print(f"site/catalog.json written: {len(cat['sections'])} sections, {sum(len(s['chapters']) for s in cat['sections'])} chapters, "
