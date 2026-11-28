@@ -65,6 +65,7 @@ if what == 'all':
 else:
     chs = CH if what == 'chapters' else [f'{int(args[1]):02d}']
     for c in chs:
+        if not os.path.exists(F(f'ch{c}_detail.html')): continue   # a chapter not written yet
         for mode in ('detail', 'cheat', 'quick'):
             render(mode, os.path.join(HERE, '..', 'chapter-pdfs', f'ch{c}_{mode}.pdf'), [f'ch{c}_{mode}'], 'Business Studies XI', f'bst_ch{c}_{mode}')
     if what == 'chapters':
