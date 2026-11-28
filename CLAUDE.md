@@ -62,7 +62,8 @@ Commerce-Hub/
 │           ├── Accountancy_Lab_Complete.html     hub + all 11 labs (Units 1–3 + Part C), 632 worked examples
 │           ├── chapter-labs/*.html               one file per lab (built output)
 │           └── src/  SPEC.md, labs.json, acckit.js, acc.css, accNNNN.js, build.py, build_all.py, rebuild_all.py, tests/
-└── Accounting-Universe/       ← business simulator on one accounting engine (Class 11 now; Class 12 + general later), see §12
+├── Accounting-Universe/       ← business simulator on one accounting engine (Class 11 now; Class 12 + general later), see §12
+└── Accountancy-Master/        ← practice-and-exam app for Accountancy Class 11 + 12 (Next.js), published at accountancy/, see §13
 ```
 
 Not in this repo (made in other chats, live in Claude; see `CBSE-11/Applied-Maths/Functions/README.md` and
@@ -288,7 +289,7 @@ Do not add CA or CMA material to this hub. `tools/html2pdf.py` (print any self-c
 
 ## 9. Git
 
-- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `bst-pdf:`, `site:`, `au:`, `docs:`.
+- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `bst-pdf:`, `site:`, `au:`, `am:`, `docs:`.
 - Commit the built outputs (PDFs, HTML labs) together with their sources so the folder is always usable.
 - **Public repository: source material is never committed.** Books, question papers, class notes, ICAI/NCERT/publisher
   PDFs and anything else supplied for writing content go in `_inputs/` (git-ignored); the older `**/reference/` and
@@ -416,4 +417,31 @@ Built one milestone at a time (wait for "continue"); Milestones 0–6g done 2026
 - Content packs in `packs/` (`class11.js` now: ABC_DEMO with assumptions, FIRST_FLOW, CEO notes, links to `site/read/acc/` notes).
 - Tests: `node --test "Accounting-Universe/tests/*.test.js"` (engine), `py -3.10 Accounting-Universe/tests/expected.py`
   (independent figures), `py -3.10 Accounting-Universe/tests/test_app.py` (browser, file://, 390 px). All must pass. Commit prefix `au:`.
+
+## 13. Accountancy Master — practice and exams, Class 11 and 12 (moved in 2026-11-28)
+
+The practice-first app from `accountancy-master/accountancy-master.github.io` (now archived) lives in `Accountancy-Master/`
+with its own README, AGENTS.md and docs. It is the hub's practice layer for Accountancy: level ladders, fresh
+generated questions with named-mistake feedback, rule cards with spaced review, 17 simulator labs, case studies,
+written answers marked point by point, a viva bank, timed CBSE-pattern mock papers, worksheets, glossary, mind maps,
+learner profiles in IndexedDB. Both classes: 15 Class 11 topics, 13 Class 12 topics. Overlaps with the hub's own labs
+and the Accounting Universe were kept on purpose (two ways to learn).
+- **Build.** Next.js static export under a base path: `cd Accountancy-Master && npm ci &&
+  AM_EXPORT=1 AM_BASE_PATH=/commerce-hub/accountancy npm run build` → `out/` (git-ignored; on Windows Git Bash set
+  `MSYS_NO_PATHCONV=1`). Windows builds name Next's prefetch files differently (harmless 404s locally); the real build runs
+  on Linux in `.github/workflows/pages.yml`, which caches `out/` by the hash of the app's sources and skips the build when
+  nothing changed, then runs `tools/publish_site.py --app accountancy=Accountancy-Master/out`.
+- **Base path.** `src/lib/basePath.ts` (`BASE_PATH`, `withBase`) for URLs written by hand (history.replaceState, the
+  service worker registration, manifest); `public/sw.js` derives its base from its own address, its scope is the app's
+  folder (the hub's root `sw.js` does not control it). Next adds the base to `<Link>`, router and assets itself.
+- **Look.** Tokens in `src/app/globals.css` (and `src/components/landing/landing.css`) carry the hub palette
+  (site/app.css: ink blue #2747A6, grey page, gold accents); fonts IBM Plex Sans / Bricolage Grotesque / Plex Mono via
+  next/font; the light/dark choice is shared with the hub (`hub:theme`, JSON). Sidebar and phone header link back to the hub.
+- **In the hub.** `site/library.json` `"built": {"accountancy/": "Accountancy-Master"}` lets catalog links point into
+  the built folder: a big card on Accountancy, a 🎯 "Practise & test" pill on each Class 11 chapter (`apps` routes →
+  `topics/<id>`), and the `acc12` section (one row per Class 12 topic). `tools/serve_site.py` serves `out/` at
+  `/accountancy/` and `/commerce-hub/accountancy/` for the local Hub.
+- **Licence.** Code MIT (`Accountancy-Master/LICENSE`); learning content CC BY-NC-SA 4.0 like the rest of the hub.
+- **Checks (kept light).** Its own suites still exist (`npm run check`, `npm run test:e2e`) but are not run on every
+  change; run `npm test` after editing its content or engine, and look at a few pages at 1280 and 390 px.
 
