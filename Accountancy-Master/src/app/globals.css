@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every colour, radius and shadow used by the screens lives here and is reached
+ * through Tailwind classes (bg-primary, text-ink, rounded-card, shadow-card ...). Components never carry hex values.
+ * The light theme is defined here; the dark theme redefines the same names below (see "Dark theme"), so every
+ * class works in both.
+ */
+@theme {
+  /* Page and surfaces: the Commerce Study Hub palette (site/app.css): a soft grey page, white cards, ink-blue primary. */
+  --color-canvas: #f2f4f3;
+  --color-surface: #ffffff;
+  /* A surface set into another one: a table header, a well, a muted row. */
+  --color-sunken: #f6f8f8;
+  --color-ink: #16202b;
+  --color-muted: #5b6773;
+  --color-edge: #d6dcdb;
+  --color-edge-deep: #b9c2c1;
+
+  /* Primary: the hub's ink blue */
+  --color-primary: #2747a6;
+  --color-primary-deep: #1b2f73;
+  --color-primary-soft: #e2e8f8;
+  --color-primary-ink: #213d94;
+
+  /* Accent: amber, for XP and streaks. Words on an amber fill are dark in both themes (on-accent). */
+  --color-accent: #e0a526;
+  --color-accent-deep: #9a6a0c;
+  --color-accent-soft: #fbefd3;
+  --color-accent-ink: #6b5200;
+  --color-on-accent: #16202b;
+
+  /* Errors only. danger is a fill (white words on it), danger-ink is the colour of an error's words on the page. */
+  --color-danger: #b4233a;
+  --color-danger-deep: #7e1527;
+  --color-danger-soft: #fce6ea;
+  --color-danger-ink: #b4233a;
+
+  --color-focus: #2747a6;
+
+  /*
+   * Hues of tiles: the thin top edge of a tile and the tint behind its icon say what kind of thing it is (practice,
+   * revision, papers ...). Each has a strong colour (the edge, an icon) and a soft one (the tint behind it).
+   * The strong colours are dark enough for small text on white and on their own soft tint (4.5:1, WCAG AA), and
+   * for white text on them. Words drawn on a strong hue fill take on-hue: white here, dark in the dark theme, whose
+   * strong hues are light.
+   */
+  --color-hue-green: #0f7b63;
+  --color-hue-green-soft: #dcf2eb;
+  --color-hue-teal: #0f766e;
+  --color-hue-teal-soft: #d5f3ef;
+  --color-hue-blue: #2747a6;
+  --color-hue-blue-soft: #e2e8f8;
+  --color-hue-violet: #7b3fd6;
+  --color-hue-violet-soft: #ede4fb;
+  --color-hue-rose: #be123c;
+  --color-hue-rose-soft: #fde2e8;
+  --color-hue-amber: #92400e;
+  --color-hue-amber-soft: #fdefd3;
+  --color-hue-orange: #c2410c;
+  --color-hue-orange-soft: #fde5d6;
+  --color-hue-sky: #0369a1;
+  --color-hue-sky-soft: #dbeffa;
+  --color-on-hue: #ffffff;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(20 30 60 / 0.05), 0 6px 18px -8px rgb(20 30 60 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(20 30 60 / 0.06), 0 12px 28px -10px rgb(20 30 60 / 0.2);
+  --shadow-pop: 0 24px 60px -16px rgb(10 20 50 / 0.45);
+
+  /* The Commerce Study Hub's fonts (site/app.css): IBM Plex Sans for text, Bricolage Grotesque for headings, Plex Mono. */
+  --font-sans: var(--font-plex-sans), 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-bricolage), 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Consolas, monospace;
+}
+
+/*
+ * Dark theme. The learner's choice is kept on the device and set on <html> as data-theme before the page paints
+ * (see ThemeScript); with no choice the system's preference is followed. The two blocks are the same values.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #0e1418;
+  --color-surface: #162027;
+  --color-sunken: #111a20;
+  --color-ink: #e5ebee;
+  --color-muted: #9aa7b1;
+  --color-edge: #2a3740;
+  --color-edge-deep: #3d4c56;
+  --color-primary: #3e5fc8;
+  --color-primary-deep: #2a4699;
+  --color-primary-soft: #1e2a4a;
+  --color-primary-ink: #93a9ff;
+  --color-accent: #f2c14e;
+  --color-accent-deep: #c8901a;
+  --color-accent-soft: #3a2e12;
+  --color-accent-ink: #f3d77a;
+  --color-danger: #d9475f;
+  --color-danger-deep: #ff9aaa;
+  --color-danger-soft: #3b1a22;
+  --color-danger-ink: #ff6e84;
+  --color-focus: #93a9ff;
+  --color-hue-green: #40cda6;
+  --color-hue-green-soft: #0f3a30;
+  --color-hue-teal: #2dd4bf;
+  --color-hue-teal-soft: #0f3532;
+  --color-hue-blue: #93a9ff;
+  --color-hue-blue-soft: #1e2a4a;
+  --color-hue-violet: #b994ff;
+  --color-hue-violet-soft: #2a1f4a;
+  --color-hue-rose: #fb7192;
+  --color-hue-rose-soft: #431a26;
+  --color-hue-amber: #fbbf24;
+  --color-hue-amber-soft: #3d2c09;
+  --color-hue-orange: #ff8d52;
+  --color-hue-orange-soft: #42230f;
+  --color-hue-sky: #5cc4f5;
+  --color-hue-sky-soft: #10304a;
+  --color-on-hue: #0e1418;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.35), 0 12px 28px -10px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 24px 60px -16px rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-canvas: #0e1418;
+    --color-surface: #162027;
+    --color-sunken: #111a20;
+    --color-ink: #e5ebee;
+    --color-muted: #9aa7b1;
+    --color-edge: #2a3740;
+    --color-edge-deep: #3d4c56;
+    --color-primary: #3e5fc8;
+    --color-primary-deep: #2a4699;
+    --color-primary-soft: #1e2a4a;
+    --color-primary-ink: #93a9ff;
+    --color-accent: #f2c14e;
+    --color-accent-deep: #c8901a;
+    --color-accent-soft: #3a2e12;
+    --color-accent-ink: #f3d77a;
+    --color-danger: #d9475f;
+    --color-danger-deep: #ff9aaa;
+    --color-danger-soft: #3b1a22;
+    --color-danger-ink: #ff6e84;
+    --color-focus: #93a9ff;
+    --color-hue-green: #40cda6;
+    --color-hue-green-soft: #0f3a30;
+    --color-hue-teal: #2dd4bf;
+    --color-hue-teal-soft: #0f3532;
+    --color-hue-blue: #93a9ff;
+    --color-hue-blue-soft: #1e2a4a;
+    --color-hue-violet: #b994ff;
+    --color-hue-violet-soft: #2a1f4a;
+    --color-hue-rose: #fb7192;
+    --color-hue-rose-soft: #431a26;
+    --color-hue-amber: #fbbf24;
+    --color-hue-amber-soft: #3d2c09;
+    --color-hue-orange: #ff8d52;
+    --color-hue-orange-soft: #42230f;
+    --color-hue-sky: #5cc4f5;
+    --color-hue-sky-soft: #10304a;
+    --color-on-hue: #0e1418;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px -8px rgb(0 0 0 / 0.5);
+    --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.35), 0 12px 28px -10px rgb(0 0 0 / 0.6);
+    --shadow-pop: 0 24px 60px -16px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 16px;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/*
+ * Printing. Ink-saving black on white: the page and anything marked print-plain lose their colours and backgrounds,
+ * and anything marked avoid-break is kept whole on one page.
+ */
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: white;
+    color: black;
+  }
+
+  .print-plain,
+  .print-plain * {
+    color: black !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .print-plain [data-testid="sheet-card"] {
+    border: 1px solid black;
+    border-radius: 0;
+  }
+
+  .avoid-break {
+    break-inside: avoid;
+  }
+
+  /*
+   * A mind map (components/maps/MindMap.tsx) prints whole, as it is folded, on one page: as wide as the page and no
+   * taller than it, in the light theme's colours whatever the theme on screen.
+   */
+  .map-print {
+    max-height: 92vh;
+    break-inside: avoid;
+    --color-surface: #ffffff;
+    --color-sunken: #f6f8f8;
+    --color-ink: #16202b;
+    --color-muted: #5b6773;
+    --color-edge: #d6dcdb;
+    --color-edge-deep: #b9c2c1;
+    --color-primary: #2747a6;
+    --color-primary-soft: #e2e8f8;
+    --color-primary-ink: #213d94;
+    --color-hue-green: #0f7b63;
+    --color-hue-sky: #0369a1;
+    --color-hue-amber: #92400e;
+    --color-hue-rose: #be123c;
+    --color-hue-violet: #7b3fd6;
+  }
+}
+
+/*
+ * The simulator (components/simulator). A coin is drawn once here and moved by transform alone; a deduction from a
+ * tank (drawings, a loss, a provision) is hatched, so that it is told apart without its colour.
+ */
+.sim-coin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #fde68a 0 30%, #f59e0b 55%, #b45309 100%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  will-change: transform, opacity;
+}
+
+.sim-deduction {
+  /* The stripes are softened by mixing, not by opacity, which would fade any words drawn on the deduction too. */
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-danger) 85%, transparent) 0 3px, transparent 3px 8px), var(--color-danger-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-coin {
+    display: none;
+  }
+}
+
+/* Headings in the hub's display face, as on the Study Hub pages. */
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.005em; }
