@@ -170,9 +170,16 @@
       "short": "Eco 12",
       "code": "CBSE XII · 030",
       "accent": "a3",
-      "planned": "Introductory Macroeconomics and Indian Economic Development — notes, cheat sheets and one-glance sheets — are on the way.",
       "labs": [],
-      "guides": [],
+      "guides": [
+        {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-12/Economics/Economics_XII_Complete_Study_Guide.pdf"},
+        {"kind": "cheat", "title": "Chapter Cheat Sheets", "path": "CBSE-12/Economics/Economics_XII_Chapter_Cheat_Sheets.pdf"},
+        {"kind": "quick", "title": "One-Glance Revision", "path": "CBSE-12/Economics/Economics_XII_One_Glance_Revision.pdf"}
+      ],
+      "chapters": {
+        "pdfs": "CBSE-12/Economics/chapter-pdfs",
+        "frags": "CBSE-12/Economics/src/frag"
+      },
       "more": []
     }
   ]

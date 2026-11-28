@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-11-28 21:13",
+ "built": "2026-11-28 23:33",
  "sections": [
   {
    "id": "maths",
@@ -9963,20 +9963,1914 @@
    "accent": "a3",
    "class": "12",
    "subject": "eco",
-   "planned": "Introductory Macroeconomics and Indian Economic Development — notes, cheat sheets and one-glance sheets — are on the way.",
+   "planned": "",
    "moreTitle": "",
    "labs": [],
-   "guides": [],
-   "chapters": [],
+   "guides": [
+    {
+     "path": "CBSE-12/Economics/Economics_XII_Complete_Study_Guide.pdf",
+     "ext": "pdf",
+     "kb": 11094,
+     "title": "Complete Study Guide",
+     "pages": 153,
+     "kind": "detail"
+    },
+    {
+     "path": "CBSE-12/Economics/Economics_XII_Chapter_Cheat_Sheets.pdf",
+     "ext": "pdf",
+     "kb": 7695,
+     "title": "Chapter Cheat Sheets",
+     "pages": 27,
+     "kind": "cheat"
+    },
+    {
+     "path": "CBSE-12/Economics/Economics_XII_One_Glance_Revision.pdf",
+     "ext": "pdf",
+     "kb": 387,
+     "title": "One-Glance Revision",
+     "pages": 3,
+     "kind": "quick"
+    }
+   ],
+   "chapters": [
+    {
+     "id": "eco12-ch1",
+     "num": 1,
+     "title": "Introduction",
+     "unit": "Chapter 1 · Unit 1 National Income and Related Aggregates",
+     "sub": "NCERT Macroeconomics Ch 1 · what macroeconomics studies · macro vs micro · why markets alone are not enough · Great Depression and Keynes · the capitalist economy · four sectors of the economy",
+     "marks": "Unit 1 · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch01_cheat.pdf",
+       "ext": "pdf",
+       "kb": 937,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch01_detail.pdf",
+       "ext": "pdf",
+       "kb": 1725,
+       "pages": 6
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch01_quick.pdf",
+       "ext": "pdf",
+       "kb": 100,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch01-detail.html",
+      "cheat": "site/read/eco12/ch01-cheat.html",
+      "quick": "site/read/eco12/ch01-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1.1 What is macroeconomics?",
+       "h": "site/read/eco12/ch01-detail.html#1-1-what-is-macroeconomics",
+       "l": 1
+      },
+      {
+       "t": "1.2 Macroeconomics and microeconomics",
+       "h": "site/read/eco12/ch01-detail.html#1-2-macroeconomics-and-microeconomics",
+       "l": 1
+      },
+      {
+       "t": "1.3 Why markets alone are not enough",
+       "h": "site/read/eco12/ch01-detail.html#1-3-why-markets-alone-are-not-enough",
+       "l": 1
+      },
+      {
+       "t": "1.4 Emergence of macroeconomics — the Great Depression and Keynes",
+       "h": "site/read/eco12/ch01-detail.html#1-4-emergence-of-macroeconomics-the-great-depres",
+       "l": 1
+      },
+      {
+       "t": "1.5 The context of the book — a capitalist economy",
+       "h": "site/read/eco12/ch01-detail.html#1-5-the-context-of-the-book-a-capitalist-economy",
+       "l": 1
+      },
+      {
+       "t": "1.6 The four sectors of the economy",
+       "h": "site/read/eco12/ch01-detail.html#1-6-the-four-sectors-of-the-economy",
+       "l": 1
+      },
+      {
+       "t": "1.7 Book notes (NCERT reprint 2026-27)",
+       "h": "site/read/eco12/ch01-detail.html#1-7-book-notes-ncert-reprint-2026-27",
+       "l": 1
+      },
+      {
+       "t": "1.8 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch01-detail.html#1-8-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "1.9 Assertion–Reason",
+       "h": "site/read/eco12/ch01-detail.html#1-9-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "1.10 Case-based questions",
+       "h": "site/read/eco12/ch01-detail.html#1-10-case-based-questions",
+       "l": 1
+      },
+      {
+       "t": "1.11 Numerical practice",
+       "h": "site/read/eco12/ch01-detail.html#1-11-numerical-practice",
+       "l": 1
+      },
+      {
+       "t": "1.12 Short answers (key points)",
+       "h": "site/read/eco12/ch01-detail.html#1-12-short-answers-key-points",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch2",
+     "num": 2,
+     "title": "National Income Accounting",
+     "unit": "Chapter 2 · Unit 1 National Income and Related Aggregates",
+     "sub": "NCERT Macroeconomics Ch 2 · final and intermediate goods · stocks and flows · investment and depreciation · circular flow · value added, expenditure and income methods · GDP, NDP, GNP, NNP at MP and FC · real and nominal GDP · GDP deflator · GDP and welfare",
+     "marks": "Unit 1 · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch02_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1102,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch02_detail.pdf",
+       "ext": "pdf",
+       "kb": 2583,
+       "pages": 15
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch02_quick.pdf",
+       "ext": "pdf",
+       "kb": 101,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch02-detail.html",
+      "cheat": "site/read/eco12/ch02-cheat.html",
+      "quick": "site/read/eco12/ch02-quick.html"
+     },
+     "topics": [
+      {
+       "t": "2.1 Basic concepts",
+       "h": "site/read/eco12/ch02-detail.html#2-1-basic-concepts",
+       "l": 1
+      },
+      {
+       "t": "(a) Consumption goods and capital goods",
+       "h": "site/read/eco12/ch02-detail.html#a-consumption-goods-and-capital-goods",
+       "l": 2
+      },
+      {
+       "t": "(b) Stocks and flows",
+       "h": "site/read/eco12/ch02-detail.html#b-stocks-and-flows",
+       "l": 2
+      },
+      {
+       "t": "(c) Investment, depreciation and net investment",
+       "h": "site/read/eco12/ch02-detail.html#c-investment-depreciation-and-net-investment",
+       "l": 2
+      },
+      {
+       "t": "2.2 Circular flow of income (two-sector model)",
+       "h": "site/read/eco12/ch02-detail.html#2-2-circular-flow-of-income-two-sector-model",
+       "l": 1
+      },
+      {
+       "t": "2.3 The product (value added) method",
+       "h": "site/read/eco12/ch02-detail.html#2-3-the-product-value-added-method",
+       "l": 1
+      },
+      {
+       "t": "(a) Double counting — the cotton-to-shirt chain (₹)",
+       "h": "site/read/eco12/ch02-detail.html#a-double-counting-the-cotton-to-shirt-chain",
+       "l": 2
+      },
+      {
+       "t": "(b) Gross and net value added; changes in stock",
+       "h": "site/read/eco12/ch02-detail.html#b-gross-and-net-value-added-changes-in-stock",
+       "l": 2
+      },
+      {
+       "t": "(c) Steps of the value added method for the whole economy",
+       "h": "site/read/eco12/ch02-detail.html#c-steps-of-the-value-added-method-for-the-whole-",
+       "l": 2
+      },
+      {
+       "t": "2.4 The expenditure method",
+       "h": "site/read/eco12/ch02-detail.html#2-4-the-expenditure-method",
+       "l": 1
+      },
+      {
+       "t": "2.5 The income method",
+       "h": "site/read/eco12/ch02-detail.html#2-5-the-income-method",
+       "l": 1
+      },
+      {
+       "t": "One data set, three methods — the same answer",
+       "h": "site/read/eco12/ch02-detail.html#one-data-set-three-methods-the-same-answer",
+       "l": 2
+      },
+      {
+       "t": "2.6 Aggregates related to national income",
+       "h": "site/read/eco12/ch02-detail.html#2-6-aggregates-related-to-national-income",
+       "l": 1
+      },
+      {
+       "t": "2.7 Nominal GDP, real GDP and the GDP deflator",
+       "h": "site/read/eco12/ch02-detail.html#2-7-nominal-gdp-real-gdp-and-the-gdp-deflator",
+       "l": 1
+      },
+      {
+       "t": "2.8 GDP and welfare",
+       "h": "site/read/eco12/ch02-detail.html#2-8-gdp-and-welfare",
+       "l": 1
+      },
+      {
+       "t": "2.10 CBSE-style numericals (fully solved)",
+       "h": "site/read/eco12/ch02-detail.html#2-10-cbse-style-numericals-fully-solved",
+       "l": 1
+      },
+      {
+       "t": "2.11 Book notes (NCERT reprint 2026-27)",
+       "h": "site/read/eco12/ch02-detail.html#2-11-book-notes-ncert-reprint-2026-27",
+       "l": 1
+      },
+      {
+       "t": "2.12 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch02-detail.html#2-12-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "2.13 Assertion–Reason",
+       "h": "site/read/eco12/ch02-detail.html#2-13-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "2.14 Case-based and data-based questions",
+       "h": "site/read/eco12/ch02-detail.html#2-14-case-based-and-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "2.15 Numerical practice (answers computed and checked)",
+       "h": "site/read/eco12/ch02-detail.html#2-15-numerical-practice-answers-computed-and-che",
+       "l": 1
+      },
+      {
+       "t": "2.16 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch02-detail.html#2-16-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch3",
+     "num": 3,
+     "title": "Money and Banking",
+     "unit": "Chapter 3 · Unit 2 Money and Banking",
+     "sub": "NCERT Macroeconomics Ch 3 · barter and its problems · functions of money · demand for money (read once) · supply of money (M1–M4) · money creation by commercial banks (deposit multiplier) · RBI and its functions · instruments of credit control · current policy rates",
+     "marks": "Unit 2 · 6 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch03_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1364,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch03_detail.pdf",
+       "ext": "pdf",
+       "kb": 1907,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch03_quick.pdf",
+       "ext": "pdf",
+       "kb": 97,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch03-detail.html",
+      "cheat": "site/read/eco12/ch03-cheat.html",
+      "quick": "site/read/eco12/ch03-quick.html"
+     },
+     "topics": [
+      {
+       "t": "3.1 Barter exchange and its problems",
+       "h": "site/read/eco12/ch03-detail.html#3-1-barter-exchange-and-its-problems",
+       "l": 1
+      },
+      {
+       "t": "3.2 Money: meaning and functions",
+       "h": "site/read/eco12/ch03-detail.html#3-2-money-meaning-and-functions",
+       "l": 1
+      },
+      {
+       "t": "3.3 Demand for money Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco12/ch03-detail.html#3-3-demand-for-money-not-in-2026-27-syllabus-rea",
+       "l": 1
+      },
+      {
+       "t": "3.4 Supply of money",
+       "h": "site/read/eco12/ch03-detail.html#3-4-supply-of-money",
+       "l": 1
+      },
+      {
+       "t": "3.5 Commercial banks and money creation",
+       "h": "site/read/eco12/ch03-detail.html#3-5-commercial-banks-and-money-creation",
+       "l": 1
+      },
+      {
+       "t": "3.6 Central bank — the Reserve Bank of India",
+       "h": "site/read/eco12/ch03-detail.html#3-6-central-bank-the-reserve-bank-of-india",
+       "l": 1
+      },
+      {
+       "t": "3.7 Instruments of credit control",
+       "h": "site/read/eco12/ch03-detail.html#3-7-instruments-of-credit-control",
+       "l": 1
+      },
+      {
+       "t": "Using the instruments against excess and deficient demand (link with Unit 3)",
+       "h": "site/read/eco12/ch03-detail.html#using-the-instruments-against-excess-and-deficie",
+       "l": 2
+      },
+      {
+       "t": "Current policy rates (verified on the RBI website, 28 November 2026)",
+       "h": "site/read/eco12/ch03-detail.html#current-policy-rates-verified-on-the-rbi-website",
+       "l": 2
+      },
+      {
+       "t": "3.8 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch03-detail.html#3-8-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "3.9 Assertion–Reason",
+       "h": "site/read/eco12/ch03-detail.html#3-9-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "3.10 Case-based and data-based questions",
+       "h": "site/read/eco12/ch03-detail.html#3-10-case-based-and-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "3.11 Numerical practice (answers computed and checked)",
+       "h": "site/read/eco12/ch03-detail.html#3-11-numerical-practice-answers-computed-and-che",
+       "l": 1
+      },
+      {
+       "t": "3.12 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch03-detail.html#3-12-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch4",
+     "num": 4,
+     "title": "Determination of Income and Employment",
+     "unit": "Chapter 4 · Unit 3 Determination of Income and Employment",
+     "sub": "NCERT Macroeconomics Ch 4 · ex ante and ex post · aggregate demand · APC, MPC, APS, MPS · equilibrium output (AD = AS and S = I) · investment multiplier · full employment · excess and deficient demand · fiscal and monetary measures",
+     "marks": "Unit 3 · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch04_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1460,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch04_detail.pdf",
+       "ext": "pdf",
+       "kb": 1316,
+       "pages": 12
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch04_quick.pdf",
+       "ext": "pdf",
+       "kb": 106,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch04-detail.html",
+      "cheat": "site/read/eco12/ch04-cheat.html",
+      "quick": "site/read/eco12/ch04-quick.html"
+     },
+     "topics": [
+      {
+       "t": "4.1 Ex ante and ex post: planned versus actual",
+       "h": "site/read/eco12/ch04-detail.html#4-1-ex-ante-and-ex-post-planned-versus-actual",
+       "l": 1
+      },
+      {
+       "t": "4.2 Aggregate demand and its components",
+       "h": "site/read/eco12/ch04-detail.html#4-2-aggregate-demand-and-its-components",
+       "l": 1
+      },
+      {
+       "t": "4.3 Consumption function and saving function",
+       "h": "site/read/eco12/ch04-detail.html#4-3-consumption-function-and-saving-function",
+       "l": 1
+      },
+      {
+       "t": "The four propensities",
+       "h": "site/read/eco12/ch04-detail.html#the-four-propensities",
+       "l": 2
+      },
+      {
+       "t": "Worked schedule — C = 50 + 0.75Y (₹ crore)",
+       "h": "site/read/eco12/ch04-detail.html#worked-schedule-c-50-0-75y-crore",
+       "l": 2
+      },
+      {
+       "t": "4.4 Investment",
+       "h": "site/read/eco12/ch04-detail.html#4-4-investment",
+       "l": 1
+      },
+      {
+       "t": "4.5 Short-run equilibrium output",
+       "h": "site/read/eco12/ch04-detail.html#4-5-short-run-equilibrium-output",
+       "l": 1
+      },
+      {
+       "t": "(A) AD = AS approach",
+       "h": "site/read/eco12/ch04-detail.html#a-ad-as-approach",
+       "l": 2
+      },
+      {
+       "t": "(B) Saving = Investment approach",
+       "h": "site/read/eco12/ch04-detail.html#b-saving-investment-approach",
+       "l": 2
+      },
+      {
+       "t": "4.6 Investment multiplier and its mechanism",
+       "h": "site/read/eco12/ch04-detail.html#4-6-investment-multiplier-and-its-mechanism",
+       "l": 1
+      },
+      {
+       "t": "Mechanism — round by round (ΔI = 50, MPC = 0.75)",
+       "h": "site/read/eco12/ch04-detail.html#mechanism-round-by-round-i-50-mpc-0-75",
+       "l": 2
+      },
+      {
+       "t": "4.7 Worked numericals",
+       "h": "site/read/eco12/ch04-detail.html#4-7-worked-numericals",
+       "l": 1
+      },
+      {
+       "t": "4.8 Paradox of thrift Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco12/ch04-detail.html#4-8-paradox-of-thrift-not-in-2026-27-syllabus-re",
+       "l": 1
+      },
+      {
+       "t": "4.9 Full employment and involuntary unemployment",
+       "h": "site/read/eco12/ch04-detail.html#4-9-full-employment-and-involuntary-unemployment",
+       "l": 1
+      },
+      {
+       "t": "4.10 Excess demand and deficient demand",
+       "h": "site/read/eco12/ch04-detail.html#4-10-excess-demand-and-deficient-demand",
+       "l": 1
+      },
+      {
+       "t": "4.11 Measures to correct excess and deficient demand",
+       "h": "site/read/eco12/ch04-detail.html#4-11-measures-to-correct-excess-and-deficient-de",
+       "l": 1
+      },
+      {
+       "t": "4.12 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch04-detail.html#4-12-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "4.13 Assertion–Reason",
+       "h": "site/read/eco12/ch04-detail.html#4-13-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "4.14 Case-based / competency-based questions",
+       "h": "site/read/eco12/ch04-detail.html#4-14-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "4.15 Numerical practice (answers)",
+       "h": "site/read/eco12/ch04-detail.html#4-15-numerical-practice-answers",
+       "l": 1
+      },
+      {
+       "t": "4.16 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch04-detail.html#4-16-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch5",
+     "num": 5,
+     "title": "Government Budget and the Economy",
+     "unit": "Chapter 5 · Unit 4 Government Budget and the Economy",
+     "sub": "NCERT Macroeconomics Ch 5 · meaning, objectives and components of the budget · revenue and capital receipts · revenue and capital expenditure · balanced, surplus and deficit budgets · revenue, fiscal and primary deficit · Union Budget 2026-27 · FRBM and debt · fiscal multipliers (read once)",
+     "marks": "Unit 4 · 6 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch05_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1121,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch05_detail.pdf",
+       "ext": "pdf",
+       "kb": 1886,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch05_quick.pdf",
+       "ext": "pdf",
+       "kb": 89,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch05-detail.html",
+      "cheat": "site/read/eco12/ch05-cheat.html",
+      "quick": "site/read/eco12/ch05-quick.html"
+     },
+     "topics": [
+      {
+       "t": "5.1 Government budget: meaning",
+       "h": "site/read/eco12/ch05-detail.html#5-1-government-budget-meaning",
+       "l": 1
+      },
+      {
+       "t": "5.2 Objectives of the government budget",
+       "h": "site/read/eco12/ch05-detail.html#5-2-objectives-of-the-government-budget",
+       "l": 1
+      },
+      {
+       "t": "5.3 Components of the budget",
+       "h": "site/read/eco12/ch05-detail.html#5-3-components-of-the-budget",
+       "l": 1
+      },
+      {
+       "t": "5.4 Budget receipts",
+       "h": "site/read/eco12/ch05-detail.html#5-4-budget-receipts",
+       "l": 1
+      },
+      {
+       "t": "Sorting practice — receipts (cover the last two columns and try)",
+       "h": "site/read/eco12/ch05-detail.html#sorting-practice-receipts-cover-the-last-two-col",
+       "l": 2
+      },
+      {
+       "t": "5.5 Budget expenditure",
+       "h": "site/read/eco12/ch05-detail.html#5-5-budget-expenditure",
+       "l": 1
+      },
+      {
+       "t": "Sorting practice — expenditure",
+       "h": "site/read/eco12/ch05-detail.html#sorting-practice-expenditure",
+       "l": 2
+      },
+      {
+       "t": "5.6 The Union Budget 2026-27 at a glance",
+       "h": "site/read/eco12/ch05-detail.html#5-6-the-union-budget-2026-27-at-a-glance",
+       "l": 1
+      },
+      {
+       "t": "5.7 Balanced, surplus and deficit budgets",
+       "h": "site/read/eco12/ch05-detail.html#5-7-balanced-surplus-and-deficit-budgets",
+       "l": 1
+      },
+      {
+       "t": "5.8 Measures of government deficit",
+       "h": "site/read/eco12/ch05-detail.html#5-8-measures-of-government-deficit",
+       "l": 1
+      },
+      {
+       "t": "Worked example 1 — all three deficits from a data set",
+       "h": "site/read/eco12/ch05-detail.html#worked-example-1-all-three-deficits-from-a-data-",
+       "l": 2
+      },
+      {
+       "t": "Worked example 2 — classify first, then compute (CBSE style)",
+       "h": "site/read/eco12/ch05-detail.html#worked-example-2-classify-first-then-compute-cbs",
+       "l": 2
+      },
+      {
+       "t": "Missing-value types (work backwards from the formula)",
+       "h": "site/read/eco12/ch05-detail.html#missing-value-types-work-backwards-from-the-form",
+       "l": 2
+      },
+      {
+       "t": "5.9 Deficits, debt and fiscal rules",
+       "h": "site/read/eco12/ch05-detail.html#5-9-deficits-debt-and-fiscal-rules",
+       "l": 1
+      },
+      {
+       "t": "Fiscal policy and the multipliers (Box 5.1) Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco12/ch05-detail.html#fiscal-policy-and-the-multipliers-box-5-1-not-in",
+       "l": 2
+      },
+      {
+       "t": "5.10 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch05-detail.html#5-10-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "5.11 Assertion–Reason",
+       "h": "site/read/eco12/ch05-detail.html#5-11-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "5.12 Case-based and data-based questions",
+       "h": "site/read/eco12/ch05-detail.html#5-12-case-based-and-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "5.13 Numerical practice (answers computed and checked)",
+       "h": "site/read/eco12/ch05-detail.html#5-13-numerical-practice-answers-computed-and-che",
+       "l": 1
+      },
+      {
+       "t": "5.14 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch05-detail.html#5-14-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch6",
+     "num": 6,
+     "title": "Open Economy Macroeconomics",
+     "unit": "Chapter 6 · Unit 5 Balance of Payments",
+     "sub": "NCERT Macroeconomics Ch 6 · open economy · balance of payments: current and capital account · autonomous and accommodating items · BoP surplus and deficit · India's BoP 2025-26 · foreign exchange rate · demand and supply of foreign exchange · flexible, fixed and managed floating rates · merits and demerits",
+     "marks": "Unit 5 · 6 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch06_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1332,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch06_detail.pdf",
+       "ext": "pdf",
+       "kb": 1403,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch06_quick.pdf",
+       "ext": "pdf",
+       "kb": 94,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch06-detail.html",
+      "cheat": "site/read/eco12/ch06-cheat.html",
+      "quick": "site/read/eco12/ch06-quick.html"
+     },
+     "topics": [
+      {
+       "t": "6.1 What is an open economy?",
+       "h": "site/read/eco12/ch06-detail.html#6-1-what-is-an-open-economy",
+       "l": 1
+      },
+      {
+       "t": "6.2 Balance of payments: meaning",
+       "h": "site/read/eco12/ch06-detail.html#6-2-balance-of-payments-meaning",
+       "l": 1
+      },
+      {
+       "t": "6.3 Current account",
+       "h": "site/read/eco12/ch06-detail.html#6-3-current-account",
+       "l": 1
+      },
+      {
+       "t": "6.4 Capital account",
+       "h": "site/read/eco12/ch06-detail.html#6-4-capital-account",
+       "l": 1
+      },
+      {
+       "t": "6.5 Autonomous and accommodating transactions; BoP surplus and deficit",
+       "h": "site/read/eco12/ch06-detail.html#6-5-autonomous-and-accommodating-transactions-bo",
+       "l": 1
+      },
+      {
+       "t": "Worked BoP (original data, US$ billion)",
+       "h": "site/read/eco12/ch06-detail.html#worked-bop-original-data-us-billion",
+       "l": 2
+      },
+      {
+       "t": "Classify the transactions (a favourite 3-mark question)",
+       "h": "site/read/eco12/ch06-detail.html#classify-the-transactions-a-favourite-3-mark-que",
+       "l": 2
+      },
+      {
+       "t": "6.6 India's balance of payments: an illustration (2025-26)",
+       "h": "site/read/eco12/ch06-detail.html#6-6-india-s-balance-of-payments-an-illustration-",
+       "l": 1
+      },
+      {
+       "t": "6.7 Foreign exchange rate",
+       "h": "site/read/eco12/ch06-detail.html#6-7-foreign-exchange-rate",
+       "l": 1
+      },
+      {
+       "t": "6.8 Determination of the exchange rate in a free market (flexible rate)",
+       "h": "site/read/eco12/ch06-detail.html#6-8-determination-of-the-exchange-rate-in-a-free",
+       "l": 1
+      },
+      {
+       "t": "6.9 Fixed exchange rate system",
+       "h": "site/read/eco12/ch06-detail.html#6-9-fixed-exchange-rate-system",
+       "l": 1
+      },
+      {
+       "t": "6.10 Merits and demerits of fixed and flexible rates",
+       "h": "site/read/eco12/ch06-detail.html#6-10-merits-and-demerits-of-fixed-and-flexible-r",
+       "l": 1
+      },
+      {
+       "t": "6.11 Managed floating",
+       "h": "site/read/eco12/ch06-detail.html#6-11-managed-floating",
+       "l": 1
+      },
+      {
+       "t": "6.12 Read once (beyond the 2026-27 syllabus) Not in 2026-27 syllabus — read once",
+       "h": "site/read/eco12/ch06-detail.html#6-12-read-once-beyond-the-2026-27-syllabus-not-i",
+       "l": 1
+      },
+      {
+       "t": "6.13 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch06-detail.html#6-13-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "6.14 Assertion–Reason",
+       "h": "site/read/eco12/ch06-detail.html#6-14-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "6.15 Case-based / competency-based questions",
+       "h": "site/read/eco12/ch06-detail.html#6-15-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "6.16 Numerical practice (answers)",
+       "h": "site/read/eco12/ch06-detail.html#6-16-numerical-practice-answers",
+       "l": 1
+      },
+      {
+       "t": "6.17 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch06-detail.html#6-17-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch7",
+     "num": 7,
+     "title": "Indian Economy on the Eve of Independence",
+     "unit": "Chapter 7 · Unit 6 Development Experience (1947-90) and Economic Reforms since 1991",
+     "sub": "NCERT Indian Economic Development Ch 1 · low development under colonial rule · agriculture · industry · foreign trade · demography · occupational structure · infrastructure · the economic legacy of 1947",
+     "marks": "Unit 6 · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch07_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1311,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch07_detail.pdf",
+       "ext": "pdf",
+       "kb": 1210,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch07_quick.pdf",
+       "ext": "pdf",
+       "kb": 90,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch07-detail.html",
+      "cheat": "site/read/eco12/ch07-cheat.html",
+      "quick": "site/read/eco12/ch07-quick.html"
+     },
+     "topics": [
+      {
+       "t": "7.1 Why begin with 1947?",
+       "h": "site/read/eco12/ch07-detail.html#7-1-why-begin-with-1947",
+       "l": 1
+      },
+      {
+       "t": "7.2 Low level of economic development under colonial rule",
+       "h": "site/read/eco12/ch07-detail.html#7-2-low-level-of-economic-development-under-colo",
+       "l": 1
+      },
+      {
+       "t": "7.3 Agricultural sector — stagnation",
+       "h": "site/read/eco12/ch07-detail.html#7-3-agricultural-sector-stagnation",
+       "l": 1
+      },
+      {
+       "t": "Causes of agricultural stagnation (4–6 marks)",
+       "h": "site/read/eco12/ch07-detail.html#causes-of-agricultural-stagnation-4-6-marks",
+       "l": 2
+      },
+      {
+       "t": "7.4 Industrial sector — deindustrialisation",
+       "h": "site/read/eco12/ch07-detail.html#7-4-industrial-sector-deindustrialisation",
+       "l": 1
+      },
+      {
+       "t": "Why did the handicrafts decline?",
+       "h": "site/read/eco12/ch07-detail.html#why-did-the-handicrafts-decline",
+       "l": 2
+      },
+      {
+       "t": "The slow rise of modern industry",
+       "h": "site/read/eco12/ch07-detail.html#the-slow-rise-of-modern-industry",
+       "l": 2
+      },
+      {
+       "t": "Shortcomings of the colonial industrial sector",
+       "h": "site/read/eco12/ch07-detail.html#shortcomings-of-the-colonial-industrial-sector",
+       "l": 2
+      },
+      {
+       "t": "7.5 Foreign trade — export surplus and the drain of wealth",
+       "h": "site/read/eco12/ch07-detail.html#7-5-foreign-trade-export-surplus-and-the-drain-o",
+       "l": 1
+      },
+      {
+       "t": "7.6 Demographic condition",
+       "h": "site/read/eco12/ch07-detail.html#7-6-demographic-condition",
+       "l": 1
+      },
+      {
+       "t": "Social indicators — then and now",
+       "h": "site/read/eco12/ch07-detail.html#social-indicators-then-and-now",
+       "l": 2
+      },
+      {
+       "t": "7.7 Occupational structure",
+       "h": "site/read/eco12/ch07-detail.html#7-7-occupational-structure",
+       "l": 1
+      },
+      {
+       "t": "7.8 Infrastructure",
+       "h": "site/read/eco12/ch07-detail.html#7-8-infrastructure",
+       "l": 1
+      },
+      {
+       "t": "Was British rule good for India? (balanced answer)",
+       "h": "site/read/eco12/ch07-detail.html#was-british-rule-good-for-india-balanced-answer",
+       "l": 2
+      },
+      {
+       "t": "7.9 The economic legacy of 1947 — summary",
+       "h": "site/read/eco12/ch07-detail.html#7-9-the-economic-legacy-of-1947-summary",
+       "l": 1
+      },
+      {
+       "t": "7.10 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch07-detail.html#7-10-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "7.11 Assertion–Reason",
+       "h": "site/read/eco12/ch07-detail.html#7-11-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "7.12 Case-based / data-based questions",
+       "h": "site/read/eco12/ch07-detail.html#7-12-case-based-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "7.13 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch07-detail.html#7-13-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch8",
+     "num": 8,
+     "title": "Indian Economy 1950–1990",
+     "unit": "Chapter 8 · Unit 6 Development Experience (1947-90) and Economic Reforms since 1991",
+     "sub": "NCERT Indian Economic Development Ch 2 · mixed economy and planning · goals of the Five Year Plans · land reforms · Green Revolution · marketed surplus · subsidies · public sector and IPR 1956 · small-scale industry · import substitution · appraisal · road to 1991",
+     "marks": "Unit 6 · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch08_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1293,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch08_detail.pdf",
+       "ext": "pdf",
+       "kb": 1222,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch08_quick.pdf",
+       "ext": "pdf",
+       "kb": 90,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch08-detail.html",
+      "cheat": "site/read/eco12/ch08-cheat.html",
+      "quick": "site/read/eco12/ch08-quick.html"
+     },
+     "topics": [
+      {
+       "t": "8.1 Choosing an economic system",
+       "h": "site/read/eco12/ch08-detail.html#8-1-choosing-an-economic-system",
+       "l": 1
+      },
+      {
+       "t": "8.2 The goals of the Five Year Plans",
+       "h": "site/read/eco12/ch08-detail.html#8-2-the-goals-of-the-five-year-plans",
+       "l": 1
+      },
+      {
+       "t": "8.3 Agriculture",
+       "h": "site/read/eco12/ch08-detail.html#8-3-agriculture",
+       "l": 1
+      },
+      {
+       "t": "A. Land reforms",
+       "h": "site/read/eco12/ch08-detail.html#a-land-reforms",
+       "l": 2
+      },
+      {
+       "t": "B. The Green Revolution",
+       "h": "site/read/eco12/ch08-detail.html#b-the-green-revolution",
+       "l": 2
+      },
+      {
+       "t": "Marketed surplus",
+       "h": "site/read/eco12/ch08-detail.html#marketed-surplus",
+       "l": 2
+      },
+      {
+       "t": "C. The debate over farm subsidies",
+       "h": "site/read/eco12/ch08-detail.html#c-the-debate-over-farm-subsidies",
+       "l": 2
+      },
+      {
+       "t": "D. Employment in agriculture — a failure",
+       "h": "site/read/eco12/ch08-detail.html#d-employment-in-agriculture-a-failure",
+       "l": 2
+      },
+      {
+       "t": "8.4 Industry and trade",
+       "h": "site/read/eco12/ch08-detail.html#8-4-industry-and-trade",
+       "l": 1
+      },
+      {
+       "t": "A. Why the public sector was given the leading role",
+       "h": "site/read/eco12/ch08-detail.html#a-why-the-public-sector-was-given-the-leading-ro",
+       "l": 2
+      },
+      {
+       "t": "B. Industrial Policy Resolution 1956 (IPR 1956)",
+       "h": "site/read/eco12/ch08-detail.html#b-industrial-policy-resolution-1956-ipr-1956",
+       "l": 2
+      },
+      {
+       "t": "Industrial licensing — how the private sector was controlled",
+       "h": "site/read/eco12/ch08-detail.html#industrial-licensing-how-the-private-sector-was-",
+       "l": 2
+      },
+      {
+       "t": "C. Small-scale industry (SSI) — role and importance",
+       "h": "site/read/eco12/ch08-detail.html#c-small-scale-industry-ssi-role-and-importance",
+       "l": 2
+      },
+      {
+       "t": "D. Trade policy — import substitution",
+       "h": "site/read/eco12/ch08-detail.html#d-trade-policy-import-substitution",
+       "l": 2
+      },
+      {
+       "t": "E. Effects of the industrial and trade policies",
+       "h": "site/read/eco12/ch08-detail.html#e-effects-of-the-industrial-and-trade-policies",
+       "l": 2
+      },
+      {
+       "t": "8.5 Appraisal of 1950–1990",
+       "h": "site/read/eco12/ch08-detail.html#8-5-appraisal-of-1950-1990",
+       "l": 1
+      },
+      {
+       "t": "8.6 Why the 1991 reforms followed (link to hub Chapter 9)",
+       "h": "site/read/eco12/ch08-detail.html#8-6-why-the-1991-reforms-followed-link-to-hub-ch",
+       "l": 1
+      },
+      {
+       "t": "8.7 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch08-detail.html#8-7-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "8.8 Assertion–Reason",
+       "h": "site/read/eco12/ch08-detail.html#8-8-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "8.9 Case-based / data-based questions",
+       "h": "site/read/eco12/ch08-detail.html#8-9-case-based-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "8.10 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch08-detail.html#8-10-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch9",
+     "num": 9,
+     "title": "Liberalisation, Privatisation and Globalisation: An Appraisal",
+     "unit": "Chapter 9 · Unit 6 Development Experience (1947-90) and Economic Reforms since 1991",
+     "sub": "NCERT Indian Economic Development Ch 3 · the 1991 crisis · New Economic Policy: stabilisation and structural reform · liberalisation · privatisation and disinvestment · globalisation, outsourcing, WTO · appraisal · demonetisation · GST",
+     "marks": "Unit 6 · 12 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch09_cheat.pdf",
+       "ext": "pdf",
+       "kb": 835,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch09_detail.pdf",
+       "ext": "pdf",
+       "kb": 1125,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch09_quick.pdf",
+       "ext": "pdf",
+       "kb": 96,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch09-detail.html",
+      "cheat": "site/read/eco12/ch09-cheat.html",
+      "quick": "site/read/eco12/ch09-quick.html"
+     },
+     "topics": [
+      {
+       "t": "9.1 From planning to reform: why change was needed",
+       "h": "site/read/eco12/ch09-detail.html#9-1-from-planning-to-reform-why-change-was-neede",
+       "l": 1
+      },
+      {
+       "t": "9.2 The 1991 economic crisis — background",
+       "h": "site/read/eco12/ch09-detail.html#9-2-the-1991-economic-crisis-background",
+       "l": 1
+      },
+      {
+       "t": "9.3 The New Economic Policy: stabilisation and structural reform",
+       "h": "site/read/eco12/ch09-detail.html#9-3-the-new-economic-policy-stabilisation-and-st",
+       "l": 1
+      },
+      {
+       "t": "9.4 Liberalisation",
+       "h": "site/read/eco12/ch09-detail.html#9-4-liberalisation",
+       "l": 1
+      },
+      {
+       "t": "(a) Deregulation of the industrial sector",
+       "h": "site/read/eco12/ch09-detail.html#a-deregulation-of-the-industrial-sector",
+       "l": 2
+      },
+      {
+       "t": "(b) Financial sector reforms",
+       "h": "site/read/eco12/ch09-detail.html#b-financial-sector-reforms",
+       "l": 2
+      },
+      {
+       "t": "(c) Tax reforms (fiscal policy reforms)",
+       "h": "site/read/eco12/ch09-detail.html#c-tax-reforms-fiscal-policy-reforms",
+       "l": 2
+      },
+      {
+       "t": "(d) Foreign exchange reforms",
+       "h": "site/read/eco12/ch09-detail.html#d-foreign-exchange-reforms",
+       "l": 2
+      },
+      {
+       "t": "(e) Trade and investment policy reforms",
+       "h": "site/read/eco12/ch09-detail.html#e-trade-and-investment-policy-reforms",
+       "l": 2
+      },
+      {
+       "t": "9.5 Privatisation and disinvestment",
+       "h": "site/read/eco12/ch09-detail.html#9-5-privatisation-and-disinvestment",
+       "l": 1
+      },
+      {
+       "t": "Maharatnas, Navratnas and Miniratnas",
+       "h": "site/read/eco12/ch09-detail.html#maharatnas-navratnas-and-miniratnas",
+       "l": 2
+      },
+      {
+       "t": "9.6 Globalisation",
+       "h": "site/read/eco12/ch09-detail.html#9-6-globalisation",
+       "l": 1
+      },
+      {
+       "t": "Outsourcing",
+       "h": "site/read/eco12/ch09-detail.html#outsourcing",
+       "l": 2
+      },
+      {
+       "t": "World Trade Organisation (WTO)",
+       "h": "site/read/eco12/ch09-detail.html#world-trade-organisation-wto",
+       "l": 2
+      },
+      {
+       "t": "9.7 Indian economy during reforms: an appraisal",
+       "h": "site/read/eco12/ch09-detail.html#9-7-indian-economy-during-reforms-an-appraisal",
+       "l": 1
+      },
+      {
+       "t": "Criticisms of the reforms",
+       "h": "site/read/eco12/ch09-detail.html#criticisms-of-the-reforms",
+       "l": 2
+      },
+      {
+       "t": "9.8 Demonetisation (8 November 2016)",
+       "h": "site/read/eco12/ch09-detail.html#9-8-demonetisation-8-november-2016",
+       "l": 1
+      },
+      {
+       "t": "9.9 Goods and Services Tax (GST)",
+       "h": "site/read/eco12/ch09-detail.html#9-9-goods-and-services-tax-gst",
+       "l": 1
+      },
+      {
+       "t": "Worked example: how GST taxes only the value added",
+       "h": "site/read/eco12/ch09-detail.html#worked-example-how-gst-taxes-only-the-value-adde",
+       "l": 2
+      },
+      {
+       "t": "9.10 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch09-detail.html#9-10-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "9.11 Assertion–Reason",
+       "h": "site/read/eco12/ch09-detail.html#9-11-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "9.12 Case-based / data-based questions",
+       "h": "site/read/eco12/ch09-detail.html#9-12-case-based-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "9.13 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch09-detail.html#9-13-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch10",
+     "num": 10,
+     "title": "Human Capital Formation in India",
+     "unit": "Chapter 10 · Unit 7 Current Challenges facing Indian Economy",
+     "sub": "NCERT Indian Economic Development Ch 4 · how people become a resource · sources of human capital · physical vs human capital · human capital and growth · human capital vs human development · government's role · growth of the education sector · future prospects",
+     "marks": "Unit 7 · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch10_cheat.pdf",
+       "ext": "pdf",
+       "kb": 896,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch10_detail.pdf",
+       "ext": "pdf",
+       "kb": 1231,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch10_quick.pdf",
+       "ext": "pdf",
+       "kb": 90,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch10-detail.html",
+      "cheat": "site/read/eco12/ch10-cheat.html",
+      "quick": "site/read/eco12/ch10-quick.html"
+     },
+     "topics": [
+      {
+       "t": "10.1 How people become a resource",
+       "h": "site/read/eco12/ch10-detail.html#10-1-how-people-become-a-resource",
+       "l": 1
+      },
+      {
+       "t": "10.2 Sources of human capital formation",
+       "h": "site/read/eco12/ch10-detail.html#10-2-sources-of-human-capital-formation",
+       "l": 1
+      },
+      {
+       "t": "10.3 Physical capital and human capital",
+       "h": "site/read/eco12/ch10-detail.html#10-3-physical-capital-and-human-capital",
+       "l": 1
+      },
+      {
+       "t": "10.4 Human capital and economic growth",
+       "h": "site/read/eco12/ch10-detail.html#10-4-human-capital-and-economic-growth",
+       "l": 1
+      },
+      {
+       "t": "10.5 Human capital and human development",
+       "h": "site/read/eco12/ch10-detail.html#10-5-human-capital-and-human-development",
+       "l": 1
+      },
+      {
+       "t": "10.6 State of human capital formation in India: the role of government",
+       "h": "site/read/eco12/ch10-detail.html#10-6-state-of-human-capital-formation-in-india-t",
+       "l": 1
+      },
+      {
+       "t": "10.7 Growth of the education sector in India",
+       "h": "site/read/eco12/ch10-detail.html#10-7-growth-of-the-education-sector-in-india",
+       "l": 1
+      },
+      {
+       "t": "Government expenditure on education",
+       "h": "site/read/eco12/ch10-detail.html#government-expenditure-on-education",
+       "l": 2
+      },
+      {
+       "t": "Educational achievements",
+       "h": "site/read/eco12/ch10-detail.html#educational-achievements",
+       "l": 2
+      },
+      {
+       "t": "10.8 Future prospects",
+       "h": "site/read/eco12/ch10-detail.html#10-8-future-prospects",
+       "l": 1
+      },
+      {
+       "t": "Problems of human capital formation in India",
+       "h": "site/read/eco12/ch10-detail.html#problems-of-human-capital-formation-in-india",
+       "l": 2
+      },
+      {
+       "t": "10.9 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch10-detail.html#10-9-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "10.10 Assertion–Reason",
+       "h": "site/read/eco12/ch10-detail.html#10-10-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "10.11 Case-based / data-based questions",
+       "h": "site/read/eco12/ch10-detail.html#10-11-case-based-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "10.12 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch10-detail.html#10-12-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch11",
+     "num": 11,
+     "title": "Rural Development",
+     "unit": "Chapter 11 · Unit 7 Current Challenges facing Indian Economy",
+     "sub": "NCERT Indian Economic Development Ch 5 · meaning and key issues · rural credit (institutional and non-institutional, NABARD, RRBs, cooperatives, SHGs, microfinance, KCC) · agricultural marketing · cooperatives · diversification · organic farming",
+     "marks": "Unit 7 · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch11_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1318,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch11_detail.pdf",
+       "ext": "pdf",
+       "kb": 1146,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch11_quick.pdf",
+       "ext": "pdf",
+       "kb": 93,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch11-detail.html",
+      "cheat": "site/read/eco12/ch11-cheat.html",
+      "quick": "site/read/eco12/ch11-quick.html"
+     },
+     "topics": [
+      {
+       "t": "11.1 What is rural development?",
+       "h": "site/read/eco12/ch11-detail.html#11-1-what-is-rural-development",
+       "l": 1
+      },
+      {
+       "t": "11.2 Rural credit — why farmers need to borrow",
+       "h": "site/read/eco12/ch11-detail.html#11-2-rural-credit-why-farmers-need-to-borrow",
+       "l": 1
+      },
+      {
+       "t": "Sources of rural credit",
+       "h": "site/read/eco12/ch11-detail.html#sources-of-rural-credit",
+       "l": 2
+      },
+      {
+       "t": "How the formal rural credit system grew — the milestones",
+       "h": "site/read/eco12/ch11-detail.html#how-the-formal-rural-credit-system-grew-the-mile",
+       "l": 2
+      },
+      {
+       "t": "11.3 Self-Help Groups (SHGs) and micro-credit",
+       "h": "site/read/eco12/ch11-detail.html#11-3-self-help-groups-shgs-and-micro-credit",
+       "l": 1
+      },
+      {
+       "t": "Rural banking — a critical appraisal (6 marks)",
+       "h": "site/read/eco12/ch11-detail.html#rural-banking-a-critical-appraisal-6-marks",
+       "l": 2
+      },
+      {
+       "t": "11.4 Agricultural marketing",
+       "h": "site/read/eco12/ch11-detail.html#11-4-agricultural-marketing",
+       "l": 1
+      },
+      {
+       "t": "Emerging alternate marketing channels",
+       "h": "site/read/eco12/ch11-detail.html#emerging-alternate-marketing-channels",
+       "l": 2
+      },
+      {
+       "t": "11.5 Role of cooperatives in credit and marketing",
+       "h": "site/read/eco12/ch11-detail.html#11-5-role-of-cooperatives-in-credit-and-marketin",
+       "l": 1
+      },
+      {
+       "t": "11.6 Diversification into productive activities",
+       "h": "site/read/eco12/ch11-detail.html#11-6-diversification-into-productive-activities",
+       "l": 1
+      },
+      {
+       "t": "11.7 Sustainable development and organic farming",
+       "h": "site/read/eco12/ch11-detail.html#11-7-sustainable-development-and-organic-farming",
+       "l": 1
+      },
+      {
+       "t": "11.8 Book notes (NCERT reprint 2026-27)",
+       "h": "site/read/eco12/ch11-detail.html#11-8-book-notes-ncert-reprint-2026-27",
+       "l": 1
+      },
+      {
+       "t": "11.9 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch11-detail.html#11-9-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "11.10 Assertion–Reason",
+       "h": "site/read/eco12/ch11-detail.html#11-10-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "11.11 Case-based / data-based questions",
+       "h": "site/read/eco12/ch11-detail.html#11-11-case-based-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "11.12 Short- and long-answer questions (key points)",
+       "h": "site/read/eco12/ch11-detail.html#11-12-short-and-long-answer-questions-key-points",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch12",
+     "num": 12,
+     "title": "Employment: Growth, Informalisation and Other Issues",
+     "unit": "Chapter 12 · Unit 7 Current Challenges facing Indian Economy",
+     "sub": "NCERT Indian Economic Development Ch 6 · workers and economic activity · LFPR, WPR, unemployment rate (PLFS 2025) · self-employed, regular and casual workers · workforce by sector · jobless growth and casualisation · formal and informal sectors · types of unemployment · government and employment generation",
+     "marks": "Unit 7 · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch12_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1121,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch12_detail.pdf",
+       "ext": "pdf",
+       "kb": 1114,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch12_quick.pdf",
+       "ext": "pdf",
+       "kb": 90,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch12-detail.html",
+      "cheat": "site/read/eco12/ch12-cheat.html",
+      "quick": "site/read/eco12/ch12-quick.html"
+     },
+     "topics": [
+      {
+       "t": "12.1 Work, economic activity and workers",
+       "h": "site/read/eco12/ch12-detail.html#12-1-work-economic-activity-and-workers",
+       "l": 1
+      },
+      {
+       "t": "12.2 How employment is measured — the three ratios",
+       "h": "site/read/eco12/ch12-detail.html#12-2-how-employment-is-measured-the-three-ratios",
+       "l": 1
+      },
+      {
+       "t": "12.3 Participation of people in employment (PLFS 2025)",
+       "h": "site/read/eco12/ch12-detail.html#12-3-participation-of-people-in-employment-plfs-",
+       "l": 1
+      },
+      {
+       "t": "12.4 Self-employed and hired workers (status of employment)",
+       "h": "site/read/eco12/ch12-detail.html#12-4-self-employed-and-hired-workers-status-of-e",
+       "l": 1
+      },
+      {
+       "t": "12.5 Employment in firms, factories and offices — workforce by industry",
+       "h": "site/read/eco12/ch12-detail.html#12-5-employment-in-firms-factories-and-offices-w",
+       "l": 1
+      },
+      {
+       "t": "12.6 Growth and changing structure of employment",
+       "h": "site/read/eco12/ch12-detail.html#12-6-growth-and-changing-structure-of-employment",
+       "l": 1
+      },
+      {
+       "t": "12.7 Informalisation of the Indian workforce",
+       "h": "site/read/eco12/ch12-detail.html#12-7-informalisation-of-the-indian-workforce",
+       "l": 1
+      },
+      {
+       "t": "12.8 Unemployment",
+       "h": "site/read/eco12/ch12-detail.html#12-8-unemployment",
+       "l": 1
+      },
+      {
+       "t": "Types of unemployment",
+       "h": "site/read/eco12/ch12-detail.html#types-of-unemployment",
+       "l": 2
+      },
+      {
+       "t": "12.9 Government and employment generation",
+       "h": "site/read/eco12/ch12-detail.html#12-9-government-and-employment-generation",
+       "l": 1
+      },
+      {
+       "t": "12.10 Book notes (NCERT reprint 2026-27)",
+       "h": "site/read/eco12/ch12-detail.html#12-10-book-notes-ncert-reprint-2026-27",
+       "l": 1
+      },
+      {
+       "t": "12.11 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch12-detail.html#12-11-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "12.12 Assertion–Reason",
+       "h": "site/read/eco12/ch12-detail.html#12-12-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "12.13 Case-based / data-based questions",
+       "h": "site/read/eco12/ch12-detail.html#12-13-case-based-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "12.14 Short- and long-answer questions (key points)",
+       "h": "site/read/eco12/ch12-detail.html#12-14-short-and-long-answer-questions-key-points",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch13",
+     "num": 13,
+     "title": "Environment and Sustainable Development",
+     "unit": "Chapter 13 · Unit 7 Current Challenges facing Indian Economy",
+     "sub": "NCERT Indian Economic Development Ch 7 · functions of the environment · carrying and absorptive capacity · environmental crisis · India's environment · global warming · ozone depletion · sustainable development and its strategies",
+     "marks": "Unit 7 · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch13_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1018,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch13_detail.pdf",
+       "ext": "pdf",
+       "kb": 1173,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch13_quick.pdf",
+       "ext": "pdf",
+       "kb": 92,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch13-detail.html",
+      "cheat": "site/read/eco12/ch13-cheat.html",
+      "quick": "site/read/eco12/ch13-quick.html"
+     },
+     "topics": [
+      {
+       "t": "13.1 What is the environment?",
+       "h": "site/read/eco12/ch13-detail.html#13-1-what-is-the-environment",
+       "l": 1
+      },
+      {
+       "t": "13.2 Functions of the environment",
+       "h": "site/read/eco12/ch13-detail.html#13-2-functions-of-the-environment",
+       "l": 1
+      },
+      {
+       "t": "Renewable and non-renewable resources",
+       "h": "site/read/eco12/ch13-detail.html#renewable-and-non-renewable-resources",
+       "l": 2
+      },
+      {
+       "t": "Carrying capacity and absorptive capacity",
+       "h": "site/read/eco12/ch13-detail.html#carrying-capacity-and-absorptive-capacity",
+       "l": 2
+      },
+      {
+       "t": "13.3 The environmental crisis",
+       "h": "site/read/eco12/ch13-detail.html#13-3-the-environmental-crisis",
+       "l": 1
+      },
+      {
+       "t": "Is the environmental crisis a recent phenomenon? (supply–demand reversal)",
+       "h": "site/read/eco12/ch13-detail.html#is-the-environmental-crisis-a-recent-phenomenon-",
+       "l": 2
+      },
+      {
+       "t": "Opportunity cost of negative environmental impacts",
+       "h": "site/read/eco12/ch13-detail.html#opportunity-cost-of-negative-environmental-impac",
+       "l": 2
+      },
+      {
+       "t": "13.4 State of India's environment",
+       "h": "site/read/eco12/ch13-detail.html#13-4-state-of-india-s-environment",
+       "l": 1
+      },
+      {
+       "t": "(i) Land degradation",
+       "h": "site/read/eco12/ch13-detail.html#i-land-degradation",
+       "l": 2
+      },
+      {
+       "t": "(ii) Biodiversity loss",
+       "h": "site/read/eco12/ch13-detail.html#ii-biodiversity-loss",
+       "l": 2
+      },
+      {
+       "t": "(iii) Air pollution",
+       "h": "site/read/eco12/ch13-detail.html#iii-air-pollution",
+       "l": 2
+      },
+      {
+       "t": "(iv) Fresh water and (v) solid waste",
+       "h": "site/read/eco12/ch13-detail.html#iv-fresh-water-and-v-solid-waste",
+       "l": 2
+      },
+      {
+       "t": "13.5 Global warming",
+       "h": "site/read/eco12/ch13-detail.html#13-5-global-warming",
+       "l": 1
+      },
+      {
+       "t": "Effects",
+       "h": "site/read/eco12/ch13-detail.html#effects",
+       "l": 2
+      },
+      {
+       "t": "The world's response and India's commitments",
+       "h": "site/read/eco12/ch13-detail.html#the-world-s-response-and-india-s-commitments",
+       "l": 2
+      },
+      {
+       "t": "13.6 Ozone depletion",
+       "h": "site/read/eco12/ch13-detail.html#13-6-ozone-depletion",
+       "l": 1
+      },
+      {
+       "t": "13.7 Sustainable development",
+       "h": "site/read/eco12/ch13-detail.html#13-7-sustainable-development",
+       "l": 1
+      },
+      {
+       "t": "Herman Daly's five conditions for sustainable development",
+       "h": "site/read/eco12/ch13-detail.html#herman-daly-s-five-conditions-for-sustainable-de",
+       "l": 2
+      },
+      {
+       "t": "13.8 Strategies for sustainable development",
+       "h": "site/read/eco12/ch13-detail.html#13-8-strategies-for-sustainable-development",
+       "l": 1
+      },
+      {
+       "t": "13.9 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch13-detail.html#13-9-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "13.10 Assertion–Reason",
+       "h": "site/read/eco12/ch13-detail.html#13-10-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "13.11 Case-based and data-based questions",
+       "h": "site/read/eco12/ch13-detail.html#13-11-case-based-and-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "13.12 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch13-detail.html#13-12-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "eco12-ch14",
+     "num": 14,
+     "title": "Comparative Development Experiences of India and its Neighbours",
+     "unit": "Chapter 14 · Unit 8 Development Experience of India: A Comparison with Neighbours",
+     "sub": "NCERT Indian Economic Development Ch 8 · development paths of India, China and Pakistan · Great Leap Forward, Cultural Revolution, 1978 reforms · Pakistan's mixed economy and reforms · demography · GDP and sectors · human development · appraisal",
+     "marks": "Unit 8 · 8 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch14_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1112,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch14_detail.pdf",
+       "ext": "pdf",
+       "kb": 1115,
+       "pages": 12
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/ch14_quick.pdf",
+       "ext": "pdf",
+       "kb": 89,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/eco12/ch14-detail.html",
+      "cheat": "site/read/eco12/ch14-cheat.html",
+      "quick": "site/read/eco12/ch14-quick.html"
+     },
+     "topics": [
+      {
+       "t": "14.1 Why compare India with its neighbours?",
+       "h": "site/read/eco12/ch14-detail.html#14-1-why-compare-india-with-its-neighbours",
+       "l": 1
+      },
+      {
+       "t": "14.2 Development paths — a snapshot",
+       "h": "site/read/eco12/ch14-detail.html#14-2-development-paths-a-snapshot",
+       "l": 1
+      },
+      {
+       "t": "China: from command economy to \"market with Chinese characteristics\"",
+       "h": "site/read/eco12/ch14-detail.html#china-from-command-economy-to-market-with-chines",
+       "l": 2
+      },
+      {
+       "t": "Pakistan: a mixed economy with stop–go growth",
+       "h": "site/read/eco12/ch14-detail.html#pakistan-a-mixed-economy-with-stop-go-growth",
+       "l": 2
+      },
+      {
+       "t": "14.3 Demographic indicators",
+       "h": "site/read/eco12/ch14-detail.html#14-3-demographic-indicators",
+       "l": 1
+      },
+      {
+       "t": "14.4 Gross domestic product and sectors",
+       "h": "site/read/eco12/ch14-detail.html#14-4-gross-domestic-product-and-sectors",
+       "l": 1
+      },
+      {
+       "t": "Sectoral composition: output and employment",
+       "h": "site/read/eco12/ch14-detail.html#sectoral-composition-output-and-employment",
+       "l": 2
+      },
+      {
+       "t": "14.5 Indicators of human development",
+       "h": "site/read/eco12/ch14-detail.html#14-5-indicators-of-human-development",
+       "l": 1
+      },
+      {
+       "t": "14.6 Development strategies — an appraisal",
+       "h": "site/read/eco12/ch14-detail.html#14-6-development-strategies-an-appraisal",
+       "l": 1
+      },
+      {
+       "t": "China: why reform in 1978, and why it worked",
+       "h": "site/read/eco12/ch14-detail.html#china-why-reform-in-1978-and-why-it-worked",
+       "l": 2
+      },
+      {
+       "t": "Pakistan: reasons for the slowdown and the re-emergence of poverty",
+       "h": "site/read/eco12/ch14-detail.html#pakistan-reasons-for-the-slowdown-and-the-re-eme",
+       "l": 2
+      },
+      {
+       "t": "India: a moderate performer with democratic strengths",
+       "h": "site/read/eco12/ch14-detail.html#india-a-moderate-performer-with-democratic-stren",
+       "l": 2
+      },
+      {
+       "t": "The three strategies at a glance",
+       "h": "site/read/eco12/ch14-detail.html#the-three-strategies-at-a-glance",
+       "l": 2
+      },
+      {
+       "t": "14.7 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/eco12/ch14-detail.html#14-7-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "14.8 Assertion–Reason",
+       "h": "site/read/eco12/ch14-detail.html#14-8-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "14.9 Case-based and data-based questions",
+       "h": "site/read/eco12/ch14-detail.html#14-9-case-based-and-data-based-questions",
+       "l": 1
+      },
+      {
+       "t": "14.10 Short- and long-answer questions (with key points)",
+       "h": "site/read/eco12/ch14-detail.html#14-10-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      },
+      {
+       "t": "14.11 Model answers (6 marks)",
+       "h": "site/read/eco12/ch14-detail.html#14-11-model-answers-6-marks",
+       "l": 1
+      }
+     ]
+    }
+   ],
    "units": [],
-   "extras": [],
+   "readIndex": "site/read/eco12/index.html",
+   "readCss": "CBSE-12/Economics/src/style.css",
+   "extras": [
+    {
+     "id": "eco12-prac",
+     "title": "Economics Project (Class XII)",
+     "unit": "Part C · Project Work",
+     "sub": "What CBSE asks · how the 20 marks are given · the 7-step flow · CBSE's Class XII topics, each planned · data sources · file format · viva",
+     "files": {
+      "detail": {
+       "path": "CBSE-12/Economics/chapter-pdfs/prac_detail.pdf",
+       "ext": "pdf",
+       "kb": 507,
+       "pages": 3
+      },
+      "quick": {
+       "path": "CBSE-12/Economics/chapter-pdfs/prac_quick.pdf",
+       "ext": "pdf",
+       "kb": 85,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "read": {
+      "detail": "site/read/eco12/prac-detail.html",
+      "quick": "site/read/eco12/prac-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. What the project asks for",
+       "h": "site/read/eco12/prac-detail.html#1-what-the-project-asks-for",
+       "l": 1
+      },
+      {
+       "t": "2. The flow CBSE suggests",
+       "h": "site/read/eco12/prac-detail.html#2-the-flow-cbse-suggests",
+       "l": 1
+      },
+      {
+       "t": "3. The checklist examiners use",
+       "h": "site/read/eco12/prac-detail.html#3-the-checklist-examiners-use",
+       "l": 1
+      },
+      {
+       "t": "4. CBSE's suggested Class XII topics — planned for you",
+       "h": "site/read/eco12/prac-detail.html#4-cbse-s-suggested-class-xii-topics-planned-for-",
+       "l": 1
+      },
+      {
+       "t": "5. Using the statistical tools correctly in the file",
+       "h": "site/read/eco12/prac-detail.html#5-using-the-statistical-tools-correctly-in-the-f",
+       "l": 1
+      },
+      {
+       "t": "6. Viva — questions examiners like (with answer hints)",
+       "h": "site/read/eco12/prac-detail.html#6-viva-questions-examiners-like-with-answer-hint",
+       "l": 1
+      }
+     ]
+    }
+   ],
    "appFiles": [],
    "more": []
   }
  ],
  "featured": [],
  "counts": {
-  "pdf": 231,
+  "pdf": 278,
   "labs": 27,
   "other": 17
  },

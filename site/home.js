@@ -262,7 +262,7 @@
   $('#worlds').innerHTML = [
     ['acc', acct, 'Accountancy', 'Journal to final accounts, a business you can run, and Accountancy Learning App: practice and mock tests for Class 11 and 12.', 'Open Accountancy'],
     ['bst', bst, 'Business Studies', 'Forms of business, banking and insurance, sources of finance, MSME and start-ups, internal and international trade.', 'Open Business Studies'],
-    ['eco', eco, 'Economics', 'Statistics and microeconomics for Class 11, with every numerical worked and every diagram drawn to scale; Class 12 is on the way.', 'Open Economics'],
+    ['eco', eco, 'Economics', 'Statistics and microeconomics (Class 11), macroeconomics and Indian economic development (Class 12) — every numerical worked, every diagram drawn to scale.', 'Open Economics'],
     ['maths', maths, 'Applied Mathematics', 'Interest and annuities, logs, probability, statistics and calculus — with sliders and step-by-step solutions.', 'Open Applied Maths'],
   ].map(([id, svg, t, s, go]) => `<button class="world reveal" type="button" data-subj="${id}">${svg}<b>${t}</b><span>${s}</span><span class="more">${go} →</span></button>`).join('');
   watch();

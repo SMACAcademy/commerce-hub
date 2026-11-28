@@ -165,6 +165,16 @@ Management, Financial Markets, Marketing, Consumer Protection) waits for NCERT P
 already lists them and skips missing fragments, and the contents page shows only built chapters. Hub section `bst12`
 (its `planned` line says Part B is coming).
 
+## 6e. Economics XII PDF pack (2026-11-28)
+
+`CBSE-12/Economics/` — same build as Class 11 Economics (§6c); `src/SPEC.md` lists what differs. Hub chapters 1–6 =
+NCERT *Introductory Macroeconomics* Ch 1–6 (`_inputs/ncert-leec1/`); 7–14 = NCERT *Indian Economic Development* Ch 1–8
+(printed as a Class XI book, examined in Class XII; `_inputs/ncert-keec1/`). Marks: Units 1–5 = 10/6/12/6/6, Units 6/7/8 =
+12/20/8, project 20. India's data (GDP new 2022-23 base, RBI rates, Union Budget 2026-27, BoP, PLFS 2025, UDISE+/AISHE,
+WDI/HDR for the neighbours) were verified online on 28 Nov 2026 and are dated in the text — refresh them each year.
+Hub section `eco12`. Parallel writers must each use their own scratch folder (two shared one and overwrote each other's
+scripts; the fragments were checked afterwards).
+
 ## 11b. Hub navigation: class → subject (2026-11-28)
 
 Every section in `site/library.json` has `"class"` ("11" | "12") and `"subject"` (acc | bst | eco | maths). The library
