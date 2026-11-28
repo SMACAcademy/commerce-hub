@@ -6,7 +6,7 @@ import { CONTRIBUTING_URL, DISCLAIMER, REPORT_URL, REPO_URL } from '@/content/di
 
 export const metadata: Metadata = {
   title: 'About and disclaimer',
-  description: 'Accountancy Master is an independent, free and open-source practice aid, not affiliated with CBSE or NCERT. What that means, and how to report or fix a mistake.',
+  description: 'Accountancy Learning App is an independent, free and open-source practice aid, not affiliated with CBSE or NCERT. What that means, and how to report or fix a mistake.',
   alternates: { canonical: '/about' },
 };
 
@@ -15,7 +15,7 @@ export default function AboutPage() {
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:py-12" data-testid="about">
       <p>
         <Link href="/" className="font-bold text-primary-ink underline underline-offset-4">
-          ← Accountancy Master
+          ← Accountancy Learning App
         </Link>
       </p>
       <h1 className="text-3xl font-extrabold tracking-tight text-primary-ink">About and disclaimer</h1>

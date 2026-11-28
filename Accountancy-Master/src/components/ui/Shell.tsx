@@ -209,7 +209,7 @@ function Brand() {
         ₹
       </span>
       <span className="flex min-w-0 flex-col leading-tight">
-        <span className="text-base font-extrabold text-primary-ink">Accountancy Master</span>
+        <span className="text-base font-extrabold text-primary-ink">Accountancy Learning App</span>
         <span className="text-xs font-semibold text-muted">Practice and exams · Class 11 and 12</span>
       </span>
     </Link>
@@ -316,7 +316,7 @@ function TopBar({ trail }: { trail: Crumb[] | null }) {
   const course = profile ? findCourse(profile.courseId) : undefined;
   // Where the learner is: the course, then what the screen says (the item and what is in it), else the item and its
   // group. The last step is the title.
-  const steps: Crumb[] = trail && trail.length > 0 ? trail : item ? [...(groupOf(item) ? [{ label: groupOf(item)! }] : []), { label: item.label }] : [{ label: 'Accountancy Master' }];
+  const steps: Crumb[] = trail && trail.length > 0 ? trail : item ? [...(groupOf(item) ? [{ label: groupOf(item)! }] : []), { label: item.label }] : [{ label: 'Accountancy Learning App' }];
   const before: Crumb[] = [...(course ? [{ label: courseName(course), href: '/topics' }] : []), ...steps.slice(0, -1)];
   const title = steps[steps.length - 1].label;
   return (

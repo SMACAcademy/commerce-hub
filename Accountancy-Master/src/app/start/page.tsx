@@ -92,7 +92,7 @@ export default function Home() {
           ₹
         </span>
         <h1 data-testid="app-title" className="text-3xl font-extrabold tracking-tight text-primary-ink">
-          Accountancy Master
+          Accountancy Learning App
         </h1>
         <p data-testid="app-tagline" className="text-base text-muted">
           {choice ? 'Learn Class 11 and Class 12 Accountancy by practising it.' : 'Learn Class 11 Accountancy by practising it.'}

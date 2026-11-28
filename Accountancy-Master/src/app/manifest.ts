@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 // A manifest cannot read CSS variables, so these repeat --color-canvas and --color-primary from globals.css.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Accountancy Master · Commerce Study Hub',
+    name: 'Accountancy Learning App · Commerce Study Hub',
     short_name: 'Accountancy',
     description: APP_DESCRIPTION,
     start_url: withBase('/start'),

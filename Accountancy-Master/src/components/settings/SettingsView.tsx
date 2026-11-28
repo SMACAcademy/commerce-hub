@@ -288,7 +288,7 @@ export function SettingsView({ version }: { version: string }) {
       </p>
 
       <p data-testid="app-version" className="text-sm text-muted">
-        Accountancy Master version {version}
+        Accountancy Learning App version {version}
       </p>
 
       {confirmingDelete && (

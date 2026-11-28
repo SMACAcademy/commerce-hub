@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Landing } from '@/components/landing/Landing';
 import { LANDING_TOTALS } from '@/content/landing.generated';
 
-const TITLE = 'Accountancy Master: see the accounts balance themselves';
+const TITLE = 'Accountancy Learning App: see the accounts balance themselves';
 const DESCRIPTION = `Free, open-source practice for CBSE Accountancy, Class 11 and Class 12: ${LANDING_TOTALS.topics} topics, lessons in steps, questions made fresh each time, simulator labs, written answers and mock papers. No sign-up, no ads, works offline.`;
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: '/',
-    siteName: 'Accountancy Master',
+    siteName: 'Accountancy Learning App',
     title: TITLE,
     description: DESCRIPTION,
     locale: 'en_IN',

@@ -29,7 +29,7 @@ const printStyle = (code: string) => `
 @page {
   size: A4;
   margin: 14mm 14mm 16mm;
-  @bottom-left { content: "Worksheet ${code} \\00B7  Accountancy Master"; font: 8pt sans-serif; color: #000; }
+  @bottom-left { content: "Worksheet ${code} \\00B7  Accountancy Learning App"; font: 8pt sans-serif; color: #000; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt sans-serif; color: #000; }
 }
 @media print {
@@ -192,7 +192,7 @@ function SheetPages({ sheet }: { sheet: Worksheet }) {
           })}
         </ol>
         <p className="mt-6 text-center text-[11px] print:hidden">
-          Worksheet {sheet.code} · Accountancy Master
+          Worksheet {sheet.code} · Accountancy Learning App
         </p>
       </article>
 

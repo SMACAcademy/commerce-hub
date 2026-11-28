@@ -23,7 +23,7 @@ export const DISCLAIMER: DisclaimerPart[] = [
   {
     heading: 'Not an official source',
     paragraphs: [
-      'Accountancy Master is an independent, free and open-source practice aid for students of Accountancy. It is not affiliated with, endorsed by or connected to the Central Board of Secondary Education (CBSE), the National Council of Educational Research and Training (NCERT) or any school or board. "CBSE" and "NCERT" are named only to say which syllabus the practice follows.',
+      'Accountancy Learning App is an independent, free and open-source practice aid for students of Accountancy. It is not affiliated with, endorsed by or connected to the Central Board of Secondary Education (CBSE), the National Council of Educational Research and Training (NCERT) or any school or board. "CBSE" and "NCERT" are named only to say which syllabus the practice follows.',
       'The mock papers, sample answers, marking points and case studies are written for this app on the pattern of the board examination. They are not official papers or marking schemes, and a score here does not predict a board result.',
     ],
   },

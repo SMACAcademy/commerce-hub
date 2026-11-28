@@ -500,7 +500,7 @@ function MadeInTheOpen() {
         <div className="lp-memo" data-reveal>
           <p id="memo-title" className="lp-memo-head">
             Cash memo
-            <small>Accountancy Master · every learner</small>
+            <small>Accountancy Learning App · every learner</small>
           </p>
           <dl>
             <div className="lp-memo-row">
@@ -583,11 +583,11 @@ export function Landing() {
       </a>
       <header className="lp-bar">
         <div className="lp-wrap lp-bar-inner">
-          <Link href="/" className="lp-brand" aria-label="Accountancy Master, home">
+          <Link href="/" className="lp-brand" aria-label="Accountancy Learning App, home">
             <span className="lp-logo" aria-hidden="true">
               ₹
             </span>
-            <span className="lp-brand-name">Accountancy Master</span>
+            <span className="lp-brand-name">Accountancy Learning App</span>
           </Link>
           <a href={REPO} className="lp-iconlink" data-testid="landing-github">
             <GitHubIcon />
@@ -610,7 +610,7 @@ export function Landing() {
       </main>
       <footer className="lp-foot">
         <div className="lp-wrap lp-foot-inner">
-          <p style={{ margin: 0, alignSelf: 'center' }}>Accountancy Master: free practice for CBSE Accountancy, Class 11 and Class 12.</p>
+          <p style={{ margin: 0, alignSelf: 'center' }}>Accountancy Learning App: free practice for CBSE Accountancy, Class 11 and Class 12.</p>
           <nav aria-label="More">
             <ul>
               <li>
