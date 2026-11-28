@@ -9,7 +9,7 @@ Free study material for **CBSE commerce students** — Class 11 now, Class 12 ne
 | **Accountancy (CBSE 055, Class XI)** — Complete Study Guide, chapter cheat sheets, one-glance revision, 11 interactive labs with 632 worked examples | Accountancy |
 | **Business Studies (CBSE 054, Class XI)** — Complete Study Guide, chapter cheat sheets and one-glance revision for all 11 NCERT chapters, plus a project guide | Business Studies |
 | **Applied Mathematics (CBSE 241, Class XI)** — 150-page study guide, topic cheat sheets, formula summary, 13 interactive labs with 672 worked examples | Maths |
-| **Accountancy Master** — practice and tests for **Accountancy Class 11 and 12**: level ladders, fresh questions with feedback that names the mistake, simulator labs, case studies, written answers marked point by point, viva, timed mock papers in the CBSE pattern | 🎯 Practise & test on each Accountancy chapter, and "Accountancy · Class 12" |
+| **Accountancy Learning App** (formerly Accountancy Master) — practice and tests for **Accountancy Class 11 and 12**: level ladders, fresh questions with feedback that names the mistake, simulator labs, case studies, written answers marked point by point, viva, timed mock papers in the CBSE pattern | 🎯 Practise & test on each Accountancy chapter, and "Accountancy · Class 12" |
 | **Accounting Universe** — run a business and watch every transaction flow through the journal, ledger, trial balance and final accounts; labs for every chapter and Exam Practice that names your mistakes | Featured, and the 🌐 Practise button on each Accountancy chapter |
 | Coming next | Class 12 notes (Accountancy, Business Studies), Economics, Applied Maths 12 |
 
@@ -50,5 +50,5 @@ cd CBSE-11/Applied-Maths/Study-Guides/src && python3 build_pdfs.py all    # Appl
 cd CBSE-11/Accountancy/src && python3 build_pdfs.py all                   # Accountancy PDFs
 python3 tools/build_site.py                                               # Study Hub catalog + reading pages
 node --test "Accounting-Universe/tests/*.test.js"                         # Accounting Universe engine
-cd Accountancy-Master && npm ci && AM_EXPORT=1 AM_BASE_PATH=/commerce-hub/accountancy npm run build   # Accountancy Master (Node 22)
+cd Accountancy-Master && npm ci && AM_EXPORT=1 AM_BASE_PATH=/commerce-hub/accountancy npm run build   # Accountancy Learning App (Node 22)
 ```

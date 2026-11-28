@@ -132,7 +132,7 @@ def build(url, repo, apps=()):
     dropped = []; prune(cat, keep, dropped)
     cat['public'] = {'url': url, 'about': (
         'Free study material for <b>commerce students</b> — CBSE Class XI Accountancy, Business Studies and Applied Mathematics, the Accounting Universe, '
-        'and Accountancy Master for practice and tests in Class XI and XII. No sign-in: your progress stays on this device. '
+        'and Accountancy Learning App for practice and tests in Class XI and XII. No sign-in: your progress stays on this device. '
         'Not an official CBSE or NCERT publication; always check the latest syllabus. '
         'Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> — free to use and share for learning, not for sale (app code: MIT). '
         f'<a href="{repo}">Source on GitHub</a>.')}

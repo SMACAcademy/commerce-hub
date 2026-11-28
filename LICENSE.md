@@ -10,7 +10,7 @@ You may copy, share and adapt it for learning and teaching, as long as you:
 - **do not sell it** or use it commercially;
 - **share your changes under the same licence.**
 
-The code of Accountancy Master (`Accountancy-Master/`, published at `/accountancy/`) is under the MIT licence in
+The code of Accountancy Learning App (`Accountancy-Master/`, published at `/accountancy/`) is under the MIT licence in
 `Accountancy-Master/LICENSE`; its learning content is under CC BY-NC-SA 4.0 like everything else here.
 
 The PDF viewer in `site/vendor/pdfjs/` is PDF.js by Mozilla, under the Apache License 2.0.

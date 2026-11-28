@@ -17,17 +17,18 @@
     ['BRS', 'Start from one book · add or less each difference'], ['GST', 'Within a State: CGST + SGST · across States: IGST'],
     ['Interest', 'A = P(1 + r)ⁿ'], ['Annuity', 'EMI = P·i(1 + i)ⁿ ÷ ((1 + i)ⁿ − 1)'], ['Logs', 'log(mn) = log m + log n'],
     ['Counting', 'ⁿCᵣ = n! ÷ (r!(n − r)!)'], ['Statistics', 'r = Cov(x, y) ÷ (σx · σy)'],
-    ['Business', 'Business = Industry + Commerce'], ['Commerce', 'Trade + auxiliaries remove 6 hindrances'], ['Insurance', 'Indemnity: pay the loss, never more']];
+    ['Business', 'Business = Industry + Commerce'], ['Commerce', 'Trade + auxiliaries remove 6 hindrances'], ['Insurance', 'Indemnity: pay the loss, never more'],
+    ['Economics', 'Equilibrium: quantity demanded = quantity supplied'], ['Macro', 'GDP at market price = C + I + G + (X − M)']];
   const chip = ([t, f]) => `<span><em>${t}</em>${f}</span>`;
 
   /* ---------- page skeleton ---------- */
   root.innerHTML = `
   <section class="hh-hero paper"><div class="in grid">
     <div class="copy reveal">
-      <div class="eyebrow2">Commerce · CBSE Class 11 → Class 12</div>
+      <div class="eyebrow2">CBSE commerce · Class 11 and Class 12</div>
       <h2>Learn commerce the way <span class="flow">money moves</span>.</h2>
-      <p class="lead">Every transaction has two sides — and so does every chapter here: notes to read, cheat sheets to revise, labs to practise, and a whole business to run. Free, on any phone, no sign-in.</p>
-      <div class="cta"><button class="btn2 main" type="button" data-go="library">📚 Start studying</button><a class="btn2" href="Accounting-Universe/app/index.html">🌐 Run a business</a></div>
+      <p class="lead">Accountancy, Business Studies, Economics and Applied Maths — notes to read, cheat sheets to revise, labs to practise and tests that name your mistake. Free, on any phone, no sign-in.</p>
+      <div class="cta pickcls"><span class="lbl2">Choose your class</span><button class="btn2 main" type="button" data-cls="11">📚 Class 11</button><button class="btn2 main" type="button" data-cls="12">🎓 Class 12</button></div>
       <div class="stats" id="hStats">
         <div><b data-n="chapters">0</b><span>chapters</span></div><div><b data-n="topics">0</b><span>topics to read</span></div>
         <div><b data-n="pdf">0</b><span>PDFs</span></div><div><b data-n="labs">0</b><span>interactive labs</span></div></div>
@@ -44,13 +45,13 @@
   </div></section>
   <div class="ribbon" aria-label="Key formulas"><div class="track">${FORMULAS.map(chip).join('')}<span class="dup" aria-hidden="true">${FORMULAS.map(chip).join('')}</span></div></div>
   <section class="journey"><div class="in">
-    <div class="eyebrow2 reveal">One road, every stage</div><h3 class="reveal">Your commerce journey</h3>
-    <p class="sub reveal">Scroll down the road. Each stop shows what is ready to study today and what is being built next.</p>
+    <div class="eyebrow2 reveal">Two classes, the same subjects</div><h3 class="reveal">Choose your class</h3>
+    <p class="sub reveal">Class 11 and Class 12 each have Accountancy, Business Studies and Economics (and Applied Maths in Class 11). Tap a subject to open it; anything not ready yet says so.</p>
     <div class="road" id="road"><div class="spine"><div class="fill" id="rFill"></div></div><div class="rider" id="rRider" aria-hidden="true">₹</div><div id="stops"></div></div>
   </div></section>
   <section class="worlds paper"><div class="in">
-    <div class="eyebrow2 reveal">Pick a subject</div><h3 class="reveal">Three subjects, one way of learning</h3>
-    <p class="sub reveal">Every subject comes with notes, a cheat sheet, a one-glance sheet and hands-on practice. Tap a subject to open it.</p>
+    <div class="eyebrow2 reveal">Pick a subject</div><h3 class="reveal">Four subjects, one way of learning</h3>
+    <p class="sub reveal">Every subject comes with notes, a cheat sheet and a one-glance sheet for each chapter, and hands-on practice where it helps. Tap a subject to open it in your class.</p>
     <div class="wgrid" id="worlds"></div>
   </div></section>
   <section class="how"><div class="in">
@@ -62,16 +63,19 @@
       <div class="step reveal"><span class="ic">🧪</span><b>Practise</b><span>Labs with step-by-step solutions and endless new problems.</span></div>
       <div class="step reveal"><span class="ic">🎯</span><b>Test</b><span>Quizzes and Exam Practice that name the exact mistake you made.</span></div>
     </div>
-    <div class="libhead reveal"><div class="eyebrow2" style="margin-top:34px">The library</div><h3>Everything, chapter by chapter</h3><p class="sub" style="margin:0">Search, or choose a subject below.</p></div>
+    <div class="libhead reveal"><div class="eyebrow2" style="margin-top:34px">The library</div><h3>Everything, chapter by chapter</h3><p class="sub" style="margin:0">Choose your class, then a subject — or search every subject at once.</p></div>
   </div></section>`;
 
-  const toLibrary = id => {
-    if (id) { const c = $(`#chips [data-f="${id}"]`); if (c) c.click(); }
-    const lib = document.getElementById('library'); if (lib) lib.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
-  };
+  // every way in from this page ends in the library at a class and subject (site/app.js HUB_OPEN)
+  const hubOpen = (cls, subj) => { if (window.HUB_OPEN) window.HUB_OPEN(cls, subj); };
   root.addEventListener('click', e => {
-    const g = e.target.closest('[data-go]'); if (g) return toLibrary(null);
-    const f = e.target.closest('[data-sec]'); if (f) return toLibrary(f.dataset.sec);
+    const c = e.target.closest('[data-cls]'); if (c) return hubOpen(c.dataset.cls, null);
+    const f = e.target.closest('[data-sec]'); if (f) return hubOpen(f.dataset.sec, null);
+    const w = e.target.closest('[data-subj]'); if (w) {
+      let cls = '11'; try { cls = JSON.parse(localStorage.getItem('hub:class')) || '11'; } catch (err) {}
+      const has = (window.HUB_CAT && window.HUB_CAT.sections || []).some(x => x.class === cls && x.subject === w.dataset.subj);
+      return hubOpen(has ? cls : '11', w.dataset.subj);
+    }
   });
 
   /* ---------- reveal on scroll ---------- */
@@ -187,20 +191,19 @@
 
   /* ---------- 3. the commerce journey ---------- */
   function stops(c) {
-    const sec = id => (c.sections || []).find(s => s.id === id) || {}, acc = sec('acc'), maths = sec('maths'), bst = sec('bst');
-    const n = s => (s.chapters || []).length;
-    const S4 = [
-      {tag: ['ready', 'Ready now'], k: 'Class 11 · CBSE', h: 'Accountancy, Business Studies & Applied Maths',
-        p: `${n(acc)} Accountancy, ${n(bst)} Business Studies and ${n(maths)} Applied Maths chapters — each with notes, a cheat sheet and a one-glance sheet — plus interactive labs and the Accounting Universe.`,
-        li: ['Accountancy (055): from the journal to final accounts — BRS, depreciation, GST, rectification',
-          'Accountancy Master: levels, fresh questions, written answers, viva and timed mock papers', 'Business Studies (054): forms of business, services, finance, MSME, internal and international trade',
-          'Applied Maths (241): logs, interest and annuities, probability, statistics, calculus', 'Accounting Universe: run a business; Exam Practice names your mistakes'],
-        go: [['acc', 'Open Accountancy'], ['bst', 'Open Business Studies'], ['maths', 'Open Applied Maths']]},
-      {tag: ['ready', 'Practice ready'], k: 'Class 12 · CBSE', h: 'Partnerships, companies and analysis',
-        p: `${n(sec('acc12')) || (sec('acc12').more || []).length} Class 12 Accountancy topics are ready to practise in Accountancy Master — partnership firms, shares and debentures, company accounts, analysis, ratios and cash flow. Notes and cheat sheets for Class 12, and Applied Maths 12, are being written next.`,
-        go: [['acc12', 'Open Class 12 Accountancy']]},
-    ];
-    $('#stops').innerHTML = S4.map(s => `<div class="stop"><span class="tagx ${s.tag[0]}">${s.tag[1]}</span><div class="eyebrow2" style="color:var(--muted)">${s.k}</div><h4>${s.h}</h4><p>${s.p}</p>${s.li ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${s.go ? `<div class="cta go">${s.go.map(([id, l]) => `<button class="btn2${id === s.go[0][0] ? ' main' : ''}" type="button" data-sec="${id}">${l} →</button>`).join('')}</div>` : ''}</div>`).join('');
+    const SUBJ = [['acc', '📒', 'Accountancy'], ['bst', '🏪', 'Business Studies'], ['eco', '📈', 'Economics'], ['maths', '📐', 'Applied Maths']];
+    const row = x => {
+      const n = (x.chapters || []).length, app = (x.labs || []).some(L => L.app), labs = (x.labs || []).filter(L => !L.app).length;
+      const [tag, t, what] = n ? ['ready', 'Ready', `${n} chapters · notes, cheat sheets, one-glance${labs ? ' · labs' : ''}${app ? ' · Learning App' : ''}`]
+        : app ? ['ready', 'Practice ready', `Learning App: ${(x.more || []).length || 'all'} topics · notes coming next`] : ['next', 'Coming next', 'notes, cheat sheets and one-glance sheets are being written'];
+      const [, ic, name] = SUBJ.find(([k]) => k === x.subject) || ['', '📘', x.title];
+      return `<button class="srow" type="button" data-sec="${x.id}"><span class="sn">${ic} ${name}</span><span class="tagx ${tag}">${t}</span><small>${what}</small></button>`;
+    };
+    const CL = [['11', 'Class 11', 'Foundations: the accounting cycle, forms of business, statistics and microeconomics'],
+      ['12', 'Class 12', 'Partnerships and companies, management, macroeconomics and Indian economic development']];
+    $('#stops').innerHTML = CL.map(([cls, h, p]) => { const secs = SUBJ.map(([k]) => (c.sections || []).find(x => x.class === cls && x.subject === k)).filter(Boolean);
+      return `<div class="stop"><div class="eyebrow2" style="color:var(--muted)">CBSE · 2026-27</div><h4>${h}</h4><p>${p}</p><div class="srows">${secs.map(row).join('')}</div>
+        <div class="cta go"><button class="btn2 main" type="button" data-cls="${cls}">Open ${h} →</button></div></div>`; }).join('');
     road();
   }
   const roadEl = $('#road'), fill = $('#rFill'), rider = $('#rRider');
@@ -247,11 +250,21 @@
     <text style="font-size:15px" ${RM ? 'x="181" y="44"' : ''}>📦${RM ? '' : '<animateMotion dur="7s" repeatCount="indefinite" path="M26 44 L257 44" keyPoints="0;0;.333;.333;.667;.667;1;1" keyTimes="0;.08;.3;.38;.6;.68;.9;1" calcMode="linear"/>'}</text>
     ${T(12, 120, '🚚 transport', 0)}${T(92, 120, '🏢 warehousing', .7)}${T(190, 120, '🏦 banking', 1.4)}
     ${T(12, 140, '🛡️ insurance', 2.1)}${T(92, 140, '📢 advertising', 2.8)}${T(190, 140, '🤝 trade', 3.5)}</svg>`;
+  // Economics: demand meets supply; supply shifts right and the equilibrium slides down the demand curve
+  const eco = `<svg viewBox="0 0 300 150" role="img" aria-label="Demand and supply: a shift in supply moves the equilibrium">
+    <line x1="36" y1="18" x2="36" y2="132" stroke="var(--muted)"/><line x1="36" y1="132" x2="285" y2="132" stroke="var(--muted)"/>
+    <text x="30" y="24" text-anchor="end">P</text><text x="284" y="146" text-anchor="end">Q</text>
+    <line x1="40" y1="30" x2="260" y2="130" stroke="var(--a2)" stroke-width="3" stroke-linecap="round"/><text x="262" y="124" style="fill:var(--a2);font-weight:700">D</text>
+    <g>${RM ? '' : '<animateTransform attributeName="transform" type="translate" values="0 0;40 0;40 0;0 0" keyTimes="0;.4;.8;1" dur="6s" repeatCount="indefinite"/>'}
+      <line x1="40" y1="130" x2="260" y2="30" stroke="var(--a1)" stroke-width="3" stroke-linecap="round"/><text x="250" y="26" style="fill:var(--a1);font-weight:700">S</text></g>
+    <circle r="6" fill="var(--gold)" stroke="var(--ink)" cx="150" cy="80">${RM ? '' : '<animate attributeName="cx" values="150;170;170;150" keyTimes="0;.4;.8;1" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="80;89.1;89.1;80" keyTimes="0;.4;.8;1" dur="6s" repeatCount="indefinite"/>'}</circle>
+    <text x="46" y="148" style="fill:var(--muted)">supply rises → price falls, quantity rises</text></svg>`;
   $('#worlds').innerHTML = [
-    ['acc', acct, 'Accountancy', 'Journal to final accounts, a business you can run, and Accountancy Master: practice and mock tests for Class 11 and 12.', 'Open Accountancy'],
+    ['acc', acct, 'Accountancy', 'Journal to final accounts, a business you can run, and Accountancy Learning App: practice and mock tests for Class 11 and 12.', 'Open Accountancy'],
     ['bst', bst, 'Business Studies', 'Forms of business, banking and insurance, sources of finance, MSME and start-ups, internal and international trade.', 'Open Business Studies'],
+    ['eco', eco, 'Economics', 'Statistics, microeconomics, macroeconomics and Indian economic development — notes for Class 11 and 12 are being written.', 'Open Economics'],
     ['maths', maths, 'Applied Mathematics', 'Interest and annuities, logs, probability, statistics and calculus — with sliders and step-by-step solutions.', 'Open Applied Maths'],
-  ].map(([id, svg, t, s, go]) => `<button class="world reveal" type="button" data-sec="${id}">${svg}<b>${t}</b><span>${s}</span><span class="more">${go} →</span></button>`).join('');
+  ].map(([id, svg, t, s, go]) => `<button class="world reveal" type="button" data-subj="${id}">${svg}<b>${t}</b><span>${s}</span><span class="more">${go} →</span></button>`).join('');
   watch();
   if (!RM && matchMedia('(pointer: fine)').matches) $$('.world', root).forEach(w => {
     w.addEventListener('pointermove', e => { const r = w.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; w.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-3px)`; });

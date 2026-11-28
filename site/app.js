@@ -14,7 +14,12 @@
   const enc = p => p.split('/').map(encodeURIComponent).join('/');
   const href = (f, title) => f.ext === 'pdf' ? `site/view.html?f=${encodeURIComponent(f.path)}&t=${encodeURIComponent(title)}` : enc(f.path);
   const seen = new Set(store.get('hub:seen', []));
-  let CAT = null, FILTER = store.get('hub:filter', 'all');
+  let CAT = null;
+  // Navigation: a class (11 or 12), then a subject of that class. Remembered on this device; the address (#c11-acc) can open it.
+  const SUBJECTS = [['acc', 'Accountancy', '📒'], ['bst', 'Business Studies', '🏪'], ['eco', 'Economics', '📈'], ['maths', 'Applied Maths', '📐']];
+  let CLS = store.get('hub:class', '11'), SUBJ = store.get('hub:subj', {});
+  const secOf = (cls, subj) => CAT.sections.find(s => s.class === cls && s.subject === subj);
+  const subjOf = cls => { const want = SUBJ[cls] || 'acc'; return secOf(cls, want) ? want : (SUBJECTS.find(([k]) => secOf(cls, k)) || ['acc'])[0]; };
 
   /* ---------- theme ---------- */
   $('#theme').onclick = () => {
@@ -62,15 +67,23 @@
   }
   function fileRow(f, title, sec) {
     const ext = f.ext.toUpperCase(), dl = f.ext !== 'pdf' && f.ext !== 'html';
-    return `<a class="row" href="${esc(href(f, title))}" ${dl ? 'download' : ''} ${rec(title, ext, sec.short)}><b>${f.ext === 'html' ? '🧪' : f.ext === 'pdf' ? '📄' : '⬇️'} ${esc(title)}</b><span>${[pg(f), size(f.kb)].filter(Boolean).join(' · ')}</span></a>`;
+    const ic = f.built ? '🎯' : f.ext === 'html' ? '🧪' : f.ext === 'pdf' ? '📄' : '⬇️', note = f.built ? 'Learning App' : [pg(f), size(f.kb)].filter(Boolean).join(' · ');
+    return `<a class="row" href="${esc(href(f, title))}" ${dl ? 'download' : ''} ${rec(title, f.built ? 'Learning App' : ext, sec.short)}><b>${ic} ${esc(title)}</b><span>${esc(note)}</span></a>`;
   }
   function unitOf(ch) { const p = (ch.unit || '').split(' · '); return p.slice(1).join(' · ') || 'Chapters'; }
 
   /* ---------- sections ---------- */
   function sectionHTML(sec) {
     let h = `<section class="panel subject" id="sec-${sec.id}" style="--sa:var(--${sec.accent})">
-      <div class="shead"><div><div class="eyebrow">${esc(sec.code)}</div><h2>${esc(sec.title)}</h2></div>
-      <button class="icon-btn" type="button" data-offline="${sec.id}" hidden>⤓ Save for offline</button></div>`;
+      <div class="shead"><div><div class="eyebrow">${esc(sec.code)}</div><h2>${esc(sec.title)} <span class="clsbadge">Class ${esc(sec.class)}</span></h2></div>
+      ${sec.chapters.length || sec.guides.length ? `<button class="icon-btn" type="button" data-offline="${sec.id}" hidden>⤓ Save for offline</button>` : ''}</div>`;
+    // Accountancy has two kinds of material: the practice-and-test Learning App, and our own notes, labs and simulations
+    const apps = sec.labs.filter(L => L.app), notesLabs = sec.labs.filter(L => !L.app);
+    apps.forEach(A => { h += `<a class="appban" href="${esc(enc(A.path))}" ${rec(A.title, 'Learning App', sec.short)}><span class="ic">🎯</span><span><small>Practise &amp; test</small><b>${esc(A.title)}</b><span>${esc(A.note)}</span></span><span class="go">Open ›</span></a>`; });
+    const hasNotes = sec.readIndex || notesLabs.length || sec.guides.length || sec.chapters.length;
+    if (apps.length && hasNotes) h += `<div class="kindhead">📘 Study notes, labs and simulations</div>`;
+    if (sec.planned) h += `<div class="soon"><span class="tagx">Coming next</span><p>${esc(sec.planned)}</p></div>`;
+    sec = Object.assign({}, sec, {labs: notesLabs});
     const readCard = sec.readIndex ? `<a class="big lab" href="${esc(sec.readIndex)}" ${rec(sec.title + ' — all chapters', 'Contents', sec.short)}><span class="ic">📖</span><span><b>Read online</b><span>All chapters &amp; topics · works on a phone</span></span></a>` : '';
     const main = [...sec.labs.map(L => bigCard(L, L.title, L.note, 'lab', sec)), readCard].filter(Boolean);
     if (main.length) {
@@ -87,28 +100,44 @@
       h += '</div>';
     }
     if (sec.extras.length) h += `<div class="unit"><h3>Project, practicals &amp; extras</h3><span></span></div><div class="chaps">${sec.extras.map(x => chapRow(sec, x, false)).join('')}</div>`;
-    if (sec.more.length) h += `<details class="more"><summary>More for ${esc(sec.short)} (${sec.more.length})</summary><div class="rows">${sec.more.map(m => fileRow(m, m.title, sec)).join('')}</div></details>`;
+    if (sec.more.length && sec.moreTitle) h += `<div class="unit"><h3>${esc(sec.moreTitle)}</h3><span>${sec.more.length}</span></div><div class="rows">${sec.more.map(m => fileRow(m, m.title, sec)).join('')}</div>`;
+    else if (sec.more.length) h += `<details class="more"><summary>More for ${esc(sec.short)} (${sec.more.length})</summary><div class="rows">${sec.more.map(m => fileRow(m, m.title, sec)).join('')}</div></details>`;
     return h + '</section>';
   }
   function renderSections() {
-    $('#sections').innerHTML = CAT.sections.filter(s => FILTER === 'all' || s.id === FILTER).map(sectionHTML).join('');
+    const sec = secOf(CLS, subjOf(CLS));
+    $('#sections').innerHTML = sec ? sectionHTML(sec) : '<p class="empty">Nothing here yet.</p>';
     setupOffline();
   }
-  /** featured apps at the top: on "All", and on the subject they belong to */
+  /** featured apps (none today: everything is reached by class → subject) */
   function renderFeatured() {
-    const list = (CAT.featured || []).filter(f => FILTER === 'all' || !f.sec || f.sec === FILTER), box = $('#featured');
+    const list = CAT.featured || [], box = $('#featured');
     box.hidden = !list.length;
     box.innerHTML = list.map(f => { const sec = CAT.sections.find(s => s.id === f.sec);
       return `<a class="feat" href="${esc(enc(f.path))}" ${rec(f.title, 'App', sec ? sec.short : '')}><span class="ic">${esc(f.icon || '★')}</span><span><small>${sec ? esc(sec.title) + ' · ' : ''}New</small><b>${esc(f.title)}</b><span>${esc(f.note)}</span></span><span class="go">Open ›</span></a>`; }).join('');
   }
-  function renderChips() {
-    $('#chips').innerHTML = [['all', 'All'], ...CAT.sections.map(s => [s.id, s.short || s.title])].map(([id, l]) => `<button class="chip" type="button" data-f="${id}" aria-pressed="${FILTER === id}">${esc(l)}</button>`).join('');
+  function renderNav() {
+    const cur = subjOf(CLS);
+    $('#classsw').innerHTML = ['11', '12'].map(c => `<button type="button" role="tab" data-cls="${c}" aria-selected="${c === CLS}">Class ${c}</button>`).join('');
+    $('#subjtabs').innerHTML = SUBJECTS.filter(([k]) => secOf(CLS, k)).map(([k, l, ic]) => { const x = secOf(CLS, k), soon = x.planned && !x.chapters.length && !x.labs.length;
+      return `<button class="chip" type="button" role="tab" data-subj="${k}" aria-pressed="${k === cur}" style="--sa:var(--${x.accent})">${ic} ${esc(l)}${soon ? '<small>soon</small>' : ''}</button>`; }).join('');
   }
-  $('#chips').onclick = e => {
-    const b = e.target.closest('[data-f]'); if (!b) return;
-    FILTER = b.dataset.f; store.set('hub:filter', FILTER); $('#q').value = ''; showSearch(''); renderChips(); renderFeatured(); renderSections();
-    const lib = $('.bar').getBoundingClientRect().top + scrollY; if (scrollY > lib) window.scrollTo({top: lib});   // stay below the animated home page
-  };
+  /** open a class and subject ('11'|'12', 'acc'|'bst'|'eco'|'maths'), or a section id alone; scrolls to the library unless told not to */
+  function open(cls, subj, scroll = true) {
+    if (cls && !subj && !/^1[12]$/.test(cls)) { const x = CAT.sections.find(y => y.id === cls); if (x) { cls = x.class; subj = x.subject; } }
+    if (cls) CLS = String(cls);
+    if (subj) SUBJ[CLS] = subj;
+    store.set('hub:class', CLS); store.set('hub:subj', SUBJ);
+    $('#q').value = ''; showSearch(''); renderNav(); renderSections();
+    try { history.replaceState(null, '', `#c${CLS}-${subjOf(CLS)}`); } catch (e) {}
+    if (scroll) { const lib = $('#library').getBoundingClientRect().top + scrollY; window.scrollTo({top: lib, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+    document.dispatchEvent(new CustomEvent('hub:open', {detail: {cls: CLS, subj: subjOf(CLS)}}));
+  }
+  window.HUB_OPEN = (cls, subj) => { if (CAT) open(cls, subj); };
+  // switching class keeps the subject when the other class has it (Economics 11 → Economics 12)
+  $('#classsw').onclick = e => { const b = e.target.closest('[data-cls]'); if (!b) return; const cur = subjOf(CLS); open(b.dataset.cls, secOf(b.dataset.cls, cur) ? cur : null, false); };
+  addEventListener('hashchange', () => { const m = /^#c(11|12)-(acc|bst|eco|maths)$/.exec(location.hash); if (m && CAT) open(m[1], m[2]); });
+  $('#subjtabs').onclick = e => { const b = e.target.closest('[data-subj]'); if (b) open(null, b.dataset.subj, false); };
 
   /* ---------- search ---------- */
   let INDEX = [];
@@ -187,9 +216,12 @@
   /* ---------- load ---------- */
   fetch('site/catalog.json', {cache: 'no-cache'}).then(r => r.json()).then(c => {
     CAT = c; window.HUB_CAT = c; document.dispatchEvent(new CustomEvent('hub:catalog', {detail: c}));   // the animated home page (home.js) reads the counts
-    if (!CAT.sections.some(s => s.id === FILTER)) FILTER = 'all';
     $('#title').textContent = c.title; document.title = c.title; $('#tagline').textContent = c.tagline;
-    renderChips(); renderFeatured(); renderSections(); buildIndex(); renderRecent();
+    const m = /^#c(11|12)-(acc|bst|eco|maths)$/.exec(location.hash);
+    if (m) { CLS = m[1]; SUBJ[CLS] = m[2]; }
+    if (!['11', '12'].includes(CLS)) CLS = '11';
+    renderNav(); renderFeatured(); renderSections(); buildIndex(); renderRecent();
+    if (m) setTimeout(() => open(m[1], m[2]), 50);
     const n = c.counts || {};
     $('#foot').innerHTML = `<span>Updated ${esc(c.built)}</span><span>${n.pdf || 0} PDFs · ${n.labs || 0} labs</span><span>${swOK ? 'Works offline for pages you have opened' : 'Offline saving needs https or localhost'}</span>`
       + (c.public ? `<div class="about"><b>About this site.</b> ${c.public.about}</div>` : '');   // written by tools/publish_site.py (trusted, our own text)

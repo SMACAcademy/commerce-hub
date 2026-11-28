@@ -41,7 +41,7 @@ def pdf_pages(path):
 
 
 # Folders of the website that are built by the publish workflow, not committed (library.json "built": {prefix: source}):
-# today the Accountancy Master app, built from Accountancy-Master/ into accountancy/. Links into them are taken as given.
+# today the Accountancy Learning App app, built from Accountancy-Master/ into accountancy/. Links into them are taken as given.
 BUILT = {}
 
 
@@ -308,8 +308,8 @@ def main():
     for s in lib['sections']:
         if s.get('hidden'):
             continue
-        sec = {k: s.get(k, '') for k in ('id', 'title', 'short', 'code', 'accent')}
-        sec['labs'] = [x for x in (fileinfo(L['path'], L['title'], note=L.get('note', '')) for L in s.get('labs', [])) if x]
+        sec = {k: s.get(k, '') for k in ('id', 'title', 'short', 'code', 'accent', 'class', 'subject', 'planned', 'moreTitle')}
+        sec['labs'] = [x for x in (fileinfo(L['path'], L['title'], note=L.get('note', ''), app=bool(L.get('app'))) for L in s.get('labs', [])) if x]
         sec['guides'] = [x for x in (fileinfo(g['path'], g['title'], kind=g.get('kind', 'detail')) for g in s.get('guides', [])) if x]
         sec['chapters'], sec['units'] = [], []
         if s.get('chapters'):

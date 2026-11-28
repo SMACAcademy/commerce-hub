@@ -63,7 +63,7 @@ Commerce-Hub/
 │           ├── chapter-labs/*.html               one file per lab (built output)
 │           └── src/  SPEC.md, labs.json, acckit.js, acc.css, accNNNN.js, build.py, build_all.py, rebuild_all.py, tests/
 ├── Accounting-Universe/       ← business simulator on one accounting engine (Class 11 now; Class 12 + general later), see §12
-└── Accountancy-Master/        ← practice-and-exam app for Accountancy Class 11 + 12 (Next.js), published at accountancy/, see §13
+└── Accountancy-Master/        ← "Accountancy Learning App": practice and exams, Accountancy Class 11 + 12 (Next.js), published at accountancy/, see §13
 ```
 
 Not in this repo (made in other chats, live in Claude; see `CBSE-11/Applied-Maths/Functions/README.md` and
@@ -145,6 +145,19 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
   (it has playwright + PyMuPDF): `cd CBSE-11/Business-Studies/src && python build_pdfs.py all [--png]` (two passes: the
   contents page `toc_detail.html` is regenerated with real page numbers) or `python build_pdfs.py chapters`.
 - Then `py -3.10 tools/build_site.py` for the Study Hub reading pages (section id `bst`, accent `a1`).
+
+## 11b. Hub navigation: class → subject (2026-11-28)
+
+Every section in `site/library.json` has `"class"` ("11" | "12") and `"subject"` (acc | bst | eco | maths). The library
+shows a class switch (Class 11 / Class 12) and the subject tabs of that class; one subject page at a time
+(`site/app.js` `open()`, `window.HUB_OPEN(cls, subj)` or `HUB_OPEN(sectionId)`; address `#c11-acc`; remembered in
+`hub:class` / `hub:subj`). A subject not written yet is a section with `"planned": "…"` (shown as "Coming next", with
+"soon" on its tab); Accountancy's Learning App is a `labs` entry with `"app": true`, drawn as its own banner above
+"Study notes, labs and simulations"; `"moreTitle"` shows `more` as an open list (the Class 12 Learning App topics).
+Section ids today: maths, acc (11), acc12, bst (11), eco11, bst12, eco12 — new subjects for a class reuse this
+pattern (`CBSE-12/<Subject>/…`, section id like `bst12`). The home page's road has one stop per class listing its
+subjects with their state, the hero has "Class 11 / Class 12" buttons, and the subject cards open the subject in the
+chosen class.
 
 ## 7. Interactive labs (CBSE-11/Applied-Maths/Labs)
 
@@ -418,9 +431,9 @@ Built one milestone at a time (wait for "continue"); Milestones 0–6g done 2026
 - Tests: `node --test "Accounting-Universe/tests/*.test.js"` (engine), `py -3.10 Accounting-Universe/tests/expected.py`
   (independent figures), `py -3.10 Accounting-Universe/tests/test_app.py` (browser, file://, 390 px). All must pass. Commit prefix `au:`.
 
-## 13. Accountancy Master — practice and exams, Class 11 and 12 (moved in 2026-11-28)
+## 13. Accountancy Learning App (formerly Accountancy Master) — practice and exams, Class 11 and 12 (moved in 2026-11-28)
 
-The practice-first app from `accountancy-master/accountancy-master.github.io` (now archived) lives in `Accountancy-Master/`
+Shown to students as **Accountancy Learning App** (renamed 2026-11-28; folder and package name unchanged). The practice-first app from `accountancy-master/accountancy-master.github.io` (now archived) lives in `Accountancy-Master/`
 with its own README, AGENTS.md and docs. It is the hub's practice layer for Accountancy: level ladders, fresh
 generated questions with named-mistake feedback, rule cards with spaced review, 17 simulator labs, case studies,
 written answers marked point by point, a viva bank, timed CBSE-pattern mock papers, worksheets, glossary, mind maps,

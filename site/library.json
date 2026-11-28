@@ -1,16 +1,16 @@
 {
   "_help": "Hand-edited list of what the Study Hub shows. After editing, run: py -3.10 tools/build_site.py  (it writes site/catalog.json). Paths are relative to the repo root. See site/README.md.",
   "title": "Commerce Study Hub",
-  "tagline": "One place for commerce students — Class 11, then Class 12: study guides, cheat sheets and interactive labs.",
+  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
   "built": {"accountancy/": "Accountancy-Master"},
-  "featured": [
-    {"title": "Accounting Universe", "note": "Run a business and watch every transaction flow through the books — demos, labs and error hunts for Accountancy", "path": "Accounting-Universe/app/index.html", "icon": "🌐", "sec": "acc"}
-  ],
+  "featured": [],
   "sections": [
     {
       "id": "maths",
+      "class": "11",
+      "subject": "maths",
       "title": "Applied Mathematics",
-      "short": "Maths",
+      "short": "Maths 11",
       "code": "CBSE XI · 241",
       "accent": "a3",
       "labs": [
@@ -37,14 +37,16 @@
     },
     {
       "id": "acc",
+      "class": "11",
+      "subject": "acc",
       "title": "Accountancy",
-      "short": "Accounts",
+      "short": "Acc 11",
       "code": "CBSE XI · 055",
       "accent": "a2",
       "labs": [
         {"title": "All Accountancy labs", "note": "11 labs · hub with progress", "path": "CBSE-11/Accountancy/Labs/Accountancy_Lab_Complete.html"},
         {"title": "Accounting Universe", "note": "run a business · watch every transaction flow · endless demos and error hunts", "path": "Accounting-Universe/app/index.html"},
-        {"title": "Accountancy Master", "note": "practise & test · levels, fresh questions, written answers, viva, mock papers", "path": "accountancy/home"}
+        {"title": "Accountancy Learning App", "app": true, "note": "Practise and test every chapter: levels, fresh questions that name your mistake, cards, case studies, written answers, viva and timed mock papers", "path": "accountancy/home"}
       ],
       "guides": [
         {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Accountancy/Accountancy_XI_Complete_Study_Guide.pdf"},
@@ -62,7 +64,7 @@
            "what": {"1": "Exam Practice — trap questions", "2": "Exam Practice — trap questions", "3": "Exam Practice — which concept?", "4": "Exam Practice — bases, standards, GST", "5": "Accounting Equation Simulator", "6": "Debit & Credit Laboratory", "7": "Transaction Playground — every transaction starts from its source document",
                     "8": "Journal & Ledger Simulator", "9": "Journal & Ledger Simulator", "10": "Subsidiary Books Lab — the Cash Book", "11": "Subsidiary Books Lab — the day books", "12": "GST Lab", "13": "Bank Reconciliation Lab", "14": "Trial Balance Laboratory", "15": "Depreciation Lab", "16": "Provisions & Reserves Lab", "17": "Rectification Lab", "18": "Financial Statements Studio", "19": "Adjustments Lab", "20": "Exam Practice — incomplete records"},
            "offline": ["Accounting-Universe/app", "Accounting-Universe/engine", "Accounting-Universe/packs"]},
-          {"title": "Accountancy Master", "path": "accountancy/", "icon": "🎯", "label": "Practise & test",
+          {"title": "Accountancy Learning App", "path": "accountancy/", "icon": "🎯", "label": "Practise & test",
            "what": {},
            "routes": {"1": "topics/introduction-to-accounting", "2": "topics/introduction-to-accounting", "3": "topics/theory-base", "4": "topics/theory-base", "5": "topics/accounting-equation", "6": "topics/journal-entries", "7": "topics/journal-entries", "8": "topics/journal-entries", "9": "topics/ledger", "10": "topics/cash-book", "11": "topics/subsidiary-books", "13": "topics/bank-reconciliation", "14": "topics/trial-balance", "15": "topics/depreciation", "16": "topics/provisions-and-reserves", "17": "topics/rectification-of-errors", "18": "topics/final-accounts", "19": "topics/final-accounts-adjustments", "20": "topics/incomplete-records"}}
         ]
@@ -71,13 +73,17 @@
     },
     {
       "id": "acc12",
-      "title": "Accountancy · Class 12",
+      "class": "12",
+      "subject": "acc",
+      "title": "Accountancy",
       "short": "Acc 12",
       "code": "CBSE XII · 055",
       "accent": "a2",
       "labs": [
-        {"title": "Accountancy Master — Class 12", "note": "13 topics · lessons, fresh questions, simulator labs, written answers, viva, mock papers", "path": "accountancy/home"}
+        {"title": "Accountancy Learning App", "app": true, "note": "All 13 Class 12 topics: lessons, fresh questions, simulator labs, case studies, written answers, viva and timed mock papers", "path": "accountancy/home"}
       ],
+      "planned": "Study notes for Class 12 Accountancy — Complete Study Guide, cheat sheets and one-glance sheets from the NCERT books — are being written. Until then, practise every topic in the Accountancy Learning App.",
+      "moreTitle": "Class 12 topics in the Learning App",
       "guides": [],
       "more": [
         {"title": "Partnership Fundamentals", "path": "accountancy/topics/partnership-fundamentals"},
@@ -97,8 +103,10 @@
     },
     {
       "id": "bst",
+      "class": "11",
+      "subject": "bst",
       "title": "Business Studies",
-      "short": "BST",
+      "short": "BST 11",
       "code": "CBSE XI · 054",
       "accent": "a1",
       "labs": [],
@@ -111,6 +119,45 @@
         "pdfs": "CBSE-11/Business-Studies/chapter-pdfs",
         "frags": "CBSE-11/Business-Studies/src/frag"
       },
+      "more": []
+    },
+    {
+      "id": "eco11",
+      "class": "11",
+      "subject": "eco",
+      "title": "Economics",
+      "short": "Eco 11",
+      "code": "CBSE XI · 030",
+      "accent": "a3",
+      "planned": "Statistics for Economics and Introductory Microeconomics — notes, cheat sheets and one-glance sheets for every chapter — are being written next.",
+      "labs": [],
+      "guides": [],
+      "more": []
+    },
+    {
+      "id": "bst12",
+      "class": "12",
+      "subject": "bst",
+      "title": "Business Studies",
+      "short": "BST 12",
+      "code": "CBSE XII · 054",
+      "accent": "a1",
+      "planned": "Principles and Functions of Management (Part A) and Business Finance and Marketing (Part B) — notes, cheat sheets and one-glance sheets — are on the way.",
+      "labs": [],
+      "guides": [],
+      "more": []
+    },
+    {
+      "id": "eco12",
+      "class": "12",
+      "subject": "eco",
+      "title": "Economics",
+      "short": "Eco 12",
+      "code": "CBSE XII · 030",
+      "accent": "a3",
+      "planned": "Introductory Macroeconomics and Indian Economic Development — notes, cheat sheets and one-glance sheets — are on the way.",
+      "labs": [],
+      "guides": [],
       "more": []
     }
   ]

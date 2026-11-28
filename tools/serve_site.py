@@ -94,7 +94,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=ROOT, **k)
 
-    # Accountancy Master is built (cd Accountancy-Master && AM_EXPORT=1 AM_BASE_PATH=/commerce-hub/accountancy npm run build)
+    # Accountancy Learning App is built (cd Accountancy-Master && AM_EXPORT=1 AM_BASE_PATH=/commerce-hub/accountancy npm run build)
     # into Accountancy-Master/out; the website serves it at accountancy/ and the app asks for /commerce-hub/accountancy/...
     APP_DIRS = {'/commerce-hub/accountancy': 'Accountancy-Master/out', '/accountancy': 'Accountancy-Master/out'}
 

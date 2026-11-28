@@ -1,21 +1,26 @@
 {
  "title": "Commerce Study Hub",
- "tagline": "One place for commerce students — Class 11, then Class 12: study guides, cheat sheets and interactive labs.",
- "built": "2026-11-28 13:14",
+ "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
+ "built": "2026-11-28 19:09",
  "sections": [
   {
    "id": "maths",
    "title": "Applied Mathematics",
-   "short": "Maths",
+   "short": "Maths 11",
    "code": "CBSE XI · 241",
    "accent": "a3",
+   "class": "11",
+   "subject": "maths",
+   "planned": "",
+   "moreTitle": "",
    "labs": [
     {
      "path": "CBSE-11/Applied-Maths/Labs/Applied_Maths_Lab_Complete.html",
      "ext": "html",
      "kb": 1103,
      "title": "All Applied Maths labs",
-     "note": "13 labs · hub with progress"
+     "note": "13 labs · hub with progress",
+     "app": false
     }
    ],
    "guides": [
@@ -2016,31 +2021,38 @@
   {
    "id": "acc",
    "title": "Accountancy",
-   "short": "Accounts",
+   "short": "Acc 11",
    "code": "CBSE XI · 055",
    "accent": "a2",
+   "class": "11",
+   "subject": "acc",
+   "planned": "",
+   "moreTitle": "",
    "labs": [
     {
      "path": "CBSE-11/Accountancy/Labs/Accountancy_Lab_Complete.html",
      "ext": "html",
      "kb": 852,
      "title": "All Accountancy labs",
-     "note": "11 labs · hub with progress"
+     "note": "11 labs · hub with progress",
+     "app": false
     },
     {
      "path": "Accounting-Universe/app/index.html",
      "ext": "html",
      "kb": 3,
      "title": "Accounting Universe",
-     "note": "run a business · watch every transaction flow · endless demos and error hunts"
+     "note": "run a business · watch every transaction flow · endless demos and error hunts",
+     "app": false
     },
     {
      "path": "accountancy/home",
      "ext": "html",
      "kb": 0,
      "built": true,
-     "title": "Accountancy Master",
-     "note": "practise & test · levels, fresh questions, written answers, viva, mock papers"
+     "title": "Accountancy Learning App",
+     "note": "Practise and test every chapter: levels, fresh questions that name your mistake, cards, case studies, written answers, viva and timed mock papers",
+     "app": true
     }
    ],
    "guides": [
@@ -2114,7 +2126,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/introduction-to-accounting",
        "what": "",
@@ -2259,7 +2271,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/introduction-to-accounting",
        "what": "",
@@ -2399,7 +2411,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/theory-base",
        "what": "",
@@ -2629,7 +2641,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/theory-base",
        "what": "",
@@ -2729,7 +2741,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/accounting-equation",
        "what": "",
@@ -2844,7 +2856,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/journal-entries",
        "what": "",
@@ -2979,7 +2991,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/journal-entries",
        "what": "",
@@ -3124,7 +3136,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/journal-entries",
        "what": "",
@@ -3334,7 +3346,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/ledger",
        "what": "",
@@ -3499,7 +3511,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/cash-book",
        "what": "",
@@ -3639,7 +3651,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/subsidiary-books",
        "what": "",
@@ -3861,7 +3873,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/bank-reconciliation",
        "what": "",
@@ -3981,7 +3993,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/trial-balance",
        "what": "",
@@ -4106,7 +4118,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/depreciation",
        "what": "",
@@ -4281,7 +4293,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/provisions-and-reserves",
        "what": "",
@@ -4436,7 +4448,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/rectification-of-errors",
        "what": "",
@@ -4576,7 +4588,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/final-accounts",
        "what": "",
@@ -4701,7 +4713,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/final-accounts-adjustments",
        "what": "",
@@ -4886,7 +4898,7 @@
        "label": "Practise"
       },
       {
-       "title": "Accountancy Master",
+       "title": "Accountancy Learning App",
        "path": "accountancy/",
        "route": "topics/incomplete-records",
        "what": "",
@@ -5124,18 +5136,23 @@
   },
   {
    "id": "acc12",
-   "title": "Accountancy · Class 12",
+   "title": "Accountancy",
    "short": "Acc 12",
    "code": "CBSE XII · 055",
    "accent": "a2",
+   "class": "12",
+   "subject": "acc",
+   "planned": "Study notes for Class 12 Accountancy — Complete Study Guide, cheat sheets and one-glance sheets from the NCERT books — are being written. Until then, practise every topic in the Accountancy Learning App.",
+   "moreTitle": "Class 12 topics in the Learning App",
    "labs": [
     {
      "path": "accountancy/home",
      "ext": "html",
      "kb": 0,
      "built": true,
-     "title": "Accountancy Master — Class 12",
-     "note": "13 topics · lessons, fresh questions, simulator labs, written answers, viva, mock papers"
+     "title": "Accountancy Learning App",
+     "note": "All 13 Class 12 topics: lessons, fresh questions, simulator labs, case studies, written answers, viva and timed mock papers",
+     "app": true
     }
    ],
    "guides": [],
@@ -5240,9 +5257,13 @@
   {
    "id": "bst",
    "title": "Business Studies",
-   "short": "BST",
+   "short": "BST 11",
    "code": "CBSE XI · 054",
    "accent": "a1",
+   "class": "11",
+   "subject": "bst",
+   "planned": "",
+   "moreTitle": "",
    "labs": [],
    "guides": [
     {
@@ -6953,17 +6974,63 @@
    ],
    "appFiles": [],
    "more": []
-  }
- ],
- "featured": [
+  },
   {
-   "title": "Accounting Universe",
-   "note": "Run a business and watch every transaction flow through the books — demos, labs and error hunts for Accountancy",
-   "path": "Accounting-Universe/app/index.html",
-   "icon": "🌐",
-   "sec": "acc"
+   "id": "eco11",
+   "title": "Economics",
+   "short": "Eco 11",
+   "code": "CBSE XI · 030",
+   "accent": "a3",
+   "class": "11",
+   "subject": "eco",
+   "planned": "Statistics for Economics and Introductory Microeconomics — notes, cheat sheets and one-glance sheets for every chapter — are being written next.",
+   "moreTitle": "",
+   "labs": [],
+   "guides": [],
+   "chapters": [],
+   "units": [],
+   "extras": [],
+   "appFiles": [],
+   "more": []
+  },
+  {
+   "id": "bst12",
+   "title": "Business Studies",
+   "short": "BST 12",
+   "code": "CBSE XII · 054",
+   "accent": "a1",
+   "class": "12",
+   "subject": "bst",
+   "planned": "Principles and Functions of Management (Part A) and Business Finance and Marketing (Part B) — notes, cheat sheets and one-glance sheets — are on the way.",
+   "moreTitle": "",
+   "labs": [],
+   "guides": [],
+   "chapters": [],
+   "units": [],
+   "extras": [],
+   "appFiles": [],
+   "more": []
+  },
+  {
+   "id": "eco12",
+   "title": "Economics",
+   "short": "Eco 12",
+   "code": "CBSE XII · 030",
+   "accent": "a3",
+   "class": "12",
+   "subject": "eco",
+   "planned": "Introductory Macroeconomics and Indian Economic Development — notes, cheat sheets and one-glance sheets — are on the way.",
+   "moreTitle": "",
+   "labs": [],
+   "guides": [],
+   "chapters": [],
+   "units": [],
+   "extras": [],
+   "appFiles": [],
+   "more": []
   }
  ],
+ "featured": [],
  "counts": {
   "pdf": 158,
   "labs": 27,
