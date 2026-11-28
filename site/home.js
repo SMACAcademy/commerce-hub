@@ -16,7 +16,8 @@
     ['Depreciation', 'SLM = (Cost − Scrap) ÷ Life'], ['Depreciation', 'WDV: Dep. = Book value × Rate'], ['Provisions', 'New PDD on (Debtors − Further bad debts)'],
     ['BRS', 'Start from one book · add or less each difference'], ['GST', 'Within a State: CGST + SGST · across States: IGST'],
     ['Interest', 'A = P(1 + r)ⁿ'], ['Annuity', 'EMI = P·i(1 + i)ⁿ ÷ ((1 + i)ⁿ − 1)'], ['Logs', 'log(mn) = log m + log n'],
-    ['Counting', 'ⁿCᵣ = n! ÷ (r!(n − r)!)'], ['Statistics', 'r = Cov(x, y) ÷ (σx · σy)']];
+    ['Counting', 'ⁿCᵣ = n! ÷ (r!(n − r)!)'], ['Statistics', 'r = Cov(x, y) ÷ (σx · σy)'],
+    ['Business', 'Business = Industry + Commerce'], ['Commerce', 'Trade + auxiliaries remove 6 hindrances'], ['Insurance', 'Indemnity: pay the loss, never more']];
   const chip = ([t, f]) => `<span><em>${t}</em>${f}</span>`;
 
   /* ---------- page skeleton ---------- */
@@ -48,7 +49,7 @@
     <div class="road" id="road"><div class="spine"><div class="fill" id="rFill"></div></div><div class="rider" id="rRider" aria-hidden="true">₹</div><div id="stops"></div></div>
   </div></section>
   <section class="worlds paper"><div class="in">
-    <div class="eyebrow2 reveal">Pick a subject</div><h3 class="reveal">Two subjects, one way of learning</h3>
+    <div class="eyebrow2 reveal">Pick a subject</div><h3 class="reveal">Three subjects, one way of learning</h3>
     <p class="sub reveal">Every subject comes with notes, a cheat sheet, a one-glance sheet and hands-on practice. Tap a subject to open it.</p>
     <div class="wgrid" id="worlds"></div>
   </div></section>
@@ -186,13 +187,14 @@
 
   /* ---------- 3. the commerce journey ---------- */
   function stops(c) {
-    const sec = id => (c.sections || []).find(s => s.id === id) || {}, acc = sec('acc'), maths = sec('maths');
+    const sec = id => (c.sections || []).find(s => s.id === id) || {}, acc = sec('acc'), maths = sec('maths'), bst = sec('bst');
     const n = s => (s.chapters || []).length;
     const S4 = [
-      {tag: ['ready', 'Ready now'], k: 'Class 11 · CBSE', h: 'Accountancy & Applied Maths',
-        p: `${n(acc)} Accountancy and ${n(maths)} Applied Maths chapters — each with notes, a cheat sheet and a one-glance sheet — plus interactive labs and the Accounting Universe.`,
-        li: ['Accountancy (055): from the journal to final accounts — BRS, depreciation, GST, rectification', 'Applied Maths (241): logs, interest and annuities, probability, statistics, calculus', 'Accounting Universe: run a business; Exam Practice names your mistakes'],
-        go: [['acc', 'Open Accountancy'], ['maths', 'Open Applied Maths']]},
+      {tag: ['ready', 'Ready now'], k: 'Class 11 · CBSE', h: 'Accountancy, Business Studies & Applied Maths',
+        p: `${n(acc)} Accountancy, ${n(bst)} Business Studies and ${n(maths)} Applied Maths chapters — each with notes, a cheat sheet and a one-glance sheet — plus interactive labs and the Accounting Universe.`,
+        li: ['Accountancy (055): from the journal to final accounts — BRS, depreciation, GST, rectification', 'Business Studies (054): forms of business, services, finance, MSME, internal and international trade',
+          'Applied Maths (241): logs, interest and annuities, probability, statistics, calculus', 'Accounting Universe: run a business; Exam Practice names your mistakes'],
+        go: [['acc', 'Open Accountancy'], ['bst', 'Open Business Studies'], ['maths', 'Open Applied Maths']]},
       {tag: ['next', 'Coming next'], k: 'Class 12 · CBSE', h: 'Partnerships, companies and analysis',
         p: 'Being written next, in the same style: Accountancy (partnership firms, company accounts, analysis of financial statements, cash flow statement) and Applied Maths for Class 12.'},
     ];
@@ -234,8 +236,18 @@
       ${RM ? '' : '<animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.45;.9;1" dur="7s" repeatCount="indefinite"/>'}</path>
     <circle r="5" fill="var(--gold)" stroke="var(--ink)" ${RM ? `cx="${gp[10][0]}" cy="${gp[10][1]}"` : ''}>${RM ? '' : `<animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.45;.9;1" calcMode="linear" path="${gd}"/>`}</circle>
     <text x="280" y="${(gp[10][1] - 8).toFixed(0)}" text-anchor="end" style="fill:var(--a3);font-weight:600">₹2,594</text></svg>`;
+  // Business Studies: a parcel travels producer → wholesaler → retailer → consumer while the auxiliaries light up
+  const NODES = [[35, '🏭', 'Producer'], [112, '🏬', 'Wholesaler'], [189, '🏪', 'Retailer'], [266, '🙋', 'Consumer']];
+  const bst = `<svg viewBox="0 0 300 150" role="img" aria-label="Goods moving from producer to wholesaler to retailer to consumer">
+    <text x="150" y="18" text-anchor="middle" style="font-weight:700;fill:var(--ink)">Commerce: producer → consumer</text>
+    <line x1="35" y1="62" x2="266" y2="62" stroke="var(--muted)" stroke-dasharray="4 4"/>
+    ${NODES.map(([x, e, l]) => `<circle cx="${x}" cy="62" r="17" fill="var(--paper)" stroke="var(--a1)" stroke-width="2"/><text x="${x}" y="68" text-anchor="middle" style="font-size:16px">${e}</text><text x="${x}" y="95" text-anchor="middle">${l}</text>`).join('')}
+    <text style="font-size:15px" ${RM ? 'x="181" y="44"' : ''}>📦${RM ? '' : '<animateMotion dur="7s" repeatCount="indefinite" path="M26 44 L257 44" keyPoints="0;0;.333;.333;.667;.667;1;1" keyTimes="0;.08;.3;.38;.6;.68;.9;1" calcMode="linear"/>'}</text>
+    ${T(12, 120, '🚚 transport', 0)}${T(92, 120, '🏢 warehousing', .7)}${T(190, 120, '🏦 banking', 1.4)}
+    ${T(12, 140, '🛡️ insurance', 2.1)}${T(92, 140, '📢 advertising', 2.8)}${T(190, 140, '🤝 trade', 3.5)}</svg>`;
   $('#worlds').innerHTML = [
     ['acc', acct, 'Accountancy', 'Journal, ledger, trial balance, BRS, depreciation, final accounts — plus a business you can run.', 'Open Accountancy'],
+    ['bst', bst, 'Business Studies', 'Forms of business, banking and insurance, sources of finance, MSME and start-ups, internal and international trade.', 'Open Business Studies'],
     ['maths', maths, 'Applied Mathematics', 'Interest and annuities, logs, probability, statistics and calculus — with sliders and step-by-step solutions.', 'Open Applied Maths'],
   ].map(([id, svg, t, s, go]) => `<button class="world reveal" type="button" data-sec="${id}">${svg}<b>${t}</b><span>${s}</span><span class="more">${go} →</span></button>`).join('');
   watch();

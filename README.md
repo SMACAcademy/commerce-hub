@@ -7,6 +7,7 @@ Free study material for **CBSE commerce students** — Class 11 now, Class 12 ne
 | What | Where on the site |
 |---|---|
 | **Accountancy (CBSE 055, Class XI)** — Complete Study Guide, chapter cheat sheets, one-glance revision, 11 interactive labs with 632 worked examples | Accountancy |
+| **Business Studies (CBSE 054, Class XI)** — Complete Study Guide, chapter cheat sheets and one-glance revision for all 11 NCERT chapters, plus a project guide | Business Studies |
 | **Applied Mathematics (CBSE 241, Class XI)** — 150-page study guide, topic cheat sheets, formula summary, 13 interactive labs with 672 worked examples | Maths |
 | **Accounting Universe** — run a business and watch every transaction flow through the journal, ledger, trial balance and final accounts; labs for every chapter and Exam Practice that names your mistakes | Featured, and the 🌐 Practise button on each Accountancy chapter |
 | Coming next | Class 12 Accountancy and Applied Maths |

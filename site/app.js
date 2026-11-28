@@ -81,7 +81,7 @@
       let unit = null; h += '<div class="chaps">';
       sec.chapters.forEach(ch => {
         const u = unitOf(ch);
-        if (u !== unit) { unit = u; const marks = (ch.marks || '').split(' · ').slice(1).join(' · '); h += `<div class="unit"><h3>${esc(u)}</h3><span>${esc(marks)}</span></div>`; }
+        if (u !== unit) { unit = u; const mp = (ch.marks || '').split(' · '), marks = (/^Units\s/.test(mp[0]) ? mp : mp.slice(1)).join(' · ') /* "Units 1–2 · 16 marks" = shared by a pair of units */; h += `<div class="unit"><h3>${esc(u)}</h3><span>${esc(marks)}</span></div>`; }
         h += chapRow(sec, ch, false);
       });
       h += '</div>';

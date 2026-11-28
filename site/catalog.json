@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "One place for commerce students — Class 11, then Class 12: study guides, cheat sheets and interactive labs.",
- "built": "2026-11-27 20:57",
+ "built": "2026-11-28 12:01",
  "sections": [
   {
    "id": "maths",
@@ -4921,6 +4921,1723 @@
     "Accounting-Universe/packs/traps.js"
    ],
    "more": []
+  },
+  {
+   "id": "bst",
+   "title": "Business Studies",
+   "short": "BST",
+   "code": "CBSE XI · 054",
+   "accent": "a1",
+   "labs": [],
+   "guides": [
+    {
+     "path": "CBSE-11/Business-Studies/BusinessStudies_XI_Complete_Study_Guide.pdf",
+     "ext": "pdf",
+     "kb": 7588,
+     "title": "Complete Study Guide",
+     "pages": 115,
+     "kind": "detail"
+    },
+    {
+     "path": "CBSE-11/Business-Studies/BusinessStudies_XI_Chapter_Cheat_Sheets.pdf",
+     "ext": "pdf",
+     "kb": 5235,
+     "title": "Chapter Cheat Sheets",
+     "pages": 21,
+     "kind": "cheat"
+    },
+    {
+     "path": "CBSE-11/Business-Studies/BusinessStudies_XI_One_Glance_Revision.pdf",
+     "ext": "pdf",
+     "kb": 328,
+     "title": "One-Glance Revision",
+     "pages": 3,
+     "kind": "quick"
+    }
+   ],
+   "chapters": [
+    {
+     "id": "bst-ch1",
+     "num": 1,
+     "title": "Business, Trade and Commerce",
+     "unit": "Chapter 1 · Unit 1 Evolution and Fundamentals of Business",
+     "sub": "History of trade in India · concept & characteristics of business · business vs profession vs employment · industry & commerce · auxiliaries to trade · objectives · business risk",
+     "marks": "Units 1–2 · 16 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch01_cheat.pdf",
+       "ext": "pdf",
+       "kb": 822,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch01_detail.pdf",
+       "ext": "pdf",
+       "kb": 930,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch01_quick.pdf",
+       "ext": "pdf",
+       "kb": 83,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch01-detail.html",
+      "cheat": "site/read/bst/ch01-cheat.html",
+      "quick": "site/read/bst/ch01-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1.1 Why business matters",
+       "h": "site/read/bst/ch01-detail.html#1-1-why-business-matters",
+       "l": 1
+      },
+      {
+       "t": "1.2 History of trade and commerce in India",
+       "h": "site/read/bst/ch01-detail.html#1-2-history-of-trade-and-commerce-in-india",
+       "l": 1
+      },
+      {
+       "t": "(a) Indigenous banking system",
+       "h": "site/read/bst/ch01-detail.html#a-indigenous-banking-system",
+       "l": 2
+      },
+      {
+       "t": "(b) Rise of intermediaries",
+       "h": "site/read/bst/ch01-detail.html#b-rise-of-intermediaries",
+       "l": 2
+      },
+      {
+       "t": "(c) Transport",
+       "h": "site/read/bst/ch01-detail.html#c-transport",
+       "l": 2
+      },
+      {
+       "t": "(d) Trading communities and merchant corporations",
+       "h": "site/read/bst/ch01-detail.html#d-trading-communities-and-merchant-corporations",
+       "l": 2
+      },
+      {
+       "t": "(e) Major trade centres (ancient and medieval)",
+       "h": "site/read/bst/ch01-detail.html#e-major-trade-centres-ancient-and-medieval",
+       "l": 2
+      },
+      {
+       "t": "(f) Position of the Indian sub-continent in the world economy",
+       "h": "site/read/bst/ch01-detail.html#f-position-of-the-indian-sub-continent-in-the-wo",
+       "l": 2
+      },
+      {
+       "t": "1.3 Concept of business",
+       "h": "site/read/bst/ch01-detail.html#1-3-concept-of-business",
+       "l": 1
+      },
+      {
+       "t": "1.4 Characteristics of business",
+       "h": "site/read/bst/ch01-detail.html#1-4-characteristics-of-business",
+       "l": 1
+      },
+      {
+       "t": "1.5 Business, profession and employment compared",
+       "h": "site/read/bst/ch01-detail.html#1-5-business-profession-and-employment-compared",
+       "l": 1
+      },
+      {
+       "t": "1.6 Classification of business activities",
+       "h": "site/read/bst/ch01-detail.html#1-6-classification-of-business-activities",
+       "l": 1
+      },
+      {
+       "t": "Industry — converting resources into useful goods",
+       "h": "site/read/bst/ch01-detail.html#industry-converting-resources-into-useful-goods",
+       "l": 2
+      },
+      {
+       "t": "Commerce — removing the hindrances between producer and consumer",
+       "h": "site/read/bst/ch01-detail.html#commerce-removing-the-hindrances-between-produce",
+       "l": 2
+      },
+      {
+       "t": "Trade and auxiliaries to trade",
+       "h": "site/read/bst/ch01-detail.html#trade-and-auxiliaries-to-trade",
+       "l": 2
+      },
+      {
+       "t": "1.7 Objectives of business",
+       "h": "site/read/bst/ch01-detail.html#1-7-objectives-of-business",
+       "l": 1
+      },
+      {
+       "t": "Role of profit — why profit is essential",
+       "h": "site/read/bst/ch01-detail.html#role-of-profit-why-profit-is-essential",
+       "l": 2
+      },
+      {
+       "t": "Multiple objectives (areas)",
+       "h": "site/read/bst/ch01-detail.html#multiple-objectives-areas",
+       "l": 2
+      },
+      {
+       "t": "1.8 Business risk",
+       "h": "site/read/bst/ch01-detail.html#1-8-business-risk",
+       "l": 1
+      },
+      {
+       "t": "Nature of business risk",
+       "h": "site/read/bst/ch01-detail.html#nature-of-business-risk",
+       "l": 2
+      },
+      {
+       "t": "Causes of business risk",
+       "h": "site/read/bst/ch01-detail.html#causes-of-business-risk",
+       "l": 2
+      },
+      {
+       "t": "1.9 Starting a business — basic factors Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch01-detail.html#1-9-starting-a-business-basic-factors-not-in-202",
+       "l": 1
+      },
+      {
+       "t": "1.10 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch01-detail.html#1-10-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "1.11 Assertion–Reason",
+       "h": "site/read/bst/ch01-detail.html#1-11-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "1.12 Case-based / competency-based questions",
+       "h": "site/read/bst/ch01-detail.html#1-12-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "1.13 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch01-detail.html#1-13-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch2",
+     "num": 2,
+     "title": "Forms of Business Organisation",
+     "unit": "Chapter 2 · Unit 2 Forms of Business Organisations",
+     "sub": "Sole proprietorship · Joint Hindu family business · partnership (partners, types, deed, registration) · cooperative societies · company (private, public, OPC) · choice of form",
+     "marks": "Units 1–2 · 16 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch02_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1220,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch02_detail.pdf",
+       "ext": "pdf",
+       "kb": 1092,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch02_quick.pdf",
+       "ext": "pdf",
+       "kb": 81,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch02-detail.html",
+      "cheat": "site/read/bst/ch02-cheat.html",
+      "quick": "site/read/bst/ch02-quick.html"
+     },
+     "topics": [
+      {
+       "t": "2.1 What \"form of business organisation\" means",
+       "h": "site/read/bst/ch02-detail.html#2-1-what-form-of-business-organisation-means",
+       "l": 1
+      },
+      {
+       "t": "2.2 Sole proprietorship",
+       "h": "site/read/bst/ch02-detail.html#2-2-sole-proprietorship",
+       "l": 1
+      },
+      {
+       "t": "Features",
+       "h": "site/read/bst/ch02-detail.html#features",
+       "l": 2
+      },
+      {
+       "t": "2.3 Joint Hindu family business (HUF business)",
+       "h": "site/read/bst/ch02-detail.html#2-3-joint-hindu-family-business-huf-business",
+       "l": 1
+      },
+      {
+       "t": "Features",
+       "h": "site/read/bst/ch02-detail.html#features-2",
+       "l": 2
+      },
+      {
+       "t": "2.4 Partnership",
+       "h": "site/read/bst/ch02-detail.html#2-4-partnership",
+       "l": 1
+      },
+      {
+       "t": "Features",
+       "h": "site/read/bst/ch02-detail.html#features-3",
+       "l": 2
+      },
+      {
+       "t": "2.4.1 Types of partners",
+       "h": "site/read/bst/ch02-detail.html#2-4-1-types-of-partners",
+       "l": 2
+      },
+      {
+       "t": "2.4.2 Types of partnerships",
+       "h": "site/read/bst/ch02-detail.html#2-4-2-types-of-partnerships",
+       "l": 2
+      },
+      {
+       "t": "2.4.3 Partnership deed",
+       "h": "site/read/bst/ch02-detail.html#2-4-3-partnership-deed",
+       "l": 2
+      },
+      {
+       "t": "2.4.4 Registration of a partnership firm",
+       "h": "site/read/bst/ch02-detail.html#2-4-4-registration-of-a-partnership-firm",
+       "l": 2
+      },
+      {
+       "t": "2.5 Cooperative society",
+       "h": "site/read/bst/ch02-detail.html#2-5-cooperative-society",
+       "l": 1
+      },
+      {
+       "t": "Features",
+       "h": "site/read/bst/ch02-detail.html#features-4",
+       "l": 2
+      },
+      {
+       "t": "2.5.1 Types of cooperative societies",
+       "h": "site/read/bst/ch02-detail.html#2-5-1-types-of-cooperative-societies",
+       "l": 2
+      },
+      {
+       "t": "2.6 Joint stock company",
+       "h": "site/read/bst/ch02-detail.html#2-6-joint-stock-company",
+       "l": 1
+      },
+      {
+       "t": "Features",
+       "h": "site/read/bst/ch02-detail.html#features-5",
+       "l": 2
+      },
+      {
+       "t": "2.6.1 Types of companies: private, public and One Person Company",
+       "h": "site/read/bst/ch02-detail.html#2-6-1-types-of-companies-private-public-and-one-",
+       "l": 2
+      },
+      {
+       "t": "Private company vs public company (with OPC for comparison)",
+       "h": "site/read/bst/ch02-detail.html#private-company-vs-public-company-with-opc-for-c",
+       "l": 2
+      },
+      {
+       "t": "2.7 Choice of form of business organisation",
+       "h": "site/read/bst/ch02-detail.html#2-7-choice-of-form-of-business-organisation",
+       "l": 1
+      },
+      {
+       "t": "2.8 All five forms compared (the master table)",
+       "h": "site/read/bst/ch02-detail.html#2-8-all-five-forms-compared-the-master-table",
+       "l": 1
+      },
+      {
+       "t": "2.9 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch02-detail.html#2-9-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "2.10 Assertion–Reason",
+       "h": "site/read/bst/ch02-detail.html#2-10-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "2.11 Case-based / competency-based questions",
+       "h": "site/read/bst/ch02-detail.html#2-11-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "2.12 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch02-detail.html#2-12-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch3",
+     "num": 3,
+     "title": "Private, Public and Global Enterprises",
+     "unit": "Chapter 3 · Unit 3 Public, Private and Global Enterprises",
+     "sub": "Private vs public sector · departmental undertaking · statutory corporation · government company · global enterprises (MNCs) · joint ventures · public–private partnership",
+     "marks": "Units 3–4 · 14 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch03_cheat.pdf",
+       "ext": "pdf",
+       "kb": 799,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch03_detail.pdf",
+       "ext": "pdf",
+       "kb": 904,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch03_quick.pdf",
+       "ext": "pdf",
+       "kb": 87,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch03-detail.html",
+      "cheat": "site/read/bst/ch03-cheat.html",
+      "quick": "site/read/bst/ch03-quick.html"
+     },
+     "topics": [
+      {
+       "t": "3.1 The Indian economy: who owns business?",
+       "h": "site/read/bst/ch03-detail.html#3-1-the-indian-economy-who-owns-business",
+       "l": 1
+      },
+      {
+       "t": "3.2 Private sector and public sector — concept",
+       "h": "site/read/bst/ch03-detail.html#3-2-private-sector-and-public-sector-concept",
+       "l": 1
+      },
+      {
+       "t": "3.3 Forms of organising public sector enterprises",
+       "h": "site/read/bst/ch03-detail.html#3-3-forms-of-organising-public-sector-enterprise",
+       "l": 1
+      },
+      {
+       "t": "3.3.1 Departmental undertakings",
+       "h": "site/read/bst/ch03-detail.html#3-3-1-departmental-undertakings",
+       "l": 2
+      },
+      {
+       "t": "3.3.2 Statutory corporations",
+       "h": "site/read/bst/ch03-detail.html#3-3-2-statutory-corporations",
+       "l": 2
+      },
+      {
+       "t": "3.3.3 Government company",
+       "h": "site/read/bst/ch03-detail.html#3-3-3-government-company",
+       "l": 2
+      },
+      {
+       "t": "The three forms compared",
+       "h": "site/read/bst/ch03-detail.html#the-three-forms-compared",
+       "l": 2
+      },
+      {
+       "t": "3.4 Changing role of the public sector Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch03-detail.html#3-4-changing-role-of-the-public-sector-not-in-20",
+       "l": 1
+      },
+      {
+       "t": "3.5 Global enterprises (multinational corporations)",
+       "h": "site/read/bst/ch03-detail.html#3-5-global-enterprises-multinational-corporation",
+       "l": 1
+      },
+      {
+       "t": "Features of global enterprises",
+       "h": "site/read/bst/ch03-detail.html#features-of-global-enterprises",
+       "l": 2
+      },
+      {
+       "t": "3.6 Joint ventures",
+       "h": "site/read/bst/ch03-detail.html#3-6-joint-ventures",
+       "l": 1
+      },
+      {
+       "t": "3.6.1 Types of joint ventures",
+       "h": "site/read/bst/ch03-detail.html#3-6-1-types-of-joint-ventures",
+       "l": 2
+      },
+      {
+       "t": "3.6.2 Benefits of joint ventures",
+       "h": "site/read/bst/ch03-detail.html#3-6-2-benefits-of-joint-ventures",
+       "l": 2
+      },
+      {
+       "t": "3.7 Public–private partnership (PPP)",
+       "h": "site/read/bst/ch03-detail.html#3-7-public-private-partnership-ppp",
+       "l": 1
+      },
+      {
+       "t": "Features of PPP (the model described in NCERT)",
+       "h": "site/read/bst/ch03-detail.html#features-of-ppp-the-model-described-in-ncert",
+       "l": 2
+      },
+      {
+       "t": "3.8 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch03-detail.html#3-8-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "3.9 Assertion–Reason",
+       "h": "site/read/bst/ch03-detail.html#3-9-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "3.10 Case-based / competency-based questions",
+       "h": "site/read/bst/ch03-detail.html#3-10-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "3.11 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch03-detail.html#3-11-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch4",
+     "num": 4,
+     "title": "Business Services",
+     "unit": "Chapter 4 · Unit 4 Business Services",
+     "sub": "Nature of services (5 I's) · goods vs services · types · banking: accounts, draft, overdraft, cash credit · e-banking & digital payments · insurance: principles & types · postal and telecom services",
+     "marks": "Units 3–4 · 14 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch04_cheat.pdf",
+       "ext": "pdf",
+       "kb": 795,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch04_detail.pdf",
+       "ext": "pdf",
+       "kb": 1044,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch04_quick.pdf",
+       "ext": "pdf",
+       "kb": 87,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch04-detail.html",
+      "cheat": "site/read/bst/ch04-cheat.html",
+      "quick": "site/read/bst/ch04-quick.html"
+     },
+     "topics": [
+      {
+       "t": "4.1 Meaning of services",
+       "h": "site/read/bst/ch04-detail.html#4-1-meaning-of-services",
+       "l": 1
+      },
+      {
+       "t": "4.2 Nature (characteristics) of services — the five I's",
+       "h": "site/read/bst/ch04-detail.html#4-2-nature-characteristics-of-services-the-five-",
+       "l": 1
+      },
+      {
+       "t": "4.2.1 Difference between services and goods",
+       "h": "site/read/bst/ch04-detail.html#4-2-1-difference-between-services-and-goods",
+       "l": 2
+      },
+      {
+       "t": "4.3 Types of services",
+       "h": "site/read/bst/ch04-detail.html#4-3-types-of-services",
+       "l": 1
+      },
+      {
+       "t": "4.4 Banking",
+       "h": "site/read/bst/ch04-detail.html#4-4-banking",
+       "l": 1
+      },
+      {
+       "t": "4.4.1 Types of bank accounts",
+       "h": "site/read/bst/ch04-detail.html#4-4-1-types-of-bank-accounts",
+       "l": 2
+      },
+      {
+       "t": "4.4.2 Banking services: bank draft, bank overdraft, cash credit",
+       "h": "site/read/bst/ch04-detail.html#4-4-2-banking-services-bank-draft-bank-overdraft",
+       "l": 2
+      },
+      {
+       "t": "4.5 E-banking and digital payments",
+       "h": "site/read/bst/ch04-detail.html#4-5-e-banking-and-digital-payments",
+       "l": 1
+      },
+      {
+       "t": "4.5.1 Types of digital payments",
+       "h": "site/read/bst/ch04-detail.html#4-5-1-types-of-digital-payments",
+       "l": 2
+      },
+      {
+       "t": "4.6 Insurance",
+       "h": "site/read/bst/ch04-detail.html#4-6-insurance",
+       "l": 1
+      },
+      {
+       "t": "4.6.1 Principles of insurance",
+       "h": "site/read/bst/ch04-detail.html#4-6-1-principles-of-insurance",
+       "l": 2
+      },
+      {
+       "t": "4.6.2 Types of insurance",
+       "h": "site/read/bst/ch04-detail.html#4-6-2-types-of-insurance",
+       "l": 2
+      },
+      {
+       "t": "Difference between life, fire and marine insurance",
+       "h": "site/read/bst/ch04-detail.html#difference-between-life-fire-and-marine-insuranc",
+       "l": 2
+      },
+      {
+       "t": "4.7 Communication services",
+       "h": "site/read/bst/ch04-detail.html#4-7-communication-services",
+       "l": 1
+      },
+      {
+       "t": "4.7.1 Postal services",
+       "h": "site/read/bst/ch04-detail.html#4-7-1-postal-services",
+       "l": 2
+      },
+      {
+       "t": "4.7.2 Telecom services",
+       "h": "site/read/bst/ch04-detail.html#4-7-2-telecom-services",
+       "l": 2
+      },
+      {
+       "t": "4.8 Transportation and warehousing Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch04-detail.html#4-8-transportation-and-warehousing-not-in-2026-2",
+       "l": 1
+      },
+      {
+       "t": "4.9 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch04-detail.html#4-9-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "4.10 Assertion–Reason",
+       "h": "site/read/bst/ch04-detail.html#4-10-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "4.11 Case-based / competency-based questions",
+       "h": "site/read/bst/ch04-detail.html#4-11-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "4.12 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch04-detail.html#4-12-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch5",
+     "num": 5,
+     "title": "Emerging Modes of Business",
+     "unit": "Chapter 5 · Unit 5 Emerging Modes of Business",
+     "sub": "Why business modes change · e-business vs e-commerce · scope (B2B, B2C, intra-B, C2C) · e-business applications · benefits · limitations · e-business vs traditional business · read once: online trading, security, outsourcing",
+     "marks": "Units 5–6 · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch05_cheat.pdf",
+       "ext": "pdf",
+       "kb": 626,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch05_detail.pdf",
+       "ext": "pdf",
+       "kb": 1203,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch05_quick.pdf",
+       "ext": "pdf",
+       "kb": 66,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch05-detail.html",
+      "cheat": "site/read/bst/ch05-cheat.html",
+      "quick": "site/read/bst/ch05-quick.html"
+     },
+     "topics": [
+      {
+       "t": "5.1 Emerging modes of business — what and why",
+       "h": "site/read/bst/ch05-detail.html#5-1-emerging-modes-of-business-what-and-why",
+       "l": 1
+      },
+      {
+       "t": "5.2 Meaning of e-business",
+       "h": "site/read/bst/ch05-detail.html#5-2-meaning-of-e-business",
+       "l": 1
+      },
+      {
+       "t": "5.3 Scope of e-business",
+       "h": "site/read/bst/ch05-detail.html#5-3-scope-of-e-business",
+       "l": 1
+      },
+      {
+       "t": "(i) B2B commerce (business-to-business)",
+       "h": "site/read/bst/ch05-detail.html#i-b2b-commerce-business-to-business",
+       "l": 2
+      },
+      {
+       "t": "(ii) B2C commerce (business-to-customers)",
+       "h": "site/read/bst/ch05-detail.html#ii-b2c-commerce-business-to-customers",
+       "l": 2
+      },
+      {
+       "t": "(iii) Intra-B commerce (within the business)",
+       "h": "site/read/bst/ch05-detail.html#iii-intra-b-commerce-within-the-business",
+       "l": 2
+      },
+      {
+       "t": "(iv) C2C commerce (consumer-to-consumer)",
+       "h": "site/read/bst/ch05-detail.html#iv-c2c-commerce-consumer-to-consumer",
+       "l": 2
+      },
+      {
+       "t": "Some e-business applications (NCERT Box A)",
+       "h": "site/read/bst/ch05-detail.html#some-e-business-applications-ncert-box-a",
+       "l": 2
+      },
+      {
+       "t": "5.4 Benefits of e-business",
+       "h": "site/read/bst/ch05-detail.html#5-4-benefits-of-e-business",
+       "l": 1
+      },
+      {
+       "t": "5.5 Limitations of e-business",
+       "h": "site/read/bst/ch05-detail.html#5-5-limitations-of-e-business",
+       "l": 1
+      },
+      {
+       "t": "5.6 e-Business vs traditional business",
+       "h": "site/read/bst/ch05-detail.html#5-6-e-business-vs-traditional-business",
+       "l": 1
+      },
+      {
+       "t": "5.7 The rest of the NCERT chapter Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch05-detail.html#5-7-the-rest-of-the-ncert-chapter-not-in-2026-27",
+       "l": 1
+      },
+      {
+       "t": "5.8 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch05-detail.html#5-8-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "5.9 Assertion–Reason",
+       "h": "site/read/bst/ch05-detail.html#5-9-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "5.10 Case-based / competency-based questions",
+       "h": "site/read/bst/ch05-detail.html#5-10-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "5.11 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch05-detail.html#5-11-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch6",
+     "num": 6,
+     "title": "Social Responsibilities of Business and Business Ethics",
+     "unit": "Chapter 6 · Unit 6 Social Responsibility of Business and Business Ethics",
+     "sub": "Concept of social responsibility · social vs legal responsibility · case for and against · forces behind it · kinds · responsibility to interest groups · CSR law (beyond the book) · environment protection · business ethics — concept and elements",
+     "marks": "Units 5–6 · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch06_cheat.pdf",
+       "ext": "pdf",
+       "kb": 686,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch06_detail.pdf",
+       "ext": "pdf",
+       "kb": 965,
+       "pages": 9
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch06_quick.pdf",
+       "ext": "pdf",
+       "kb": 86,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch06-detail.html",
+      "cheat": "site/read/bst/ch06-cheat.html",
+      "quick": "site/read/bst/ch06-quick.html"
+     },
+     "topics": [
+      {
+       "t": "6.1 Introduction — business lives inside society",
+       "h": "site/read/bst/ch06-detail.html#6-1-introduction-business-lives-inside-society",
+       "l": 1
+      },
+      {
+       "t": "6.2 Concept of social responsibility",
+       "h": "site/read/bst/ch06-detail.html#6-2-concept-of-social-responsibility",
+       "l": 1
+      },
+      {
+       "t": "Social responsibility is wider than legal responsibility",
+       "h": "site/read/bst/ch06-detail.html#social-responsibility-is-wider-than-legal-respon",
+       "l": 2
+      },
+      {
+       "t": "6.3 Need for social responsibility",
+       "h": "site/read/bst/ch06-detail.html#6-3-need-for-social-responsibility",
+       "l": 1
+      },
+      {
+       "t": "6.3.1 Arguments for social responsibility (the case for)",
+       "h": "site/read/bst/ch06-detail.html#6-3-1-arguments-for-social-responsibility-the-ca",
+       "l": 2
+      },
+      {
+       "t": "6.3.2 Arguments against social responsibility (briefly)",
+       "h": "site/read/bst/ch06-detail.html#6-3-2-arguments-against-social-responsibility-br",
+       "l": 2
+      },
+      {
+       "t": "6.3.3 Reality — forces that made business accept social responsibility",
+       "h": "site/read/bst/ch06-detail.html#6-3-3-reality-forces-that-made-business-accept-s",
+       "l": 2
+      },
+      {
+       "t": "6.4 Kinds of social responsibility",
+       "h": "site/read/bst/ch06-detail.html#6-4-kinds-of-social-responsibility",
+       "l": 1
+      },
+      {
+       "t": "6.5 Social responsibility towards different interest groups",
+       "h": "site/read/bst/ch06-detail.html#6-5-social-responsibility-towards-different-inte",
+       "l": 1
+      },
+      {
+       "t": "6.6 Business and environmental protection",
+       "h": "site/read/bst/ch06-detail.html#6-6-business-and-environmental-protection",
+       "l": 1
+      },
+      {
+       "t": "6.6.1 Causes of pollution and its types",
+       "h": "site/read/bst/ch06-detail.html#6-6-1-causes-of-pollution-and-its-types",
+       "l": 2
+      },
+      {
+       "t": "6.6.2 Need for pollution control",
+       "h": "site/read/bst/ch06-detail.html#6-6-2-need-for-pollution-control",
+       "l": 2
+      },
+      {
+       "t": "6.6.3 Role of business in environmental protection",
+       "h": "site/read/bst/ch06-detail.html#6-6-3-role-of-business-in-environmental-protecti",
+       "l": 2
+      },
+      {
+       "t": "6.7 Business ethics",
+       "h": "site/read/bst/ch06-detail.html#6-7-business-ethics",
+       "l": 1
+      },
+      {
+       "t": "6.7.1 Concept of business ethics",
+       "h": "site/read/bst/ch06-detail.html#6-7-1-concept-of-business-ethics",
+       "l": 2
+      },
+      {
+       "t": "6.7.2 Elements of business ethics",
+       "h": "site/read/bst/ch06-detail.html#6-7-2-elements-of-business-ethics",
+       "l": 2
+      },
+      {
+       "t": "6.8 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch06-detail.html#6-8-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "6.9 Assertion–Reason",
+       "h": "site/read/bst/ch06-detail.html#6-9-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "6.10 Case-based / competency-based questions",
+       "h": "site/read/bst/ch06-detail.html#6-10-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "6.11 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch06-detail.html#6-11-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch7",
+     "num": 7,
+     "title": "Formation of a Company",
+     "unit": "Chapter 7 · Unit 2 Forms of Business Organisations",
+     "sub": "Stages: promotion · incorporation · capital subscription · commencement of business · promoters · MoA & AoA · prospectus · important documents",
+     "marks": "Units 1–2 · 16 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch07_cheat.pdf",
+       "ext": "pdf",
+       "kb": 652,
+       "pages": 1
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch07_detail.pdf",
+       "ext": "pdf",
+       "kb": 896,
+       "pages": 8
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch07_quick.pdf",
+       "ext": "pdf",
+       "kb": 82,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch07-detail.html",
+      "cheat": "site/read/bst/ch07-cheat.html",
+      "quick": "site/read/bst/ch07-quick.html"
+     },
+     "topics": [
+      {
+       "t": "7.1 Introduction — stages in the formation of a company",
+       "h": "site/read/bst/ch07-detail.html#7-1-introduction-stages-in-the-formation-of-a-co",
+       "l": 1
+      },
+      {
+       "t": "7.2 Promotion",
+       "h": "site/read/bst/ch07-detail.html#7-2-promotion",
+       "l": 1
+      },
+      {
+       "t": "Functions of a promoter",
+       "h": "site/read/bst/ch07-detail.html#functions-of-a-promoter",
+       "l": 2
+      },
+      {
+       "t": "7.2.1 Documents prepared and filed for incorporation",
+       "h": "site/read/bst/ch07-detail.html#7-2-1-documents-prepared-and-filed-for-incorpora",
+       "l": 2
+      },
+      {
+       "t": "Memorandum of Association vs Articles of Association",
+       "h": "site/read/bst/ch07-detail.html#memorandum-of-association-vs-articles-of-associa",
+       "l": 2
+      },
+      {
+       "t": "Position of promoters",
+       "h": "site/read/bst/ch07-detail.html#position-of-promoters",
+       "l": 2
+      },
+      {
+       "t": "7.3 Incorporation",
+       "h": "site/read/bst/ch07-detail.html#7-3-incorporation",
+       "l": 1
+      },
+      {
+       "t": "7.4 Capital subscription (public company only)",
+       "h": "site/read/bst/ch07-detail.html#7-4-capital-subscription-public-company-only",
+       "l": 1
+      },
+      {
+       "t": "7.5 Commencement of business",
+       "h": "site/read/bst/ch07-detail.html#7-5-commencement-of-business",
+       "l": 1
+      },
+      {
+       "t": "7.6 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch07-detail.html#7-6-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "7.7 Assertion–Reason",
+       "h": "site/read/bst/ch07-detail.html#7-7-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "7.8 Case-based / competency-based questions",
+       "h": "site/read/bst/ch07-detail.html#7-8-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "7.9 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch07-detail.html#7-9-short-and-long-answer-questions-with-key-poi",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch8",
+     "num": 8,
+     "title": "Sources of Business Finance",
+     "unit": "Chapter 8 · Unit 7 Sources of Business Finance",
+     "sub": "Business finance — meaning, nature, significance · fixed & working capital · classification of sources · owners' funds: equity, preference, retained earnings · borrowed funds: debentures & bonds, banks, financial institutions, public deposits, trade credit, ICDs · owners' vs borrowed funds",
+     "marks": "Units 7–8 · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch08_cheat.pdf",
+       "ext": "pdf",
+       "kb": 892,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch08_detail.pdf",
+       "ext": "pdf",
+       "kb": 1204,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch08_quick.pdf",
+       "ext": "pdf",
+       "kb": 78,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch08-detail.html",
+      "cheat": "site/read/bst/ch08-cheat.html",
+      "quick": "site/read/bst/ch08-quick.html"
+     },
+     "topics": [
+      {
+       "t": "8.1 Meaning, nature and significance of business finance",
+       "h": "site/read/bst/ch08-detail.html#8-1-meaning-nature-and-significance-of-business-",
+       "l": 1
+      },
+      {
+       "t": "Nature of business finance",
+       "h": "site/read/bst/ch08-detail.html#nature-of-business-finance",
+       "l": 2
+      },
+      {
+       "t": "Significance — why does a business need funds?",
+       "h": "site/read/bst/ch08-detail.html#significance-why-does-a-business-need-funds",
+       "l": 2
+      },
+      {
+       "t": "8.2 Classification of sources of funds",
+       "h": "site/read/bst/ch08-detail.html#8-2-classification-of-sources-of-funds",
+       "l": 1
+      },
+      {
+       "t": "(a) Period basis Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch08-detail.html#a-period-basis-not-in-2026-27-syllabus-read-once",
+       "l": 2
+      },
+      {
+       "t": "(b) Ownership basis — owners' funds and borrowed funds",
+       "h": "site/read/bst/ch08-detail.html#b-ownership-basis-owners-funds-and-borrowed-fund",
+       "l": 2
+      },
+      {
+       "t": "(c) Source of generation basis — internal and external sources",
+       "h": "site/read/bst/ch08-detail.html#c-source-of-generation-basis-internal-and-extern",
+       "l": 2
+      },
+      {
+       "t": "8.3 Owners' funds (1): Equity shares",
+       "h": "site/read/bst/ch08-detail.html#8-3-owners-funds-1-equity-shares",
+       "l": 1
+      },
+      {
+       "t": "8.4 Owners' funds (2): Preference shares",
+       "h": "site/read/bst/ch08-detail.html#8-4-owners-funds-2-preference-shares",
+       "l": 1
+      },
+      {
+       "t": "8.5 Owners' funds (3): Retained earnings",
+       "h": "site/read/bst/ch08-detail.html#8-5-owners-funds-3-retained-earnings",
+       "l": 1
+      },
+      {
+       "t": "Equity shares vs preference shares",
+       "h": "site/read/bst/ch08-detail.html#equity-shares-vs-preference-shares",
+       "l": 2
+      },
+      {
+       "t": "8.6 Borrowed funds (1): Debentures and bonds",
+       "h": "site/read/bst/ch08-detail.html#8-6-borrowed-funds-1-debentures-and-bonds",
+       "l": 1
+      },
+      {
+       "t": "Shares vs debentures",
+       "h": "site/read/bst/ch08-detail.html#shares-vs-debentures",
+       "l": 2
+      },
+      {
+       "t": "8.7 Borrowed funds (2): Loans from commercial banks",
+       "h": "site/read/bst/ch08-detail.html#8-7-borrowed-funds-2-loans-from-commercial-banks",
+       "l": 1
+      },
+      {
+       "t": "8.8 Borrowed funds (3): Loans from financial institutions",
+       "h": "site/read/bst/ch08-detail.html#8-8-borrowed-funds-3-loans-from-financial-instit",
+       "l": 1
+      },
+      {
+       "t": "8.9 Borrowed funds (4): Public deposits",
+       "h": "site/read/bst/ch08-detail.html#8-9-borrowed-funds-4-public-deposits",
+       "l": 1
+      },
+      {
+       "t": "8.10 Borrowed funds (5): Trade credit",
+       "h": "site/read/bst/ch08-detail.html#8-10-borrowed-funds-5-trade-credit",
+       "l": 1
+      },
+      {
+       "t": "8.11 Borrowed funds (6): Inter-corporate deposits (ICDs)",
+       "h": "site/read/bst/ch08-detail.html#8-11-borrowed-funds-6-inter-corporate-deposits-i",
+       "l": 1
+      },
+      {
+       "t": "8.12 Owners' funds vs borrowed funds",
+       "h": "site/read/bst/ch08-detail.html#8-12-owners-funds-vs-borrowed-funds",
+       "l": 1
+      },
+      {
+       "t": "Which source suits which situation? (case-study helper)",
+       "h": "site/read/bst/ch08-detail.html#which-source-suits-which-situation-case-study-he",
+       "l": 2
+      },
+      {
+       "t": "8.13 Other sources in the NCERT chapter Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch08-detail.html#8-13-other-sources-in-the-ncert-chapter-not-in-2",
+       "l": 1
+      },
+      {
+       "t": "8.14 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch08-detail.html#8-14-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "8.15 Assertion–Reason",
+       "h": "site/read/bst/ch08-detail.html#8-15-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "8.16 Case-based / competency-based questions",
+       "h": "site/read/bst/ch08-detail.html#8-16-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "8.17 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch08-detail.html#8-17-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch9",
+     "num": 9,
+     "title": "MSME and Business Entrepreneurship",
+     "unit": "Chapter 9 · Unit 8 Small Business and Enterprises",
+     "sub": "MSME under the MSMED Act 2006 (current limits) · role of small business in India and in rural areas · NSIC & DIC · entrepreneurship development — concept, characteristics, need, process · Start-up India · ways to fund a start-up · intellectual property rights",
+     "marks": "Units 7–8 · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch09_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1381,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch09_detail.pdf",
+       "ext": "pdf",
+       "kb": 1207,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch09_quick.pdf",
+       "ext": "pdf",
+       "kb": 90,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch09-detail.html",
+      "cheat": "site/read/bst/ch09-cheat.html",
+      "quick": "site/read/bst/ch09-quick.html"
+     },
+     "topics": [
+      {
+       "t": "9.1 Micro, small and medium enterprises — why they matter",
+       "h": "site/read/bst/ch09-detail.html#9-1-micro-small-and-medium-enterprises-why-they-",
+       "l": 1
+      },
+      {
+       "t": "9.2 MSME as defined under the MSMED Act 2006",
+       "h": "site/read/bst/ch09-detail.html#9-2-msme-as-defined-under-the-msmed-act-2006",
+       "l": 1
+      },
+      {
+       "t": "Rules for classifying an enterprise",
+       "h": "site/read/bst/ch09-detail.html#rules-for-classifying-an-enterprise",
+       "l": 2
+      },
+      {
+       "t": "Village and cottage industries",
+       "h": "site/read/bst/ch09-detail.html#village-and-cottage-industries",
+       "l": 2
+      },
+      {
+       "t": "9.3 Role of small business in India",
+       "h": "site/read/bst/ch09-detail.html#9-3-role-of-small-business-in-india",
+       "l": 1
+      },
+      {
+       "t": "9.4 Role of small business in rural India",
+       "h": "site/read/bst/ch09-detail.html#9-4-role-of-small-business-in-rural-india",
+       "l": 1
+      },
+      {
+       "t": "9.5 Problems of small business NCERT topic, not named in the 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch09-detail.html#9-5-problems-of-small-business-ncert-topic-not-n",
+       "l": 1
+      },
+      {
+       "t": "9.6 Government support: NSIC and DIC",
+       "h": "site/read/bst/ch09-detail.html#9-6-government-support-nsic-and-dic",
+       "l": 1
+      },
+      {
+       "t": "9.7 Entrepreneurship development (ED)",
+       "h": "site/read/bst/ch09-detail.html#9-7-entrepreneurship-development-ed",
+       "l": 1
+      },
+      {
+       "t": "Characteristics of entrepreneurship",
+       "h": "site/read/bst/ch09-detail.html#characteristics-of-entrepreneurship",
+       "l": 2
+      },
+      {
+       "t": "Need for entrepreneurship development",
+       "h": "site/read/bst/ch09-detail.html#need-for-entrepreneurship-development",
+       "l": 2
+      },
+      {
+       "t": "9.8 Process of entrepreneurship development",
+       "h": "site/read/bst/ch09-detail.html#9-8-process-of-entrepreneurship-development",
+       "l": 1
+      },
+      {
+       "t": "9.9 Start-up India scheme",
+       "h": "site/read/bst/ch09-detail.html#9-9-start-up-india-scheme",
+       "l": 1
+      },
+      {
+       "t": "Objectives (as stated in NCERT, in brief)",
+       "h": "site/read/bst/ch09-detail.html#objectives-as-stated-in-ncert-in-brief",
+       "l": 2
+      },
+      {
+       "t": "Who is a \"start-up\"? (DPIIT recognition, notification of February 2026)",
+       "h": "site/read/bst/ch09-detail.html#who-is-a-start-up-dpiit-recognition-notification",
+       "l": 2
+      },
+      {
+       "t": "Benefits for recognised start-ups",
+       "h": "site/read/bst/ch09-detail.html#benefits-for-recognised-start-ups",
+       "l": 2
+      },
+      {
+       "t": "9.10 Ways to fund a start-up",
+       "h": "site/read/bst/ch09-detail.html#9-10-ways-to-fund-a-start-up",
+       "l": 1
+      },
+      {
+       "t": "9.11 Intellectual property rights (IPR) and entrepreneurship",
+       "h": "site/read/bst/ch09-detail.html#9-11-intellectual-property-rights-ipr-and-entrep",
+       "l": 1
+      },
+      {
+       "t": "Patents — the three tests and what is not patentable",
+       "h": "site/read/bst/ch09-detail.html#patents-the-three-tests-and-what-is-not-patentab",
+       "l": 2
+      },
+      {
+       "t": "Why IPR matters to entrepreneurs",
+       "h": "site/read/bst/ch09-detail.html#why-ipr-matters-to-entrepreneurs",
+       "l": 2
+      },
+      {
+       "t": "9.12 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch09-detail.html#9-12-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "9.13 Assertion–Reason",
+       "h": "site/read/bst/ch09-detail.html#9-13-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "9.14 Case-based / competency-based questions",
+       "h": "site/read/bst/ch09-detail.html#9-14-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "9.15 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch09-detail.html#9-15-short-and-long-answer-questions-with-key-po",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch10",
+     "num": 10,
+     "title": "Internal Trade",
+     "unit": "Chapter 10 · Unit 9 Internal Trade",
+     "sub": "Internal trade · wholesale & retail · services of wholesalers and retailers · itinerant & fixed-shop retailers · departmental stores · chain stores · GST",
+     "marks": "Units 9–10 · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch10_cheat.pdf",
+       "ext": "pdf",
+       "kb": 1019,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch10_detail.pdf",
+       "ext": "pdf",
+       "kb": 1817,
+       "pages": 12
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch10_quick.pdf",
+       "ext": "pdf",
+       "kb": 96,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch10-detail.html",
+      "cheat": "site/read/bst/ch10-cheat.html",
+      "quick": "site/read/bst/ch10-quick.html"
+     },
+     "topics": [
+      {
+       "t": "10.1 Trade and its types",
+       "h": "site/read/bst/ch10-detail.html#10-1-trade-and-its-types",
+       "l": 1
+      },
+      {
+       "t": "Features of internal trade",
+       "h": "site/read/bst/ch10-detail.html#features-of-internal-trade",
+       "l": 2
+      },
+      {
+       "t": "Wholesale trade vs retail trade",
+       "h": "site/read/bst/ch10-detail.html#wholesale-trade-vs-retail-trade",
+       "l": 2
+      },
+      {
+       "t": "10.2 Wholesale trade and services of wholesalers",
+       "h": "site/read/bst/ch10-detail.html#10-2-wholesale-trade-and-services-of-wholesalers",
+       "l": 1
+      },
+      {
+       "t": "10.2.1 Services of wholesalers to manufacturers (7)",
+       "h": "site/read/bst/ch10-detail.html#10-2-1-services-of-wholesalers-to-manufacturers-",
+       "l": 2
+      },
+      {
+       "t": "10.2.2 Services of wholesalers to retailers (5)",
+       "h": "site/read/bst/ch10-detail.html#10-2-2-services-of-wholesalers-to-retailers-5",
+       "l": 2
+      },
+      {
+       "t": "10.3 Retail trade and services of retailers",
+       "h": "site/read/bst/ch10-detail.html#10-3-retail-trade-and-services-of-retailers",
+       "l": 1
+      },
+      {
+       "t": "10.3.1 Services to manufacturers and wholesalers (5)",
+       "h": "site/read/bst/ch10-detail.html#10-3-1-services-to-manufacturers-and-wholesalers",
+       "l": 2
+      },
+      {
+       "t": "10.3.2 Services to consumers (6)",
+       "h": "site/read/bst/ch10-detail.html#10-3-2-services-to-consumers-6",
+       "l": 2
+      },
+      {
+       "t": "10.4 Types of retail trade",
+       "h": "site/read/bst/ch10-detail.html#10-4-types-of-retail-trade",
+       "l": 1
+      },
+      {
+       "t": "10.4.1 Itinerant retailers",
+       "h": "site/read/bst/ch10-detail.html#10-4-1-itinerant-retailers",
+       "l": 2
+      },
+      {
+       "t": "10.4.2 Fixed-shop retailers",
+       "h": "site/read/bst/ch10-detail.html#10-4-2-fixed-shop-retailers",
+       "l": 2
+      },
+      {
+       "t": "10.5 Large-scale retailers — departmental stores and chain stores",
+       "h": "site/read/bst/ch10-detail.html#10-5-large-scale-retailers-departmental-stores-a",
+       "l": 1
+      },
+      {
+       "t": "10.5.1 Departmental store",
+       "h": "site/read/bst/ch10-detail.html#10-5-1-departmental-store",
+       "l": 2
+      },
+      {
+       "t": "✅ Advantages (5)",
+       "h": "site/read/bst/ch10-detail.html#advantages-5",
+       "l": 2
+      },
+      {
+       "t": "❌ Limitations (4)",
+       "h": "site/read/bst/ch10-detail.html#limitations-4",
+       "l": 2
+      },
+      {
+       "t": "10.5.2 Chain stores or multiple shops",
+       "h": "site/read/bst/ch10-detail.html#10-5-2-chain-stores-or-multiple-shops",
+       "l": 2
+      },
+      {
+       "t": "✅ Advantages (7)",
+       "h": "site/read/bst/ch10-detail.html#advantages-7",
+       "l": 2
+      },
+      {
+       "t": "❌ Limitations (4)",
+       "h": "site/read/bst/ch10-detail.html#limitations-4-2",
+       "l": 2
+      },
+      {
+       "t": "10.5.3 Departmental store vs chain store",
+       "h": "site/read/bst/ch10-detail.html#10-5-3-departmental-store-vs-chain-store",
+       "l": 2
+      },
+      {
+       "t": "10.6 Other large retailers Not in 2026-27 syllabus content — read once",
+       "h": "site/read/bst/ch10-detail.html#10-6-other-large-retailers-not-in-2026-27-syllab",
+       "l": 1
+      },
+      {
+       "t": "10.7 Goods and Services Tax (GST)",
+       "h": "site/read/bst/ch10-detail.html#10-7-goods-and-services-tax-gst",
+       "l": 1
+      },
+      {
+       "t": "Key features of GST",
+       "h": "site/read/bst/ch10-detail.html#key-features-of-gst",
+       "l": 2
+      },
+      {
+       "t": "How input tax credit removes \"tax on tax\" — an illustration",
+       "h": "site/read/bst/ch10-detail.html#how-input-tax-credit-removes-tax-on-tax-an-illus",
+       "l": 2
+      },
+      {
+       "t": "GST rates",
+       "h": "site/read/bst/ch10-detail.html#gst-rates",
+       "l": 2
+      },
+      {
+       "t": "GST Council (Article 279A of the Constitution)",
+       "h": "site/read/bst/ch10-detail.html#gst-council-article-279a-of-the-constitution",
+       "l": 2
+      },
+      {
+       "t": "10.8 Role of chambers of commerce and industry Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch10-detail.html#10-8-role-of-chambers-of-commerce-and-industry-n",
+       "l": 1
+      },
+      {
+       "t": "10.9 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch10-detail.html#10-9-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "10.10 Assertion–Reason",
+       "h": "site/read/bst/ch10-detail.html#10-10-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "10.11 Case-based / competency-based questions",
+       "h": "site/read/bst/ch10-detail.html#10-11-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "10.12 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch10-detail.html#10-12-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "bst-ch11",
+     "num": 11,
+     "title": "International Business",
+     "unit": "Chapter 11 · Unit 10 International Trade",
+     "sub": "Meaning · international trade vs business · domestic vs international · scope · benefits · export procedure · import procedure · documents · WTO",
+     "marks": "Units 9–10 · 20 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch11_cheat.pdf",
+       "ext": "pdf",
+       "kb": 599,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch11_detail.pdf",
+       "ext": "pdf",
+       "kb": 1022,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/ch11_quick.pdf",
+       "ext": "pdf",
+       "kb": 83,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "apps": [],
+     "read": {
+      "detail": "site/read/bst/ch11-detail.html",
+      "cheat": "site/read/bst/ch11-cheat.html",
+      "quick": "site/read/bst/ch11-quick.html"
+     },
+     "topics": [
+      {
+       "t": "11.1 Meaning of international business",
+       "h": "site/read/bst/ch11-detail.html#11-1-meaning-of-international-business",
+       "l": 1
+      },
+      {
+       "t": "International trade vs international business",
+       "h": "site/read/bst/ch11-detail.html#international-trade-vs-international-business",
+       "l": 2
+      },
+      {
+       "t": "11.2 Why nations trade — reason for international business",
+       "h": "site/read/bst/ch11-detail.html#11-2-why-nations-trade-reason-for-international-",
+       "l": 1
+      },
+      {
+       "t": "11.3 Domestic business vs international business",
+       "h": "site/read/bst/ch11-detail.html#11-3-domestic-business-vs-international-business",
+       "l": 1
+      },
+      {
+       "t": "11.4 Scope of international business",
+       "h": "site/read/bst/ch11-detail.html#11-4-scope-of-international-business",
+       "l": 1
+      },
+      {
+       "t": "11.5 Benefits of international business",
+       "h": "site/read/bst/ch11-detail.html#11-5-benefits-of-international-business",
+       "l": 1
+      },
+      {
+       "t": "To nations (4)",
+       "h": "site/read/bst/ch11-detail.html#to-nations-4",
+       "l": 2
+      },
+      {
+       "t": "To firms (5)",
+       "h": "site/read/bst/ch11-detail.html#to-firms-5",
+       "l": 2
+      },
+      {
+       "t": "11.6 Modes of entry into international business Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch11-detail.html#11-6-modes-of-entry-into-international-business-",
+       "l": 1
+      },
+      {
+       "t": "11.7 Export procedure",
+       "h": "site/read/bst/ch11-detail.html#11-7-export-procedure",
+       "l": 1
+      },
+      {
+       "t": "11.8 Import procedure",
+       "h": "site/read/bst/ch11-detail.html#11-8-import-procedure",
+       "l": 1
+      },
+      {
+       "t": "11.9 Documents used in international trade",
+       "h": "site/read/bst/ch11-detail.html#11-9-documents-used-in-international-trade",
+       "l": 1
+      },
+      {
+       "t": "11.10 World Trade Organization (WTO)",
+       "h": "site/read/bst/ch11-detail.html#11-10-world-trade-organization-wto",
+       "l": 1
+      },
+      {
+       "t": "Objectives of WTO",
+       "h": "site/read/bst/ch11-detail.html#objectives-of-wto",
+       "l": 2
+      },
+      {
+       "t": "Functions (brief)",
+       "h": "site/read/bst/ch11-detail.html#functions-brief",
+       "l": 2
+      },
+      {
+       "t": "11.11 Export promotion and international institutions Not in 2026-27 syllabus — read once",
+       "h": "site/read/bst/ch11-detail.html#11-11-export-promotion-and-international-institu",
+       "l": 1
+      },
+      {
+       "t": "11.12 Practice — 1-mark questions (MCQ)",
+       "h": "site/read/bst/ch11-detail.html#11-12-practice-1-mark-questions-mcq",
+       "l": 1
+      },
+      {
+       "t": "11.13 Assertion–Reason",
+       "h": "site/read/bst/ch11-detail.html#11-13-assertion-reason",
+       "l": 1
+      },
+      {
+       "t": "11.14 Case-based / competency-based questions",
+       "h": "site/read/bst/ch11-detail.html#11-14-case-based-competency-based-questions",
+       "l": 1
+      },
+      {
+       "t": "11.15 Short- and long-answer questions (with key points)",
+       "h": "site/read/bst/ch11-detail.html#11-15-short-and-long-answer-questions-with-key-p",
+       "l": 1
+      }
+     ]
+    }
+   ],
+   "units": [],
+   "readIndex": "site/read/bst/index.html",
+   "readCss": "CBSE-11/Business-Studies/src/style.css",
+   "extras": [
+    {
+     "id": "bst-prac",
+     "title": "Business Studies Project (Class XI)",
+     "unit": "Unit 11 · Project Work",
+     "sub": "5 CBSE options · how the 20 marks are given · step-by-step plans · observation worksheets linked to chapters · report format · viva questions",
+     "files": {
+      "detail": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/prac_detail.pdf",
+       "ext": "pdf",
+       "kb": 633,
+       "pages": 4
+      },
+      "quick": {
+       "path": "CBSE-11/Business-Studies/chapter-pdfs/prac_quick.pdf",
+       "ext": "pdf",
+       "kb": 85,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "read": {
+      "detail": "site/read/bst/prac-detail.html",
+      "quick": "site/read/bst/prac-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. What the project asks for",
+       "h": "site/read/bst/prac-detail.html#1-what-the-project-asks-for",
+       "l": 1
+      },
+      {
+       "t": "2. The five project options",
+       "h": "site/read/bst/prac-detail.html#2-the-five-project-options",
+       "l": 1
+      },
+      {
+       "t": "3. Step-by-step plan",
+       "h": "site/read/bst/prac-detail.html#3-step-by-step-plan",
+       "l": 1
+      },
+      {
+       "t": "4. Observation worksheets — each point linked to a chapter",
+       "h": "site/read/bst/prac-detail.html#4-observation-worksheets-each-point-linked-to-a-",
+       "l": 1
+      },
+      {
+       "t": "Product case study — price record table (template)",
+       "h": "site/read/bst/prac-detail.html#product-case-study-price-record-table-template",
+       "l": 2
+      },
+      {
+       "t": "Aids to trade (insurance) — terms you must explain",
+       "h": "site/read/bst/prac-detail.html#aids-to-trade-insurance-terms-you-must-explain",
+       "l": 2
+      },
+      {
+       "t": "Import/export — documents to collect and explain",
+       "h": "site/read/bst/prac-detail.html#import-export-documents-to-collect-and-explain",
+       "l": 2
+      },
+      {
+       "t": "5. Project file — the CBSE order",
+       "h": "site/read/bst/prac-detail.html#5-project-file-the-cbse-order",
+       "l": 1
+      },
+      {
+       "t": "6. Viva — questions examiners like (with answer hints)",
+       "h": "site/read/bst/prac-detail.html#6-viva-questions-examiners-like-with-answer-hint",
+       "l": 1
+      }
+     ]
+    }
+   ],
+   "appFiles": [],
+   "more": []
   }
  ],
  "featured": [
@@ -4933,7 +6650,7 @@
   }
  ],
  "counts": {
-  "pdf": 120,
+  "pdf": 158,
   "labs": 27,
   "other": 1
  }
