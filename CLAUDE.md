@@ -156,6 +156,15 @@ Class XII book, CBSE examines it in Class XI); each chapter's sub-line names the
 computed coordinates (the helper scripts lived in a temporary scratchpad; edit the fragments directly from now on).
 Hub section id `eco11` (accent a3). Build: `cd CBSE-11/Economics/src && python build_pdfs.py all [--png]`.
 
+## 6d. Business Studies XII PDF pack (2026-11-28)
+
+`CBSE-12/Business-Studies/` — same build as Class 11 (§6b); `src/SPEC.md` lists only what differs (CBSE 054 Class XII
+scope; marks Units 1–2 = 16, 3–4 = 14, 5–8 = 20, 9–10 = 15, 11–12 = 15, project 20; case-heavy exam style). Chapters 1–8 =
+NCERT Part I (Principles and Functions of Management, `_inputs/ncert-lebs1/`). **Part B (chapters 9–12: Financial
+Management, Financial Markets, Marketing, Consumer Protection) waits for NCERT Part II (`lebs2dd.zip`)**; `build_pdfs.py`
+already lists them and skips missing fragments, and the contents page shows only built chapters. Hub section `bst12`
+(its `planned` line says Part B is coming).
+
 ## 11b. Hub navigation: class → subject (2026-11-28)
 
 Every section in `site/library.json` has `"class"` ("11" | "12") and `"subject"` (acc | bst | eco | maths). The library

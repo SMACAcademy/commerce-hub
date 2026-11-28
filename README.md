@@ -9,10 +9,11 @@ Free study material for **CBSE commerce students** — Class 11 now, Class 12 ne
 | **Accountancy (CBSE 055, Class XI)** — Complete Study Guide, chapter cheat sheets, one-glance revision, 11 interactive labs with 632 worked examples | Accountancy |
 | **Business Studies (CBSE 054, Class XI)** — Complete Study Guide, chapter cheat sheets and one-glance revision for all 11 NCERT chapters, plus a project guide | Business Studies |
 | **Economics (CBSE 030, Class XI)** — Statistics for Economics and Introductory Microeconomics: Complete Study Guide (136 pages), chapter cheat sheets, one-glance revision for all 13 chapters, plus a project guide | Class 11 · Economics |
+| **Business Studies (CBSE 054, Class XII)** — Part A, Principles and Functions of Management: Complete Study Guide, chapter cheat sheets and one-glance revision for all 8 chapters, plus a project guide (Part B to follow) | Class 12 · Business Studies |
 | **Applied Mathematics (CBSE 241, Class XI)** — 150-page study guide, topic cheat sheets, formula summary, 13 interactive labs with 672 worked examples | Maths |
 | **Accountancy Learning App** (formerly Accountancy Master) — practice and tests for **Accountancy Class 11 and 12**: level ladders, fresh questions with feedback that names the mistake, simulator labs, case studies, written answers marked point by point, viva, timed mock papers in the CBSE pattern | 🎯 Practise & test on each Accountancy chapter, and "Accountancy · Class 12" |
 | **Accounting Universe** — run a business and watch every transaction flow through the journal, ledger, trial balance and final accounts; labs for every chapter and Exam Practice that names your mistakes | Featured, and the 🌐 Practise button on each Accountancy chapter |
-| Coming next | Class 12 notes (Accountancy, Business Studies), Economics, Applied Maths 12 |
+| Coming next | Business Studies 12 Part B, Economics 12, Accountancy 12 notes |
 
 Progress (labs, quizzes, the last page you read) is saved only in your own browser. There are no accounts and no database.
 "Save for offline" on the site keeps a subject on your device.
