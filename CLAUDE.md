@@ -11,7 +11,9 @@ format** as what is already here.
   2026-11-27 (archived; its history is not carried over). Never commit personal details (full names, school, city,
   emails, phone numbers) or source material that is not ours (§9).
 - **Audience: CBSE commerce-stream students**, one place for **Class 11 and then Class 12**. Today: CBSE Class XI
-  **Applied Mathematics (241)** and **Accountancy (055, T.S. Grewal chapter order)** and the Accounting Universe.
+  **Applied Mathematics (241)**, **Accountancy (055, T.S. Grewal chapter order)**, **Business Studies (054, NCERT order)**
+  and the Accounting Universe. Planned next: Economics (030) Class 11 — Statistics for Economics + Introductory Microeconomics
+  (the NCERT *Indian Economic Development* book is examined in CBSE **Class 12**, not 11).
   Next: Class 12. **CA and CMA are not part of this hub** (decided 2026-11-27): CA Foundation material lives in its own
   app, `SMACAcademy/ca-ladder` (local folder `E:\Learn3AI\Claude\CA_Foundation`). Goal: *"just by studying these,
   the student should score 100/100"* (theory 80 + internal assessment 20 in both CBSE subjects).
@@ -48,6 +50,10 @@ Commerce-Hub/
 │   │   ├── Statistics-Revision/          Pearson vs Spearman sheet + Excel workbook (+ links to the stats guide)
 │   │   ├── Functions/                    README with links to the Functions learning sheet & booklet (other chat); the lab is in Labs/other-labs/
 │   │   └── reference/                    AppliedMathematics_XI_2026.pdf (the CBSE book, 426 pp) + extracted .txt — both LOCAL ONLY, git-ignored
+│   ├── Business-Studies/             PDF pack, same format as Accountancy (§6b)
+│   │   ├── BusinessStudies_XI_Complete_Study_Guide.pdf / _Chapter_Cheat_Sheets.pdf / _One_Glance_Revision.pdf
+│   │   ├── chapter-pdfs/chNN_{detail,cheat,quick}.pdf, prac_{detail,quick}.pdf
+│   │   └── src/  SPEC.md, render.py (PyMuPDF, no poppler), style.css (copy of Accountancy's), build_pdfs.py, frag/*.html
 │   └── Accountancy/
 │       ├── Accountancy_XI_Complete_Study_Guide.pdf / _Chapter_Cheat_Sheets.pdf / _One_Glance_Revision.pdf
 │       ├── chapter-pdfs/
@@ -123,6 +129,21 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
   pages (`site/read/`) match the PDFs (§11).
 - Build: `cd CBSE-11/Accountancy/src && python3 build_pdfs.py all [--png]` (detail = cover, toc, ch01–ch20, prac;
   cheat = cover, ch01–ch20; quick = cover, ch01–ch20, prac) or `build_pdfs.py chapter 13`.
+
+## 6b. Business Studies PDF pack (2026-11-28)
+
+- Spec: `CBSE-11/Business-Studies/src/SPEC.md` — CBSE 054 syllabus 2026-27 mapped to the 11 NCERT chapters (marks are
+  printed for unit pairs: Units 1–2 = 16 (Ch 1, 2, 7), 3–4 = 14 (Ch 3, 4), 5–6 = 10 (Ch 5, 6), 7–8 = 20 (Ch 8, 9),
+  9–10 = 20 (Ch 10, 11), project 20), what each chapter examines and what is marked "Not in 2026-27 syllabus — read once",
+  answer-writing rules (heading + explanation, quote the line in cases, Basis tables). Model chapter: `frag/ch01_*`.
+- Sources: NCERT *Business Studies — Class XI* (reprint 2026-27) text in `_inputs/ncert-kebs1/` and the CBSE curriculum
+  text in `_inputs/cbse-syllabus/` (both git-ignored). Write original words; facts that change (MSME limits, GST, Companies Act)
+  are given as current in 2026-27, with a "Book note" where the NCERT reprint differs.
+- Same `style.css` and components as Accountancy (themes t1–t5 by unit pair, t7 project). `render.py` uses PyMuPDF for page
+  counts and previews and loads Inter/Poppins from Google Fonts while printing; run it with the **Anaconda `python`**
+  (it has playwright + PyMuPDF): `cd CBSE-11/Business-Studies/src && python build_pdfs.py all [--png]` (two passes: the
+  contents page `toc_detail.html` is regenerated with real page numbers) or `python build_pdfs.py chapters`.
+- Then `py -3.10 tools/build_site.py` for the Study Hub reading pages (section id `bst`, accent `a1`).
 
 ## 7. Interactive labs (CBSE-11/Applied-Maths/Labs)
 
@@ -267,7 +288,7 @@ Do not add CA or CMA material to this hub. `tools/html2pdf.py` (print any self-c
 
 ## 9. Git
 
-- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `site:`, `au:`, `docs:`.
+- One logical change per commit; message prefix `lab:`, `am-pdf:`, `acc-pdf:`, `bst-pdf:`, `site:`, `au:`, `docs:`.
 - Commit the built outputs (PDFs, HTML labs) together with their sources so the folder is always usable.
 - **Public repository: source material is never committed.** Books, question papers, class notes, ICAI/NCERT/publisher
   PDFs and anything else supplied for writing content go in `_inputs/` (git-ignored); the older `**/reference/` and
