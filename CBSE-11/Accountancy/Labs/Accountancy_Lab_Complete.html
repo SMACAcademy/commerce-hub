@@ -353,4 +353,4 @@ setInterval(() => { if (document.body.classList.contains('viewing')){ const L = 
 let armed = false; $('#rst').onclick = () => { if (!armed){ armed = true; $('#rstC').innerHTML = 'Click again to confirm.'; setTimeout(() => { armed = false; $('#rstC').textContent = ''; }, 4000); return; }
   DATA.labs.forEach(L => ['solved', 'quizbest', 'tab'].forEach(k => { try { localStorage.removeItem(L.id + ':' + k); } catch(e){} })); try { localStorage.removeItem('acchub:last'); } catch(e){} armed = false; $('#rstC').textContent = 'Progress cleared.'; renderHub(); };
 renderHub(); if (location.hash.length > 1) openLab(location.hash.slice(1), false);
-</script></body></html>
+</script><script src="../../../site/labnav.js"></script></body></html>

@@ -21,7 +21,7 @@ with sync_playwright() as p:
 css = open(D + 'kit.css', encoding='utf-8').read()
 def entry(L):
     if L.get('std'):  # whole HTML document, shown as-is in the viewer iframe
-        return {k: L.get(k) for k in ('id', 'title', 'sub', 'unit', 'ch', 'blurb', 'n', 'nq', 'meta', 'keys', 'prog')} | {'std': True, 'html': open(D + L['html'], encoding='utf-8').read()}
+        return {k: L.get(k) for k in ('id', 'title', 'sub', 'unit', 'ch', 'blurb', 'n', 'nq', 'meta', 'keys', 'prog')} | {'std': True, 'html': re.sub(r'<script src="[^"]*labnav\.js"></script>', '', open(D + L['html'], encoding='utf-8').read())}  # no Study Hub bar inside the viewer
     return {k: L[k] for k in ('id', 'title', 'sub', 'unit', 'ch', 'tabs', 'blurb', 'n', 'nq')} | {'body': open(D + L['js'], encoding='utf-8').read()}
 data = {'kitJs': open(D + 'kit.js', encoding='utf-8').read(), 'kitCss': css, 'units': {k: list(v) for k, v in UNITS.items()}, 'labs': [entry(L) for L in labs]}
 # neither '</' nor '<!--' may reach the HTML parser inside the JSON <script> block
@@ -139,6 +139,6 @@ let armed = false; $('#rst').onclick = () => {{ if (!armed){{ armed = true; $('#
   try {{ const pre = DATA.labs.filter(L => L.std).flatMap(L => L.keys || []); Object.keys(localStorage).filter(k => pre.some(p => k.startsWith(p))).forEach(k => localStorage.removeItem(k)); }} catch(e){{}}
   try {{ localStorage.removeItem('hub:last'); }} catch(e){{}} armed = false; $('#rstC').textContent = 'Progress cleared.'; renderHub(); }};
 renderHub(); if (location.hash.length > 1) openLab(location.hash.slice(1), false);
-</script></body></html>'''
+</script><script src="../../../site/labnav.js"></script></body></html>'''
 open(os.path.abspath(D + '../Applied_Maths_Lab_Complete.html'), 'w', encoding='utf-8', newline='\n').write(html)  # LF on every OS
 print('written', len(html), [(L['id'], L['n'], L['nq']) for L in labs], 'total', sum(L['n'] for L in labs))

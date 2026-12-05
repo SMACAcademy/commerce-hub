@@ -9,6 +9,8 @@ rd = lambda p: open(p, encoding='utf-8').read()
 css = rd(os.path.join(KIT, 'kit.css')) + '\n' + rd(os.path.join(HERE, 'acc.css'))
 kit = rd(os.path.join(KIT, 'kit.js')) + '\n' + rd(os.path.join(HERE, 'acckit.js'))
 body = rd(lab)
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))  # repo root (Study Hub index.html)
+hubnav = '<script src="' + os.path.relpath(os.path.join(ROOT, 'site', 'labnav.js'), os.path.dirname(os.path.abspath(out))).replace(os.sep, '/') + '"></script>'  # Study Hub links (site/labnav.js)
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title><meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,5 +23,5 @@ html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 <script>{kit}
 {body}
 setupLab({{id:'{os.path.basename(lab).split(".")[0]}', tabs:{tabs}}});
-</script></body></html>'''
+</script>{hubnav}</body></html>'''
 open(out, 'w', encoding='utf-8', newline='\n').write(html); print(out, len(html))
