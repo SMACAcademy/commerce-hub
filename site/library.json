@@ -181,6 +181,48 @@
         "frags": "CBSE-12/Economics/src/frag"
       },
       "more": []
+    },
+    {
+      "id": "maths12",
+      "class": "12",
+      "subject": "maths",
+      "title": "Applied Mathematics",
+      "short": "Maths 12",
+      "code": "CBSE XII · 241",
+      "accent": "a3",
+      "planned": "Chapter 1 is ready. Chapters 2–10 are being built one at a time in the same format as Class 11: Notes, Cheat sheet, One-glance, Book answers and an interactive lab for every chapter, following the 2026-27 syllabus.",
+      "labs": [
+        {
+          "title": "All Applied Maths XII labs",
+          "note": "hub with progress · more labs as chapters are added",
+          "path": "CBSE-12/Applied-Maths/Labs/Applied_Maths_XII_Lab_Complete.html"
+        }
+      ],
+      "guides": [
+        {
+          "kind": "detail",
+          "title": "Complete Study Guide",
+          "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Complete_Study_Guide.pdf"
+        },
+        {
+          "kind": "cheat",
+          "title": "Topic Cheat Sheets",
+          "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Topic_Cheat_Sheets.pdf"
+        },
+        {
+          "kind": "quick",
+          "title": "One-Glance Formula Summary",
+          "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_One_Glance_Formula_Summary.pdf"
+        }
+      ],
+      "chapters": {
+        "pdfs": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs",
+        "frags": "CBSE-12/Applied-Maths/Study-Guides/src/frag",
+        "css": "CBSE-11/Applied-Maths/Study-Guides/src/style.css",
+        "labsJson": "CBSE-12/Applied-Maths/Labs/src/labs.json",
+        "labsDir": "CBSE-12/Applied-Maths/Labs/chapter-labs"
+      },
+      "more": []
     }
   ]
 }

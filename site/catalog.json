@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-05 18:21",
+ "built": "2026-12-05 19:07",
  "sections": [
   {
    "id": "maths",
@@ -11906,12 +11906,216 @@
    ],
    "appFiles": [],
    "more": []
+  },
+  {
+   "id": "maths12",
+   "title": "Applied Mathematics",
+   "short": "Maths 12",
+   "code": "CBSE XII · 241",
+   "accent": "a3",
+   "class": "12",
+   "subject": "maths",
+   "planned": "Chapter 1 is ready. Chapters 2–10 are being built one at a time in the same format as Class 11: Notes, Cheat sheet, One-glance, Book answers and an interactive lab for every chapter, following the 2026-27 syllabus.",
+   "moreTitle": "",
+   "labs": [
+    {
+     "path": "CBSE-12/Applied-Maths/Labs/Applied_Maths_XII_Lab_Complete.html",
+     "ext": "html",
+     "kb": 170,
+     "title": "All Applied Maths XII labs",
+     "note": "hub with progress · more labs as chapters are added",
+     "app": false
+    }
+   ],
+   "guides": [
+    {
+     "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Complete_Study_Guide.pdf",
+     "ext": "pdf",
+     "kb": 1540,
+     "title": "Complete Study Guide",
+     "pages": 13,
+     "kind": "detail"
+    },
+    {
+     "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Topic_Cheat_Sheets.pdf",
+     "ext": "pdf",
+     "kb": 711,
+     "title": "Topic Cheat Sheets",
+     "pages": 2,
+     "kind": "cheat"
+    },
+    {
+     "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_One_Glance_Formula_Summary.pdf",
+     "ext": "pdf",
+     "kb": 94,
+     "title": "One-Glance Formula Summary",
+     "pages": 1,
+     "kind": "quick"
+    }
+   ],
+   "chapters": [
+    {
+     "id": "maths12-ch1",
+     "num": 1,
+     "title": "Numbers, Quantification and Numerical Applications",
+     "unit": "Chapter 1 · Unit I Numbers, Quantification & Numerical Applications",
+     "sub": "Modulo arithmetic · Congruence modulo · Alligation & mixture · Boats & streams · Pipes & cisterns · Races & games · Numerical inequalities",
+     "marks": "Unit I · 11 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_cheat.pdf",
+       "ext": "pdf",
+       "kb": 710,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
+       "ext": "pdf",
+       "kb": 1537,
+       "pages": 13
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_quick.pdf",
+       "ext": "pdf",
+       "kb": 90,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Numbers_Numerical_Applications_Lab.html",
+       "title": "Numbers & Numerical Applications Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch01-detail.html",
+      "cheat": "site/read/maths12/ch01-cheat.html",
+      "quick": "site/read/maths12/ch01-quick.html",
+      "answers": "site/read/maths12/ch01-answers.html"
+     },
+     "topics": [
+      {
+       "t": "1.1 Modulo arithmetic",
+       "h": "site/read/maths12/ch01-detail.html#1-1-modulo-arithmetic",
+       "l": 1
+      },
+      {
+       "t": "Properties of the modulo operator (A, B, C positive integers)",
+       "h": "site/read/maths12/ch01-detail.html#properties-of-the-modulo-operator-a-b-c-positive",
+       "l": 2
+      },
+      {
+       "t": "Addition, subtraction and multiplication modulo m",
+       "h": "site/read/maths12/ch01-detail.html#addition-subtraction-and-multiplication-modulo-m",
+       "l": 2
+      },
+      {
+       "t": "Applications",
+       "h": "site/read/maths12/ch01-detail.html#applications",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — modulo arithmetic",
+       "h": "site/read/maths12/ch01-detail.html#worked-examples-modulo-arithmetic",
+       "l": 2
+      },
+      {
+       "t": "1.2 Congruence modulo",
+       "h": "site/read/maths12/ch01-detail.html#1-2-congruence-modulo",
+       "l": 1
+      },
+      {
+       "t": "Congruence is an equivalence relation · equivalence classes",
+       "h": "site/read/maths12/ch01-detail.html#congruence-is-an-equivalence-relation-equivalenc",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — congruence",
+       "h": "site/read/maths12/ch01-detail.html#worked-examples-congruence",
+       "l": 2
+      },
+      {
+       "t": "1.3 Alligation and mixture",
+       "h": "site/read/maths12/ch01-detail.html#1-3-alligation-and-mixture",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — alligation and mixture",
+       "h": "site/read/maths12/ch01-detail.html#worked-examples-alligation-and-mixture",
+       "l": 2
+      },
+      {
+       "t": "1.4 Numerical problems — boats and streams",
+       "h": "site/read/maths12/ch01-detail.html#1-4-numerical-problems-boats-and-streams",
+       "l": 1
+      },
+      {
+       "t": "1.4 Numerical problems — pipes and cisterns",
+       "h": "site/read/maths12/ch01-detail.html#1-4-numerical-problems-pipes-and-cisterns",
+       "l": 1
+      },
+      {
+       "t": "1.4 Numerical problems — races and games",
+       "h": "site/read/maths12/ch01-detail.html#1-4-numerical-problems-races-and-games",
+       "l": 1
+      },
+      {
+       "t": "1.5 Numerical inequalities",
+       "h": "site/read/maths12/ch01-detail.html#1-5-numerical-inequalities",
+       "l": 1
+      },
+      {
+       "t": "Method: solve a linear inequation · compare two numbers",
+       "h": "site/read/maths12/ch01-detail.html#method-solve-a-linear-inequation-compare-two-num",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — inequalities",
+       "h": "site/read/maths12/ch01-detail.html#worked-examples-inequalities",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch01-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "A. Simple arithmetic functions Not in 2026-27 exam",
+       "h": "site/read/maths12/ch01-detail.html#a-simple-arithmetic-functions-not-in-2026-27-exa",
+       "l": 2
+      },
+      {
+       "t": "B. Partnership Not in 2026-27 exam",
+       "h": "site/read/maths12/ch01-detail.html#b-partnership-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "C. Scheduling — FCFS and SJF Not in 2026-27 exam",
+       "h": "site/read/maths12/ch01-detail.html#c-scheduling-fcfs-and-sjf-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch01-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    }
+   ],
+   "units": [],
+   "readIndex": "site/read/maths12/index.html",
+   "readCss": "CBSE-11/Applied-Maths/Study-Guides/src/style.css",
+   "extras": [],
+   "appFiles": [],
+   "more": []
   }
  ],
  "featured": [],
  "counts": {
-  "pdf": 278,
-  "labs": 27,
+  "pdf": 284,
+  "labs": 29,
   "other": 17
  },
  "builtApps": [

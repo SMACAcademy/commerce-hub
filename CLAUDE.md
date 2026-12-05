@@ -175,6 +175,26 @@ WDI/HDR for the neighbours) were verified online on 28 Nov 2026 and are dated in
 Hub section `eco12`. Parallel writers must each use their own scratch folder (two shared one and overwrote each other's
 scripts; the fragments were checked afterwards).
 
+## 6f. Applied Maths XII — PDF pack + labs (2026-12-05, chapter by chapter)
+
+`CBSE-12/Applied-Maths/` — same pack and same lab kit as Class 11 (§5, §7). Built **one chapter at a time** (wait for
+"continue"); every chapter gets Notes, Cheat sheet, One-glance, Book answers and a lab with all Class 11 lab features
+(interactive tabs, "Which method?" trainer, every book example + exercise with step reveal, "+ random problem" per topic,
+quiz bank, formula sheet with "Where marks are lost" and "Book slips").
+- `Study-Guides/src/SPEC.md`: sources (book local only; `_inputs/am12/book.txt`; syllabus `_inputs/cbse-syllabus/am.txt`),
+  the scope rule (book-only topics go in a final "Beyond the 2026-27 syllabus" section with the "Not in 2026-27 exam" pill;
+  Book answers still answer every exercise), chapter ↔ book-unit table, known out-of-syllabus topics. Theme `t8` (fuchsia)
+  was added to the shared Class 11 `style.css` for Unit VI only.
+- PDFs: `cd CBSE-12/Applied-Maths/Study-Guides/src && python build_pdfs.py chapter N --png` then `python build_pdfs.py all`
+  (Anaconda python; uses the Class 11 `render.py`; combined books hold the chapters that exist so far).
+- Labs: `CBSE-12/Applied-Maths/Labs/src` (`build.py`/`build_all.py` read the kit from `CBSE-11/Applied-Maths/Labs/src`;
+  lab ids `xiiNN` so progress keys never clash with Class 11; combined file `Applied_Maths_XII_Lab_Complete.html`, key
+  `xiihub:last`). `PYTHONUTF8=1 py -3.10 rebuild_all.py [xiiNN] --test`.
+- Done: **Ch 1** Numbers, Quantification & Numerical Applications — lab `xii01` (12 tabs, 130 book questions, 10 generators,
+  34 quiz questions; extras φ/τ/σ/μ, partnership, FCFS/SJF marked not examined). Lab-local checkers: `chkX` (mixed numbers,
+  "3 h 25 min"), `chkNums` (ordered list), `chkRatio`, `chkOpt` (a–d / i–iv), `chkSign`, `chkRel`, `chkIneq`/`chkIneqZ`, `chkTime`, `chkYN`.
+- Hub section `maths12` in `site/library.json`: update its `planned` text as chapters are added.
+
 ## 11b. Hub navigation: class → subject (2026-11-28)
 
 Every section in `site/library.json` has `"class"` ("11" | "12") and `"subject"` (acc | bst | eco | maths). The library

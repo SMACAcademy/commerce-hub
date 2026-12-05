@@ -16,3 +16,5 @@ _inputs/
 # Study Hub logins (password hashes) stay on this computer only
 site/users.local.json
 *.local.json
+# Class 12 lab test screenshots (one folder per lab id)
+CBSE-12/Applied-Maths/Labs/src/tests/xii*/

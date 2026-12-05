@@ -1,0 +1,544 @@
+<section class="chap t1">
+  <div class="chead"><div><div class="cnum">Chapter 1 · Unit I Numbers, Quantification &amp; Numerical Applications</div><h2>Numbers, Quantification and Numerical Applications</h2>
+    <div class="sub">Modulo arithmetic · Congruence modulo · Alligation &amp; mixture · Boats &amp; streams · Pipes &amp; cisterns · Races &amp; games · Numerical inequalities</div></div><div class="cmeta">Unit I · 11 marks</div></div>
+
+<div class="two">
+<div class="card"><h3>🎯 Learning outcomes</h3><ul>
+<li>Find <b>X mod Y</b> (also for negative numbers) and use modular addition, subtraction and multiplication.</li>
+<li>Define and test <b>congruence modulo m</b>; list <b>equivalence classes</b>.</li>
+<li>Use the <b>rule of alligation</b> to find a mixing ratio; find the <b>mean price</b> of a mixture.</li>
+<li>Write <b>upstream/downstream</b> problems as equations; time taken by <b>pipes</b> to fill or empty a tank.</li>
+<li>Compare two players in <b>races and games</b> (time, distance, speed).</li>
+<li>Write and solve <b>numerical inequalities</b>; compare two situations numerically.</li></ul></div>
+<div class="card t4"><h3>🌍 Where it is used</h3><ul>
+<li><b>Modulo</b>: clocks (mod 12 / 24), days of the week (mod 7), ISBN check digit (mod 11), bank-account check digits (IBAN, mod 97), computer programs, music (12 notes).</li>
+<li><b>Alligation</b>: blending tea, coffee, rice, pulses; diluting juice or milk; average marks or salaries of two groups.</li>
+<li><b>Boats, pipes, races</b>: travel time on rivers, water-tank planning, sports results.</li>
+<li><b>Inequalities</b>: budgets, comparing plans, net worth, "at least / at most" limits.</li></ul></div>
+</div>
+<p style="font-size:.88em"><i>Section numbers follow the 2026-27 syllabus. The book also has simple arithmetic functions, partnership and scheduling (FCFS/SJF); they are <b>not</b> in the 2026-27 syllabus and are kept short in the last section.</i></p>
+
+<!-- ===================== 1.1 MODULO ===================== -->
+<h3 class="sh">1.1 Modulo arithmetic</h3>
+<p>Odd and even numbers are sorted by the <b>remainder</b> on division by 2. A week repeats every 7 days, a clock face every 12 hours. <b>Modular arithmetic</b> is arithmetic of integers in which we keep <b>only the remainder</b> (also called <b>clock arithmetic</b>). Example: today is Wednesday; 68 days later? 68 = 7 × 9 + 5, so it is the same as 5 days later ⇒ <b>Monday</b>.</p>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Division algorithm (Euclid)</div>For integers X and Y (Y ≠ 0) there are <b>unique</b> integers Q and R such that
+<div class="fbig">X = Y × Q + R, &nbsp; 0 ≤ R &lt; |Y|</div>X = dividend, Y = divisor, Q = quotient, R = remainder.</div>
+<div class="def"><div class="dt">Modulo operator and modulus</div><span class="f">X mod Y = R</span>, the remainder when X is divided by Y. In "mod m" the number <b>m</b> is the <b>modulus</b>. X, Y, Q may be positive, negative or 0 (Y ≠ 0), but <b>R is never negative</b>. Example: 29 mod 3 = 2 (29 = 3 × 9 + 2); on a 12-hour clock 13 o'clock shows 1, since 13 mod 12 = 1.</div>
+</div>
+<div class="fig"><svg width="170" height="178" viewBox="0 0 170 178" font-family="Inter, DejaVu Sans" font-size="10">
+<circle cx="85" cy="80" r="62" fill="#eef0ff" stroke="#4f46e5" stroke-width="3"/>
+<text x="85.0" y="34.5" text-anchor="middle" font-weight="700" fill="#1f2333">12</text>
+<text x="109.5" y="41.1" text-anchor="middle" font-weight="700" fill="#1f2333">1</text>
+<text x="127.4" y="59.0" text-anchor="middle" font-weight="700" fill="#1f2333">2</text>
+<text x="134.0" y="83.5" text-anchor="middle" font-weight="700" fill="#e11d48">3</text>
+<text x="127.4" y="108.0" text-anchor="middle" font-weight="700" fill="#1f2333">4</text>
+<text x="109.5" y="125.9" text-anchor="middle" font-weight="700" fill="#1f2333">5</text>
+<text x="85.0" y="132.5" text-anchor="middle" font-weight="700" fill="#1f2333">6</text>
+<text x="60.5" y="125.9" text-anchor="middle" font-weight="700" fill="#1f2333">7</text>
+<text x="42.6" y="108.0" text-anchor="middle" font-weight="700" fill="#1f2333">8</text>
+<text x="36.0" y="83.5" text-anchor="middle" font-weight="700" fill="#1f2333">9</text>
+<text x="42.6" y="59.0" text-anchor="middle" font-weight="700" fill="#e11d48">10</text>
+<text x="60.5" y="41.1" text-anchor="middle" font-weight="700" fill="#1f2333">11</text>
+<defs><marker id="ckA" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#e11d48"/></marker></defs>
+<path d="M56.4,63.5 A33,33 0 0,1 117.9,77.1" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#ckA)"/>
+<text x="85" y="84" text-anchor="middle" fill="#e11d48" font-weight="700" font-size="9.5">+5 h</text>
+<text x="85" y="166" text-anchor="middle" fill="#5b6075">10 + 5 = 15 ≡ 3 (mod 12)</text></svg><div class="cap">Clock arithmetic: 5 hours after 10 o'clock is 3 o'clock.</div></div>
+</div>
+<div class="two">
+<table><tr><th>Case</th><th>Example</th><th>Division line</th></tr>
+<tr><td>X &gt; 0, Y &gt; 0</td><td>68 mod 12 = <b>8</b></td><td>68 = 12 × 5 + 8</td></tr>
+<tr><td>X &lt; 0, Y &gt; 0</td><td>−68 mod 12 = <b>4</b></td><td>−68 = 12 × (−6) + 4</td></tr>
+<tr><td>X &gt; 0, Y &lt; 0</td><td>68 mod (−12) = <b>8</b></td><td>68 = (−12) × (−5) + 8</td></tr>
+<tr><td>X &lt; 0, Y &lt; 0</td><td>−68 mod (−12) = <b>4</b></td><td>−68 = (−12) × 6 + 4</td></tr>
+<tr><td>X = Y</td><td>3 mod 3 = <b>0</b></td><td>3 = 3 × 1 + 0</td></tr>
+<tr><td>0 ≤ X &lt; Y</td><td>7 mod 13 = <b>7</b></td><td>7 = 13 × 0 + 7</td></tr></table>
+<div class="card t2"><h3>Negative dividend — two quick ways</h3>
+<ul><li>Go down to the <b>next lower multiple</b> of the divisor: −47 mod 6 → −48 is the multiple just below −47 ⇒ R = −47 − (−48) = <b>1</b>.</li>
+<li>Or: −X mod m = m − (X mod m) when X mod m ≠ 0: −47 mod 6 = 6 − 5 = <b>1</b>.</li>
+<li>Check: R must satisfy 0 ≤ R &lt; |divisor|.</li></ul></div>
+</div>
+
+<h4 class="ssh">Properties of the modulo operator (A, B, C positive integers)</h4>
+<table><tr><th>#</th><th>Property</th><th>Check with numbers</th></tr>
+<tr><td>1</td><td><span class="f">X mod Y = (X + kY) mod Y</span>, k any integer (adding multiples of Y changes nothing)</td><td>11 mod 4 = 3; 31 mod 4 = 3 (k = 5); −1 mod 4 = 3 (k = −3)</td></tr>
+<tr><td>2</td><td><span class="f">(A + B) mod C = (A mod C + B mod C) mod C</span></td><td>(14 + 8) mod 5 = 2; (4 + 3) mod 5 = 2</td></tr>
+<tr><td>3</td><td><span class="f">(A − B) mod C = (A mod C − B mod C) mod C</span></td><td>(37 − 25) mod 4 = 0; (1 − 1) mod 4 = 0</td></tr>
+<tr><td>4</td><td><span class="f">(A × B) mod C = (A mod C × B mod C) mod C</span></td><td>(14 × 8) mod 5 = 2; (4 × 3) mod 5 = 2</td></tr>
+<tr><td>⇒</td><td><span class="f">A<sup>k</sup> mod C = (A mod C)<sup>k</sup> mod C</span> (Property 4 used k times)</td><td>5<sup>6</sup> mod 4 = 1<sup>6</sup> mod 4 = 1</td></tr></table>
+
+<h4 class="ssh">Addition, subtraction and multiplication modulo m</h4>
+<div class="three">
+<div class="def"><div class="dt">Addition modulo m</div><span class="f">a +<sub>m</sub> b = (a + b) mod m</span><br>i.e. a + b itself if a + b &lt; m; otherwise its remainder. <br>3 +<sub>8</sub> 11 = 14 mod 8 = <b>6</b>; 15 +<sub>25</sub> 6 = <b>21</b>; 17 +<sub>30</sub> 13 = <b>0</b>.</div>
+<div class="def"><div class="dt">Subtraction modulo m</div><span class="f">a −<sub>m</sub> b = (a − b) mod m</span><br>11 −<sub>8</sub> 3 = <b>0</b>; 17 −<sub>3</sub> 13 = 4 mod 3 = <b>1</b>; 11 −<sub>7</sub> 43 = −32 mod 7 = <b>3</b> (−32 = 7 × (−5) + 3).</div>
+<div class="def"><div class="dt">Multiplication modulo m</div><span class="f">a ⊙<sub>m</sub> b = (a × b) mod m</span><br>3 ⊙<sub>8</sub> 11 = 33 mod 8 = <b>1</b>; 5 ⊙<sub>25</sub> 3 = <b>15</b> (15 &lt; 25).</div>
+</div>
+<p style="font-size:.88em"><i>Book note: the book's box defines a −<sub>m</sub> b as "a − b if a − b &lt; m". That fails when a − b is negative (11 − 43 = −32); its own Example 7(iv) uses (a − b) mod m = 3. Always take the non-negative remainder.</i></p>
+
+<h4 class="ssh">Applications</h4>
+<ul><li><b>Clock (mod 12 or mod 24)</b>: only where the hand ends up matters. 24-hour (military) time: 07:52 is written 0752 and read "zero seven fifty-two"; 1650 hours = 4:50 pm. a.m. = <i>ante meridiem</i> (before midday), p.m. = <i>post meridiem</i> (after midday).</li>
+<li><b>Calendar (mod 7)</b>: the day of the week after n days = (today + n) mod 7.</li>
+<li><b>Check digits</b>: ISBN-10 uses mod 11, ISBN-13 uses mod 10, IBAN bank numbers use mod 97 — a typing error changes the remainder and is caught. Also computer science, music (12-tone scale), law, economics.</li></ul>
+
+<h4 class="ssh">Worked examples — modulo arithmetic</h4>
+<div class="two">
+<div class="ex"><div class="q">Find (i) 47 mod 6 (ii) −47 mod 6 (iii) 47 mod (−6) (iv) −47 mod (−6) (v) 9 mod 14 (vi) 14 mod 14.</div><div class="sol">(i) 47 = 6 × 7 + 5 ⇒ <span class="ans">5</span> &nbsp;(ii) −47 = 6 × (−8) + 1 ⇒ <span class="ans">1</span><br>(iii) 47 = (−6) × (−7) + 5 ⇒ <span class="ans">5</span> &nbsp;(iv) −47 = (−6) × 8 + 1 ⇒ <span class="ans">1</span><br>(v) 9 &lt; 14 ⇒ <span class="ans">9</span> &nbsp;(vi) X = Y ⇒ <span class="ans">0</span></div></div>
+<div class="ex"><div class="q">Using properties, find (58 + 97) mod 8, (97 − 58) mod 8 and (58 × 97) mod 8.</div><div class="sol">58 mod 8 = 2, 97 mod 8 = 1.<br>Sum: (2 + 1) mod 8 = <span class="ans">3</span> (check 155 = 8 × 19 + 3)<br>Difference: (1 − 2) mod 8 = −1 mod 8 = <span class="ans">7</span> (check 39 = 8 × 4 + 7)<br>Product: (2 × 1) mod 8 = <span class="ans">2</span> (check 5626 = 8 × 703 + 2)</div></div>
+<div class="ex"><div class="q">Find the remainder when 143 × 218 × 75 × 66 is divided by 7.</div><div class="sol">143 mod 7 = 3, 218 mod 7 = 1, 75 mod 7 = 5, 66 mod 7 = 3.<br>(3 × 1 × 5 × 3) mod 7 = 45 mod 7 = <span class="ans">3</span></div></div>
+<div class="ex"><div class="q">Find 2<sup>50</sup> mod 7.</div><div class="sol">2<sup>3</sup> = 8 = 7 + 1 ⇒ 2<sup>3</sup> mod 7 = 1. 50 = 3 × 16 + 2.<br>2<sup>50</sup> = (2<sup>3</sup>)<sup>16</sup> × 2<sup>2</sup> ⇒ (1<sup>16</sup> × 4) mod 7 = <span class="ans">4</span></div></div>
+<div class="ex"><div class="q">Find 9 +<sub>12</sub> 7, &nbsp;5 +<sub>12</sub> 6, &nbsp;9 −<sub>12</sub> 7, &nbsp;4 −<sub>12</sub> 9, &nbsp;7 ⊙<sub>12</sub> 5, &nbsp;4 ⊙<sub>12</sub> 3.</div><div class="sol">16 mod 12 = <span class="ans">4</span>; 11 &lt; 12 ⇒ <span class="ans">11</span>; 2 ⇒ <span class="ans">2</span>;<br>−5 mod 12 = <span class="ans">7</span> (−5 = 12 × (−1) + 7); 35 mod 12 = <span class="ans">11</span>; 12 mod 12 = <span class="ans">0</span></div></div>
+<div class="ex"><div class="q">(a) It is 7:00 am. What time will it be after 100 hours? (b) What was the time 30 hours before 3:00 pm?</div><div class="sol">(a) 100 = 24 × 4 + 4 ⇒ 7 + 4 = <span class="ans">11:00 am</span> (4 days later).<br>(b) 3 pm = 15 h. (15 − 30) mod 24 = −15 mod 24 = 9 ⇒ <span class="ans">9:00 am</span> the previous day.</div></div>
+<div class="ex"><div class="q">Today is Friday. Which day will it be after 250 days? Which day was it 100 days ago?</div><div class="sol">250 mod 7 = 5 ⇒ Friday + 5 = <span class="ans">Wednesday</span>.<br>−100 mod 7 = 5 (−100 = 7 × (−15) + 5) ⇒ Friday + 5 = <span class="ans">Wednesday</span> (same as Friday − 2).</div></div>
+<div class="ex"><div class="q">47 cartons hold 13 bottles each. The bottles are repacked in packs of 6. How many bottles are left over?</div><div class="sol">(47 × 13) mod 6 = (47 mod 6 × 13 mod 6) mod 6 = (5 × 1) mod 6 = <span class="ans">5 bottles</span> (611 = 6 × 101 + 5)</div></div>
+<div class="ex"><div class="q">MCQ: The remainder when 3<sup>21</sup> is divided by 5 is (a) 1 (b) 2 (c) 3 (d) 4</div><div class="sol">3<sup>4</sup> = 81 ⇒ 81 mod 5 = 1. 3<sup>21</sup> = (3<sup>4</sup>)<sup>5</sup> × 3 ⇒ (1 × 3) mod 5 = 3 ⇒ <span class="ans">(c)</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: −17 mod 5 = 3. R: −17 = 5 × (−4) + 3, and a remainder satisfies 0 ≤ R &lt; 5.</div><div class="sol">A is true; R is true and is exactly why A holds ⇒ <span class="ans">(a) Both true, R explains A</span></div></div>
+<div class="ex"><div class="q">Case study (ISBN-10). Multiply the 10 digits by 10, 9, 8, …, 1 and add; a valid ISBN gives a sum ≡ 0 (mod 11). A book's code is 8-1-7-4-5-0-3-2-9-x. (i) Find the check digit x. (ii) A clerk swaps the 4th and 5th digits. Is the error caught?</div><div class="sol">(i) 10·8 + 9·1 + 8·7 + 7·4 + 6·5 + 5·0 + 4·3 + 3·2 + 2·9 = 239; 239 mod 11 = 8 ⇒ 8 + x ≡ 0 (mod 11) ⇒ <span class="ans">x = 3</span> (total 242 = 11 × 22).<br>(ii) 8-1-7-<b>5-4</b>-0-3-2-9-3 gives 243; 243 mod 11 = 1 ≠ 0 ⇒ <span class="ans">error detected</span></div></div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Giving a negative remainder (−47 mod 6 is 1, not −5).</li><li>Forgetting the last reduction: (4 + 3) mod 5 = 2, not 7.</li><li>X &lt; Y ⇒ X mod Y = X (not 0).</li><li>Clock questions: use mod 24 for hours in a day, mod 7 for days.</li></ul></div>
+</div>
+<div class="two">
+<div class="memo"><h4>🧠 Reduce – operate – reduce</h4><span class="big">MOD FIRST, MOD LAST</span><br>Replace each number by its remainder, do the operation, take the remainder again. For powers, look for a power that gives remainder 1 (2<sup>3</sup> ≡ 1 mod 7, 3<sup>4</sup> ≡ 1 mod 5).</div>
+
+<div class="tip"><h4>💡 Exam tip</h4>Always write the division line (e.g. −47 = 6 × (−8) + 1) — it shows the remainder is correct and earns the method mark. In answers, state the final time with am/pm and the day.</div>
+</div>
+
+<!-- ===================== 1.2 CONGRUENCE ===================== -->
+<h3 class="sh">1.2 Congruence modulo</h3>
+<p><b>Discovery.</b> 262 = 5 × 52 + 2 and 137 = 5 × 27 + 2 leave the same remainder 2. Their difference 262 − 137 = 125 = 5 × 25 is a multiple of 5. In general, if a = ms + r and b = mt + r, then <span class="f">a − b = m(s − t)</span>, so m divides a − b, written <span class="f">m | (a − b)</span>.</p>
+<div class="two">
+<div class="def"><div class="dt">Congruence modulo m</div>Two integers a and b are <b>congruent modulo m</b> (m a positive integer), written
+<div class="fbig">a ≡ b (mod m)</div>
+if (i) <b>(a − b) is divisible by m</b>, equivalently (ii) <b>a mod m = b mod m</b>. Read "a is congruent to b modulo m". If not, write a ≢ b (mod m).</div>
+<div class="card t2"><h3>Rules of congruence (mod m)</h3><ul>
+<li>a ≡ (a mod m): every number is congruent to its remainder.</li>
+<li>If a ≡ b and c ≡ d then a + c ≡ b + d, a − c ≡ b − d, ac ≡ bd.</li>
+<li><b>Property 5 (book):</b> a ≡ b (mod m) ⇒ <span class="f">a<sup>k</sup> ≡ b<sup>k</sup> (mod m)</span> for every positive integer k.</li>
+<li>a ≡ b ⇔ a = b + km for some integer k.</li></ul></div>
+</div>
+
+<h4 class="ssh">Congruence is an equivalence relation · equivalence classes</h4>
+<div class="two">
+<div><p>Define a R<sub>m</sub> b ⇔ a ≡ b (mod m). Then R<sub>m</sub> is an <b>equivalence relation</b>:</p>
+<ol><li><b>Reflexive</b>: a − a = 0 = m × 0 ⇒ a ≡ a.</li>
+<li><b>Symmetric</b>: m | (a − b) ⇒ m | (b − a) = (−1)(a − b) ⇒ b ≡ a.</li>
+<li><b>Transitive</b>: b = a + km and c = b + k′m ⇒ c = a + (k + k′)m ⇒ a ≡ c.</li></ol>
+</div>
+<div><div class="def"><div class="dt">Equivalence class</div><span class="f">[a] = {x ∈ Z : x ≡ a (mod m)} = {…, a − 2m, a − m, a, a + m, a + 2m, …}</span><br>There are <b>exactly m classes</b> [0], [1], …, [m − 1]; they do not overlap and together contain every integer.</div>
+<p style="font-size:.9em"><b>Activity (book):</b> sort 1 to 50 by remainder mod 6 ⇒ 6 classes; sizes [0] 8, [1] 9, [2] 9, [3] 8, [4] 8, [5] 8 (total 50).</p></div>
+</div>
+<div class="fig"><svg width="610" height="92" viewBox="0 0 610 92" font-family="Inter, DejaVu Sans" font-size="10">
+<line x1="10" y1="30" x2="600" y2="30" stroke="#9aa0b5" stroke-width="1.5"/>
+<circle cx="28" cy="30" r="12" fill="#4f46e5"/><text x="28" y="34" text-anchor="middle" fill="#fff" font-weight="700">-6</text>
+<circle cx="67" cy="30" r="12" fill="#e11d48"/><text x="67" y="34" text-anchor="middle" fill="#fff" font-weight="700">-5</text>
+<circle cx="106" cy="30" r="12" fill="#059669"/><text x="106" y="34" text-anchor="middle" fill="#fff" font-weight="700">-4</text>
+<circle cx="145" cy="30" r="12" fill="#4f46e5"/><text x="145" y="34" text-anchor="middle" fill="#fff" font-weight="700">-3</text>
+<circle cx="184" cy="30" r="12" fill="#e11d48"/><text x="184" y="34" text-anchor="middle" fill="#fff" font-weight="700">-2</text>
+<circle cx="223" cy="30" r="12" fill="#059669"/><text x="223" y="34" text-anchor="middle" fill="#fff" font-weight="700">-1</text>
+<circle cx="262" cy="30" r="12" fill="#4f46e5"/><text x="262" y="34" text-anchor="middle" fill="#fff" font-weight="700">0</text>
+<circle cx="301" cy="30" r="12" fill="#e11d48"/><text x="301" y="34" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+<circle cx="340" cy="30" r="12" fill="#059669"/><text x="340" y="34" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+<circle cx="379" cy="30" r="12" fill="#4f46e5"/><text x="379" y="34" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+<circle cx="418" cy="30" r="12" fill="#e11d48"/><text x="418" y="34" text-anchor="middle" fill="#fff" font-weight="700">4</text>
+<circle cx="457" cy="30" r="12" fill="#059669"/><text x="457" y="34" text-anchor="middle" fill="#fff" font-weight="700">5</text>
+<circle cx="496" cy="30" r="12" fill="#4f46e5"/><text x="496" y="34" text-anchor="middle" fill="#fff" font-weight="700">6</text>
+<circle cx="535" cy="30" r="12" fill="#e11d48"/><text x="535" y="34" text-anchor="middle" fill="#fff" font-weight="700">7</text>
+<circle cx="574" cy="30" r="12" fill="#059669"/><text x="574" y="34" text-anchor="middle" fill="#fff" font-weight="700">8</text>
+<rect x="10" y="58" width="11" height="11" rx="2" fill="#4f46e5"/><text x="26" y="67.5" fill="#1f2333">[0] = {…, −6, −3, 0, 3, 6, …}</text>
+<rect x="210" y="58" width="11" height="11" rx="2" fill="#e11d48"/><text x="226" y="67.5" fill="#1f2333">[1] = {…, −5, −2, 1, 4, 7, …}</text>
+<rect x="410" y="58" width="11" height="11" rx="2" fill="#059669"/><text x="426" y="67.5" fill="#1f2333">[2] = {…, −4, −1, 2, 5, 8, …}</text>
+<text x="305" y="88" text-anchor="middle" fill="#5b6075" font-size="9">Same colour = same remainder on division by 3 = same equivalence class (mod 3)</text></svg></div>
+
+<h4 class="ssh">Worked examples — congruence</h4>
+<div class="two">
+<div class="ex"><div class="q">Verify 73 ≡ 18 (mod 11).</div><div class="sol">73 − 18 = 55 = 11 × 5 ✓ divisible by 11. Also 73 mod 11 = 7 = 18 mod 11 ✓ ⇒ <span class="ans">73 ≡ 18 (mod 11)</span></div></div>
+<div class="ex"><div class="q">Is 50 ≡ 22 (mod 6)?</div><div class="sol">50 − 22 = 28, not a multiple of 6 (50 mod 6 = 2, 22 mod 6 = 4) ⇒ <span class="ans">No: 50 ≢ 22 (mod 6)</span></div></div>
+<div class="ex"><div class="q">Find all x with x ≡ 17 (mod 5) and 30 ≤ x ≤ 50.</div><div class="sol">17 mod 5 = 2 ⇒ x = 5k + 2 ⇒ <span class="ans">x = 32, 37, 42, 47</span></div></div>
+<div class="ex"><div class="q">Using Property 5, find 13<sup>3</sup> (mod 9).</div><div class="sol">13 ≡ 4 (mod 9) ⇒ 13<sup>3</sup> ≡ 4<sup>3</sup> = 64 ≡ 1 (mod 9) ⇒ <span class="ans">1</span> (check: 2197 = 9 × 244 + 1)</div></div>
+<div class="ex"><div class="q">Solve 3x ≡ 2 (mod 7).</div><div class="sol">Try x = 0, 1, …, 6: 3x = 0, 3, 6, 9, … and 9 mod 7 = 2 ⇒ x = 3.<br>All solutions: <span class="ans">x = 3 + 7k = {…, −4, 3, 10, 17, …}</span></div></div>
+<div class="ex"><div class="q">Write the equivalence classes mod 4. In which class mod 5 is −23?</div><div class="sol">[0] = {…, −8, −4, 0, 4, 8, …}; [1] = {…, −7, −3, 1, 5, 9, …}; [2] = {…, −6, −2, 2, 6, 10, …}; [3] = {…, −5, −1, 3, 7, 11, …}.<br>−23 = 5 × (−5) + 2 ⇒ <span class="ans">[2]</span></div></div>
+<div class="ex"><div class="q">Positive integers less than 40 in the equivalence class of 3 for modulo 7.</div><div class="sol">3, 3 + 7, 3 + 14, … ⇒ <span class="ans">[3] = {3, 10, 17, 24, 31, 38}</span></div></div>
+<div class="ex"><div class="q">MCQ: The number of distinct equivalence classes of congruence modulo 9 is (a) 8 (b) 9 (c) 10 (d) infinite</div><div class="sol">Remainders 0, 1, …, 8 ⇒ <span class="ans">(b) 9</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: 2<sup>10</sup> ≡ 1 (mod 3). R: 2 ≡ 1 (mod 3).</div><div class="sol">A: 2 ≡ −1 (mod 3) ⇒ 2<sup>10</sup> ≡ (−1)<sup>10</sup> = 1 ✓ (1024 = 3 × 341 + 1). R: 2 − 1 = 1 is not divisible by 3 ✗.<br><span class="ans">(c) A true, R false</span></div></div>
+<div class="ex"><div class="q">Case study. Lockers 1–60 are painted Red, Blue, Green, Yellow, White, Red, Blue, … (locker 1 Red). (i) Colour of locker 47? (ii) How many lockers share the colour of locker 23? (iii) Do lockers 34 and 59 have the same colour?</div><div class="sol">Colour depends on n mod 5 (1 Red, 2 Blue, 3 Green, 4 Yellow, 0 White).<br>(i) 47 mod 5 = 2 ⇒ <span class="ans">Blue</span> (ii) 23 mod 5 = 3 ⇒ 3, 8, …, 58 ⇒ <span class="ans">12 lockers</span> (Green)<br>(iii) 59 − 34 = 25, a multiple of 5 ⇒ 34 ≡ 59 (mod 5) ⇒ <span class="ans">Yes (both Yellow)</span></div></div>
+</div>
+<div class="three">
+<div class="memo"><h4>🧠 Same remainder = same class</h4><span class="big">a ≡ b ⇔ m | (a − b)</span><br>"Congruent" means "lands on the same number of the m-hour clock". m classes, numbered 0 to m − 1.</div>
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Thinking a − b must be less than m: 41 ≡ 21 (mod 5) because 20 is a <b>multiple</b> of 5.</li><li>Leaving out the smallest value: x ≡ 2 (mod 9), 0 &lt; x &lt; 47 starts at <b>2</b>.</li><li>Writing [a] as a finite set unless the question gives a range.</li></ul></div>
+<div class="tip"><h4>💡 Exam tip</h4>For "verify a ≡ b (mod m)" show <b>both</b> conditions: a − b = m × k, and a mod m = b mod m. For "find all x in a range", write x = r + km and list every value inside the range.</div>
+</div>
+
+<!-- ===================== 1.3 ALLIGATION ===================== -->
+<h3 class="sh">1.3 Alligation and mixture</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Key words</div><b>Mixture</b>: two or more ingredients mixed in some ratio. <b>Alligation</b>: the rule that gives the <b>ratio</b> in which ingredients at given prices must be mixed to get a mixture of a desired price. <b>Mean price</b>: cost price of <b>one unit</b> of the mixture. <b>Cheaper</b> ingredient: lower cost c; <b>dearer</b> ingredient: higher cost d.</div>
+<div class="def"><div class="dt">Rule of alligation</div>With c &lt; m &lt; d, the quantities are inversely proportional to the differences of their prices from the mean price:
+<div class="fbig"><span class="fr"><span>Quantity of cheaper</span><span>Quantity of dearer</span></span> = <span class="fr"><span>d − m</span><span>m − c</span></span></div></div>
+<div class="def"><div class="dt">Mean price (weighted average)</div><div class="fbig">m = <span class="fr"><span>c q<sub>1</sub> + d q<sub>2</sub></span><span>q<sub>1</sub> + q<sub>2</sub></span></span></div>q<sub>1</sub>, q<sub>2</sub> = quantities of cheaper and dearer.</div>
+</div>
+<div class="fig"><svg width="330" height="184" viewBox="0 0 330 184" font-family="Inter, DejaVu Sans" font-size="10">
+<line x1="62" y1="42" x2="268" y2="132" stroke="#4f46e5" stroke-width="2"/>
+<line x1="268" y1="42" x2="62" y2="132" stroke="#e11d48" stroke-width="2"/>
+<text x="62" y="16" text-anchor="middle" fill="#5b6075">Cheaper (c)</text>
+<text x="62" y="32" text-anchor="middle" font-weight="700" fill="#4f46e5" font-size="11">₹180</text>
+<text x="268" y="16" text-anchor="middle" fill="#5b6075">Dearer (d)</text>
+<text x="268" y="32" text-anchor="middle" font-weight="700" fill="#e11d48" font-size="11">₹260</text>
+<rect x="125" y="74" width="80" height="26" rx="6" fill="#fff7e6" stroke="#d97706"/>
+<text x="165" y="85" text-anchor="middle" fill="#b45309" font-size="8.5">Mean price (m)</text>
+<text x="165" y="96" text-anchor="middle" font-weight="700" fill="#b45309">₹230</text>
+<text x="62" y="148" text-anchor="middle" font-weight="700" fill="#1f2333">260 − 230 = 30</text>
+<text x="62" y="160" text-anchor="middle" fill="#5b6075">quantity of cheaper</text>
+<text x="268" y="148" text-anchor="middle" font-weight="700" fill="#1f2333">230 − 180 = 50</text>
+<text x="268" y="160" text-anchor="middle" fill="#5b6075">quantity of dearer</text>
+<text x="165" y="179" text-anchor="middle" font-weight="700" fill="#059669">Cheaper : Dearer = 30 : 50 = 3 : 5</text></svg><div class="cap">The alligation cross: subtract along each line; the results go to the opposite side.</div></div>
+</div>
+<div class="two">
+<div class="card t3"><h3>The rule also works for …</h3><ul>
+<li><b>Profit/loss %</b>: loss is negative (a 5% loss = −5).</li>
+<li><b>Concentration %</b>: water = 0 %, pure ingredient = 100 %.</li>
+<li><b>Averages</b> of two groups (marks, salaries, ages).</li>
+<li><b>Water costs nothing</b>: its price c = 0.</li></ul>
+<div class="flow"><span class="step">① c, d, m in the same unit</span><span class="arr">→</span><span class="step">② cross: d − m, m − c</span><span class="arr">→</span><span class="step">③ ratio</span><span class="arr">→</span><span class="step">④ scale to total</span></div></div>
+<div class="def"><div class="dt">Repeated replacement</div>A container holds x units of a liquid. y units are taken out and replaced by water, and this is done <b>n times</b>. Pure liquid left:
+<div class="fbig">x <span style="font-size:1.25em">(</span>1 − <span class="fr"><span>y</span><span>x</span></span><span style="font-size:1.25em">)</span><sup>n</sup> units</div>Water then = x − (pure liquid). Book: 40 l milk, 4 l replaced 3 times ⇒ 40 × (9/10)<sup>3</sup> = 29.16 l.</div>
+</div>
+
+<h4 class="ssh">Worked examples — alligation and mixture</h4>
+<div class="two">
+<div class="ex"><div class="q">In what ratio must tea at ₹180/kg be mixed with tea at ₹260/kg to get a blend worth ₹230/kg?</div><div class="sol">c = 180, d = 260, m = 230. Cheaper : dearer = (260 − 230) : (230 − 180) = 30 : 50 = <span class="ans">3 : 5</span></div></div>
+<div class="ex"><div class="q">3 kg of dal at ₹120/kg is mixed with 5 kg at ₹160/kg. Find the mean price.</div><div class="sol">m = (3 × 120 + 5 × 160)/8 = 1160/8 = <span class="ans">₹145 per kg</span></div></div>
+<div class="ex"><div class="q">A trader has 320 kg of sugar. He sells part at 12% profit and the rest at 4% loss, gaining 6% overall. How much did he sell at a loss?</div><div class="sol">c = −4 (loss), d = 12, m = 6. Loss part : profit part = (12 − 6) : (6 − (−4)) = 6 : 10 = 3 : 5.<br>At a loss: 320 × 3/8 = <span class="ans">120 kg</span> (200 kg at profit). Check: (−480 + 2400)/320 = 6% ✓</div></div>
+<div class="ex"><div class="q">A class of 40 has average 72 marks. Boys average 68, girls 78. How many boys?</div><div class="sol">Boys : girls = (78 − 72) : (72 − 68) = 6 : 4 = 3 : 2 ⇒ boys = 40 × 3/5 = <span class="ans">24</span> (girls 16). Check: (24·68 + 16·78)/40 = 72 ✓</div></div>
+<div class="ex"><div class="q">How much water must be added to 20 l of milk costing ₹60/l so that the mixture is worth ₹48/l? What is the gain % if the mixture is sold at ₹60/l?</div><div class="sol">Water (₹0) : milk = (60 − 48) : (48 − 0) = 12 : 48 = 1 : 4 ⇒ water = 20/4 = <span class="ans">5 l</span>.<br>Cost ₹1200, sale 25 × 60 = ₹1500 ⇒ gain = <span class="ans">25%</span></div></div>
+<div class="ex"><div class="q">400 g of syrup has 25% sugar. How much sugar must be added to make it 40% sugar?</div><div class="sol">Syrup 25%, pure sugar 100%, mean 40%. Syrup : sugar = (100 − 40) : (40 − 25) = 60 : 15 = 4 : 1 ⇒ sugar = 400/4 = <span class="ans">100 g</span>. Check: 200/500 = 40% ✓</div></div>
+<div class="ex"><div class="q">A can has 80 l of juice. 8 l is taken out and replaced by water; this is done 3 times in all. Find the juice left and the ratio of juice to water.</div><div class="sol">Juice = 80 (1 − 8/80)<sup>3</sup> = 80 × 0.729 = <span class="ans">58.32 l</span>; water = 21.68 l.<br>Juice : water = 58.32 : 21.68 = <span class="ans">729 : 271</span></div></div>
+<div class="ex"><div class="q">60 kg of salt solution has 10% salt. How much water must evaporate to make it 15% salt?</div><div class="sol">Salt stays 6 kg. New total = 6/0.15 = 40 kg ⇒ evaporate 60 − 40 = <span class="ans">20 kg</span></div></div>
+<div class="ex"><div class="q">MCQ: In what ratio must water be mixed with milk costing ₹50/l to get a mixture worth ₹40/l? (a) 1 : 4 (b) 4 : 1 (c) 1 : 5 (d) 5 : 1</div><div class="sol">Water : milk = (50 − 40) : (40 − 0) = 10 : 40 ⇒ <span class="ans">(a) 1 : 4</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: Rice at ₹40/kg and ₹60/kg mixed in the ratio 1 : 1 costs ₹50/kg. R: For equal quantities the mean price is the simple average of the two prices.</div><div class="sol">(40 + 60)/2 = 50 ✓; R is the reason ⇒ <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">Case study. A café blends coffee A (₹600/kg) and coffee B (₹900/kg). (i) Ratio for a ₹720/kg blend? (ii) Coffee A in 25 kg of this blend? (iii) Profit % if the blend sells at ₹864/kg? (iv) Mean price if A and B are mixed 1 : 2?</div><div class="sol">(i) (900 − 720) : (720 − 600) = 180 : 120 = <span class="ans">3 : 2</span> (ii) 25 × 3/5 = <span class="ans">15 kg</span><br>(iii) (864 − 720)/720 × 100 = <span class="ans">20%</span> (iv) (600 + 2 × 900)/3 = <span class="ans">₹800/kg</span></div></div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Writing (m − c) : (d − m) for cheaper : dearer (the order is crossed).</li><li>Mixing units (₹ per kg with ₹ per 100 g; quintal = 100 kg).</li><li>"Repeated two more times" ⇒ n = 3 in total.</li><li>Taking loss % as positive.</li></ul></div>
+</div>
+<div class="two">
+<div class="memo"><h4>🧠 The cross swaps</h4><span class="big">CHEAPER gets (d − m)</span><br>The difference on the <b>dearer</b> side is the share of the <b>cheaper</b> one. Mean price must lie <b>between</b> c and d.</div>
+<div class="tip"><h4>💡 Exam tip</h4>Draw the cross (c, d on top, m in the middle) — it is quick and shows the method. Finish with a check: weighted average of your answer = m.</div>
+</div>
+
+<!-- ===================== 1.4 NUMERICAL PROBLEMS ===================== -->
+<h3 class="sh">1.4 Numerical problems — boats and streams</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Boats and streams</div>Speed of boat in <b>still water</b> = x, speed of <b>stream</b> (current) = y (x &gt; y).<br><b>Downstream</b> (along the stream): <span class="f">u = x + y</span>. <b>Upstream</b> (against the stream): <span class="f">v = x − y</span>.
+<div class="fbig">x = ½(u + v) &nbsp; · &nbsp; y = ½(u − v)</div></div>
+<ul><li>Distance = speed × time in each direction.</li>
+<li>Upstream takes <b>k times</b> as long as downstream over the same distance ⇒ x + y = k(x − y) ⇒ <span class="f">x : y = (k + 1) : (k − 1)</span>.</li>
+<li>Round trip of d each way: time = d/(x + y) + d/(x − y).</li></ul></div>
+<div class="fig"><svg width="330" height="150" viewBox="0 0 330 150" font-family="Inter, DejaVu Sans" font-size="10">
+<defs><marker id="bA" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#0891b2"/></marker>
+<marker id="bB" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#059669"/></marker>
+<marker id="bC" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#e11d48"/></marker></defs>
+<rect x="5" y="22" width="320" height="104" rx="8" fill="#e6f8fc" stroke="#0891b2"/>
+<line x1="20" y1="74" x2="70" y2="74" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#bA)"/>
+<line x1="105" y1="74" x2="155" y2="74" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#bA)"/>
+<line x1="190" y1="74" x2="240" y2="74" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#bA)"/>
+<text x="318" y="78" text-anchor="end" fill="#0891b2" font-size="9">stream y</text>
+<path d="M70,44 L118,44 L108,56 L80,56 Z" fill="#059669"/><line x1="125" y1="50" x2="205" y2="50" stroke="#059669" stroke-width="2.2" marker-end="url(#bB)"/>
+<text x="165" y="16" text-anchor="middle" fill="#059669" font-weight="700">Downstream (with the stream): u = x + y</text>
+<path d="M212,98 L260,98 L250,110 L222,110 Z" fill="#e11d48"/><line x1="205" y1="104" x2="125" y2="104" stroke="#e11d48" stroke-width="2.2" marker-end="url(#bC)"/>
+<text x="165" y="142" text-anchor="middle" fill="#e11d48" font-weight="700">Upstream (against the stream): v = x − y</text></svg><div class="cap">The stream helps going down and slows the boat going up.</div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">A boat goes downstream at 20 km/h and upstream at 12 km/h. Find the speeds of the boat and the stream.</div><div class="sol">Boat = ½(20 + 12) = <span class="ans">16 km/h</span>; stream = ½(20 − 12) = <span class="ans">4 km/h</span></div></div>
+<div class="ex"><div class="q">A boat goes 36 km downstream in 3 h and 24 km upstream in 4 h. Find the speeds of the boat and the current.</div><div class="sol">u = 36/3 = 12, v = 24/4 = 6 ⇒ x + y = 12, x − y = 6 ⇒ <span class="ans">boat 9 km/h, current 3 km/h</span></div></div>
+<div class="ex"><div class="q">A boat's speed in still water is 9 km/h. It takes twice as long to go upstream as downstream over the same distance. Find the stream speed.</div><div class="sol">Same distance ⇒ speeds inversely as times: 9 + y = 2(9 − y) ⇒ 3y = 9 ⇒ <span class="ans">y = 3 km/h</span></div></div>
+<div class="ex"><div class="q">A man rows at 8 km/h in still water; the river flows at 2 km/h. He takes 4 h to row to a place and back. How far is the place?</div><div class="sol">d/10 + d/6 = 4 ⇒ (3d + 5d)/30 = 4 ⇒ 8d = 120 ⇒ <span class="ans">d = 15 km</span></div></div>
+<div class="ex"><div class="q">A boat covers 24 km upstream and 28 km downstream in 6 h; it covers 30 km upstream and 21 km downstream in 6½ h. Find the speeds of the boat and the stream.</div><div class="sol">Let p = 1/v, q = 1/u: 24p + 28q = 6, 30p + 21q = 6.5.<br>×3 and ×4: 72p + 84q = 18, 120p + 84q = 26 ⇒ 48p = 8 ⇒ p = 1/6 ⇒ v = 6; 28q = 2 ⇒ u = 14.<br><span class="ans">Boat 10 km/h, stream 4 km/h</span></div></div>
+<div class="ex"><div class="q">Speeds of a motor boat and the current are in the ratio 7 : 2. The boat goes downstream in 4 h 30 min. How long will it take to come back?</div><div class="sol">u = 9k, v = 5k; same distance ⇒ time ∝ 1/speed: 4.5 × 9/5 = 8.1 h = <span class="ans">8 h 6 min</span></div></div>
+<div class="ex"><div class="q">MCQ: Boat 15 km/h in still water, stream 3 km/h. Time to go 54 km downstream: (a) 3 h (b) 3.6 h (c) 4.5 h (d) 2.5 h</div><div class="sol">54/(15 + 3) = 3 h ⇒ <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: If a boat goes downstream at 18 km/h and upstream at 10 km/h, the stream flows at 4 km/h. R: Speed of the stream = ½(downstream speed − upstream speed).</div><div class="sol">½(18 − 10) = 4 ✓, R gives it ⇒ <span class="ans">(a)</span></div></div>
+</div>
+
+<h3 class="sh">1.4 Numerical problems — pipes and cisterns</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Pipes and cisterns</div>An <b>inlet</b> pipe fills a tank (cistern); an <b>outlet</b> pipe (or leak) empties it.<br>Fills in x hours ⇒ fills <span class="f">1/x</span> of the tank per hour. Empties in y hours ⇒ empties <span class="f">1/y</span> per hour.<br><b>Net part filled per hour</b> = (sum of inlet rates) − (sum of outlet rates).
+<div class="fbig">time to fill = <span class="fr"><span>1</span><span>net part per hour</span></span></div>One inlet (x h) and one outlet (y h): net = <span class="f">1/x − 1/y</span>; if the net is negative the tank empties.</div>
+</div>
+<div><div class="fig"><svg width="320" height="160" viewBox="0 0 320 160" font-family="Inter, DejaVu Sans" font-size="10">
+<defs><marker id="tA" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#059669"/></marker>
+<marker id="tB" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#e11d48"/></marker></defs>
+<rect x="95" y="80" width="130" height="62" fill="#bfdbfe"/>
+<path d="M95,40 L95,142 L225,142 L225,40" fill="none" stroke="#1f2333" stroke-width="2.5"/>
+<path d="M40,26 L120,26 L120,40" fill="none" stroke="#059669" stroke-width="7"/>
+<line x1="120" y1="46" x2="120" y2="72" stroke="#059669" stroke-width="2" marker-end="url(#tA)"/>
+<text x="8" y="14" fill="#059669" font-weight="700">Inlet: fills in x h</text>
+<text x="8" y="50" fill="#059669">+1/x per h</text>
+<path d="M225,130 L262,130 L262,150" fill="none" stroke="#e11d48" stroke-width="7"/>
+<line x1="275" y1="132" x2="275" y2="152" stroke="#e11d48" stroke-width="2" marker-end="url(#tB)"/>
+<text x="232" y="96" fill="#e11d48" font-weight="700">Outlet / leak:</text>
+<text x="232" y="108" fill="#e11d48">empties in y h</text>
+<text x="232" y="120" fill="#e11d48">−1/y per h</text>
+<text x="160" y="116" text-anchor="middle" fill="#1e3a8a" font-weight="700">net = 1/x − 1/y</text></svg><div class="cap">Inlets add, outlets (and leaks) subtract.</div></div>
+<ul><li>Part done = rate × time; part left = 1 − part done.</li>
+<li><b>LCM method</b>: take tank = LCM of the times (in units), then each pipe's rate is a whole number of units per hour.</li></ul></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Pipe A fills a tank in 10 h and pipe B in 15 h. Both are opened together. Time to fill?</div><div class="sol">1/10 + 1/15 = 5/30 = 1/6 ⇒ <span class="ans">6 h</span>. (LCM way: tank = 30 units; A 3, B 2 units/h ⇒ 30/5 = 6 h)</div></div>
+<div class="ex"><div class="q">Pipe A fills a tank in 12 h; pipe B empties it in 18 h. Both are opened on an empty tank. Time to fill?</div><div class="sol">1/12 − 1/18 = (3 − 2)/36 = 1/36 ⇒ <span class="ans">36 h</span></div></div>
+<div class="ex"><div class="q">A pipe fills a tank in 5 h, but because of a leak it takes 6 h. How long would the leak take to empty the full tank?</div><div class="sol">Leak rate = 1/5 − 1/6 = 1/30 ⇒ <span class="ans">30 h</span></div></div>
+<div class="ex"><div class="q">Pipes A and B fill a cistern in 20 min and 30 min; pipe C empties it in 15 min. All three are opened together. When is it full?</div><div class="sol">1/20 + 1/30 − 1/15 = (3 + 2 − 4)/60 = 1/60 ⇒ <span class="ans">60 min</span></div></div>
+<div class="ex"><div class="q">Pipes A and B fill a tank in 16 min and 24 min. Both are opened; after how many minutes must B be closed so that the tank is full in 12 min?</div><div class="sol">A works 12 min: 12/16 = 3/4. B must do 1/4 ⇒ t/24 = 1/4 ⇒ <span class="ans">t = 6 min</span></div></div>
+<div class="ex"><div class="q">An inlet that fills a tank in 6 h is opened at 9 am. At 10 am an outlet that empties it in 9 h is also opened. When will the tank be full?</div><div class="sol">Let the tank fill t h after 9 am: t/6 − (t − 1)/9 = 1 ⇒ 3t − 2t + 2 = 18 ⇒ t = 16 h ⇒ <span class="ans">1 am (next day)</span></div></div>
+<div class="ex"><div class="q">Taps A and B together fill a tank in 12 h, B and C in 15 h, C and A in 20 h. Find the time for all three together and for each alone.</div><div class="sol">2(A + B + C) = 1/12 + 1/15 + 1/20 = 12/60 = 1/5 ⇒ A + B + C = 1/10 ⇒ <span class="ans">10 h</span>.<br>A = 1/10 − 1/15 = 1/30 ⇒ <span class="ans">30 h</span>; B = 1/10 − 1/20 ⇒ <span class="ans">20 h</span>; C = 1/10 − 1/12 = 1/60 ⇒ <span class="ans">60 h</span></div></div>
+<div class="ex"><div class="q">MCQ: A pipe fills 3/5 of a tank in 12 min. The rest will be filled in (a) 6 min (b) 8 min (c) 10 min (d) 18 min</div><div class="sol">Rate = (3/5)/12 = 1/20 per min; rest 2/5 ⇒ (2/5) × 20 = 8 min ⇒ <span class="ans">(b)</span></div></div>
+<div class="ex"><div class="q">Case study. A 6000 L overhead tank has a pump that delivers 50 L/min; the flats draw 20 L/min through the outlet. (i) Time for the pump alone to fill the empty tank? (ii) Time if the outlet stays open? (iii) The tank is half full and the pump fails: how long until it is empty? (iv) What part of the tank does the pump fill in 1 min?</div><div class="sol">(i) 6000/50 = <span class="ans">120 min</span> (ii) 6000/(50 − 20) = <span class="ans">200 min</span><br>(iii) 3000/20 = <span class="ans">150 min</span> (iv) 50/6000 = <span class="ans">1/120</span></div></div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li><b>Adding times</b> instead of rates (10 h and 15 h together is NOT 25 h).</li><li>Forgetting the <b>minus</b> sign for an outlet or leak.</li><li>Mixing hours and minutes (4.8 h = 4 h 48 min, not 4 h 80 min).</li><li>"Takes 2 h more because of a leak": new time = old + 2, then subtract the rates.</li></ul></div>
+</div>
+
+<h3 class="sh">1.4 Numerical problems — races and games</h3>
+<div class="two">
+<div>
+<p>A <b>race</b> is a contest to cover a fixed distance in the least time (running, riding, driving, sailing, rowing). The path is the <b>race course</b>; it runs from the <b>starting point</b> to the <b>finishing point</b>. Races use speed = distance/time.</p>
+<table><tr><th>Phrase</th><th>Meaning (race of L m)</th></tr>
+<tr><td>A gives B a <b>start of x m</b></td><td>B starts x m ahead; A runs L, B runs L − x.</td></tr>
+<tr><td>A <b>beats B by x m</b></td><td>When A finishes (L), B has run L − x.</td></tr>
+<tr><td>A gives B a <b>start of t s</b></td><td>A starts t s after B; both finish together.</td></tr>
+<tr><td>A <b>beats B by t s</b></td><td>B finishes t s after A.</td></tr>
+<tr><td>A beats B by <b>x m or t s</b></td><td>B runs the last x m in t s ⇒ <b>B's speed = x/t</b>.</td></tr>
+<tr><td><b>Dead heat</b></td><td>All finish at the same instant.</td></tr>
+<tr><td>Game of 100: A gives B <b>20 points</b></td><td>When A scores 100, B scores 80.</td></tr></table>
+</div>
+<div><div class="fig"><svg width="330" height="150" viewBox="0 0 330 150" font-family="Inter, DejaVu Sans" font-size="10">
+<rect x="5" y="18" width="320" height="30" rx="4" fill="#fff0f3"/><rect x="5" y="56" width="320" height="30" rx="4" fill="#eef0ff"/>
+<line x1="30" y1="14" x2="30" y2="90" stroke="#1f2333" stroke-width="2"/><line x1="300" y1="14" x2="300" y2="90" stroke="#1f2333" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="30" y="10" text-anchor="middle" fill="#5b6075">Start</text><text x="300" y="10" text-anchor="middle" fill="#5b6075">Finish</text>
+<circle cx="300" cy="27" r="7" fill="#e11d48"/><text x="300" y="30.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="8.5">A</text>
+<circle cx="245" cy="39" r="7" fill="#4f46e5"/><text x="245" y="42.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="8.5">B</text>
+<path d="M252,39 L293,39" stroke="#1f2333" stroke-width="1"/><text x="272" y="35" text-anchor="middle" fill="#1f2333" font-size="9">x m</text>
+<text x="40" y="37" fill="#be123c" font-weight="700">A beats B by x m</text>
+<circle cx="30" cy="65" r="7" fill="#e11d48"/><text x="30" y="68.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="8.5">A</text>
+<circle cx="85" cy="77" r="7" fill="#4f46e5"/><text x="85" y="80.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="8.5">B</text>
+<path d="M37,77 L78,77" stroke="#1f2333" stroke-width="1"/><text x="57" y="73" text-anchor="middle" fill="#1f2333" font-size="9">x m</text>
+<text x="100" y="75" fill="#3730a3" font-weight="700">A gives B a start of x m</text>
+<text x="8" y="104" fill="#be123c" font-size="9">Beats: when A finishes L, B has run only L − x.</text>
+<text x="8" y="117" fill="#3730a3" font-size="9">Start: B begins x m ahead, so B runs only L − x.</text>
+<text x="8" y="134" fill="#1f2333" font-size="9.5" font-weight="700">Same time ⇒ speed A : speed B = L : (L − x)</text></svg><div class="cap">Two phrases, one equation: distances run in the same time.</div></div>
+<div class="fbig">Speed A : Speed B = L : (L − x)</div><p style="font-size:.9em">Chains multiply: if A : B = 10 : 9 and B : C = 10 : 9 then A : B : C = 100 : 90 : 81.</p></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">In a 500 m race A beats B by 50 m, and B beats C by 40 m. By how much does A beat C?</div><div class="sol">When A runs 500, B runs 450. When B runs 500, C runs 460 ⇒ when B runs 450, C runs 450 × 460/500 = 414.<br>A beats C by 500 − 414 = <span class="ans">86 m</span></div></div>
+<div class="ex"><div class="q">A runs 1 km in 4 min and B in 4 min 10 s. By what distance does A beat B?</div><div class="sol">A beats B by 10 s. B's speed = 1000/250 = 4 m/s ⇒ in 10 s B runs <span class="ans">40 m</span></div></div>
+<div class="ex"><div class="q">In a 1 km race A beats B by 40 m or 8 s. Find A's time.</div><div class="sol">B's speed = 40/8 = 5 m/s ⇒ B's time = 1000/5 = 200 s ⇒ A's time = 200 − 8 = 192 s = <span class="ans">3 min 12 s</span></div></div>
+<div class="ex"><div class="q">In an 800 m race A gives B a start of 160 m and still beats him by 28 s. A runs at 8 m/s. Find B's speed.</div><div class="sol">A's time = 800/8 = 100 s. B runs 640 m in 100 + 28 = 128 s ⇒ <span class="ans">5 m/s</span></div></div>
+<div class="ex"><div class="q">Speeds of A and B are in the ratio 5 : 3. In a 200 m race, what start should A give B so that it is a dead heat?</div><div class="sol">While A runs 200, B runs 200 × 3/5 = 120 ⇒ start = <span class="ans">80 m</span></div></div>
+<div class="ex"><div class="q">In a 1 km race A can give B a start of 50 m and C a start of 145 m. How much start can B give C?</div><div class="sol">A : B = 1000 : 950, A : C = 1000 : 855 ⇒ when B runs 1000, C runs 1000 × 855/950 = 900 ⇒ <span class="ans">100 m</span></div></div>
+<div class="ex"><div class="q">In a game of 100 points A can give B 20 points and C 28 points. How many points can B give C?</div><div class="sol">A : B : C = 100 : 80 : 72 ⇒ B : C = 80 : 72 = 100 : 90 ⇒ <span class="ans">10 points</span></div></div>
+<div class="ex"><div class="q">A team played 50 matches and lost 14. What percent did it win?</div><div class="sol">Won 36 ⇒ 36/50 × 100 = <span class="ans">72%</span></div></div>
+<div class="ex"><div class="q">MCQ: A runs 100 m in 20 s and B in 25 s. A beats B by (a) 5 m (b) 20 m (c) 25 m (d) 4 m</div><div class="sol">B's speed 4 m/s; in the 5 s gap B runs 20 m ⇒ <span class="ans">(b)</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: If A beats B by 20 m or 4 s, B's speed is 5 m/s. R: B covers the last 20 m in 4 s.</div><div class="sol">20/4 = 5 ✓, R explains A ⇒ <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">Case study (200 m on sports day): Riya 20 s, Meena 25 s, Kavya 32 s. (i) Riya's speed? (ii) By how many metres does Riya beat Meena? (iii) By how much does Meena beat Kavya? (iv) What start must Riya give Kavya for a dead heat?</div><div class="sol">(i) 200/20 = <span class="ans">10 m/s</span> (ii) Meena 8 m/s × 5 s = <span class="ans">40 m</span><br>(iii) Kavya 6.25 m/s × 7 s = <span class="ans">43.75 m (or 7 s)</span> (iv) in 20 s Kavya runs 125 m ⇒ <span class="ans">75 m</span></div></div>
+<div class="trap"><h4>🪤 Traps</h4><ul><li>To turn a <b>time gap</b> into a distance use the <b>loser's</b> speed.</li><li>Do not subtract margins in a chain (50 + 40 ≠ 86): multiply the ratios.</li><li>"Start of x m" changes the distance B runs, not the finish line.</li></ul></div>
+</div>
+<div class="two">
+<div class="memo"><h4>🧠 One line for every boat, pipe and race</h4><span class="big">RATE × TIME = AMOUNT</span><br>Boats: speed (x ± y). Pipes: part of tank (± 1/x). Races: metres (same time ⇒ distances in the ratio of speeds).</div>
+<div class="tip"><h4>💡 Exam tip</h4>Write "Let …" for every unknown with its unit, form the equation in words first (time down + time up = total), then solve. Convert fractions of an hour to minutes in the final answer.</div>
+</div>
+
+<!-- ===================== 1.5 INEQUALITIES ===================== -->
+<h3 class="sh">1.5 Numerical inequalities</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Numerical inequality</div>Two real numbers joined by &lt;, &gt;, ≤ or ≥ form a <b>numerical inequality</b>: 9 &lt; 11, 18 &gt; 17, −0.22 &lt; 1.93. An inequality compares two quantities that are not (necessarily) equal; with a variable (4x − 2 &lt; 8) it is an <b>inequation</b>.</div>
+<div class="def"><div class="dt">Triangle inequality (book's "Let's check")</div>Three lengths form a triangle only if <b>each sum of two sides is greater than the third</b>. 4, 11, 15 cm: 4 + 11 = 15, not &gt; 15 ⇒ <b>no triangle</b>.</div>
+<div class="def"><div class="dt">AM ≥ GM</div>For a, b &gt; 0: A = <span class="fr"><span>a + b</span><span>2</span></span>, G = √<span class="sq">ab</span>.
+A − G = <span class="fr"><span>a + b − 2√<span class="sq">ab</span></span><span>2</span></span>, so
+<div class="fbig">A − G = <span class="fr"><span>(√a − √b)<sup>2</sup></span><span>2</span></span> ≥ 0 ⇒ A ≥ G</div>Equality only when a = b. (16 and 4: A = 10 ≥ G = 8.)</div>
+</div>
+<div>
+<table class="c"><tr><th>Start: 4 &lt; 9</th><th>Result</th><th>Sign</th></tr>
+<tr><td>add 5</td><td>9 &lt; 14</td><td>no change</td></tr>
+<tr><td>subtract 5</td><td>−1 &lt; 4</td><td>no change</td></tr>
+<tr><td>multiply by 3</td><td>12 &lt; 27</td><td>no change</td></tr>
+<tr><td>divide by 2</td><td>2 &lt; 4.5</td><td>no change</td></tr>
+<tr><td><b>multiply by −2</b></td><td>−8 &gt; −18</td><td><b>reverses</b></td></tr>
+<tr><td><b>divide by −1</b></td><td>−4 &gt; −9</td><td><b>reverses</b></td></tr></table>
+<div class="card t5"><h3>Properties (a, b, c real)</h3><ul>
+<li>a &gt; b and b &gt; c ⇒ a &gt; c (transitive).</li>
+<li>a &gt; b ⇒ a ± c &gt; b ± c for any c.</li>
+<li>a &gt; b, c &gt; 0 ⇒ ac &gt; bc and a/c &gt; b/c.</li>
+<li>a &gt; b, <b>c &lt; 0</b> ⇒ <b>ac &lt; bc</b> and <b>a/c &lt; b/c</b>.</li>
+<li>a &gt; b &gt; 0 ⇒ 1/a &lt; 1/b, a<sup>2</sup> &gt; b<sup>2</sup>, √a &gt; √b.</li></ul></div>
+</div>
+</div>
+
+<h4 class="ssh">Method: solve a linear inequation · compare two numbers</h4>
+<div class="two">
+<div class="def"><div class="dt">Solving a linear inequation</div><ol><li>Clear fractions: multiply by the LCM (a positive number, sign unchanged).</li><li>Collect the x terms on one side and the numbers on the other.</li><li>Divide by the coefficient of x; <b>flip</b> the sign if it is negative.</li><li>Give the answer as asked: set (x ∈ N or Z), interval, or number line.</li></ol></div>
+<div class="card t6"><h3>Comparing two numbers</h3><ul>
+<li><b>Surds</b> (both sides positive): square both sides and compare.</li>
+<li><b>Powers</b>: make the exponents equal (2<sup>30</sup> = 8<sup>10</sup>, 3<sup>20</sup> = 9<sup>10</sup>).</li>
+<li><b>0 &lt; x &lt; 1</b>: x<sup>2</sup> &lt; x &lt; √x &lt; 1 &lt; 1/x &lt; 1/x<sup>2</sup> (try x = ½).</li>
+<li><b>Difference test</b>: a − b &gt; 0 ⇒ a &gt; b.</li></ul></div>
+</div>
+
+<h4 class="ssh">Worked examples — inequalities</h4>
+<div class="two">
+<div class="ex"><div class="q">Can 5 cm, 7 cm and 13 cm be the sides of a triangle? Name the property used.</div><div class="sol">5 + 7 = 12 &lt; 13 ⇒ <span class="ans">No</span> (triangle inequality: sum of any two sides &gt; third side)</div></div>
+<div class="ex"><div class="q">Show that 9 and 25 satisfy AM ≥ GM.</div><div class="sol">AM = 34/2 = 17, GM = √225 = 15 ⇒ <span class="ans">17 &gt; 15 ✓</span></div></div>
+<div class="ex"><div class="q">Solve 3x + 5 &lt; 20 for x ∈ N.</div><div class="sol">3x &lt; 15 ⇒ x &lt; 5 ⇒ <span class="ans">x ∈ {1, 2, 3, 4}</span></div></div>
+<div class="ex"><div class="q">Solve −3y + 4 ≥ 13, y ∈ R.</div><div class="sol">−3y ≥ 9 ⇒ divide by −3 and <b>flip</b>: <span class="ans">y ≤ −3</span>, i.e. (−∞, −3]</div></div>
+<div class="ex"><div class="q">Solve <span class="fr"><span>x + 1</span><span>2</span></span> − 3 &gt; <span class="fr"><span>x − 2</span><span>3</span></span>.</div><div class="sol">× 6: 3x + 3 − 18 &gt; 2x − 4 ⇒ x &gt; 11 ⇒ <span class="ans">(11, ∞)</span></div></div>
+<div class="ex"><div class="q">Solve −2 ≤ <span class="fr"><span>3 − 2x</span><span>5</span></span> &lt; 1 and show it on the number line.</div><div class="sol">× 5: −10 ≤ 3 − 2x &lt; 5 ⇒ −13 ≤ −2x &lt; 2 ⇒ ÷(−2), flip: 6.5 ≥ x &gt; −1 ⇒ <span class="ans">−1 &lt; x ≤ 6.5</span>, i.e. (−1, 13/2]<br><svg width="330" height="58" viewBox="0 0 330 58" font-family="Inter, DejaVu Sans" font-size="10">
+<line x1="10" y1="24" x2="322" y2="24" stroke="#1f2333" stroke-width="1.3"/>
+<line x1="25.0" y1="20" x2="25.0" y2="28" stroke="#1f2333"/><text x="25.0" y="41" text-anchor="middle" fill="#1f2333">-3</text>
+<line x1="50.9" y1="20" x2="50.9" y2="28" stroke="#1f2333"/><text x="50.9" y="41" text-anchor="middle" fill="#1f2333">-2</text>
+<line x1="76.8" y1="20" x2="76.8" y2="28" stroke="#1f2333"/><text x="76.8" y="41" text-anchor="middle" fill="#1f2333">-1</text>
+<line x1="102.8" y1="20" x2="102.8" y2="28" stroke="#1f2333"/><text x="102.8" y="41" text-anchor="middle" fill="#1f2333">0</text>
+<line x1="128.7" y1="20" x2="128.7" y2="28" stroke="#1f2333"/><text x="128.7" y="41" text-anchor="middle" fill="#1f2333">1</text>
+<line x1="154.6" y1="20" x2="154.6" y2="28" stroke="#1f2333"/><text x="154.6" y="41" text-anchor="middle" fill="#1f2333">2</text>
+<line x1="180.5" y1="20" x2="180.5" y2="28" stroke="#1f2333"/><text x="180.5" y="41" text-anchor="middle" fill="#1f2333">3</text>
+<line x1="206.4" y1="20" x2="206.4" y2="28" stroke="#1f2333"/><text x="206.4" y="41" text-anchor="middle" fill="#1f2333">4</text>
+<line x1="232.4" y1="20" x2="232.4" y2="28" stroke="#1f2333"/><text x="232.4" y="41" text-anchor="middle" fill="#1f2333">5</text>
+<line x1="258.3" y1="20" x2="258.3" y2="28" stroke="#1f2333"/><text x="258.3" y="41" text-anchor="middle" fill="#1f2333">6</text>
+<line x1="284.2" y1="20" x2="284.2" y2="28" stroke="#1f2333"/><text x="284.2" y="41" text-anchor="middle" fill="#1f2333">7</text>
+<line x1="310.1" y1="20" x2="310.1" y2="28" stroke="#1f2333"/><text x="310.1" y="41" text-anchor="middle" fill="#1f2333">8</text>
+<line x1="76.8" y1="24" x2="271.2" y2="24" stroke="#e11d48" stroke-width="5" stroke-opacity=".75"/>
+<circle cx="76.8" cy="24" r="5" fill="#fff" stroke="#e11d48" stroke-width="2"/>
+<circle cx="271.2" cy="24" r="5" fill="#e11d48"/>
+<text x="271.2" y="12" text-anchor="middle" fill="#e11d48" font-weight="700">6.5</text>
+<text x="165" y="55" text-anchor="middle" fill="#5b6075" font-size="9">−1 &lt; x ≤ 6.5: open circle = not included, filled = included</text></svg></div></div>
+<div class="ex"><div class="q">Insert &lt; or &gt;: √7 + √3 ___ √6 + 2.</div><div class="sol">Squares: 10 + 2√21 and 10 + 2√24. √21 &lt; √24 ⇒ <span class="ans">√7 + √3 &lt; √6 + 2</span> (4.378 &lt; 4.449)</div></div>
+<div class="ex"><div class="q">Which is greater, 2<sup>30</sup> or 3<sup>20</sup>?</div><div class="sol">2<sup>30</sup> = (2<sup>3</sup>)<sup>10</sup> = 8<sup>10</sup>; 3<sup>20</sup> = (3<sup>2</sup>)<sup>10</sup> = 9<sup>10</sup> ⇒ <span class="ans">3<sup>20</sup> &gt; 2<sup>30</sup></span></div></div>
+<div class="ex"><div class="q">MCQ: If 0 &lt; x &lt; 1, which is greatest? (a) x (b) x<sup>2</sup> (c) 1/x (d) 1/x<sup>2</sup></div><div class="sol">x = ½ gives ½, ¼, 2, 4. In general x<sup>2</sup> &lt; x &lt; 1 &lt; 1/x &lt; 1/x<sup>2</sup> ⇒ <span class="ans">(d)</span></div></div>
+<div class="ex"><div class="q">MCQ: If a &lt; b &lt; 0, which is true? (a) a<sup>2</sup> &lt; b<sup>2</sup> (b) 1/a &gt; 1/b (c) −a &lt; −b (d) ab &lt; 0</div><div class="sol">ab &gt; 0; divide a &lt; b by ab: 1/b &lt; 1/a. (Test a = −3, b = −2: −1/3 &gt; −1/2 ✓; 9 &gt; 4 so (a) ✗; 3 &gt; 2 so (c) ✗.) ⇒ <span class="ans">(b)</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: If x &gt; y then −2x &gt; −2y. R: Multiplying both sides of an inequality by a negative number reverses its sign.</div><div class="sol">By R, −2x &lt; −2y, so A is false; R is true ⇒ <span class="ans">(d) A false, R true</span></div></div>
+<div class="ex"><div class="q">Asha owns a flat worth ₹48 lakh with a loan of ₹15 lakh; Ravi owns a shop worth ₹40 lakh with no loan. Compare their net worth as a numerical inequality.</div><div class="sol">Asha: 48 − 15 = 33 lakh; Ravi: 40 lakh ⇒ <span class="ans">33 &lt; 40: Ravi's net worth is more</span></div></div>
+<div class="ex"><div class="q">Case study. Mobile plan A costs ₹199 + ₹0.50 per minute; plan B costs ₹299 flat. (i) Write the inequality for "A is cheaper" for m minutes. (ii) Solve it. (iii) Which plan suits 260 minutes? (iv) When do they cost the same?</div><div class="sol">(i) <span class="ans">199 + 0.5m &lt; 299</span> (ii) 0.5m &lt; 100 ⇒ <span class="ans">m &lt; 200 min</span><br>(iii) A: 199 + 130 = ₹329 &gt; ₹299 ⇒ <span class="ans">plan B</span> (iv) <span class="ans">m = 200 min</span></div></div>
+<div class="ex"><div class="q">Two players roll a die three times. A: 4, 6, 3; B: 5, 5, 2. Who wins (higher total)? Write it as an inequality.</div><div class="sol">A = 13, B = 12 ⇒ <span class="ans">13 &gt; 12: A wins</span></div></div>
+</div>
+<div class="three">
+<div class="memo"><h4>🧠 The flip rule</h4><span class="big">× or ÷ by NEGATIVE ⇒ FLIP</span><br>Adding, subtracting, multiplying/dividing by a positive never changes the sign.</div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Not flipping when dividing by −2.</li><li>Squaring a side that may be negative.</li><li>Open/closed circle: &lt; is open, ≤ is filled.</li><li>x ∈ N or Z: list values, don't give an interval.</li></ul></div>
+<div class="tip"><h4>💡 Exam tip</h4>Write the final answer in the form asked: set {…}, interval ( , ], or number line. In word problems, define the variable and say what the inequality means in words.</div>
+</div>
+
+<!-- ===================== BOOK SLIPS ===================== -->
+<div class="card t2"><h3>📕 Book slips (answers recomputed)</h3><ul style="font-size:.95em">
+<li><b>Ex 1 Q3</b> (x ≡ 23 (mod 7), 21 ≤ x &lt; 31): <b>x = 23 or 30</b>; the book key prints only 30.</li>
+<li><b>Ex 1 Q6</b> (x mod 9 = 2, 0 &lt; x &lt; 47): <b>2, 11, 20, 29, 38</b>; the book key leaves out 2.</li>
+<li><b>Subtraction modulo m</b>: the definition box gives "a − b if a − b &lt; m", wrong when a − b &lt; 0; use (a − b) mod m.</li>
+<li><b>Ex 3 Q5</b> (1 quintal of wheat at 18% and 28%, overall 24%): 1 quintal = 100 kg ⇒ <b>40 kg and 60 kg</b>; the book prints 400 kg, 600 kg.</li>
+<li><b>Ex 3 Q8</b>: 50 × 0.9<sup>5</sup> = 29.5245 ⇒ <b>29.52 l</b> (book rounds to 29.5 l).</li>
+<li><b>Ex 5 Q3</b>: 1/4 + 1/6 − 1/8 = 7/24 ⇒ 24/7 h = <b>3 h 25 5/7 min ≈ 3 h 26 min</b>; the book prints 3 hrs 25 minutes.</li>
+<li><b>Ex 9 Q7</b>: Satyarth's net worth = 3 − 0.55 = ₹2.45 crore, so the data give <b>2.45 &lt; 2.75</b> and (b) is true; option (c) "2.55 &lt; 2.75" uses a wrong figure.</li>
+<li>Beyond-syllabus exercises: Ex 2 Q4 (the relation fails for 24) and Ex 7 Q5 (salary ₹3,750) — see the last section.</li></ul></div>
+
+<!-- ===================== BEYOND ===================== -->
+<h3 class="sh">Beyond the 2026-27 syllabus</h3>
+<p style="font-size:.9em"><i>These book topics are not examined in 2026-27. Read them once for understanding; the exam does not ask them.</i></p>
+
+<h4 class="ssh">A. Simple arithmetic functions <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div>
+<p>A <b>simple arithmetic</b> (number-theoretic) function has domain the positive integers Z<sup>+</sup> and values in R (or C), e.g. f(x) = x<sup>2</sup>. f is <b>multiplicative</b> if f(xy) = f(x)·f(y) and <b>additive</b> if f(xy) = f(x) + f(y) whenever gcd(x, y) = 1.</p>
+<table><tr><th>Function</th><th>Meaning / formula (n = p<sup>a</sup>q<sup>b</sup>…)</th></tr>
+<tr><td>Euler's totient φ(n)</td><td>count of 1…n coprime to n; φ(p) = p − 1; φ(n) = n(1 − 1/p)(1 − 1/q)…; multiplicative</td></tr>
+<tr><td>Number of divisors τ(n)</td><td>τ(n) = (a + 1)(b + 1)…; τ(p) = 2</td></tr>
+<tr><td>Sum of divisors σ(n)</td><td>σ(p) = p + 1; σ(12) = 1 + 2 + 3 + 4 + 6 + 12 = 28</td></tr>
+<tr><td>Möbius μ(n)</td><td>1 if n = 1; 0 if a prime is repeated; (−1)<sup>k</sup> if n is a product of k distinct primes</td></tr></table>
+</div>
+<div>
+<table class="c" style="font-size:.9em"><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+<tr><th>φ</th><td>1</td><td>1</td><td>2</td><td>2</td><td>4</td><td>2</td><td>6</td><td>4</td><td>6</td><td>4</td><td>10</td><td>4</td></tr>
+<tr><th>τ</th><td>1</td><td>2</td><td>2</td><td>3</td><td>2</td><td>4</td><td>2</td><td>4</td><td>3</td><td>4</td><td>2</td><td>6</td></tr>
+<tr><th>σ</th><td>1</td><td>3</td><td>4</td><td>7</td><td>6</td><td>12</td><td>8</td><td>15</td><td>13</td><td>18</td><td>12</td><td>28</td></tr></table>
+<div class="ex"><div class="q">For n = 36 = 2<sup>2</sup> × 3<sup>2</sup> find φ, τ, σ, μ.</div><div class="sol">φ = 36 × ½ × ⅔ = <span class="ans">12</span>; τ = 3 × 3 = <span class="ans">9</span>; σ = (1 + 2 + 4)(1 + 3 + 9) = <span class="ans">91</span>; 2 repeated ⇒ μ = <span class="ans">0</span>. (μ(30) = (−1)<sup>3</sup> = −1.)</div></div>
+<p style="font-size:.88em">For a prime p: φ(p) + τ(p) = (p − 1) + 2 = p + 1 = σ(p). For n = 2p (p odd prime): n + φ(n) + τ(n) = σ(n). <i>Book Ex 2 Q4 asks to verify φ + τ = σ for 24, but φ(24) + τ(24) = 8 + 8 = 16 ≠ σ(24) = 60: it holds only for primes.</i></p>
+</div>
+</div>
+
+<h4 class="ssh">B. Partnership <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div><ul>
+<li><b>Partnership</b>: two or more persons run a business jointly as co-owners. <b>Simple</b>: all capitals for the same period; <b>compound</b>: different periods.</li>
+<li><b>Active (working) partner</b> invests and runs the business (may get a salary first); <b>sleeping partner</b> only invests money.</li>
+<li>Profit or loss is shared in the ratio of <b>capital × time</b>:<div class="fbig">A's profit : B's profit = C<sub>A</sub>T<sub>A</sub> : C<sub>B</sub>T<sub>B</sub></div></li></ul></div>
+<div>
+<div class="ex"><div class="q">A invests ₹45,000 for 12 months, B ₹30,000 for 9 months, C ₹60,000 for 6 months. Share a profit of ₹65,000.</div><div class="sol">5,40,000 : 2,70,000 : 3,60,000 = 6 : 3 : 4 ⇒ <span class="ans">A ₹30,000, B ₹15,000, C ₹20,000</span></div></div>
+<div class="ex"><div class="q">Working partner A gets a salary of ₹5,000 out of a profit of ₹35,000; the rest is shared 2 : 3 (A : B). Each one's total?</div><div class="sol">Rest ₹30,000 ⇒ A 12,000 + 5,000 = <span class="ans">₹17,000</span>, B <span class="ans">₹18,000</span>. <i>(Book Ex 7 Q5: salary s with (18000 − s)/3 + s = 8500 ⇒ s = <b>₹3,750</b>; the book key prints ₹2,500.)</i></div></div>
+</div></div>
+
+<h4 class="ssh">C. Scheduling — FCFS and SJF <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div><ul>
+<li><b>Scheduling</b>: planning tasks on <b>processors</b> to finish in least time. <b>Pre-emptive</b>: a higher-priority arrival stops the running task; <b>non-pre-emptive</b>: it waits at the head of the queue.</li>
+<li>Arrival time AT, burst time BT (CPU time needed), completion time CT; <b>TAT = CT − AT</b>; <b>WT = TAT − BT = CT − AT − BT</b>; idle time; Gantt chart (bar chart of the schedule).</li>
+<li><b>FCFS</b> (first come first serve, FIFO): by arrival; simple; a long first job blocks short ones (<b>convoy effect</b>), so average WT is high.</li>
+<li><b>SJF</b> (shortest job first): shortest burst first (ties by FCFS); <b>minimum average WT</b>, but long jobs may wait for ever (<b>starvation</b>).</li></ul>
+<div class="ex"><div class="q">All arrive at 0 with BT 6, 2, 8, 3 (P1–P4). Average waiting time by FCFS and SJF?</div><div class="sol">FCFS waits 0, 6, 8, 16 ⇒ <span class="ans">7.5</span>. SJF order P2, P4, P1, P3: waits 0, 2, 5, 11 ⇒ <span class="ans">4.5</span></div></div></div>
+<div>
+<div class="ex"><div class="q">P1–P4 arrive at 0, 1, 2, 4 with BT 5, 3, 1, 2. Find average TAT and WT by non-pre-emptive FCFS and SJF.</div><div class="sol"><svg width="320" height="112" viewBox="0 0 320 112" font-family="Inter, DejaVu Sans" font-size="10">
+<text x="4" y="27" font-weight="700" fill="#1f2333">FCFS</text>
+<rect x="40" y="10" width="120" height="24" fill="#4f46e5" stroke="#fff"/>
+<text x="100.0" y="26" text-anchor="middle" fill="#fff" font-weight="700">P1</text>
+<rect x="160" y="10" width="72" height="24" fill="#e11d48" stroke="#fff"/>
+<text x="196.0" y="26" text-anchor="middle" fill="#fff" font-weight="700">P2</text>
+<rect x="232" y="10" width="24" height="24" fill="#059669" stroke="#fff"/>
+<text x="244.0" y="26" text-anchor="middle" fill="#fff" font-weight="700">P3</text>
+<rect x="256" y="10" width="48" height="24" fill="#d97706" stroke="#fff"/>
+<text x="280.0" y="26" text-anchor="middle" fill="#fff" font-weight="700">P4</text>
+<text x="40" y="46" text-anchor="middle" fill="#5b6075" font-size="9">0</text>
+<text x="160" y="46" text-anchor="middle" fill="#5b6075" font-size="9">5</text>
+<text x="232" y="46" text-anchor="middle" fill="#5b6075" font-size="9">8</text>
+<text x="256" y="46" text-anchor="middle" fill="#5b6075" font-size="9">9</text>
+<text x="304" y="46" text-anchor="middle" fill="#5b6075" font-size="9">11</text>
+<text x="4" y="79" font-weight="700" fill="#1f2333">SJF</text>
+<rect x="40" y="62" width="120" height="24" fill="#4f46e5" stroke="#fff"/>
+<text x="100.0" y="78" text-anchor="middle" fill="#fff" font-weight="700">P1</text>
+<rect x="160" y="62" width="24" height="24" fill="#059669" stroke="#fff"/>
+<text x="172.0" y="78" text-anchor="middle" fill="#fff" font-weight="700">P3</text>
+<rect x="184" y="62" width="48" height="24" fill="#d97706" stroke="#fff"/>
+<text x="208.0" y="78" text-anchor="middle" fill="#fff" font-weight="700">P4</text>
+<rect x="232" y="62" width="72" height="24" fill="#e11d48" stroke="#fff"/>
+<text x="268.0" y="78" text-anchor="middle" fill="#fff" font-weight="700">P2</text>
+<text x="40" y="98" text-anchor="middle" fill="#5b6075" font-size="9">0</text>
+<text x="160" y="98" text-anchor="middle" fill="#5b6075" font-size="9">5</text>
+<text x="184" y="98" text-anchor="middle" fill="#5b6075" font-size="9">6</text>
+<text x="232" y="98" text-anchor="middle" fill="#5b6075" font-size="9">8</text>
+<text x="304" y="98" text-anchor="middle" fill="#5b6075" font-size="9">11</text>
+</svg><br>FCFS: CT 5, 8, 9, 11; TAT 5, 7, 7, 7 ⇒ <span class="ans">6.5</span>; WT 0, 4, 6, 5 ⇒ <span class="ans">3.75</span>.<br>SJF: at 5 the shortest waiting job is P3, then P4, then P2. CT 5, 11, 6, 8; TAT 5, 10, 4, 4 ⇒ <span class="ans">5.75</span>; WT 0, 7, 3, 2 ⇒ <span class="ans">3</span>.</div></div>
+</div></div>
+
+<!-- ===================== CHECK + RECAP ===================== -->
+<div class="check"><h4>✅ Self-check</h4><ol style="columns:2;column-gap:22px">
+<li>100 mod 7 and −20 mod 6. <span class="a">→ 2; 4 (−20 = 6 × (−4) + 4)</span></li>
+<li>15 −<sub>12</sub> 20. <span class="a">→ −5 mod 12 = 7</span></li>
+<li>Remainder when 4<sup>10</sup> is divided by 5. <span class="a">→ 4 ≡ −1 ⇒ (−1)<sup>10</sup> = 1</span></li>
+<li>Is 61 ≡ 5 (mod 8)? <span class="a">→ Yes, 56 = 8 × 7</span></li>
+<li>How many equivalence classes mod 12? List [5] for 0 &lt; x &lt; 40. <span class="a">→ 12; {5, 17, 29}</span></li>
+<li>Mix ₹30/kg and ₹45/kg to get ₹40/kg: ratio? <span class="a">→ (45 − 40) : (40 − 30) = 1 : 2</span></li>
+<li>60 l of milk; 6 l replaced by water twice. Milk left? <span class="a">→ 60 × 0.9<sup>2</sup> = 48.6 l</span></li>
+<li>Downstream 14 km/h, upstream 8 km/h: stream speed? <span class="a">→ 3 km/h</span></li>
+<li>A pipe fills in 4 h, a leak empties in 12 h. Time to fill? <span class="a">→ 1/4 − 1/12 = 1/6 ⇒ 6 h</span></li>
+<li>100 m: A takes 10 s, B 12.5 s. A beats B by? <span class="a">→ B 8 m/s × 2.5 s = 20 m</span></li>
+<li>Solve 5 − 2x &gt; 11. <span class="a">→ x &lt; −3</span></li>
+<li>AM and GM of 4 and 36. <span class="a">→ 20 and 12 (20 ≥ 12)</span></li>
+</ol></div>
+
+<h3 class="sh">📌 Formula &amp; key-points recap</h3>
+<div class="two">
+<div class="card"><ul>
+<li>X = Y × Q + R, 0 ≤ R &lt; |Y|; X mod Y = R (never negative). X &lt; Y ⇒ X mod Y = X.</li>
+<li>(X + kY) mod Y = X mod Y; (A ± B) mod C = (A mod C ± B mod C) mod C; (A × B) mod C likewise; A<sup>k</sup> mod C = (A mod C)<sup>k</sup> mod C.</li>
+<li>a +<sub>m</sub> b = (a + b) mod m; a −<sub>m</sub> b = (a − b) mod m; a ⊙<sub>m</sub> b = (ab) mod m.</li>
+<li>a ≡ b (mod m) ⇔ m | (a − b) ⇔ a mod m = b mod m; a ≡ b ⇒ a<sup>k</sup> ≡ b<sup>k</sup>.</li>
+<li>Equivalence relation; m classes [0] … [m − 1]; [a] = {a + km}.</li>
+<li>Cheaper : dearer = (d − m) : (m − c); m = (cq<sub>1</sub> + dq<sub>2</sub>)/(q<sub>1</sub> + q<sub>2</sub>); water costs 0.</li></ul></div>
+<div class="card"><ul>
+<li>Replacement: x(1 − y/x)<sup>n</sup>.</li>
+<li>Boats: u = x + y, v = x − y; x = ½(u + v), y = ½(u − v).</li>
+<li>Pipes: rate 1/x (in), −1/y (out); time = 1/net rate.</li>
+<li>Races: same time ⇒ speeds A : B = L : (L − x); "x m or t s" ⇒ loser's speed x/t; chains multiply.</li>
+<li>Inequalities: × or ÷ by a negative flips the sign; triangle: sum of two sides &gt; third; AM ≥ GM.</li>
+<li>Book extras (not examined): φ, τ, σ, μ; partnership (capital × time); scheduling (TAT = CT − AT, WT = TAT − BT; FCFS, SJF).</li></ul></div>
+</div>
+</section>

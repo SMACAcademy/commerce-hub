@@ -1,0 +1,493 @@
+<section class="chap t1">
+ <div class="chead"><div><div class="cnum">Chapter 1 · Book answers</div><h2>Numbers, Quantification and Numerical Applications</h2>
+  <div class="sub">Every exercise of the book, in the book's order and numbering, answered step by step.</div></div><div class="cmeta">Unit I · 11 marks</div></div>
+ <div class="bqnav"><span>Jump to:</span><a href="#ex-1">Exercise 1</a><a href="#ex-2">2</a><a href="#ex-3">3</a><a href="#ex-4">4</a><a href="#ex-5">5</a><a href="#ex-6">6</a><a href="#ex-7">7</a><a href="#ex-8">8</a><a href="#ex-9">9</a></div>
+ <div class="tip"><h4>💡 How to use this page</h4>Find the section and tap the question number. Try the question in your book first, then read the working. Questions are shown in short form: the data and numbers are the book's, the wording is ours. In this unit the book calls its question sets <b>Exercise 1 to Exercise 9</b> (one after each topic); the answer key is at the end of the unit. Exercises 2 (simple arithmetic functions), 7 (partnership) and 8 (scheduling) are <span class="pill">Not in 2026-27 exam</span> but are answered in full.</div>
+ <div class="bqtool"></div>
+
+ <!-- ===================== EXERCISE 1 ===================== -->
+ <h3 class="sh" id="ex-1">✏️ Exercise 1 · Modular arithmetic and congruence modulo</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-1-q1">1</a><a href="#ex-1-q2">2</a><a href="#ex-1-q3">3</a><a href="#ex-1-q4">4</a><a href="#ex-1-q5">5</a><a href="#ex-1-q6">6</a><a href="#ex-1-q7">7</a><a href="#ex-1-q8">8</a><a href="#ex-1-q9">9</a><a href="#ex-1-q10">10</a></div>
+
+ <div class="ex bq" id="ex-1-q1"><div class="q"><span class="qn">1</span><span>Find the sum of 132 and 121 modulo 23, i.e. (132 + 121) mod 23.</span></div>
+  <div class="sol"><p><b>Addition property:</b> (A + B) mod C = (A mod C + B mod C) mod C.</p>
+   <p>132 = 23 × 5 + 17 ⇒ 132 mod 23 = 17; &nbsp; 121 = 23 × 5 + 6 ⇒ 121 mod 23 = 6</p>
+   <p>(17 + 6) mod 23 = 23 mod 23 = 0</p>
+   <p>Check directly: 132 + 121 = 253 = 23 × 11 + 0 ⇒ remainder 0.</p>
+   <div class="fa">Answer: (132 + 121) mod 23 = <b>0</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q2"><div class="q"><span class="qn">2</span><span>Find 7<sup>6</sup> (mod 3).</span></div>
+  <div class="sol"><p>7 = 3 × 2 + 1 ⇒ <b>7 ≡ 1 (mod 3)</b>.</p>
+   <p>By <b>Property 5</b> (if a ≡ b (mod m) then a<sup>k</sup> ≡ b<sup>k</sup> (mod m)): 7<sup>6</sup> ≡ 1<sup>6</sup> = 1 (mod 3).</p>
+   <p>Check: 7<sup>6</sup> = 117649 = 3 × 39216 + 1.</p>
+   <div class="fa">Answer: 7<sup>6</sup> mod 3 = <b>1</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q3"><div class="q"><span class="qn">3</span><span>Find x if x ≡ 23 (mod 7) and 21 ≤ x &lt; 31.</span></div>
+  <div class="sol"><p>x ≡ 23 (mod 7) means x leaves the <b>same remainder as 23</b> when divided by 7. 23 = 7 × 3 + 2, so x mod 7 = 2.</p>
+   <p>Numbers with remainder 2 on division by 7: …, 16, <b>23</b>, <b>30</b>, 37, … (add 7 each time).</p>
+   <p>Only 23 and 30 lie in 21 ≤ x &lt; 31. Check: 23 − 23 = 0 and 30 − 23 = 7 are both divisible by 7.</p>
+   <div class="bk">📕 Book note: the key prints only 30. But x = 23 also satisfies x ≡ 23 (mod 7) (every number is congruent to itself) and lies in the range. Both values are correct; write both.</div>
+   <div class="fa">Answer: x = <b>23 or 30</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q4"><div class="q"><span class="qn">4</span><span>Find the remainder when 226 × 369 × 122 × 461 × 1025 is divided by 8.</span></div>
+  <div class="sol"><p><b>Multiplication property:</b> (A × B) mod C = (A mod C × B mod C) mod C — reduce each factor first.</p>
+   <p>226 mod 8 = 2 (226 = 8 × 28 + 2); 369 mod 8 = 1 (8 × 46 = 368); 122 mod 8 = 2 (8 × 15 = 120); 461 mod 8 = 5 (8 × 57 = 456); 1025 mod 8 = 1 (8 × 128 = 1024).</p>
+   <p>(2 × 1 × 2 × 5 × 1) mod 8 = 20 mod 8 = 4 (20 = 8 × 2 + 4)</p>
+   <div class="fa">Answer: Remainder = <b>4</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q5"><div class="q"><span class="qn">5</span><span>Evaluate (16 × 29) (mod 7).</span></div>
+  <div class="sol"><p>16 mod 7 = 2; 29 mod 7 = 1.</p>
+   <p>(16 × 29) mod 7 = (2 × 1) mod 7 = 2</p>
+   <p>Check: 16 × 29 = 464 = 7 × 66 + 2.</p>
+   <div class="fa">Answer: <b>2</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q6"><div class="q"><span class="qn">6</span><span>If x (mod 9) = 2, find all possible values of x, where 0 &lt; x &lt; 47.</span></div>
+  <div class="sol"><p>x leaves remainder 2 on division by 9 ⇒ x = 9k + 2 for k = 0, 1, 2, …</p>
+   <p>k = 0, 1, 2, 3, 4 give x = 2, 11, 20, 29, 38. The next one, 47, is not less than 47.</p>
+   <div class="bk">📕 Book note: the key prints 11, 20, 29, 38 and leaves out <b>2</b>. But 0 &lt; 2 &lt; 47 and 2 mod 9 = 2 (Example: 7 mod 13 = 7 — when x &lt; m the remainder is x itself). So 2 is also an answer.</div>
+   <div class="fa">Answer: x = <b>2, 11, 20, 29, 38</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q7"><div class="q"><span class="qn">7</span><span>Find the positive integers less than 50 forming the equivalence class of 4 for modulo 6.</span></div>
+  <div class="sol"><p>[4] = {a ∈ Z | a ≡ 4 (mod 6)} = numbers of the form 6k + 4. Start at 4 and keep adding 6 while the number stays below 50.</p>
+   <p>4, 10, 16, 22, 28, 34, 40, 46 (next is 52 &gt; 50). Each leaves remainder 4 on division by 6.</p>
+   <div class="fa">Answer: [4] = <b>{4, 10, 16, 22, 28, 34, 40, 46}</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q8"><div class="q"><span class="qn">8</span><span>What time will it be after 200 hours if the present time is 5:00 am?</span></div>
+  <div class="sol"><p>A day has 24 hours, so the clock repeats every 24 hours: work <b>mod 24</b>.</p>
+   <p>200 = 24 × 8 + 8 ⇒ 200 mod 24 = 8. So 200 hours = 8 full days + 8 hours.</p>
+   <p>8 full days bring the clock back to 5:00 am; 8 more hours: 5:00 am + 8 h = 1:00 pm.</p>
+   <div class="fa">Answer: <b>1:00 pm</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q9"><div class="q"><span class="qn">9</span><span>81 boxes hold 21 articles each. The articles are repacked 5 to a box. How many articles are left without a box?</span></div>
+  <div class="sol"><p>Total articles = 81 × 21 = 1701. Articles left over = 1701 mod 5.</p>
+   <p>Using the multiplication property: 81 mod 5 = 1, 21 mod 5 = 1 ⇒ (1 × 1) mod 5 = 1.</p>
+   <p>Check: 1701 = 5 × 340 + 1 (340 full boxes, 1 article left).</p>
+   <div class="fa">Answer: <b>1 article</b> is left out</div></div></div>
+
+ <div class="ex bq" id="ex-1-q10"><div class="q"><span class="qn">10</span><span>Find 3<sup>128</sup> mod 7.</span></div>
+  <div class="sol"><p>Find a power of 3 that is ≡ 1 (mod 7): 3<sup>3</sup> = 27 ≡ 6 ≡ −1 (mod 7), so 3<sup>6</sup> ≡ (−1)<sup>2</sup> = 1 (mod 7).</p>
+   <p>128 = 6 × 21 + 2 ⇒ 3<sup>128</sup> = (3<sup>6</sup>)<sup>21</sup> × 3<sup>2</sup> ≡ 1<sup>21</sup> × 9 (mod 7)</p>
+   <p>9 mod 7 = 2.</p>
+   <div class="memo"><h4>🧠 Method for big powers</h4>Look for a small power that gives remainder 1 (or −1); split the exponent into multiples of it plus a remainder; only the leftover power matters.</div>
+   <div class="fa">Answer: 3<sup>128</sup> mod 7 = <b>2</b></div></div></div>
+
+ <!-- ===================== EXERCISE 2 ===================== -->
+ <h3 class="sh" id="ex-2">✏️ Exercise 2 · Simple arithmetic functions <span class="pill">Not in 2026-27 exam</span></h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-2-q1">1</a><a href="#ex-2-q2">2</a><a href="#ex-2-q3">3</a><a href="#ex-2-q4">4</a><a href="#ex-2-q5">5</a><a href="#ex-2-q6">6</a><a href="#ex-2-q7">7</a></div>
+ <div class="memo"><h4>🧠 The four functions (for n = p<sup>a</sup> q<sup>b</sup> r<sup>c</sup> …)</h4>φ(n) = n(1 − <span class="f"><span class="fr"><span>1</span><span>p</span></span></span>)(1 − <span class="f"><span class="fr"><span>1</span><span>q</span></span></span>)… = count of 1…n coprime to n · τ(n) = (a + 1)(b + 1)(c + 1)… = number of divisors · σ(n) = sum of all divisors · μ(n) = 0 if a prime factor repeats, (−1)<sup>k</sup> if n is a product of k distinct primes, μ(1) = 1.</div>
+
+ <div class="ex bq" id="ex-2-q1"><div class="q"><span class="qn">1</span><span>Find φ(35).</span></div>
+  <div class="sol"><p>35 = 5 × 7 (distinct primes).</p>
+   <p>φ(35) = 35 (1 − <span class="f"><span class="fr"><span>1</span><span>5</span></span></span>)(1 − <span class="f"><span class="fr"><span>1</span><span>7</span></span></span>) = 35 × <span class="f"><span class="fr"><span>4</span><span>5</span></span></span> × <span class="f"><span class="fr"><span>6</span><span>7</span></span></span> = 24</p>
+   <p>(Or by the multiplicative property: φ(35) = φ(5) × φ(7) = 4 × 6 = 24.)</p>
+   <div class="fa">Answer: φ(35) = <b>24</b></div></div></div>
+
+ <div class="ex bq" id="ex-2-q2"><div class="q"><span class="qn">2</span><span>Find μ(75) + μ(85).</span></div>
+  <div class="sol"><p>75 = 3 × 5<sup>2</sup>: the prime 5 is <b>repeated</b> ⇒ μ(75) = 0.</p>
+   <p>85 = 5 × 17: a product of k = 2 distinct primes ⇒ μ(85) = (−1)<sup>2</sup> = 1.</p>
+   <p>μ(75) + μ(85) = 0 + 1 = 1</p>
+   <div class="fa">Answer: <b>1</b></div></div></div>
+
+ <div class="ex bq" id="ex-2-q3"><div class="q"><span class="qn">3</span><span>Calculate φ(90) + τ(42) + σ(72) + μ(70).</span></div>
+  <div class="sol"><p><b>φ(90):</b> 90 = 2 × 3<sup>2</sup> × 5 ⇒ φ(90) = 90 × <span class="f"><span class="fr"><span>1</span><span>2</span></span></span> × <span class="f"><span class="fr"><span>2</span><span>3</span></span></span> × <span class="f"><span class="fr"><span>4</span><span>5</span></span></span> = 24</p>
+   <p><b>τ(42):</b> 42 = 2 × 3 × 7 ⇒ τ(42) = (1 + 1)(1 + 1)(1 + 1) = 8 (divisors 1, 2, 3, 6, 7, 14, 21, 42)</p>
+   <p><b>σ(72):</b> 72 = 2<sup>3</sup> × 3<sup>2</sup>; σ is multiplicative ⇒ σ(72) = σ(8) × σ(9) = (1 + 2 + 4 + 8)(1 + 3 + 9) = 15 × 13 = 195</p>
+   <p><b>μ(70):</b> 70 = 2 × 5 × 7 (3 distinct primes) ⇒ μ(70) = (−1)<sup>3</sup> = −1</p>
+   <p>Sum = 24 + 8 + 195 + (−1) = 226</p>
+   <div class="fa">Answer: <b>226</b></div></div></div>
+
+ <div class="ex bq" id="ex-2-q4"><div class="q"><span class="qn">4</span><span>Verify that φ(p) + τ(p) = σ(p) holds for p = 24.</span></div>
+  <div class="sol"><p>24 = 2<sup>3</sup> × 3. Divisors: 1, 2, 3, 4, 6, 8, 12, 24.</p>
+   <p>φ(24) = 24 × <span class="f"><span class="fr"><span>1</span><span>2</span></span></span> × <span class="f"><span class="fr"><span>2</span><span>3</span></span></span> = 8 (the numbers 1, 5, 7, 11, 13, 17, 19, 23)</p>
+   <p>τ(24) = (3 + 1)(1 + 1) = 8; &nbsp; σ(24) = 1 + 2 + 3 + 4 + 6 + 8 + 12 + 24 = 60</p>
+   <p>φ(24) + τ(24) = 8 + 8 = 16 ≠ 60 = σ(24).</p>
+   <p>The relation is true only when p is a <b>prime</b>: then φ(p) = p − 1, τ(p) = 2, σ(p) = p + 1 and (p − 1) + 2 = p + 1 (see Q5). 24 is not prime, so it fails.</p>
+   <div class="bk">📕 Book note: the book asks us to "verify" the relation for p = 24, and its key gives no answer. As shown, the relation does <b>not</b> hold for 24 (16 ≠ 60); it holds for primes only. Write "does not hold" with this working.</div>
+   <div class="fa">Answer: φ(24) + τ(24) = <b>16</b>, σ(24) = <b>60</b> ⇒ the relation <b>does not hold</b> for 24 (it holds only for primes)</div></div></div>
+
+ <div class="ex bq" id="ex-2-q5"><div class="q"><span class="qn">5</span><span>For a prime p, φ(p) + τ(p) = σ(p). Complete the table for p = 2, 3, 5, 7, 11.</span></div>
+  <div class="sol"><p>For a prime p: φ(p) = p − 1 (all of 1 … p − 1 are coprime to p), τ(p) = 2 (divisors 1 and p), σ(p) = 1 + p.</p>
+   <table><tr><th>p</th><th>φ(p)</th><th>τ(p)</th><th>σ(p)</th><th>φ(p) + τ(p) = σ(p)?</th></tr>
+   <tr><td>2</td><td>1</td><td>2</td><td>3</td><td>1 + 2 = 3 ✓</td></tr>
+   <tr><td>3</td><td>2</td><td>2</td><td>4</td><td>2 + 2 = 4 ✓</td></tr>
+   <tr><td>5</td><td>4</td><td>2</td><td>6</td><td>4 + 2 = 6 ✓</td></tr>
+   <tr><td>7</td><td>6</td><td>2</td><td>8</td><td>6 + 2 = 8 ✓</td></tr>
+   <tr><td>11</td><td>10</td><td>2</td><td>12</td><td>10 + 2 = 12 ✓</td></tr></table>
+   <div class="fa">Answer: the table above; the relation <b>holds for every prime</b> since (p − 1) + 2 = p + 1</div></div></div>
+
+ <div class="ex bq" id="ex-2-q6"><div class="q"><span class="qn">6</span><span>n = 2p, where p is an odd prime less than 14. (i) Find φ(n), τ(n), σ(n) in a table. (ii) Verify n + φ(n) + τ(n) = σ(n).</span></div>
+  <div class="sol"><p>Odd primes below 14: p = 3, 5, 7, 11, 13 ⇒ n = 6, 10, 14, 22, 26.</p>
+   <p>Since 2 and p are coprime: φ(2p) = φ(2)φ(p) = 1 × (p − 1) = p − 1; τ(2p) = 2 × 2 = 4; σ(2p) = σ(2)σ(p) = 3(p + 1).</p>
+   <table><tr><th>p</th><th>n = 2p</th><th>φ(n)</th><th>τ(n)</th><th>σ(n)</th><th>n + φ(n) + τ(n)</th><th>= σ(n)?</th></tr>
+   <tr><td>3</td><td>6</td><td>2</td><td>4</td><td>12</td><td>6 + 2 + 4 = 12</td><td>Yes</td></tr>
+   <tr><td>5</td><td>10</td><td>4</td><td>4</td><td>18</td><td>10 + 4 + 4 = 18</td><td>Yes</td></tr>
+   <tr><td>7</td><td>14</td><td>6</td><td>4</td><td>24</td><td>14 + 6 + 4 = 24</td><td>Yes</td></tr>
+   <tr><td>11</td><td>22</td><td>10</td><td>4</td><td>36</td><td>22 + 10 + 4 = 36</td><td>Yes</td></tr>
+   <tr><td>13</td><td>26</td><td>12</td><td>4</td><td>42</td><td>26 + 12 + 4 = 42</td><td>Yes</td></tr></table>
+   <p>(ii) In general: n + φ(n) + τ(n) = 2p + (p − 1) + 4 = 3p + 3 = 3(p + 1) = σ(n). ✓</p>
+   <div class="fa">Answer: (i) the table above; (ii) the relation <b>holds for all five values</b> (3p + 3 = 3(p + 1))</div></div></div>
+
+ <div class="ex bq" id="ex-2-q7"><div class="q"><span class="qn">7</span><span>Show that τ(n) and σ(n) are multiplicative for n = 24.</span></div>
+  <div class="sol"><p>Multiplicative means f(xy) = f(x) × f(y) when gcd(x, y) = 1. Split 24 into <b>coprime</b> factors: 24 = 8 × 3, gcd(8, 3) = 1.</p>
+   <p><b>τ:</b> τ(8) = 4 (1, 2, 4, 8), τ(3) = 2 ⇒ τ(8) × τ(3) = 8; and τ(24) = 8 (1, 2, 3, 4, 6, 8, 12, 24). Equal ✓</p>
+   <p><b>σ:</b> σ(8) = 1 + 2 + 4 + 8 = 15, σ(3) = 1 + 3 = 4 ⇒ σ(8) × σ(3) = 60; and σ(24) = 60. Equal ✓</p>
+   <div class="trap"><h4>🪤 Trap</h4>Do not split 24 as 4 × 6: gcd(4, 6) = 2, and τ(4) × τ(6) = 3 × 4 = 12 ≠ 8. The rule needs coprime factors.</div>
+   <div class="fa">Answer: τ(24) = τ(8)τ(3) = <b>8</b> and σ(24) = σ(8)σ(3) = <b>60</b>, so both are multiplicative for 24 = 8 × 3</div></div></div>
+
+ <!-- ===================== EXERCISE 3 ===================== -->
+ <h3 class="sh" id="ex-3">✏️ Exercise 3 · Alligation and mixture</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-3-q1">1</a><a href="#ex-3-q2">2</a><a href="#ex-3-q3">3</a><a href="#ex-3-q4">4</a><a href="#ex-3-q5">5</a><a href="#ex-3-q6">6</a><a href="#ex-3-q7">7</a><a href="#ex-3-q8">8</a></div>
+ <div class="memo"><h4>🧠 Two rules used below</h4><b>Alligation:</b> cheaper : dearer = (d − m) : (m − c), where c, d = prices of the cheaper and dearer item and m = mean price. <b>Repeated replacement:</b> pure liquid left = x(1 − <span class="f"><span class="fr"><span>y</span><span>x</span></span></span>)<sup>n</sup>, where x = total, y = quantity taken out each time, n = number of operations.</div>
+
+ <div class="ex bq" id="ex-3-q1"><div class="q"><span class="qn">1</span><span>In what ratio must rice at ₹69/kg be mixed with rice at ₹100/kg so that the mixture is worth ₹80/kg?</span></div>
+  <div class="sol"><p>c = 69 (cheaper), d = 100 (dearer), m = 80.</p>
+   <p>cheaper : dearer = (d − m) : (m − c) = (100 − 80) : (80 − 69) = 20 : 11</p>
+   <p>Check: <span class="f"><span class="fr"><span>20 × 69 + 11 × 100</span><span>31</span></span></span> = <span class="f"><span class="fr"><span>2480</span><span>31</span></span></span> = ₹80 ✓</p>
+   <div class="fa">Answer: <b>20 : 11</b> (₹69 rice : ₹100 rice)</div></div></div>
+
+ <div class="ex bq" id="ex-3-q2"><div class="q"><span class="qn">2</span><span>Average salary of all staff = ₹5,750; of a supervisor = ₹20,000; of a labourer = ₹5,000. There are 4 supervisors. Find the number of labourers.</span></div>
+  <div class="sol"><p>Treat salaries as "prices": c = 5,000 (labourers), d = 20,000 (supervisors), m = 5,750.</p>
+   <p>labourers : supervisors = (20000 − 5750) : (5750 − 5000) = 14250 : 750 = 19 : 1</p>
+   <p>4 supervisors ⇒ labourers = 19 × 4 = 76.</p>
+   <p>Check: <span class="f"><span class="fr"><span>4 × 20000 + 76 × 5000</span><span>80</span></span></span> = <span class="f"><span class="fr"><span>460000</span><span>80</span></span></span> = ₹5,750 ✓</p>
+   <div class="fa">Answer: <b>76 labourers</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-q3"><div class="q"><span class="qn">3</span><span>A container has 70 l of orange squash. 7 l is taken out and replaced by water; the process is done thrice. How much squash is left?</span></div>
+  <div class="sol"><p>x = 70, y = 7, n = 3 (we read "repeated thrice" as three operations in all, as the book's key does).</p>
+   <p>Squash left = x(1 − <span class="f"><span class="fr"><span>y</span><span>x</span></span></span>)<sup>n</sup> = 70 (1 − <span class="f"><span class="fr"><span>7</span><span>70</span></span></span>)<sup>3</sup> = 70 × (<span class="f"><span class="fr"><span>9</span><span>10</span></span></span>)<sup>3</sup> = 70 × <span class="f"><span class="fr"><span>729</span><span>1000</span></span></span> = 51.03</p>
+   <div class="fa">Answer: <b>51.03 litres</b> of squash</div></div></div>
+
+ <div class="ex bq" id="ex-3-q4"><div class="q"><span class="qn">4</span><span>Pulses costing ₹55/kg and ₹90/kg are mixed in the ratio 2 : 3. Find the price of the mixture per kg.</span></div>
+  <div class="sol"><p>Mean price = <span class="f"><span class="fr"><span>total cost</span><span>total quantity</span></span></span> = <span class="f"><span class="fr"><span>2 × 55 + 3 × 90</span><span>2 + 3</span></span></span> = <span class="f"><span class="fr"><span>110 + 270</span><span>5</span></span></span> = <span class="f"><span class="fr"><span>380</span><span>5</span></span></span> = 76</p>
+   <p>Check by alligation: (90 − 76) : (76 − 55) = 14 : 21 = 2 : 3 ✓</p>
+   <div class="fa">Answer: <b>₹76 per kg</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-q5"><div class="q"><span class="qn">5</span><span>A shopkeeper has 1 quintal of wheat. She sells part at 18% gain and the rest at 28% gain; overall gain is 24%. Find the quantity sold at each rate.</span></div>
+  <div class="sol"><p>Use gains as "prices": c = 18%, d = 28%, m = 24%.</p>
+   <p>(at 18%) : (at 28%) = (28 − 24) : (24 − 18) = 4 : 6 = 2 : 3</p>
+   <p>1 quintal = <b>100 kg</b> ⇒ at 18%: <span class="f"><span class="fr"><span>2</span><span>5</span></span></span> × 100 = 40 kg; at 28%: <span class="f"><span class="fr"><span>3</span><span>5</span></span></span> × 100 = 60 kg.</p>
+   <p>Check: 40 × 18% + 60 × 28% = 7.2 + 16.8 = 24 = 24% of 100 ✓</p>
+   <div class="bk">📕 Book note: the key prints 400 kg and 600 kg. That splits 1000 kg, but 1 quintal = 100 kg. The ratio 2 : 3 is right; the quantities are 40 kg and 60 kg.</div>
+   <div class="fa">Answer: <b>40 kg</b> at 18% gain and <b>60 kg</b> at 28% gain</div></div></div>
+
+ <div class="ex bq" id="ex-3-q6"><div class="q"><span class="qn">6</span><span>600 g of jaggery syrup has 40% jaggery. How much jaggery must be added to make it 50%?</span></div>
+  <div class="sol"><p>Jaggery now = 40% of 600 = 240 g. Add x g of jaggery:</p>
+   <p><span class="f"><span class="fr"><span>240 + x</span><span>600 + x</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>2</span></span></span> ⇒ 480 + 2x = 600 + x ⇒ x = 120</p>
+   <p>By alligation (pure jaggery = 100%, syrup = 40%, mean 50%): syrup : jaggery = (100 − 50) : (50 − 40) = 5 : 1 ⇒ jaggery = 600 ÷ 5 = 120 g ✓</p>
+   <div class="fa">Answer: <b>120 g</b> of jaggery</div></div></div>
+
+ <div class="ex bq" id="ex-3-q7"><div class="q"><span class="qn">7</span><span>In what ratio must water be added to honey costing ₹240/l so that the syrup is worth ₹200/l?</span></div>
+  <div class="sol"><p>Water costs nothing: c = 0, d = 240, m = 200.</p>
+   <p>water : honey = (240 − 200) : (200 − 0) = 40 : 200 = 1 : 5</p>
+   <p>Check: 5 l honey cost ₹1,200; with 1 l water, 6 l cost ₹1,200 ⇒ ₹200 per l ✓</p>
+   <div class="fa">Answer: water : honey = <b>1 : 5</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-q8"><div class="q"><span class="qn">8</span><span>A container has 50 l of juice. 5 l is taken out and replaced by water; this is repeated 4 more times. How much juice is left after the last replacement?</span></div>
+  <div class="sol"><p>Once + 4 more times ⇒ n = 5; x = 50, y = 5.</p>
+   <p>Juice left = 50 (1 − <span class="f"><span class="fr"><span>5</span><span>50</span></span></span>)<sup>5</sup> = 50 × (0.9)<sup>5</sup> = 50 × 0.59049 = 29.5245</p>
+   <div class="fa">Answer: ≈ <b>29.52 litres</b> of juice (book: 29.5 l)</div></div></div>
+
+ <!-- ===================== EXERCISE 4 ===================== -->
+ <h3 class="sh" id="ex-4">✏️ Exercise 4 · Boats and streams</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-4-q1">1</a><a href="#ex-4-q2">2</a><a href="#ex-4-q3">3</a><a href="#ex-4-q4">4</a><a href="#ex-4-q5">5</a><a href="#ex-4-q6">6</a><a href="#ex-4-q7">7</a></div>
+ <div class="memo"><h4>🧠 Key facts</h4>Boat x km/h in still water, stream y km/h: downstream = x + y, upstream = x − y. If downstream = a and upstream = b: boat = ½(a + b), stream = ½(a − b). Time = distance ÷ speed.</div>
+
+ <div class="ex bq" id="ex-4-q1"><div class="q"><span class="qn">1</span><span>A boat goes downstream at 16 km/h and upstream at 10 km/h. Find the speed of the boat (in still water).</span></div>
+  <div class="sol"><p>Speed of boat = ½(a + b) = ½(16 + 10) = 13 km/h. (Stream = ½(16 − 10) = 3 km/h.)</p>
+   <div class="fa">Answer: <b>13 km/h</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q2"><div class="q"><span class="qn">2</span><span>Boat speed in still water = 14 km/h; downstream speed = 24 km/h. Find its speed against the stream.</span></div>
+  <div class="sol"><p>Downstream: x + y = 24 with x = 14 ⇒ stream y = 10 km/h.</p>
+   <p>Upstream = x − y = 14 − 10 = 4 km/h.</p>
+   <div class="fa">Answer: <b>4 km/h</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q3"><div class="q"><span class="qn">3</span><span>A boat goes 8 km upstream and returns in 4 h 16 min in all. The current is 1 km/h. Find the speed of the boat in still water.</span></div>
+  <div class="sol"><p>Let the boat's speed be x km/h. Upstream x − 1, downstream x + 1. Total time 4 h 16 min = 4<span class="f"><span class="fr"><span>16</span><span>60</span></span></span> = <span class="f"><span class="fr"><span>64</span><span>15</span></span></span> h.</p>
+   <p><span class="f"><span class="fr"><span>8</span><span>x − 1</span></span></span> + <span class="f"><span class="fr"><span>8</span><span>x + 1</span></span></span> = <span class="f"><span class="fr"><span>64</span><span>15</span></span></span> ⇒ <span class="f"><span class="fr"><span>16x</span><span>x<sup>2</sup> − 1</span></span></span> = <span class="f"><span class="fr"><span>64</span><span>15</span></span></span> ⇒ 240x = 64x<sup>2</sup> − 64</p>
+   <p>⇒ 4x<sup>2</sup> − 15x − 4 = 0 ⇒ (x − 4)(4x + 1) = 0 ⇒ x = 4 or x = −¼ (a speed cannot be negative).</p>
+   <p>Check: 8/3 + 8/5 = <span class="f"><span class="fr"><span>40 + 24</span><span>15</span></span></span> = <span class="f"><span class="fr"><span>64</span><span>15</span></span></span> h ✓</p>
+   <div class="fa">Answer: <b>4 km/h</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q4"><div class="q"><span class="qn">4</span><span>A man rows at 7 km/h in still water; the stream flows at 5 km/h. He takes 7 hours to row to a place and back. How far is the place?</span></div>
+  <div class="sol"><p>Downstream = 7 + 5 = 12 km/h; upstream = 7 − 5 = 2 km/h. Let the distance be d km.</p>
+   <p><span class="f"><span class="fr"><span>d</span><span>12</span></span></span> + <span class="f"><span class="fr"><span>d</span><span>2</span></span></span> = 7 ⇒ <span class="f"><span class="fr"><span>d + 6d</span><span>12</span></span></span> = 7 ⇒ 7d = 84 ⇒ d = 12</p>
+   <p>Check: 12/12 + 12/2 = 1 + 6 = 7 h ✓</p>
+   <div class="fa">Answer: <b>12 km</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q5"><div class="q"><span class="qn">5</span><span>A boat covers 32 km upstream and 36 km downstream in 7 h, and 40 km upstream and 48 km downstream in 9 h. Find the speed of the boat and of the stream.</span></div>
+  <div class="sol"><p>Let upstream speed = u, downstream speed = v. Put p = <span class="f"><span class="fr"><span>1</span><span>u</span></span></span>, q = <span class="f"><span class="fr"><span>1</span><span>v</span></span></span>:</p>
+   <p>32p + 36q = 7 … (1) &nbsp; 40p + 48q = 9 … (2)</p>
+   <p>(1) × 4: 128p + 144q = 28; (2) × 3: 120p + 144q = 27. Subtract: 8p = 1 ⇒ p = <span class="f"><span class="fr"><span>1</span><span>8</span></span></span> ⇒ u = 8 km/h.</p>
+   <p>In (1): 4 + 36q = 7 ⇒ q = <span class="f"><span class="fr"><span>1</span><span>12</span></span></span> ⇒ v = 12 km/h.</p>
+   <p>Boat = ½(12 + 8) = 10 km/h; stream = ½(12 − 8) = 2 km/h.</p>
+   <div class="fa">Answer: boat <b>10 km/h</b>, stream <b>2 km/h</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q6"><div class="q"><span class="qn">6</span><span>A man rows at 7½ km/h in still water; the river flows at 1.5 km/h. He takes 50 minutes to row to a place and back. How far is the place?</span></div>
+  <div class="sol"><p>Downstream = 7.5 + 1.5 = 9 km/h; upstream = 7.5 − 1.5 = 6 km/h; time = 50 min = <span class="f"><span class="fr"><span>5</span><span>6</span></span></span> h.</p>
+   <p><span class="f"><span class="fr"><span>d</span><span>9</span></span></span> + <span class="f"><span class="fr"><span>d</span><span>6</span></span></span> = <span class="f"><span class="fr"><span>5</span><span>6</span></span></span> ⇒ <span class="f"><span class="fr"><span>2d + 3d</span><span>18</span></span></span> = <span class="f"><span class="fr"><span>5</span><span>6</span></span></span> ⇒ 5d = 15 ⇒ d = 3</p>
+   <p>Check: 3/9 + 3/6 = 20 min + 30 min = 50 min ✓</p>
+   <div class="fa">Answer: <b>3 km</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q7"><div class="q"><span class="qn">7</span><span>Speed of a motor boat : speed of the current = 36 : 5. Going with the current takes 5 h 10 min. How long will the return take?</span></div>
+  <div class="sol"><p>Let boat = 36k, current = 5k. Downstream = 41k, upstream = 31k.</p>
+   <p>Distance = 41k × 5<span class="f"><span class="fr"><span>1</span><span>6</span></span></span> = 41k × <span class="f"><span class="fr"><span>31</span><span>6</span></span></span>.</p>
+   <p>Return time = <span class="f"><span class="fr"><span>distance</span><span>upstream speed</span></span></span> = <span class="f"><span class="fr"><span>41k × 31/6</span><span>31k</span></span></span> = <span class="f"><span class="fr"><span>41</span><span>6</span></span></span> h = 6<span class="f"><span class="fr"><span>5</span><span>6</span></span></span> h = 6 h 50 min</p>
+   <div class="memo"><h4>🧠 Shortcut</h4>Same distance ⇒ time is inversely proportional to speed: 5<span class="f"><span class="fr"><span>1</span><span>6</span></span></span> × <span class="f"><span class="fr"><span>41</span><span>31</span></span></span> = <span class="f"><span class="fr"><span>31</span><span>6</span></span></span> × <span class="f"><span class="fr"><span>41</span><span>31</span></span></span> = <span class="f"><span class="fr"><span>41</span><span>6</span></span></span> h.</div>
+   <div class="fa">Answer: <b><span class="f"><span class="fr"><span>41</span><span>6</span></span></span> h = 6 h 50 min</b></div></div></div>
+
+ <!-- ===================== EXERCISE 5 ===================== -->
+ <h3 class="sh" id="ex-5">✏️ Exercise 5 · Pipes and cisterns</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-5-q1">1</a><a href="#ex-5-q2">2</a><a href="#ex-5-q3">3</a><a href="#ex-5-q4">4</a><a href="#ex-5-q5">5</a><a href="#ex-5-q6">6</a><a href="#ex-5-q7">7</a></div>
+ <div class="memo"><h4>🧠 Key idea</h4>A pipe that fills in x hours fills <span class="f"><span class="fr"><span>1</span><span>x</span></span></span> of the tank per hour; an outlet that empties in y hours removes <span class="f"><span class="fr"><span>1</span><span>y</span></span></span> per hour. Add the inlets, subtract the outlets; time = 1 ÷ (net part per hour).</div>
+
+ <div class="ex bq" id="ex-5-q1"><div class="q"><span class="qn">1</span><span>Pipe A fills a tank in 30 h, pipe B in 45 h. Both are opened on an empty tank. Time to fill?</span></div>
+  <div class="sol"><p>Part filled per hour = <span class="f"><span class="fr"><span>1</span><span>30</span></span></span> + <span class="f"><span class="fr"><span>1</span><span>45</span></span></span> = <span class="f"><span class="fr"><span>3 + 2</span><span>90</span></span></span> = <span class="f"><span class="fr"><span>5</span><span>90</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>18</span></span></span></p>
+   <div class="fa">Answer: <b>18 hours</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q2"><div class="q"><span class="qn">2</span><span>A pipe fills a cistern in 6 h; because of a leak it takes 9 h. How long would the leak take to empty the full cistern?</span></div>
+  <div class="sol"><p>Leak per hour = (pipe alone) − (pipe with leak) = <span class="f"><span class="fr"><span>1</span><span>6</span></span></span> − <span class="f"><span class="fr"><span>1</span><span>9</span></span></span> = <span class="f"><span class="fr"><span>3 − 2</span><span>18</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>18</span></span></span></p>
+   <div class="fa">Answer: <b>18 hours</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q3"><div class="q"><span class="qn">3</span><span>Pipes A and B fill a cistern in 4 h and 6 h; pipe C empties it in 8 h. All three are opened together. Time to fill?</span></div>
+  <div class="sol"><p>Net part per hour = <span class="f"><span class="fr"><span>1</span><span>4</span></span></span> + <span class="f"><span class="fr"><span>1</span><span>6</span></span></span> − <span class="f"><span class="fr"><span>1</span><span>8</span></span></span> = <span class="f"><span class="fr"><span>6 + 4 − 3</span><span>24</span></span></span> = <span class="f"><span class="fr"><span>7</span><span>24</span></span></span></p>
+   <p>Time = <span class="f"><span class="fr"><span>24</span><span>7</span></span></span> h = 3<span class="f"><span class="fr"><span>3</span><span>7</span></span></span> h; <span class="f"><span class="fr"><span>3</span><span>7</span></span></span> h = <span class="f"><span class="fr"><span>180</span><span>7</span></span></span> min = 25<span class="f"><span class="fr"><span>5</span><span>7</span></span></span> min (≈ 25 min 43 s).</p>
+   <div class="bk">📕 Book note: the key prints "3 hrs 25 minutes", which drops the fraction. The exact time is <span class="f"><span class="fr"><span>24</span><span>7</span></span></span> h = 3 h 25<span class="f"><span class="fr"><span>5</span><span>7</span></span></span> min (about 3 h 25.7 min). Write <span class="f"><span class="fr"><span>24</span><span>7</span></span></span> h in the exam.</div>
+   <div class="fa">Answer: <b><span class="f"><span class="fr"><span>24</span><span>7</span></span></span> h = 3 h 25<span class="f"><span class="fr"><span>5</span><span>7</span></span></span> min</b> (≈ 3 h 26 min)</div></div></div>
+
+ <div class="ex bq" id="ex-5-q4"><div class="q"><span class="qn">4</span><span>A cistern fills in 8 h, but a leak at the bottom makes it take 2 h more. How long will the leak take to empty the full cistern?</span></div>
+  <div class="sol"><p>With the leak it takes 8 + 2 = 10 h.</p>
+   <p>Leak per hour = <span class="f"><span class="fr"><span>1</span><span>8</span></span></span> − <span class="f"><span class="fr"><span>1</span><span>10</span></span></span> = <span class="f"><span class="fr"><span>5 − 4</span><span>40</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>40</span></span></span></p>
+   <div class="fa">Answer: <b>40 hours</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q5"><div class="q"><span class="qn">5</span><span>An inlet fills a cistern in 20 h; an outlet empties it in 25 h. Both are opened; after 10 h the outlet is closed. Total time to fill?</span></div>
+  <div class="sol"><p>Both open: net per hour = <span class="f"><span class="fr"><span>1</span><span>20</span></span></span> − <span class="f"><span class="fr"><span>1</span><span>25</span></span></span> = <span class="f"><span class="fr"><span>5 − 4</span><span>100</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>100</span></span></span>. In 10 h: <span class="f"><span class="fr"><span>10</span><span>100</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>10</span></span></span> of the tank.</p>
+   <p>Left: 1 − <span class="f"><span class="fr"><span>1</span><span>10</span></span></span> = <span class="f"><span class="fr"><span>9</span><span>10</span></span></span>, filled by the inlet alone in <span class="f"><span class="fr"><span>9</span><span>10</span></span></span> × 20 = 18 h.</p>
+   <p>Total = 10 + 18 = 28 h.</p>
+   <div class="fa">Answer: <b>28 hours</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q6"><div class="q"><span class="qn">6</span><span>Pipes A and B fill a tank in 24 min and 32 min. Both are opened together. After how long must B be closed so that the tank is full in 18 min?</span></div>
+  <div class="sol"><p>A runs for all 18 min: fills <span class="f"><span class="fr"><span>18</span><span>24</span></span></span> = <span class="f"><span class="fr"><span>3</span><span>4</span></span></span> of the tank.</p>
+   <p>B must fill the rest, <span class="f"><span class="fr"><span>1</span><span>4</span></span></span>: B runs t min with <span class="f"><span class="fr"><span>t</span><span>32</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>4</span></span></span> ⇒ t = 8.</p>
+   <div class="fa">Answer: close B after <b>8 minutes</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q7"><div class="q"><span class="qn">7</span><span>Taps A, B, C together drain a full tank in 1½ min; B and C together in 2 min; A and C together in 2<span class="f"><span class="fr"><span>4</span><span>13</span></span></span> min. How long do A and B together take?</span></div>
+  <div class="sol"><p>Part drained per minute: A + B + C = <span class="f"><span class="fr"><span>1</span><span>1.5</span></span></span> = <span class="f"><span class="fr"><span>2</span><span>3</span></span></span>; B + C = <span class="f"><span class="fr"><span>1</span><span>2</span></span></span>; A + C = 1 ÷ <span class="f"><span class="fr"><span>30</span><span>13</span></span></span> = <span class="f"><span class="fr"><span>13</span><span>30</span></span></span>.</p>
+   <p>A = <span class="f"><span class="fr"><span>2</span><span>3</span></span></span> − <span class="f"><span class="fr"><span>1</span><span>2</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>6</span></span></span>; &nbsp; B = <span class="f"><span class="fr"><span>2</span><span>3</span></span></span> − <span class="f"><span class="fr"><span>13</span><span>30</span></span></span> = <span class="f"><span class="fr"><span>20 − 13</span><span>30</span></span></span> = <span class="f"><span class="fr"><span>7</span><span>30</span></span></span></p>
+   <p>A + B = <span class="f"><span class="fr"><span>1</span><span>6</span></span></span> + <span class="f"><span class="fr"><span>7</span><span>30</span></span></span> = <span class="f"><span class="fr"><span>5 + 7</span><span>30</span></span></span> = <span class="f"><span class="fr"><span>12</span><span>30</span></span></span> = <span class="f"><span class="fr"><span>2</span><span>5</span></span></span> ⇒ time = <span class="f"><span class="fr"><span>5</span><span>2</span></span></span> min</p>
+   <div class="fa">Answer: <b><span class="f"><span class="fr"><span>5</span><span>2</span></span></span> min = 2 min 30 s</b></div></div></div>
+
+ <!-- ===================== EXERCISE 6 ===================== -->
+ <h3 class="sh" id="ex-6">✏️ Exercise 6 · Races and games</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-6-q1">1</a><a href="#ex-6-q2">2</a><a href="#ex-6-q3">3</a><a href="#ex-6-q4">4</a><a href="#ex-6-q5">5</a><a href="#ex-6-q6">6</a><a href="#ex-6-q7">7</a></div>
+ <div class="memo"><h4>🧠 Key idea</h4>"A beats B by x m" ⇒ while A runs the full race L, B runs L − x (in the same time), so A : B = L : (L − x). "Beats by x m or t s" ⇒ B runs x m in t s, so B's speed = <span class="f"><span class="fr"><span>x</span><span>t</span></span></span>.</div>
+
+ <div class="ex bq" id="ex-6-q1"><div class="q"><span class="qn">1</span><span>In a 1000 m race A beats B by 300 m and B beats C by 200 m. By how many metres does A beat C?</span></div>
+  <div class="sol"><p>A : B = 1000 : 700; B : C = 1000 : 800.</p>
+   <p>When A runs 1000 m, B runs 700 m; in that time C runs 700 × <span class="f"><span class="fr"><span>800</span><span>1000</span></span></span> = 560 m.</p>
+   <p>A beats C by 1000 − 560 = 440 m.</p>
+   <div class="fa">Answer: <b>440 m</b></div></div></div>
+
+ <div class="ex bq" id="ex-6-q2"><div class="q"><span class="qn">2</span><span>In a 1000 m race A can give B a start of 100 m and C a start of 280 m. How much start can B give C in the same race?</span></div>
+  <div class="sol"><p>While A runs 1000 m, B runs 900 m and C runs 720 m. So B : C = 900 : 720.</p>
+   <p>When B runs 1000 m, C runs 1000 × <span class="f"><span class="fr"><span>720</span><span>900</span></span></span> = 800 m.</p>
+   <p>B can give C a start of 1000 − 800 = 200 m.</p>
+   <div class="fa">Answer: <b>200 m</b></div></div></div>
+
+ <div class="ex bq" id="ex-6-q3"><div class="q"><span class="qn">3</span><span>In a 500 m race A beats B by 60 m or 12 seconds. How long does A take to finish?</span></div>
+  <div class="sol"><p>B runs the last 60 m in 12 s ⇒ B's speed = <span class="f"><span class="fr"><span>60</span><span>12</span></span></span> = 5 m/s.</p>
+   <p>B's time for 500 m = <span class="f"><span class="fr"><span>500</span><span>5</span></span></span> = 100 s. A finishes 12 s earlier: 100 − 12 = 88 s.</p>
+   <div class="fa">Answer: <b>88 seconds</b></div></div></div>
+
+ <div class="ex bq" id="ex-6-q4"><div class="q"><span class="qn">4</span><span>In a 900 m race A gives B a start of 150 m and beats him by 50 s. A's speed is 4.5 m/s. Find B's speed.</span></div>
+  <div class="sol"><p>A's time = <span class="f"><span class="fr"><span>900</span><span>4.5</span></span></span> = 200 s.</p>
+   <p>B runs 900 − 150 = 750 m and finishes 50 s after A, i.e. in 200 + 50 = 250 s.</p>
+   <p>B's speed = <span class="f"><span class="fr"><span>750</span><span>250</span></span></span> = 3 m/s.</p>
+   <div class="fa">Answer: <b>3 m/s</b></div></div></div>
+
+ <div class="ex bq" id="ex-6-q5"><div class="q"><span class="qn">5</span><span>A runs 3 times as fast as B. A gives B a start of 40 m. How long must the race be so that both reach the goal together?</span></div>
+  <div class="sol"><p>Let the race be x m and B's speed v (A's speed 3v). A runs x m while B runs x − 40 m in the same time:</p>
+   <p><span class="f"><span class="fr"><span>x</span><span>3v</span></span></span> = <span class="f"><span class="fr"><span>x − 40</span><span>v</span></span></span> ⇒ x = 3x − 120 ⇒ x = 60</p>
+   <p>Check: A runs 60 m while B runs 20 m (one-third) ✓</p>
+   <div class="fa">Answer: the goal must be <b>60 m</b> away</div></div></div>
+
+ <div class="ex bq" id="ex-6-q6"><div class="q"><span class="qn">6</span><span>A team played 40 games and lost 16. What percent of games did it win?</span></div>
+  <div class="sol"><p>Games won = 40 − 16 = 24 (assuming no draws).</p>
+   <p>Win % = <span class="f"><span class="fr"><span>24</span><span>40</span></span></span> × 100 = 60%</p>
+   <div class="fa">Answer: <b>60%</b></div></div></div>
+
+ <div class="ex bq" id="ex-6-q7"><div class="q"><span class="qn">7</span><span>In a 200 m race Prateek beats Samarth by 35 m or 7 seconds. How long did Prateek take?</span></div>
+  <div class="sol"><p>Samarth runs 35 m in 7 s ⇒ speed = <span class="f"><span class="fr"><span>35</span><span>7</span></span></span> = 5 m/s ⇒ Samarth's time for 200 m = <span class="f"><span class="fr"><span>200</span><span>5</span></span></span> = 40 s.</p>
+   <p>Prateek's time = 40 − 7 = 33 s.</p>
+   <div class="fa">Answer: <b>33 seconds</b></div></div></div>
+
+ <!-- ===================== EXERCISE 7 ===================== -->
+ <h3 class="sh" id="ex-7">✏️ Exercise 7 · Partnership <span class="pill">Not in 2026-27 exam</span></h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-7-q1">1</a><a href="#ex-7-q2">2</a><a href="#ex-7-q3">3</a><a href="#ex-7-q4">4</a><a href="#ex-7-q5">5</a><a href="#ex-7-q6">6</a><a href="#ex-7-q7">7</a><a href="#ex-7-q8">8</a></div>
+ <div class="memo"><h4>🧠 Key rule</h4>Profit is shared in the ratio of <b>capital × time</b>: A's profit : B's profit = (A's capital × A's months) : (B's capital × B's months).</div>
+
+ <div class="ex bq" id="ex-7-q1"><div class="q"><span class="qn">1</span><span>A, B and C are partners. B puts in <span class="f"><span class="fr"><span>1</span><span>3</span></span></span> of the capital; A puts in as much as B and C together. Find the ratio of their capitals.</span></div>
+  <div class="sol"><p>Take total capital = 1. A = B + C and A + (B + C) = 1 ⇒ 2A = 1 ⇒ A = <span class="f"><span class="fr"><span>1</span><span>2</span></span></span>.</p>
+   <p>B = <span class="f"><span class="fr"><span>1</span><span>3</span></span></span> ⇒ C = 1 − <span class="f"><span class="fr"><span>1</span><span>2</span></span></span> − <span class="f"><span class="fr"><span>1</span><span>3</span></span></span> = <span class="f"><span class="fr"><span>1</span><span>6</span></span></span>.</p>
+   <p>A : B : C = <span class="f"><span class="fr"><span>1</span><span>2</span></span></span> : <span class="f"><span class="fr"><span>1</span><span>3</span></span></span> : <span class="f"><span class="fr"><span>1</span><span>6</span></span></span> = 3 : 2 : 1 (multiply by 6)</p>
+   <div class="fa">Answer: <b>3 : 2 : 1</b></div></div></div>
+
+ <div class="ex bq" id="ex-7-q2"><div class="q"><span class="qn">2</span><span>Rahul's share of a ₹9,000 profit is ₹5,000. Ramesh invested ₹3,000 for 6 months; Rahul invested for the whole year. Find Rahul's investment.</span></div>
+  <div class="sol"><p>Ramesh's share = 9000 − 5000 = ₹4,000. Let Rahul invest ₹x for 12 months.</p>
+   <p><span class="f"><span class="fr"><span>12x</span><span>3000 × 6</span></span></span> = <span class="f"><span class="fr"><span>5000</span><span>4000</span></span></span> ⇒ 12x = 18000 × <span class="f"><span class="fr"><span>5</span><span>4</span></span></span> = 22500 ⇒ x = 1875</p>
+   <div class="fa">Answer: Rahul invested <b>₹1,875</b></div></div></div>
+
+ <div class="ex bq" id="ex-7-q3"><div class="q"><span class="qn">3</span><span>Priya starts a business with ₹40,000. After 4 months Rekha joins with ₹50,000. Find Rekha's share of a ₹2,20,000 profit for the year.</span></div>
+  <div class="sol"><p>Priya: 40000 × 12 = 4,80,000; Rekha: 50000 × 8 = 4,00,000 ⇒ ratio 480 : 400 = 6 : 5.</p>
+   <p>Rekha's share = 220000 × <span class="f"><span class="fr"><span>5</span><span>11</span></span></span> = 1,00,000 (Priya gets ₹1,20,000).</p>
+   <div class="fa">Answer: Rekha's share = <b>₹1,00,000</b></div></div></div>
+
+ <div class="ex bq" id="ex-7-q4"><div class="q"><span class="qn">4</span><span>Profits of A, B, C are in the ratio 6 : 7 : 8 and their investment periods in the ratio 2 : 3 : 4. Find the ratio of their investments.</span></div>
+  <div class="sol"><p>Profit ∝ capital × time ⇒ capital ∝ <span class="f"><span class="fr"><span>profit</span><span>time</span></span></span>.</p>
+   <p>A : B : C = <span class="f"><span class="fr"><span>6</span><span>2</span></span></span> : <span class="f"><span class="fr"><span>7</span><span>3</span></span></span> : <span class="f"><span class="fr"><span>8</span><span>4</span></span></span> = 3 : <span class="f"><span class="fr"><span>7</span><span>3</span></span></span> : 2 = 9 : 7 : 6 (multiply by 3)</p>
+   <p>Check: 9 × 2 : 7 × 3 : 6 × 4 = 18 : 21 : 24 = 6 : 7 : 8 ✓</p>
+   <div class="fa">Answer: <b>9 : 7 : 6</b></div></div></div>
+
+ <div class="ex bq" id="ex-7-q5"><div class="q"><span class="qn">5</span><span>A and B invest ₹30,000 and ₹60,000. Of the year's profit of ₹18,000, A receives ₹8,500 as his share of profit plus a salary for managing. Find A's salary.</span></div>
+  <div class="sol"><p>Capital ratio A : B = 30000 : 60000 = 1 : 2. The salary comes out of the profit first; the rest is shared 1 : 2.</p>
+   <p>Let A's salary = ₹s. A gets s + <span class="f"><span class="fr"><span>1</span><span>3</span></span></span>(18000 − s) = 8500 ⇒ 3s + 18000 − s = 25500 ⇒ 2s = 7500 ⇒ s = 3750</p>
+   <p>Check: profit to share = 18000 − 3750 = 14,250; A's part = 4,750; 3750 + 4750 = ₹8,500 ✓ (B gets ₹9,500; total ₹18,000 ✓)</p>
+   <div class="bk">📕 Book note: the key prints ₹2,500. That splits the whole ₹18,000 first (A's share ₹6,000) and then calls 8,500 − 6,000 the salary; but then A and B together would receive 8,500 + 12,000 = ₹20,500, more than the ₹18,000 profit. Paying the salary out of the profit first gives ₹3,750.</div>
+   <div class="fa">Answer: A's salary = <b>₹3,750</b></div></div></div>
+
+ <div class="ex bq" id="ex-7-q6"><div class="q"><span class="qn">6</span><span>Prakash, Sachin and Anil invest ₹11 lakh, ₹16.5 lakh and ₹8.25 lakh. Profit after 3 years = ₹19.5 lakh. Find 50% of Anil's share.</span></div>
+  <div class="sol"><p>Same period for all ⇒ share in the capital ratio 11 : 16.5 : 8.25 = 44 : 66 : 33 = 4 : 6 : 3 (total 13).</p>
+   <p>Anil's share = 19.5 × <span class="f"><span class="fr"><span>3</span><span>13</span></span></span> = ₹4.5 lakh ⇒ 50% of it = ₹2.25 lakh.</p>
+   <div class="fa">Answer: <b>₹2.25 lakh</b></div></div></div>
+
+ <div class="ex bq" id="ex-7-q7"><div class="q"><span class="qn">7</span><span>Nikhil, Priyesh and Ritik rent a house for ₹13,824. All three stay 4 months, then Ritik leaves; after 5 more months Priyesh also leaves. How much should each pay?</span></div>
+  <div class="sol"><p>We take ₹13,824 as the rent for a 12-month lease (as the book's key does), so rent = 13824 ÷ 12 = ₹1,152 per month, shared equally by whoever lives there that month: ₹1,152 ÷ 3 = ₹384 each in months 1–4, ₹1,152 ÷ 2 = ₹576 each in months 5–9, ₹1,152 for Nikhil alone in months 10–12.</p>
+   <table><tr><th>Months</th><th>Each / month</th><th>Nikhil</th><th>Priyesh</th><th>Ritik</th></tr>
+   <tr><td>1–4</td><td>384</td><td>1,536</td><td>1,536</td><td>1,536</td></tr>
+   <tr><td>5–9</td><td>576</td><td>2,880</td><td>2,880</td><td>–</td></tr>
+   <tr><td>10–12</td><td>1,152</td><td>3,456</td><td>–</td><td>–</td></tr>
+   <tr><th colspan="2">Total</th><th>7,872</th><th>4,416</th><th>1,536</th></tr></table>
+   <p>Check: 7,872 + 4,416 + 1,536 = ₹13,824 ✓</p>
+   <div class="bk">📕 Book note: the question does not say how long the lease is. The key's figures follow only from a 12-month lease with each month's rent split equally among the people living there, which is the reading used above.</div>
+   <div class="fa">Answer: Nikhil <b>₹7,872</b>, Priyesh <b>₹4,416</b>, Ritik <b>₹1,536</b></div></div></div>
+
+ <div class="ex bq" id="ex-7-q8"><div class="q"><span class="qn">8</span><span>Arun starts with ₹38,000; after 5 months Bakul joins with ₹55,000. Year's profit = ₹22,000. Find the approximate difference between their shares.</span></div>
+  <div class="sol"><p>Arun: 38000 × 12 = 4,56,000; Bakul: 55000 × 7 = 3,85,000 ⇒ ratio 456 : 385 (total 841).</p>
+   <p>Arun = 22000 × <span class="f"><span class="fr"><span>456</span><span>841</span></span></span> ≈ ₹11,928.66; Bakul = 22000 × <span class="f"><span class="fr"><span>385</span><span>841</span></span></span> ≈ ₹10,071.34</p>
+   <p>Difference = 22000 × <span class="f"><span class="fr"><span>71</span><span>841</span></span></span> ≈ ₹1,857.31</p>
+   <div class="fa">Answer: about <b>₹1,857</b></div></div></div>
+
+ <!-- ===================== EXERCISE 8 ===================== -->
+ <h3 class="sh" id="ex-8">✏️ Exercise 8 · Scheduling (FCFS and SJF) <span class="pill">Not in 2026-27 exam</span></h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-8-q1">1</a><a href="#ex-8-q2">2</a><a href="#ex-8-q3">3</a><a href="#ex-8-q4">4</a><a href="#ex-8-q5">5</a><a href="#ex-8-q6">6</a></div>
+ <div class="memo"><h4>🧠 Key formulas</h4>Turnaround time TAT = CT − AT; waiting time WT = TAT − BT (CT = completion, AT = arrival, BT = burst time). <b>FCFS</b>: run in order of arrival. <b>SJF</b> (non-pre-emptive): when the CPU is free, run the waiting job with the shortest burst time (ties: earlier arrival).</div>
+
+ <div class="ex bq" id="ex-8-q1"><div class="q"><span class="qn">1</span><span>Which is false about SJF? S1: it gives the minimum average waiting time. S2: it can cause starvation. (A) only S1 (B) only S2 (C) both (D) neither</span></div>
+  <div class="sol"><p>S1 is <b>true</b>: running short jobs first makes the average waiting time the least possible.</p>
+   <p>S2 is <b>true</b>: if short jobs keep arriving, a long job may wait for a very long time (starvation).</p>
+   <p>Both statements are true, so neither is false.</p>
+   <div class="fa">Answer: <b>(D) Neither S1 nor S2</b></div></div></div>
+
+ <div class="ex bq" id="ex-8-q2"><div class="q"><span class="qn">2</span><span>What is the relationship between arrival time, burst time, completion time and waiting time?</span></div>
+  <div class="sol"><p>Turnaround time = completion time − arrival time (TAT = CT − AT).</p>
+   <p>Waiting time = turnaround time − burst time (WT = TAT − BT).</p>
+   <p>Putting them together: WT = CT − AT − BT.</p>
+   <div class="fa">Answer: <b>Waiting time = Completion time − Arrival time − Burst time</b></div></div></div>
+
+ <div class="ex bq" id="ex-8-q3"><div class="q"><span class="qn">3</span><span>P1, P2, P3, P4 arrive in this order at time 0 with burst times 20, 5, 8, 44. Find the average waiting time by FCFS.</span></div>
+  <div class="sol"><p>Gantt chart (FCFS = in order of arrival):</p>
+   <table><tr><th>Process</th><td>P1</td><td>P2</td><td>P3</td><td>P4</td></tr>
+   <tr><th>Runs</th><td>0–20</td><td>20–25</td><td>25–33</td><td>33–77</td></tr>
+   <tr><th>Waiting time</th><td>0</td><td>20</td><td>25</td><td>33</td></tr></table>
+   <p>Average waiting time = <span class="f"><span class="fr"><span>0 + 20 + 25 + 33</span><span>4</span></span></span> = <span class="f"><span class="fr"><span>78</span><span>4</span></span></span> = 19.5 units</p>
+   <div class="fa">Answer: <b>19.5 units</b></div></div></div>
+
+ <div class="ex bq" id="ex-8-q4"><div class="q"><span class="qn">4</span><span>All arrive at time 0 with burst times P1 = 20, P2 = 5, P3 = 9, P4 = 4. Find the average waiting time by SJF.</span></div>
+  <div class="sol"><p>Shortest first: P4 (4), P2 (5), P3 (9), P1 (20).</p>
+   <table><tr><th>Process</th><td>P4</td><td>P2</td><td>P3</td><td>P1</td></tr>
+   <tr><th>Runs</th><td>0–4</td><td>4–9</td><td>9–18</td><td>18–38</td></tr>
+   <tr><th>Waiting time</th><td>0</td><td>4</td><td>9</td><td>18</td></tr></table>
+   <p>Average waiting time = <span class="f"><span class="fr"><span>0 + 4 + 9 + 18</span><span>4</span></span></span> = <span class="f"><span class="fr"><span>31</span><span>4</span></span></span> = 7.75 units</p>
+   <div class="fa">Answer: <b>7.75 units</b></div></div></div>
+
+ <div class="ex bq" id="ex-8-q5"><div class="q"><span class="qn">5</span><span>(AT, BT): P1 (1, 3), P2 (2, 4), P3 (3, 2), P4 (4, 4). By non-pre-emptive FCFS: (a) when are all processes done? (b) find the average turnaround time.</span></div>
+  <div class="sol"><p>Gantt chart: idle 0–1 | P1 1–4 | P2 4–8 | P3 8–10 | P4 10–14.</p>
+   <table><tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT = CT − AT</th><th>WT = TAT − BT</th></tr>
+   <tr><td>P1</td><td>1</td><td>3</td><td>4</td><td>3</td><td>0</td></tr>
+   <tr><td>P2</td><td>2</td><td>4</td><td>8</td><td>6</td><td>2</td></tr>
+   <tr><td>P3</td><td>3</td><td>2</td><td>10</td><td>7</td><td>5</td></tr>
+   <tr><td>P4</td><td>4</td><td>4</td><td>14</td><td>10</td><td>6</td></tr></table>
+   <p>(a) All processes are done at time 14. (b) Average TAT = <span class="f"><span class="fr"><span>3 + 6 + 7 + 10</span><span>4</span></span></span> = <span class="f"><span class="fr"><span>26</span><span>4</span></span></span> = 6.5 units. (Average WT = <span class="f"><span class="fr"><span>13</span><span>4</span></span></span> = 3.25 units.)</p>
+   <div class="bk">📕 Book note: the question asks only for (a) and the average turnaround time; the key also prints the average waiting time 3.25 units. All three figures are correct.</div>
+   <div class="fa">Answer: (a) <b>14 units</b> (b) average turnaround time = <b>6.5 units</b> (average waiting time 3.25 units)</div></div></div>
+
+ <div class="ex bq" id="ex-8-q6"><div class="q"><span class="qn">6</span><span>(AT, BT): P1 (0, 2), P2 (1, 3), P3 (5, 3), P4 (6, 4). By non-pre-emptive SJF: (a) when are all processes done? (b) find the average waiting and turnaround times.</span></div>
+  <div class="sol"><p>At 0 only P1 is ready → runs 0–2. At 2 only P2 → 2–5. At 5 only P3 (P4 comes at 6) → 5–8. Then P4 → 8–12. No idle time.</p>
+   <table><tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT = CT − AT</th><th>WT = TAT − BT</th></tr>
+   <tr><td>P1</td><td>0</td><td>2</td><td>2</td><td>2</td><td>0</td></tr>
+   <tr><td>P2</td><td>1</td><td>3</td><td>5</td><td>4</td><td>1</td></tr>
+   <tr><td>P3</td><td>5</td><td>3</td><td>8</td><td>3</td><td>0</td></tr>
+   <tr><td>P4</td><td>6</td><td>4</td><td>12</td><td>6</td><td>2</td></tr></table>
+   <p>(a) Done at time 12. (b) Average WT = <span class="f"><span class="fr"><span>0 + 1 + 0 + 2</span><span>4</span></span></span> = 0.75 units; average TAT = <span class="f"><span class="fr"><span>2 + 4 + 3 + 6</span><span>4</span></span></span> = <span class="f"><span class="fr"><span>15</span><span>4</span></span></span> = 3.75 units.</p>
+   <div class="fa">Answer: (a) <b>12 units</b> (b) average waiting time <b>0.75 units</b>, average turnaround time <b>3.75 units</b></div></div></div>
+
+ <!-- ===================== EXERCISE 9 ===================== -->
+ <h3 class="sh" id="ex-9">✏️ Exercise 9 · Numerical inequalities</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-9-q1">1</a><a href="#ex-9-q2">2</a><a href="#ex-9-q3">3</a><a href="#ex-9-q4">4</a><a href="#ex-9-q5">5</a><a href="#ex-9-q6">6</a><a href="#ex-9-q7">7</a><a href="#ex-9-q8">8</a><a href="#ex-9-q9">9</a><a href="#ex-9-q10">10</a></div>
+ <div class="memo"><h4>🧠 Rules</h4>Adding or subtracting any number keeps the sign. Multiplying or dividing by a <b>positive</b> number keeps the sign; by a <b>negative</b> number <b>reverses</b> it. For positive a, b: AM = <span class="f"><span class="fr"><span>a + b</span><span>2</span></span></span> ≥ GM = √(ab).</div>
+
+ <div class="ex bq" id="ex-9-q1"><div class="q"><span class="qn">1</span><span>Mr X's net worth is ₹1.93 crore and Mr Y's is −₹0.22 crore. Write this as an inequality.</span></div>
+  <div class="sol"><p>Any positive number is greater than a negative number, so X's net worth is more than Y's.</p>
+   <div class="bk">📕 Book note: the key says "Income of Mr. X &gt; Income of Mr. Y"; the question is about <b>net worth</b>, not income. The inequality is the same.</div>
+   <div class="fa">Answer: Net worth of X &gt; net worth of Y, i.e. <b>1.93 &gt; −0.22</b> (₹ crore)</div></div></div>
+
+ <div class="ex bq" id="ex-9-q2"><div class="q"><span class="qn">2</span><span>In three rolls of a die, A scores 2, 5, 1 and B scores 1, 4, 6; the higher total wins. (a) Who wins? (b) Write it as a numerical inequality.</span></div>
+  <div class="sol"><p>A's total = 2 + 5 + 1 = 8; B's total = 1 + 4 + 6 = 11.</p>
+   <div class="fa">Answer: (a) <b>Player B</b> wins (b) <b>8 &lt; 11</b> (A's total &lt; B's total)</div></div></div>
+
+ <div class="ex bq" id="ex-9-q3"><div class="q"><span class="qn">3</span><span>Solve 4x − 2 &lt; 8, x ∈ Z.</span></div>
+  <div class="sol"><p>Add 2: 4x &lt; 10. Divide by 4 (positive, sign kept): x &lt; 2.5.</p>
+   <p>Integers less than 2.5: …, −2, −1, 0, 1, 2.</p>
+   <div class="fa">Answer: x ∈ <b>{…, −2, −1, 0, 1, 2}</b></div></div></div>
+
+ <div class="ex bq" id="ex-9-q4"><div class="q"><span class="qn">4</span><span>Show that 16 and 4 satisfy AM ≥ GM.</span></div>
+  <div class="sol"><p>AM = <span class="f"><span class="fr"><span>16 + 4</span><span>2</span></span></span> = 10; GM = √(16 × 4) = √64 = 8.</p>
+   <p>10 &gt; 8, so AM ≥ GM holds.</p>
+   <div class="fa">Answer: AM = <b>10</b> &gt; GM = <b>8</b> ⇒ AM ≥ GM is satisfied</div></div></div>
+
+ <div class="ex bq" id="ex-9-q5"><div class="q"><span class="qn">5</span><span>Solve: (i) −2z − 6 &lt; 10 (ii) 2a &lt; a − 4 ≤ 3a + 8 (iii) <span class="f"><span class="fr"><span>y − 1</span><span>3</span></span></span> + 4 &lt; <span class="f"><span class="fr"><span>y − 5</span><span>5</span></span></span> − 2</span></div>
+  <div class="sol"><p>(i) −2z &lt; 16. Divide by −2 and <b>reverse</b> the sign: z &gt; −8.</p>
+   <p>(ii) Split into two parts. 2a &lt; a − 4 ⇒ a &lt; −4. And a − 4 ≤ 3a + 8 ⇒ −12 ≤ 2a ⇒ a ≥ −6. Both together: −6 ≤ a &lt; −4, i.e. a ∈ [−6, −4).</p>
+   <p>(iii) Multiply by 15 (positive): 5(y − 1) + 60 &lt; 3(y − 5) − 30 ⇒ 5y + 55 &lt; 3y − 45 ⇒ 2y &lt; −100 ⇒ y &lt; −50, i.e. y ∈ (−∞, −50).</p>
+   <div class="bk">📕 Book note: for (ii) the key writes "−6 ≤ x &lt; −4"; the variable in the question is a. The answer is −6 ≤ a &lt; −4.</div>
+   <div class="fa">Answer: (i) <b>z &gt; −8</b> (ii) <b>−6 ≤ a &lt; −4</b> (iii) <b>y &lt; −50</b>, i.e. (−∞, −50)</div></div></div>
+
+ <div class="ex bq" id="ex-9-q6"><div class="q"><span class="qn">6</span><span>Prove that √5 + √3 &gt; √6 + √2.</span></div>
+  <div class="sol"><p>Both sides are positive, so we may compare their squares (squaring keeps the order for positive numbers).</p>
+   <p>(√5 + √3)<sup>2</sup> = 5 + 3 + 2√15 = 8 + 2√15</p>
+   <p>(√6 + √2)<sup>2</sup> = 6 + 2 + 2√12 = 8 + 2√12</p>
+   <p>Since 15 &gt; 12, √15 &gt; √12, so 8 + 2√15 &gt; 8 + 2√12. Hence √5 + √3 &gt; √6 + √2. (Values: 3.968 &gt; 3.864.)</p>
+   <div class="fa">Answer: <b>√5 + √3 &gt; √6 + √2</b> (proved by comparing squares)</div></div></div>
+
+ <div class="ex bq" id="ex-9-q7"><div class="q"><span class="qn">7</span><span>Satyarth's house is worth ₹3 crore but he owes ₹55 lakh; Swarit's farmhouse is worth ₹2.75 crore. Which hold? (a) Satyarth's net worth is more (b) Swarit's net worth is more (c) 2.55 &lt; 2.75</span></div>
+  <div class="sol"><p>₹55 lakh = ₹0.55 crore. Satyarth's net worth = 3 − 0.55 = ₹2.45 crore; Swarit's = ₹2.75 crore.</p>
+   <p>2.45 &lt; 2.75, so (a) is false and (b) is true.</p>
+   <p>(c) 2.55 &lt; 2.75 is a true statement in itself, but the data give 2.45, not 2.55; the inequality that represents the data is <b>2.45 &lt; 2.75</b>.</p>
+   <div class="bk">📕 Book note: the key says "b, c are true". Statement (c) should read 2.45 &lt; 2.75 (3 − 0.55 = 2.45); with that correction (b) and (c) both hold.</div>
+   <div class="fa">Answer: <b>(b)</b> and <b>(c)</b> (read as 2.45 &lt; 2.75): Swarit's net worth (₹2.75 crore) is more than Satyarth's (₹2.45 crore)</div></div></div>
+
+ <div class="ex bq" id="ex-9-q8"><div class="q"><span class="qn">8</span><span>Insert the correct inequality sign: √3(√50 − √32) ___ 3√54 + 2√24</span></div>
+  <div class="sol"><p>Simplify the surds: √50 = 5√2, √32 = 4√2, √54 = 3√6, √24 = 2√6.</p>
+   <p>Left side = √3(5√2 − 4√2) = √3 × √2 = √6</p>
+   <p>Right side = 3 × 3√6 + 2 × 2√6 = 9√6 + 4√6 = 13√6</p>
+   <p>√6 &lt; 13√6 (≈ 2.449 &lt; 31.843).</p>
+   <div class="fa">Answer: √3(√50 − √32) <b>&lt;</b> 3√54 + 2√24</div></div></div>
+
+ <div class="ex bq" id="ex-9-q9"><div class="q"><span class="qn">9</span><span>a, b are positive integers and <span class="f"><span class="fr"><span>a − b</span><span>6.25</span></span></span> = <span class="f"><span class="fr"><span>8</span><span>2.5</span></span></span>. Then (i) b &gt; a (ii) b &lt; a (iii) b = a (iv) b ≥ a</span></div>
+  <div class="sol"><p>a − b = <span class="f"><span class="fr"><span>8 × 6.25</span><span>2.5</span></span></span> = <span class="f"><span class="fr"><span>50</span><span>2.5</span></span></span> = 20 &gt; 0 ⇒ a &gt; b, i.e. b &lt; a.</p>
+   <div class="fa">Answer: <b>(ii) b &lt; a</b></div></div></div>
+
+ <div class="ex bq" id="ex-9-q10"><div class="q"><span class="qn">10</span><span>If p &gt; q and r &lt; 0, which is true? (i) pr &lt; qr (ii) p − r &lt; q − r (iii) p + r &lt; q + r (iv) none of these</span></div>
+  <div class="sol"><p>Multiplying both sides of p &gt; q by the <b>negative</b> number r reverses the sign: pr &lt; qr. So (i) is true.</p>
+   <p>Adding or subtracting r never changes the sign: p − r &gt; q − r and p + r &gt; q + r, so (ii) and (iii) are false.</p>
+   <div class="fa">Answer: <b>(i) pr &lt; qr</b></div></div></div>
+</section>

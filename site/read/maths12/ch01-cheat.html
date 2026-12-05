@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 1 · Numbers, Quantification and Numerical Applications — Cheat sheet · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/maths12/ch01-cheat.html" data-title="Ch 1 · Numbers, Quantification and Numerical Applications — Cheat sheet" data-sec="Maths 12" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
+  <div class="rttl"><small>Applied Mathematics</small><b>Ch 1 · Numbers, Quantification and Numerical Applications</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-12%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch01_cheat.pdf&amp;t=Ch%201%20%C2%B7%20Numbers%2C%20Quantification%20and%20Numerical%20Applications%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Numbers_Numerical_Applications_Lab.html" title="Numbers &amp; Numerical Applications Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch01-detail.html"><i>📘</i> Notes</a><a class="rtab on" href="ch01-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch01-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch01-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#modulo-operator">➗ Modulo operator</a></li><li class="l1"><a href="#modular-operations-uses">🕒 Modular operations &amp; uses</a></li><li class="l1"><a href="#congruence-modulo-m">≡ Congruence modulo m</a></li><li class="l1"><a href="#alligation-mixture">⚖️ Alligation &amp; mixture</a></li><li class="l1"><a href="#boats-streams">🚣 Boats &amp; streams</a></li><li class="l1"><a href="#pipes-cisterns">🚰 Pipes &amp; cisterns</a></li><li class="l1"><a href="#races-games">🏃 Races &amp; games</a></li><li class="l1"><a href="#numerical-inequalities">≶ Numerical inequalities</a></li></ol></nav>
+  <main class="rmain t1">
+<section class="chap t1">
+  <div class="chead"><div><div class="cnum">Chapter 1 · Unit I Numbers, Quantification &amp; Numerical Applications</div><h2>Numbers, Quantification &amp; Numerical Applications — Cheat Sheet</h2>
+    <div class="sub">Modulo arithmetic · Congruence · Alligation &amp; mixture · Boats &amp; streams · Pipes &amp; cisterns · Races &amp; games · Numerical inequalities</div></div><div class="cmeta">Unit I · 11 marks</div></div>
+<div class="cols">
+
+<div class="card t1"><h3 id="modulo-operator">➗ Modulo operator</h3>
+<div class="fbig">X = Y × Q + R, &nbsp;0 ≤ R &lt; |Y| &nbsp;⇒&nbsp; X mod Y = R</div>
+<ul><li>m in "mod m" = the <b>modulus</b>. Remainder is <b>never negative</b>.</li>
+<li>68 mod 12 = 8; −68 mod 12 = 4 (−68 = 12 × (−6) + 4); 68 mod (−12) = 8; −68 mod (−12) = 4.</li>
+<li>X = Y ⇒ 0; 0 ≤ X &lt; Y ⇒ X (7 mod 13 = 7).</li>
+<li>Negative X: go to the multiple just below (−47 mod 6: −48 ⇒ R = 1).</li></ul>
+<div class="tw"><table class="c"><tr><th>Property</th><th>Rule</th></tr>
+<tr><td>1</td><td>(X + kY) mod Y = X mod Y</td></tr>
+<tr><td>2, 3</td><td>(A ± B) mod C = (A mod C ± B mod C) mod C</td></tr>
+<tr><td>4</td><td>(A × B) mod C = (A mod C × B mod C) mod C</td></tr>
+<tr><td>powers</td><td>A<sup>k</sup> mod C = (A mod C)<sup>k</sup> mod C</td></tr></table></div></div>
+
+<div class="card t2"><h3 id="modular-operations-uses">🕒 Modular operations &amp; uses</h3>
+<ul><li><b>a +<sub>m</sub> b = (a + b) mod m</b>: 3 +<sub>8</sub> 11 = 6; 17 +<sub>30</sub> 13 = 0.</li>
+<li><b>a −<sub>m</sub> b = (a − b) mod m</b>: 11 −<sub>7</sub> 43 = −32 mod 7 = 3. (Book's box "a − b if &lt; m" fails for negatives.)</li>
+<li><b>a ⊙<sub>m</sub> b = (ab) mod m</b>: 3 ⊙<sub>8</sub> 11 = 1.</li>
+<li>Product remainder: 127·137·23·50·235·15 mod 7 → (1·4·2·1·4·1) mod 7 = 4.</li>
+<li>Powers: find a power ≡ 1: 2<sup>3</sup> ≡ 1 (mod 7) ⇒ 2<sup>50</sup> ≡ 4; 3<sup>128</sup> mod 7 = 2.</li>
+<li><b>Clock</b> mod 12/24: 9 pm + 1250 h ⇒ 1250 mod 24 = 2 ⇒ 11 pm. <b>Week</b> mod 7: Wed + 68 days = Mon.</li>
+<li>Check digits: ISBN-10 mod 11, ISBN-13 mod 10, IBAN mod 97.</li></ul></div>
+
+<div class="card t3"><h3 id="congruence-modulo-m">≡ Congruence modulo m</h3>
+<div class="fbig">a ≡ b (mod m) ⇔ m | (a − b)</div>
+<ul><li>Equivalently a mod m = b mod m. 41 ≡ 21 (mod 5): 20 = 5 × 4 and both leave 1.</li>
+<li>a ≡ b, c ≡ d ⇒ a ± c ≡ b ± d, ac ≡ bd; <b>a<sup>k</sup> ≡ b<sup>k</sup></b> (Property 5): 5<sup>6</sup> ≡ 1<sup>6</sup> = 1 (mod 4).</li>
+<li>All x ≡ r (mod m) in a range: x = r + km, list them (x ≡ 23 (mod 7), 21 ≤ x &lt; 31 ⇒ 23, 30).</li>
+<li>Solve 3x ≡ 2 (mod 7): try 0…6 ⇒ x = 3 (+7k).</li>
+<li><b>Equivalence relation</b>: reflexive, symmetric, transitive.</li>
+<li><b>[a] = {…, a − m, a, a + m, …}</b>; exactly <b>m classes</b> [0] … [m − 1], no overlap. Mod 3: [1] = {…, −5, −2, 1, 4, 7, …}.</li></ul></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">MOD FIRST, MOD LAST</span> — reduce, operate, reduce.<br><span class="big">SAME REMAINDER = CONGRUENT</span><br><span class="big">CHEAPER GETS (d − m)</span> — the cross swaps.</div>
+
+<div class="card t4"><h3 id="alligation-mixture">⚖️ Alligation &amp; mixture</h3>
+<div class="fbig"><span class="fr"><span>cheaper qty</span><span>dearer qty</span></span> = <span class="fr"><span>d − m</span><span>m − c</span></span> &nbsp; · &nbsp; m = <span class="fr"><span>cq<sub>1</sub> + dq<sub>2</sub></span><span>q<sub>1</sub> + q<sub>2</sub></span></span></div>
+<ul><li><b>Mean price</b> = cost of one unit of the mixture; c &lt; m &lt; d.</li>
+<li>Works for profit % (loss negative), concentration % (water 0 %, pure 100 %), group averages.</li>
+<li>₹69 and ₹100 → ₹80: 20 : 11. 10% profit &amp; 5% loss → 7%: (10 − 7) : (7 + 5) = 1 : 4 (loss : profit).</li>
+<li>Water with ₹240 honey → ₹200: water : honey = 40 : 200 = 1 : 5.</li>
+<li><b>Replacement</b> (x units, y removed, n times): <b>x(1 − y/x)<sup>n</sup></b>; 40(0.9)<sup>3</sup> = 29.16 l.</li>
+<li>Adding pure: 600 g at 40% → 50%: (240 + a)/(600 + a) = ½ ⇒ a = 120 g.</li></ul></div>
+
+<div class="card t5"><h3 id="boats-streams">🚣 Boats &amp; streams</h3>
+<div class="fbig">u = x + y (down) · v = x − y (up)<br>x = ½(u + v) · y = ½(u − v)</div>
+<ul><li>x = boat in still water, y = stream. Down 16, up 10 ⇒ boat 13.</li>
+<li>Up takes k times down (same d): x : y = (k + 1) : (k − 1) (k = 3, x = 5 ⇒ y = 2.5).</li>
+<li>Round trip: d/(x + y) + d/(x − y) = T (7 &amp; 5 km/h, 7 h ⇒ 12 km).</li>
+<li>Two trips: put p = 1/v, q = 1/u, solve linear equations.</li></ul></div>
+
+<div class="card t6"><h3 id="pipes-cisterns">🚰 Pipes &amp; cisterns</h3>
+<div class="fbig">rate = 1/x (inlet), −1/y (outlet/leak); time = 1/net</div>
+<ul><li>Together: 1/30 + 1/45 = 1/18 ⇒ 18 h. Leak: 1/6 − 1/9 ⇒ 18 h.</li>
+<li>Leak adds 2 h to 8 h fill: 1/8 − 1/10 = 1/40 ⇒ leak empties in 40 h.</li>
+<li>Pipe closed early: (part by A) + (part by B) = 1 (A 18 min of 24, B t of 32 ⇒ t = 8).</li>
+<li>Pairs A+B, B+C, C+A: add all ⇒ 2(A + B + C).</li>
+<li>LCM method: tank = LCM units.</li></ul></div>
+
+<div class="card t7"><h3 id="races-games">🏃 Races &amp; games</h3>
+<ul><li><b>Beats by x m</b> / <b>start of x m</b>: A runs L while B runs L − x ⇒ <b>A : B = L : (L − x)</b>.</li>
+<li><b>Beats by x m or t s</b> ⇒ B's speed = x/t (500 m, 60 m or 12 s ⇒ B 5 m/s, A 88 s).</li>
+<li>Time gap → distance: × <b>loser's</b> speed (1 km in 190 s vs 200 s ⇒ 50 m).</li>
+<li>Chains multiply: 10 : 9 and 10 : 9 ⇒ 100 : 81 ⇒ A beats C by 190 m in 1000 m.</li>
+<li>Dead heat: all finish together; A 3× B, start 40 m ⇒ race 60 m.</li>
+<li>Game of 100: "gives 20 points" ⇒ 100 : 80.</li></ul></div>
+
+<div class="card t2"><h3 id="numerical-inequalities">≶ Numerical inequalities</h3>
+<ul><li>Symbols &lt;, &gt;, ≤, ≥ between two real numbers.</li>
+<li>± any number, × or ÷ positive: sign stays. <b>× or ÷ negative: sign flips</b> (p &gt; q, r &lt; 0 ⇒ pr &lt; qr).</li>
+<li>Triangle: each two sides' sum &gt; third (4, 11, 15 ✗).</li>
+<li><b>AM ≥ GM</b>: (a + b)/2 ≥ √ab since (√a − √b)<sup>2</sup> ≥ 0; 16, 4 ⇒ 10 ≥ 8.</li>
+<li>Compare surds by squaring: √5 + √3 &gt; √6 + √2; √3(√50 − √32) = √6 &lt; 13√6.</li>
+<li>0 &lt; x &lt; 1: x<sup>2</sup> &lt; x &lt; 1 &lt; 1/x &lt; 1/x<sup>2</sup>.</li>
+<li>Solve: (y − 1)/3 + 4 &lt; (y − 5)/5 − 2 ⇒ y &lt; −50; 2a &lt; a − 4 ≤ 3a + 8 ⇒ −6 ≤ a &lt; −4.</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Negative remainder; skipping the last "mod".</li><li>Leaving out the smallest x (x mod 9 = 2 starts at 2).</li><li>Alligation ratio written the wrong way round; quintal = 100 kg.</li><li>Adding times instead of rates; leak sign.</li><li>Not flipping the inequality for a negative multiplier.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>Show the division line for every mod.</li><li>Draw the alligation cross and check the weighted mean.</li><li>Write "Let x = …, y = …" with units; give time as h min.</li><li>Answer inequalities as set / interval / number line, as asked.</li></ul>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> arithmetic functions φ, τ, σ, μ; partnership (capital × time); scheduling FCFS / SJF.</p></div>
+</div>
+</section>
+
+    <nav class="pn"></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

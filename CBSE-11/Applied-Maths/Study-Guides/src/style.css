@@ -8,6 +8,7 @@
   --c5:#0891b2; --c5b:#e6f8fc;   /* Unit V  cyan    */
   --c6:#7c3aed; --c6b:#f4eeff;   /* Unit VI violet  */
   --c7:#2563eb; --c7b:#ebf2ff;   /* Unit VII blue   */
+  --c8:#c026d3; --c8b:#fdf0ff;   /* Class XII Unit VI fuchsia (Class XII only) */
   --ac:var(--c1); --bg:var(--c1b);
 }
 *{box-sizing:border-box}
@@ -23,7 +24,7 @@ ol{margin:2px 0 0;padding-left:17px}
 
 /* theme classes: set accent + background */
 .t1{--ac:var(--c1);--bg:var(--c1b)} .t2{--ac:var(--c2);--bg:var(--c2b)} .t3{--ac:var(--c3);--bg:var(--c3b)}
-.t4{--ac:var(--c4);--bg:var(--c4b)} .t5{--ac:var(--c5);--bg:var(--c5b)} .t6{--ac:var(--c6);--bg:var(--c6b)} .t7{--ac:var(--c7);--bg:var(--c7b)}
+.t4{--ac:var(--c4);--bg:var(--c4b)} .t5{--ac:var(--c5);--bg:var(--c5b)} .t6{--ac:var(--c6);--bg:var(--c6b)} .t7{--ac:var(--c7);--bg:var(--c7b)} .t8{--ac:var(--c8);--bg:var(--c8b)}
 
 /* ---------- chapter wrapper + header ---------- */
 section.chap{break-before:page}

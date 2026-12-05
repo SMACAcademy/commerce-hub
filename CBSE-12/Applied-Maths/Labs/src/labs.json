@@ -1,0 +1,14 @@
+[
+ {
+  "id": "xii01",
+  "js": "xii01.js",
+  "out": "Numbers_Numerical_Applications_Lab.html",
+  "title": "Numbers & Numerical Applications Lab",
+  "sub": "CBSE Class 12 Applied Mathematics · Chapter 1 · Unit I",
+  "unit": "I",
+  "ch": "Ch 1",
+  "test": "test01.py",
+  "tabs": "[['start','Start'],['mod','Modulo'],['mix','Mixtures'],['boat','Boats'],['tank','Pipes'],['race','Races'],['ineq','Inequalities'],['extra','Book extras'],['which','Which method?'],['ex','Examples'],['quiz','Quiz'],['sheet','Formula sheet']]",
+  "blurb": "Modulo & congruence, alligation & mixture, boats, pipes, races, numerical inequalities"
+ }
+]
