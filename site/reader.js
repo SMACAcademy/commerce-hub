@@ -52,5 +52,20 @@
       setTimeout(() => { t.hidden = true; }, 7000);
     }
   }
+
+  /* keep the current tab in view when the tab row scrolls sideways (phones) */
+  const rt = $('.rtabs'), on = rt && rt.querySelector('.rtab.on');
+  if (on && rt.scrollWidth > rt.clientWidth) rt.scrollLeft = on.offsetLeft - (rt.clientWidth - on.offsetWidth) / 2;
+
+  /* Book answers: test yourself — hide every answer, tap a question to see its answer */
+  const tool = $('.bqtool');
+  if (tool) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'rbtn';
+    const set = on => { body.classList.toggle('hideans', on); b.textContent = on ? '👀 Show all answers' : '🙈 Hide answers (test yourself)'; store.set('hub:hideans', on); };
+    b.onclick = () => { document.querySelectorAll('.bq.open').forEach(x => x.classList.remove('open')); set(!body.classList.contains('hideans')); };
+    tool.appendChild(b); set(store.get('hub:hideans', false));
+    document.addEventListener('click', e => { const q = body.classList.contains('hideans') && e.target.closest('.bq .q'); if (q) q.closest('.bq').classList.add('open'); });
+    if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.classList.contains('bq')) t.classList.add('open'); }
+  }
   update();
 })();

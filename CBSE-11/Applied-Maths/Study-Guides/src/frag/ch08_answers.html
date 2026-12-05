@@ -1,0 +1,253 @@
+<section class="chap t4">
+ <div class="chead"><div><div class="cnum">Chapter 8 · Book answers</div><h2>Combinatorics</h2>
+  <div class="sub">Every exercise of the book, in the book's order and numbering, answered step by step.</div></div><div class="cmeta">Unit IV · 10 marks</div></div>
+ <div class="bqnav"><span>Jump to:</span><a href="#cyp-8-1">Check your progress 8.1</a><a href="#cyp-8-2">8.2</a><a href="#cyp-8-3">8.3</a><a href="#cyp-8-4">8.4</a><a href="#cyp-8-5">8.5</a><a href="#practice">Practice exercise</a><a href="#practice-case">Case studies</a></div>
+ <div class="tip"><h4>💡 How to use this page</h4>Find the section and tap the question number. Try the question in your book first, then read the working. Questions are shown in short form: the data and numbers are the book's, the wording is ours.</div>
+ <div class="bqtool"></div>
+
+ <h3 class="sh" id="cyp-8-1">✏️ Check your progress 8.1</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-8-1-q1">1</a><a href="#cyp-8-1-q2">2</a><a href="#cyp-8-1-q3">3</a><a href="#cyp-8-1-q4">4</a><a href="#cyp-8-1-q5">5</a><a href="#cyp-8-1-q6">6</a></div>
+ <div class="ex bq" id="cyp-8-1-q1"><div class="q"><span class="qn">1</span><span>Is 4! + 5! = 9! ?</span></div>
+  <div class="sol"><p>4! + 5! = 24 + 120 = <b>144</b>.</p><p>9! = 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = <b>3,62,880</b>.</p><p>144 ≠ 3,62,880. Factorials cannot be added like this: (a + b)! is <b>not</b> a! + b!.</p>
+   <div class="fa">Answer: <b>No</b>, 4! + 5! = 144 but 9! = 362880.</div></div></div>
+ <div class="ex bq" id="cyp-8-1-q2"><div class="q"><span class="qn">2</span><span>Show that (n + 2) · n! = n! + (n + 1)!.</span></div>
+  <div class="sol"><p>Start with the right-hand side and use (n + 1)! = (n + 1) · n!.</p><p>RHS = n! + (n + 1) · n! = n! [1 + (n + 1)] = n! (n + 2) = (n + 2) · n! = LHS.</p>
+   <div class="fa">Answer: RHS = n!(1 + n + 1) = <b>(n + 2) · n!</b> = LHS. Hence proved.</div></div></div>
+ <div class="ex bq" id="cyp-8-1-q3"><div class="q"><span class="qn">3</span><span>If 1/6! + 1/7! = x/8!, find x.</span></div>
+  <div class="sol"><p>Multiply both sides by 8!:</p><p>8!/6! + 8!/7! = x ⇒ (8 × 7) + 8 = x ⇒ 56 + 8 = x.</p>
+   <div class="fa">Answer: <b>x = 64</b>.</div></div></div>
+ <div class="ex bq" id="cyp-8-1-q4"><div class="q"><span class="qn">4</span><span>Find n if (i) (n + 1)! = 20 (n − 1)! (ii) (n + 2)! = 12 · n!</span></div>
+  <div class="sol"><p><b>(i)</b> (n + 1)! = (n + 1) · n · (n − 1)!. Cancel (n − 1)!: n(n + 1) = 20 ⇒ n<sup>2</sup> + n − 20 = 0 ⇒ (n + 5)(n − 4) = 0. n cannot be negative, so n = 4.</p>
+   <p><b>(ii)</b> (n + 2)! = (n + 2)(n + 1) · n!. Cancel n!: (n + 2)(n + 1) = 12 ⇒ n<sup>2</sup> + 3n − 10 = 0 ⇒ (n + 5)(n − 2) = 0 ⇒ n = 2 (reject −5).</p>
+   <div class="fa">Answer: (i) <b>n = 4</b> (ii) <b>n = 2</b>.</div></div></div>
+ <div class="ex bq" id="cyp-8-1-q5"><div class="q"><span class="qn">5</span><span>Show that n(n − 1)(n − 2) … (n − r + 1) = n!/(n − r)!.</span></div>
+  <div class="sol"><p>Write n! in full and split it after the factor (n − r + 1):</p><p>n! = n(n − 1)(n − 2) … (n − r + 1) × <b>(n − r)(n − r − 1) … 2 · 1</b> = n(n − 1) … (n − r + 1) × (n − r)!.</p><p>Divide both sides by (n − r)!: n!/(n − r)! = n(n − 1)(n − 2) … (n − r + 1).</p>
+   <div class="fa">Answer: since n! = n(n − 1) … (n − r + 1) · (n − r)!, dividing by (n − r)! gives the result. <b>Hence proved.</b> (This product is <sup>n</sup>P<sub>r</sub>.)</div></div></div>
+ <div class="ex bq" id="cyp-8-1-q6"><div class="q"><span class="qn">6</span><span>If n!/[2!(n − 2)!] ÷ n!/[4!(n − 4)!] = 2, find n.</span></div>
+  <div class="sol"><p>Dividing by a fraction = multiplying by its reciprocal:</p><p>n!/[2!(n − 2)!] × 4!(n − 4)!/n! = 4!(n − 4)! / [2!(n − 2)(n − 3)(n − 4)!] = 12 / [(n − 2)(n − 3)].</p><p>So 12/[(n − 2)(n − 3)] = 2 ⇒ (n − 2)(n − 3) = 6 ⇒ n<sup>2</sup> − 5n = 0 ⇒ n(n − 5) = 0. n = 0 is not possible (we need n ≥ 4).</p>
+   <div class="fa">Answer: <b>n = 5</b>.</div></div></div>
+
+ <h3 class="sh" id="cyp-8-2">✏️ Check your progress 8.2</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-8-2-q1">1</a><a href="#cyp-8-2-q2">2</a><a href="#cyp-8-2-q3">3</a><a href="#cyp-8-2-q4">4</a><a href="#cyp-8-2-q5">5</a></div>
+ <div class="ex bq" id="cyp-8-2-q1"><div class="q"><span class="qn">1</span><span>A test has 5 questions, one from each of the first five exercises, which have 7, 12, 6, 10 and 3 questions. In how many ways can the paper be set?</span></div>
+  <div class="sol"><p>The paper is made in 5 successive stages (one question from each exercise), so use the <b>rule of product</b>.</p><p>Number of ways = 7 × 12 × 6 × 10 × 3 = 15120.</p>
+   <div class="fa">Answer: <b>15120</b> ways.</div></div></div>
+ <div class="ex bq" id="cyp-8-2-q2"><div class="q"><span class="qn">2</span><span>How many numbers between 100 and 1000 have 7 in the units place?</span></div>
+  <div class="sol"><p>These are 3-digit numbers H T U with U = 7.</p><p>Hundreds place: 1 to 9 → 9 ways. Tens place: 0 to 9 → 10 ways. Units place: 7 → 1 way.</p><p>Total = 9 × 10 × 1 = 90.</p>
+   <div class="fa">Answer: <b>90</b> numbers.</div></div></div>
+ <div class="ex bq" id="cyp-8-2-q3"><div class="q"><span class="qn">3</span><span>How many 5-digit numbers can be formed from 0, 2, 3, 4, 5 without repetition? How many of these are divisible by 5?</span></div>
+  <div class="sol"><p><b>All numbers:</b> the first place cannot be 0 → 4 choices; the other 4 places take the remaining 4 digits in 4! = 24 ways. Total = 4 × 24 = 96.</p>
+   <p><b>Divisible by 5:</b> the last digit must be 0 or 5.</p><ul><li>Last digit 0: the other 4 digits fill 4 places in 4! = 24 ways.</li><li>Last digit 5: first place cannot be 0 → 3 choices; middle 3 places in 3! = 6 ways → 3 × 6 = 18.</li></ul><p>Divisible by 5 = 24 + 18 = 42.</p>
+   <div class="fa">Answer: <b>96</b> numbers; <b>42</b> of them are divisible by 5.</div></div></div>
+ <div class="ex bq" id="cyp-8-2-q4"><div class="q"><span class="qn">4</span><span>21 towns, every pair joined by rail. A ticket is valid one way only (A→B differs from B→A). How many kinds of tickets are needed?</span></div>
+  <div class="sol"><p>A ticket is an <b>ordered</b> pair (from, to) of two different towns.</p><p>From-town: 21 choices; to-town: 20 choices. Number of tickets = <sup>21</sup>P<sub>2</sub> = 21 × 20 = 420.</p>
+   <div class="bk">📕 Book note: the book's key prints 210 tickets. 210 = <sup>21</sup>C<sub>2</sub> counts unordered pairs, i.e. return tickets. Because the question says A→B and B→A are different tickets, order matters and the correct answer is <b>420</b>.</div>
+   <div class="fa">Answer: <b>420</b> different tickets.</div></div></div>
+ <div class="ex bq" id="cyp-8-2-q5"><div class="q"><span class="qn">5</span><span>How many 4-letter words (with or without meaning) can be made from the letters of HONEST, no repetition?</span></div>
+  <div class="sol"><p>HONEST has 6 different letters. A 4-letter word is an arrangement of 4 of them.</p><p>Number of words = <sup>6</sup>P<sub>4</sub> = 6 × 5 × 4 × 3 = 360.</p>
+   <div class="fa">Answer: <b>360</b> words.</div></div></div>
+
+ <h3 class="sh" id="cyp-8-3">✏️ Check your progress 8.3</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-8-3-q1">1</a><a href="#cyp-8-3-q2">2</a><a href="#cyp-8-3-q3">3</a></div>
+ <div class="ex bq" id="cyp-8-3-q1"><div class="q"><span class="qn">1</span><span>Find n if <sup>n−1</sup>P<sub>3</sub> : <sup>n</sup>P<sub>4</sub> = 1 : 9.</span></div>
+  <div class="sol"><p><sup>n−1</sup>P<sub>3</sub> = (n − 1)!/(n − 4)! and <sup>n</sup>P<sub>4</sub> = n!/(n − 4)!.</p><p>Ratio = (n − 1)!/n! = 1/n. So 1/n = 1/9.</p>
+   <div class="fa">Answer: <b>n = 9</b>.</div></div></div>
+ <div class="ex bq" id="cyp-8-3-q2"><div class="q"><span class="qn">2</span><span>Find r if (i) <sup>9</sup>P<sub>r</sub> = 3024 (ii) <sup>5</sup>P<sub>r</sub> = 2 · <sup>6</sup>P<sub>r−1</sub>.</span></div>
+  <div class="sol"><p><b>(i)</b> <sup>9</sup>P<sub>r</sub> is the product of r falling factors starting at 9: 9 × 8 × 7 × 6 = 3024, which has 4 factors. So r = 4.</p>
+   <p><b>(ii)</b> 5!/(5 − r)! = 2 × 6!/(7 − r)!. Multiply both sides by (7 − r)!/5!: (7 − r)(6 − r) = 2 × 6 = 12.</p><p>r<sup>2</sup> − 13r + 30 = 0 ⇒ (r − 3)(r − 10) = 0. r ≤ 5, so r = 3. Check: <sup>5</sup>P<sub>3</sub> = 60 and 2 × <sup>6</sup>P<sub>2</sub> = 2 × 30 = 60 ✓.</p>
+   <div class="fa">Answer: (i) <b>r = 4</b> (ii) <b>r = 3</b>.</div></div></div>
+ <div class="ex bq" id="cyp-8-3-q3"><div class="q"><span class="qn">3</span><span>Prove: (i) <sup>n</sup>P<sub>n</sub> = 2 · <sup>n</sup>P<sub>n−2</sub> (ii) <sup>n−1</sup>P<sub>r</sub> + r · <sup>n−1</sup>P<sub>r−1</sub> = <sup>n</sup>P<sub>r</sub>.</span></div>
+  <div class="sol"><p><b>(i)</b> <sup>n</sup>P<sub>n</sub> = n!/0! = n!. <sup>n</sup>P<sub>n−2</sub> = n!/[n − (n − 2)]! = n!/2! = n!/2. So 2 · <sup>n</sup>P<sub>n−2</sub> = 2 × n!/2 = n! = <sup>n</sup>P<sub>n</sub>.</p>
+   <p><b>(ii)</b> LHS = (n − 1)!/(n − 1 − r)! + r · (n − 1)!/(n − r)!.</p><p>Write the first term over (n − r)!: (n − 1)!/(n − r − 1)! = (n − r) · (n − 1)!/(n − r)!.</p><p>LHS = (n − 1)!/(n − r)! × [(n − r) + r] = n · (n − 1)!/(n − r)! = n!/(n − r)! = <sup>n</sup>P<sub>r</sub> = RHS.</p>
+   <div class="fa">Answer: (i) both sides equal <b>n!</b>; (ii) LHS = (n − 1)!/(n − r)! × n = <b>n!/(n − r)! = <sup>n</sup>P<sub>r</sub></b>. Hence proved.</div></div></div>
+
+ <h3 class="sh" id="cyp-8-4">✏️ Check your progress 8.4</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-8-4-q1">1</a><a href="#cyp-8-4-q2">2</a></div>
+ <div class="ex bq" id="cyp-8-4-q1"><div class="q"><span class="qn">1</span><span>Ways to choose 4 cards from 52? In how many: (i) all four of the same suit (ii) all from different suits (iii) three of one colour and one of the other?</span></div>
+  <div class="sol"><p>Selection only (order does not matter) → combinations. Total = <sup>52</sup>C<sub>4</sub> = (52 × 51 × 50 × 49)/(4 × 3 × 2 × 1) = 2,70,725.</p>
+   <p><b>(i)</b> Choose the suit (4 ways), then 4 of its 13 cards: 4 × <sup>13</sup>C<sub>4</sub> = 4 × 715 = 2860.</p>
+   <p><b>(ii)</b> One card from each suit: <sup>13</sup>C<sub>1</sub> × <sup>13</sup>C<sub>1</sub> × <sup>13</sup>C<sub>1</sub> × <sup>13</sup>C<sub>1</sub> = 13<sup>4</sup> = 28561.</p>
+   <p><b>(iii)</b> Choose the colour that gets 3 cards (2 ways), 3 cards of that colour from 26, 1 card of the other colour from 26: 2 × <sup>26</sup>C<sub>3</sub> × <sup>26</sup>C<sub>1</sub> = 2 × 2600 × 26 = 1,35,200.</p>
+   <div class="fa">Answer: total <b>270725</b>; (i) <b>2860</b> (ii) <b>28561</b> (iii) <b>135200</b>.</div></div></div>
+ <div class="ex bq" id="cyp-8-4-q2"><div class="q"><span class="qn">2</span><span>A committee of 5 from 6 gentlemen and 5 ladies must have at least 1 gentleman and 1 lady. How many ways?</span></div>
+  <div class="sol"><p>Use "total − unwanted". Total committees of 5 from 11 = <sup>11</sup>C<sub>5</sub> = 462.</p><p>Unwanted: all gentlemen = <sup>6</sup>C<sub>5</sub> = 6; all ladies = <sup>5</sup>C<sub>5</sub> = 1.</p><p>Required = 462 − 6 − 1 = 455.</p>
+   <div class="fa">Answer: <b>455</b> ways.</div></div></div>
+
+ <h3 class="sh" id="cyp-8-5">✏️ Check your progress 8.5</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-8-5-q1">1</a><a href="#cyp-8-5-q2">2</a></div>
+ <div class="ex bq" id="cyp-8-5-q1"><div class="q"><span class="qn">1</span><span>A committee has 8 members. Ways to choose (i) a 3-member subcommittee (ii) a chairperson, secretary and treasurer (one post per person)?</span></div>
+  <div class="sol"><p><b>(i)</b> A subcommittee is a selection (no posts): <sup>8</sup>C<sub>3</sub> = (8 × 7 × 6)/(3 × 2 × 1) = 56.</p><p><b>(ii)</b> Posts are different, so order matters: <sup>8</sup>P<sub>3</sub> = 8 × 7 × 6 = 336.</p>
+   <div class="fa">Answer: (i) <b>56</b> (ii) <b>336</b>.</div></div></div>
+ <div class="ex bq" id="cyp-8-5-q2"><div class="q"><span class="qn">2</span><span>A playing 5 is chosen from 9 basketball players. How many teams if (i) the 5 positions are distinct (ii) positions do not matter (iii) positions do not matter and exactly one of Krish or Rohit plays?</span></div>
+  <div class="sol"><p><b>(i)</b> Positions count → arrangement: <sup>9</sup>P<sub>5</sub> = 9 × 8 × 7 × 6 × 5 = 15120.</p>
+   <p><b>(ii)</b> Selection only: <sup>9</sup>C<sub>5</sub> = 126.</p>
+   <p><b>(iii)</b> Choose which one of Krish/Rohit plays (<sup>2</sup>C<sub>1</sub> = 2 ways); the other is left out. Pick the other 4 players from the remaining 7: <sup>7</sup>C<sub>4</sub> = 35. Total = 2 × 35 = 70.</p>
+   <div class="fa">Answer: (i) <b>15120</b> (ii) <b>126</b> (iii) <b>70</b>.</div></div></div>
+
+ <h3 class="sh" id="practice">✏️ Practice exercise</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#practice-q1">1</a><a href="#practice-q2">2</a><a href="#practice-q3">3</a><a href="#practice-q4">4</a><a href="#practice-q5">5</a><a href="#practice-q6">6</a><a href="#practice-q7">7</a><a href="#practice-q8">8</a><a href="#practice-q9">9</a><a href="#practice-q10">10</a><a href="#practice-q11">11</a><a href="#practice-q12">12</a><a href="#practice-q13">13</a><a href="#practice-q14">14</a><a href="#practice-q15">15</a><a href="#practice-q16">16</a><a href="#practice-q17">17</a><a href="#practice-q18">18</a><a href="#practice-q19">19</a><a href="#practice-q20">20</a><a href="#practice-q21">21</a><a href="#practice-q22">22</a><a href="#practice-q23">23</a><a href="#practice-q24">24</a><a href="#practice-q25">25</a><a href="#practice-q26">26</a><a href="#practice-q27">27</a><a href="#practice-q28">28</a><a href="#practice-q29">29</a><a href="#practice-q30">30</a><a href="#practice-q31">31</a><a href="#practice-q32">32</a><a href="#practice-q33">33</a><a href="#practice-q34">34</a><a href="#practice-q35">35</a><a href="#practice-q36">36</a><a href="#practice-q37">37</a><a href="#practice-q38">38</a><a href="#practice-q39">39</a><a href="#practice-q40">40</a><a href="#practice-q41">41</a><a href="#practice-q42">42</a><a href="#practice-q43">43</a><a href="#practice-q44">44</a></div>
+
+ <h4 class="ssh" id="practice-mcq">Multiple choice questions (Q1–Q13)</h4>
+ <div class="ex bq" id="practice-q1"><div class="q"><span class="qn">1</span><span>12 boys and 10 girls; one boy <b>or</b> one girl is to represent the class. Ways? (i) 120 (ii) 22 (iii) 2 (iv) 20</span></div>
+  <div class="sol"><p>Only one person is chosen, either a boy or a girl, so use the <b>rule of sum</b>: 12 + 10 = 22.</p>
+   <div class="fa">Answer: <b>(ii) 22</b>.</div></div></div>
+ <div class="ex bq" id="practice-q2"><div class="q"><span class="qn">2</span><span>Predict 4 football matches, each Win, Draw or Loss. Number of prediction sequences? (i) 81 (ii) 64 (iii) 9 (iv) 63</span></div>
+  <div class="sol"><p>Each match has 3 outcomes and the 4 predictions are made one after another: 3 × 3 × 3 × 3 = 3<sup>4</sup> = 81.</p>
+   <div class="fa">Answer: <b>(i) 81</b>.</div></div></div>
+ <div class="ex bq" id="practice-q3"><div class="q"><span class="qn">3</span><span>15 different children sit on a merry-go-round. Arrangements relative to one another? (i) ½(14!) (ii) ½(15!) (iii) 14! (iv) 2 × 14!</span></div>
+  <div class="sol"><p>Sitting in a circle: fix one child and arrange the other 14 → (15 − 1)! = 14!. On a merry-go-round everyone faces the same way, so clockwise and anticlockwise orders are <b>different</b>; we do not halve.</p>
+   <div class="fa">Answer: <b>(iii) 14!</b>.</div></div></div>
+ <div class="ex bq" id="practice-q4"><div class="q"><span class="qn">4</span><span>Number of diagonals of a convex hexagon: (i) 11 (ii) 9 (iii) 6 (iv) 15</span></div>
+  <div class="sol"><p>Lines joining 2 of 6 vertices = <sup>6</sup>C<sub>2</sub> = 15; 6 of these are sides. Diagonals = 15 − 6 = 9. (Formula n(n − 3)/2 = 6 × 3/2 = 9.)</p>
+   <div class="fa">Answer: <b>(ii) 9</b>.</div></div></div>
+ <div class="ex bq" id="practice-q5"><div class="q"><span class="qn">5</span><span>Number of divisors of 10,000,000: (i) 12 (ii) 49 (iii) 8 (iv) 64</span></div>
+  <div class="sol"><p>10,000,000 = 10<sup>7</sup> = 2<sup>7</sup> × 5<sup>7</sup>. A divisor is 2<sup>a</sup> × 5<sup>b</sup> with a = 0…7 (8 choices) and b = 0…7 (8 choices).</p><p>Number of divisors = 8 × 8 = 64.</p>
+   <div class="fa">Answer: <b>(iv) 64</b>.</div></div></div>
+ <div class="ex bq" id="practice-q6"><div class="q"><span class="qn">6</span><span>A shop has 20 kinds of donuts (at least 12 of each). Ways to pick a dozen? (i) <sup>31</sup>C<sub>12</sub> (ii) <sup>30</sup>C<sub>12</sub> (iii) <sup>32</sup>C<sub>12</sub> (iv) 240</span></div>
+  <div class="sol"><p>Kinds can repeat and order does not matter → <b>combination with repetition</b>, n = 20 kinds, r = 12 donuts.</p><p>Number = <sup>n+r−1</sup>C<sub>r</sub> = <sup>20+12−1</sup>C<sub>12</sub> = <sup>31</sup>C<sub>12</sub>.</p>
+   <div class="fa">Answer: <b>(i) <sup>31</sup>C<sub>12</sub></b>.</div></div></div>
+ <div class="ex bq" id="practice-q7"><div class="q"><span class="qn">7</span><span>Permutations of n different things taken r at a time in which m particular things are put in m given places in a definite order: (i) <sup>n−m</sup>P<sub>r−m</sub> × m! (ii) (n − m + 1)! (iii) <sup>n−m</sup>P<sub>r−m</sub> (iv) <sup>n</sup>P<sub>r</sub> − m!</span></div>
+  <div class="sol"><p>The m particular things are already fixed (places and order given), so they can be placed in only 1 way. We only arrange the remaining n − m things in the remaining r − m places: <sup>n−m</sup>P<sub>r−m</sub>. No extra m! because the order is fixed.</p>
+   <div class="fa">Answer: <b>(iii) <sup>n−m</sup>P<sub>r−m</sub></b>.</div></div></div>
+ <div class="ex bq" id="practice-q8"><div class="q"><span class="qn">8</span><span>If <sup>18</sup>C<sub>r</sub> = <sup>18</sup>C<sub>r+2</sub>, find <sup>r</sup>C<sub>5</sub>. (i) 56 (ii) 48 (iii) 54 (iv) none</span></div>
+  <div class="sol"><p>If <sup>n</sup>C<sub>x</sub> = <sup>n</sup>C<sub>y</sub> with x ≠ y, then x + y = n. So r + (r + 2) = 18 ⇒ r = 8.</p><p><sup>8</sup>C<sub>5</sub> = <sup>8</sup>C<sub>3</sub> = (8 × 7 × 6)/6 = 56.</p>
+   <div class="fa">Answer: <b>(i) 56</b>.</div></div></div>
+ <div class="ex bq" id="practice-q9"><div class="q"><span class="qn">9</span><span>If <sup>15</sup>C<sub>3r</sub> = <sup>15</sup>C<sub>r+3</sub>, r = ? (i) 5 (ii) 4 (iii) 3 (iv) 2</span></div>
+  <div class="sol"><p>Either 3r = r + 3 ⇒ r = 3/2 (not a whole number, rejected), or 3r + (r + 3) = 15 ⇒ 4r = 12 ⇒ r = 3.</p>
+   <div class="fa">Answer: <b>(iii) 3</b>.</div></div></div>
+ <div class="ex bq" id="practice-q10"><div class="q"><span class="qn">10</span><span>Words made of 2 vowels and 3 consonants chosen from 4 vowels and 5 consonants: (i) 60 (ii) 120 (iii) 7200 (iv) none</span></div>
+  <div class="sol"><p>Select: <sup>4</sup>C<sub>2</sub> × <sup>5</sup>C<sub>3</sub> = 6 × 10 = 60 groups of 5 letters. Arrange each group: 5! = 120.</p><p>Words = 60 × 120 = 7200.</p>
+   <div class="fa">Answer: <b>(iii) 7200</b>.</div></div></div>
+ <div class="ex bq" id="practice-q11"><div class="q"><span class="qn">11</span><span>12 points in a plane, exactly 3 collinear. Number of straight lines through pairs of them: (i) 62 (ii) 63 (iii) 64 (iv) 65</span></div>
+  <div class="sol"><p>If no 3 were collinear: <sup>12</sup>C<sub>2</sub> = 66 lines. The 3 collinear points give <sup>3</sup>C<sub>2</sub> = 3 "lines" that are really only 1 line.</p><p>Lines = 66 − 3 + 1 = 64.</p>
+   <div class="fa">Answer: <b>(iii) 64</b>.</div></div></div>
+ <div class="ex bq" id="practice-q12"><div class="q"><span class="qn">12</span><span>5 vacant seats in a row; 3 men sit. Ways? (i) 60 (ii) 15 (iii) 243 (iv) 125</span></div>
+  <div class="sol"><p>First man: 5 seats, second: 4, third: 3 → <sup>5</sup>P<sub>3</sub> = 5 × 4 × 3 = 60.</p>
+   <div class="fa">Answer: <b>(i) 60</b>.</div></div></div>
+ <div class="ex bq" id="practice-q13"><div class="q"><span class="qn">13</span><span>Ways to answer 6 MCQs, each with 4 choices: (i) 6<sup>4</sup> (ii) 6<sup>6</sup> (iii) 24 (iv) 4<sup>6</sup></span></div>
+  <div class="sol"><p>Each of the 6 questions can be answered in 4 ways: 4 × 4 × 4 × 4 × 4 × 4 = 4<sup>6</sup> = 4096.</p>
+   <div class="fa">Answer: <b>(iv) 4<sup>6</sup></b> (= 4096).</div></div></div>
+
+ <h4 class="ssh" id="practice-long">Short and long answer questions (Q14–Q42)</h4>
+ <div class="ex bq" id="practice-q14"><div class="q"><span class="qn">14</span><span>Compute n!/(n − r)! when (i) n = 8, r = 2 (ii) n = 12, r = 3.</span></div>
+  <div class="sol"><p><b>(i)</b> 8!/6! = 8 × 7 = 56. <b>(ii)</b> 12!/9! = 12 × 11 × 10 = 1320.</p>
+   <div class="fa">Answer: (i) <b>56</b> (ii) <b>1320</b>.</div></div></div>
+ <div class="ex bq" id="practice-q15"><div class="q"><span class="qn">15</span><span>Find r if <sup>9</sup>P<sub>r</sub> = 3024.</span></div>
+  <div class="sol"><p>3024 = 9 × 8 × 7 × 6 (four falling factors from 9) = <sup>9</sup>P<sub>4</sub>. (Same as CYP 8.3 Q2(i).)</p>
+   <div class="fa">Answer: <b>r = 4</b>.</div></div></div>
+ <div class="ex bq" id="practice-q16"><div class="q"><span class="qn">16</span><span>Find r if <sup>5</sup>P<sub>r</sub> = 2 · <sup>6</sup>P<sub>r−1</sub>.</span></div>
+  <div class="sol"><p>5!/(5 − r)! = 2 × 6!/(7 − r)! ⇒ (7 − r)(6 − r) = 12 ⇒ r<sup>2</sup> − 13r + 30 = 0 ⇒ (r − 3)(r − 10) = 0. Since r ≤ 5, r = 3. Check: 60 = 2 × 30 ✓. (Same as CYP 8.3 Q2(ii).)</p>
+   <div class="fa">Answer: <b>r = 3</b>.</div></div></div>
+ <div class="ex bq" id="practice-q17"><div class="q"><span class="qn">17</span><span>Write as factorials: (i) 6 · 7 · 8 · 9 · 10 (ii) 2 · 4 · 6 · 8 · 10</span></div>
+  <div class="sol"><p><b>(i)</b> Multiply and divide by 5! = 1 · 2 · 3 · 4 · 5: 6 · 7 · 8 · 9 · 10 = 10!/5! (= 30240).</p>
+   <p><b>(ii)</b> Take a 2 out of each factor: 2 · 4 · 6 · 8 · 10 = 2<sup>5</sup> (1 · 2 · 3 · 4 · 5) = 2<sup>5</sup> · 5! (= 32 × 120 = 3840).</p>
+   <div class="fa">Answer: (i) <b>10!/5!</b> (ii) <b>2<sup>5</sup> · 5!</b>.</div></div></div>
+ <div class="ex bq" id="practice-q18"><div class="q"><span class="qn">18</span><span>Count the parallelograms in the book's figure (a grid of 3 columns × 4 rows of rectangles).</span></div>
+  <div class="sol"><p>The grid is made of <b>4 vertical lines</b> and <b>5 horizontal lines</b>. Every parallelogram (here a rectangle) is fixed by choosing 2 vertical and 2 horizontal lines.</p><p>Number = <sup>4</sup>C<sub>2</sub> × <sup>5</sup>C<sub>2</sub> = 6 × 10 = 60.</p>
+   <div class="fa">Answer: <b>60</b> parallelograms.</div></div></div>
+ <div class="ex bq" id="practice-q19"><div class="q"><span class="qn">19</span><span>A test has 5 true–false questions. No two students give the same answer sequence and nobody gets all correct. At most how many students?</span></div>
+  <div class="sol"><p>Each question can be answered in 2 ways, so there are 2<sup>5</sup> = 32 different answer sequences. One of them is the all-correct sequence, which nobody has.</p><p>Different sequences available = 32 − 1 = 31, one per student.</p>
+   <div class="fa">Answer: at most <b>31</b> students.</div></div></div>
+ <div class="ex bq" id="practice-q20"><div class="q"><span class="qn">20</span><span>An 8-character password uses capital letters or digits and must contain at least one digit. How many passwords?</span></div>
+  <div class="sol"><p>Symbols available = 26 letters + 10 digits = 36. All 8-character strings = 36<sup>8</sup> = 2,821,109,907,456.</p><p>Strings with <b>no</b> digit (letters only) = 26<sup>8</sup> = 208,827,064,576.</p><p>At least one digit = 36<sup>8</sup> − 26<sup>8</sup> = 2,612,282,842,880.</p>
+   <div class="fa">Answer: <b>36<sup>8</sup> − 26<sup>8</sup> = 2,612,282,842,880</b> passwords.</div></div></div>
+ <div class="ex bq" id="practice-q21"><div class="q"><span class="qn">21</span><span>How many chords can be drawn through 17 points on a circle?</span></div>
+  <div class="sol"><p>No 3 points on a circle are collinear; every pair of points gives one chord: <sup>17</sup>C<sub>2</sub> = (17 × 16)/2 = 136.</p>
+   <div class="fa">Answer: <b>136</b> chords.</div></div></div>
+ <div class="ex bq" id="practice-q22"><div class="q"><span class="qn">22</span><span>If <sup>n</sup>C<sub>r</sub> : <sup>n</sup>C<sub>r+1</sub> = 1 : 2 and <sup>n</sup>C<sub>r+1</sub> : <sup>n</sup>C<sub>r+2</sub> = 2 : 3, find n and r.</span></div>
+  <div class="sol"><p>Use <sup>n</sup>C<sub>r</sub>/<sup>n</sup>C<sub>r+1</sub> = (r + 1)/(n − r).</p><p>First ratio: (r + 1)/(n − r) = 1/2 ⇒ 2r + 2 = n − r ⇒ <b>n = 3r + 2</b> … (1)</p><p>Second ratio: (r + 2)/(n − r − 1) = 2/3 ⇒ 3r + 6 = 2n − 2r − 2 ⇒ <b>2n = 5r + 8</b> … (2)</p><p>Put (1) in (2): 6r + 4 = 5r + 8 ⇒ r = 4, n = 3(4) + 2 = 14. Check: <sup>14</sup>C<sub>4</sub> : <sup>14</sup>C<sub>5</sub> : <sup>14</sup>C<sub>6</sub> = 1001 : 2002 : 3003 = 1 : 2 : 3 ✓.</p>
+   <div class="fa">Answer: <b>n = 14, r = 4</b>.</div></div></div>
+ <div class="ex bq" id="practice-q23"><div class="q"><span class="qn">23</span><span>Numbers between 6000 and 7000 made from 0, 1, 5, 6, 7, 9 and divisible by 5: (i) repetition allowed (ii) no repetition.</span></div>
+  <div class="sol"><p>Such a number is 6 _ _ _ ; thousands digit = 6 (1 way). Divisible by 5 ⇒ units digit 0 or 5.</p>
+   <p><b>(i) Repetition allowed:</b> hundreds 6 ways, tens 6 ways, units 2 ways → 1 × 6 × 6 × 2 = 72. This count includes <b>6000</b> itself, which is not <i>between</i> 6000 and 7000. So 72 − 1 = 71.</p>
+   <p><b>(ii) No repetition:</b> units 2 ways (0 or 5); 6 is used, so hundreds from the 4 digits left, tens from 3 → 1 × 4 × 3 × 2 = 24. (6000 cannot occur here.)</p>
+   <div class="bk">📕 Book note: the book's key prints 72 for (i). That counts 6000 too. Strictly <b>between</b> 6000 and 7000 the answer is <b>71</b>. Write 71 and add one line "(72 if 6000 is included)".</div>
+   <div class="fa">Answer: (i) <b>71</b> (72 if 6000 is counted) (ii) <b>24</b>.</div></div></div>
+ <div class="ex bq" id="practice-q24"><div class="q"><span class="qn">24</span><span>6 brothers and 4 sisters sit in one row for a photo. Ways if (i) all sisters sit together (ii) no two sisters sit together?</span></div>
+  <div class="sol"><p><b>(i)</b> Tie the 4 sisters into one block. Now arrange 6 brothers + 1 block = 7 units: 7! = 5040. The sisters arrange inside the block in 4! = 24 ways. Total = 5040 × 24 = 1,20,960.</p>
+   <p><b>(ii) Gap method:</b> seat the 6 brothers first: 6! = 720. They create 7 gaps (_B_B_B_B_B_B_). Put the 4 sisters in 4 different gaps, in order: <sup>7</sup>P<sub>4</sub> = 7 × 6 × 5 × 4 = 840. Total = 720 × 840 = 6,04,800.</p>
+   <div class="fa">Answer: (i) <b>120960</b> (ii) <b>604800</b>.</div></div></div>
+ <div class="ex bq" id="practice-q25"><div class="q"><span class="qn">25</span><span>A polygon has twice as many diagonals as sides. How many sides?</span></div>
+  <div class="sol"><p>Diagonals of an n-gon = <sup>n</sup>C<sub>2</sub> − n = n(n − 3)/2.</p><p>n(n − 3)/2 = 2n ⇒ n − 3 = 4 (n ≠ 0) ⇒ n = 7. Check: 7 × 4/2 = 14 = 2 × 7 ✓.</p>
+   <div class="bk">📕 Book note: the book's key prints "Rank is 27" against Q25. That answer belongs to Q34 (rank of GANIT). The answer to Q25 is <b>n = 7</b>.</div>
+   <div class="fa">Answer: <b>7</b> sides (a heptagon).</div></div></div>
+ <div class="ex bq" id="practice-q26"><div class="q"><span class="qn">26</span><span>A box has 6 red and 7 white balls. Ways to choose 4 red and 3 white?</span></div>
+  <div class="sol"><p><sup>6</sup>C<sub>4</sub> × <sup>7</sup>C<sub>3</sub> = 15 × 35 = 525.</p>
+   <div class="fa">Answer: <b>525</b> ways.</div></div></div>
+ <div class="ex bq" id="practice-q27"><div class="q"><span class="qn">27</span><span>Committee of 5 from 4 teachers and 6 students with at least 2 students. Ways?</span></div>
+  <div class="sol"><p>Total committees = <sup>10</sup>C<sub>5</sub> = 252. Unwanted: 0 students (impossible, only 4 teachers) and 1 student + 4 teachers = <sup>6</sup>C<sub>1</sub> × <sup>4</sup>C<sub>4</sub> = 6.</p><p>Required = 252 − 6 = 246. (Direct check: 2S3T 60 + 3S2T 120 + 4S1T 60 + 5S 6 = 246 ✓.)</p>
+   <div class="fa">Answer: <b>246</b> ways.</div></div></div>
+ <div class="ex bq" id="practice-q28"><div class="q"><span class="qn">28</span><span>A student picks 5 of 10 courses; 2 language courses are compulsory. Ways?</span></div>
+  <div class="sol"><p>The 2 compulsory courses are already in. Choose the other 3 from the remaining 8: <sup>8</sup>C<sub>3</sub> = 56.</p>
+   <div class="fa">Answer: <b>56</b> ways.</div></div></div>
+ <div class="ex bq" id="practice-q29"><div class="q"><span class="qn">29</span><span>Arrange 7 plus (+) and 5 minus (−) signs in a row so that no two (−) are together.</span></div>
+  <div class="sol"><p>Put the 7 (+) signs in a row: only 1 way (they are alike). They make 8 gaps: _ + _ + _ + _ + _ + _ + _ + _.</p><p>Choose 5 different gaps for the (−) signs (alike, so only selection): <sup>8</sup>C<sub>5</sub> = 56.</p>
+   <div class="fa">Answer: <b>56</b> ways.</div></div></div>
+ <div class="ex bq" id="practice-q30"><div class="q"><span class="qn">30</span><span>20 points in space, no four coplanar. How many triangles, planes and tetrahedrons?</span></div>
+  <div class="sol"><p><b>Triangles:</b> any 3 points: <sup>20</sup>C<sub>3</sub> = 1140.</p><p><b>Planes:</b> 3 points fix a plane; since no 4 are coplanar, each plane holds exactly 3 of the points, so planes = <sup>20</sup>C<sub>3</sub> = 1140.</p><p><b>Tetrahedrons:</b> any 4 points (not coplanar): <sup>20</sup>C<sub>4</sub> = 4845.</p>
+   <div class="fa">Answer: <b>1140</b> triangles, <b>1140</b> planes, <b>4845</b> tetrahedrons.</div></div></div>
+ <div class="ex bq" id="practice-q31"><div class="q"><span class="qn">31</span><span>5 kinds of cookies; choose 6 cookies (only the kind matters). Ways?</span></div>
+  <div class="sol"><p>Combination with repetition, n = 5 kinds, r = 6 cookies: <sup>n+r−1</sup>C<sub>r</sub> = <sup>10</sup>C<sub>6</sub> = <sup>10</sup>C<sub>4</sub> = 210. (r &gt; n is allowed here.)</p>
+   <div class="fa">Answer: <b>210</b> ways.</div></div></div>
+ <div class="ex bq" id="practice-q32"><div class="q"><span class="qn">32</span><span>Words from all letters of LAUGHTER: (i) begin with L but do not end with R (ii) no two vowels together (iii) vowels and consonants keep their relative positions.</span></div>
+  <div class="sol"><p>LAUGHTER has 8 different letters: vowels A, U, E (3); consonants L, G, H, T, R (5).</p>
+   <p><b>(i)</b> Begin with L: 7! = 5040. Of these, begin with L and end with R: 6! = 720. Required = 5040 − 720 = 4320.</p>
+   <p><b>(ii)</b> Arrange the 5 consonants: 5! = 120. They make 6 gaps; place the 3 vowels in 3 different gaps: <sup>6</sup>P<sub>3</sub> = 120. Total = 120 × 120 = 14400.</p>
+   <p><b>(iii)</b> The vowel places (2nd, 3rd, 7th) and consonant places stay as they are. Vowels change among their own places: 3! = 6; consonants among theirs: 5! = 120. Total = 6 × 120 = 720.</p>
+   <div class="bk">📕 Book note: the printed question has its parts mixed up ("(ii) (iii) no two vowels come together the relative positions…"). We read it as (ii) no two vowels together, (iii) relative positions unchanged; this matches the book's key 14400 and 720.</div>
+   <div class="fa">Answer: (i) <b>4320</b> (ii) <b>14400</b> (iii) <b>720</b>.</div></div></div>
+ <div class="ex bq" id="practice-q33"><div class="q"><span class="qn">33</span><span>Arrange 5 Maths, 4 English and 3 Accountancy books (all different) on a shelf if (i) books of each subject stay together (ii) no two books of the same subject are together.</span></div>
+  <div class="sol"><p><b>(i)</b> Treat each subject as one block: 3 blocks in 3! = 6 ways. Inside the blocks: 5! × 4! × 3! = 120 × 24 × 6. Total = 6 × 120 × 24 × 6 = 1,03,680.</p>
+   <p><b>(ii)</b> First count the <b>subject patterns</b> (like M E M A …) of 5 M, 4 E, 3 A with no two equal letters side by side; then multiply by 5! × 4! × 3! = 17280 for the books inside each subject.</p>
+   <p>The 5 Maths books need 4 separators: M _ M _ M _ M _ M. The 7 E/A books go into the 4 inner gaps (each at least 1) and the 2 ends, and inside every gap E and A must alternate. Counting all the ways gap by gap:</p>
+   <table><tr><th>Inner gap sizes</th><th>End sizes</th><th>Patterns</th></tr>
+    <tr><td>1, 1, 1, 1</td><td>0 and 3</td><td>20</td></tr><tr><td>1, 1, 1, 1</td><td>1 and 2</td><td>40</td></tr>
+    <tr><td>1, 1, 1, 2</td><td>0 and 2</td><td>96</td></tr><tr><td>1, 1, 1, 2</td><td>1 and 1</td><td>80</td></tr>
+    <tr><td>1, 1, 1, 3</td><td>0 and 1</td><td>80</td></tr><tr><td>1, 1, 1, 4</td><td>0 and 0</td><td>24</td></tr>
+    <tr><td>1, 1, 2, 2</td><td>0 and 1</td><td>144</td></tr><tr><td>1, 1, 2, 3</td><td>0 and 0</td><td>72</td></tr>
+    <tr><td>1, 2, 2, 2</td><td>0 and 0</td><td>32</td></tr><tr><th colspan="2">Total subject patterns</th><th>588</th></tr></table>
+   <p>Arrangements = 588 × 5! × 4! × 3! = 588 × 17280 = 1,01,60,640. (The 588 was also checked by listing all 27720 patterns on a computer.)</p>
+   <div class="bk">📕 Book note: the book's key prints 86400 for (ii). 86400 = 5! × 6! and does not fit this question: there are 588 valid subject orders, not 5. The correct count is <b>10160640</b>. Part (i) matches the key (103680).</div>
+   <div class="fa">Answer: (i) <b>103680</b> (ii) <b>10160640</b> (588 subject patterns × 5! 4! 3!).</div></div></div>
+ <div class="ex bq" id="practice-q34"><div class="q"><span class="qn">34</span><span>Find the rank of GANIT when all arrangements of its letters are listed as in a dictionary.</span></div>
+  <div class="sol"><p>Letters in alphabetical order: A, G, I, N, T (all different).</p><ul><li>Words beginning with A: 4! = 24.</li><li>Words beginning with G: next letter A (as in GANIT). Words GA I _ _: 2! = 2 (they come before GAN…).</li><li>Words GA N _ _: GANIT comes first (I before T).</li></ul><p>Rank = 24 + 2 + 1 = 27.</p>
+   <div class="fa">Answer: rank of GANIT = <b>27</b>.</div></div></div>
+ <div class="ex bq" id="practice-q35"><div class="q"><span class="qn">35</span><span>12 questions: Section A has 7, B has 5. Attempt 8, Q1 of A compulsory, at least 3 from each section. Ways?</span></div>
+  <div class="sol"><p>Q1 of A is always taken, so the other A-questions come from the 6 left. Possible splits (A, B) with B ≥ 3 and A ≥ 3:</p>
+   <table><tr><th>A, B</th><th>Ways</th><th>Value</th></tr><tr><td>5, 3</td><td><sup>6</sup>C<sub>4</sub> × <sup>5</sup>C<sub>3</sub></td><td>15 × 10 = 150</td></tr><tr><td>4, 4</td><td><sup>6</sup>C<sub>3</sub> × <sup>5</sup>C<sub>4</sub></td><td>20 × 5 = 100</td></tr><tr><td>3, 5</td><td><sup>6</sup>C<sub>2</sub> × <sup>5</sup>C<sub>5</sub></td><td>15 × 1 = 15</td></tr><tr><th colspan="2">Total</th><th>265</th></tr></table>
+   <div class="fa">Answer: <b>265</b> ways.</div></div></div>
+ <div class="ex bq" id="practice-q36"><div class="q"><span class="qn">36</span><span>How many 4-digit numbers can be made from the digits 1, 1, 2, 2, 3, 3, 4, 5?</span></div>
+  <div class="sol"><p>Available: three digits that can appear twice (1, 2, 3) and two that appear once (4, 5). Split by repeats:</p><ul><li><b>All 4 different</b> (from 1, 2, 3, 4, 5): <sup>5</sup>C<sub>4</sub> × 4! = 5 × 24 = 120.</li><li><b>One pair + 2 different:</b> pair from {1, 2, 3} (3 ways), 2 other digits from the remaining 4 (<sup>4</sup>C<sub>2</sub> = 6), arrange 4!/2! = 12 → 3 × 6 × 12 = 216.</li><li><b>Two pairs:</b> <sup>3</sup>C<sub>2</sub> = 3, arrange 4!/(2! 2!) = 6 → 18.</li></ul><p>Total = 120 + 216 + 18 = 354.</p>
+   <div class="fa">Answer: <b>354</b> numbers.</div></div></div>
+ <div class="ex bq" id="practice-q37"><div class="q"><span class="qn">37</span><span>5-letter words using 3 letters of ALGORITHM and 2 letters of DUES. How many?</span></div>
+  <div class="sol"><p>ALGORITHM has 9 different letters; DUES has 4 different letters, none common with ALGORITHM.</p><p>Select: <sup>9</sup>C<sub>3</sub> × <sup>4</sup>C<sub>2</sub> = 84 × 6 = 504. Arrange each set of 5 letters: 5! = 120.</p><p>Words = 504 × 120 = 60480.</p>
+   <div class="fa">Answer: <b>60480</b> words.</div></div></div>
+ <div class="ex bq" id="practice-q38"><div class="q"><span class="qn">38</span><span>Choose 4 cards from 52. How many ways in all, and how many with (i) same suit (ii) four different suits (iii) all face cards (iv) 2 red + 2 black (v) all the same colour?</span></div>
+  <div class="sol"><p>Total = <sup>52</sup>C<sub>4</sub> = 2,70,725.</p><ul><li>(i) 4 × <sup>13</sup>C<sub>4</sub> = 4 × 715 = 2860.</li><li>(ii) 13 × 13 × 13 × 13 = 28561.</li><li>(iii) 12 face cards (J, Q, K of 4 suits): <sup>12</sup>C<sub>4</sub> = 495.</li><li>(iv) <sup>26</sup>C<sub>2</sub> × <sup>26</sup>C<sub>2</sub> = 325 × 325 = 1,05,625.</li><li>(v) all red or all black: 2 × <sup>26</sup>C<sub>4</sub> = 2 × 14950 = 29900.</li></ul>
+   <div class="fa">Answer: total <b>270725</b>; (i) <b>2860</b> (ii) <b>28561</b> (iii) <b>495</b> (iv) <b>105625</b> (v) <b>29900</b>.</div></div></div>
+ <div class="ex bq" id="practice-q39"><div class="q"><span class="qn">39</span><span>How many words from all letters of AGAIN? In dictionary order, which are the 49th and 50th words?</span></div>
+  <div class="sol"><p>AGAIN has 5 letters with A twice: 5!/2! = 60 words.</p><p>Alphabetical order of letters: A, A, G, I, N.</p><ul><li>Start with A (rest G, A, I, N all different): 4! = 24 → words 1–24.</li><li>Start with G (rest A, A, I, N): 4!/2! = 12 → words 25–36.</li><li>Start with I (rest A, A, G, N): 12 → words 37–48.</li><li>Start with N: words 49–60. The first is N A A G I, the second N A A I G.</li></ul>
+   <div class="fa">Answer: <b>60</b> words; 49th word = <b>NAAGI</b>, 50th word = <b>NAAIG</b>.</div></div></div>
+ <div class="ex bq" id="practice-q40"><div class="q"><span class="qn">40</span><span>Paths from (1, 2) to (7, 5) using unit steps Right (R) or Up (U). How many?</span></div>
+  <div class="sol"><p>Steps needed: right 7 − 1 = 6 (R) and up 5 − 2 = 3 (U), 9 steps in all. A path is an arrangement of RRRRRRUUU.</p><p>Number = 9!/(6! 3!) = <sup>9</sup>C<sub>3</sub> = 84.</p>
+   <div class="fa">Answer: <b>84</b> paths.</div></div></div>
+ <div class="ex bq" id="practice-q41"><div class="q"><span class="qn">41</span><span>How many integers greater than 50,00,000 can be formed with the digits 2, 3, 3, 5, 5, 6, 8 (all used)?</span></div>
+  <div class="sol"><p>All 7 digits make a 7-digit number; it is above 5,000,000 when the first digit is 5, 6 or 8.</p><ul><li>First digit 5: rest 2, 3, 3, 5, 6, 8 → 6!/2! = 360.</li><li>First digit 6: rest 2, 3, 3, 5, 5, 8 → 6!/(2! 2!) = 180.</li><li>First digit 8: rest 2, 3, 3, 5, 5, 6 → 6!/(2! 2!) = 180.</li></ul><p>Total = 360 + 180 + 180 = 720.</p>
+   <div class="fa">Answer: <b>720</b> numbers.</div></div></div>
+ <div class="ex bq" id="practice-q42"><div class="q"><span class="qn">42</span><span>A board of 10 directors appoints a president, vice president, secretary and treasurer. Ways?</span></div>
+  <div class="sol"><p>Four different posts, one person per post → order matters: <sup>10</sup>P<sub>4</sub> = 10 × 9 × 8 × 7 = 5040.</p>
+   <div class="fa">Answer: <b>5040</b> ways.</div></div></div>
+
+ <h4 class="ssh" id="practice-case">Case studies (Q43–Q44)</h4>
+ <div class="ex bq" id="practice-q43"><div class="q"><span class="qn">43</span><span>Case study 1 — Investment decisions: 3 private companies, 5 mutual fund schemes, 2 banks. (a) Invest in only one entity (b) one entity of each type (c) two entities of different types.</span></div>
+  <div class="sol"><p><b>(a)</b> Only one entity, from any type → rule of sum: 3 + 5 + 2 = 10.</p>
+   <p><b>(b)</b> One of each, chosen together → rule of product: 3 × 5 × 2 = 30.</p>
+   <p><b>(c)</b> Pairs from two different types: company–fund 3 × 5 = 15, fund–bank 5 × 2 = 10, company–bank 3 × 2 = 6. Total = 15 + 10 + 6 = 31.</p>
+   <div class="fa">Answer: (a) <b>10</b> (b) <b>30</b> (c) <b>31</b>.</div></div></div>
+ <div class="ex bq" id="practice-q44"><div class="q"><span class="qn">44</span><span>Case study 2 — World Cup XI: squad of 8 batsmen, 6 bowlers, 4 all-rounders. (a) XI with exactly 5 batsmen, ≥ 3 bowlers, ≥ 2 all-rounders (b) exactly 5 batsmen, at most 4 bowlers, rest all-rounders (c) the 11 line up with captain at one end and vice-captain at the other.</span></div>
+  <div class="sol"><p>Batsmen in both (a) and (b): <sup>8</sup>C<sub>5</sub> = 56. The other 6 players come from bowlers (B) and all-rounders (AR).</p>
+   <p><b>(a)</b> B ≥ 3, AR ≥ 2, B + AR = 6:</p><table><tr><th>B, AR</th><th>Ways</th></tr><tr><td>3, 3</td><td><sup>6</sup>C<sub>3</sub> × <sup>4</sup>C<sub>3</sub> = 20 × 4 = 80</td></tr><tr><td>4, 2</td><td><sup>6</sup>C<sub>4</sub> × <sup>4</sup>C<sub>2</sub> = 15 × 6 = 90</td></tr><tr><th>Total</th><th>170</th></tr></table><p>XIs = 56 × 170 = 9520.</p>
+   <p><b>(b)</b> B ≤ 4, AR = 6 − B, and AR ≤ 4 (only 4 all-rounders) ⇒ B = 2, 3 or 4: <sup>6</sup>C<sub>2</sub> × <sup>4</sup>C<sub>4</sub> = 15, <sup>6</sup>C<sub>3</sub> × <sup>4</sup>C<sub>3</sub> = 80, <sup>6</sup>C<sub>4</sub> × <sup>4</sup>C<sub>2</sub> = 90 → 185. XIs = 56 × 185 = 10360.</p>
+   <p><b>(c)</b> Captain and vice-captain take the two ends: 2 ways (C at left, VC at right, or the reverse). The other 9 players fill the 9 middle places: 9! = 3,62,880. Total = 2 × 9! = 7,25,760.</p>
+   <div class="fa">Answer: (a) <b>9520</b> (b) <b>10360</b> (c) <b>725760</b>.</div></div></div>
+</section>

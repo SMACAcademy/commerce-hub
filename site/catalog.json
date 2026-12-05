@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-11-28 23:33",
+ "built": "2026-12-05 16:22",
  "sections": [
   {
    "id": "maths",
@@ -88,7 +88,8 @@
      "read": {
       "detail": "site/read/maths/ch01-detail.html",
       "cheat": "site/read/maths/ch01-cheat.html",
-      "quick": "site/read/maths/ch01-quick.html"
+      "quick": "site/read/maths/ch01-quick.html",
+      "answers": "site/read/maths/ch01-answers.html"
      },
      "topics": [
       {
@@ -241,7 +242,8 @@
      "read": {
       "detail": "site/read/maths/ch02-detail.html",
       "cheat": "site/read/maths/ch02-cheat.html",
-      "quick": "site/read/maths/ch02-quick.html"
+      "quick": "site/read/maths/ch02-quick.html",
+      "answers": "site/read/maths/ch02-answers.html"
      },
      "topics": [
       {
@@ -354,7 +356,8 @@
      "read": {
       "detail": "site/read/maths/ch03-detail.html",
       "cheat": "site/read/maths/ch03-cheat.html",
-      "quick": "site/read/maths/ch03-quick.html"
+      "quick": "site/read/maths/ch03-quick.html",
+      "answers": "site/read/maths/ch03-answers.html"
      },
      "topics": [
       {
@@ -442,7 +445,8 @@
      "read": {
       "detail": "site/read/maths/ch04-detail.html",
       "cheat": "site/read/maths/ch04-cheat.html",
-      "quick": "site/read/maths/ch04-quick.html"
+      "quick": "site/read/maths/ch04-quick.html",
+      "answers": "site/read/maths/ch04-answers.html"
      },
      "topics": [
       {
@@ -545,7 +549,8 @@
      "read": {
       "detail": "site/read/maths/ch05-detail.html",
       "cheat": "site/read/maths/ch05-cheat.html",
-      "quick": "site/read/maths/ch05-quick.html"
+      "quick": "site/read/maths/ch05-quick.html",
+      "answers": "site/read/maths/ch05-answers.html"
      },
      "topics": [
       {
@@ -618,7 +623,8 @@
      "read": {
       "detail": "site/read/maths/ch06-detail.html",
       "cheat": "site/read/maths/ch06-cheat.html",
-      "quick": "site/read/maths/ch06-quick.html"
+      "quick": "site/read/maths/ch06-quick.html",
+      "answers": "site/read/maths/ch06-answers.html"
      },
      "topics": [
       {
@@ -751,7 +757,8 @@
      "read": {
       "detail": "site/read/maths/ch07-detail.html",
       "cheat": "site/read/maths/ch07-cheat.html",
-      "quick": "site/read/maths/ch07-quick.html"
+      "quick": "site/read/maths/ch07-quick.html",
+      "answers": "site/read/maths/ch07-answers.html"
      },
      "topics": [
       {
@@ -894,7 +901,8 @@
      "read": {
       "detail": "site/read/maths/ch08-detail.html",
       "cheat": "site/read/maths/ch08-cheat.html",
-      "quick": "site/read/maths/ch08-quick.html"
+      "quick": "site/read/maths/ch08-quick.html",
+      "answers": "site/read/maths/ch08-answers.html"
      },
      "topics": [
       {
@@ -1017,7 +1025,8 @@
      "read": {
       "detail": "site/read/maths/ch09-detail.html",
       "cheat": "site/read/maths/ch09-cheat.html",
-      "quick": "site/read/maths/ch09-quick.html"
+      "quick": "site/read/maths/ch09-quick.html",
+      "answers": "site/read/maths/ch09-answers.html"
      },
      "topics": [
       {
@@ -1125,7 +1134,8 @@
      "read": {
       "detail": "site/read/maths/ch10-detail.html",
       "cheat": "site/read/maths/ch10-cheat.html",
-      "quick": "site/read/maths/ch10-quick.html"
+      "quick": "site/read/maths/ch10-quick.html",
+      "answers": "site/read/maths/ch10-answers.html"
      },
      "topics": [
       {
@@ -1238,7 +1248,8 @@
      "read": {
       "detail": "site/read/maths/ch11-detail.html",
       "cheat": "site/read/maths/ch11-cheat.html",
-      "quick": "site/read/maths/ch11-quick.html"
+      "quick": "site/read/maths/ch11-quick.html",
+      "answers": "site/read/maths/ch11-answers.html"
      },
      "topics": [
       {
@@ -1336,7 +1347,8 @@
      "read": {
       "detail": "site/read/maths/ch12-detail.html",
       "cheat": "site/read/maths/ch12-cheat.html",
-      "quick": "site/read/maths/ch12-quick.html"
+      "quick": "site/read/maths/ch12-quick.html",
+      "answers": "site/read/maths/ch12-answers.html"
      },
      "topics": [
       {
@@ -1434,7 +1446,8 @@
      "read": {
       "detail": "site/read/maths/ch13-detail.html",
       "cheat": "site/read/maths/ch13-cheat.html",
-      "quick": "site/read/maths/ch13-quick.html"
+      "quick": "site/read/maths/ch13-quick.html",
+      "answers": "site/read/maths/ch13-answers.html"
      },
      "topics": [
       {
@@ -1527,7 +1540,8 @@
      "read": {
       "detail": "site/read/maths/ch14-detail.html",
       "cheat": "site/read/maths/ch14-cheat.html",
-      "quick": "site/read/maths/ch14-quick.html"
+      "quick": "site/read/maths/ch14-quick.html",
+      "answers": "site/read/maths/ch14-answers.html"
      },
      "topics": [
       {
@@ -1635,7 +1649,8 @@
      "read": {
       "detail": "site/read/maths/ch15-detail.html",
       "cheat": "site/read/maths/ch15-cheat.html",
-      "quick": "site/read/maths/ch15-quick.html"
+      "quick": "site/read/maths/ch15-quick.html",
+      "answers": "site/read/maths/ch15-answers.html"
      },
      "topics": [
       {
@@ -1758,7 +1773,8 @@
      "read": {
       "detail": "site/read/maths/ch16-detail.html",
       "cheat": "site/read/maths/ch16-cheat.html",
-      "quick": "site/read/maths/ch16-quick.html"
+      "quick": "site/read/maths/ch16-quick.html",
+      "answers": "site/read/maths/ch16-answers.html"
      },
      "topics": [
       {
@@ -5324,7 +5340,8 @@
      "read": {
       "detail": "site/read/bst/ch01-detail.html",
       "cheat": "site/read/bst/ch01-cheat.html",
-      "quick": "site/read/bst/ch01-quick.html"
+      "quick": "site/read/bst/ch01-quick.html",
+      "answers": "site/read/bst/ch01-answers.html"
      },
      "topics": [
       {
@@ -5491,7 +5508,8 @@
      "read": {
       "detail": "site/read/bst/ch02-detail.html",
       "cheat": "site/read/bst/ch02-cheat.html",
-      "quick": "site/read/bst/ch02-quick.html"
+      "quick": "site/read/bst/ch02-quick.html",
+      "answers": "site/read/bst/ch02-answers.html"
      },
      "topics": [
       {
@@ -5648,7 +5666,8 @@
      "read": {
       "detail": "site/read/bst/ch03-detail.html",
       "cheat": "site/read/bst/ch03-cheat.html",
-      "quick": "site/read/bst/ch03-quick.html"
+      "quick": "site/read/bst/ch03-quick.html",
+      "answers": "site/read/bst/ch03-answers.html"
      },
      "topics": [
       {
@@ -5780,7 +5799,8 @@
      "read": {
       "detail": "site/read/bst/ch04-detail.html",
       "cheat": "site/read/bst/ch04-cheat.html",
-      "quick": "site/read/bst/ch04-quick.html"
+      "quick": "site/read/bst/ch04-quick.html",
+      "answers": "site/read/bst/ch04-answers.html"
      },
      "topics": [
       {
@@ -5922,7 +5942,8 @@
      "read": {
       "detail": "site/read/bst/ch05-detail.html",
       "cheat": "site/read/bst/ch05-cheat.html",
-      "quick": "site/read/bst/ch05-quick.html"
+      "quick": "site/read/bst/ch05-quick.html",
+      "answers": "site/read/bst/ch05-answers.html"
      },
      "topics": [
       {
@@ -6039,7 +6060,8 @@
      "read": {
       "detail": "site/read/bst/ch06-detail.html",
       "cheat": "site/read/bst/ch06-cheat.html",
-      "quick": "site/read/bst/ch06-quick.html"
+      "quick": "site/read/bst/ch06-quick.html",
+      "answers": "site/read/bst/ch06-answers.html"
      },
      "topics": [
       {
@@ -6176,7 +6198,8 @@
      "read": {
       "detail": "site/read/bst/ch07-detail.html",
       "cheat": "site/read/bst/ch07-cheat.html",
-      "quick": "site/read/bst/ch07-quick.html"
+      "quick": "site/read/bst/ch07-quick.html",
+      "answers": "site/read/bst/ch07-answers.html"
      },
      "topics": [
       {
@@ -6278,7 +6301,8 @@
      "read": {
       "detail": "site/read/bst/ch08-detail.html",
       "cheat": "site/read/bst/ch08-cheat.html",
-      "quick": "site/read/bst/ch08-quick.html"
+      "quick": "site/read/bst/ch08-quick.html",
+      "answers": "site/read/bst/ch08-answers.html"
      },
      "topics": [
       {
@@ -6440,7 +6464,8 @@
      "read": {
       "detail": "site/read/bst/ch09-detail.html",
       "cheat": "site/read/bst/ch09-cheat.html",
-      "quick": "site/read/bst/ch09-quick.html"
+      "quick": "site/read/bst/ch09-quick.html",
+      "answers": "site/read/bst/ch09-answers.html"
      },
      "topics": [
       {
@@ -6597,7 +6622,8 @@
      "read": {
       "detail": "site/read/bst/ch10-detail.html",
       "cheat": "site/read/bst/ch10-cheat.html",
-      "quick": "site/read/bst/ch10-quick.html"
+      "quick": "site/read/bst/ch10-quick.html",
+      "answers": "site/read/bst/ch10-answers.html"
      },
      "topics": [
       {
@@ -6789,7 +6815,8 @@
      "read": {
       "detail": "site/read/bst/ch11-detail.html",
       "cheat": "site/read/bst/ch11-cheat.html",
-      "quick": "site/read/bst/ch11-quick.html"
+      "quick": "site/read/bst/ch11-quick.html",
+      "answers": "site/read/bst/ch11-answers.html"
      },
      "topics": [
       {
@@ -7045,7 +7072,8 @@
      "read": {
       "detail": "site/read/eco11/ch01-detail.html",
       "cheat": "site/read/eco11/ch01-cheat.html",
-      "quick": "site/read/eco11/ch01-quick.html"
+      "quick": "site/read/eco11/ch01-quick.html",
+      "answers": "site/read/eco11/ch01-answers.html"
      },
      "topics": [
       {
@@ -7157,7 +7185,8 @@
      "read": {
       "detail": "site/read/eco11/ch02-detail.html",
       "cheat": "site/read/eco11/ch02-cheat.html",
-      "quick": "site/read/eco11/ch02-quick.html"
+      "quick": "site/read/eco11/ch02-quick.html",
+      "answers": "site/read/eco11/ch02-answers.html"
      },
      "topics": [
       {
@@ -7284,7 +7313,8 @@
      "read": {
       "detail": "site/read/eco11/ch03-detail.html",
       "cheat": "site/read/eco11/ch03-cheat.html",
-      "quick": "site/read/eco11/ch03-quick.html"
+      "quick": "site/read/eco11/ch03-quick.html",
+      "answers": "site/read/eco11/ch03-answers.html"
      },
      "topics": [
       {
@@ -7416,7 +7446,8 @@
      "read": {
       "detail": "site/read/eco11/ch04-detail.html",
       "cheat": "site/read/eco11/ch04-cheat.html",
-      "quick": "site/read/eco11/ch04-quick.html"
+      "quick": "site/read/eco11/ch04-quick.html",
+      "answers": "site/read/eco11/ch04-answers.html"
      },
      "topics": [
       {
@@ -7538,7 +7569,8 @@
      "read": {
       "detail": "site/read/eco11/ch05-detail.html",
       "cheat": "site/read/eco11/ch05-cheat.html",
-      "quick": "site/read/eco11/ch05-quick.html"
+      "quick": "site/read/eco11/ch05-quick.html",
+      "answers": "site/read/eco11/ch05-answers.html"
      },
      "topics": [
       {
@@ -7670,7 +7702,8 @@
      "read": {
       "detail": "site/read/eco11/ch06-detail.html",
       "cheat": "site/read/eco11/ch06-cheat.html",
-      "quick": "site/read/eco11/ch06-quick.html"
+      "quick": "site/read/eco11/ch06-quick.html",
+      "answers": "site/read/eco11/ch06-answers.html"
      },
      "topics": [
       {
@@ -7777,7 +7810,8 @@
      "read": {
       "detail": "site/read/eco11/ch07-detail.html",
       "cheat": "site/read/eco11/ch07-cheat.html",
-      "quick": "site/read/eco11/ch07-quick.html"
+      "quick": "site/read/eco11/ch07-quick.html",
+      "answers": "site/read/eco11/ch07-answers.html"
      },
      "topics": [
       {
@@ -7904,7 +7938,8 @@
      "read": {
       "detail": "site/read/eco11/ch08-detail.html",
       "cheat": "site/read/eco11/ch08-cheat.html",
-      "quick": "site/read/eco11/ch08-quick.html"
+      "quick": "site/read/eco11/ch08-quick.html",
+      "answers": "site/read/eco11/ch08-answers.html"
      },
      "topics": [
       {
@@ -8036,7 +8071,8 @@
      "read": {
       "detail": "site/read/eco11/ch09-detail.html",
       "cheat": "site/read/eco11/ch09-cheat.html",
-      "quick": "site/read/eco11/ch09-quick.html"
+      "quick": "site/read/eco11/ch09-quick.html",
+      "answers": "site/read/eco11/ch09-answers.html"
      },
      "topics": [
       {
@@ -8158,7 +8194,8 @@
      "read": {
       "detail": "site/read/eco11/ch10-detail.html",
       "cheat": "site/read/eco11/ch10-cheat.html",
-      "quick": "site/read/eco11/ch10-quick.html"
+      "quick": "site/read/eco11/ch10-quick.html",
+      "answers": "site/read/eco11/ch10-answers.html"
      },
      "topics": [
       {
@@ -8335,7 +8372,8 @@
      "read": {
       "detail": "site/read/eco11/ch11-detail.html",
       "cheat": "site/read/eco11/ch11-cheat.html",
-      "quick": "site/read/eco11/ch11-quick.html"
+      "quick": "site/read/eco11/ch11-quick.html",
+      "answers": "site/read/eco11/ch11-answers.html"
      },
      "topics": [
       {
@@ -8462,7 +8500,8 @@
      "read": {
       "detail": "site/read/eco11/ch12-detail.html",
       "cheat": "site/read/eco11/ch12-cheat.html",
-      "quick": "site/read/eco11/ch12-quick.html"
+      "quick": "site/read/eco11/ch12-quick.html",
+      "answers": "site/read/eco11/ch12-answers.html"
      },
      "topics": [
       {
@@ -8579,7 +8618,8 @@
      "read": {
       "detail": "site/read/eco11/ch13-detail.html",
       "cheat": "site/read/eco11/ch13-cheat.html",
-      "quick": "site/read/eco11/ch13-quick.html"
+      "quick": "site/read/eco11/ch13-quick.html",
+      "answers": "site/read/eco11/ch13-answers.html"
      },
      "topics": [
       {

@@ -6,8 +6,8 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const KIND = {detail: ['📘', 'Notes'], cheat: ['🗂️', 'Cheat sheet'], quick: ['⚡', 'One-glance']};
-  const SHORT = {'Cheat sheet': 'Cheat', 'One-glance': 'Glance', 'Foundation lab': 'Basics lab', 'Practise & test': 'Test'};
+  const KIND = {detail: ['📘', 'Notes'], cheat: ['🗂️', 'Cheat sheet'], quick: ['⚡', 'One-glance'], answers: ['✍️', 'Book answers']};
+  const SHORT = {'Cheat sheet': 'Cheat', 'One-glance': 'Glance', 'Foundation lab': 'Basics lab', 'Practise & test': 'Test', 'Book answers': 'Answers'};
   const lbl2 = l => SHORT[l] ? `<span class="l">${l}</span><span class="s">${SHORT[l]}</span>` : l;
   const size = kb => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
   const pg = f => f && f.pages ? `${f.pages} page${f.pages > 1 ? 's' : ''}` : '';
@@ -57,7 +57,7 @@
   }
   function chapRow(sec, ch, showSec) {
     const name = ch.num != null ? `Ch ${ch.num} · ${ch.title}` : ch.title, read = ch.read || {};
-    const docs = ['detail', 'cheat', 'quick'].map(k => read[k] ? readPill(read[k], k, `${name} — ${KIND[k][1]}`, sec.short) : ch.files[k] ? pill(ch.files[k], k, `${name} — ${KIND[k][1]}`, sec.short) : '').filter(Boolean);
+    const docs = ['detail', 'cheat', 'quick', 'answers'].map(k => read[k] ? readPill(read[k], k, `${name} — ${KIND[k][1]}`, sec.short) : ch.files[k] ? pill(ch.files[k], k, `${name} — ${KIND[k][1]}`, sec.short) : '').filter(Boolean);
     const pills = [...(ch.labs || []).map(L => labPill(L, sec.short)), ...(ch.apps || []).map(A => appPill(A, sec.short)), ...docs];
     return `<div class="chap" style="--sa:var(--${sec.accent})"><div class="cn">${ch.num != null ? ch.num : '★'}</div><div class="ct">${showSec ? `<span class="sbadge">${esc(sec.short)}</span>` : ''}<span class="cnn">${ch.num != null ? ch.num + '.' : ''}</span><b>${esc(ch.title)}</b></div>${ch.sub ? `<div class="csub">${esc(ch.sub)}</div>` : '<div></div>'}<div class="pills">${pills.join('')}</div></div>`;
   }

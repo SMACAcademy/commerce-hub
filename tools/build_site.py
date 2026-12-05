@@ -145,7 +145,7 @@ def build_chapters(cfg, sec_id):
 
 
 # ---------- HTML reading pages: one page per chapter fragment, with a topic menu ----------
-KINDS = [('detail', 'Notes', '📘'), ('cheat', 'Cheat sheet', '🗂️'), ('quick', 'One-glance', '⚡')]
+KINDS = [('detail', 'Notes', '📘'), ('cheat', 'Cheat sheet', '🗂️'), ('quick', 'One-glance', '⚡'), ('answers', 'Book answers', '✍️')]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">'
 
 
@@ -166,11 +166,15 @@ def prepare(html_src, kind):
         tag, attrs, inner = m.group(1), m.group(2) or '', m.group(3)
         cls = re.search(r'class="([^"]*)"', attrs)
         cls = cls.group(1).split() if cls else []
-        if kind == 'detail' and has_sh:
+        if kind in ('detail', 'answers') and has_sh:
             level = 1 if (tag == 'h3' and 'sh' in cls) else 2 if (tag == 'h4' and 'ssh' in cls) else 0
         else:
             level = 1 if tag == 'h3' else 0
-        if not level or 'id=' in attrs:
+        if not level:
+            return m.group(0)
+        given = re.search(r'(?:^|\s)id="([^"]+)"', attrs)
+        if given:  # keep the fragment's own id (Book answers use ids like cyp-1-2) and still list it
+            used.add(given.group(1)); toc.append((level, given.group(1), strip(inner)))
             return m.group(0)
         hid = slug(inner, used)
         toc.append((level, hid, strip(inner)))
@@ -223,7 +227,7 @@ def write_reader(cfg, sec, entries):
                 target = o['read'].get(kind) or o['read'].get('detail') or next(iter(o['read'].values()))
                 ot = f"Ch {o['num']} · {o['title']}" if o.get('num') is not None else o['title']
                 nav.append(f'<a class="pn-{"prev" if arrow == "←" else "next"}" href="{esc(os.path.basename(target))}"><small>{"Previous" if arrow == "←" else "Next"}</small><b>{arrow} {esc(ot)}</b></a>')
-        tabs = ''.join(f'<a class="rtab{" on" if k == kind else ""}" href="{esc(os.path.basename(e["read"][k]))}">{ic} {l}</a>' for k, l, ic in KINDS if k in e['read'])
+        tabs = ''.join(f'<a class="rtab{" on" if k == kind else ""}" href="{esc(os.path.basename(e["read"][k]))}"><i>{ic}</i> {l}</a>' for k, l, ic in KINDS if k in e['read'])
         pdf = e['files'].get(kind)
         pdf_link = f'<a class="rbtn" href="{up}site/view.html?f={esc(urllib_quote(pdf["path"]))}&amp;t={esc(urllib_quote(ctitle + " — " + label))}" title="Open the printable PDF">PDF</a>' if pdf else ''
         app_link = ''.join(f'<a class="rbtn app" href="{up}{esc(a["path"])}{esc(a["route"])}" title="{esc(a["what"] or "Practise this chapter")} — {esc(a["title"])}">{a.get("icon", "🌐")} {esc(a.get("label", "Practise"))}</a>' for a in e.get('apps', []))

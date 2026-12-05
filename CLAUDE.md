@@ -375,6 +375,13 @@ Full how-to: `site/README.md`. Published on GitHub Pages (§10); `serve_site.py`
   contents `index.html`. It adds ids to `h3.sh`/`h4.ssh` (Notes) or card `h3` (Cheat/One-glance) for the Topics menu,
   wraps tables in `.tw` for sideways scrolling, and links the subject's own `src/style.css` + `site/read.css`
   (which re-bases the A4 pt sizes to screen em, single column under 720 px). Generated files are committed.
+- **✍️ Book answers (2026-12-05)**: a 4th reading page per chapter (`KINDS` in `build_site.py`, tab + hub pill "Book answers",
+  "Answers" on phones), from `src/frag/chNN_answers.html` (web only, no PDF). It answers every textbook exercise **in the book's
+  order and numbering** — Applied Maths: Check your progress n.m, Practice exercise, Case studies, Assertion–Reason; NCERT:
+  the end-of-chapter exercises — with a Jump-to bar, a question-number index per section, `#<section>-qN` anchors and a
+  "Hide answers (test yourself)" switch (`hub:hideans`). Spec: `site/BOOK-ANSWERS.md`; check with
+  `python tools/check_answers.py <frags>` (must print OK). Done for all Class 11 Maths (16), BST (11), Eco (13) chapters
+  (1,042 questions); Accountancy waits for the NCERT books (keac1/keac2). Fragment ids given on `h3.sh` are kept for the Topics menu.
 - Home page (`index.html`, `site/app.js`, `site/app.css` with the kit tokens): subject chips, search over chapters,
   577 topics and labs, "Continue where you left off", "Save for offline" per subject. PDFs open in `site/view.html`
   (vendored PDF.js 3.11.174, remembers the page). `sw.js` = network-first for pages/app files, cache-first for PDFs.

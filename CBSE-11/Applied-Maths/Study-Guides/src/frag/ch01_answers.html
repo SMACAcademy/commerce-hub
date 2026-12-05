@@ -1,0 +1,294 @@
+<section class="chap t1">
+ <div class="chead"><div><div class="cnum">Chapter 1 · Book answers</div><h2>Numbers and Quantification</h2>
+  <div class="sub">Every exercise of the book, in the book's order and numbering, answered step by step.</div></div><div class="cmeta">Unit I · 10 marks</div></div>
+ <div class="bqnav"><span>Jump to:</span><a href="#cyp-1-1">Check your progress 1.1</a><a href="#cyp-1-2">1.2</a><a href="#cyp-1-3">1.3</a><a href="#cyp-1-4">1.4</a><a href="#cyp-1-5">1.5</a><a href="#practice">Practice exercise</a><a href="#case">Case study</a><a href="#ar">Assertion–Reason</a></div>
+ <div class="tip"><h4>💡 How to use this page</h4>Find the section and tap the question number. Try the question in your book first, then read the working. Questions are shown in short form: the data and numbers are the book's, the wording is ours. A bar over a characteristic (<span style="text-decoration:overline">2</span>.7482) means −2 + 0.7482.</div>
+ <div class="bqtool"></div>
+
+ <!-- ===================== CYP 1.1 ===================== -->
+ <h3 class="sh" id="cyp-1-1">✏️ Check your progress 1.1</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-1-1-q1">1</a><a href="#cyp-1-1-q2">2</a></div>
+ <div class="ex bq" id="cyp-1-1-q1"><div class="q"><span class="qn">1</span><span>Write in decimal notation: (i) (1010101100110)<sub>2</sub> (ii) (101011000110)<sub>2</sub> (iii) (101111100110)<sub>2</sub> (iv) (1000000000110)<sub>2</sub></span></div>
+  <div class="sol"><p><b>Method:</b> number the places from the right starting at 0. Each <b>1</b> in place n is worth 2<sup>n</sup>; add these values (the 0s add nothing).</p>
+   <ol><li>(1010101100110)<sub>2</sub> = 2<sup>12</sup> + 2<sup>10</sup> + 2<sup>8</sup> + 2<sup>6</sup> + 2<sup>5</sup> + 2<sup>2</sup> + 2<sup>1</sup> = 4096 + 1024 + 256 + 64 + 32 + 4 + 2 = <b>5478</b></li>
+   <li>(101011000110)<sub>2</sub> = 2<sup>11</sup> + 2<sup>9</sup> + 2<sup>7</sup> + 2<sup>6</sup> + 2<sup>2</sup> + 2<sup>1</sup> = 2048 + 512 + 128 + 64 + 4 + 2 = <b>2758</b></li>
+   <li>(101111100110)<sub>2</sub> = 2<sup>11</sup> + 2<sup>9</sup> + 2<sup>8</sup> + 2<sup>7</sup> + 2<sup>6</sup> + 2<sup>5</sup> + 2<sup>2</sup> + 2<sup>1</sup> = 2048 + 512 + 256 + 128 + 64 + 32 + 4 + 2 = <b>3046</b></li>
+   <li>(1000000000110)<sub>2</sub> = 2<sup>12</sup> + 2<sup>2</sup> + 2<sup>1</sup> = 4096 + 4 + 2 = <b>4102</b></li></ol>
+   <div class="fa">Answer: (i) <b>5478</b> (ii) <b>2758</b> (iii) <b>3046</b> (iv) <b>4102</b></div></div></div>
+ <div class="ex bq" id="cyp-1-1-q2"><div class="q"><span class="qn">2</span><span>Write 654321, 1000001, 56237801 and 246809753 in binary notation.</span></div>
+  <div class="sol"><p><b>Method:</b> divide by 2 again and again, note each remainder, and read the remainders from the <b>last to the first</b> (bottom to top).</p>
+   <p>654321: 327160 r1 → 163580 r0 → 81790 r0 → 40895 r0 → 20447 r1 → 10223 r1 → 5111 r1 → 2555 r1 → 1277 r1 → 638 r1 → 319 r0 → 159 r1 → 79 r1 → 39 r1 → 19 r1 → 9 r1 → 4 r1 → 2 r0 → 1 r0 → 0 r1. Reading upwards: (10011111101111110001)<sub>2</sub>.<br>
+   Check: 2<sup>19</sup> + 2<sup>16</sup> + 2<sup>15</sup> + 2<sup>14</sup> + 2<sup>13</sup> + 2<sup>12</sup> + 2<sup>11</sup> + 2<sup>9</sup> + 2<sup>8</sup> + 2<sup>7</sup> + 2<sup>6</sup> + 2<sup>5</sup> + 2<sup>4</sup> + 2<sup>0</sup> = 654321 ✓</p>
+   <p>1000001: 500000 r1 → 250000 r0 → 125000 r0 → 62500 r0 → 31250 r0 → 15625 r0 → 7812 r1 → 3906 r0 → 1953 r0 → 976 r1 → 488 r0 → 244 r0 → 122 r0 → 61 r0 → 30 r1 → 15 r0 → 7 r1 → 3 r1 → 1 r1 → 0 r1. Reading upwards: (11110100001001000001)<sub>2</sub>.</p>
+   <p>The same ladder gives 56237801 = (11010110100001111011101001)<sub>2</sub> (26 digits) and 246809753 = (1110101101100000010010011001)<sub>2</sub> (28 digits).</p>
+   <div class="bk">📕 Book note: the question says "decimal notation", but these numbers are already decimal; the book's key converts them to <b>binary</b>, so that is what is asked. For the last number the key prints 2468097531 (an extra 1) and gives (10010011010011010101111101111011)<sub>2</sub>, which equals 2,471,321,467, not either number. The binary form of 246809753 is the one given above.</div>
+   <div class="fa">Answer: 654321 = <b>(10011111101111110001)<sub>2</sub></b>; 1000001 = <b>(11110100001001000001)<sub>2</sub></b>; 56237801 = <b>(11010110100001111011101001)<sub>2</sub></b>; 246809753 = <b>(1110101101100000010010011001)<sub>2</sub></b></div></div></div>
+
+ <!-- ===================== CYP 1.2 ===================== -->
+ <h3 class="sh" id="cyp-1-2">✏️ Check your progress 1.2</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-1-2-q1">1</a><a href="#cyp-1-2-q2">2</a><a href="#cyp-1-2-q3">3</a><a href="#cyp-1-2-q4">4</a></div>
+ <div class="ex bq" id="cyp-1-2-q1"><div class="q"><span class="qn">1</span><span>Simplify a = x<sup>1/5</sup> · x<sup>4/5</sup></span></div>
+  <div class="sol"><p>Same base, multiplying ⇒ <b>add</b> the indices: a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>.</p><p>a = x<sup>1/5 + 4/5</sup> = x<sup>5/5</sup> = x<sup>1</sup></p>
+   <div class="fa">Answer: <b>a = x</b></div></div></div>
+ <div class="ex bq" id="cyp-1-2-q2"><div class="q"><span class="qn">2</span><span>Simplify a = x<sup>2</sup> ÷ x<sup>3/2</sup></span></div>
+  <div class="sol"><p>Same base, dividing ⇒ <b>subtract</b> the indices: a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>.</p><p>a = x<sup>2 − 3/2</sup> = x<sup>1/2</sup> = √x</p>
+   <div class="fa">Answer: <b>a = x<sup>1/2</sup></b> (= √x)</div></div></div>
+ <div class="ex bq" id="cyp-1-2-q3"><div class="q"><span class="qn">3</span><span>Simplify a = (x<sup>5/3</sup>)<sup>6</sup></span></div>
+  <div class="sol"><p>Power of a power ⇒ <b>multiply</b> the indices: (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>.</p><p>a = x<sup>(5/3) × 6</sup> = x<sup>10</sup></p>
+   <div class="fa">Answer: <b>a = x<sup>10</sup></b></div></div></div>
+ <div class="ex bq" id="cyp-1-2-q4"><div class="q"><span class="qn">4</span><span>Simplify a = x<sup>3</sup>y<sup>4</sup> / (x<sup>5</sup>y<sup>2</sup>)</span></div>
+  <div class="sol"><p>Treat each base separately: x<sup>3−5</sup> · y<sup>4−2</sup> = x<sup>−2</sup> y<sup>2</sup>.</p><p>A negative index means reciprocal: x<sup>−2</sup> = 1/x<sup>2</sup>.</p>
+   <div class="fa">Answer: <b>a = y<sup>2</sup>/x<sup>2</sup></b></div></div></div>
+
+ <!-- ===================== CYP 1.3 ===================== -->
+ <h3 class="sh" id="cyp-1-3">✏️ Check your progress 1.3</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-1-3-q1">1</a><a href="#cyp-1-3-q2">2</a><a href="#cyp-1-3-q3">3</a><a href="#cyp-1-3-q4">4</a><a href="#cyp-1-3-q5">5</a><a href="#cyp-1-3-q6">6</a></div>
+ <div class="ex bq" id="cyp-1-3-q1"><div class="q"><span class="qn">1</span><span>Prove: (i) log 15 = log 3 + log 5 (ii) log 500 = 2 log 2 + 3 log 5 (iii) log(1 × 2 × 3) = log 1 + log 2 + log 3 (iv) log(x<sup>2</sup>/yz) + log(y<sup>2</sup>/zx) + log(z<sup>2</sup>/xy) = 0</span></div>
+  <div class="sol"><p>Laws used: <b>product</b> log(mn) = log m + log n; <b>power</b> log m<sup>n</sup> = n log m.</p>
+   <ol><li>log 15 = log(3 × 5) = log 3 + log 5 (product law).</li>
+   <li>500 = 4 × 125 = 2<sup>2</sup> × 5<sup>3</sup>. So log 500 = log 2<sup>2</sup> + log 5<sup>3</sup> = 2 log 2 + 3 log 5.</li>
+   <li>log(1 × 2 × 3) = log 1 + log 2 + log 3 by the product law (applied twice). As a check, log 1 = 0, so both sides equal log 6.</li>
+   <li>LHS = log[(x<sup>2</sup>/yz) × (y<sup>2</sup>/zx) × (z<sup>2</sup>/xy)] = log[x<sup>2</sup>y<sup>2</sup>z<sup>2</sup> / (x<sup>2</sup>y<sup>2</sup>z<sup>2</sup>)] = log 1 = 0 = RHS.</li></ol>
+   <div class="fa">Answer: all four results are <b>proved</b> using the product and power laws (in (iv) the product inside the log is 1, and log 1 = 0).</div></div></div>
+ <div class="ex bq" id="cyp-1-3-q2"><div class="q"><span class="qn">2</span><span>Expand log<sub>b</sub>(a<sup>a</sup>b<sup>b</sup> / c<sup>c</sup>d<sup>d</sup>)</span></div>
+  <div class="sol"><p>Quotient law, then product law, then power law:</p>
+   <p>= log<sub>b</sub> a<sup>a</sup> + log<sub>b</sub> b<sup>b</sup> − log<sub>b</sub> c<sup>c</sup> − log<sub>b</sub> d<sup>d</sup> = a log<sub>b</sub> a + b log<sub>b</sub> b − c log<sub>b</sub> c − d log<sub>b</sub> d</p>
+   <p>Since log<sub>b</sub> b = 1, the second term is just b.</p>
+   <div class="fa">Answer: <b>a log<sub>b</sub> a + b − c log<sub>b</sub> c − d log<sub>b</sub> d</b></div></div></div>
+ <div class="ex bq" id="cyp-1-3-q3"><div class="q"><span class="qn">3</span><span>Expand log<sub>b</sub>(4x<sup>6</sup> / 9y<sup>7</sup>)</span></div>
+  <div class="sol"><p>Write 4 = 2<sup>2</sup> and 9 = 3<sup>2</sup>, then split:</p>
+   <p>= log<sub>b</sub> 2<sup>2</sup> + log<sub>b</sub> x<sup>6</sup> − log<sub>b</sub> 3<sup>2</sup> − log<sub>b</sub> y<sup>7</sup></p>
+   <div class="fa">Answer: <b>2 log<sub>b</sub> 2 + 6 log<sub>b</sub> x − 2 log<sub>b</sub> 3 − 7 log<sub>b</sub> y</b></div></div></div>
+ <div class="ex bq" id="cyp-1-3-q4"><div class="q"><span class="qn">4</span><span>Simplify log<sub>10</sub> a + log<sub>10</sub> b<sup>2</sup> + log<sub>10</sub> c<sup>3</sup></span></div>
+  <div class="sol"><p>Same base, a sum of logs ⇒ one log of the product.</p>
+   <div class="fa">Answer: <b>log<sub>10</sub>(ab<sup>2</sup>c<sup>3</sup>)</b></div></div></div>
+ <div class="ex bq" id="cyp-1-3-q5"><div class="q"><span class="qn">5</span><span>Simplify log<sub>a</sub> a − log<sub>b</sub> b<sup>2</sup> + log<sub>c</sub> c<sup>3</sup> − log<sub>d</sub> d<sup>4</sup></span></div>
+  <div class="sol"><p>Use log<sub>k</sub> k<sup>n</sup> = n log<sub>k</sub> k = n (because log<sub>k</sub> k = 1).</p>
+   <p>= 1 − 2 + 3 − 4 = −2</p>
+   <div class="fa">Answer: <b>−2</b></div></div></div>
+ <div class="ex bq" id="cyp-1-3-q6"><div class="q"><span class="qn">6</span><span>Simplify: (i) (3/2) log 4 + (1/3) log 27 + 2 log 5 − log 6 − 2 (ii) log 25 + log 200 (iii) log<sub>5</sub>(x<sup>2</sup> − 1) − log<sub>5</sub>(x − 1)</span></div>
+  <div class="sol"><ol><li>(3/2) log 4 = log 4<sup>3/2</sup> = log 8; (1/3) log 27 = log 3; 2 log 5 = log 25.<br>So the logs give log(8 × 3 × 25 ÷ 6) = log 100 = 2. Then 2 − 2 = <b>0</b>.</li>
+   <li>log 25 + log 200 = log 5000 = log(5 × 1000) = log 5 + 3 (≈ 3.6990).</li>
+   <li>log<sub>5</sub>[(x<sup>2</sup> − 1)/(x − 1)] = log<sub>5</sub>[(x − 1)(x + 1)/(x − 1)] = log<sub>5</sub>(x + 1), valid for x &gt; 1.</li></ol>
+   <div class="fa">Answer: (i) <b>0</b> (ii) <b>log 5 + 3</b> (= log 5000 ≈ 3.6990) (iii) <b>log<sub>5</sub>(x + 1)</b></div></div></div>
+
+ <!-- ===================== CYP 1.4 ===================== -->
+ <h3 class="sh" id="cyp-1-4">✏️ Check your progress 1.4</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-1-4-q1">1</a><a href="#cyp-1-4-q2">2</a></div>
+ <div class="ex bq" id="cyp-1-4-q1"><div class="q"><span class="qn">1</span><span>log x = <span style="text-decoration:overline">1</span>.4914 and log y = 2.4669. Find (i) xy (ii) x/y (iii) x<sup>3</sup>/y<sup>2</sup>.</span></div>
+  <div class="sol"><p>First write the bar log as an ordinary number: <span style="text-decoration:overline">1</span>.4914 = −1 + 0.4914 = −0.5086.</p>
+   <ol><li>log(xy) = log x + log y = −0.5086 + 2.4669 = 1.9583. Antilog of .9583 → 9084; characteristic 1 ⇒ 2 digits before the point ⇒ xy ≈ 90.84.</li>
+   <li>log(x/y) = −0.5086 − 2.4669 = −2.9755 = −3 + 0.0245 = <span style="text-decoration:overline">3</span>.0245. Antilog of .0245 → 1058; characteristic −3 ⇒ two zeros after the point ⇒ x/y ≈ 0.001058.</li>
+   <li>log(x<sup>3</sup>/y<sup>2</sup>) = 3(−0.5086) − 2(2.4669) = −1.5258 − 4.9338 = −6.4596 = <span style="text-decoration:overline">7</span>.5404. Antilog of .5404 → 3471; characteristic −7 ⇒ six zeros after the point ⇒ 0.0000003471 = 3.471 × 10<sup>−7</sup>.</li></ol>
+   <div class="bk">📕 Book note: the key prints 0.9090, 0.106 and 0.347. With the bar as printed the answers are 90.84, 0.001058 and 3.471 × 10<sup>−7</sup>. The key's 0.106 and 0.347 are what you get if the bar is dropped (log x = 1.4914: xy ≈ 9084, x/y ≈ 0.1058, x<sup>3</sup>/y<sup>2</sup> ≈ 0.3471); its 0.9090 fits neither reading.</div>
+   <div class="fa">Answer: (i) <b>xy ≈ 90.84</b> (ii) <b>x/y ≈ 0.001058</b> (iii) <b>x<sup>3</sup>/y<sup>2</sup> ≈ 3.471 × 10<sup>−7</sup></b></div></div></div>
+ <div class="ex bq" id="cyp-1-4-q2"><div class="q"><span class="qn">2</span><span>Write the logarithm of 2<sup>32</sup> and use it to find the number of digits in 2<sup>32</sup>.</span></div>
+  <div class="sol"><p>log 2<sup>32</sup> = 32 log 2 = 32 × 0.3010 = 9.632.</p>
+   <p>Characteristic = 9. A number whose characteristic is n (n ≥ 0) has <b>n + 1 digits</b> before the decimal point, so 2<sup>32</sup> has 9 + 1 = 10 digits. (Check: 2<sup>32</sup> = 4,294,967,296.)</p>
+   <div class="fa">Answer: log 2<sup>32</sup> = <b>9.632</b>; 2<sup>32</sup> has <b>10 digits</b></div></div></div>
+
+ <!-- ===================== CYP 1.5 ===================== -->
+ <h3 class="sh" id="cyp-1-5">✏️ Check your progress 1.5</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-1-5-q1">1</a><a href="#cyp-1-5-q2">2</a><a href="#cyp-1-5-q3">3</a><a href="#cyp-1-5-q4">4</a></div>
+ <div class="ex bq" id="cyp-1-5-q1"><div class="q"><span class="qn">1</span><span>Write your name in Hindi/Sanskrit and decode its number by the Āryabhaṭīya method.</span></div>
+  <div class="sol"><p>Each student's answer is different. <b>Method:</b> (1) split the name into syllables; (2) in each syllable add the values of its consonants (k = 1 … m = 25, y = 30, r = 40, l = 50, v = 60, ś = 70, ṣ = 80, s = 90, h = 100); (3) multiply by the vowel's value (a/ā = 1, i/ī = 10<sup>2</sup>, u/ū = 10<sup>4</sup>, ṛ = 10<sup>6</sup>, ḷ = 10<sup>8</sup>, e = 10<sup>10</sup>); (4) <b>add</b> the syllable values.</p>
+   <p>Example: <b>Gītā</b> (गीता) = gī + tā = 3 × 10<sup>2</sup> + 16 × 1 = 300 + 16 = 316. Example: <b>Rāma</b> (राम) = rā + ma = 40 + 25 = 65.</p>
+   <div class="fa">Answer: <b>depends on your name</b>; for example Gītā = 316, Rāma = 65 (syllable values added)</div></div></div>
+ <div class="ex bq" id="cyp-1-5-q2"><div class="q"><span class="qn">2</span><span>Decode by the Āryabhaṭīya method: kṛṣṇā (कृष्णा), mukti (मुक्ति), jyeṣṭha (ज्येष्ठ).</span></div>
+  <div class="sol"><ol><li>kṛṣṇā = kṛ + ṣṇā = 1 × 10<sup>6</sup> + (80 + 15) × 1 = 10,00,000 + 95 = <b>10,00,095</b></li>
+   <li>mukti = mu + kti = 25 × 10<sup>4</sup> + (1 + 16) × 10<sup>2</sup> = 2,50,000 + 1700 = <b>2,51,700</b></li>
+   <li>jyeṣṭha = jye + ṣṭha = (8 + 30) × 10<sup>10</sup> + (80 + 12) × 1 = 380,000,000,000 + 92 = <b>380,000,000,092</b></li></ol>
+   <div class="fa">Answer: kṛṣṇā = <b>1000095</b>, mukti = <b>251700</b>, jyeṣṭha = <b>380000000092</b></div></div></div>
+ <div class="ex bq" id="cyp-1-5-q3"><div class="q"><span class="qn">3</span><span>The speed of light is 3 × 10<sup>8</sup> m s<sup>−1</sup>. Express this number in the Āryabhaṭīya system.</span></div>
+  <div class="sol"><p>3 × 10<sup>8</sup> = (value 3) × (vowel worth 10<sup>8</sup>). The consonant with value 3 is <b>g</b> (ग्); the vowel worth 10<sup>8</sup> is <b>ḷ</b> (ऌ).</p>
+   <p>Join them: g + ḷ = gḷ (गॢ). Check: 3 × 10<sup>8</sup> = 30,00,00,000.</p>
+   <div class="fa">Answer: <b>gḷ (गॢ)</b> = 3 × 10<sup>8</sup></div></div></div>
+ <div class="ex bq" id="cyp-1-5-q4"><div class="q"><span class="qn">4</span><span>Write your birth year in the Āryabhaṭīya system.</span></div>
+  <div class="sol"><p><b>Method (reverse of decoding):</b> split the year into the part below 100 (vowel a, × 1) and the hundreds part (vowel i, × 10<sup>2</sup>). Find a consonant for each value and attach the vowel.</p>
+   <p>Example: <b>2010</b> = 10 + 20 × 10<sup>2</sup>. Value 10 = ñ (ञ) with a ⇒ ña; value 20 = n (न) with i ⇒ ni. So 2010 = <b>ñani</b> (ञनि). Check: 10 + 2000 = 2010.</p>
+   <p>Example: <b>2009</b> = 9 + 20 × 10<sup>2</sup> = jha (झ, 9) + ni (2000) ⇒ <b>jhani</b> (झनि).</p>
+   <div class="fa">Answer: <b>depends on your birth year</b>; e.g. 2010 = ñani (ञनि), 2009 = jhani (झनि)</div></div></div>
+
+ <!-- ===================== PRACTICE ===================== -->
+ <h3 class="sh" id="practice">✏️ Practice exercise</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#practice-q1">1</a><a href="#practice-q2">2</a><a href="#practice-q3">3</a><a href="#practice-q4">4</a><a href="#practice-q5">5</a><a href="#practice-q6">6</a><a href="#practice-q7">7</a><a href="#practice-q8">8</a><a href="#practice-q9">9</a><a href="#practice-q10">10</a><a href="#practice-q11">11</a><a href="#practice-q12">12</a><a href="#practice-q13">13</a><a href="#practice-q14">14</a><a href="#practice-q15">15</a><a href="#practice-q16">16</a><a href="#practice-q17">17</a><a href="#practice-q18">18</a><a href="#practice-q19">19</a><a href="#practice-q20">20</a><a href="#practice-q21">21</a><a href="#practice-q22">22</a><a href="#practice-q23">23</a><a href="#practice-q24">24</a><a href="#practice-q25">25</a><a href="#practice-q26">26</a><a href="#practice-q27">27</a><a href="#practice-q28">28</a><a href="#practice-q29">29</a><a href="#practice-q30">30</a><a href="#practice-q31">31</a><a href="#practice-q32">32</a><a href="#practice-q33">33</a><a href="#practice-q34">34</a></div>
+
+ <h4 class="ssh">Multiple choice questions (1–12)</h4>
+ <div class="ex bq" id="practice-q1"><div class="q"><span class="qn">1</span><span>6561<sup>0.14</sup> × 6561<sup>0.11</sup> = ? (a) 16 (b) 9 (c) 4 (d) 1</span></div>
+  <div class="sol"><p>Same base ⇒ add indices: 6561<sup>0.25</sup> = 6561<sup>1/4</sup>. Since 6561 = 3<sup>8</sup>, this is 3<sup>8/4</sup> = 3<sup>2</sup> = 9.</p>
+   <div class="fa">Answer: <b>(b) 9</b></div></div></div>
+ <div class="ex bq" id="practice-q2"><div class="q"><span class="qn">2</span><span>log<sub>5</sub>(0) = ? (a) not defined (b) 5 (c) 0 (d) 1</span></div>
+  <div class="sol"><p>log<sub>5</sub> 0 = x would need 5<sup>x</sup> = 0, but every power of 5 is positive. The log of 0 (or of a negative number) does not exist.</p>
+   <div class="fa">Answer: <b>(a) not defined</b></div></div></div>
+ <div class="ex bq" id="practice-q3"><div class="q"><span class="qn">3</span><span>If (√3)<sup>n</sup> = 6561, then n<sup>3/2</sup> = ? (a) 64 (b) 64√3 (c) 16√3 (d) 16</span></div>
+  <div class="sol"><p>(√3)<sup>n</sup> = 3<sup>n/2</sup> and 6561 = 3<sup>8</sup>, so n/2 = 8 ⇒ n = 16.</p><p>n<sup>3/2</sup> = 16<sup>3/2</sup> = (√16)<sup>3</sup> = 4<sup>3</sup> = 64.</p>
+   <div class="bk">📕 Book note: the key prints (d) 16, which is the value of n, not of n<sup>3/2</sup>. The correct option is (a) 64.</div>
+   <div class="fa">Answer: <b>(a) 64</b></div></div></div>
+ <div class="ex bq" id="practice-q4"><div class="q"><span class="qn">4</span><span>If 5<sup>x</sup> × 2<sup>3</sup> = 36, then 5<sup>x+1</sup> = ? (a) 22 (b) 21 (c) 20.5 (d) 22.5</span></div>
+  <div class="sol"><p>5<sup>x</sup> × 8 = 36 ⇒ 5<sup>x</sup> = 4.5. Then 5<sup>x+1</sup> = 5 × 5<sup>x</sup> = 5 × 4.5 = 22.5.</p>
+   <div class="fa">Answer: <b>(d) 22.5</b></div></div></div>
+ <div class="ex bq" id="practice-q5"><div class="q"><span class="qn">5</span><span>36<sup>120</sup> = (36 × x)<sup>40</sup>. Find x. (a) 44 (b) 62 (c) 64 (d) 1296</span></div>
+  <div class="sol"><p>36<sup>120</sup> = (36<sup>3</sup>)<sup>40</sup>. So 36x = 36<sup>3</sup> ⇒ x = 36<sup>2</sup> = 1296.</p>
+   <div class="fa">Answer: <b>(d) 1296</b></div></div></div>
+ <div class="ex bq" id="practice-q6"><div class="q"><span class="qn">6</span><span>(6561)<sup>1/2</sup> + (6561)<sup>1/4</sup> + (6561)<sup>1/8</sup> = ? (a) 98 (b) 86 (c) 93 (d) 81</span></div>
+  <div class="sol"><p>6561 = 3<sup>8</sup>: 3<sup>4</sup> + 3<sup>2</sup> + 3<sup>1</sup> = 81 + 9 + 3 = 93.</p>
+   <div class="fa">Answer: <b>(c) 93</b></div></div></div>
+ <div class="ex bq" id="practice-q7"><div class="q"><span class="qn">7</span><span>Which is NOT correct? (a) log(2 × 4 × 6) = log 2 + log 4 + log 6 (b) log<sub>5</sub> 1 = 0 (c) log(3 + 4) = log(3 × 4) (d) log<sub>5</sub> 5 = 1</span></div>
+  <div class="sol"><p>(a) is the product law, (b) and (d) are basic facts. In (c), log 7 ≠ log 12: there is <b>no law for the log of a sum</b>.</p>
+   <div class="fa">Answer: <b>(c)</b></div></div></div>
+ <div class="ex bq" id="practice-q8"><div class="q"><span class="qn">8</span><span>If 5<sup>(a+b)</sup> = 5 × 25 × 125, find (a + b)<sup>2</sup>. (a) 12 (b) 16 (c) 34 (d) 36</span></div>
+  <div class="sol"><p>5 × 25 × 125 = 5<sup>1</sup> × 5<sup>2</sup> × 5<sup>3</sup> = 5<sup>6</sup> ⇒ a + b = 6 ⇒ (a + b)<sup>2</sup> = 36.</p>
+   <div class="fa">Answer: <b>(d) 36</b></div></div></div>
+ <div class="ex bq" id="practice-q9"><div class="q"><span class="qn">9</span><span>7<sup>−14</sup> − 7<sup>−15</sup> = ? (a) 6 × 7<sup>−15</sup> (b) 6 × 7<sup>−14</sup> (c) 7 × 7<sup>−15</sup> (d) 7 × 7<sup>−14</sup></span></div>
+  <div class="sol"><p>Take the smaller power out: 7<sup>−14</sup> = 7 × 7<sup>−15</sup>, so the difference = 7<sup>−15</sup>(7 − 1) = 6 × 7<sup>−15</sup>.</p>
+   <div class="fa">Answer: <b>(a) 6 × 7<sup>−15</sup></b></div></div></div>
+ <div class="ex bq" id="practice-q10"><div class="q"><span class="qn">10</span><span>If 3<sup>(n+4)</sup> − 3<sup>(n+2)</sup> = 8, find n. (a) 0 (b) −1 (c) −2 (d) 2</span></div>
+  <div class="sol"><p>Take 3<sup>n</sup> common: 3<sup>n</sup>(81 − 9) = 8 ⇒ 3<sup>n</sup> = 8/72 = 1/9 = 3<sup>−2</sup> ⇒ n = −2.</p>
+   <div class="fa">Answer: <b>(c) −2</b></div></div></div>
+ <div class="ex bq" id="practice-q11"><div class="q"><span class="qn">11</span><span>If 2<sup>x</sup> = <sup>7</sup>√1024, find x. (a) none of these (b) −7/10 (c) 10/7 (d) 7/10</span></div>
+  <div class="sol"><p>1024 = 2<sup>10</sup>, so its 7th root is 2<sup>10/7</sup>. Hence x = 10/7.</p>
+   <div class="fa">Answer: <b>(c) 10/7</b></div></div></div>
+ <div class="ex bq" id="practice-q12"><div class="q"><span class="qn">12</span><span>[(3<sup>−2</sup> − 5<sup>−2</sup>)<sup>17</sup> ÷ (3<sup>−2</sup> − 5<sup>−2</sup>)<sup>18</sup>]<sup>1/2</sup> = ? (a) 15/4 (b) 4/15 (c) 7/4 (d) 4/7</span></div>
+  <div class="sol"><p>Treat the bracket as one base: power 17 − 18 = −1. So we need [(3<sup>−2</sup> − 5<sup>−2</sup>)<sup>−1</sup>]<sup>1/2</sup>.</p>
+   <p>3<sup>−2</sup> − 5<sup>−2</sup> = 1/9 − 1/25 = 16/225; its reciprocal is 225/16; the square root is 15/4.</p>
+   <div class="fa">Answer: <b>(a) 15/4</b></div></div></div>
+
+ <h4 class="ssh">Short and long answer questions (13–34)</h4>
+ <div class="ex bq" id="practice-q13"><div class="q"><span class="qn">13</span><span>Convert to binary: (i) 4 (ii) 49 (iii) 267 (iv) 1024 (v) 4103</span></div>
+  <div class="sol"><p>Divide by 2 repeatedly and read the remainders bottom to top.</p>
+   <ol><li>4: 2 r0 → 1 r0 → 0 r1 ⇒ (100)<sub>2</sub></li>
+   <li>49: 24 r1 → 12 r0 → 6 r0 → 3 r0 → 1 r1 → 0 r1 ⇒ (110001)<sub>2</sub> (check 32 + 16 + 1 = 49)</li>
+   <li>267: 133 r1 → 66 r1 → 33 r0 → 16 r1 → 8 r0 → 4 r0 → 2 r0 → 1 r0 → 0 r1 ⇒ (100001011)<sub>2</sub> (check 256 + 8 + 2 + 1)</li>
+   <li>1024 = 2<sup>10</sup> ⇒ 1 followed by ten 0s: (10000000000)<sub>2</sub></li>
+   <li>4103 = 4096 + 4 + 2 + 1 = 2<sup>12</sup> + 2<sup>2</sup> + 2<sup>1</sup> + 2<sup>0</sup> ⇒ (1000000000111)<sub>2</sub></li></ol>
+   <div class="fa">Answer: (i) <b>(100)<sub>2</sub></b> (ii) <b>(110001)<sub>2</sub></b> (iii) <b>(100001011)<sub>2</sub></b> (iv) <b>(10000000000)<sub>2</sub></b> (v) <b>(1000000000111)<sub>2</sub></b></div></div></div>
+ <div class="ex bq" id="practice-q14"><div class="q"><span class="qn">14</span><span>Convert to decimal: (i) (1000)<sub>2</sub> (ii) (11001)<sub>2</sub> (iii) (1110101)<sub>2</sub> (iv) (10011001)<sub>2</sub></span></div>
+  <div class="sol"><ol><li>2<sup>3</sup> = 8</li><li>2<sup>4</sup> + 2<sup>3</sup> + 2<sup>0</sup> = 16 + 8 + 1 = 25</li>
+   <li>2<sup>6</sup> + 2<sup>5</sup> + 2<sup>4</sup> + 2<sup>2</sup> + 2<sup>0</sup> = 64 + 32 + 16 + 4 + 1 = 117</li>
+   <li>2<sup>7</sup> + 2<sup>4</sup> + 2<sup>3</sup> + 2<sup>0</sup> = 128 + 16 + 8 + 1 = 153</li></ol>
+   <div class="fa">Answer: (i) <b>8</b> (ii) <b>25</b> (iii) <b>117</b> (iv) <b>153</b></div></div></div>
+ <div class="ex bq" id="practice-q15"><div class="q"><span class="qn">15</span><span>Write in logarithmic form: (i) 10<sup>3</sup> = 1000 (ii) 10<sup>−2</sup> = .01 (iii) (0.2)<sup>3</sup> = .008 (iv) 4<sup>−2</sup> = 1/16 (v) 81<sup>3/4</sup> = 27</span></div>
+  <div class="sol"><p>Rule: b<sup>x</sup> = N ⇔ log<sub>b</sub> N = x (the base stays the base; the index becomes the answer).</p>
+   <div class="fa">Answer: (i) <b>log<sub>10</sub> 1000 = 3</b> (ii) <b>log<sub>10</sub> 0.01 = −2</b> (iii) <b>log<sub>0.2</sub> 0.008 = 3</b> (iv) <b>log<sub>4</sub>(1/16) = −2</b> (v) <b>log<sub>81</sub> 27 = 3/4</b></div></div></div>
+ <div class="ex bq" id="practice-q16"><div class="q"><span class="qn">16</span><span>Write in exponential form: (i) log<sub>2</sub> 2 = 1 (ii) log<sub>5</sub>(1/5) = −1 (iii) log<sub>10</sub>(0.001) = −2 (iv) log<sub>27</sub> 9 = 2/3 (v) log<sub>4</sub> 1 = 0</span></div>
+  <div class="sol"><p>Rule: log<sub>b</sub> N = x ⇔ b<sup>x</sup> = N.</p>
+   <p>(i) 2<sup>1</sup> = 2 (ii) 5<sup>−1</sup> = 1/5 (iv) 27<sup>2/3</sup> = (∛27)<sup>2</sup> = 9 (v) 4<sup>0</sup> = 1</p>
+   <div class="bk">📕 Book note: (iii) is misprinted. 10<sup>−2</sup> = 0.01, not 0.001, so log<sub>10</sub>(0.001) = −3. Read it as log<sub>10</sub>(0.001) = −3, which gives 10<sup>−3</sup> = 0.001 (the key also corrects it this way).</div>
+   <div class="fa">Answer: (i) <b>2<sup>1</sup> = 2</b> (ii) <b>5<sup>−1</sup> = 1/5</b> (iii) <b>10<sup>−3</sup> = 0.001</b> (iv) <b>27<sup>2/3</sup> = 9</b> (v) <b>4<sup>0</sup> = 1</b></div></div></div>
+ <div class="ex bq" id="practice-q17"><div class="q"><span class="qn">17</span><span>Solve for x: (i) log<sub>3</sub> x = 2 (ii) log<sub>0.2</sub>(x + 1) = −2 (iii) log<sub>2</sub>(x<sup>2</sup> − 1) = 3 (iv) log<sub>10</sub>(x − 10) = 1</span></div>
+  <div class="sol"><p>Change each to exponential form, then solve.</p>
+   <ol><li>x = 3<sup>2</sup> = 9</li>
+   <li>x + 1 = (0.2)<sup>−2</sup> = (1/5)<sup>−2</sup> = 25 ⇒ x = 24</li>
+   <li>x<sup>2</sup> − 1 = 2<sup>3</sup> = 8 ⇒ x<sup>2</sup> = 9 ⇒ x = ±3. Both give x<sup>2</sup> − 1 = 8 &gt; 0, so both are valid.</li>
+   <li>x − 10 = 10<sup>1</sup> ⇒ x = 20</li></ol>
+   <div class="fa">Answer: (i) <b>x = 9</b> (ii) <b>x = 24</b> (iii) <b>x = ±3</b> (iv) <b>x = 20</b></div></div></div>
+ <div class="ex bq" id="practice-q18"><div class="q"><span class="qn">18</span><span>Find the characteristic of the log of: (i) 23.84 (ii) 384.76 (iii) 9.857 (iv) 0.00035 (v) 0.00002356</span></div>
+  <div class="sol"><p>Write the number in standard form a × 10<sup>n</sup> (1 ≤ a &lt; 10); the characteristic is n. Quick rule: for a number ≥ 1 it is (digits before the point − 1); for a decimal less than 1 it is −(zeros right after the point + 1).</p>
+   <p>(i) 2.384 × 10<sup>1</sup> ⇒ 1 (ii) 3.8476 × 10<sup>2</sup> ⇒ 2 (iii) 9.857 × 10<sup>0</sup> ⇒ 0 (iv) 3.5 × 10<sup>−4</sup> ⇒ −4 (v) 2.356 × 10<sup>−5</sup> ⇒ −5</p>
+   <div class="fa">Answer: (i) <b>1</b> (ii) <b>2</b> (iii) <b>0</b> (iv) <b><span style="text-decoration:overline">4</span></b> (= −4) (v) <b><span style="text-decoration:overline">5</span></b> (= −5)</div></div></div>
+ <div class="ex bq" id="practice-q19"><div class="q"><span class="qn">19</span><span>Find the mantissa of: (i) 24.6 (ii) 348.56 (iii) 2.768 (iv) 0.0056</span></div>
+  <div class="sol"><p>The mantissa depends only on the significant digits (the decimal point is ignored). Read it from the log table (row = first two digits, column = third digit, mean difference = fourth digit).</p>
+   <ol><li>246: row 24, col 6 → 3909 ⇒ .3909</li>
+   <li>3486 (348.56 rounded to 4 figures): row 34, col 8 → 5416, mean diff 6 → 8 ⇒ .5424 (exact value .5423)</li>
+   <li>2768: row 27, col 6 → 4409, mean diff 8 → 13 ⇒ .4422</li>
+   <li>56: row 56, col 0 → 7482 ⇒ .7482</li></ol>
+   <div class="bk">📕 Book note: the key prints .3908 for (i) and .4421 for (iii). The table and the exact values (log 2.46 = 0.39094, log 2.768 = 0.44217) give .3909 and .4422. A table answer of ±1 in the last digit is accepted, but use the table entry.</div>
+   <div class="fa">Answer: (i) <b>.3909</b> (ii) <b>.5423</b> (table .5424) (iii) <b>.4422</b> (iv) <b>.7482</b></div></div></div>
+ <div class="ex bq" id="practice-q20"><div class="q"><span class="qn">20</span><span>Evaluate using log tables: (i) log 5 (ii) log 67 (iii) log 734.5 (iv) log(0.0056)</span></div>
+  <div class="sol"><p>log N = characteristic + mantissa.</p>
+   <ol><li>Characteristic 0, mantissa of 5 = .6990 ⇒ 0.6990</li>
+   <li>Characteristic 1, mantissa of 67 = .8261 ⇒ 1.8261</li>
+   <li>Characteristic 2; 7345: row 73, col 4 → 8657, mean diff 5 → 3 ⇒ .8660 ⇒ 2.8660</li>
+   <li>0.0056 = 5.6 × 10<sup>−3</sup>: characteristic −3, mantissa .7482 ⇒ <span style="text-decoration:overline">3</span>.7482 = −3 + 0.7482 = −2.2518</li></ol>
+   <div class="fa">Answer: (i) <b>0.6990</b> (ii) <b>1.8261</b> (iii) <b>2.8660</b> (iv) <b><span style="text-decoration:overline">3</span>.7482 = −2.2518</b></div></div></div>
+ <div class="ex bq" id="practice-q21"><div class="q"><span class="qn">21</span><span>Using antilog tables find x: (i) log x = 1.5647 (ii) log x = 2.9031 (iii) log x = 2.4567 (iv) log x = −2.1304</span></div>
+  <div class="sol"><p>Look up the mantissa in the antilog table, then place the point: characteristic n ≥ 0 ⇒ n + 1 digits before the point; characteristic <span style="text-decoration:overline">n</span> ⇒ n − 1 zeros after the point.</p>
+   <ol><li>.5647: row .56, col 4 → 3664, mean diff 7 → 6 ⇒ 3670; characteristic 1 ⇒ 36.70</li>
+   <li>.9031: row .90, col 3 → 7998, mean diff 1 → 2 ⇒ 8000; characteristic 2 ⇒ 800.0</li>
+   <li>.4567: antilog → 2862; characteristic 2 ⇒ 286.2</li>
+   <li>−2.1304 = −3 + 0.8696 = <span style="text-decoration:overline">3</span>.8696: .8696 → 7406; characteristic −3 ⇒ two zeros ⇒ 0.007406</li></ol>
+   <div class="bk">📕 Book note: the key prints 36.74 for (i) and 286.5 for (iii). The correct values are 10<sup>1.5647</sup> ≈ 36.70 and 10<sup>2.4567</sup> ≈ 286.2.</div>
+   <div class="fa">Answer: (i) <b>36.70</b> (ii) <b>800.0</b> (iii) <b>286.2</b> (iv) <b>0.007406</b></div></div></div>
+ <div class="ex bq" id="practice-q22"><div class="q"><span class="qn">22</span><span>(a/b)<sup>x−2</sup> = (b/a)<sup>x−7</sup>. Find x.</span></div>
+  <div class="sol"><p>Make the bases the same: (b/a)<sup>x−7</sup> = (a/b)<sup>−(x−7)</sup> = (a/b)<sup>7−x</sup>.</p>
+   <p>Equal bases ⇒ equal indices: x − 2 = 7 − x ⇒ 2x = 9 ⇒ x = 9/2.</p>
+   <div class="fa">Answer: <b>x = 4.5</b></div></div></div>
+ <div class="ex bq" id="practice-q23"><div class="q"><span class="qn">23</span><span>7<sup>(x−y)</sup> = 343 and 7<sup>(x+y)</sup> = 16807. Find x.</span></div>
+  <div class="sol"><p>343 = 7<sup>3</sup> and 16807 = 7<sup>5</sup>, so x − y = 3 and x + y = 5.</p><p>Adding: 2x = 8 ⇒ x = 4 (and y = 1).</p>
+   <div class="fa">Answer: <b>x = 4</b> (y = 1)</div></div></div>
+ <div class="ex bq" id="practice-q24"><div class="q"><span class="qn">24</span><span>(a) (0.04)<sup>−2.5</sup> = ? (b) 6<sup>6.5</sup> × 36<sup>4.5</sup> ÷ 216<sup>4.5</sup> = 6<sup>?</sup></span></div>
+  <div class="sol"><p>(a) 0.04 = 1/25 = 5<sup>−2</sup>, so (5<sup>−2</sup>)<sup>−2.5</sup> = 5<sup>5</sup> = 3125.</p>
+   <p>(b) 36<sup>4.5</sup> = 6<sup>9</sup> and 216<sup>4.5</sup> = 6<sup>13.5</sup>. So 6<sup>6.5 + 9 − 13.5</sup> = 6<sup>2</sup> ⇒ ? = 2.</p>
+   <div class="fa">Answer: (a) <b>3125</b> (b) <b>? = 2</b></div></div></div>
+ <div class="ex bq" id="practice-q25"><div class="q"><span class="qn">25</span><span>m and n are whole numbers and m<sup>n</sup> = 196. Find (m − 3)<sup>(n+1)</sup>.</span></div>
+  <div class="sol"><p>196 = 14<sup>2</sup>, so m = 14, n = 2.</p><p>(m − 3)<sup>n+1</sup> = 11<sup>3</sup> = 1331.</p>
+   <div class="bk">📕 Book note: strictly, m = 196, n = 1 also gives m<sup>n</sup> = 196 (then the value would be 193<sup>2</sup> = 37249). The question intends a power with n &gt; 1, i.e. 14<sup>2</sup>; the key's 11<sup>3</sup> = 1331.</div>
+   <div class="fa">Answer: <b>11<sup>3</sup> = 1331</b></div></div></div>
+ <div class="ex bq" id="practice-q26"><div class="q"><span class="qn">26</span><span>Write as a single log: (a) log(75/16) − 2 log(5/9) + log(32/243) (b) 2 log(15/18) − log(25/162) + log(4/9)</span></div>
+  <div class="sol"><p>(a) −2 log(5/9) = log(81/25). So the expression = log[(75/16) × (81/25) × (32/243)].<br>(75 × 81 × 32)/(16 × 25 × 243) = 194400/97200 = 2 ⇒ log 2.</p>
+   <p>(b) 2 log(15/18) = log(25/36). So the expression = log[(25/36) × (162/25) × (4/9)] = log[(162/36) × (4/9)] = log[(9/2) × (4/9)] = log 2.</p>
+   <div class="fa">Answer: (a) <b>log 2</b> (b) <b>log 2</b></div></div></div>
+ <div class="ex bq" id="practice-q27"><div class="q"><span class="qn">27</span><span>log x = m + n and log y = m − n. Express log(10x/y<sup>2</sup>) in m and n.</span></div>
+  <div class="sol"><p>log(10x/y<sup>2</sup>) = log 10 + log x − 2 log y = 1 + (m + n) − 2(m − n) = 1 + m + n − 2m + 2n.</p>
+   <div class="fa">Answer: <b>1 − m + 3n</b></div></div></div>
+ <div class="ex bq" id="practice-q28"><div class="q"><span class="qn">28</span><span>Solve: log<sub>2</sub> x + log<sub>4</sub> x + log<sub>16</sub> x = 21/4</span></div>
+  <div class="sol"><p>Change of base to 2: log<sub>4</sub> x = log<sub>2</sub> x / log<sub>2</sub> 4 = ½ log<sub>2</sub> x; log<sub>16</sub> x = ¼ log<sub>2</sub> x.</p>
+   <p>(1 + ½ + ¼) log<sub>2</sub> x = 21/4 ⇒ (7/4) log<sub>2</sub> x = 21/4 ⇒ log<sub>2</sub> x = 3 ⇒ x = 2<sup>3</sup> = 8 (x &gt; 0 ✓).</p>
+   <div class="fa">Answer: <b>x = 8</b></div></div></div>
+ <div class="ex bq" id="practice-q29"><div class="q"><span class="qn">29</span><span>Simplify: (a) (x<sup>q</sup>/x<sup>r</sup>)<sup>q+r−p</sup> · (x<sup>r</sup>/x<sup>p</sup>)<sup>r+p−q</sup> · (x<sup>p</sup>/x<sup>q</sup>)<sup>p+q−r</sup> (b) 1/(1 + x<sup>q−p</sup> + x<sup>r−p</sup>) + 1/(1 + x<sup>p−q</sup> + x<sup>r−q</sup>) + 1/(1 + x<sup>p−r</sup> + x<sup>q−r</sup>)</span></div>
+  <div class="sol"><p>(a) Total index = (q − r)(q + r − p) + (r − p)(r + p − q) + (p − q)(p + q − r).<br>= (q<sup>2</sup> − r<sup>2</sup>) − p(q − r) + (r<sup>2</sup> − p<sup>2</sup>) − q(r − p) + (p<sup>2</sup> − q<sup>2</sup>) − r(p − q).<br>The squares cancel, and −pq + pr − qr + pq − rp + rq = 0. So the value is x<sup>0</sup> = 1.</p>
+   <p>(b) Multiply the 1st fraction above and below by x<sup>p</sup>, the 2nd by x<sup>q</sup>, the 3rd by x<sup>r</sup>:<br>x<sup>p</sup>/(x<sup>p</sup> + x<sup>q</sup> + x<sup>r</sup>) + x<sup>q</sup>/(x<sup>q</sup> + x<sup>p</sup> + x<sup>r</sup>) + x<sup>r</sup>/(x<sup>r</sup> + x<sup>p</sup> + x<sup>q</sup>) = (x<sup>p</sup> + x<sup>q</sup> + x<sup>r</sup>)/(x<sup>p</sup> + x<sup>q</sup> + x<sup>r</sup>) = 1.</p>
+   <div class="fa">Answer: (a) <b>1</b> (b) <b>1</b></div></div></div>
+ <div class="ex bq" id="practice-q30"><div class="q"><span class="qn">30</span><span>If 2<sup>x</sup> = 3<sup>y</sup> = 12<sup>z</sup>, prove that x = 2yz/(y − z).</span></div>
+  <div class="sol"><p>Let 2<sup>x</sup> = 3<sup>y</sup> = 12<sup>z</sup> = k. Then 2 = k<sup>1/x</sup>, 3 = k<sup>1/y</sup>, 12 = k<sup>1/z</sup>.</p>
+   <p>But 12 = 2<sup>2</sup> × 3 = k<sup>2/x</sup> × k<sup>1/y</sup> = k<sup>2/x + 1/y</sup>. Comparing indices: 1/z = 2/x + 1/y.</p>
+   <p>So 2/x = 1/z − 1/y = (y − z)/(yz) ⇒ x = 2yz/(y − z). Hence proved.</p>
+   <div class="fa">Answer: <b>proved</b>: 1/z = 2/x + 1/y gives x = 2yz/(y − z)</div></div></div>
+ <div class="ex bq" id="practice-q31"><div class="q"><span class="qn">31</span><span>Simplify (1024)<sup>n/5</sup> × 4<sup>2n+1</sup> ÷ (16<sup>n</sup> × 4<sup>n−1</sup>)</span></div>
+  <div class="sol"><p>Write everything as powers of 2: 1024<sup>n/5</sup> = (2<sup>10</sup>)<sup>n/5</sup> = 2<sup>2n</sup>; 4<sup>2n+1</sup> = 2<sup>4n+2</sup>; 16<sup>n</sup> = 2<sup>4n</sup>; 4<sup>n−1</sup> = 2<sup>2n−2</sup>.</p>
+   <p>Index = 2n + 4n + 2 − 4n − (2n − 2) = 4 ⇒ 2<sup>4</sup> = 16.</p>
+   <div class="fa">Answer: <b>16</b></div></div></div>
+ <div class="ex bq" id="practice-q32"><div class="q"><span class="qn">32</span><span>If (ab)<sup>x−4</sup> = (ba)<sup>x−8</sup>, find x.</span></div>
+  <div class="sol"><p><b>As printed:</b> ab = ba, so the bases are equal. If ab ≠ 0, 1, equal powers need x − 4 = x − 8, which is impossible: <b>no value of x</b> works (if ab = 1, every x works).</p>
+   <p><b>As intended</b> (the usual form of this question): (a/b)<sup>x−4</sup> = (b/a)<sup>x−8</sup>. Then (b/a)<sup>x−8</sup> = (a/b)<sup>8−x</sup>, so x − 4 = 8 − x ⇒ x = 6.</p>
+   <div class="bk">📕 Book note: the bases (ab) and (ba) are the same, so the printed question has no solution, as the key also says. It is most likely a misprint of (a/b)<sup>x−4</sup> = (b/a)<sup>x−8</sup>, whose answer is x = 6. Write both lines in the exam.</div>
+   <div class="fa">Answer: as printed <b>no solution</b> (unless ab = 1); for (a/b)<sup>x−4</sup> = (b/a)<sup>x−8</sup>, <b>x = 6</b></div></div></div>
+ <div class="ex bq" id="practice-q33"><div class="q"><span class="qn">33</span><span>If 100<sup>0.20</sup> = x, 10<sup>0.60</sup> = y and x<sup>z</sup> = y<sup>2</sup>, find z.</span></div>
+  <div class="sol"><p>x = (10<sup>2</sup>)<sup>0.20</sup> = 10<sup>0.40</sup>; y<sup>2</sup> = 10<sup>1.20</sup>.</p>
+   <p>x<sup>z</sup> = 10<sup>0.40z</sup> = 10<sup>1.20</sup> ⇒ 0.40z = 1.20 ⇒ z = 3.</p>
+   <div class="bk">📕 Book note: the key prints z = 4. Check: x<sup>4</sup> = 10<sup>1.6</sup> ≠ 10<sup>1.2</sup> = y<sup>2</sup>. The correct answer is z = 3.</div>
+   <div class="fa">Answer: <b>z = 3</b></div></div></div>
+ <div class="ex bq" id="practice-q34"><div class="q"><span class="qn">34</span><span>Evaluate using log tables: (i) (2.463)<sup>3</sup> × (72.42)<sup>1/2</sup> / (34.59)<sup>1/3</sup> (ii) √[(238.2)<sup>3</sup> × 86.34 / 92.3]</span></div>
+  <div class="sol"><p>(i) log = 3 log 2.463 + ½ log 72.42 − ⅓ log 34.59<br>= 3(0.3915) + ½(1.8599) − ⅓(1.5390) = 1.1745 + 0.9300 − 0.5130 = 1.5915.<br>Antilog of .5915 → 3904; characteristic 1 ⇒ ≈ 39.04 (exact value 39.02).</p>
+   <p>(ii) log = ½[3 log 238.2 + log 86.34 − log 92.3] = ½[3(2.3769) + 1.9362 − 1.9652] = ½[7.1017] = 3.5509 (rounded).<br>Antilog of .5509 → 3555 or 3556 (table rounding); characteristic 3 ⇒ four digits before the point. The exact value is 3555.64 ⇒ ≈ 3556.</p>
+   <div class="fa">Answer: (i) <b>≈ 39.0</b> (ii) <b>≈ 3556</b> (table answers may differ by 1 in the last digit)</div></div></div>
+
+ <!-- ===================== CASE STUDY ===================== -->
+ <h3 class="sh" id="case">✏️ Case study question</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#case-q35">35</a></div>
+ <div class="ex bq" id="case-q35"><div class="q"><span class="qn">35</span><span>World population t years after 2010 is P = 4.7(1.02)<sup>t</sup> billion. (i) Find the population in 2029 to the nearest million. (ii) In which year will it be double the 2020 population?</span></div>
+  <div class="sol"><p>(i) 2029 ⇒ t = 19. log P = log 4.7 + 19 log 1.02 = 0.6721 + 19(0.0086) = 0.6721 + 0.1634 = 0.8355.<br>P = antilog 0.8355 ≈ 6.847 billion = 6847 million. (Calculator: 4.7 × 1.02<sup>19</sup> = 6.84701 billion.)</p>
+   <p>(ii) 2020 ⇒ t = 10. We need 4.7(1.02)<sup>t</sup> = 2 × 4.7(1.02)<sup>10</sup> ⇒ (1.02)<sup>t−10</sup> = 2.<br>(t − 10) log 1.02 = log 2 ⇒ t − 10 = 0.3010/0.0086 = 35 ⇒ t = 45 ⇒ year 2010 + 45 = 2055.</p>
+   <div class="fa">Answer: (i) <b>≈ 6847 million</b> (6.847 billion) (ii) <b>2055</b></div></div></div>
+
+ <!-- ===================== ASSERTION–REASON ===================== -->
+ <h3 class="sh" id="ar">✏️ Assertion–Reason questions</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ar-q1">1</a><a href="#ar-q2">2</a><a href="#ar-q3">3</a><a href="#ar-q4">4</a><a href="#ar-q5">5</a></div>
+ <p>Options: (a) both true, R explains A (b) both true, R does not explain A (c) A true, R false (d) A false, R true.</p>
+ <div class="ex bq" id="ar-q1"><div class="q"><span class="qn">1</span><span>A: log(x<sup>2</sup> − 9) = log(x − 3) + log(x + 3) for all real x ≠ ±3. R: the log of a product is the sum of the logs.</span></div>
+  <div class="sol"><p>R is true (product law, for positive factors). A is false: for x &lt; −3 both x − 3 and x + 3 are negative, so the right side is not defined; for −3 &lt; x &lt; 3 the left side is not defined. The identity holds only for <b>x &gt; 3</b>.</p>
+   <div class="bk">📕 Book note: the key prints "(b) A is false, R is true". The words are right but the letter is wrong: "A false, R true" is option (d).</div>
+   <div class="fa">Answer: <b>(d)</b> A is false, R is true</div></div></div>
+ <div class="ex bq" id="ar-q2"><div class="q"><span class="qn">2</span><span>A: a<sup>m+n</sup> · a<sup>m−n</sup> = a<sup>2m</sup>. R: when powers of the same base are multiplied, the indices are added.</span></div>
+  <div class="sol"><p>Adding the indices: (m + n) + (m − n) = 2m. A is true and follows directly from R.</p>
+   <div class="fa">Answer: <b>(a)</b> both true and R explains A</div></div></div>
+ <div class="ex bq" id="ar-q3"><div class="q"><span class="qn">3</span><span>A: if log x + log y = 0, then xy = 1. R: log(xy) = log x + log y.</span></div>
+  <div class="sol"><p>By R, log x + log y = log(xy) = 0 ⇒ xy = 10<sup>0</sup> = 1. A is true and R is the reason.</p>
+   <div class="fa">Answer: <b>(a)</b> both true and R explains A</div></div></div>
+ <div class="ex bq" id="ar-q4"><div class="q"><span class="qn">4</span><span>A: decimal 13 is 1101 in binary. R: binary form expresses a number as a sum of powers of 2.</span></div>
+  <div class="sol"><p>13 = 8 + 4 + 1 = 2<sup>3</sup> + 2<sup>2</sup> + 2<sup>0</sup> ⇒ (1101)<sub>2</sub>. A is true, and R is exactly the reason.</p>
+   <div class="fa">Answer: <b>(a)</b> both true and R explains A</div></div></div>
+ <div class="ex bq" id="ar-q5"><div class="q"><span class="qn">5</span><span>A: if log(log x) is defined, then x &gt; 1. R: the argument of every logarithm must be positive.</span></div>
+  <div class="sol"><p>By R, log(log x) needs log x &gt; 0, i.e. x &gt; 10<sup>0</sup> = 1 (and log x itself needs x &gt; 0). So A is true and follows from R.</p>
+   <div class="fa">Answer: <b>(a)</b> both true and R explains A</div></div></div>
+</section>
