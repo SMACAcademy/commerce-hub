@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-05 16:22",
+ "built": "2026-12-05 16:47",
  "sections": [
   {
    "id": "maths",
@@ -27,7 +27,7 @@
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 6121,
+     "kb": 9077,
      "title": "Complete Study Guide",
      "pages": 150,
      "kind": "detail"
@@ -67,7 +67,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 761,
+       "kb": 1457,
        "pages": 10
       },
       "quick": {
@@ -221,7 +221,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_detail.pdf",
        "ext": "pdf",
-       "kb": 707,
+       "kb": 1164,
        "pages": 9
       },
       "quick": {
