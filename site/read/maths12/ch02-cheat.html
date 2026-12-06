@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 2 · Matrices and Determinants — Cheat sheet · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/maths12/ch02-cheat.html" data-title="Ch 2 · Matrices and Determinants — Cheat sheet" data-sec="Maths 12" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../index.html#c12-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c12-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 2 · Matrices and Determinants</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-12%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch02_cheat.pdf&amp;t=Ch%202%20%C2%B7%20Matrices%20and%20Determinants%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Matrices_Determinants_Lab.html" title="Matrices &amp; Determinants Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch02-detail.html"><i>📘</i> Notes</a><a class="rtab on" href="ch02-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch02-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch02-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#matrix-order-element">🔢 Matrix, order, element</a></li><li class="l1"><a href="#types">🧩 Types</a></li><li class="l1"><a href="#equality-transpose">🔁 Equality &amp; transpose</a></li><li class="l1"><a href="#symmetric-skew-symmetric">🪞 Symmetric / skew-symmetric</a></li><li class="l1"><a href="#algebra-of-matrices">➕ Algebra of matrices</a></li><li class="l1"><a href="#determinants">🔲 Determinants</a></li><li class="l1"><a href="#adjoint-inverse">🔄 Adjoint &amp; inverse</a></li><li class="l1"><a href="#solving-ax-b-3-unknowns">🧮 Solving AX = B (≤ 3 unknowns)</a></li></ol></nav>
+  <main class="rmain t2">
+<section class="chap t2">
+  <div class="chead"><div><div class="cnum">Chapter 2 · Unit II Algebra</div><h2>Matrices and Determinants — Cheat Sheet</h2>
+    <div class="sub">Types · Equality &amp; transpose · Symmetric / skew · Algebra of matrices · Determinants · Adjoint &amp; inverse · Matrix method · Cramer's rule</div></div><div class="cmeta">Unit II · 10 marks</div></div>
+<div class="cols">
+
+<div class="card t2"><h3 id="matrix-order-element">🔢 Matrix, order, element</h3>
+<div class="fbig">A = [a<sub>ij</sub>]<sub>m×n</sub>: m rows, n columns, mn elements</div>
+<ul><li>a<sub>ij</sub> = element in <b>row i, column j</b> (row first).</li>
+<li>Orders with 18 elements: 1 × 18, 18 × 1, 2 × 9, 9 × 2, 3 × 6, 6 × 3.</li>
+<li>Build from a rule: a<sub>ij</sub> = 2i − j ⇒ <span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">1</span><span style="display:table-cell;padding:0 3px">0</span><span style="display:table-cell;padding:0 3px">−1</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">3</span><span style="display:table-cell;padding:0 3px">2</span><span style="display:table-cell;padding:0 3px">1</span></span></span>.</li>
+<li>2 × 2 matrices with entries 0/1: 2<sup>4</sup> = 16; from {5, 7, −1}: 3<sup>4</sup> = 81.</li>
+<li>Data table → matrix: label what rows and columns mean.</li></ul></div>
+
+<div class="card t1"><h3 id="types">🧩 Types</h3>
+<ul><li><b>Row</b> 1 × n · <b>Column</b> m × 1 · <b>Rectangular</b> m ≠ n · <b>Square</b> m = n.</li>
+<li><b>Diagonal</b>: a<sub>ij</sub> = 0 for i ≠ j. <b>Scalar</b>: diagonal, all diagonal = k (kI).</li>
+<li><b>Identity I</b>: scalar with k = 1. <b>Zero O</b>: every element 0.</li>
+<li>Identity ⊂ scalar ⊂ diagonal ⊂ square. <span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">3</span><span style="display:table-cell;padding:0 3px">0</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">0</span><span style="display:table-cell;padding:0 3px">3</span></span></span> = 3I is scalar, not identity.</li></ul></div>
+
+<div class="card t3"><h3 id="equality-transpose">🔁 Equality &amp; transpose</h3>
+<ul><li><b>A = B</b>: same order <b>and</b> a<sub>ij</sub> = b<sub>ij</sub> ⇒ equate entries, solve.</li>
+<li><b>A′</b>: rows ↔ columns; m × n → n × m; (A′)<sub>ij</sub> = a<sub>ji</sub>.</li>
+<li>(A′)′ = A · (kA)′ = kA′ · (A ± B)′ = A′ ± B′ · <b>(AB)′ = B′A′</b>.</li></ul></div>
+
+<div class="card t4"><h3 id="symmetric-skew-symmetric">🪞 Symmetric / skew-symmetric</h3>
+<ul><li><b>Symmetric</b>: A′ = A (a<sub>ij</sub> = a<sub>ji</sub>). <b>Skew</b>: A′ = −A (a<sub>ij</sub> = −a<sub>ji</sub>, <b>diagonal all 0</b>).</li>
+<li>A + A′ symmetric; A − A′ skew; AA′ symmetric; A, B symmetric ⇒ AB − BA skew.</li></ul>
+<div class="fbig">A = ½(A + A′) + ½(A − A′) = P + Q</div>
+<p style="font-size:.92em">Show P′ = P, Q′ = −Q and P + Q = A.</p></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">ROW FIRST, COLUMN SECOND</span><br><span class="big">(m × n)(n × p) → m × p</span> — inner equal, outer = order.<br><span class="big">REVERSE THE ORDER</span>: (AB)′ = B′A′, (AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup>.</div>
+
+<div class="card t5"><h3 id="algebra-of-matrices">➕ Algebra of matrices</h3>
+<ul><li><b>kA</b>: multiply every element. <b>A ± B</b>: same order only, entry by entry.</li>
+<li>A + B = B + A; (A + B) + C = A + (B + C); A + O = A; A + (−A) = O.</li>
+<li><b>AB</b>: (row i of A)·(column k of B), defined if cols of A = rows of B.</li>
+<li>AB ≠ BA in general; (AB)C = A(BC); A(B + C) = AB + AC; AI = IA = A.</li>
+<li><b>AB = O ⇏ A = O or B = O</b>: <span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">0</span><span style="display:table-cell;padding:0 3px">2</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">0</span><span style="display:table-cell;padding:0 3px">0</span></span></span><span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">3</span><span style="display:table-cell;padding:0 3px">1</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">0</span><span style="display:table-cell;padding:0 3px">0</span></span></span> = O.</li>
+<li>X + Y, X − Y given: add ⇒ 2X, subtract ⇒ 2Y.</li>
+<li>A = <span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">3</span><span style="display:table-cell;padding:0 3px">1</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">−1</span><span style="display:table-cell;padding:0 3px">2</span></span></span> ⇒ A<sup>2</sup> − 5A + 7I = O; A = <span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">1</span><span style="display:table-cell;padding:0 3px">2</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">3</span><span style="display:table-cell;padding:0 3px">−1</span></span></span> ⇒ A<sup>2</sup> = 7I.</li>
+<li>Sales Q (2 × 3) × price P (3 × 1) = revenue (2 × 1); × (P − C) = profit.</li></ul></div>
+
+<div class="card t6"><h3 id="determinants">🔲 Determinants</h3>
+<div class="fbig"><span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">a</span><span style="display:table-cell;padding:0 3px">b</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">c</span><span style="display:table-cell;padding:0 3px">d</span></span></span> = ad − bc</div>
+<ul><li>3 × 3: expand along any row/column: |A| = a<sub>11</sub>A<sub>11</sub> + a<sub>12</sub>A<sub>12</sub> + a<sub>13</sub>A<sub>13</sub>; pick the line with most zeros.</li>
+<li><b>Minor M<sub>ij</sub></b>: delete row i, column j. <b>Cofactor A<sub>ij</sub> = (−1)<sup>i+j</sup>M<sub>ij</sub></b>; signs <span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">+</span><span style="display:table-cell;padding:0 3px">−</span><span style="display:table-cell;padding:0 3px">+</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">−</span><span style="display:table-cell;padding:0 3px">+</span><span style="display:table-cell;padding:0 3px">−</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">+</span><span style="display:table-cell;padding:0 3px">−</span><span style="display:table-cell;padding:0 3px">+</span></span></span>.</li>
+<li>Elements × cofactors of <b>another</b> row = 0.</li>
+<li><b>Singular</b> |A| = 0; non-singular |A| ≠ 0. <b>|AB| = |A||B|</b>.</li>
+<li>Equations: <span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">x</span><span style="display:table-cell;padding:0 3px">4</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">2</span><span style="display:table-cell;padding:0 3px">2x</span></span></span> = 24 ⇒ 2x<sup>2</sup> − 8 = 24 ⇒ x = ±4; <span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">k</span><span style="display:table-cell;padding:0 3px">2</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">8</span><span style="display:table-cell;padding:0 3px">k</span></span></span> singular ⇒ k = ±4.</li></ul></div>
+
+<div class="card t7"><h3 id="adjoint-inverse">🔄 Adjoint &amp; inverse</h3>
+<ul><li><b>adj A</b> = (matrix of cofactors)′.</li>
+<li><b>A(adj A) = (adj A)A = |A| I</b>; |adj A| = |A|<sup>n−1</sup>; |A<sup>−1</sup>| = 1/|A|.</li></ul>
+<div class="fbig">A<sup>−1</sup> = <span class="fr"><span>1</span><span>|A|</span></span> adj A, &nbsp; only if |A| ≠ 0</div>
+<div class="fbig"><span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">a</span><span style="display:table-cell;padding:0 3px">b</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">c</span><span style="display:table-cell;padding:0 3px">d</span></span></span><sup>−1</sup> = <span class="fr"><span>1</span><span>ad − bc</span></span><span style="display:inline-table;vertical-align:middle;margin:1px 3px;padding:0 2px;line-height:1.18;text-align:center;font-family:'DejaVu Serif',serif;white-space:nowrap;border-left:1.2px solid #1f2333;border-right:1.2px solid #1f2333;background:linear-gradient(#1f2333,#1f2333) 0 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 0 100%/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 0/4px 1.2px no-repeat,linear-gradient(#1f2333,#1f2333) 100% 100%/4px 1.2px no-repeat"><span style="display:table-row"><span style="display:table-cell;padding:0 3px">d</span><span style="display:table-cell;padding:0 3px">−b</span></span><span style="display:table-row"><span style="display:table-cell;padding:0 3px">−c</span><span style="display:table-cell;padding:0 3px">a</span></span></span></div>
+<ul><li>(AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup>; (A<sup>−1</sup>)<sup>−1</sup> = A; (A′)<sup>−1</sup> = (A<sup>−1</sup>)′; AB = BA = I ⇒ B = A<sup>−1</sup>.</li>
+<li>A<sup>2</sup> − 4A + I = O ⇒ A<sup>−1</sup> = 4I − A. AB = 6I ⇒ A<sup>−1</sup> = B/6.</li></ul>
+<div class="flow"><span class="step">|A| ≠ 0</span><span class="arr">→</span><span class="step">cofactors</span><span class="arr">→</span><span class="step">transpose</span><span class="arr">→</span><span class="step">÷ |A|</span></div></div>
+
+<div class="card t2"><h3 id="solving-ax-b-3-unknowns">🧮 Solving AX = B (≤ 3 unknowns)</h3>
+<ul><li><b>Matrix method</b>: |A| ≠ 0 ⇒ <b>X = A<sup>−1</sup>B</b> (pre-multiply). |A| = 0: (adj A)B ≠ O ⇒ no solution.</li>
+<li><b>Cramer</b>: x = Δ<sub>x</sub>/Δ, y = Δ<sub>y</sub>/Δ, z = Δ<sub>z</sub>/Δ (replace that column by the constants).</li></ul>
+<div class="tw"><table class="c"><tr><th>Δ</th><th>Δ<sub>x</sub>, Δ<sub>y</sub>, Δ<sub>z</sub></th><th>Solutions</th></tr>
+<tr><td>≠ 0</td><td>any</td><td>unique</td></tr>
+<tr><td>0</td><td>some ≠ 0</td><td>none (inconsistent)</td></tr>
+<tr><td>0</td><td>all 0</td><td>infinitely many (check)</td></tr></table></div>
+<ul><li>Word problems: name unknowns with units → equations → AX = B → |A| → solve → check one sentence.</li>
+<li>Excel: MMULT, MDETERM, MINVERSE, TRANSPOSE.</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Order written columns × rows.</li><li>(AB)′ = A′B′ ✗, (AB)<sup>−1</sup> = A<sup>−1</sup>B<sup>−1</sup> ✗, X = BA<sup>−1</sup> ✗.</li><li>(A + B)<sup>2</sup> = A<sup>2</sup> + 2AB + B<sup>2</sup> ✗ (AB ≠ BA).</li><li>Forgetting the − on the middle term / cofactor sign.</li><li>Not transposing the cofactor matrix.</li><li>7 instead of 7I; missing variable not written as 0.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>Write orders before multiplying.</li><li>"|A| = … ≠ 0, so A<sup>−1</sup> exists" earns a mark.</li><li>Write the full expansion line of a 3 × 3 determinant.</li><li>Substitute the solution back and write "Verified".</li></ul>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> area of a triangle ½|Δ| and collinearity; properties of determinants; elementary operations / row reduction; Leontief input–output model with Hawkins–Simon conditions.</p></div>
+</div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch01-cheat.html"><small>Previous</small><b>← Ch 1 · Numbers, Quantification and Numerical Applications</b></a><a class="pn-next" href="ch03-cheat.html"><small>Next</small><b>→ Ch 3 · Differentiation and its Applications</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 5 · Differential Equations and Modeling — Book answers · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="answers reader" data-path="site/read/maths12/ch05-answers.html" data-title="Ch 5 · Differential Equations and Modeling — Book answers" data-sec="Maths 12" data-kind="Book answers">
+<header class="rbar">
+  <a class="rbtn" href="../../../index.html#c12-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c12-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 5 · Differential Equations and Modeling</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Differential_Equations_Lab.html" title="Differential Equations Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch05-detail.html"><i>📘</i> Notes</a><a class="rtab" href="ch05-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch05-quick.html"><i>⚡</i> One-glance</a><a class="rtab on" href="ch05-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this book answers</div><ol><li class="l1"><a href="#ex-1">✏️ Exercise 1 · Order and degree</a></li><li class="l1"><a href="#ex-2">✏️ Exercise 2 · Verifying a solution</a></li><li class="l1"><a href="#ex-3">✏️ Exercise 3 · Forming a differential equation</a></li><li class="l1"><a href="#ex-4">✏️ Exercise 4 · Solving by separating the variables</a></li><li class="l1"><a href="#ex-5">✏️ Exercise 5 · Mathematical modelling Not in 2026-27 exam</a></li></ol></nav>
+  <main class="rmain t3">
+<section class="chap t3">
+ <div class="chead"><div><div class="cnum">Chapter 5 · Book answers</div><h2>Differential Equations and Modeling</h2>
+  <div class="sub">Every exercise of the book, in the book's order and numbering, answered step by step.</div></div><div class="cmeta">Unit III · 15 marks (shared with Ch 3 and 4)</div></div>
+ <div class="bqnav"><span>Jump to:</span><a href="#ex-1">Exercise 1</a><a href="#ex-2">2</a><a href="#ex-3">3</a><a href="#ex-4">4</a><a href="#ex-5">5</a></div>
+ <div class="tip"><h4>💡 How to use this page</h4>Find the section and tap the question number. Try the question in your book first, then read the working. Questions are shown in short form: the data and numbers are the book's, the wording is ours. The book (Unit 3c) numbers its sets <b>Exercise 1 to 5</b>; the answer key is at the end of the unit (pages 3c.22–3c.23). As in the book, y<sub>1</sub> = <span class="fr"><span>dy</span><span>dx</span></span>, y<sub>2</sub> = <span class="fr"><span>d<sup>2</sup>y</span><span>dx<sup>2</sup></span></span>, <b>log</b> and <b>ln</b> both mean the natural log (base e), and c, C are arbitrary constants. The 2026-27 syllabus asks for order and degree, verifying a solution, forming a differential equation by eliminating constants, and solving by the <b>variable separable method only</b>: Exercises 1–4 are all in the exam. <b>Exercise 5</b> (growth and decay, compound interest, Newton's law of cooling, radioactive decay) is <span class="pill">Not in 2026-27 exam</span> but is answered in full. No exercise in this unit uses the homogeneous or linear (integrating-factor) methods.</div>
+ <div class="bqtool"></div>
+
+ <!-- ===================== EXERCISE 1 ===================== -->
+ <h3 class="sh" id="ex-1">✏️ Exercise 1 · Order and degree</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-1-q1">1</a><a href="#ex-1-q2">2</a><a href="#ex-1-q3">3</a><a href="#ex-1-q4">4</a><a href="#ex-1-q5">5</a></div>
+ <div class="memo"><h4>🧠 Order first, then degree</h4><b>Order</b> = the highest derivative present. <b>Degree</b> = the power of that highest derivative, once the equation is a polynomial in all its derivatives (no derivative inside e<sup>( )</sup>, log, sin, √ …). Functions of y alone (like e<sup>y</sup> or y<sup>5</sup>) do not spoil the degree.</div>
+
+ <div class="ex bq" id="ex-1-q1"><div class="q"><span class="qn">1</span><span>Order and degree of x<span class="fr"><span>dy</span><span>dx</span></span> + 2y = x<sup>2</sup>, x ≠ 0</span></div>
+  <div class="sol"><p>The only derivative is <span class="fr"><span>dy</span><span>dx</span></span> (first order) and it appears to power 1. The equation is a polynomial in <span class="fr"><span>dy</span><span>dx</span></span>.</p>
+   <div class="fa">Answer: order <b>1</b>, degree <b>1</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q2"><div class="q"><span class="qn">2</span><span>Order and degree of <span class="fr"><span>dy</span><span>dx</span></span> + e<sup>y</sup> = 0</span></div>
+  <div class="sol"><p>Highest derivative <span class="fr"><span>dy</span><span>dx</span></span> → order 1; its power is 1. The term e<sup>y</sup> involves y, not a derivative, so the equation is still a polynomial in <span class="fr"><span>dy</span><span>dx</span></span> and the degree is defined.</p>
+   <div class="trap"><h4>🪤 Trap</h4>Do not say "degree not defined" because of e<sup>y</sup>. Degree fails only when a <b>derivative</b> sits inside such a function, e.g. e<sup>dy/dx</sup>.</div>
+   <div class="fa">Answer: order <b>1</b>, degree <b>1</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q3"><div class="q"><span class="qn">3</span><span>Order and degree of <span class="fr"><span>d<sup>2</sup>y</span><span>dx<sup>2</sup></span></span> + <span class="fr"><span>dy</span><span>dx</span></span> − 6y = 0</span></div>
+  <div class="sol"><p>Highest derivative <span class="fr"><span>d<sup>2</sup>y</span><span>dx<sup>2</sup></span></span> → order 2; its power is 1.</p>
+   <div class="fa">Answer: order <b>2</b>, degree <b>1</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q4"><div class="q"><span class="qn">4</span><span>Order and degree of (<span class="fr"><span>dy</span><span>dx</span></span>)<sup>4</sup> + 3y(<span class="fr"><span>d<sup>2</sup>y</span><span>dx<sup>2</sup></span></span>) = 0</span></div>
+  <div class="sol"><p>Highest derivative is <span class="fr"><span>d<sup>2</sup>y</span><span>dx<sup>2</sup></span></span> → order 2. Its power is 1. The power 4 belongs to the lower derivative <span class="fr"><span>dy</span><span>dx</span></span> and does not decide the degree.</p>
+   <div class="fa">Answer: order <b>2</b>, degree <b>1</b></div></div></div>
+
+ <div class="ex bq" id="ex-1-q5"><div class="q"><span class="qn">5</span><span>Order and degree of (y′′′)<sup>2</sup> + (y′′)<sup>3</sup> + (y′)<sup>4</sup> + y<sup>5</sup> = 0</span></div>
+  <div class="sol"><p>Highest derivative y′′′ = <span class="fr"><span>d<sup>3</sup>y</span><span>dx<sup>3</sup></span></span> → order 3. It is raised to power 2. (The bigger powers 3, 4, 5 belong to lower derivatives or to y.)</p>
+   <div class="fa">Answer: order <b>3</b>, degree <b>2</b></div></div></div>
+
+ <!-- ===================== EXERCISE 2 ===================== -->
+ <h3 class="sh" id="ex-2">✏️ Exercise 2 · Verifying a solution</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-2-q1">1</a><a href="#ex-2-q2">2</a><a href="#ex-2-q3">3</a><a href="#ex-2-q4">4</a><a href="#ex-2-q5">5</a><a href="#ex-2-q6">6</a><a href="#ex-2-q7">7</a></div>
+ <div class="memo"><h4>🧠 How to verify</h4>(1) Differentiate the given function as many times as the order of the equation. (2) Substitute y, y<sub>1</sub>, y<sub>2</sub> in the LHS. (3) Simplify until LHS = RHS. For an implicit function, differentiate implicitly and use the original relation to remove the constants.</div>
+
+ <div class="ex bq" id="ex-2-q1"><div class="q"><span class="qn">1</span><span>Verify y = ae<sup>−x</sup> solves <span class="fr"><span>dy</span><span>dx</span></span> + y = 0</span></div>
+  <div class="sol"><p>y = ae<sup>−x</sup> ⇒ <span class="fr"><span>dy</span><span>dx</span></span> = −ae<sup>−x</sup>.</p>
+   <p>LHS = −ae<sup>−x</sup> + ae<sup>−x</sup> = 0 = RHS.</p>
+   <div class="fa">Answer: LHS = RHS = 0, so <b>y = ae<sup>−x</sup> is a solution</b></div></div></div>
+
+ <div class="ex bq" id="ex-2-q2"><div class="q"><span class="qn">2</span><span>Verify y = √<span class="sq">1 + x<sup>2</sup></span> solves <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>xy</span><span>1 + x<sup>2</sup></span></span></span></div>
+  <div class="sol"><p><span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>1</span><span>2√<span class="sq">1 + x<sup>2</sup></span></span></span> · 2x = <span class="fr"><span>x</span><span>√<span class="sq">1 + x<sup>2</sup></span></span></span>.</p>
+   <p>RHS = <span class="fr"><span>x√<span class="sq">1 + x<sup>2</sup></span></span><span>1 + x<sup>2</sup></span></span> = <span class="fr"><span>x</span><span>√<span class="sq">1 + x<sup>2</sup></span></span></span> (since 1 + x<sup>2</sup> = (√<span class="sq">1 + x<sup>2</sup></span>)<sup>2</sup>) = LHS.</p>
+   <div class="fa">Answer: LHS = RHS = <span class="fr"><span>x</span><span>√<span class="sq">1 + x<sup>2</sup></span></span></span>, so <b>it is a solution</b></div></div></div>
+
+ <div class="ex bq" id="ex-2-q3"><div class="q"><span class="qn">3</span><span>Verify xy = log y + c solves <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>y<sup>2</sup></span><span>1 − xy</span></span> (xy ≠ 1)</span></div>
+  <div class="sol"><p>Differentiate implicitly (product rule on xy): y + x<span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>1</span><span>y</span></span><span class="fr"><span>dy</span><span>dx</span></span>.</p>
+   <p>Multiply by y: y<sup>2</sup> + xy<span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>dy</span><span>dx</span></span> ⇒ <span class="fr"><span>dy</span><span>dx</span></span>(1 − xy) = y<sup>2</sup> ⇒ <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>y<sup>2</sup></span><span>1 − xy</span></span>.</p>
+   <div class="fa">Answer: differentiating gives exactly <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>y<sup>2</sup></span><span>1 − xy</span></span>, so <b>it is a solution</b></div></div></div>
+
+ <div class="ex bq" id="ex-2-q4"><div class="q"><span class="qn">4</span><span>Verify ax<sup>2</sup> + by<sup>2</sup> = 1 solves x(yy<sub>2</sub> + y<sub>1</sub><sup>2</sup>) = yy<sub>1</sub></span></div>
+  <div class="sol"><p>Differentiate: 2ax + 2byy<sub>1</sub> = 0 ⇒ ax = −byy<sub>1</sub> … (1)</p>
+   <p>Differentiate (1) again (product rule on y·y<sub>1</sub>): a = −b(y<sub>1</sub><sup>2</sup> + yy<sub>2</sub>) … (2)</p>
+   <p>Multiply (2) by x: ax = −bx(yy<sub>2</sub> + y<sub>1</sub><sup>2</sup>). Compare with (1): −bx(yy<sub>2</sub> + y<sub>1</sub><sup>2</sup>) = −byy<sub>1</sub>. Divide by −b (b ≠ 0): x(yy<sub>2</sub> + y<sub>1</sub><sup>2</sup>) = yy<sub>1</sub>.</p>
+   <div class="fa">Answer: <b>x(yy<sub>2</sub> + y<sub>1</sub><sup>2</sup>) = yy<sub>1</sub></b> holds, so ax<sup>2</sup> + by<sup>2</sup> = 1 is a solution</div></div></div>
+
+ <div class="ex bq" id="ex-2-q5"><div class="q"><span class="qn">5</span><span>Verify y = (a + bx)e<sup>2x</sup> solves y<sub>2</sub> − 4y<sub>1</sub> + 4y = 0</span></div>
+  <div class="sol"><p>y<sub>1</sub> = be<sup>2x</sup> + 2(a + bx)e<sup>2x</sup> = be<sup>2x</sup> + 2y ⇒ be<sup>2x</sup> = y<sub>1</sub> − 2y … (1)</p>
+   <p>y<sub>2</sub> = 2be<sup>2x</sup> + 2y<sub>1</sub> = 2(y<sub>1</sub> − 2y) + 2y<sub>1</sub> = 4y<sub>1</sub> − 4y (using (1)).</p>
+   <p>So y<sub>2</sub> − 4y<sub>1</sub> + 4y = 0.</p>
+   <div class="fa">Answer: LHS = 0 = RHS, so <b>y = (a + bx)e<sup>2x</sup> is a solution</b></div></div></div>
+
+ <div class="ex bq" id="ex-2-q6"><div class="q"><span class="qn">6</span><span>Verify x<sup>2</sup> = 2y<sup>2</sup> log y solves (x<sup>2</sup> + y<sup>2</sup>)<span class="fr"><span>dy</span><span>dx</span></span> − xy = 0</span></div>
+  <div class="sol"><p>Differentiate (product rule on the right): 2x = (4y log y + 2y<sup>2</sup> · <span class="fr"><span>1</span><span>y</span></span>)<span class="fr"><span>dy</span><span>dx</span></span> = (4y log y + 2y)<span class="fr"><span>dy</span><span>dx</span></span>.</p>
+   <p>⇒ <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>x</span><span>2y log y + y</span></span>. From the given relation, 2y<sup>2</sup> log y = x<sup>2</sup> ⇒ 2y log y = <span class="fr"><span>x<sup>2</sup></span><span>y</span></span>.</p>
+   <p>So <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>x</span><span><span class="fr"><span>x<sup>2</sup></span><span>y</span></span> + y</span></span> = <span class="fr"><span>xy</span><span>x<sup>2</sup> + y<sup>2</sup></span></span> ⇒ (x<sup>2</sup> + y<sup>2</sup>)<span class="fr"><span>dy</span><span>dx</span></span> − xy = 0.</p>
+   <div class="fa">Answer: <b>(x<sup>2</sup> + y<sup>2</sup>)<span class="fr"><span>dy</span><span>dx</span></span> = xy</b>, so the relation is a solution</div></div></div>
+
+ <div class="ex bq" id="ex-2-q7"><div class="q"><span class="qn">7</span><span>Verify y = ke<sup>x</sup> − 1 solves <span class="fr"><span>dy</span><span>dx</span></span> = y + 1; find k so the solution curve passes through (0, 1).</span></div>
+  <div class="sol"><p><span class="fr"><span>dy</span><span>dx</span></span> = ke<sup>x</sup>, and y + 1 = ke<sup>x</sup> − 1 + 1 = ke<sup>x</sup>. So LHS = RHS: it is a solution.</p>
+   <p>Through (0, 1): 1 = ke<sup>0</sup> − 1 = k − 1 ⇒ k = 2. The solution curve is y = 2e<sup>x</sup> − 1.</p>
+   <div class="fa">Answer: it is a solution; <b>k = 2</b> (curve y = 2e<sup>x</sup> − 1)</div></div></div>
+
+ <!-- ===================== EXERCISE 3 ===================== -->
+ <h3 class="sh" id="ex-3">✏️ Exercise 3 · Forming a differential equation</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-3-q1">1</a><a href="#ex-3-q2">2</a><a href="#ex-3-q3">3</a><a href="#ex-3-q4">4</a><a href="#ex-3-q5">5</a><a href="#ex-3-q6">6</a></div>
+ <div class="memo"><h4>🧠 n constants → differentiate n times</h4>Write the family's equation, count the arbitrary constants n, differentiate n times, then eliminate all the constants. The answer has order n and no constants.</div>
+
+ <div class="ex bq" id="ex-3-q1"><div class="q"><span class="qn">1</span><span>Form the differential equation of x<sup>2</sup> − y<sup>2</sup> = a<sup>2</sup> (a arbitrary).</span></div>
+  <div class="sol"><p>One constant → differentiate once: 2x − 2yy<sub>1</sub> = 0. The constant a has already disappeared.</p>
+   <div class="fa">Answer: <b>yy<sub>1</sub> = x</b>, i.e. y<span class="fr"><span>dy</span><span>dx</span></span> = x</div></div></div>
+
+ <div class="ex bq" id="ex-3-q2"><div class="q"><span class="qn">2</span><span>Differential equation of the family of circles with centre at the origin.</span></div>
+  <div class="sol"><p>Family: x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup> (one constant r). Differentiate: 2x + 2yy<sub>1</sub> = 0.</p>
+   <div class="fa">Answer: <b>x + yy<sub>1</sub> = 0</b>, i.e. x + y<span class="fr"><span>dy</span><span>dx</span></span> = 0</div></div></div>
+
+ <div class="ex bq" id="ex-3-q3"><div class="q"><span class="qn">3</span><span>Differential equation of circles with centre on the y-axis that pass through the origin.</span></div>
+  <div class="sol"><p>Centre (0, k) and through (0, 0) ⇒ radius = k. Family: x<sup>2</sup> + (y − k)<sup>2</sup> = k<sup>2</sup> ⇒ x<sup>2</sup> + y<sup>2</sup> − 2ky = 0 … (1) (one constant k).</p>
+   <p>Differentiate: 2x + 2yy<sub>1</sub> − 2ky<sub>1</sub> = 0 ⇒ k = <span class="fr"><span>x + yy<sub>1</sub></span><span>y<sub>1</sub></span></span>.</p>
+   <p>Put k in (1): x<sup>2</sup> + y<sup>2</sup> − <span class="fr"><span>2y(x + yy<sub>1</sub>)</span><span>y<sub>1</sub></span></span> = 0 ⇒ (x<sup>2</sup> + y<sup>2</sup>)y<sub>1</sub> − 2xy − 2y<sup>2</sup>y<sub>1</sub> = 0.</p>
+   <div class="fa">Answer: <b>(x<sup>2</sup> − y<sup>2</sup>)y<sub>1</sub> − 2xy = 0</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-q4"><div class="q"><span class="qn">4</span><span>Differential equation of y = e<sup>2x</sup>(a + bx) (a, b arbitrary).</span></div>
+  <div class="sol"><p>Two constants → differentiate twice. y<sub>1</sub> = 2e<sup>2x</sup>(a + bx) + be<sup>2x</sup> = 2y + be<sup>2x</sup> ⇒ be<sup>2x</sup> = y<sub>1</sub> − 2y … (1)</p>
+   <p>y<sub>2</sub> = 2y<sub>1</sub> + 2be<sup>2x</sup> = 2y<sub>1</sub> + 2(y<sub>1</sub> − 2y) = 4y<sub>1</sub> − 4y.</p>
+   <div class="fa">Answer: <b>y<sub>2</sub> − 4y<sub>1</sub> + 4y = 0</b> (same family as Exercise 2 Q5)</div></div></div>
+
+ <div class="ex bq" id="ex-3-q5"><div class="q"><span class="qn">5</span><span>Differential equation of parabolas with vertex at the origin and focus on the positive x-axis.</span></div>
+  <div class="sol"><p>Family: y<sup>2</sup> = 4ax, a &gt; 0 (one constant). Differentiate: 2yy<sub>1</sub> = 4a.</p>
+   <p>Put 4a in the family: y<sup>2</sup> = (2yy<sub>1</sub>)x ⇒ 2xyy<sub>1</sub> − y<sup>2</sup> = 0.</p>
+   <div class="fa">Answer: <b>2xy<span class="fr"><span>dy</span><span>dx</span></span> − y<sup>2</sup> = 0</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-q6"><div class="q"><span class="qn">6</span><span>Differential equation of ellipses with foci on the x-axis and centre at the origin.</span></div>
+  <div class="sol"><p>Family: <span class="fr"><span>x<sup>2</sup></span><span>a<sup>2</sup></span></span> + <span class="fr"><span>y<sup>2</sup></span><span>b<sup>2</sup></span></span> = 1 (two constants a, b) → differentiate twice.</p>
+   <p>First: <span class="fr"><span>2x</span><span>a<sup>2</sup></span></span> + <span class="fr"><span>2yy<sub>1</sub></span><span>b<sup>2</sup></span></span> = 0 ⇒ <span class="fr"><span>yy<sub>1</sub></span><span>x</span></span> = −<span class="fr"><span>b<sup>2</sup></span><span>a<sup>2</sup></span></span> … (1)</p>
+   <p>The right side of (1) is a constant, so differentiate (1) with the quotient rule: <span class="fr"><span>x(yy<sub>2</sub> + y<sub>1</sub><sup>2</sup>) − yy<sub>1</sub></span><span>x<sup>2</sup></span></span> = 0.</p>
+   <div class="fa">Answer: <b>x(yy<sub>2</sub> + y<sub>1</sub><sup>2</sup>) = yy<sub>1</sub></b>, i.e. xyy<sub>2</sub> + xy<sub>1</sub><sup>2</sup> − yy<sub>1</sub> = 0</div></div></div>
+
+ <!-- ===================== EXERCISE 4 ===================== -->
+ <h3 class="sh" id="ex-4">✏️ Exercise 4 · Solving by separating the variables</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-4-q1">1</a><a href="#ex-4-q2">2</a><a href="#ex-4-q3">3</a><a href="#ex-4-q4">4</a><a href="#ex-4-q5">5</a><a href="#ex-4-q6">6</a><a href="#ex-4-q7">7</a><a href="#ex-4-q8">8</a></div>
+ <div class="memo"><h4>🧠 Variable separable in four moves</h4>(1) Bring every y (with dy) to one side and every x (with dx) to the other. (2) Integrate both sides. (3) Add one constant c, on one side only. (4) For a particular solution, put the given point in and find c.</div>
+
+ <div class="ex bq" id="ex-4-q1"><div class="q"><span class="qn">1</span><span>General solution of <span class="fr"><span>dy</span><span>dx</span></span> = (e<sup>x</sup> + 1)y</span></div>
+  <div class="sol"><p>Separate: <span class="fr"><span>dy</span><span>y</span></span> = (e<sup>x</sup> + 1) dx.</p>
+   <p>Integrate: ln|y| = e<sup>x</sup> + x + c.</p>
+   <div class="fa">Answer: <b>ln|y| = e<sup>x</sup> + x + c</b> (or y = Ae<sup>e<sup>x</sup> + x</sup>)</div></div></div>
+
+ <div class="ex bq" id="ex-4-q2"><div class="q"><span class="qn">2</span><span>General solution of x<sup>5</sup><span class="fr"><span>dy</span><span>dx</span></span> = −y<sup>5</sup></span></div>
+  <div class="sol"><p>Separate: y<sup>−5</sup> dy = −x<sup>−5</sup> dx.</p>
+   <p>Integrate: <span class="fr"><span>y<sup>−4</sup></span><span>−4</span></span> = −<span class="fr"><span>x<sup>−4</sup></span><span>−4</span></span> + c ⇒ −<span class="fr"><span>1</span><span>4y<sup>4</sup></span></span> = <span class="fr"><span>1</span><span>4x<sup>4</sup></span></span> + c.</p>
+   <p>Multiply by −4: <span class="fr"><span>1</span><span>x<sup>4</sup></span></span> + <span class="fr"><span>1</span><span>y<sup>4</sup></span></span> = −4c = C (a new constant). Multiply by x<sup>4</sup>y<sup>4</sup>: y<sup>4</sup> + x<sup>4</sup> = Cx<sup>4</sup>y<sup>4</sup>.</p>
+   <div class="fa">Answer: <b>x<sup>4</sup> + y<sup>4</sup> = Cx<sup>4</sup>y<sup>4</sup></b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q3"><div class="q"><span class="qn">3</span><span>General solution of <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>x + 1</span><span>2 − y</span></span></span></div>
+  <div class="sol"><p>Separate: (2 − y) dy = (x + 1) dx.</p>
+   <p>Integrate: 2y − <span class="fr"><span>y<sup>2</sup></span><span>2</span></span> = <span class="fr"><span>x<sup>2</sup></span><span>2</span></span> + x + c.</p>
+   <p>Multiply by −2 and collect: x<sup>2</sup> + y<sup>2</sup> + 2x − 4y + 2c = 0; write C for 2c.</p>
+   <div class="fa">Answer: <b>x<sup>2</sup> + y<sup>2</sup> + 2x − 4y + C = 0</b> (a family of circles with centre (−1, 2))</div></div></div>
+
+ <div class="ex bq" id="ex-4-q4"><div class="q"><span class="qn">4</span><span>General solution of x(e<sup>2y</sup> − 1) dy + (x<sup>2</sup> − 1)e<sup>y</sup> dx = 0</span></div>
+  <div class="sol"><p>Divide by xe<sup>y</sup>: <span class="fr"><span>e<sup>2y</sup> − 1</span><span>e<sup>y</sup></span></span> dy = −<span class="fr"><span>x<sup>2</sup> − 1</span><span>x</span></span> dx ⇒ (e<sup>y</sup> − e<sup>−y</sup>) dy = −(x − <span class="fr"><span>1</span><span>x</span></span>) dx.</p>
+   <p>Integrate: e<sup>y</sup> + e<sup>−y</sup> = −<span class="fr"><span>x<sup>2</sup></span><span>2</span></span> + ln|x| + c (note ∫ −e<sup>−y</sup> dy = +e<sup>−y</sup>).</p>
+   <div class="fa">Answer: <b>e<sup>y</sup> + e<sup>−y</sup> + <span class="fr"><span>x<sup>2</sup></span><span>2</span></span> − ln|x| = c</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q5"><div class="q"><span class="qn">5</span><span>General solution of e<sup>x</sup>√<span class="sq">1 − y<sup>2</sup></span> dx + <span class="fr"><span>y</span><span>x</span></span> dy = 0</span></div>
+  <div class="sol"><p>Multiply by <span class="fr"><span>x</span><span>√<span class="sq">1 − y<sup>2</sup></span></span></span>: xe<sup>x</sup> dx = −<span class="fr"><span>y</span><span>√<span class="sq">1 − y<sup>2</sup></span></span></span> dy.</p>
+   <p>Left side by parts (u = x, v′ = e<sup>x</sup>): ∫xe<sup>x</sup> dx = xe<sup>x</sup> − e<sup>x</sup>.</p>
+   <p>Right side, put t = 1 − y<sup>2</sup>, dt = −2y dy: ∫−<span class="fr"><span>y</span><span>√<span class="sq">1 − y<sup>2</sup></span></span></span> dy = ∫<span class="fr"><span>dt</span><span>2√<span class="sq">t</span></span></span> = √<span class="sq">t</span> = √<span class="sq">1 − y<sup>2</sup></span>.</p>
+   <div class="fa">Answer: <b>xe<sup>x</sup> − e<sup>x</sup> = √<span class="sq">1 − y<sup>2</sup></span> + c</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q6"><div class="q"><span class="qn">6</span><span>Curve through (1, −1) whose differential equation is xy<span class="fr"><span>dy</span><span>dx</span></span> = (x + 2)(y + 2).</span></div>
+  <div class="sol"><p>Separate: <span class="fr"><span>y</span><span>y + 2</span></span> dy = <span class="fr"><span>x + 2</span><span>x</span></span> dx ⇒ (1 − <span class="fr"><span>2</span><span>y + 2</span></span>) dy = (1 + <span class="fr"><span>2</span><span>x</span></span>) dx.</p>
+   <p>Integrate: y − 2 ln|y + 2| = x + 2 ln|x| + c.</p>
+   <p>At (1, −1): −1 − 2 ln 1 = 1 + 2 ln 1 + c ⇒ c = −2.</p>
+   <p>So y − x + 2 = 2 ln|x| + 2 ln|y + 2| = 2 ln|x(y + 2)|.</p>
+   <div class="fa">Answer: <b>y − x + 2 = 2 ln|x(y + 2)|</b></div></div></div>
+
+ <div class="ex bq" id="ex-4-q7"><div class="q"><span class="qn">7</span><span>Solve (x + 1)<span class="fr"><span>dy</span><span>dx</span></span> = 2xy, given y(2) = 3.</span></div>
+  <div class="sol"><p>Separate: <span class="fr"><span>dy</span><span>y</span></span> = <span class="fr"><span>2x</span><span>x + 1</span></span> dx = 2(1 − <span class="fr"><span>1</span><span>x + 1</span></span>) dx (divide 2x by x + 1).</p>
+   <p>Integrate: ln|y| = 2x − 2 ln|x + 1| + c.</p>
+   <p>y = 3 when x = 2: ln 3 = 4 − 2 ln 3 + c ⇒ c = 3 ln 3 − 4 (≈ −0.704).</p>
+   <p>Exponential form: y = <span class="fr"><span>27e<sup>2x − 4</sup></span><span>(x + 1)<sup>2</sup></span></span>; check x = 2: 27/9 = 3 ✓.</p>
+   <div class="fa">Answer: <b>ln|y| = 2x − 2 ln|x + 1| + 3 ln 3 − 4</b>, i.e. y = <span class="fr"><span>27e<sup>2x − 4</sup></span><span>(x + 1)<sup>2</sup></span></span></div></div></div>
+
+ <div class="ex bq" id="ex-4-q8"><div class="q"><span class="qn">8</span><span>Particular solution of log(<span class="fr"><span>dy</span><span>dx</span></span>) = 3x + 4y, given y = 0 when x = 0.</span></div>
+  <div class="sol"><p>Remove the log: <span class="fr"><span>dy</span><span>dx</span></span> = e<sup>3x + 4y</sup> = e<sup>3x</sup>e<sup>4y</sup>.</p>
+   <p>Separate: e<sup>−4y</sup> dy = e<sup>3x</sup> dx. Integrate: −<span class="fr"><span>e<sup>−4y</sup></span><span>4</span></span> = <span class="fr"><span>e<sup>3x</sup></span><span>3</span></span> + c.</p>
+   <p>At (0, 0): −<span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>1</span><span>3</span></span> + c ⇒ c = −<span class="fr"><span>7</span><span>12</span></span>.</p>
+   <p>So <span class="fr"><span>e<sup>3x</sup></span><span>3</span></span> + <span class="fr"><span>e<sup>−4y</sup></span><span>4</span></span> = <span class="fr"><span>7</span><span>12</span></span> (or 4e<sup>3x</sup> + 3e<sup>−4y</sup> = 7).</p>
+   <div class="fa">Answer: <b><span class="fr"><span>e<sup>3x</sup></span><span>3</span></span> + <span class="fr"><span>e<sup>−4y</sup></span><span>4</span></span> = <span class="fr"><span>7</span><span>12</span></span></b></div></div></div>
+
+ <!-- ===================== EXERCISE 5 ===================== -->
+ <h3 class="sh" id="ex-5">✏️ Exercise 5 · Mathematical modelling <span class="pill">Not in 2026-27 exam</span></h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-5-q1">1</a><a href="#ex-5-q2">2</a><a href="#ex-5-q3">3</a><a href="#ex-5-q4">4</a><a href="#ex-5-q5">5</a><a href="#ex-5-q6">6</a><a href="#ex-5-q7">7</a><a href="#ex-5-q8">8</a><a href="#ex-5-q9">9</a><a href="#ex-5-q10">10</a><a href="#ex-5-q11">11</a></div>
+ <div class="memo"><h4>🧠 One model does almost everything</h4>If a quantity changes at a rate proportional to itself, <span class="fr"><span>dy</span><span>dt</span></span> = ky. Separate: <span class="fr"><span>dy</span><span>y</span></span> = k dt ⇒ ln y = kt + c ⇒ <b>y = y<sub>0</sub>e<sup>kt</sup></b> (k &gt; 0 growth, k &lt; 0 decay). Doubling time = <span class="fr"><span>ln 2</span><span>k</span></span>; half-life = <span class="fr"><span>ln 2</span><span>|k|</span></span>. Newton's law of cooling: <span class="fr"><span>dT</span><span>dt</span></span> = −k(T − A) ⇒ <b>T − A = (T<sub>0</sub> − A)e<sup>−kt</sup></b>, A = room temperature.</div>
+
+ <div class="ex bq" id="ex-5-q1"><div class="q"><span class="qn">1</span><span>Find y = y<sub>0</sub>e<sup>kt</sup> when: (i) y<sub>0</sub> = 1, doubling time 5 years (ii) y(0) = 5, growth rate 2 % (iii) y(1) = 1, y(10) = 100</span></div>
+  <div class="sol"><p><b>(i)</b> 2 = e<sup>5k</sup> ⇒ k = <span class="fr"><span>ln 2</span><span>5</span></span> = 0.1386 ⇒ y = e<sup>0.1386t</sup>.</p>
+   <p><b>(ii)</b> y<sub>0</sub> = 5, k = 0.02 ⇒ y = 5e<sup>0.02t</sup>.</p>
+   <p><b>(iii)</b> Divide: <span class="fr"><span>y(10)</span><span>y(1)</span></span> = e<sup>9k</sup> = 100 ⇒ k = <span class="fr"><span>ln 100</span><span>9</span></span> = 0.5117. Then y<sub>0</sub>e<sup>k</sup> = 1 ⇒ y<sub>0</sub> = e<sup>−0.5117</sup> = 0.5995.</p>
+   <div class="fa">Answer: (i) <b>y = e<sup>0.1386t</sup></b> (ii) <b>y = 5e<sup>0.02t</sup></b> (iii) <b>y ≈ 0.599e<sup>0.512t</sup></b> (the key rounds k to 0.51)</div></div></div>
+
+ <div class="ex bq" id="ex-5-q2"><div class="q"><span class="qn">2</span><span>₹5000 at 3 % compounded continuously for 5 years: (i) amount after 5 years (ii) time to double.</span></div>
+  <div class="sol"><p><span class="fr"><span>dA</span><span>dt</span></span> = 0.03A ⇒ A = 5000e<sup>0.03t</sup>.</p>
+   <p><b>(i)</b> A(5) = 5000e<sup>0.15</sup> = 5000 × 1.161834 = ₹5809.17.</p>
+   <p><b>(ii)</b> 10000 = 5000e<sup>0.03t</sup> ⇒ e<sup>0.03t</sup> = 2 ⇒ t = <span class="fr"><span>ln 2</span><span>0.03</span></span> = <span class="fr"><span>0.693147</span><span>0.03</span></span> = 23.1 years.</p>
+   <div class="fa">Answer: (i) <b>≈ ₹5809</b> (ii) <b>≈ 23.1 years</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q3"><div class="q"><span class="qn">3</span><span>Bacteria become 5 times in 10 hours. How long to double?</span></div>
+  <div class="sol"><p>N = N<sub>0</sub>e<sup>kt</sup>; 5N<sub>0</sub> = N<sub>0</sub>e<sup>10k</sup> ⇒ k = <span class="fr"><span>ln 5</span><span>10</span></span> = 0.160944.</p>
+   <p>Double: e<sup>kt</sup> = 2 ⇒ t = <span class="fr"><span>ln 2</span><span>k</span></span> = <span class="fr"><span>10 ln 2</span><span>ln 5</span></span> = <span class="fr"><span>6.93147</span><span>1.60944</span></span> = 4.31 hours.</p>
+   <div class="fa">Answer: <b>≈ 4.3 hours</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q4"><div class="q"><span class="qn">4</span><span>Oil output falls at a continuous 10 % a year. When will it be one-fourth of now?</span></div>
+  <div class="sol"><p>y = y<sub>0</sub>e<sup>−0.1t</sup>. One-fourth: e<sup>−0.1t</sup> = <span class="fr"><span>1</span><span>4</span></span> ⇒ 0.1t = ln 4 ⇒ t = 10 ln 4 = 10 × 1.386294 = 13.86 years.</p>
+   <div class="bk">📕 Book note: the key prints 13.8 years; 13.863 rounds to <b>13.9 years</b> (the key cut off the second decimal instead of rounding).</div>
+   <div class="fa">Answer: <b>≈ 13.9 years</b> (13.86 years)</div></div></div>
+
+ <div class="ex bq" id="ex-5-q5"><div class="q"><span class="qn">5</span><span>Tea at 95 °C in a 21 °C room cools to 85 °C in 1 minute. When will it reach 51 °C?</span></div>
+  <div class="sol"><p>T − 21 = (95 − 21)e<sup>−kt</sup> = 74e<sup>−kt</sup>.</p>
+   <p>t = 1, T = 85: 64 = 74e<sup>−k</sup> ⇒ k = ln<span class="fr"><span>74</span><span>64</span></span> = 0.145182.</p>
+   <p>T = 51: 30 = 74e<sup>−kt</sup> ⇒ t = <span class="fr"><span>ln(74/30)</span><span>k</span></span> = <span class="fr"><span>0.902868</span><span>0.145182</span></span> = 6.22 minutes.</p>
+   <div class="fa">Answer: <b>≈ 6 minutes</b> (6.22 min)</div></div></div>
+
+ <div class="ex bq" id="ex-5-q6"><div class="q"><span class="qn">6</span><span>Cake at 250 °F, room 70 °F, is 150 °F after 30 min. When will it be 100 °F?</span></div>
+  <div class="sol"><p>T − 70 = 180e<sup>−kt</sup>.</p>
+   <p>t = 30, T = 150: 80 = 180e<sup>−30k</sup> ⇒ e<sup>−30k</sup> = <span class="fr"><span>4</span><span>9</span></span> ⇒ k = <span class="fr"><span>ln(9/4)</span><span>30</span></span> = 0.027031.</p>
+   <p>T = 100: 30 = 180e<sup>−kt</sup> ⇒ e<sup>−kt</sup> = <span class="fr"><span>1</span><span>6</span></span> ⇒ t = <span class="fr"><span>ln 6</span><span>k</span></span> = <span class="fr"><span>30 ln 6</span><span>ln 2.25</span></span> = <span class="fr"><span>53.753</span><span>0.81093</span></span> = 66.3 minutes.</p>
+   <div class="fa">Answer: <b>≈ 66 minutes = 1 hour 6 minutes</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q7"><div class="q"><span class="qn">7</span><span>Radium: half disappears in 1600 years. What percentage is lost in 100 years?</span></div>
+  <div class="sol"><p>y = y<sub>0</sub>e<sup>−kt</sup> with e<sup>−1600k</sup> = <span class="fr"><span>1</span><span>2</span></span> ⇒ k = <span class="fr"><span>ln 2</span><span>1600</span></span> = 0.00043322.</p>
+   <p>After 100 years: <span class="fr"><span>y</span><span>y<sub>0</sub></span></span> = e<sup>−100k</sup> = 2<sup>−1/16</sup> = 0.95760. Lost = 1 − 0.95760 = 0.04240.</p>
+   <div class="fa">Answer: <b>≈ 4.24 %</b> is lost</div></div></div>
+
+ <div class="ex bq" id="ex-5-q8"><div class="q"><span class="qn">8</span><span>Carbon-14 half-life 5700 years. A bone has 75 % of the carbon-14 of living creatures. How old is it?</span></div>
+  <div class="sol"><p>The book prints "leaving creatures"; read it as <b>living</b> creatures.</p>
+   <p>k = <span class="fr"><span>ln 2</span><span>5700</span></span> = 0.00012160. 0.75 = e<sup>−kt</sup> ⇒ t = <span class="fr"><span>ln(4/3)</span><span>k</span></span> = <span class="fr"><span>5700 ln(4/3)</span><span>ln 2</span></span> = <span class="fr"><span>5700 × 0.287682</span><span>0.693147</span></span> = 2365.7 years.</p>
+   <div class="bk">📕 Book note: the key prints 2365.8 years; that comes from rounding k to 0.0001216 first. With the exact k the age is 2365.7 years. Both mean <b>about 2366 years</b>.</div>
+   <div class="fa">Answer: <b>≈ 2366 years</b> (2365.7)</div></div></div>
+
+ <div class="ex bq" id="ex-5-q9"><div class="q"><span class="qn">9</span><span>600 g of a radioactive substance; 300 g remain after 3 years. How much after 6 years?</span></div>
+  <div class="sol"><p>y = 600e<sup>−kt</sup>; 300 = 600e<sup>−3k</sup> ⇒ e<sup>−3k</sup> = <span class="fr"><span>1</span><span>2</span></span> (half-life 3 years).</p>
+   <p>y(6) = 600e<sup>−6k</sup> = 600(e<sup>−3k</sup>)<sup>2</sup> = 600 × <span class="fr"><span>1</span><span>4</span></span> = 150 g.</p>
+   <div class="fa">Answer: <b>150 g</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q10"><div class="q"><span class="qn">10</span><span>Satellite power y = 50e<sup>−0.004t</sup> watts (t in days). (a) Power after 90 days? (b) When is it half the original?</span></div>
+  <div class="sol"><p><b>(a)</b> y(90) = 50e<sup>−0.36</sup> = 50 × 0.697676 = 34.88 watts.</p>
+   <p><b>(b)</b> 25 = 50e<sup>−0.004t</sup> ⇒ 0.004t = ln 2 ⇒ t = <span class="fr"><span>0.693147</span><span>0.004</span></span> = 173.3 days.</p>
+   <div class="fa">Answer: (a) <b>≈ 34.88 W</b> (b) <b>≈ 173 days</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-q11"><div class="q"><span class="qn">11</span><span>Show that a population growing by the exponential model doubles (A to 2A) in time t = <span class="fr"><span>ln 2</span><span>k</span></span>.</span></div>
+  <div class="sol"><p>Model: <span class="fr"><span>dy</span><span>dt</span></span> = ky ⇒ <span class="fr"><span>dy</span><span>y</span></span> = k dt ⇒ ln y = kt + c. At t = 0, y = A ⇒ c = ln A, so y = Ae<sup>kt</sup>.</p>
+   <p>Doubling: 2A = Ae<sup>kt</sup> ⇒ e<sup>kt</sup> = 2 ⇒ kt = ln 2 ⇒ t = <span class="fr"><span>ln 2</span><span>k</span></span>.</p>
+   <p>The doubling time does not depend on A: any population with the same k doubles in the same time (e.g. Q1 (i): k = 0.1386 gives 5 years).</p>
+   <div class="fa">Answer: <b>t = <span class="fr"><span>ln 2</span><span>k</span></span></b> (shown)</div></div></div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch04-answers.html"><small>Previous</small><b>← Ch 4 · Integration and its Applications</b></a><a class="pn-next" href="ch06-answers.html"><small>Next</small><b>→ Ch 6 · Probability Distributions</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 10 · Linear Programming — Cheat sheet · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/maths12/ch10-cheat.html" data-title="Ch 10 · Linear Programming — Cheat sheet" data-sec="Maths 12" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../index.html#c12-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c12-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 10 · Linear Programming</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-12%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch10_cheat.pdf&amp;t=Ch%2010%20%C2%B7%20Linear%20Programming%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Linear_Programming_Lab.html" title="Linear Programming Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch10-detail.html"><i>📘</i> Notes</a><a class="rtab on" href="ch10-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch10-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch10-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#terms">📘 Terms</a></li><li class="l1"><a href="#formulating-6-steps">✍️ Formulating (6 steps)</a></li><li class="l1"><a href="#types-of-lpp">🗂️ Types of LPP</a></li><li class="l1"><a href="#corner-point-method">📈 Corner-point method</a></li><li class="l1"><a href="#regions">🔲 Regions</a></li><li class="l1"><a href="#outcomes-of-an-lpp">🎯 Outcomes of an LPP</a></li><li class="l1"><a href="#book-slips">📕 Book slips</a></li></ol></nav>
+  <main class="rmain t7">
+<section class="chap t7">
+  <div class="chead"><div><div class="cnum">Chapter 10 · Unit VIII Linear Programming</div><h2>Linear Programming — Cheat Sheet</h2>
+    <div class="sub">Terms · Formulation · Types of LPP · Corner-point method · Bounded / unbounded / empty regions · Optimal solution</div></div><div class="cmeta">Unit VIII · 8 marks</div></div>
+<div class="cols">
+
+<div class="card t7"><h3 id="terms">📘 Terms</h3>
+<div class="fbig">Optimise Z = ax + by subject to linear constraints, x ≥ 0, y ≥ 0</div>
+<ul><li><b>Decision variables</b> x, y: quantities we choose (with units); continuous, non-negative.</li>
+<li><b>Objective function</b> Z = ax + by: profit/revenue to maximise or cost/time to minimise.</li>
+<li><b>Constraints</b>: resource limits as linear inequalities (non-trivial); <b>x, y ≥ 0</b> = non-negativity (trivial) constraints.</li>
+<li><b>Optimisation</b>: finding the max/min of Z. Assumptions <b>C-D-P-A</b>: certainty, divisibility, proportionality, additivity.</li></ul></div>
+
+<div class="card t2"><h3 id="formulating-6-steps">✍️ Formulating (6 steps)</h3>
+<ol><li>Table: columns = products, rows = resources, last column = limit.</li>
+<li>Define x, y with units.</li><li>Z = Σ (profit or cost per unit × quantity); say Max / Min.</li>
+<li>One constraint per resource row.</li><li>Add x ≥ 0, y ≥ 0.</li><li>Divide out common factors.</li></ol>
+<div class="tw"><table><tr><th>Words</th><th>Sign</th></tr>
+<tr><td>at most, available, capacity, budget, cannot exceed</td><td>≤</td></tr>
+<tr><td>at least, minimum requirement, must inspect</td><td>≥</td></tr>
+<tr><td>x at least twice y</td><td>x ≥ 2y</td></tr></table></div></div>
+
+<div class="card t4"><h3 id="types-of-lpp">🗂️ Types of LPP</h3><ul>
+<li><b>Manufacturing</b>: max profit; machine/labour limits ≤. Gadgets: 5x + 3y ≤ 500, 5x + 4y ≤ 600, Z = 30x + 20y ⇒ (40, 100), ₹3,200.</li>
+<li><b>Diet</b>: min cost; nutrient needs ≥; region unbounded. 6x + y ≥ 18, x + 4y ≥ 12, 2x + y ≥ 10, C = 20x + 40y ⇒ (4, 2), ₹160.</li>
+<li><b>Transportation</b>: supply = demand; P sends x, y; the rest are "what is left"; every cell ≥ 0. Book Ex 4: Z = x − 7y + 190 ⇒ (0, 5), ₹155.</li>
+<li><b>Assignment</b>: one person, one job; workers and hours as constraints.</li>
+<li><b>Inspection</b>: hourly cost = wage + (error cost × error rate × pieces/h): 40 + 20 × 0.02 × 25 = ₹50.</li></ul></div>
+
+<div class="card t3"><h3 id="corner-point-method">📈 Corner-point method</h3>
+<div class="flow"><span class="step">Graph</span><span class="arr">→</span><span class="step">Shade</span><span class="arr">→</span><span class="step">Corners</span><span class="arr">→</span><span class="step">Z table</span><span class="arr">→</span><span class="step">Check</span></div>
+<ul><li>Line through intercepts; test O: true ⇒ shade O's side; false ⇒ other side. Line through O: test (1, 0).</li>
+<li>Non-axis corners: <b>solve the two equations</b> (3x + 5y = 15, 5x + 2y = 10 ⇒ (20/19, 45/19)).</li>
+<li>Keep only intersections that satisfy <b>every</b> constraint.</li>
+<li><b>Theorem 1</b>: an optimum (if any) is at a corner. <b>Theorem 2</b>: bounded R ⇒ max and min both exist; unbounded R ⇒ may not exist.</li></ul></div>
+
+<div class="card t5"><h3 id="regions">🔲 Regions</h3>
+<div class="tw"><table><tr><th>Region</th><th>Max / min</th></tr>
+<tr><td><b>Bounded</b> (closed polygon)</td><td>both exist, at corners</td></tr>
+<tr><td><b>Unbounded</b> (open)</td><td>may not exist ⇒ half-plane check</td></tr>
+<tr><td><b>Empty</b></td><td>no feasible point ⇒ no solution</td></tr></table></div>
+<div class="fbig">Max M valid ⇔ ax + by &gt; M misses R<br>Min m valid ⇔ ax + by &lt; m misses R</div>
+<ul><li>Ex 11: min 3x + 5y, x + 3y ≥ 3, x + y ≥ 2 ⇒ 7 at (3/2, 1/2) ✓ (3x + 5y = (x + 3y) + 2(x + y) ≥ 7).</li>
+<li>Ex 9: max 6x + y, 2x + y ≥ 3, y ≥ x ⇒ corners 3, 7 but (3, 4) gives 22 ⇒ <b>no max</b>.</li>
+<li>Ex 10: x − y ≤ −1 and x ≥ y ⇒ parallel lines, opposite sides ⇒ <b>empty</b>.</li></ul></div>
+
+<div class="card t6"><h3 id="outcomes-of-an-lpp">🎯 Outcomes of an LPP</h3><ul>
+<li><b>Unique</b> optimum: one corner strictly best.</li>
+<li><b>Multiple</b> optima: two adjacent corners tie ⇒ the whole edge (objective line ∥ edge). Ex 7: max 2x + 4y = 10 at (0, 2.5), (3, 1) and between; Ex 8: min x + 2y = 6 on AB.</li>
+<li><b>Unbounded</b> (no optimum): R unbounded and the check fails.</li>
+<li><b>Infeasible</b>: no common region.</li>
+<li>Z = px + qy equal at (3, 4) and (0, 5) ⇒ 3p + 4q = 5q ⇒ q = 3p.</li></ul></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">AT MOST ≤ · AT LEAST ≥</span><br><span class="big">THE BEST LIVES IN A CORNER</span><br><span class="big">OPEN REGION? CHECK THE HALF-PLANE</span><br><span class="big">TIE AT TWO CORNERS ⇒ WHOLE EDGE</span></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Mixed units in one constraint (g and kg, h and min).</li><li>Forgetting x, y ≥ 0 (a mark).</li><li>Shading towards O for a "≥" that O fails.</li><li>Reading 20/19 off the graph instead of solving.</li><li>Largest corner value of an unbounded region taken as the max.</li><li>Empty region called "unbounded"; a non-corner point given as the answer.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>Define x, y with units; write "Maximise / Minimise Z = …, subject to …".</li><li>Scale, labelled lines, labelled corners, shaded and named region.</li><li>Show each corner's working, then the table; end with a sentence in context (₹, units).</li></ul>
+<p style="font-size:.9em;margin:3px 0 0"><b>Book extras (not examined):</b> iso-profit / iso-cost line method (slide ax + by = k parallel to itself away from / towards O).</p></div>
+
+<div class="card t2"><h3 id="book-slips">📕 Book slips</h3><ul style="font-size:.93em"><li>Ex 4: Q → A is 5 − x (book prints x − 5); Z = x − 7y + 190 is right.</li><li>Ex 5: 4x + 3y ≥ <b>36</b> (not 120), y ≤ <b>8</b> h; optimum ₹3,800.</li><li>§8.5 Case (ii): unbounded ⇒ max/min <b>may not</b> exist.</li><li>Ex 8: no maximum. Q2: 2x + 4y ≥ <b>40</b>. Q6 (ii): <b>no minimum</b>. Q6 (v): region <b>empty</b>. Q7: min <b>−28 at (0, 14)</b>.</li></ul></div>
+</div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch09-cheat.html"><small>Previous</small><b>← Ch 9 · Financial Mathematics</b></a><a class="pn-next" href="prac-detail.html"><small>Next</small><b>→ Practical (Spreadsheet) &amp; Project Work</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

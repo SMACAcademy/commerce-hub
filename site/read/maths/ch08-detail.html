@@ -13,8 +13,8 @@
 </head>
 <body class="detail reader" data-path="site/read/maths/ch08-detail.html" data-title="Ch 8 · Combinatorics — Notes" data-sec="Maths 11" data-kind="Notes">
 <header class="rbar">
-  <a class="rbtn" href="../../../" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
-  <div class="rttl"><small>Applied Mathematics</small><b>Ch 8 · Combinatorics</b></div>
+  <a class="rbtn" href="../../../index.html#c11-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c11-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 8 · Combinatorics</b></div>
   <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
   <a class="rbtn" href="../../../site/view.html?f=CBSE-11%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch08_detail.pdf&amp;t=Ch%208%20%C2%B7%20Combinatorics%20%E2%80%94%20Notes" title="Open the printable PDF">PDF</a>
 </header>
@@ -72,15 +72,15 @@ Factorial of a <b>negative integer or a fraction is not defined</b>.</div>
 </table></div>
 
 <div class="two">
-<div class="ex"><div class="q">Evaluate 7! − 5! and <span class="f">13!/(2! 11!)</span>.</div>
+<div class="ex"><div class="q">Evaluate 7! − 5!, <span class="f">13!/(2! 11!)</span> and 11!/9!.</div>
 <div class="sol">7! − 5! = 7 × 6 × 5! − 5! = (42 − 1)5! = 41 × 120 = <span class="ans">4920</span><br>
 13!/(2! 11!) = (13 × 12 × 11!)/(2 × 11!) = 156/2 = <span class="ans">78</span>; similarly 11!/9! = 11 × 10 = 110.</div></div>
 <div class="ex"><div class="q">Find the LCM of 5!, 6! and 7!.</div>
 <div class="sol">5!, 6 × 5!, 7 × 6 × 5! — each divides the last one.<br>LCM = 7 × 6 × 5! = <span class="ans">7! = 5040</span></div></div>
-<div class="ex"><div class="q">If <span class="f"><span class="fr"><span>1</span><span>9!</span></span> + <span class="fr"><span>1</span><span>10!</span></span> = <span class="fr"><span>x</span><span>11!</span></span></span>, find x.</div>
+<div class="ex"><div class="q">If <span class="f"><span class="fr"><span>1</span><span>9!</span></span> + <span class="fr"><span>1</span><span>10!</span></span> = <span class="fr"><span>x</span><span>11!</span></span></span>, find x. (CYP: also find x if 1/6! + 1/7! = x/8!.)</div>
 <div class="sol">Multiply by 11!: x = 11!/9! + 11!/10! = 11 × 10 + 11 = <span class="ans">x = 121</span><br>
 (Same trick, CYP: 1/6! + 1/7! = x/8! ⇒ x = 8 × 7 + 8 = 64.)</div></div>
-<div class="ex"><div class="q">Express in factorials: (i) 6 × 7 × 8 × 9 &nbsp; (ii) 2 · 4 · 6 … (2n) &nbsp; (iii) 1 · 3 · 5 … (2n − 1)</div>
+<div class="ex"><div class="q">Express in factorials: (i) 6 × 7 × 8 × 9 (also 4 × 5 × 6 × 7 × 8) &nbsp; (ii) 2 · 4 · 6 … (2n) &nbsp; (iii) 1 · 3 · 5 … (2n − 1)</div>
 <div class="sol">(i) = 9!/5! &nbsp; (also 4 × 5 × 6 × 7 × 8 = 8!/3!)<br>
 (ii) = (2·1)(2·2)…(2·n) = <span class="ans">2<sup>n</sup> · n!</span><br>
 (iii) = (2n)!/(2 · 4 · … · 2n) = <span class="ans">(2n)!/(2<sup>n</sup> n!)</span></div></div>
@@ -90,7 +90,7 @@ Factorial of a <b>negative integer or a fraction is not defined</b>.</div>
 <div class="ex"><div class="q">Show 41! + 1 is not divisible by any integer from 2 to 41.</div>
 <div class="sol">41! is divisible by every integer 2, 3, …, 41, so 41! + 1 leaves remainder <b>1</b> on division by each of them. Hence not divisible. <span class="ans">Proved</span></div></div>
 </div>
-<div class="ex"><div class="q">If <span class="f"><span class="fr"><span>n!</span><span>2!(n − 2)!</span></span> ÷ <span class="fr"><span>n!</span><span>4!(n − 4)!</span></span> = 2</span>, find n.</div>
+<div class="ex"><div class="q">If <span class="f"><span class="fr"><span>n!</span><span>2!(n − 2)!</span></span> ÷ <span class="fr"><span>n!</span><span>4!(n − 4)!</span></span> = 2</span>, find n. Also show that (n + 2) · n! = n! + (n + 1)!.</div>
 <div class="sol">LHS = <span class="f">4!(n − 4)! / (2!(n − 2)!) = 12/[(n − 2)(n − 3)]</span> = 2 ⇒ (n − 2)(n − 3) = 6 = 3 × 2 ⇒ <span class="ans">n = 5</span>. &nbsp; (Also: (n + 2)n! = n! + (n + 1)! since RHS = n!(1 + n + 1).)</div></div>
 <div class="trap"><h4>🪤 Factorial traps</h4><ul>
 <li>4! + 5! ≠ 9! (144 vs 362880). Also (a + b)! ≠ a! + b! and (ab)! ≠ a! b!.</li>
@@ -121,24 +121,24 @@ If a procedure has successive stages — first stage in <b>m</b> ways and, for e
 </div></div>
 
 <div class="tw"><table>
-<tr><th>Book problem</th><th>Rule</th><th>Working</th><th>Answer</th></tr>
-<tr><td>Library: 13 Indian + 7 foreign books, 1 ticket</td><td>Sum</td><td>13 + 7</td><td>20</td></tr>
-<tr><td>Knee surgery: 5 private, 3 govt hospitals, or abroad (son)</td><td>Sum</td><td>5 + 3 + 1</td><td>9</td></tr>
-<tr><td>Reema: 3 bags, 2 lunch boxes, 2 bottles</td><td>Product</td><td>3 × 2 × 2</td><td>12</td></tr>
-<tr><td>Drama club: lead couple from 6 boys, 5 girls</td><td>Product</td><td>6 × 5</td><td>30</td></tr>
-<tr><td>Chairs labelled letter + integer ≤ 10</td><td>Product</td><td>26 × 10</td><td>260</td></tr>
-<tr><td>Investment: 3 companies, 5 MF schemes, 2 banks — (i) one entity (ii) one of each</td><td>Sum / Product</td><td>3 + 5 + 2; 3 × 5 × 2</td><td>10; 30</td></tr>
-<tr><td>Test: 1 Q from each of 5 exercises with 7, 12, 6, 10, 3 Qs</td><td>Product</td><td>7 × 12 × 6 × 10 × 3</td><td>15120</td></tr>
-<tr><td>Numbers between 100 and 1000 with 7 in units place</td><td>Product</td><td>9 × 10 × 1</td><td>90</td></tr>
+<tr><th>Book problem — in how many ways?</th><th>Rule</th><th>Working</th><th>Answer</th></tr>
+<tr><td>Library: borrow one book with 1 ticket from 13 Indian + 7 foreign books</td><td>Sum</td><td>13 + 7</td><td>20</td></tr>
+<tr><td>Knee surgery at one of 5 private or 3 govt hospitals, or abroad with his son (1 way)</td><td>Sum</td><td>5 + 3 + 1</td><td>9</td></tr>
+<tr><td>Reema picks one of 3 bags, one of 2 lunch boxes and one of 2 bottles</td><td>Product</td><td>3 × 2 × 2</td><td>12</td></tr>
+<tr><td>Drama club: choose a lead couple (1 boy, 1 girl) from 6 boys, 5 girls</td><td>Product</td><td>6 × 5</td><td>30</td></tr>
+<tr><td>Chairs labelled with a letter and a positive integer ≤ 10: how many labels?</td><td>Product</td><td>26 × 10</td><td>260</td></tr>
+<tr><td>Investment: 3 companies, 5 MF schemes, 2 banks — invest in (i) only one entity (ii) one of each type</td><td>Sum / Product</td><td>3 + 5 + 2; 3 × 5 × 2</td><td>10; 30</td></tr>
+<tr><td>Set a test of 5 Qs, 1 from each of 5 exercises with 7, 12, 6, 10, 3 Qs</td><td>Product</td><td>7 × 12 × 6 × 10 × 3</td><td>15120</td></tr>
+<tr><td>How many numbers between 100 and 1000 have 7 in the units place?</td><td>Product</td><td>9 × 10 × 1</td><td>90</td></tr>
 </table></div>
 
 <div class="two">
-<div class="ex"><div class="q">Licence plate: 3 letters with first letter fixed as D, then 4 digits; digit sequence 0000 not allowed.</div>
+<div class="ex"><div class="q">A licence plate has 3 letters, the first always D, followed by 4 digits; the digit sequence 0000 is not allowed. How many plates are possible?</div>
 <div class="sol">All plates = 1 × 26 × 26 × 10<sup>4</sup> = 67,60,000<br>Plates with 0000 = 1 × 26 × 26 × 1 = 676<br>Required = 6760000 − 676 = <span class="ans">67,59,324</span></div></div>
-<div class="ex"><div class="q">3-digit numbers from 0, 1, 3, 5, 8: (i) no repetition (ii) repetition allowed.</div>
+<div class="ex"><div class="q">How many 3-digit numbers can be formed from 0, 1, 3, 5, 8 if (i) no digit is repeated (ii) repetition is allowed?</div>
 <div class="sol">(i) H: 4 (no 0), T: 4 (0 allowed now), U: 3 ⇒ 4 × 4 × 3 = <span class="ans">48</span><br>
 (ii) H: 4, T: 5, U: 5 ⇒ <span class="ans">100</span></div></div>
-<div class="ex"><div class="q">Signals by arranging <b>at least 4</b> of 5 different flags on a vertical staff.</div>
+<div class="ex"><div class="q">How many signals can be made by arranging <b>at least 4</b> of 5 different flags on a vertical staff?</div>
 <div class="sol">4-flag signals: 5 × 4 × 3 × 2 = 120; 5-flag: 5 × 4 × 3 × 2 × 1 = 120<br>"4 flags OR 5 flags" ⇒ add: <span class="ans">240</span></div></div>
 <div class="ex"><div class="q">5-digit numbers from 0, 2, 3, 4, 5 (no repetition). How many are divisible by 5?</div>
 <div class="sol">Total = 4 × 4! = <b>96</b> (first digit ≠ 0).<br>Ending in 0: 4! = 24; ending in 5: 3 × 3! = 18 (first ≠ 0). Divisible by 5 = <span class="ans">42</span></div></div>
@@ -170,9 +170,9 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 <div class="sol">5 · 4!/(4 − r)! = 6 · 5!/(6 − r)! ⇒ 120(6 − r)(5 − r) = 720 ⇒ (6 − r)(5 − r) = 6<br>r<sup>2</sup> − 11r + 24 = 0 ⇒ r = 3 or 8; r ≤ 4 ⇒ <span class="ans">r = 3</span></div></div>
 <div class="ex"><div class="q">Find n if <sup>n−1</sup>P<sub>3</sub> : <sup>n</sup>P<sub>4</sub> = 1 : 9. Also r if <sup>9</sup>P<sub>r</sub> = 3024.</div>
 <div class="sol"><sup>n</sup>P<sub>4</sub> = n · <sup>n−1</sup>P<sub>3</sub> ⇒ ratio = 1/n = 1/9 ⇒ <span class="ans">n = 9</span><br>3024 = 9 × 8 × 7 × 6 (4 factors) ⇒ <span class="ans">r = 4</span></div></div>
-<div class="ex"><div class="q">4-digit numbers using digits 1 to 9, no repetition; words from all letters of EQUATION.</div>
+<div class="ex"><div class="q">How many 4-digit numbers can be made from the digits 1 to 9 with no repetition? How many words (with or without meaning) use all the letters of EQUATION?</div>
 <div class="sol"><sup>9</sup>P<sub>4</sub> = 9 × 8 × 7 × 6 = <span class="ans">3024</span>; EQUATION (8 distinct letters): 8! = <span class="ans">40,320</span></div></div>
-<div class="ex"><div class="q">4-digit numbers with each digit even: (i) no repetition (ii) repetition allowed.</div>
+<div class="ex"><div class="q">How many 4-digit numbers have every digit even if (i) no digit is repeated (ii) repetition is allowed?</div>
 <div class="sol">Even digits 0, 2, 4, 6, 8. Thousands place: 4 ways (not 0).<br>(i) 4 × <sup>4</sup>P<sub>3</sub> = 4 × 24 = <span class="ans">96</span> &nbsp; (ii) 4 × 5 × 5 × 5 = <span class="ans">500</span></div></div>
 </div>
 
@@ -188,10 +188,10 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 <tr><td>Vowels only in even / odd places</td><td>Place vowels in allowed places first, then consonants</td><td><sup>(allowed places)</sup>P<sub>(vowels)</sub> × (rest)!</td></tr>
 </table></div>
 
-<div class="ex"><div class="q">SUNDAY: (a) all arrangements (b) beginning with S (c) beginning with S but not ending with Y.</div>
+<div class="ex"><div class="q">How many arrangements of the letters of SUNDAY are there (a) in all (b) beginning with S (c) beginning with S but not ending with Y?</div>
 <div class="sol">6 distinct letters: (a) 6! = <span class="ans">720</span> &nbsp; (b) fix S: 5! = <span class="ans">120</span> &nbsp; (c) 5! − 4! = 120 − 24 = <span class="ans">96</span></div></div>
 
-<div class="ex"><div class="q">FRAGILE (7 distinct letters; vowels A, I, E; consonants F, R, G, L). Count arrangements in which …</div>
+<div class="ex"><div class="q">FRAGILE (7 distinct letters; vowels A, I, E; consonants F, R, G, L). Count all arrangements of its letters, and those in which (i) all vowels are together (ii) the vowels are together and the consonants are together (iii) the vowels are never all together (iv) vowels are only in even places (v) vowels are only in odd places.</div>
 <div class="sol">
 <div class="tw"><table>
 <tr><th>Condition</th><th>Working</th><th>Answer</th></tr>
@@ -204,10 +204,10 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 </table></div></div></div>
 
 <div class="two">
-<div class="ex"><div class="q">Photo: 6 brothers and 4 sisters in one row. (i) all sisters together (ii) no two sisters together.</div>
+<div class="ex"><div class="q">6 brothers and 4 sisters sit in one row for a photo. In how many ways if (i) all sisters sit together (ii) no two sisters sit together?</div>
 <div class="sol">(i) block of 4 sisters + 6 brothers = 7 units: 7! × 4! = <span class="ans">1,20,960</span><br>
 (ii) Arrange brothers 6! ways ⇒ 7 gaps; choose and arrange 4 sisters: <sup>7</sup>P<sub>4</sub> = 840.<br>6! × 840 = <span class="ans">6,04,800</span></div></div>
-<div class="ex"><div class="q">LAUGHTER (8 distinct; vowels A, U, E): (i) starts with L, not ending with R (ii) no two vowels together (iii) relative positions of vowels and consonants unchanged.</div>
+<div class="ex"><div class="q">How many words can be made from all the letters of LAUGHTER (8 distinct; vowels A, U, E) that (i) begin with L but do not end with R (ii) have no two vowels together (iii) keep the relative positions of vowels and consonants unchanged?</div>
 <div class="sol">(i) 7! − 6! = <span class="ans">4320</span><br>(ii) 5 consonants: 5! ⇒ 6 gaps ⇒ 5! × <sup>6</sup>P<sub>3</sub> = <span class="ans">14400</span><br>(iii) vowels among vowel-places, consonants among consonant-places: 3! × 5! = <span class="ans">720</span></div></div>
 </div>
 
@@ -241,13 +241,13 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 </svg><div class="cap">Any path = an arrangement of →→→→→→↑↑↑↑↑</div></div>
 </div>
 <div>
-<div class="ex"><div class="q">A boy walks from P to Q using only right or upward steps on the grid (6 right, 5 up). Number of paths?</div>
+<div class="ex"><div class="q">A boy walks from P to Q using only right or upward steps on the grid (6 right, 5 up). Number of paths? Also: how many paths from (1, 2) to (7, 5) using unit steps right or up?</div>
 <div class="sol">11 steps with 6 alike (→) and 5 alike (↑):<br><span class="f">11!/(6! 5!)</span> = <span class="ans">462</span><br>Same idea: (1, 2) to (7, 5) → 6 R + 3 U ⇒ 9!/(6! 3!) = <span class="ans">84</span></div></div>
-<div class="ex"><div class="q">Numbers greater than 20,00,000 using all of 1, 3, 0, 3, 2, 3, 2.</div>
+<div class="ex"><div class="q">How many numbers greater than 20,00,000 can be formed using all the digits 1, 3, 0, 3, 2, 3, 2?</div>
 <div class="sol">Must begin with 2 or 3.<br>Begin with 2: rest 1, 3, 0, 3, 3, 2 ⇒ 6!/3! = 120<br>Begin with 3: rest 1, 0, 3, 2, 3, 2 ⇒ 6!/(2! 2!) = 180<br>Total = <span class="ans">300</span></div></div>
 </div></div>
 
-<div class="ex"><div class="q">Dictionary rank: (a) rank of GANIT (b) 49th and 50th words formed from AGAIN.</div>
+<div class="ex"><div class="q">Dictionary order: (a) find the rank of GANIT among all arrangements of its letters (b) find the 49th and 50th words formed from all the letters of AGAIN.</div>
 <div class="sol">(a) Alphabetical letters A, G, I, N, T. Words beginning with A: 4! = 24. Beginning GA: GAI_ _ (2 words), then GAN_ _: GANIT is the first. Rank = 24 + 2 + 1 = <span class="ans">27</span><br>
 (b) AGAIN → letters A, A, G, I, N. Starting with A: 4! = 24; with G: 4!/2! = 12; with I: 12 ⇒ 48 words. Next block starts with N; its first words are NAAGI, NAAIG. <span class="ans">49th = NAAGI, 50th = NAAIG</span></div></div>
 
@@ -278,25 +278,25 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 <div class="sol"><sup>19</sup>P<sub>4</sub> = <sup>19</sup>C<sub>4</sub> × 4! ⇒ <span class="ans">n = 4! = 24</span></div></div>
 <div class="ex"><div class="q">Evaluate <sup>15</sup>C<sub>8</sub> + <sup>15</sup>C<sub>9</sub> − <sup>15</sup>C<sub>6</sub> − <sup>15</sup>C<sub>7</sub>.</div>
 <div class="sol">Pascal: = <sup>16</sup>C<sub>9</sub> − <sup>16</sup>C<sub>7</sub> = <sup>16</sup>C<sub>7</sub> − <sup>16</sup>C<sub>7</sub> = <span class="ans">0</span> &nbsp;(verify: <sup>10</sup>C<sub>5</sub> + <sup>10</sup>C<sub>6</sub> = 252 + 210 = 462 = <sup>11</sup>C<sub>6</sub>)</div></div>
-<div class="ex"><div class="q">(i) <sup>n</sup>C<sub>4</sub> = <sup>n</sup>C<sub>7</sub>, find n. (ii) <sup>11</sup>C<sub>r</sub> = <sup>11</sup>C<sub>r+3</sub>, find r. (iii) <sup>18</sup>C<sub>r</sub> = <sup>18</sup>C<sub>r+2</sub>, find <sup>r</sup>C<sub>5</sub>.</div>
-<div class="sol">(i) 4 ≠ 7 ⇒ n = 4 + 7 = <span class="ans">11</span> &nbsp; (ii) r + r + 3 = 11 ⇒ <span class="ans">r = 4</span><br>(iii) 2r + 2 = 18 ⇒ r = 8 ⇒ <sup>8</sup>C<sub>5</sub> = <sup>8</sup>C<sub>3</sub> = <span class="ans">56</span> &nbsp;(<sup>15</sup>C<sub>3r</sub> = <sup>15</sup>C<sub>r+3</sub> ⇒ 4r + 3 = 15 ⇒ r = 3)</div></div>
+<div class="ex"><div class="q">(i) <sup>n</sup>C<sub>4</sub> = <sup>n</sup>C<sub>7</sub>, find n. (ii) <sup>11</sup>C<sub>r</sub> = <sup>11</sup>C<sub>r+3</sub>, find r. (iii) <sup>18</sup>C<sub>r</sub> = <sup>18</sup>C<sub>r+2</sub>, find <sup>r</sup>C<sub>5</sub>. (iv) <sup>15</sup>C<sub>3r</sub> = <sup>15</sup>C<sub>r+3</sub>, find r.</div>
+<div class="sol">(i) 4 ≠ 7 ⇒ n = 4 + 7 = <span class="ans">11</span> &nbsp; (ii) r + r + 3 = 11 ⇒ <span class="ans">r = 4</span><br>(iii) 2r + 2 = 18 ⇒ r = 8 ⇒ <sup>8</sup>C<sub>5</sub> = <sup>8</sup>C<sub>3</sub> = <span class="ans">56</span> &nbsp;(iv) <sup>15</sup>C<sub>3r</sub> = <sup>15</sup>C<sub>r+3</sub> ⇒ 4r + 3 = 15 ⇒ <span class="ans">r = 3</span></div></div>
 <div class="ex"><div class="q">If <sup>n</sup>C<sub>r</sub> : <sup>n</sup>C<sub>r+1</sub> = 1 : 2 and <sup>n</sup>C<sub>r+1</sub> : <sup>n</sup>C<sub>r+2</sub> = 2 : 3, find n and r.</div>
 <div class="sol">Use <sup>n</sup>C<sub>r+1</sub>/<sup>n</sup>C<sub>r</sub> = (n − r)/(r + 1) = 2 ⇒ n = 3r + 2.<br>(n − r − 1)/(r + 2) = 3/2 ⇒ 2n = 5r + 8 ⇒ 6r + 4 = 5r + 8 ⇒ <span class="ans">r = 4, n = 14</span></div></div>
 </div>
 
 <h4 class="ssh" id="selection-problems">Selection problems</h4>
 <div class="two">
-<div class="ex"><div class="q">Cricket team of 11 from 17 players; if only 7 can bowl and the team must have exactly 5 bowlers?</div>
+<div class="ex"><div class="q">In how many ways can a cricket team of 11 be chosen from 17 players? How many if only 7 of them can bowl and the team must have exactly 5 bowlers?</div>
 <div class="sol"><sup>17</sup>C<sub>11</sub> = <sup>17</sup>C<sub>6</sub> = <span class="ans">12376</span><br>5 of 7 bowlers AND 6 of other 10: <sup>7</sup>C<sub>5</sub> × <sup>10</sup>C<sub>6</sub> = 21 × 210 = <span class="ans">4410</span></div></div>
-<div class="ex"><div class="q">Committee of 5 from 6 gentlemen and 5 ladies with at least 1 gentleman and 1 lady.</div>
+<div class="ex"><div class="q">In how many ways can a committee of 5 be chosen from 6 gentlemen and 5 ladies so that it has at least 1 gentleman and 1 lady?</div>
 <div class="sol">Total − (all men) − (all ladies) = <sup>11</sup>C<sub>5</sub> − <sup>6</sup>C<sub>5</sub> − <sup>5</sup>C<sub>5</sub> = 462 − 6 − 1 = <span class="ans">455</span></div></div>
-<div class="ex"><div class="q">9 of 20 students for a tour; 3 friends go all together or none.</div>
+<div class="ex"><div class="q">9 of 20 students are to be chosen for a tour; 3 particular friends will go all together or none of them will go. In how many ways?</div>
 <div class="sol">None of the 3: <sup>17</sup>C<sub>9</sub> = 24310; all 3: <sup>17</sup>C<sub>6</sub> = 12376<br>Total = <span class="ans">36,686</span></div></div>
-<div class="ex"><div class="q">Cards: 4 from a pack of 52. (i) same suit (ii) four different suits (iii) 3 of one colour + 1 of other (iv) all face cards (v) 2 red, 2 black (vi) same colour.</div>
+<div class="ex"><div class="q">4 cards are chosen from a pack of 52. In how many ways in all, and in how many are (i) all of the same suit (ii) of four different suits (iii) 3 of one colour and 1 of the other (iv) all face cards (v) 2 red and 2 black (vi) all of the same colour?</div>
 <div class="sol">Total <sup>52</sup>C<sub>4</sub> = 2,70,725. (i) 4 × <sup>13</sup>C<sub>4</sub> = 2860 (ii) 13<sup>4</sup> = 28561 (iii) 2 × <sup>26</sup>C<sub>3</sub> × 26 = 1,35,200 (iv) <sup>12</sup>C<sub>4</sub> = 495 (v) (<sup>26</sup>C<sub>2</sub>)<sup>2</sup> = 1,05,625 (vi) 2 × <sup>26</sup>C<sub>4</sub> = <span class="ans">29900</span></div></div>
-<div class="ex"><div class="q">Committee of 5 from 4 teachers and 6 students with at least 2 students.</div>
+<div class="ex"><div class="q">In how many ways can a committee of 5 be chosen from 4 teachers and 6 students with at least 2 students?</div>
 <div class="sol">Total <sup>10</sup>C<sub>5</sub> = 252. Exclude 1 student + 4 teachers: 6 × 1 = 6 (0 students impossible). <span class="ans">246</span></div></div>
-<div class="ex"><div class="q">12 questions: section A 7, B 5. Attempt 8 with Q1 of A compulsory and at least 3 from each section.</div>
+<div class="ex"><div class="q">A paper has 12 questions: 7 in Section A and 5 in Section B. A student must attempt 8, with Q1 of Section A compulsory and at least 3 from each section. In how many ways?</div>
 <div class="sol">(A, B) = (3, 5), (4, 4), (5, 3); Q1 fixed ⇒ choose rest of A from 6.<br><sup>6</sup>C<sub>2</sub>·<sup>5</sup>C<sub>5</sub> + <sup>6</sup>C<sub>3</sub>·<sup>5</sup>C<sub>4</sub> + <sup>6</sup>C<sub>4</sub>·<sup>5</sup>C<sub>3</sub> = 15 + 100 + 150 = <span class="ans">265</span></div></div>
 </div>
 
@@ -322,13 +322,13 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 </table></div>
 </div>
 <div class="two">
-<div class="ex"><div class="q">7 points on a circle: chords, triangles, quadrilaterals?</div>
+<div class="ex"><div class="q">7 points lie on a circle. How many chords, triangles and quadrilaterals can be formed? (Also: chords through 17 points on a circle.)</div>
 <div class="sol"><sup>7</sup>C<sub>2</sub> = <span class="ans">21</span>, <sup>7</sup>C<sub>3</sub> = <span class="ans">35</span>, <sup>7</sup>C<sub>4</sub> = <span class="ans">35</span> &nbsp;(17 points ⇒ <sup>17</sup>C<sub>2</sub> = 136 chords)</div></div>
-<div class="ex"><div class="q">9 points in a plane, only 5 collinear: lines and triangles?</div>
+<div class="ex"><div class="q">9 points in a plane, of which exactly 5 are collinear. How many lines and how many triangles do they give? (Also: lines from 12 points with exactly 3 collinear.)</div>
 <div class="sol">Lines = 36 − 10 + 1 = <span class="ans">27</span>; triangles = 84 − 10 = <span class="ans">74</span>. (12 points with 3 collinear: 66 − 3 + 1 = 64 lines.)</div></div>
-<div class="ex"><div class="q">Diagonals of a hexagon; polygon whose diagonals are twice its sides.</div>
+<div class="ex"><div class="q">Find the number of diagonals of a hexagon. A polygon has twice as many diagonals as sides; how many sides has it?</div>
 <div class="sol">Hexagon: 6 × 3/2 = <span class="ans">9</span>. n(n − 3)/2 = 2n ⇒ n − 3 = 4 ⇒ <span class="ans">n = 7</span></div></div>
-<div class="ex"><div class="q">Parallelograms in a grid of 3 columns × 4 rows (book's figure).</div>
+<div class="ex"><div class="q">How many parallelograms are there in the book's figure, a grid of 3 columns × 4 rows of rectangles (4 vertical and 5 horizontal lines)?</div>
 <div class="sol">4 vertical lines and 5 horizontal lines: <sup>4</sup>C<sub>2</sub> × <sup>5</sup>C<sub>2</sub> = 6 × 10 = <span class="ans">60</span></div></div>
 </div>
 
@@ -338,7 +338,7 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 <div class="two">
 <div class="ex"><div class="q">5 friends each buy one of burger, cold coffee, noodles. How many different purchases?</div>
 <div class="sol">n = 3 types, r = 5: <sup>7</sup>C<sub>5</sub> = <sup>7</sup>C<sub>2</sub> = <span class="ans">21</span></div></div>
-<div class="ex"><div class="q">Select 3 gift vouchers from ₹100, ₹500, ₹1000, ₹2000 types (identical within a type, ≥ 3 of each).</div>
+<div class="ex"><div class="q">In how many ways can 3 gift vouchers be selected from ₹100, ₹500, ₹1000, ₹2000 types (identical within a type, ≥ 3 of each)? Also: 6 cookies from 5 kinds; a dozen donuts from 20 kinds (at least 12 of each).</div>
 <div class="sol">n = 4, r = 3: <sup>6</sup>C<sub>3</sub> = <span class="ans">20</span>. Also: 6 cookies from 5 kinds ⇒ <sup>10</sup>C<sub>6</sub> = 210; a dozen donuts from 20 kinds ⇒ <sup>31</sup>C<sub>12</sub>.</div></div>
 </div>
 
@@ -365,13 +365,13 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 
 <h3 class="sh" id="mixed-problems-select-first-c-then-arrange-p">Mixed problems — select first (C), then arrange (P)</h3>
 <div class="two">
-<div class="ex"><div class="q">Words of 2 vowels and 3 consonants from the letters of DAUGHTER.</div>
+<div class="ex"><div class="q">How many words with 2 vowels and 3 consonants can be made from the letters of DAUGHTER? (Also: 2 vowels and 3 consonants chosen from 4 vowels and 5 consonants.)</div>
 <div class="sol">Vowels A, U, E (3); consonants D, G, H, T, R (5).<br>Select: <sup>3</sup>C<sub>2</sub> × <sup>5</sup>C<sub>3</sub> = 3 × 10 = 30; arrange each in 5!<br>30 × 120 = <span class="ans">3600</span> &nbsp;(4 vowels, 5 consonants: 6 × 10 × 120 = 7200)</div></div>
-<div class="ex"><div class="q">5-letter words using 3 letters of ALGORITHM and 2 letters of DUES.</div>
+<div class="ex"><div class="q">How many 5-letter words can be made using 3 letters of ALGORITHM and 2 letters of DUES?</div>
 <div class="sol"><sup>9</sup>C<sub>3</sub> × <sup>4</sup>C<sub>2</sub> × 5! = 84 × 6 × 120 = <span class="ans">60480</span></div></div>
-<div class="ex"><div class="q">8-member committee: (i) sub-committee of 3 (ii) chairperson, secretary, treasurer.</div>
+<div class="ex"><div class="q">A committee has 8 members. In how many ways can it choose (i) a sub-committee of 3 (ii) a chairperson, secretary and treasurer? Also: a playing 5 from 9 basketball players if the 5 positions are distinct; if they are not; if they are not and exactly one of Krish or Rohit plays.</div>
 <div class="sol">(i) <sup>8</sup>C<sub>3</sub> = <span class="ans">56</span> (selection) &nbsp; (ii) <sup>8</sup>P<sub>3</sub> = <span class="ans">336</span> (distinct posts = order)<br>Basketball 5 of 9: positions distinct <sup>9</sup>P<sub>5</sub> = 15120; not distinct <sup>9</sup>C<sub>5</sub> = 126; Krish or Rohit but not both: 2 × <sup>7</sup>C<sub>4</sub> = 70</div></div>
-<div class="ex"><div class="q">Two countries, 5 delegates each, rectangular table with 5 chairs per long side, each country one side.</div>
+<div class="ex"><div class="q">Two countries send 5 delegates each to a rectangular table with 5 chairs on each long side; each country sits on one side. In how many ways can they be seated?</div>
 <div class="sol">Choose which side for which country: 2; arrange each team: 5! × 5!<br>2 × 120 × 120 = <span class="ans">28800</span></div></div>
 </div>
 <div class="ex"><div class="q">ACCOUNTANCY: number of (i) combinations (ii) permutations of its letters taken 4 at a time.</div>
@@ -388,25 +388,25 @@ The number of permutations of n different objects taken r at a time (0 &lt; r �
 
 <h4 class="ssh" id="other-practice-type-results">Other practice-type results</h4>
 <div class="two">
-<div class="ex"><div class="q">7 '+' signs and 5 '−' signs in a row, no two '−' together.</div>
+<div class="ex"><div class="q">In how many ways can 7 '+' signs and 5 '−' signs be arranged in a row so that no two '−' signs are together?</div>
 <div class="sol">The 7 '+' (identical) create 8 gaps; choose 5 gaps for identical '−': <sup>8</sup>C<sub>5</sub> = <span class="ans">56</span></div></div>
-<div class="ex"><div class="q">Number of divisors of 1,00,00,000.</div>
+<div class="ex"><div class="q">Find the number of divisors of 1,00,00,000.</div>
 <div class="sol">10<sup>7</sup> = 2<sup>7</sup> × 5<sup>7</sup>; a divisor 2<sup>a</sup>5<sup>b</sup>, a, b ∈ {0,…,7}: 8 × 8 = <span class="ans">64</span></div></div>
-<div class="ex"><div class="q">5 true/false questions; no two students same answer sequence, none all correct. Max students?</div>
+<div class="ex"><div class="q">A test has 5 true/false questions. No two students give the same answer sequence and nobody gets all correct. At most how many students? (Also: ways to answer 6 MCQs with 4 choices each.)</div>
 <div class="sol">2<sup>5</sup> sequences − 1 (all correct) = <span class="ans">31</span>. (6 MCQs with 4 choices: 4<sup>6</sup> = 4096.)</div></div>
-<div class="ex"><div class="q">8-character passwords (capital letters or digits) with at least one digit.</div>
+<div class="ex"><div class="q">How many 8-character passwords made of capital letters or digits contain at least one digit?</div>
 <div class="sol">All − no digit = 36<sup>8</sup> − 26<sup>8</sup> = <span class="ans">2612282842880</span></div></div>
-<div class="ex"><div class="q">4-digit numbers from 1, 1, 2, 2, 3, 3, 4, 5.</div>
+<div class="ex"><div class="q">How many 4-digit numbers can be made from the digits 1, 1, 2, 2, 3, 3, 4, 5?</div>
 <div class="sol">All distinct: <sup>5</sup>P<sub>4</sub> = 120; one pair + 2 different: 3 × <sup>4</sup>C<sub>2</sub> × 4!/2! = 216; two pairs: <sup>3</sup>C<sub>2</sub> × 4!/(2!2!) = 18 ⇒ <span class="ans">354</span></div></div>
-<div class="ex"><div class="q">Numbers between 6000 and 7000 from 0, 1, 5, 6, 7, 9 divisible by 5: (i) repetition allowed (ii) not.</div>
+<div class="ex"><div class="q">How many numbers between 6000 and 7000 can be made from 0, 1, 5, 6, 7, 9 that are divisible by 5, if (i) repetition is allowed (ii) repetition is not allowed?</div>
 <div class="sol">First digit 6, last 0 or 5. (i) 1 × 6 × 6 × 2 = <span class="ans">72</span> (this includes 6000 itself) (ii) 2 × 4 × 3 = <span class="ans">24</span></div></div>
 </div>
 
 <h4 class="ssh" id="case-studies-book-style">Case studies (book style)</h4>
 <div class="two">
-<div class="ex"><div class="q">Investment: 3 private companies, 5 MF schemes, 2 banks. (a) one entity only (b) one of each type (c) two entities of different types.</div>
+<div class="ex"><div class="q">Investment: there are 3 private companies, 5 mutual fund schemes and 2 banks. In how many ways can one invest in (a) only one entity (b) one entity of each type (c) two entities of different types?</div>
 <div class="sol">(a) 3 + 5 + 2 = <span class="ans">10</span> (b) 3 × 5 × 2 = <span class="ans">30</span><br>(c) C–M + M–B + C–B = 15 + 10 + 6 = <span class="ans">31</span></div></div>
-<div class="ex"><div class="q">Squad: 8 batsmen, 6 bowlers, 4 all-rounders. XI with exactly 5 batsmen, ≥ 3 bowlers, ≥ 2 AR. (b) exactly 5 batsmen, ≤ 4 bowlers, rest AR (c) line-up with captain and vice-captain at the two ends.</div>
+<div class="ex"><div class="q">A World Cup squad has 8 batsmen, 6 bowlers and 4 all-rounders. In how many ways can (a) an XI with exactly 5 batsmen, at least 3 bowlers and at least 2 all-rounders be chosen (b) an XI with exactly 5 batsmen, at most 4 bowlers and the rest all-rounders be chosen (c) the 11 chosen players line up with the captain at one end and the vice-captain at the other?</div>
 <div class="sol">(a) bowlers + AR = 6: (3, 3) or (4, 2): <sup>8</sup>C<sub>5</sub>[<sup>6</sup>C<sub>3</sub><sup>4</sup>C<sub>3</sub> + <sup>6</sup>C<sub>4</sub><sup>4</sup>C<sub>2</sub>] = 56(80 + 90) = <span class="ans">9520</span><br>(b) (2, 4), (3, 3), (4, 2): 56(15 + 80 + 90) = <span class="ans">10360</span><br>(c) 2 × 9! = <span class="ans">7,25,760</span></div></div>
 </div>
 <p><b>Real-life applications (book)</b>: decision making, planning, optimisation, risk analysis; passwords/ATM PINs/CAPTCHA (more permutations = stronger security); seating for photos/weddings; route planning (maps), flight/train connections; team selection (combinations) vs batting/bowling order (permutations).</p>

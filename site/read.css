@@ -8,6 +8,8 @@ body.reader.cheat,body.reader.quick{font-size:15.5px;line-height:1.55}
 .rbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #d6dcdb;display:flex;gap:8px;align-items:center;padding:6px max(10px,env(safe-area-inset-left,0px));font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;font-size:14px}
 .rttl{flex:1;min-width:0;line-height:1.2}
 .rttl small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6773;font-weight:600}
+.rttl small a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+.rttl small a:hover,.rttl small a:focus-visible{color:#2747A6;border-bottom-style:solid}
 .rttl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbtn{appearance:none;border:1px solid #d6dcdb;background:#fff;border-radius:8px;height:34px;min-width:34px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;font:600 13.5px 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;color:#16202b;text-decoration:none;cursor:pointer;white-space:nowrap;flex:none}
 .rbtn:hover{border-color:#2747a6;color:#2747a6}

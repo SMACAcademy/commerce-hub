@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-05 19:07",
+ "built": "2026-12-06 10:53",
  "sections": [
   {
    "id": "maths",
@@ -27,9 +27,9 @@
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 9077,
+     "kb": 9189,
      "title": "Complete Study Guide",
-     "pages": 150,
+     "pages": 156,
      "kind": "detail"
     },
     {
@@ -67,8 +67,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 1457,
-       "pages": 10
+       "kb": 1495,
+       "pages": 11
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_quick.pdf",
@@ -221,8 +221,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_detail.pdf",
        "ext": "pdf",
-       "kb": 1164,
-       "pages": 9
+       "kb": 1202,
+       "pages": 10
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_quick.pdf",
@@ -335,7 +335,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_detail.pdf",
        "ext": "pdf",
-       "kb": 599,
+       "kb": 904,
        "pages": 6
       },
       "quick": {
@@ -424,7 +424,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_detail.pdf",
        "ext": "pdf",
-       "kb": 741,
+       "kb": 1090,
        "pages": 10
       },
       "quick": {
@@ -528,7 +528,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_detail.pdf",
        "ext": "pdf",
-       "kb": 523,
+       "kb": 804,
        "pages": 5
       },
       "quick": {
@@ -602,8 +602,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_detail.pdf",
        "ext": "pdf",
-       "kb": 647,
-       "pages": 10
+       "kb": 1011,
+       "pages": 11
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_quick.pdf",
@@ -731,7 +731,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_detail.pdf",
        "ext": "pdf",
-       "kb": 1129,
+       "kb": 1765,
        "pages": 16
       },
       "quick": {
@@ -880,8 +880,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_detail.pdf",
        "ext": "pdf",
-       "kb": 647,
-       "pages": 10
+       "kb": 1135,
+       "pages": 11
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_quick.pdf",
@@ -1004,8 +1004,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_detail.pdf",
        "ext": "pdf",
-       "kb": 718,
-       "pages": 7
+       "kb": 1066,
+       "pages": 8
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_quick.pdf",
@@ -1108,8 +1108,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_detail.pdf",
        "ext": "pdf",
-       "kb": 741,
-       "pages": 8
+       "kb": 1220,
+       "pages": 9
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_quick.pdf",
@@ -1222,7 +1222,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_detail.pdf",
        "ext": "pdf",
-       "kb": 717,
+       "kb": 1389,
        "pages": 8
       },
       "quick": {
@@ -1321,7 +1321,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_detail.pdf",
        "ext": "pdf",
-       "kb": 694,
+       "kb": 1222,
        "pages": 8
       },
       "quick": {
@@ -1425,7 +1425,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_detail.pdf",
        "ext": "pdf",
-       "kb": 673,
+       "kb": 1006,
        "pages": 9
       },
       "quick": {
@@ -1519,7 +1519,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_detail.pdf",
        "ext": "pdf",
-       "kb": 797,
+       "kb": 1243,
        "pages": 10
       },
       "quick": {
@@ -1628,7 +1628,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_detail.pdf",
        "ext": "pdf",
-       "kb": 707,
+       "kb": 1318,
        "pages": 8
       },
       "quick": {
@@ -1752,7 +1752,7 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_detail.pdf",
        "ext": "pdf",
-       "kb": 711,
+       "kb": 1276,
        "pages": 7
       },
       "quick": {
@@ -2075,9 +2075,9 @@
     {
      "path": "CBSE-11/Accountancy/Accountancy_XI_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 6045,
+     "kb": 8896,
      "title": "Complete Study Guide",
-     "pages": 200,
+     "pages": 202,
      "kind": "detail"
     },
     {
@@ -2115,8 +2115,8 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 435,
-       "pages": 6
+       "kb": 512,
+       "pages": 7
       },
       "quick": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch01_quick.pdf",
@@ -2400,7 +2400,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch03_detail.pdf",
        "ext": "pdf",
-       "kb": 502,
+       "kb": 729,
        "pages": 10
       },
       "quick": {
@@ -3125,7 +3125,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch08_detail.pdf",
        "ext": "pdf",
-       "kb": 692,
+       "kb": 1015,
        "pages": 20
       },
       "quick": {
@@ -3335,7 +3335,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch09_detail.pdf",
        "ext": "pdf",
-       "kb": 637,
+       "kb": 920,
        "pages": 17
       },
       "quick": {
@@ -3500,7 +3500,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch10_detail.pdf",
        "ext": "pdf",
-       "kb": 739,
+       "kb": 1208,
        "pages": 13
       },
       "quick": {
@@ -3640,7 +3640,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch11_detail.pdf",
        "ext": "pdf",
-       "kb": 641,
+       "kb": 962,
        "pages": 12
       },
       "quick": {
@@ -3982,7 +3982,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch14_detail.pdf",
        "ext": "pdf",
-       "kb": 689,
+       "kb": 1023,
        "pages": 11
       },
       "quick": {
@@ -4282,7 +4282,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch16_detail.pdf",
        "ext": "pdf",
-       "kb": 482,
+       "kb": 779,
        "pages": 8
       },
       "quick": {
@@ -4437,7 +4437,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch17_detail.pdf",
        "ext": "pdf",
-       "kb": 682,
+       "kb": 1012,
        "pages": 9
       },
       "quick": {
@@ -4702,7 +4702,7 @@
       "detail": {
        "path": "CBSE-11/Accountancy/chapter-pdfs/ch19_detail.pdf",
        "ext": "pdf",
-       "kb": 670,
+       "kb": 962,
        "pages": 16
       },
       "quick": {
@@ -5285,7 +5285,7 @@
     {
      "path": "CBSE-11/Business-Studies/BusinessStudies_XI_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 7588,
+     "kb": 7589,
      "title": "Complete Study Guide",
      "pages": 115,
      "kind": "detail"
@@ -5784,7 +5784,7 @@
       "detail": {
        "path": "CBSE-11/Business-Studies/chapter-pdfs/ch04_detail.pdf",
        "ext": "pdf",
-       "kb": 1044,
+       "kb": 1045,
        "pages": 11
       },
       "quick": {
@@ -7017,7 +7017,7 @@
     {
      "path": "CBSE-11/Economics/Economics_XI_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 10123,
+     "kb": 10132,
      "title": "Complete Study Guide",
      "pages": 136,
      "kind": "detail"
@@ -7298,7 +7298,7 @@
       "detail": {
        "path": "CBSE-11/Economics/chapter-pdfs/ch03_detail.pdf",
        "ext": "pdf",
-       "kb": 1121,
+       "kb": 1119,
        "pages": 10
       },
       "quick": {
@@ -7431,7 +7431,7 @@
       "detail": {
        "path": "CBSE-11/Economics/chapter-pdfs/ch04_detail.pdf",
        "ext": "pdf",
-       "kb": 1683,
+       "kb": 1687,
        "pages": 11
       },
       "quick": {
@@ -7554,7 +7554,7 @@
       "detail": {
        "path": "CBSE-11/Economics/chapter-pdfs/ch05_detail.pdf",
        "ext": "pdf",
-       "kb": 1743,
+       "kb": 1747,
        "pages": 13
       },
       "quick": {
@@ -7795,7 +7795,7 @@
       "detail": {
        "path": "CBSE-11/Economics/chapter-pdfs/ch07_detail.pdf",
        "ext": "pdf",
-       "kb": 1136,
+       "kb": 1138,
        "pages": 9
       },
       "quick": {
@@ -8056,7 +8056,7 @@
       "detail": {
        "path": "CBSE-11/Economics/chapter-pdfs/ch09_detail.pdf",
        "ext": "pdf",
-       "kb": 864,
+       "kb": 866,
        "pages": 8
       },
       "quick": {
@@ -8357,7 +8357,7 @@
       "detail": {
        "path": "CBSE-11/Economics/chapter-pdfs/ch11_detail.pdf",
        "ext": "pdf",
-       "kb": 1347,
+       "kb": 1348,
        "pages": 11
       },
       "quick": {
@@ -8603,7 +8603,7 @@
       "detail": {
        "path": "CBSE-11/Economics/chapter-pdfs/ch13_detail.pdf",
        "ext": "pdf",
-       "kb": 1547,
+       "kb": 1548,
        "pages": 9
       },
       "quick": {
@@ -8785,7 +8785,7 @@
     {
      "path": "CBSE-12/Business-Studies/BusinessStudies_XII_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 6383,
+     "kb": 6385,
      "title": "Complete Study Guide",
      "pages": 93,
      "kind": "detail"
@@ -8825,7 +8825,7 @@
       "detail": {
        "path": "CBSE-12/Business-Studies/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 1196,
+       "kb": 1197,
        "pages": 11
       },
       "quick": {
@@ -9368,7 +9368,7 @@
       "detail": {
        "path": "CBSE-12/Business-Studies/chapter-pdfs/ch05_detail.pdf",
        "ext": "pdf",
-       "kb": 1170,
+       "kb": 1172,
        "pages": 12
       },
       "quick": {
@@ -9819,7 +9819,7 @@
       "detail": {
        "path": "CBSE-12/Business-Studies/chapter-pdfs/ch08_detail.pdf",
        "ext": "pdf",
-       "kb": 908,
+       "kb": 910,
        "pages": 8
       },
       "quick": {
@@ -10010,7 +10010,7 @@
     {
      "path": "CBSE-12/Economics/Economics_XII_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 11094,
+     "kb": 11097,
      "title": "Complete Study Guide",
      "pages": 153,
      "kind": "detail"
@@ -10147,7 +10147,7 @@
       "detail": {
        "path": "CBSE-12/Economics/chapter-pdfs/ch02_detail.pdf",
        "ext": "pdf",
-       "kb": 2583,
+       "kb": 2585,
        "pages": 15
       },
       "quick": {
@@ -10680,7 +10680,7 @@
       "detail": {
        "path": "CBSE-12/Economics/chapter-pdfs/ch06_detail.pdf",
        "ext": "pdf",
-       "kb": 1403,
+       "kb": 1405,
        "pages": 11
       },
       "quick": {
@@ -10812,7 +10812,7 @@
       "detail": {
        "path": "CBSE-12/Economics/chapter-pdfs/ch07_detail.pdf",
        "ext": "pdf",
-       "kb": 1210,
+       "kb": 1211,
        "pages": 9
       },
       "quick": {
@@ -11086,7 +11086,7 @@
       "detail": {
        "path": "CBSE-12/Economics/chapter-pdfs/ch09_detail.pdf",
        "ext": "pdf",
-       "kb": 1125,
+       "kb": 1127,
        "pages": 11
       },
       "quick": {
@@ -11238,7 +11238,7 @@
       "detail": {
        "path": "CBSE-12/Economics/chapter-pdfs/ch10_detail.pdf",
        "ext": "pdf",
-       "kb": 1231,
+       "kb": 1230,
        "pages": 9
       },
       "quick": {
@@ -11350,7 +11350,7 @@
       "detail": {
        "path": "CBSE-12/Economics/chapter-pdfs/ch11_detail.pdf",
        "ext": "pdf",
-       "kb": 1146,
+       "kb": 1156,
        "pages": 11
       },
       "quick": {
@@ -11731,7 +11731,7 @@
       "detail": {
        "path": "CBSE-12/Economics/chapter-pdfs/ch14_detail.pdf",
        "ext": "pdf",
-       "kb": 1115,
+       "kb": 1113,
        "pages": 12
       },
       "quick": {
@@ -11915,15 +11915,15 @@
    "accent": "a3",
    "class": "12",
    "subject": "maths",
-   "planned": "Chapter 1 is ready. Chapters 2–10 are being built one at a time in the same format as Class 11: Notes, Cheat sheet, One-glance, Book answers and an interactive lab for every chapter, following the 2026-27 syllabus.",
+   "planned": "",
    "moreTitle": "",
    "labs": [
     {
      "path": "CBSE-12/Applied-Maths/Labs/Applied_Maths_XII_Lab_Complete.html",
      "ext": "html",
-     "kb": 170,
+     "kb": 1392,
      "title": "All Applied Maths XII labs",
-     "note": "hub with progress · more labs as chapters are added",
+     "note": "10 labs · hub with progress",
      "app": false
     }
    ],
@@ -11931,25 +11931,25 @@
     {
      "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 1540,
+     "kb": 9401,
      "title": "Complete Study Guide",
-     "pages": 13,
+     "pages": 137,
      "kind": "detail"
     },
     {
      "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Topic_Cheat_Sheets.pdf",
      "ext": "pdf",
-     "kb": 711,
+     "kb": 3629,
      "title": "Topic Cheat Sheets",
-     "pages": 2,
+     "pages": 21,
      "kind": "cheat"
     },
     {
      "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_One_Glance_Formula_Summary.pdf",
      "ext": "pdf",
-     "kb": 94,
+     "kb": 429,
      "title": "One-Glance Formula Summary",
-     "pages": 1,
+     "pages": 4,
      "kind": "quick"
     }
    ],
@@ -11971,7 +11971,7 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 1537,
+       "kb": 1556,
        "pages": 13
       },
       "quick": {
@@ -12102,20 +12102,1347 @@
        "l": 1
       }
      ]
+    },
+    {
+     "id": "maths12-ch2",
+     "num": 2,
+     "title": "Matrices and Determinants",
+     "unit": "Chapter 2 · Unit II Algebra",
+     "sub": "Matrices & types · Equality, transpose, symmetric & skew-symmetric · Algebra of matrices · Determinants · Inverse · Matrix method & Cramer's rule",
+     "marks": "Unit II · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch02_cheat.pdf",
+       "ext": "pdf",
+       "kb": 910,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch02_detail.pdf",
+       "ext": "pdf",
+       "kb": 1814,
+       "pages": 13
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch02_quick.pdf",
+       "ext": "pdf",
+       "kb": 79,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Matrices_Determinants_Lab.html",
+       "title": "Matrices & Determinants Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch02-detail.html",
+      "cheat": "site/read/maths12/ch02-cheat.html",
+      "quick": "site/read/maths12/ch02-quick.html",
+      "answers": "site/read/maths12/ch02-answers.html"
+     },
+     "topics": [
+      {
+       "t": "2.1 Matrices and types of matrices",
+       "h": "site/read/maths12/ch02-detail.html#2-1-matrices-and-types-of-matrices",
+       "l": 1
+      },
+      {
+       "t": "Types of matrices",
+       "h": "site/read/maths12/ch02-detail.html#types-of-matrices",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — writing and building matrices",
+       "h": "site/read/maths12/ch02-detail.html#worked-examples-writing-and-building-matrices",
+       "l": 2
+      },
+      {
+       "t": "2.2 Equality, transpose, symmetric and skew-symmetric matrices",
+       "h": "site/read/maths12/ch02-detail.html#2-2-equality-transpose-symmetric-and-skew-symmet",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — equality, transpose, symmetric/skew",
+       "h": "site/read/maths12/ch02-detail.html#worked-examples-equality-transpose-symmetric-ske",
+       "l": 2
+      },
+      {
+       "t": "2.3 Algebra of matrices",
+       "h": "site/read/maths12/ch02-detail.html#2-3-algebra-of-matrices",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — algebra of matrices",
+       "h": "site/read/maths12/ch02-detail.html#worked-examples-algebra-of-matrices",
+       "l": 2
+      },
+      {
+       "t": "2.4 Determinants",
+       "h": "site/read/maths12/ch02-detail.html#2-4-determinants",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — determinants, minors, cofactors",
+       "h": "site/read/maths12/ch02-detail.html#worked-examples-determinants-minors-cofactors",
+       "l": 2
+      },
+      {
+       "t": "2.5 Inverse of a matrix",
+       "h": "site/read/maths12/ch02-detail.html#2-5-inverse-of-a-matrix",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — adjoint and inverse",
+       "h": "site/read/maths12/ch02-detail.html#worked-examples-adjoint-and-inverse",
+       "l": 2
+      },
+      {
+       "t": "2.6 Solving simultaneous linear equations",
+       "h": "site/read/maths12/ch02-detail.html#2-6-solving-simultaneous-linear-equations",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — matrix method and Cramer's rule",
+       "h": "site/read/maths12/ch02-detail.html#worked-examples-matrix-method-and-cramer-s-rule",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch02-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "A. Area of a triangle and collinearity Not in 2026-27 exam",
+       "h": "site/read/maths12/ch02-detail.html#a-area-of-a-triangle-and-collinearity-not-in-202",
+       "l": 2
+      },
+      {
+       "t": "B. Properties of determinants Not in 2026-27 exam",
+       "h": "site/read/maths12/ch02-detail.html#b-properties-of-determinants-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "C. Elementary operations: inverse and row reduction Not in 2026-27 exam",
+       "h": "site/read/maths12/ch02-detail.html#c-elementary-operations-inverse-and-row-reductio",
+       "l": 2
+      },
+      {
+       "t": "D. Leontief input–output model (two sectors) Not in 2026-27 exam",
+       "h": "site/read/maths12/ch02-detail.html#d-leontief-input-output-model-two-sectors-not-in",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch02-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths12-ch3",
+     "num": 3,
+     "title": "Differentiation and its Applications",
+     "unit": "Chapter 3 · Unit III Calculus",
+     "sub": "Implicit & parametric derivatives · Second order · Rate of change · Cost, revenue, MC & MR · Increasing/decreasing · Maxima & minima",
+     "marks": "Unit III · 15 marks (Ch 3–5 together)",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch03_cheat.pdf",
+       "ext": "pdf",
+       "kb": 776,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch03_detail.pdf",
+       "ext": "pdf",
+       "kb": 1530,
+       "pages": 14
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch03_quick.pdf",
+       "ext": "pdf",
+       "kb": 81,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Differentiation_Applications_Lab.html",
+       "title": "Differentiation & Applications Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch03-detail.html",
+      "cheat": "site/read/maths12/ch03-cheat.html",
+      "quick": "site/read/maths12/ch03-quick.html",
+      "answers": "site/read/maths12/ch03-answers.html"
+     },
+     "topics": [
+      {
+       "t": "3.1 Derivatives up to second order",
+       "h": "site/read/maths12/ch03-detail.html#3-1-derivatives-up-to-second-order",
+       "l": 1
+      },
+      {
+       "t": "A. Implicit functions",
+       "h": "site/read/maths12/ch03-detail.html#a-implicit-functions",
+       "l": 2
+      },
+      {
+       "t": "B. Parametric functions",
+       "h": "site/read/maths12/ch03-detail.html#b-parametric-functions",
+       "l": 2
+      },
+      {
+       "t": "C. Second order derivatives",
+       "h": "site/read/maths12/ch03-detail.html#c-second-order-derivatives",
+       "l": 2
+      },
+      {
+       "t": "3.2 Derivative as a rate of change",
+       "h": "site/read/maths12/ch03-detail.html#3-2-derivative-as-a-rate-of-change",
+       "l": 1
+      },
+      {
+       "t": "3.3 Cost, revenue, marginal cost and marginal revenue",
+       "h": "site/read/maths12/ch03-detail.html#3-3-cost-revenue-marginal-cost-and-marginal-reve",
+       "l": 1
+      },
+      {
+       "t": "3.4 Increasing and decreasing functions",
+       "h": "site/read/maths12/ch03-detail.html#3-4-increasing-and-decreasing-functions",
+       "l": 1
+      },
+      {
+       "t": "3.5 Maxima and minima",
+       "h": "site/read/maths12/ch03-detail.html#3-5-maxima-and-minima",
+       "l": 1
+      },
+      {
+       "t": "Applied problems — cost, revenue and profit",
+       "h": "site/read/maths12/ch03-detail.html#applied-problems-cost-revenue-and-profit",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch03-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "A. Logarithmic differentiation Not in 2026-27 exam",
+       "h": "site/read/maths12/ch03-detail.html#a-logarithmic-differentiation-not-in-2026-27-exa",
+       "l": 2
+      },
+      {
+       "t": "B. Tangents and normals Not in 2026-27 exam",
+       "h": "site/read/maths12/ch03-detail.html#b-tangents-and-normals-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "C. Optimising lengths, areas and numbers Not in 2026-27 exam",
+       "h": "site/read/maths12/ch03-detail.html#c-optimising-lengths-areas-and-numbers-not-in-20",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch03-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths12-ch4",
+     "num": 4,
+     "title": "Integration and its Applications",
+     "unit": "Chapter 4 · Unit III Calculus",
+     "sub": "Anti-derivative · Indefinite integral as a family of curves · Substitution · Partial fractions · By parts · Definite integral as area · Cost & revenue from marginals · Consumer & producer surplus",
+     "marks": "Unit III · 15 marks (Ch 3–5)",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_cheat.pdf",
+       "ext": "pdf",
+       "kb": 848,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_detail.pdf",
+       "ext": "pdf",
+       "kb": 1548,
+       "pages": 13
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_quick.pdf",
+       "ext": "pdf",
+       "kb": 82,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Integration_Applications_Lab.html",
+       "title": "Integration & Applications Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch04-detail.html",
+      "cheat": "site/read/maths12/ch04-cheat.html",
+      "quick": "site/read/maths12/ch04-quick.html",
+      "answers": "site/read/maths12/ch04-answers.html"
+     },
+     "topics": [
+      {
+       "t": "4.1 Integration — the reverse of differentiation",
+       "h": "site/read/maths12/ch04-detail.html#4-1-integration-the-reverse-of-differentiation",
+       "l": 1
+      },
+      {
+       "t": "Standard integrals (each comes from a derivative you already know)",
+       "h": "site/read/maths12/ch04-detail.html#standard-integrals-each-comes-from-a-derivative-",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — standard integrals",
+       "h": "site/read/maths12/ch04-detail.html#worked-examples-standard-integrals",
+       "l": 2
+      },
+      {
+       "t": "4.2 Integration by substitution",
+       "h": "site/read/maths12/ch04-detail.html#4-2-integration-by-substitution",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — substitution",
+       "h": "site/read/maths12/ch04-detail.html#worked-examples-substitution",
+       "l": 2
+      },
+      {
+       "t": "4.3 Integration using partial fractions",
+       "h": "site/read/maths12/ch04-detail.html#4-3-integration-using-partial-fractions",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — partial fractions",
+       "h": "site/read/maths12/ch04-detail.html#worked-examples-partial-fractions",
+       "l": 2
+      },
+      {
+       "t": "4.4 Integration by parts",
+       "h": "site/read/maths12/ch04-detail.html#4-4-integration-by-parts",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — by parts",
+       "h": "site/read/maths12/ch04-detail.html#worked-examples-by-parts",
+       "l": 2
+      },
+      {
+       "t": "4.5 Total cost and total revenue from marginal functions",
+       "h": "site/read/maths12/ch04-detail.html#4-5-total-cost-and-total-revenue-from-marginal-f",
+       "l": 1
+      },
+      {
+       "t": "4.6 The definite integral as area under a curve",
+       "h": "site/read/maths12/ch04-detail.html#4-6-the-definite-integral-as-area-under-a-curve",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — evaluating definite integrals",
+       "h": "site/read/maths12/ch04-detail.html#worked-examples-evaluating-definite-integrals",
+       "l": 2
+      },
+      {
+       "t": "Area under simple algebraic curves (degree ≤ 2)",
+       "h": "site/read/maths12/ch04-detail.html#area-under-simple-algebraic-curves-degree-2",
+       "l": 2
+      },
+      {
+       "t": "4.7 Consumers' surplus, producers' surplus and equilibrium",
+       "h": "site/read/maths12/ch04-detail.html#4-7-consumers-surplus-producers-surplus-and-equi",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — surplus and equilibrium",
+       "h": "site/read/maths12/ch04-detail.html#worked-examples-surplus-and-equilibrium",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch04-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "A. Properties of definite integrals Not in 2026-27 exam",
+       "h": "site/read/maths12/ch04-detail.html#a-properties-of-definite-integrals-not-in-2026-2",
+       "l": 2
+      },
+      {
+       "t": "B. Trigonometric results Not in 2026-27 exam",
+       "h": "site/read/maths12/ch04-detail.html#b-trigonometric-results-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch04-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths12-ch5",
+     "num": 5,
+     "title": "Differential Equations and Modeling",
+     "unit": "Chapter 5 · Unit III Calculus",
+     "sub": "What a differential equation is · Order and degree · General and particular solutions · Verifying a solution · Forming a differential equation · Solving by separating the variables · (Modelling: beyond the syllabus)",
+     "marks": "Unit III · 15 marks (Ch 3–5)",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch05_cheat.pdf",
+       "ext": "pdf",
+       "kb": 561,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch05_detail.pdf",
+       "ext": "pdf",
+       "kb": 1412,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch05_quick.pdf",
+       "ext": "pdf",
+       "kb": 81,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Differential_Equations_Lab.html",
+       "title": "Differential Equations Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch05-detail.html",
+      "cheat": "site/read/maths12/ch05-cheat.html",
+      "quick": "site/read/maths12/ch05-quick.html",
+      "answers": "site/read/maths12/ch05-answers.html"
+     },
+     "topics": [
+      {
+       "t": "5.1 What is a differential equation?",
+       "h": "site/read/maths12/ch05-detail.html#5-1-what-is-a-differential-equation",
+       "l": 1
+      },
+      {
+       "t": "5.2 Order and degree of a differential equation",
+       "h": "site/read/maths12/ch05-detail.html#5-2-order-and-degree-of-a-differential-equation",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — order and degree",
+       "h": "site/read/maths12/ch05-detail.html#worked-examples-order-and-degree",
+       "l": 2
+      },
+      {
+       "t": "5.3 General and particular solutions",
+       "h": "site/read/maths12/ch05-detail.html#5-3-general-and-particular-solutions",
+       "l": 1
+      },
+      {
+       "t": "5.4 Verifying that a function is a solution",
+       "h": "site/read/maths12/ch05-detail.html#5-4-verifying-that-a-function-is-a-solution",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — verifying",
+       "h": "site/read/maths12/ch05-detail.html#worked-examples-verifying",
+       "l": 2
+      },
+      {
+       "t": "5.5 Forming a differential equation",
+       "h": "site/read/maths12/ch05-detail.html#5-5-forming-a-differential-equation",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — forming",
+       "h": "site/read/maths12/ch05-detail.html#worked-examples-forming",
+       "l": 2
+      },
+      {
+       "t": "5.6 Solving by separating the variables",
+       "h": "site/read/maths12/ch05-detail.html#5-6-solving-by-separating-the-variables",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — book Examples 9–12",
+       "h": "site/read/maths12/ch05-detail.html#worked-examples-book-examples-9-12",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — more practice of every type",
+       "h": "site/read/maths12/ch05-detail.html#worked-examples-more-practice-of-every-type",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch05-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "A. The modelling process Not in 2026-27 exam",
+       "h": "site/read/maths12/ch05-detail.html#a-the-modelling-process-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "B. Growth and decay Not in 2026-27 exam",
+       "h": "site/read/maths12/ch05-detail.html#b-growth-and-decay-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch05-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths12-ch6",
+     "num": 6,
+     "title": "Probability Distributions",
+     "unit": "Chapter 6 · Unit IV Probability Distributions",
+     "sub": "Random variables · Probability distribution · Expectation (mean) · Variance & SD · Binomial · Poisson · Normal distribution, z-scores and the Z-table",
+     "marks": "Unit IV · 10 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch06_cheat.pdf",
+       "ext": "pdf",
+       "kb": 697,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch06_detail.pdf",
+       "ext": "pdf",
+       "kb": 1734,
+       "pages": 11
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch06_quick.pdf",
+       "ext": "pdf",
+       "kb": 80,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Probability_Distributions_Lab.html",
+       "title": "Probability Distributions Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch06-detail.html",
+      "cheat": "site/read/maths12/ch06-cheat.html",
+      "quick": "site/read/maths12/ch06-quick.html",
+      "answers": "site/read/maths12/ch06-answers.html"
+     },
+     "topics": [
+      {
+       "t": "6.1 Random variables",
+       "h": "site/read/maths12/ch06-detail.html#6-1-random-variables",
+       "l": 1
+      },
+      {
+       "t": "6.2 Probability distribution of a discrete random variable",
+       "h": "site/read/maths12/ch06-detail.html#6-2-probability-distribution-of-a-discrete-rando",
+       "l": 1
+      },
+      {
+       "t": "6.3 Mathematical expectation (mean) of a random variable",
+       "h": "site/read/maths12/ch06-detail.html#6-3-mathematical-expectation-mean-of-a-random-va",
+       "l": 1
+      },
+      {
+       "t": "6.4 Variance and standard deviation of a random variable",
+       "h": "site/read/maths12/ch06-detail.html#6-4-variance-and-standard-deviation-of-a-random-",
+       "l": 1
+      },
+      {
+       "t": "6.5 Binomial distribution",
+       "h": "site/read/maths12/ch06-detail.html#6-5-binomial-distribution",
+       "l": 1
+      },
+      {
+       "t": "6.6 Poisson distribution",
+       "h": "site/read/maths12/ch06-detail.html#6-6-poisson-distribution",
+       "l": 1
+      },
+      {
+       "t": "6.7 Normal distribution",
+       "h": "site/read/maths12/ch06-detail.html#6-7-normal-distribution",
+       "l": 1
+      },
+      {
+       "t": "Reading areas from the Z-table",
+       "h": "site/read/maths12/ch06-detail.html#reading-areas-from-the-z-table",
+       "l": 2
+      },
+      {
+       "t": "Z-table extract: Φ(z) = P(Z ≤ z), area to the left of z (z ≥ 0)",
+       "h": "site/read/maths12/ch06-detail.html#z-table-extract-z-p-z-z-area-to-the-left-of-z-z-",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch06-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "Z-test for a normal distribution Not in 2026-27 exam",
+       "h": "site/read/maths12/ch06-detail.html#z-test-for-a-normal-distribution-not-in-2026-27-",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch06-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths12-ch7",
+     "num": 7,
+     "title": "Inferential Statistics",
+     "unit": "Chapter 7 · Unit V Inferential Statistics",
+     "sub": "Population & sample · Simple random & systematic sampling · Bias · Parameter & statistic · Sampling distribution, standard error, CLT · Estimation · Hypotheses · Degrees of freedom · One-sample t-test",
+     "marks": "Unit V · 5 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch07_cheat.pdf",
+       "ext": "pdf",
+       "kb": 938,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch07_detail.pdf",
+       "ext": "pdf",
+       "kb": 1543,
+       "pages": 12
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch07_quick.pdf",
+       "ext": "pdf",
+       "kb": 86,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Inferential_Statistics_Lab.html",
+       "title": "Inferential Statistics Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch07-detail.html",
+      "cheat": "site/read/maths12/ch07-cheat.html",
+      "quick": "site/read/maths12/ch07-quick.html",
+      "answers": "site/read/maths12/ch07-answers.html"
+     },
+     "topics": [
+      {
+       "t": "7.1 Population and sample",
+       "h": "site/read/maths12/ch07-detail.html#7-1-population-and-sample",
+       "l": 1
+      },
+      {
+       "t": "Probability and non-probability sampling",
+       "h": "site/read/maths12/ch07-detail.html#probability-and-non-probability-sampling",
+       "l": 2
+      },
+      {
+       "t": "Representative and unrepresentative samples",
+       "h": "site/read/maths12/ch07-detail.html#representative-and-unrepresentative-samples",
+       "l": 2
+      },
+      {
+       "t": "Sampling error · more than one sample from one population",
+       "h": "site/read/maths12/ch07-detail.html#sampling-error-more-than-one-sample-from-one-pop",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — sampling",
+       "h": "site/read/maths12/ch07-detail.html#worked-examples-sampling",
+       "l": 2
+      },
+      {
+       "t": "7.2 Parameter, statistic and statistical inference",
+       "h": "site/read/maths12/ch07-detail.html#7-2-parameter-statistic-and-statistical-inferenc",
+       "l": 1
+      },
+      {
+       "t": "Sampling distribution — seen by simulation",
+       "h": "site/read/maths12/ch07-detail.html#sampling-distribution-seen-by-simulation",
+       "l": 2
+      },
+      {
+       "t": "Estimation and confidence interval",
+       "h": "site/read/maths12/ch07-detail.html#estimation-and-confidence-interval",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — parameter, statistic, CLT",
+       "h": "site/read/maths12/ch07-detail.html#worked-examples-parameter-statistic-clt",
+       "l": 2
+      },
+      {
+       "t": "7.3 Hypotheses and the one-sample t-test",
+       "h": "site/read/maths12/ch07-detail.html#7-3-hypotheses-and-the-one-sample-t-test",
+       "l": 1
+      },
+      {
+       "t": "Level of significance, critical value and the two-tailed test",
+       "h": "site/read/maths12/ch07-detail.html#level-of-significance-critical-value-and-the-two",
+       "l": 2
+      },
+      {
+       "t": "Degrees of freedom",
+       "h": "site/read/maths12/ch07-detail.html#degrees-of-freedom",
+       "l": 2
+      },
+      {
+       "t": "The one-sample t-test",
+       "h": "site/read/maths12/ch07-detail.html#the-one-sample-t-test",
+       "l": 2
+      },
+      {
+       "t": "Reading the t-table",
+       "h": "site/read/maths12/ch07-detail.html#reading-the-t-table",
+       "l": 2
+      },
+      {
+       "t": "Method — five steps (book's traditional method)",
+       "h": "site/read/maths12/ch07-detail.html#method-five-steps-book-s-traditional-method",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — one-sample t-test",
+       "h": "site/read/maths12/ch07-detail.html#worked-examples-one-sample-t-test",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch07-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "A. Directional hypotheses and one-tailed tests Not in 2026-27 exam",
+       "h": "site/read/maths12/ch07-detail.html#a-directional-hypotheses-and-one-tailed-tests-no",
+       "l": 2
+      },
+      {
+       "t": "B. t-test for two independent groups Not in 2026-27 exam",
+       "h": "site/read/maths12/ch07-detail.html#b-t-test-for-two-independent-groups-not-in-2026-",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch07-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths12-ch8",
+     "num": 8,
+     "title": "Time-based Data",
+     "unit": "Chapter 8 · Unit VI Time-based Data",
+     "sub": "Time series · Components (secular trend, seasonal, cyclical, irregular) · Trend by moving averages (odd and even period, centred) · Trend by the method of least squares (odd and even n) · Estimating future values",
+     "marks": "Unit VI · 6 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch08_cheat.pdf",
+       "ext": "pdf",
+       "kb": 837,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch08_detail.pdf",
+       "ext": "pdf",
+       "kb": 1511,
+       "pages": 12
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch08_quick.pdf",
+       "ext": "pdf",
+       "kb": 69,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Time_Series_Lab.html",
+       "title": "Time Series & Trend Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch08-detail.html",
+      "cheat": "site/read/maths12/ch08-cheat.html",
+      "quick": "site/read/maths12/ch08-quick.html",
+      "answers": "site/read/maths12/ch08-answers.html"
+     },
+     "topics": [
+      {
+       "t": "8.1 Time series — meaning and definition",
+       "h": "site/read/maths12/ch08-detail.html#8-1-time-series-meaning-and-definition",
+       "l": 1
+      },
+      {
+       "t": "8.2 Components of a time series",
+       "h": "site/read/maths12/ch08-detail.html#8-2-components-of-a-time-series",
+       "l": 1
+      },
+      {
+       "t": "8.3 Secular trend and the methods of measuring it",
+       "h": "site/read/maths12/ch08-detail.html#8-3-secular-trend-and-the-methods-of-measuring-i",
+       "l": 1
+      },
+      {
+       "t": "8.4 Trend by the method of moving averages",
+       "h": "site/read/maths12/ch08-detail.html#8-4-trend-by-the-method-of-moving-averages",
+       "l": 1
+      },
+      {
+       "t": "A. Odd period (3, 5, 7 … years)",
+       "h": "site/read/maths12/ch08-detail.html#a-odd-period-3-5-7-years",
+       "l": 2
+      },
+      {
+       "t": "B. Even period (4 years) — the centred moving average",
+       "h": "site/read/maths12/ch08-detail.html#b-even-period-4-years-the-centred-moving-average",
+       "l": 2
+      },
+      {
+       "t": "8.5 Straight-line trend by the method of least squares",
+       "h": "site/read/maths12/ch08-detail.html#8-5-straight-line-trend-by-the-method-of-least-s",
+       "l": 1
+      },
+      {
+       "t": "A. Odd number of years",
+       "h": "site/read/maths12/ch08-detail.html#a-odd-number-of-years",
+       "l": 2
+      },
+      {
+       "t": "B. Even number of years",
+       "h": "site/read/maths12/ch08-detail.html#b-even-number-of-years",
+       "l": 2
+      },
+      {
+       "t": "8.6 Comparing the two methods; mixed exam practice",
+       "h": "site/read/maths12/ch08-detail.html#8-6-comparing-the-two-methods-mixed-exam-practic",
+       "l": 1
+      },
+      {
+       "t": "Assertion–Reason (a) both true, R explains A · (b) both true, R does not explain A · (c) A true, R false · (d) A false, R true",
+       "h": "site/read/maths12/ch08-detail.html#assertion-reason-a-both-true-r-explains-a-b-both",
+       "l": 2
+      },
+      {
+       "t": "Competency-based and case study",
+       "h": "site/read/maths12/ch08-detail.html#competency-based-and-case-study",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch08-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "A. Index numbers — meaning, uses and types Not in 2026-27 exam",
+       "h": "site/read/maths12/ch08-detail.html#a-index-numbers-meaning-uses-and-types-not-in-20",
+       "l": 2
+      },
+      {
+       "t": "B. Worked examples Not in 2026-27 exam",
+       "h": "site/read/maths12/ch08-detail.html#b-worked-examples-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "C. Tests of adequacy Not in 2026-27 exam",
+       "h": "site/read/maths12/ch08-detail.html#c-tests-of-adequacy-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch08-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths12-ch9",
+     "num": 9,
+     "title": "Financial Mathematics",
+     "unit": "Chapter 9 · Unit VII Financial Mathematics",
+     "sub": "Perpetuity · Sinking fund · Valuation of bonds (present value approach, YTM) · EMI by flat-rate and reducing-balance methods · Compound annual growth rate · Linear method of depreciation",
+     "marks": "Unit VII · 15 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch09_cheat.pdf",
+       "ext": "pdf",
+       "kb": 897,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch09_detail.pdf",
+       "ext": "pdf",
+       "kb": 1520,
+       "pages": 13
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch09_quick.pdf",
+       "ext": "pdf",
+       "kb": 82,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Financial_Mathematics_Lab.html",
+       "title": "Financial Mathematics Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch09-detail.html",
+      "cheat": "site/read/maths12/ch09-cheat.html",
+      "quick": "site/read/maths12/ch09-quick.html",
+      "answers": "site/read/maths12/ch09-answers.html"
+     },
+     "topics": [
+      {
+       "t": "9.0 Toolkit — the two annuity factors (revision from Class XI)",
+       "h": "site/read/maths12/ch09-detail.html#9-0-toolkit-the-two-annuity-factors-revision-fro",
+       "l": 1
+      },
+      {
+       "t": "9.1 Perpetuity",
+       "h": "site/read/maths12/ch09-detail.html#9-1-perpetuity",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — perpetuity",
+       "h": "site/read/maths12/ch09-detail.html#worked-examples-perpetuity",
+       "l": 2
+      },
+      {
+       "t": "9.1 Sinking fund",
+       "h": "site/read/maths12/ch09-detail.html#9-1-sinking-fund",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — sinking fund",
+       "h": "site/read/maths12/ch09-detail.html#worked-examples-sinking-fund",
+       "l": 2
+      },
+      {
+       "t": "9.2 Valuation of bonds",
+       "h": "site/read/maths12/ch09-detail.html#9-2-valuation-of-bonds",
+       "l": 1
+      },
+      {
+       "t": "Present value approach",
+       "h": "site/read/maths12/ch09-detail.html#present-value-approach",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — bonds",
+       "h": "site/read/maths12/ch09-detail.html#worked-examples-bonds",
+       "l": 2
+      },
+      {
+       "t": "9.3 Calculation of EMI",
+       "h": "site/read/maths12/ch09-detail.html#9-3-calculation-of-emi",
+       "l": 1
+      },
+      {
+       "t": "(i) Flat-rate method",
+       "h": "site/read/maths12/ch09-detail.html#i-flat-rate-method",
+       "l": 2
+      },
+      {
+       "t": "(ii) Reducing-balance method (amortization)",
+       "h": "site/read/maths12/ch09-detail.html#ii-reducing-balance-method-amortization",
+       "l": 2
+      },
+      {
+       "t": "Worked examples — EMI",
+       "h": "site/read/maths12/ch09-detail.html#worked-examples-emi",
+       "l": 2
+      },
+      {
+       "t": "9.4 Compound annual growth rate (CAGR)",
+       "h": "site/read/maths12/ch09-detail.html#9-4-compound-annual-growth-rate-cagr",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — CAGR",
+       "h": "site/read/maths12/ch09-detail.html#worked-examples-cagr",
+       "l": 2
+      },
+      {
+       "t": "9.5 Linear method of depreciation",
+       "h": "site/read/maths12/ch09-detail.html#9-5-linear-method-of-depreciation",
+       "l": 1
+      },
+      {
+       "t": "Worked examples — linear depreciation",
+       "h": "site/read/maths12/ch09-detail.html#worked-examples-linear-depreciation",
+       "l": 2
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch09-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "A. Nominal and effective rate of interest Not in 2026-27 exam",
+       "h": "site/read/maths12/ch09-detail.html#a-nominal-and-effective-rate-of-interest-not-in-",
+       "l": 2
+      },
+      {
+       "t": "B. Stocks, shares and debentures Not in 2026-27 exam",
+       "h": "site/read/maths12/ch09-detail.html#b-stocks-shares-and-debentures-not-in-2026-27-ex",
+       "l": 2
+      },
+      {
+       "t": "C. Sum-of-years-digits and reducing-balance depreciation Not in 2026-27 exam",
+       "h": "site/read/maths12/ch09-detail.html#c-sum-of-years-digits-and-reducing-balance-depre",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch09-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
+    },
+    {
+     "id": "maths12-ch10",
+     "num": 10,
+     "title": "Linear Programming",
+     "unit": "Chapter 10 · Unit VIII Linear Programming",
+     "sub": "Terms · Formulating an LPP (manufacturing, diet, transport) · Graphing inequalities · Corner-point method · Bounded, unbounded & empty regions · Optimal feasible solution",
+     "marks": "Unit VIII · 8 marks",
+     "files": {
+      "cheat": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch10_cheat.pdf",
+       "ext": "pdf",
+       "kb": 774,
+       "pages": 2
+      },
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch10_detail.pdf",
+       "ext": "pdf",
+       "kb": 2536,
+       "pages": 12
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch10_quick.pdf",
+       "ext": "pdf",
+       "kb": 73,
+       "pages": 1
+      }
+     },
+     "labs": [
+      {
+       "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Linear_Programming_Lab.html",
+       "title": "Linear Programming Lab",
+       "foundation": false
+      }
+     ],
+     "apps": [],
+     "read": {
+      "detail": "site/read/maths12/ch10-detail.html",
+      "cheat": "site/read/maths12/ch10-cheat.html",
+      "quick": "site/read/maths12/ch10-quick.html",
+      "answers": "site/read/maths12/ch10-answers.html"
+     },
+     "topics": [
+      {
+       "t": "10.1 Introduction and related terms",
+       "h": "site/read/maths12/ch10-detail.html#10-1-introduction-and-related-terms",
+       "l": 1
+      },
+      {
+       "t": "10.2 Mathematical formulation of an LPP",
+       "h": "site/read/maths12/ch10-detail.html#10-2-mathematical-formulation-of-an-lpp",
+       "l": 1
+      },
+      {
+       "t": "10.3 Different types of LPP",
+       "h": "site/read/maths12/ch10-detail.html#10-3-different-types-of-lpp",
+       "l": 1
+      },
+      {
+       "t": "10.4 Graphical method — the corner-point method",
+       "h": "site/read/maths12/ch10-detail.html#10-4-graphical-method-the-corner-point-method",
+       "l": 1
+      },
+      {
+       "t": "10.5 Feasible and infeasible regions — bounded, unbounded, empty",
+       "h": "site/read/maths12/ch10-detail.html#10-5-feasible-and-infeasible-regions-bounded-unb",
+       "l": 1
+      },
+      {
+       "t": "10.6 Feasible and infeasible solutions, optimal feasible solution",
+       "h": "site/read/maths12/ch10-detail.html#10-6-feasible-and-infeasible-solutions-optimal-f",
+       "l": 1
+      },
+      {
+       "t": "Beyond the 2026-27 syllabus",
+       "h": "site/read/maths12/ch10-detail.html#beyond-the-2026-27-syllabus",
+       "l": 1
+      },
+      {
+       "t": "Iso-profit / iso-cost line method Not in 2026-27 exam",
+       "h": "site/read/maths12/ch10-detail.html#iso-profit-iso-cost-line-method-not-in-2026-27-e",
+       "l": 2
+      },
+      {
+       "t": "📌 Formula & key-points recap",
+       "h": "site/read/maths12/ch10-detail.html#formula-key-points-recap",
+       "l": 1
+      }
+     ]
     }
    ],
    "units": [],
    "readIndex": "site/read/maths12/index.html",
    "readCss": "CBSE-11/Applied-Maths/Study-Guides/src/style.css",
-   "extras": [],
+   "extras": [
+    {
+     "id": "maths12-prac",
+     "title": "Practical (Spreadsheet) & Project Work",
+     "unit": "Internal Assessment · Book Unit 9",
+     "sub": "Marks scheme · demand & supply charts · graphs, maxima & minima, EXP · matrices (MMULT, MINVERSE, MDETERM) · PROB & dice simulation · stock data sheet · pivot tables & inferences · TREND / FORECAST · finance & LPP extensions · record, project, viva",
+     "files": {
+      "detail": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/prac_detail.pdf",
+       "ext": "pdf",
+       "kb": 1426,
+       "pages": 10
+      },
+      "quick": {
+       "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/prac_quick.pdf",
+       "ext": "pdf",
+       "kb": 112,
+       "pages": 1
+      }
+     },
+     "labs": [],
+     "read": {
+      "detail": "site/read/maths12/prac-detail.html",
+      "quick": "site/read/maths12/prac-quick.html"
+     },
+     "topics": [
+      {
+       "t": "1. The suggested practicals (2026-27 syllabus = book)",
+       "h": "site/read/maths12/prac-detail.html#1-the-suggested-practicals-2026-27-syllabus-book",
+       "l": 1
+      },
+      {
+       "t": "2. Spreadsheet toolkit the book assumes",
+       "h": "site/read/maths12/prac-detail.html#2-spreadsheet-toolkit-the-book-assumes",
+       "l": 1
+      },
+      {
+       "t": "3. Practical: demand and supply functions on a chart",
+       "h": "site/read/maths12/prac-detail.html#3-practical-demand-and-supply-functions-on-a-cha",
+       "l": 1
+      },
+      {
+       "t": "4. Practical: graphs of functions, maxima and minima",
+       "h": "site/read/maths12/prac-detail.html#4-practical-graphs-of-functions-maxima-and-minim",
+       "l": 1
+      },
+      {
+       "t": "(a) Linear function f(x) = 3x − 3 (book Figs 31–33)",
+       "h": "site/read/maths12/prac-detail.html#a-linear-function-f-x-3x-3-book-figs-31-33",
+       "l": 2
+      },
+      {
+       "t": "(b) Quadratic f(x) = ax2 + bx + c with a = 1, b = 4, c = 2 (book Figs 34–37)",
+       "h": "site/read/maths12/prac-detail.html#b-quadratic-f-x-ax2-bx-c-with-a-1-b-4-c-2-book-f",
+       "l": 2
+      },
+      {
+       "t": "(c) Exponential function y = ex (book Figs 38–43)",
+       "h": "site/read/maths12/prac-detail.html#c-exponential-function-y-ex-book-figs-38-43",
+       "l": 2
+      },
+      {
+       "t": "5. Practical: matrix operations (multiplication, inverse, determinant)",
+       "h": "site/read/maths12/prac-detail.html#5-practical-matrix-operations-multiplication-inv",
+       "l": 1
+      },
+      {
+       "t": "(a) Product with MMULT (book Figs 5–9)",
+       "h": "site/read/maths12/prac-detail.html#a-product-with-mmult-book-figs-5-9",
+       "l": 2
+      },
+      {
+       "t": "(b) Inverse with MINVERSE (book Figs 10–12)",
+       "h": "site/read/maths12/prac-detail.html#b-inverse-with-minverse-book-figs-10-12",
+       "l": 2
+      },
+      {
+       "t": "6. Practical: probability and dice-roll simulation",
+       "h": "site/read/maths12/prac-detail.html#6-practical-probability-and-dice-roll-simulation",
+       "l": 1
+      },
+      {
+       "t": "Dice-roll simulation (book Figs 16–30)",
+       "h": "site/read/maths12/prac-detail.html#dice-roll-simulation-book-figs-16-30",
+       "l": 2
+      },
+      {
+       "t": "7. Practical: stock market data sheet",
+       "h": "site/read/maths12/prac-detail.html#7-practical-stock-market-data-sheet",
+       "l": 1
+      },
+      {
+       "t": "8. Practical: weather, price, inflation, pollution data → inferences",
+       "h": "site/read/maths12/prac-detail.html#8-practical-weather-price-inflation-pollution-da",
+       "l": 1
+      },
+      {
+       "t": "PivotTable (book Figs 54–60)",
+       "h": "site/read/maths12/prac-detail.html#pivottable-book-figs-54-60",
+       "l": 2
+      },
+      {
+       "t": "9. Practical: newspaper data → future trends (forecasting)",
+       "h": "site/read/maths12/prac-detail.html#9-practical-newspaper-data-future-trends-forecas",
+       "l": 1
+      },
+      {
+       "t": "10. Similar-nature practicals for the other Class XII units",
+       "h": "site/read/maths12/prac-detail.html#10-similar-nature-practicals-for-the-other-class",
+       "l": 1
+      },
+      {
+       "t": "LPP with Solver (Chapter 10)",
+       "h": "site/read/maths12/prac-detail.html#lpp-with-solver-chapter-10",
+       "l": 2
+      },
+      {
+       "t": "11. The practical record and the year-end practical test",
+       "h": "site/read/maths12/prac-detail.html#11-the-practical-record-and-the-year-end-practic",
+       "l": 1
+      },
+      {
+       "t": "12. Project work — guidelines",
+       "h": "site/read/maths12/prac-detail.html#12-project-work-guidelines",
+       "l": 1
+      },
+      {
+       "t": "Sample topics linked to the Class XII units",
+       "h": "site/read/maths12/prac-detail.html#sample-topics-linked-to-the-class-xii-units",
+       "l": 2
+      }
+     ]
+    },
+    {
+     "id": "maths12-errata",
+     "title": "Book slips (errata) — where the book key is wrong",
+     "unit": "",
+     "sub": "",
+     "files": {},
+     "labs": [],
+     "read": {
+      "detail": "site/read/maths12/errata-detail.html"
+     },
+     "topics": [
+      {
+       "t": "Ch 1 · Numbers & Numerical Applications",
+       "h": "site/read/maths12/errata-detail.html#ch-1-numbers-numerical-applications",
+       "l": 1
+      },
+      {
+       "t": "Ch 2 · Matrices & Determinants",
+       "h": "site/read/maths12/errata-detail.html#ch-2-matrices-determinants",
+       "l": 1
+      },
+      {
+       "t": "Ch 3 · Differentiation",
+       "h": "site/read/maths12/errata-detail.html#ch-3-differentiation",
+       "l": 1
+      },
+      {
+       "t": "Ch 4 · Integration",
+       "h": "site/read/maths12/errata-detail.html#ch-4-integration",
+       "l": 1
+      },
+      {
+       "t": "Ch 5 · Differential Equations",
+       "h": "site/read/maths12/errata-detail.html#ch-5-differential-equations",
+       "l": 1
+      },
+      {
+       "t": "Ch 6 · Probability Distributions",
+       "h": "site/read/maths12/errata-detail.html#ch-6-probability-distributions",
+       "l": 1
+      },
+      {
+       "t": "Ch 7 · Inferential Statistics",
+       "h": "site/read/maths12/errata-detail.html#ch-7-inferential-statistics",
+       "l": 1
+      },
+      {
+       "t": "Ch 8 · Time-based Data",
+       "h": "site/read/maths12/errata-detail.html#ch-8-time-based-data",
+       "l": 1
+      },
+      {
+       "t": "Ch 9 · Financial Mathematics",
+       "h": "site/read/maths12/errata-detail.html#ch-9-financial-mathematics",
+       "l": 1
+      },
+      {
+       "t": "Ch 10 · Linear Programming",
+       "h": "site/read/maths12/errata-detail.html#ch-10-linear-programming",
+       "l": 1
+      },
+      {
+       "t": "Practical work (book Unit 9)",
+       "h": "site/read/maths12/errata-detail.html#practical-work-book-unit-9",
+       "l": 1
+      }
+     ]
+    }
+   ],
    "appFiles": [],
    "more": []
   }
  ],
  "featured": [],
  "counts": {
-  "pdf": 284,
-  "labs": 29,
+  "pdf": 313,
+  "labs": 38,
   "other": 17
  },
  "builtApps": [

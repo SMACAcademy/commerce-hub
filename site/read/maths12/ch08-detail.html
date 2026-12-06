@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 8 · Time-based Data — Notes · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="detail reader" data-path="site/read/maths12/ch08-detail.html" data-title="Ch 8 · Time-based Data — Notes" data-sec="Maths 12" data-kind="Notes">
+<header class="rbar">
+  <a class="rbtn" href="../../../index.html#c12-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c12-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 8 · Time-based Data</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-12%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch08_detail.pdf&amp;t=Ch%208%20%C2%B7%20Time-based%20Data%20%E2%80%94%20Notes" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Time_Series_Lab.html" title="Time Series &amp; Trend Lab"><i>🧪</i> Lab</a><a class="rtab on" href="ch08-detail.html"><i>📘</i> Notes</a><a class="rtab" href="ch08-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch08-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch08-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this notes</div><ol><li class="l1"><a href="#8-1-time-series-meaning-and-definition">8.1 Time series — meaning and definition</a></li><li class="l1"><a href="#8-2-components-of-a-time-series">8.2 Components of a time series</a></li><li class="l1"><a href="#8-3-secular-trend-and-the-methods-of-measuring-i">8.3 Secular trend and the methods of measuring it</a></li><li class="l1"><a href="#8-4-trend-by-the-method-of-moving-averages">8.4 Trend by the method of moving averages</a></li><li class="l2"><a href="#a-odd-period-3-5-7-years">A. Odd period (3, 5, 7 … years)</a></li><li class="l2"><a href="#b-even-period-4-years-the-centred-moving-average">B. Even period (4 years) — the centred moving average</a></li><li class="l1"><a href="#8-5-straight-line-trend-by-the-method-of-least-s">8.5 Straight-line trend by the method of least squares</a></li><li class="l2"><a href="#a-odd-number-of-years">A. Odd number of years</a></li><li class="l2"><a href="#b-even-number-of-years">B. Even number of years</a></li><li class="l1"><a href="#8-6-comparing-the-two-methods-mixed-exam-practic">8.6 Comparing the two methods; mixed exam practice</a></li><li class="l2"><a href="#assertion-reason-a-both-true-r-explains-a-b-both">Assertion–Reason (a) both true, R explains A · (b) both true, R does not explain A · (c) A true, R false · (d) A false, R true</a></li><li class="l2"><a href="#competency-based-and-case-study">Competency-based and case study</a></li><li class="l1"><a href="#beyond-the-2026-27-syllabus">Beyond the 2026-27 syllabus</a></li><li class="l2"><a href="#a-index-numbers-meaning-uses-and-types-not-in-20">A. Index numbers — meaning, uses and types Not in 2026-27 exam</a></li><li class="l2"><a href="#b-worked-examples-not-in-2026-27-exam">B. Worked examples Not in 2026-27 exam</a></li><li class="l2"><a href="#c-tests-of-adequacy-not-in-2026-27-exam">C. Tests of adequacy Not in 2026-27 exam</a></li><li class="l1"><a href="#formula-key-points-recap">📌 Formula &amp; key-points recap</a></li></ol></nav>
+  <main class="rmain t8">
+<section class="chap t8">
+  <div class="chead"><div><div class="cnum">Chapter 8 · Unit VI Time-based Data</div><h2>Time-based Data</h2>
+    <div class="sub">Time series · Components (secular trend, seasonal, cyclical, irregular) · Trend by moving averages (odd and even period, centred) · Trend by the method of least squares (odd and even n) · Estimating future values</div></div><div class="cmeta">Unit VI · 6 marks</div></div>
+
+<div class="two">
+<div class="card"><h3>🎯 Learning outcomes</h3><ul>
+<li>Recognise a <b>time series</b> as data arranged in order of time; tell it apart from cross-sectional and pooled data.</li>
+<li>Name and tell apart the four <b>components</b>: secular trend, seasonal, cyclical and irregular variation.</li>
+<li>Explain the <b>secular trend</b> — the long-term tendency to rise, fall or stay level.</li>
+<li>Find trend values by <b>moving averages</b> — odd period (3, 5 years) and even period (4 years, centred).</li>
+<li>Fit a <b>straight-line trend</b> Y<sub>t</sub> = a + bX by the <b>method of least squares</b> (odd and even n), tabulate trend values and <b>estimate</b> a future value.</li>
+<li>Interpret a, b and the trend, and choose the right method for a problem.</li></ul></div>
+<div class="card t5"><h3>🌍 Where it is used</h3><ul>
+<li><b>Business</b>: monthly sales, production, profit — plan stock and staff before the busy season.</li>
+<li><b>Economy</b>: GDP, CPI, unemployment, exports — governments judge growth and plan budgets.</li>
+<li><b>Markets</b>: daily share prices, Sensex and Nifty; analysts look for trends and patterns.</li>
+<li><b>Weather and power</b>: rainfall, temperature, electricity demand (peaks every summer).</li>
+<li><b>Forecasting</b>: "If the past pattern continues, what will next year look like?"</li></ul></div>
+</div>
+<p style="font-size:.88em"><i>The book unit is called "Index Numbers and Time-based Data". The 2026-27 syllabus (Unit VI <b>Time-based data</b>, 6 marks) keeps only the time-series part: meaning, components, secular trend, and trend by moving averages and by least squares. <b>Index numbers are not in the 2026-27 syllabus</b>; they are summarised in the last section.</i></p>
+
+<!-- ===================== 8.1 ===================== -->
+<h3 class="sh" id="8-1-time-series-meaning-and-definition">8.1 Time series — meaning and definition</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Time series</div>A <b>time series</b> is a set of observations of a variable recorded at <b>successive points or periods of time</b> (usually equal intervals — days, months, quarters, years) and arranged in <b>chronological order</b>. It is written as pairs (t, y<sub>t</sub>): time t is the independent variable and the value y<sub>t</sub> depends on it.<br>Examples: yearly sales of a company 2015–2025; monthly rainfall in Chennai; daily opening price of a share; population at each census.</div>
+<div class="def"><div class="dt">Three kinds of data (book)</div>
+<b>Time-series data</b>: one variable collected at distinct time intervals over a period (India's GDP, 2010–2025).<br>
+<b>Cross-sectional data</b>: one or more variables collected at the <b>same point of time</b> (prices of 30 shares at today's close).<br>
+<b>Pooled data</b>: a combination of the two (GDP of 20 countries for each year 2010–2025).</div>
+</div>
+<div>
+<div class="def"><div class="dt">Univariate and multivariate</div><b>Univariate</b> time series: only <b>one</b> variable changing over time (a sensor recording the temperature of one place every second). <b>Multivariate</b>: several variables over time and how they move together (CO<sub>2</sub> emissions of India, China and the USA each year). In this unit we analyse <b>univariate</b> data.</div>
+<div class="card"><h3>Why analyse a time series?</h3><ul>
+<li>Understand <b>past behaviour</b> — how the variable has grown or changed.</li>
+<li><b>Forecast</b> future values for planning (the past pattern is assumed to continue).</li>
+<li><b>Compare</b> changes with other variables or other places over the same period.</li>
+<li><b>Evaluate</b> performance — actual results against the trend or a target.</li></ul></div>
+<p style="font-size:.9em"><b>Forecasting methods.</b> <i>Quantitative</i> methods use past numerical data (time-series methods) and assume the past pattern continues; <i>qualitative</i> methods use expert judgement when data cannot be quantified or no history exists.</p>
+</div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">MCQ. Which of these is a time series? (a) heights of 40 students of a class (b) closing prices of 30 Sensex shares today (c) production of a cement factory for each month of 2025 (d) marks of 5 students in one test.</div><div class="sol">Only (c) records one variable at successive periods of time; (a), (b), (d) are taken at one point of time (cross-sectional). <span class="ans">(c)</span></div></div>
+<div class="ex"><div class="q">MCQ. The yearly sales of 12 car makers for each year from 2016 to 2025 form: (a) a univariate time series (b) cross-sectional data (c) pooled data (d) none of these.</div><div class="sol">Many units (12 makers) <b>and</b> many years — a combination of cross-sectional and time-series data. <span class="ans">(c) pooled data</span></div></div>
+</div>
+
+<!-- ===================== 8.2 ===================== -->
+<h3 class="sh" id="8-2-components-of-a-time-series">8.2 Components of a time series</h3>
+<p>The value seen in any period is the combined effect of four kinds of movement, called the <b>components</b> of the time series.</p>
+<div class="tw"><table><tr><th style="width:17%">Component</th><th>What it is</th><th style="width:15%">Period</th><th style="width:30%">Causes / examples</th></tr>
+<tr><td><b>1. Secular trend</b> (T)</td><td>The smooth, regular, <b>long-term</b> movement of the series — the general tendency to increase, decrease or stay steady over a long period. It may be linear or non-linear.</td><td>many years</td><td>Population growth, new technology, changing tastes. Rising electricity use per household; falling death rate; declining landline connections.</td></tr>
+<tr><td><b>2. Seasonal</b> (S)</td><td>A regular pattern that <b>repeats within one year</b> — the same months or quarters are high or low every year.</td><td>less than 1 year (repeats yearly)</td><td>Climate and seasons, festivals, customs and habits. Woollens in winter, ice cream in summer, umbrellas in monsoon, gold before weddings, Diwali sales.</td></tr>
+<tr><td><b>3. Cyclical</b> (C)</td><td>An <b>oscillatory</b> (wave-like) up-and-down movement whose period is <b>more than one year</b>; one complete period is a <b>cycle</b>.</td><td>more than 1 year (often 3–10)</td><td>Business cycle: prosperity → recession → depression → recovery. Real GDP shows it.</td></tr>
+<tr><td><b>4. Irregular</b> (I)</td><td>Random, <b>unpredictable</b>, short-term and non-recurring changes that cannot be explained by the other three.</td><td>no fixed period</td><td>Floods, earthquakes, strikes, wars, a pandemic lockdown, a sudden policy change.</td></tr></table></div>
+<div class="fig"><svg width="650" height="300" viewBox="0 0 650 300" font-family="Inter,DejaVu Sans,sans-serif">
+<rect x="0.5" y="0.5" width="154" height="117" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="8" y="14" font-size="9.5" font-weight="700" fill="#2563eb">1 · Secular trend</text>
+<text x="8" y="111" font-size="7.8" fill="#334155">long-term rise or fall</text>
+<line x1="10" y1="98" x2="147" y2="98" stroke="#94a3b8"/>
+<line x1="10" y1="98" x2="10" y2="22" stroke="#94a3b8"/>
+<polyline points="12.0,81.0 15.3,80.0 18.6,78.9 22.0,77.8 25.3,76.8 28.6,75.8 31.9,74.7 35.3,73.7 38.6,72.6 41.9,71.5 45.2,70.5 48.6,69.5 51.9,68.4 55.2,67.3 58.5,66.3 61.9,65.2 65.2,64.2 68.5,63.1 71.8,62.1 75.2,61.1 78.5,60.0 81.8,58.9 85.2,57.9 88.5,56.8 91.8,55.8 95.1,54.8 98.5,53.7 101.8,52.6 105.1,51.6 108.4,50.5 111.8,49.5 115.1,48.4 118.4,47.4 121.7,46.4 125.0,45.3 128.4,44.2 131.7,43.2 135.0,42.1 138.3,41.1 141.7,40.0 145.0,39.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="165.5" y="0.5" width="154" height="117" rx="8" fill="#fff" stroke="#059669" stroke-width="1.2"/>
+<text x="173" y="14" font-size="9.5" font-weight="700" fill="#059669">2 · Seasonal</text>
+<text x="173" y="111" font-size="7.8" fill="#334155">repeats every year (&lt; 1 year)</text>
+<line x1="175" y1="98" x2="312" y2="98" stroke="#94a3b8"/>
+<line x1="175" y1="98" x2="175" y2="22" stroke="#94a3b8"/>
+<polyline points="177.0,60.0 178.1,57.8 179.2,55.6 180.3,53.4 181.4,51.2 182.5,49.1 183.7,46.9 184.8,44.7 185.9,42.5 187.0,40.3 188.1,38.1 189.2,39.4 190.3,40.8 191.4,42.1 192.5,43.4 193.6,44.7 194.7,46.0 195.8,47.3 196.9,48.6 198.1,49.9 199.2,51.2 200.3,53.9 201.4,56.5 202.5,59.1 203.6,61.8 204.7,64.4 205.8,67.0 206.9,69.6 208.0,72.2 209.1,74.9 210.2,77.5 211.4,75.7 212.5,74.0 213.6,72.2 214.7,70.5 215.8,68.8 216.9,67.0 218.0,65.2 219.1,63.5 220.2,61.7 221.3,60.0 222.4,57.8 223.6,55.6 224.7,53.4 225.8,51.3 226.9,49.1 228.0,46.9 229.1,44.7 230.2,42.5 231.3,40.3 232.4,38.1 233.5,39.4 234.6,40.8 235.7,42.1 236.8,43.4 238.0,44.7 239.1,46.0 240.2,47.3 241.3,48.6 242.4,49.9 243.5,51.2 244.6,53.9 245.7,56.5 246.8,59.1 247.9,61.8 249.0,64.4 250.2,67.0 251.3,69.6 252.4,72.2 253.5,74.9 254.6,77.5 255.7,75.8 256.8,74.0 257.9,72.3 259.0,70.5 260.1,68.8 261.2,67.0 262.3,65.2 263.4,63.5 264.6,61.7 265.7,60.0 266.8,57.8 267.9,55.6 269.0,53.4 270.1,51.3 271.2,49.1 272.3,46.9 273.4,44.7 274.5,42.5 275.6,40.3 276.8,38.1 277.9,39.4 279.0,40.8 280.1,42.1 281.2,43.4 282.3,44.7 283.4,46.0 284.5,47.3 285.6,48.6 286.7,49.9 287.8,51.2 288.9,53.9 290.1,56.5 291.2,59.1 292.3,61.8 293.4,64.4 294.5,67.0 295.6,69.6 296.7,72.3 297.8,74.9 298.9,77.5 300.0,75.7 301.1,74.0 302.2,72.2 303.4,70.5 304.5,68.8 305.6,67.0 306.7,65.3 307.8,63.5 308.9,61.7 310.0,60.0" fill="none" stroke="#059669" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="221.3" y1="22" x2="221.3" y2="98" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<line x1="265.7" y1="22" x2="265.7" y2="98" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<text x="199.2" y="26" font-size="7" text-anchor="middle" fill="#64748b">yr 1</text>
+<text x="243.5" y="26" font-size="7" text-anchor="middle" fill="#64748b">yr 2</text>
+<text x="287.8" y="26" font-size="7" text-anchor="middle" fill="#64748b">yr 3</text>
+<rect x="330.5" y="0.5" width="154" height="117" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.2"/>
+<text x="338" y="14" font-size="9.5" font-weight="700" fill="#d97706">3 · Cyclical</text>
+<text x="338" y="111" font-size="7.8" fill="#334155">boom → recession → recovery</text>
+<line x1="340" y1="98" x2="477" y2="98" stroke="#94a3b8"/>
+<line x1="340" y1="98" x2="340" y2="22" stroke="#94a3b8"/>
+<polyline points="342.0,68.4 342.8,66.8 343.7,65.1 344.5,63.5 345.3,61.9 346.2,60.4 347.0,58.9 347.8,57.4 348.6,56.1 349.5,54.8 350.3,53.6 351.1,52.4 352.0,51.4 352.8,50.5 353.6,49.7 354.5,49.0 355.3,48.4 356.1,48.0 357.0,47.7 357.8,47.5 358.6,47.4 359.5,47.5 360.3,47.7 361.1,48.0 361.9,48.4 362.8,49.0 363.6,49.7 364.4,50.5 365.3,51.4 366.1,52.4 366.9,53.6 367.8,54.8 368.6,56.1 369.4,57.4 370.3,58.9 371.1,60.4 371.9,61.9 372.8,63.5 373.6,65.1 374.4,66.8 375.2,68.4 376.1,70.0 376.9,71.7 377.7,73.3 378.6,74.9 379.4,76.4 380.2,77.9 381.1,79.4 381.9,80.7 382.7,82.0 383.6,83.2 384.4,84.4 385.2,85.4 386.1,86.3 386.9,87.1 387.7,87.8 388.6,88.4 389.4,88.8 390.2,89.1 391.0,89.3 391.9,89.4 392.7,89.3 393.5,89.1 394.4,88.8 395.2,88.4 396.0,87.8 396.9,87.1 397.7,86.3 398.5,85.4 399.4,84.4 400.2,83.2 401.0,82.0 401.9,80.7 402.7,79.4 403.5,77.9 404.3,76.4 405.2,74.9 406.0,73.3 406.8,71.7 407.7,70.0 408.5,68.4 409.3,66.8 410.2,65.1 411.0,63.5 411.8,61.9 412.7,60.4 413.5,58.9 414.3,57.4 415.1,56.1 416.0,54.8 416.8,53.6 417.6,52.4 418.5,51.4 419.3,50.5 420.1,49.7 421.0,49.0 421.8,48.4 422.6,48.0 423.5,47.7 424.3,47.5 425.1,47.4 426.0,47.5 426.8,47.7 427.6,48.0 428.4,48.4 429.3,49.0 430.1,49.7 430.9,50.5 431.8,51.4 432.6,52.4 433.4,53.6 434.3,54.8 435.1,56.1 435.9,57.4 436.8,58.9 437.6,60.4 438.4,61.9 439.3,63.5 440.1,65.1 440.9,66.8 441.8,68.4 442.6,70.0 443.4,71.7 444.2,73.3 445.1,74.9 445.9,76.4 446.7,77.9 447.6,79.4 448.4,80.7 449.2,82.0 450.1,83.2 450.9,84.4 451.7,85.4 452.6,86.3 453.4,87.1 454.2,87.8 455.1,88.4 455.9,88.8 456.7,89.1 457.5,89.3 458.4,89.4 459.2,89.3 460.0,89.1 460.9,88.8 461.7,88.4 462.5,87.8 463.4,87.1 464.2,86.3 465.0,85.4 465.9,84.4 466.7,83.2 467.5,82.0 468.4,80.7 469.2,79.4 470.0,77.9 470.8,76.4 471.7,74.9 472.5,73.3 473.3,71.7 474.2,70.0 475.0,68.4" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="358.6" y1="24" x2="425.1" y2="24" stroke="#64748b" stroke-width="1"/>
+<line x1="358.6" y1="21" x2="358.6" y2="27" stroke="#64748b"/><line x1="425.1" y1="21" x2="425.1" y2="27" stroke="#64748b"/>
+<text x="391.9" y="34" font-size="7" text-anchor="middle" fill="#64748b">one cycle (&gt; 1 yr)</text>
+<rect x="495.5" y="0.5" width="154" height="117" rx="8" fill="#fff" stroke="#e11d48" stroke-width="1.2"/>
+<text x="503" y="14" font-size="9.5" font-weight="700" fill="#e11d48">4 · Irregular</text>
+<text x="503" y="111" font-size="7.8" fill="#334155">random, unpredictable</text>
+<line x1="505" y1="98" x2="642" y2="98" stroke="#94a3b8"/>
+<line x1="505" y1="98" x2="505" y2="22" stroke="#94a3b8"/>
+<polyline points="507.0,45.0 507.7,44.7 508.3,44.4 509.0,44.1 509.7,43.8 510.3,43.5 511.0,43.2 511.7,42.9 512.3,42.6 513.0,42.3 513.6,42.0 514.3,42.5 515.0,43.0 515.6,43.5 516.3,44.0 517.0,44.5 517.6,45.0 518.3,45.5 519.0,46.0 519.6,46.5 520.3,47.0 521.0,46.4 521.6,45.8 522.3,45.2 523.0,44.6 523.6,44.0 524.3,43.4 525.0,42.8 525.6,42.2 526.3,41.6 527.0,41.0 527.6,41.7 528.3,42.4 528.9,43.1 529.6,43.8 530.3,44.5 530.9,45.2 531.6,45.9 532.3,46.6 532.9,47.3 533.6,48.0 534.3,47.5 534.9,47.0 535.6,46.5 536.3,46.0 536.9,45.5 537.6,45.0 538.3,44.5 538.9,44.0 539.6,43.5 540.2,43.0 540.9,43.3 541.6,43.6 542.2,43.9 542.9,44.2 543.6,44.5 544.2,44.8 544.9,45.1 545.6,45.4 546.2,45.7 546.9,46.0 547.6,45.6 548.2,45.2 548.9,44.8 549.6,44.4 550.2,44.0 550.9,43.6 551.6,43.2 552.2,42.8 552.9,42.4 553.5,42.0 554.2,42.7 554.9,43.4 555.5,44.1 556.2,44.8 556.9,45.5 557.5,46.2 558.2,46.9 558.9,47.6 559.5,48.3 560.2,49.0 560.9,48.5 561.5,48.0 562.2,47.5 562.9,47.0 563.5,46.5 564.2,46.0 564.9,45.5 565.5,45.0 566.2,44.5 566.9,44.0 567.5,43.9 568.2,43.8 568.8,43.7 569.5,43.6 570.2,43.5 570.8,43.4 571.5,43.3 572.2,43.2 572.8,43.1 573.5,43.0 574.2,46.7 574.8,50.4 575.5,54.1 576.2,57.8 576.8,61.5 577.5,65.2 578.2,68.9 578.8,72.6 579.5,76.3 580.1,80.0 580.8,77.3 581.5,74.6 582.1,71.9 582.8,69.2 583.5,66.5 584.1,63.8 584.8,61.1 585.5,58.4 586.1,55.7 586.8,53.0 587.5,51.9 588.1,50.8 588.8,49.7 589.5,48.6 590.1,47.5 590.8,46.4 591.5,45.3 592.1,44.2 592.8,43.1 593.5,42.0 594.1,42.5 594.8,43.0 595.4,43.5 596.1,44.0 596.8,44.5 597.4,45.0 598.1,45.5 598.8,46.0 599.4,46.5 600.1,47.0 600.8,46.4 601.4,45.8 602.1,45.2 602.8,44.6 603.4,44.0 604.1,43.4 604.8,42.8 605.4,42.2 606.1,41.6 606.8,41.0 607.4,41.5 608.1,42.0 608.7,42.5 609.4,43.0 610.1,43.5 610.7,44.0 611.4,44.5 612.1,45.0 612.7,45.5 613.4,46.0 614.1,45.7 614.7,45.4 615.4,45.1 616.1,44.8 616.7,44.5 617.4,44.2 618.1,43.9 618.7,43.6 619.4,43.3 620.0,43.0 620.7,43.5 621.4,44.0 622.0,44.5 622.7,45.0 623.4,45.5 624.0,46.0 624.7,46.5 625.4,47.0 626.0,47.5 626.7,48.0 627.4,47.6 628.0,47.2 628.7,46.8 629.4,46.4 630.0,46.0 630.7,45.6 631.4,45.2 632.0,44.8 632.7,44.4 633.4,44.0 634.0,44.1 634.7,44.2 635.3,44.3 636.0,44.4 636.7,44.5 637.3,44.6 638.0,44.7 638.7,44.8 639.3,44.9 640.0,45.0" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="584.1" y="90" font-size="7.5" fill="#e11d48">flood / strike</text>
+<rect x="0.5" y="132.5" width="649" height="167" rx="8" fill="#fff" stroke="#c026d3" stroke-width="1.2"/>
+<text x="10" y="147" font-size="9.5" font-weight="700" fill="#c026d3">What we actually observe = all four together (quarterly sales, 6 years)</text>
+<line x1="40" y1="276" x2="636" y2="276" stroke="#334155"/><line x1="40" y1="276" x2="40" y2="158" stroke="#334155"/>
+<text x="78.9" y="287" font-size="8" text-anchor="middle" fill="#334155">Year 1</text>
+<text x="182.5" y="287" font-size="8" text-anchor="middle" fill="#334155">Year 2</text>
+<line x1="130.7" y1="158" x2="130.7" y2="276" stroke="#eef2f7"/>
+<text x="286.2" y="287" font-size="8" text-anchor="middle" fill="#334155">Year 3</text>
+<line x1="234.3" y1="158" x2="234.3" y2="276" stroke="#eef2f7"/>
+<text x="389.8" y="287" font-size="8" text-anchor="middle" fill="#334155">Year 4</text>
+<line x1="338.0" y1="158" x2="338.0" y2="276" stroke="#eef2f7"/>
+<text x="493.5" y="287" font-size="8" text-anchor="middle" fill="#334155">Year 5</text>
+<line x1="441.7" y1="158" x2="441.7" y2="276" stroke="#eef2f7"/>
+<text x="597.1" y="287" font-size="8" text-anchor="middle" fill="#334155">Year 6</text>
+<line x1="545.3" y1="158" x2="545.3" y2="276" stroke="#eef2f7"/>
+<text x="14" y="217.0" font-size="8.5" text-anchor="middle" fill="#334155" transform="rotate(-90 14 217.0)">Sales</text>
+<polyline points="40.0,246.1 65.9,225.4 91.8,228.8 117.7,250.0 143.7,231.3 169.6,205.7 195.5,226.6 221.4,240.2 247.3,229.1 273.2,203.8 299.1,220.7 325.0,243.1 351.0,222.2 376.9,231.8 402.8,207.4 428.7,224.9 454.6,209.0 480.5,178.9 506.4,191.6 532.3,211.3 558.3,189.5 584.2,170.1 610.1,178.4 636.0,201.5" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="40.0" cy="246.1" r="2" fill="#2563eb"/>
+<circle cx="65.9" cy="225.4" r="2" fill="#2563eb"/>
+<circle cx="91.8" cy="228.8" r="2" fill="#2563eb"/>
+<circle cx="117.7" cy="250.0" r="2" fill="#2563eb"/>
+<circle cx="143.7" cy="231.3" r="2" fill="#2563eb"/>
+<circle cx="169.6" cy="205.7" r="2" fill="#2563eb"/>
+<circle cx="195.5" cy="226.6" r="2" fill="#2563eb"/>
+<circle cx="221.4" cy="240.2" r="2" fill="#2563eb"/>
+<circle cx="247.3" cy="229.1" r="2" fill="#2563eb"/>
+<circle cx="273.2" cy="203.8" r="2" fill="#2563eb"/>
+<circle cx="299.1" cy="220.7" r="2" fill="#2563eb"/>
+<circle cx="325.0" cy="243.1" r="2" fill="#2563eb"/>
+<circle cx="351.0" cy="222.2" r="2" fill="#2563eb"/>
+<circle cx="376.9" cy="231.8" r="2" fill="#2563eb"/>
+<circle cx="402.8" cy="207.4" r="2" fill="#2563eb"/>
+<circle cx="428.7" cy="224.9" r="2" fill="#2563eb"/>
+<circle cx="454.6" cy="209.0" r="2" fill="#2563eb"/>
+<circle cx="480.5" cy="178.9" r="2" fill="#2563eb"/>
+<circle cx="506.4" cy="191.6" r="2" fill="#2563eb"/>
+<circle cx="532.3" cy="211.3" r="2" fill="#2563eb"/>
+<circle cx="558.3" cy="189.5" r="2" fill="#2563eb"/>
+<circle cx="584.2" cy="170.1" r="2" fill="#2563eb"/>
+<circle cx="610.1" cy="178.4" r="2" fill="#2563eb"/>
+<circle cx="636.0" cy="201.5" r="2" fill="#2563eb"/>
+<line x1="40.0" y1="244.5" x2="636.0" y2="186.6" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="44.0" y="270" font-size="8.5" font-weight="700" fill="#e11d48">- - - trend (long-term direction)</text>
+<text x="376.9" y="244.8" font-size="8" fill="#e11d48" text-anchor="middle">irregular dip</text>
+<text x="65.9" y="219.4" font-size="8" fill="#059669" text-anchor="middle">Q2</text>
+<text x="169.6" y="199.7" font-size="8" fill="#059669" text-anchor="middle">Q2</text>
+<text x="273.2" y="197.8" font-size="8" fill="#059669" text-anchor="middle">Q2</text>
+<text x="480.5" y="172.9" font-size="8" fill="#059669" text-anchor="middle">Q2</text>
+<text x="584.2" y="164.1" font-size="8" fill="#059669" text-anchor="middle">Q2</text>
+<text x="77.9" y="219.4" font-size="8" fill="#059669">peak every year (seasonal)</text>
+</svg><div class="cap">The four components drawn separately (top) and an observed quarterly series that contains all of them (bottom). The dashed red line is the trend; Q2 is high every year (seasonal); a slow wave runs over several years (cyclical); one quarter drops suddenly (irregular).</div></div>
+<div class="two">
+<div class="memo"><h4>🧠 One word for each component</h4><span class="big">LONG · YEARLY · WAVE · SHOCK</span><br><b>Trend</b> = the long run; <b>Seasonal</b> = repeats every year (period &lt; 1 year); <b>Cyclical</b> = a wave longer than a year; <b>Irregular</b> = a shock nobody planned.<br>Test: <i>"Does it come back every year?"</i> Yes ⇒ seasonal. <i>"Does it come back, but after several years?"</i> ⇒ cyclical. <i>"Will it not come back?"</i> ⇒ irregular.</div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul>
+<li>Calling a <b>yearly</b> festival or monsoon effect "cyclical" — it is <b>seasonal</b> (period within a year).</li>
+<li>Calling a boom–slump cycle "seasonal" — its period is <b>more than a year</b> ⇒ cyclical.</li>
+<li>A one-time flood or strike is <b>irregular</b>, even if it causes a big fall.</li>
+<li>Seasonal variation <b>cannot</b> be seen in yearly data — it needs monthly, weekly or quarterly figures.</li></ul></div>
+</div>
+<div class="ex"><div class="q">Which component? (i) Sale of woollen clothes rises every winter. (ii) India's population over 60 years. (iii) Output falls for two weeks because of a strike. (iv) Business prosperity and depression alternate every 7–9 years. (v) Railway rush every year before Diwali. (vi) Tourist arrivals crash after an earthquake. (vii) Landline connections have fallen steadily since 2005. (viii) Real GDP growth rising and falling with the business cycle. (ix) The 2020 lockdown fall in sales. (x) Literacy rate rising over decades.</div>
+<div class="sol"><span class="ans">(i) seasonal (ii) trend (iii) irregular (iv) cyclical (v) seasonal (customs) (vi) irregular (vii) trend (downward) (viii) cyclical (ix) irregular (x) trend</span></div></div>
+<div class="two">
+<div class="ex"><div class="q">MCQ. The component of a time series attached to its long-term variation is: (a) cyclical (b) secular trend (c) irregular (d) seasonal.</div><div class="sol"><span class="ans">(b) secular trend</span></div></div>
+<div class="ex"><div class="q">MCQ. An oscillatory movement of a time series whose period is more than one year is: (a) seasonal (b) irregular (c) cyclical (d) trend.</div><div class="sol"><span class="ans">(c) cyclical</span> — one complete wave is a cycle.</div></div>
+</div>
+
+<!-- ===================== 8.3 ===================== -->
+<h3 class="sh" id="8-3-secular-trend-and-the-methods-of-measuring-i">8.3 Secular trend and the methods of measuring it</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Secular trend</div>The <b>tendency of a variable to increase, decrease or remain constant over a long period of time</b>, after the short-term ups and downs are ignored. "Secular" means long-lasting. The trend may be a straight line (linear) or a curve (non-linear); in this unit we fit a <b>straight-line</b> trend.</div>
+<div class="card"><h3>Why measure the trend?</h3><ul>
+<li>It shows the <b>long-term direction</b> of growth or decline.</li>
+<li>It is the basis of <b>forecasting</b> (planning production, budgets, staff).</li>
+<li>Removing the trend lets us study the other components.</li>
+<li>It allows <b>comparison</b> of two or more series (which grows faster?).</li></ul></div>
+</div>
+<div>
+<div class="tw"><table><tr><th>Method (book list)</th><th>Idea</th></tr>
+<tr><td>1. Graphical (free-hand)</td><td>Plot the data and draw a smooth line through them by eye. Quick but personal (two people draw different lines). <i>Named only.</i></td></tr>
+<tr><td>2. Semi-averages</td><td>Split the years into two halves, average each half and join the two points. <i>Named only.</i></td></tr>
+<tr><td><b>3. Moving averages</b></td><td>Replace each value by the average of the values around it; the ups and downs cancel. <b>Examined.</b></td></tr>
+<tr><td><b>4. Least squares</b></td><td>Fit the straight line Y<sub>t</sub> = a + bX that makes Σ(Y − Y<sub>t</sub>)<sup>2</sup> the least. <b>Examined.</b></td></tr></table></div>
+<div class="tip"><h4>💡 Exam tip</h4>The syllabus asks for <b>moving averages</b> and the <b>method of least squares</b>. If a question says "find the trend" without naming the method, use least squares when an estimate for a future year is wanted, and moving averages when the data show a regular cycle.</div>
+</div>
+</div>
+
+<!-- ===================== 8.4 ===================== -->
+<h3 class="sh" id="8-4-trend-by-the-method-of-moving-averages">8.4 Trend by the method of moving averages</h3>
+<p>A <b>moving average</b> of period k is a series of averages of k consecutive values: the first k values, then drop the first and take in the next, and so on. Each average is placed against the <b>middle</b> of its k periods. The result is a <b>smooth curve</b> (the trend values): short-term seasonal, cyclical and random ups and downs cancel out. The period should equal the length of the cycle in the data (a 4-year cycle ⇒ 4-year moving average); a longer period gives a smoother curve.</p>
+
+<h4 class="ssh" id="a-odd-period-3-5-7-years">A. Odd period (3, 5, 7 … years)</h4>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Method (3-year moving average)</div>
+1. Add the values of the first 3 years; write this <b>3-year moving total</b> against the middle (2nd) year.<br>
+2. Leave out the first year, add the next 3 values (years 2–4) and write the total against year 3.<br>
+3. Continue until the last value has been used.<br>
+4. Divide each moving total by 3 ⇒ <b>3-year moving averages</b> = the trend values.<br>
+5. The first and the last year get <b>no</b> trend value.
+<div class="fbig">MA for year t = <span class="fr"><span>y<sub>t − 1</sub> + y<sub>t</sub> + y<sub>t + 1</sub></span><span>3</span></span></div>
+Shortcut: next total = previous total − value dropped + value added.</div>
+<div class="memo"><h4>🧠 How many trend values?</h4>Period k (odd) loses <span class="f">(k − 1)/2</span> years at <b>each</b> end:<br>n values ⇒ <b>n − (k − 1)</b> moving averages.<br>9 years, 3-year MA ⇒ 7 values; 11 years, 5-year MA ⇒ 7 values.<br><span class="big">TOTAL → MIDDLE → DIVIDE BY k</span></div>
+</div>
+<div class="ex"><div class="q">(Book Ex 9) Loans by co-operative banks (₹ lakh), 2006–2014: 41.85, 40.2, 38.12, 26.5, 55.5, 23.6, 28.36, 33.31, 41.1. Find the 3-year moving averages.</div>
+<div class="sol"><div class="tw"><table class="c"><tr><th>Year</th><th>Loan</th><th>3-yr total</th><th>3-yr MA</th></tr>
+<tr><td>2006</td><td>41.85</td><td>–</td><td>–</td></tr>
+<tr><td>2007</td><td>40.2</td><td>120.17</td><td><b>40.06</b></td></tr>
+<tr><td>2008</td><td>38.12</td><td>104.82</td><td><b>34.94</b></td></tr>
+<tr><td>2009</td><td>26.5</td><td>120.12</td><td><b>40.04</b></td></tr>
+<tr><td>2010</td><td>55.5</td><td>105.6</td><td><b>35.20</b></td></tr>
+<tr><td>2011</td><td>23.6</td><td>107.46</td><td><b>35.82</b></td></tr>
+<tr><td>2012</td><td>28.36</td><td>85.27</td><td><b>28.42</b></td></tr>
+<tr><td>2013</td><td>33.31</td><td>102.77</td><td><b>34.26</b></td></tr>
+<tr><td>2014</td><td>41.1</td><td>–</td><td>–</td></tr></table></div>
+120.17 = 41.85 + 40.2 + 38.12; 104.82 = 120.17 − 41.85 + 26.5; … <span class="ans">Trend 2007–2013: 40.06, 34.94, 40.04, 35.20, 35.82, 28.42, 34.26</span><br><i>Book slip: it prints 40.6 for 2007 and 40.4 for 2009; 120.17 ÷ 3 = 40.06 and 120.12 ÷ 3 = 40.04.</i></div></div>
+</div>
+<div class="two" style="align-items:center">
+<div class="fig"><svg width="330" height="205" viewBox="0 0 330 205" font-family="Inter,DejaVu Sans,sans-serif">
+<rect x="0.5" y="0.5" width="329" height="204" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<line x1="51.7" y1="14" x2="51.7" y2="171" stroke="#eef2f7"/>
+<text x="51.7" y="182" font-size="8" text-anchor="middle" fill="#334155">'06</text>
+<line x1="83.0" y1="14" x2="83.0" y2="171" stroke="#eef2f7"/>
+<text x="83.0" y="182" font-size="8" text-anchor="middle" fill="#334155">'07</text>
+<line x1="114.3" y1="14" x2="114.3" y2="171" stroke="#eef2f7"/>
+<text x="114.3" y="182" font-size="8" text-anchor="middle" fill="#334155">'08</text>
+<line x1="145.7" y1="14" x2="145.7" y2="171" stroke="#eef2f7"/>
+<text x="145.7" y="182" font-size="8" text-anchor="middle" fill="#334155">'09</text>
+<line x1="177.0" y1="14" x2="177.0" y2="171" stroke="#eef2f7"/>
+<text x="177.0" y="182" font-size="8" text-anchor="middle" fill="#334155">'10</text>
+<line x1="208.3" y1="14" x2="208.3" y2="171" stroke="#eef2f7"/>
+<text x="208.3" y="182" font-size="8" text-anchor="middle" fill="#334155">'11</text>
+<line x1="239.7" y1="14" x2="239.7" y2="171" stroke="#eef2f7"/>
+<text x="239.7" y="182" font-size="8" text-anchor="middle" fill="#334155">'12</text>
+<line x1="271.0" y1="14" x2="271.0" y2="171" stroke="#eef2f7"/>
+<text x="271.0" y="182" font-size="8" text-anchor="middle" fill="#334155">'13</text>
+<line x1="302.3" y1="14" x2="302.3" y2="171" stroke="#eef2f7"/>
+<text x="302.3" y="182" font-size="8" text-anchor="middle" fill="#334155">'14</text>
+<line x1="36" y1="171.0" x2="318" y2="171.0" stroke="#eef2f7"/>
+<text x="32" y="174.0" font-size="8" text-anchor="end" fill="#334155">20</text>
+<line x1="36" y1="131.8" x2="318" y2="131.8" stroke="#eef2f7"/>
+<text x="32" y="134.8" font-size="8" text-anchor="end" fill="#334155">30</text>
+<line x1="36" y1="92.5" x2="318" y2="92.5" stroke="#eef2f7"/>
+<text x="32" y="95.5" font-size="8" text-anchor="end" fill="#334155">40</text>
+<line x1="36" y1="53.2" x2="318" y2="53.2" stroke="#eef2f7"/>
+<text x="32" y="56.2" font-size="8" text-anchor="end" fill="#334155">50</text>
+<line x1="36" y1="14.0" x2="318" y2="14.0" stroke="#eef2f7"/>
+<text x="32" y="17.0" font-size="8" text-anchor="end" fill="#334155">60</text>
+<line x1="36" y1="171" x2="318" y2="171" stroke="#334155" stroke-width="1.2"/>
+<line x1="36" y1="171" x2="36" y2="14" stroke="#334155" stroke-width="1.2"/>
+<text x="177.0" y="199" font-size="9" text-anchor="middle" fill="#334155">Year (2006–2014)</text>
+<text x="11" y="92.5" font-size="9" text-anchor="middle" fill="#334155" transform="rotate(-90 11 92.5)">Loans (₹ lakh)</text>
+<polyline points="51.7,85.2 83.0,91.7 114.3,99.9 145.7,145.5 177.0,31.7 208.3,156.9 239.7,138.2 271.0,118.8 302.3,88.2" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="51.7" cy="85.2" r="2.6" fill="#2563eb"/>
+<circle cx="83.0" cy="91.7" r="2.6" fill="#2563eb"/>
+<circle cx="114.3" cy="99.9" r="2.6" fill="#2563eb"/>
+<circle cx="145.7" cy="145.5" r="2.6" fill="#2563eb"/>
+<circle cx="177.0" cy="31.7" r="2.6" fill="#2563eb"/>
+<circle cx="208.3" cy="156.9" r="2.6" fill="#2563eb"/>
+<circle cx="239.7" cy="138.2" r="2.6" fill="#2563eb"/>
+<circle cx="271.0" cy="118.8" r="2.6" fill="#2563eb"/>
+<circle cx="302.3" cy="88.2" r="2.6" fill="#2563eb"/>
+<polyline points="83.0,92.3 114.3,112.4 145.7,92.3 177.0,111.3 208.3,108.9 239.7,137.9 271.0,115.0" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="83.0" cy="92.3" r="2.2" fill="#e11d48"/>
+<circle cx="114.3" cy="112.4" r="2.2" fill="#e11d48"/>
+<circle cx="145.7" cy="92.3" r="2.2" fill="#e11d48"/>
+<circle cx="177.0" cy="111.3" r="2.2" fill="#e11d48"/>
+<circle cx="208.3" cy="108.9" r="2.2" fill="#e11d48"/>
+<circle cx="239.7" cy="137.9" r="2.2" fill="#e11d48"/>
+<circle cx="271.0" cy="115.0" r="2.2" fill="#e11d48"/>
+<line x1="46" y1="138.5625" x2="64" y2="138.5625" stroke="#2563eb" stroke-width="2"/>
+<text x="68" y="141.5625" font-size="8.5" fill="#334155">actual loans</text>
+<line x1="46" y1="150.5625" x2="64" y2="150.5625" stroke="#e11d48" stroke-width="2"/>
+<text x="68" y="153.5625" font-size="8.5" fill="#334155">3-year moving avg</text>
+<text x="182.0" y="34.7" font-size="8" fill="#2563eb" text-anchor="start" font-weight="700">55.5 (a spike)</text>
+</svg><div class="cap">Book Ex 9: the moving average (red) is much smoother than the data (blue). The 2010 spike of 55.5 is spread over 2009–2011.</div></div>
+<div class="ex"><div class="q">(Practice Q10) Rainfall at Cherrapunji, 2001–2009: 1.2, 1.9, 2, 1.4, 2.1, 1.3, 1.8, 1.1, 1.3. Find the trend values by 3-year moving averages.</div>
+<div class="sol">Totals (2002–2008): 5.1, 5.3, 5.5, 4.8, 5.2, 4.2, 4.2. Divide by <b>3</b>:<br><span class="ans">1.70, 1.77, 1.83, 1.60, 1.73, 1.40, 1.40</span> — a slightly falling trend.<br><i>Book slip: the key prints 2.55, 2.65, 2.75, 2.4, 2.6, 2.1, 2.25 — totals divided by 2. An average can never exceed the largest value averaged (2.1).</i></div></div>
+</div>
+<div class="ex"><div class="q">5-year moving average. Sales (₹ lakh) of a firm, 2011–2021: 52, 58, 61, 57, 63, 70, 66, 72, 79, 75, 82. Find the trend by 5-year moving averages.</div>
+<div class="sol"><div class="tw"><table class="c"><tr><th>Year</th><th>2011</th><th>2012</th><th>2013</th><th>2014</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th></tr>
+<tr><td>Sales</td><td>52</td><td>58</td><td>61</td><td>57</td><td>63</td><td>70</td><td>66</td><td>72</td><td>79</td><td>75</td><td>82</td></tr>
+<tr><td>5-yr total</td><td>–</td><td>–</td><td>291</td><td>309</td><td>317</td><td>328</td><td>350</td><td>362</td><td>374</td><td>–</td><td>–</td></tr>
+<tr><td>5-yr MA</td><td>–</td><td>–</td><td><b>58.2</b></td><td><b>61.8</b></td><td><b>63.4</b></td><td><b>65.6</b></td><td><b>70.0</b></td><td><b>72.4</b></td><td><b>74.8</b></td><td>–</td><td>–</td></tr></table></div>
+291 = 52 + 58 + 61 + 57 + 63 (placed against the middle year 2013); 309 = 291 − 52 + 70; 317 = 309 − 58 + 66 … Two years are lost at each end. <span class="ans">Trend 2013–2019: 58.2, 61.8, 63.4, 65.6, 70.0, 72.4, 74.8 — rising steadily</span></div></div>
+
+<h4 class="ssh" id="b-even-period-4-years-the-centred-moving-average">B. Even period (4 years) — the centred moving average</h4>
+<p>With an even period the middle of 4 years falls <b>between</b> two years (between the 2nd and 3rd). So the 4-year averages are <b>centred</b>: average each neighbouring pair of them, which brings the value back against a year.</p>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Method (4-year centred moving average)</div>
+1. Add the first 4 values; write this <b>4-year moving total</b> between the 2nd and 3rd years.<br>
+2. Drop the first year, add years 2–5; write the total between the 3rd and 4th years. Continue to the last value.<br>
+3. Divide each total by 4 ⇒ 4-year moving averages (still between years).<br>
+4. Add the first two 4-year averages = <b>centred total</b>; write it against the <b>3rd</b> year. Then the 2nd and 3rd averages against the 4th year, and so on.<br>
+5. Divide each centred total by 2 ⇒ <b>centred moving averages</b> = trend values.<br>
+6. <b>Two</b> years at each end get no trend value.
+<div class="fbig">Centred MA = <span class="fr"><span>A<sub>1</sub> + A<sub>2</sub></span><span>2</span></span> = <span class="fr"><span>T<sub>1</sub> + T<sub>2</sub></span><span>8</span></span></div>
+(A = 4-year averages, T = 4-year totals.)</div>
+<div class="ex"><div class="q">(Practice Q11) Production of paper (thousand tons), 1980–1989: 2450, 1470, 2150, 1800, 1210, 1950, 2300, 2500, 2480, 2680. Find the trend values by 4-year (centred) moving averages.</div>
+<div class="sol">4-yr totals: 7870, 6630, 7110, 7260, 7960, 9230, 9960 ⇒ averages 1967.5, 1657.5, 1777.5, 1815, 1990, 2307.5, 2490.<br>Centred totals: 3625, 3435, 3592.5, 3805, 4297.5, 4797.5 ⇒ ÷ 2:<br><span class="ans">1982–1987: 1812.5, 1717.5, 1796.25, 1902.5, 2148.75, 2398.75</span><br><i>Book slip: after 1812.5 the key's values (1712.5, 1791.25, 1897.5, 2138.75, 2393.75) are 5–10 too low. The book also calls these yearly figures "seasonal indices"; with yearly data they are trend values.</i></div></div>
+</div>
+<div class="ex"><div class="q">(Book Ex 10) Index numbers 1980–1989: 400, 470, 450, 410, 432, 475, 461, 500, 480, 430. Find the trend by 4-year moving averages (a 4-year cycle is present).</div>
+<div class="sol"><div class="tw"><table class="c" style="font-size:.95em"><tr><th>Year</th><th>Index</th><th>4-yr total</th><th>4-yr avg</th><th>Centred total</th><th>Trend</th></tr>
+<tr><td>1980</td><td>400</td><td></td><td></td><td>–</td><td>–</td></tr>
+<tr><td>1981</td><td>470</td><td></td><td></td><td>–</td><td>–</td></tr>
+<tr><td></td><td></td><td>1730</td><td>432.5</td><td></td><td></td></tr>
+<tr><td>1982</td><td>450</td><td></td><td></td><td>873</td><td><b>436.5</b></td></tr>
+<tr><td></td><td></td><td>1762</td><td>440.5</td><td></td><td></td></tr>
+<tr><td>1983</td><td>410</td><td></td><td></td><td>882.25</td><td><b>441.13</b></td></tr>
+<tr><td></td><td></td><td>1767</td><td>441.75</td><td></td><td></td></tr>
+<tr><td>1984</td><td>432</td><td></td><td></td><td>886.25</td><td><b>443.13</b></td></tr>
+<tr><td></td><td></td><td>1778</td><td>444.5</td><td></td><td></td></tr>
+<tr><td>1985</td><td>475</td><td></td><td></td><td>911.5</td><td><b>455.75</b></td></tr>
+<tr><td></td><td></td><td>1868</td><td>467</td><td></td><td></td></tr>
+<tr><td>1986</td><td>461</td><td></td><td></td><td>946</td><td><b>473</b></td></tr>
+<tr><td></td><td></td><td>1916</td><td>479</td><td></td><td></td></tr>
+<tr><td>1987</td><td>500</td><td></td><td></td><td>946.75</td><td><b>473.38</b></td></tr>
+<tr><td></td><td></td><td>1871</td><td>467.75</td><td></td><td></td></tr>
+<tr><td>1988</td><td>480</td><td></td><td></td><td>–</td><td>–</td></tr>
+<tr><td>1989</td><td>430</td><td></td><td></td><td>–</td><td>–</td></tr></table></div>
+1730 = 400 + 470 + 450 + 410 (1980–83) sits between 1981 and 1982; 432.5 + 440.5 = 873 against 1982; 873 ÷ 2 = 436.5. Check: (1730 + 1762) ÷ 8 = 436.5 ✓.<br><span class="ans">Trend 1982–1987: 436.5, 441.13, 443.13, 455.75, 473, 473.38</span><br><i>Book slip: the second total is 1762 but the book divides "1772/4 = 443"; so its centred values for 1982 and 1983 (437.75, 442.38) should be 436.5 and 441.13.</i></div></div>
+</div>
+<div class="two">
+<div class="trap"><h4>🪤 Common mistakes — moving averages</h4><ul>
+<li>Dividing the 3-year total by 2 (or any number other than the period) — the book's own key does this in Q10.</li>
+<li>Writing a 4-year average against a year without <b>centring</b> it.</li>
+<li>Placing the first 4-year total between the 1st and 2nd year — it goes between the <b>2nd and 3rd</b>.</li>
+<li>Giving trend values for the end years; using a moving average to forecast the next year (it has no equation).</li></ul></div>
+<div class="tip"><h4>💡 Presentation</h4>Draw the table with columns Year · Value · Moving total · Moving average (· Centred total · Centred MA). Write "–" in the empty end rows, show one total in full as a sample, bold the trend values and end with one line describing the trend (rising, falling, steady).</div>
+</div>
+
+<!-- ===================== 8.5 ===================== -->
+<h3 class="sh" id="8-5-straight-line-trend-by-the-method-of-least-s">8.5 Straight-line trend by the method of least squares</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Principle of least squares</div>Fit the line <span class="f">Y<sub>t</sub> = a + bX</span> (X = time, Y<sub>t</sub> = trend value) so that<br>
+1. the sum of deviations of actual from trend values is <b>zero</b>: <span class="f">Σ(Y − Y<sub>t</sub>) = 0</span>;<br>
+2. the sum of <b>squares</b> of these deviations is the <b>least</b>: <span class="f">Σ(Y − Y<sub>t</sub>)<sup>2</sup></span> is minimum.<br>
+This gives the two <b>normal equations</b>:
+<div class="fbig">ΣY = na + bΣX<br>ΣXY = aΣX + bΣX<sup>2</sup></div>
+n = number of years. The line is the <b>line of best fit</b>: it is fixed by the data alone (no personal bias).</div>
+<div class="def"><div class="dt">Shortcut: take the middle of the period as origin</div>If time is measured from the <b>middle</b>, the X values are symmetric, so <span class="f">ΣX = 0</span> and the normal equations give at once
+<div class="fbig">a = <span class="fr"><span>ΣY</span><span>n</span></span> &nbsp;&nbsp;&nbsp; b = <span class="fr"><span>ΣXY</span><span>ΣX<sup>2</sup></span></span></div>
+<b>a</b> = mean of Y = the trend value at the origin; <b>b</b> = change in the trend per unit of X (slope).</div>
+</div>
+<div>
+<div class="tw"><table><tr><th></th><th>n odd (5, 7, 9 …)</th><th>n even (4, 6, 8 …)</th></tr>
+<tr><td>Origin A</td><td>the middle year</td><td>mean of the two middle years (e.g. 1998.5)</td></tr>
+<tr><td>X</td><td><span class="f">X = x<sub>i</sub> − A</span></td><td><span class="f">X = <span class="fr"><span>x<sub>i</sub> − A</span><span>0.5</span></span> = 2(x<sub>i</sub> − A)</span></td></tr>
+<tr><td>X values</td><td>…, −2, −1, 0, 1, 2, …</td><td>…, −5, −3, −1, 1, 3, 5, …</td></tr>
+<tr><td>Unit of X</td><td>1 year</td><td><b>half a year</b></td></tr>
+<tr><td>Yearly change</td><td>b</td><td><b>2b</b></td></tr>
+<tr><td>Future year</td><td>X = year − A</td><td>X = 2(year − A)</td></tr></table></div>
+<div class="def"><div class="dt">Method (steps)</div>
+1. Write n; choose the origin A (odd/even rule) and find X for each year; check ΣX = 0.<br>
+2. Make columns X<sup>2</sup> and XY; total ΣY, ΣX<sup>2</sup>, ΣXY.<br>
+3. a = ΣY/n, b = ΣXY/ΣX<sup>2</sup> (keep 2–3 decimals).<br>
+4. Write the trend line with its origin and unit: "Y<sub>t</sub> = a + bX, origin …, X unit …".<br>
+5. Trend values: put each X into the line. Check: <b>ΣY<sub>t</sub> = ΣY</b>.<br>
+6. Estimate: find X for the required year and substitute.</div>
+</div>
+</div>
+
+<h4 class="ssh" id="a-odd-number-of-years">A. Odd number of years</h4>
+<div class="ex"><div class="q">(Book Ex 11) CPI of industrial workers, 2014–2020: 145, 140, 150, 190, 200, 220, 230. Fit the straight-line trend by least squares and tabulate the trend values.</div>
+<div class="sol">n = 7 (odd) ⇒ origin A = 2017 (the middle year), X = x<sub>i</sub> − 2017, so ΣX = 0.
+<div class="tw"><table class="c"><tr><th>Year</th><th>2014</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th><b>Σ</b></th></tr><tr><th>Y</th><td>145</td><td>140</td><td>150</td><td>190</td><td>200</td><td>220</td><td>230</td><td><b>1275</b></td></tr><tr><th>X = year − 2017</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td><td><b>0</b></td></tr><tr><th>X<sup>2</sup></th><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td><td>9</td><td><b>28</b></td></tr><tr><th>XY</th><td>−435</td><td>−280</td><td>−150</td><td>0</td><td>200</td><td>440</td><td>690</td><td><b>465</b></td></tr><tr><th>Trend Y<sub>t</sub></th><td>132.32</td><td>148.93</td><td>165.54</td><td>182.14</td><td>198.75</td><td>215.36</td><td>231.96</td><td><b>1275</b></td></tr></table></div>
+a = 1275/7 = 182.143; b = 465/28 = 16.607.<br><span class="ans">Y<sub>t</sub> = 182.14 + 16.61X</span> (origin 2017, X in years): the CPI rises by about 16.6 points a year. Estimate for 2021 (X = 4): 182.143 + 66.428 = <b>248.57</b>.<br><i>Book slip: the book adds the Y column to 1065 instead of 1275, so it gets a = 152.14, the line y = 152.1 + 16.6x and trend values 102.3 … 201.9 — each about 30 too low (their sum 1064.7 ≠ ΣY).</i></div></div>
+<div class="two">
+<div class="ex"><div class="q">(Practice Q12) Workers' welfare expenses (₹ lakh), 2001–2005: 160, 185, 220, 300, 510. (i) Tabulate the trend values (ii) find the straight-line trend (iii) estimate for 2006.</div>
+<div class="sol">A = 2003; X = −2, −1, 0, 1, 2. ΣY = 1375, ΣX<sup>2</sup> = 10, ΣXY = −320 − 185 + 0 + 300 + 1020 = 815.<br>a = 1375/5 = 275; b = 815/10 = 81.5 ⇒ <span class="ans">Y<sub>t</sub> = 275 + 81.5X</span> (origin 2003, X in years).<br>(i) Trend: <span class="ans">112, 193.5, 275, 356.5, 438</span> (sum 1375 ✓).<br>(iii) 2006: X = 3 ⇒ 275 + 244.5 = <span class="ans">₹519.5 lakh</span>.<br><i>Book slip: the key prints 381.5 for 2004; 275 + 81.5 = 356.5.</i></div></div>
+<div class="ex"><div class="q">Long answer: normal equations without shifting the origin. Fit Y = a + bX to the Q12 data taking X = 1, 2, 3, 4, 5 for 2001–2005, and show it gives the same trend.</div>
+<div class="sol">ΣX = 15, ΣY = 1375, ΣX<sup>2</sup> = 55, ΣXY = 160 + 370 + 660 + 1200 + 2550 = 4940.<br>Normal equations: 1375 = 5a + 15b … (1); 4940 = 15a + 55b … (2). (1) × 3: 4125 = 15a + 45b; subtract from (2): 815 = 10b ⇒ b = 81.5; then 5a = 1375 − 1222.5 ⇒ a = 30.5.<br><span class="ans">Y = 30.5 + 81.5X (X = 1 for 2001)</span>. For 2003 (X = 3): 30.5 + 244.5 = 275 — the same trend value; for 2006 (X = 6): 519.5 ✓. Only the origin differs; the line is the same. The middle-origin method avoids solving two equations.</div></div>
+</div>
+<div class="two" style="align-items:center">
+<div class="fig"><svg width="330" height="215" viewBox="0 0 330 215" font-family="Inter,DejaVu Sans,sans-serif">
+<rect x="0.5" y="0.5" width="329" height="214" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<line x1="63.2" y1="14" x2="63.2" y2="181" stroke="#eef2f7"/>
+<text x="63.2" y="192" font-size="8" text-anchor="middle" fill="#334155">2001</text>
+<line x1="109.5" y1="14" x2="109.5" y2="181" stroke="#eef2f7"/>
+<text x="109.5" y="192" font-size="8" text-anchor="middle" fill="#334155">2002</text>
+<line x1="155.8" y1="14" x2="155.8" y2="181" stroke="#eef2f7"/>
+<text x="155.8" y="192" font-size="8" text-anchor="middle" fill="#334155">2003</text>
+<line x1="202.2" y1="14" x2="202.2" y2="181" stroke="#eef2f7"/>
+<text x="202.2" y="192" font-size="8" text-anchor="middle" fill="#334155">2004</text>
+<line x1="248.5" y1="14" x2="248.5" y2="181" stroke="#eef2f7"/>
+<text x="248.5" y="192" font-size="8" text-anchor="middle" fill="#334155">2005</text>
+<line x1="294.8" y1="14" x2="294.8" y2="181" stroke="#eef2f7"/>
+<text x="294.8" y="192" font-size="8" text-anchor="middle" fill="#334155">2006</text>
+<line x1="40" y1="181.0" x2="318" y2="181.0" stroke="#eef2f7"/>
+<text x="36" y="184.0" font-size="8" text-anchor="end" fill="#334155">0</text>
+<line x1="40" y1="151.2" x2="318" y2="151.2" stroke="#eef2f7"/>
+<text x="36" y="154.2" font-size="8" text-anchor="end" fill="#334155">100</text>
+<line x1="40" y1="121.4" x2="318" y2="121.4" stroke="#eef2f7"/>
+<text x="36" y="124.4" font-size="8" text-anchor="end" fill="#334155">200</text>
+<line x1="40" y1="91.5" x2="318" y2="91.5" stroke="#eef2f7"/>
+<text x="36" y="94.5" font-size="8" text-anchor="end" fill="#334155">300</text>
+<line x1="40" y1="61.7" x2="318" y2="61.7" stroke="#eef2f7"/>
+<text x="36" y="64.7" font-size="8" text-anchor="end" fill="#334155">400</text>
+<line x1="40" y1="31.9" x2="318" y2="31.9" stroke="#eef2f7"/>
+<text x="36" y="34.9" font-size="8" text-anchor="end" fill="#334155">500</text>
+<line x1="40" y1="181" x2="318" y2="181" stroke="#334155" stroke-width="1.2"/>
+<line x1="40" y1="181" x2="40" y2="14" stroke="#334155" stroke-width="1.2"/>
+<text x="179.0" y="209" font-size="9" text-anchor="middle" fill="#334155">Year</text>
+<text x="11" y="97.5" font-size="9" text-anchor="middle" fill="#334155" transform="rotate(-90 11 97.5)">Welfare expenses (₹ lakh)</text>
+<polyline points="49.3,154.9 248.5,50.4" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="248.5,50.4 304.1,21.2" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>
+<line x1="63.2" y1="133.3" x2="63.2" y2="147.6" stroke="#059669" stroke-width="1.3" stroke-dasharray="2 2"/>
+<line x1="109.5" y1="125.8" x2="109.5" y2="123.3" stroke="#059669" stroke-width="1.3" stroke-dasharray="2 2"/>
+<line x1="155.8" y1="115.4" x2="155.8" y2="99.0" stroke="#059669" stroke-width="1.3" stroke-dasharray="2 2"/>
+<line x1="202.2" y1="91.5" x2="202.2" y2="74.7" stroke="#059669" stroke-width="1.3" stroke-dasharray="2 2"/>
+<line x1="248.5" y1="28.9" x2="248.5" y2="50.4" stroke="#059669" stroke-width="1.3" stroke-dasharray="2 2"/>
+<polyline points="63.2,133.3 109.5,125.8 155.8,115.4 202.2,91.5 248.5,28.9" fill="none" stroke="#2563eb" stroke-width="0.01" stroke-linejoin="round"/>
+<circle cx="63.2" cy="133.3" r="3" fill="#2563eb"/>
+<circle cx="109.5" cy="125.8" r="3" fill="#2563eb"/>
+<circle cx="155.8" cy="115.4" r="3" fill="#2563eb"/>
+<circle cx="202.2" cy="91.5" r="3" fill="#2563eb"/>
+<circle cx="248.5" cy="28.9" r="3" fill="#2563eb"/>
+<circle cx="63.2" cy="147.6" r="2.3" fill="#fff" stroke="#e11d48" stroke-width="1.4"/>
+<circle cx="109.5" cy="123.3" r="2.3" fill="#fff" stroke="#e11d48" stroke-width="1.4"/>
+<circle cx="155.8" cy="99.0" r="2.3" fill="#fff" stroke="#e11d48" stroke-width="1.4"/>
+<circle cx="202.2" cy="74.7" r="2.3" fill="#fff" stroke="#e11d48" stroke-width="1.4"/>
+<circle cx="248.5" cy="50.4" r="2.3" fill="#fff" stroke="#e11d48" stroke-width="1.4"/>
+<circle cx="294.8" cy="26.1" r="2.3" fill="#fff" stroke="#e11d48" stroke-width="1.4"/>
+<circle cx="294.8" cy="26.1" r="3.4" fill="#c026d3"/>
+<text x="290.8" y="19.1" font-size="8.5" fill="#c026d3" text-anchor="end" font-weight="700">2006: 519.5</text>
+<text x="65.2" y="31.9" font-size="9" fill="#e11d48" text-anchor="start" font-weight="700">Y<tspan font-size="75%" baseline-shift="sub">t</tspan> = 275 + 81.5X</text>
+<text x="65.2" y="43.9" font-size="8" fill="#e11d48" text-anchor="start">origin 2003, X in years</text>
+<text x="242.5" y="31.9" font-size="8" fill="#2563eb" text-anchor="end" font-weight="700">510</text>
+</svg><div class="cap">Practice Q12: data (blue), trend line and trend values (red rings), deviations Y − Y<sub>t</sub> (green; they add to 0) and the 2006 estimate on the extended line.</div></div>
+<div>
+<div class="ex"><div class="q">MCQ. The trend line is Y<sub>t</sub> = 120 + 8X, origin 2020, X unit 1 year. The trend value for 2026 is: (a) 128 (b) 160 (c) 168 (d) 176.</div><div class="sol">X = 2026 − 2020 = 6 ⇒ 120 + 48 = <span class="ans">(c) 168</span></div></div>
+<div class="ex"><div class="q">Shifting the origin. Practice Q12's line is Y<sub>t</sub> = 275 + 81.5X with origin 2003. Write it with origin 2001.</div><div class="sol">Year 2003 is 2 years after 2001: X = X′ − 2 ⇒ Y<sub>t</sub> = 275 + 81.5(X′ − 2) = <span class="ans">112 + 81.5X′ (origin 2001)</span>. The slope never changes; the new a is the old trend value at the new origin (112).</div></div>
+</div>
+</div>
+
+<h4 class="ssh" id="b-even-number-of-years">B. Even number of years</h4>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 12) Sales (₹ lakh), 1996–2001: 6.5, 5.3, 4.3, 6.1, 5.6, 7.8. Fit a straight-line trend by least squares: (i) tabulate the trend values (ii) write the trend equation (iii) estimate the sales for 2002.</div>
+<div class="sol">n = 6 (even) ⇒ A = (1998 + 1999)/2 = 1998.5; X = (x<sub>i</sub> − 1998.5)/0.5 = −5, −3, −1, 1, 3, 5.<br>ΣY = 35.6, ΣX<sup>2</sup> = 70, ΣXY = −32.5 − 15.9 − 4.3 + 6.1 + 16.8 + 39 = 9.2.<br>a = 35.6/6 = 5.933; b = 9.2/70 = 0.1314 ⇒ <span class="ans">Y<sub>t</sub> = 5.933 + 0.1314X</span> (origin 1998.5, X unit = half a year).<br>(i) Trend: <span class="ans">5.28, 5.54, 5.80, 6.06, 6.33, 6.59</span> (sum 35.6 ✓).<br>(iii) 2002: X = (2002 − 1998.5)/0.5 = 7 ⇒ 5.933 + 0.920 = <span class="ans">₹6.85 lakh</span>.<br><i>Book note: the book rounds a and b to 5.9 and 0.13 before using them, so its trend values (5.25 … 6.55) add to 35.4, not 35.6, and its 2002 estimate is 6.81. Keep 3–4 decimals in a and b.</i></div></div>
+<div class="ex"><div class="q">(Practice Q13) Production (tons), 1992–1997: 210, 225, 275, 220, 240, 235. Fit the straight-line trend by least squares; find the trend value for 1998.</div>
+<div class="sol">A = 1994.5; X = −5, −3, −1, 1, 3, 5. ΣY = 1405, ΣX<sup>2</sup> = 70, ΣXY = −1050 − 675 − 275 + 220 + 720 + 1175 = 115.<br>a = 1405/6 = 234.167; b = 115/70 = 1.643 ⇒ <span class="ans">Y<sub>t</sub> = 234.17 + 1.643X</span> (origin 1994.5, X in half-years).<br>Trend 1992–1997: 225.95, 229.24, 232.52, 235.81, 239.10, 242.38.<br>1998: X = 7 ⇒ 234.167 + 11.500 = <span class="ans">245.67 tons</span>.<br><i>Book slip: the key rounds to a = 234, b = 1.6 and gets 245.2 tons.</i></div></div>
+</div>
+<div class="two" style="align-items:start">
+<div class="memo"><h4>🧠 Least squares in one breath</h4><span class="big">MIDDLE = 0 · a = AVERAGE · b = ΣXY ÷ ΣX<sup>2</sup></span><br>Odd n: X = −2, −1, 0, 1, 2 (years). Even n: X = −5, −3, −1, 1, 3, 5 (half-years) — so for a future year X jumps by <b>2</b> per year and the yearly change is <b>2b</b>.<br>Check line: <b>ΣY<sub>t</sub> = ΣY</b>.<br>Q13: 1998 is 3.5 years after 1994.5 ⇒ X = 7 (not 3.5).</div>
+<div class="trap"><h4>🪤 Common mistakes — least squares</h4><ul>
+<li>For even n using X = year − A (±0.5, ±1.5 …) but then forgetting that X for 2002 is <b>7</b>, not 3.5 (or mixing both).</li>
+<li>Not writing the <b>origin and unit</b> with the equation — the line means nothing without them.</li>
+<li>Rounding a and b to one decimal before tabulating (book Ex 12, Q13).</li>
+<li>Arithmetic slip in ΣY — always check ΣY<sub>t</sub> = ΣY (book Ex 11).</li>
+<li>Reading b as the yearly change when X is in half-years.</li></ul></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Short (4 years). Profits (₹ crore), 2022–2025: 30, 34, 37, 43. Fit the trend line and estimate for 2026. How much does the trend rise each year?</div>
+<div class="sol">A = 2023.5; X = −3, −1, 1, 3; ΣY = 144, ΣX<sup>2</sup> = 20, ΣXY = −90 − 34 + 37 + 129 = 42.<br>a = 36, b = 2.1 ⇒ <span class="ans">Y<sub>t</sub> = 36 + 2.1X</span>; trend 29.7, 33.9, 38.1, 42.3.<br>2026: X = 2(2026 − 2023.5) = 5 ⇒ <span class="ans">₹46.5 crore</span>. Each year = 2 half-years ⇒ rise <span class="ans">2 × 2.1 = ₹4.2 crore a year</span>.</div></div>
+<div>
+<div class="ex"><div class="q">MCQ. Y<sub>t</sub> = 50 + 3X, origin 2019.5, X unit = half a year. The trend value for 2023 and the yearly increase are: (a) 60.5, 3 (b) 71, 6 (c) 71, 3 (d) 60.5, 6.</div><div class="sol">X = (2023 − 2019.5)/0.5 = 7 ⇒ 50 + 21 = 71; per year 2 × 3 = 6. <span class="ans">(b)</span></div></div>
+<div class="ex"><div class="q">Converting half-years to years. Practice Q13: Y<sub>t</sub> = 234.17 + 1.643X, X in half-years from 1994.5. Write it with x in years from 1994.5.</div><div class="sol">X = 2x ⇒ <span class="ans">Y<sub>t</sub> = 234.17 + 3.286x</span> (x = year − 1994.5). 1998: x = 3.5 ⇒ 234.17 + 11.50 = 245.67 ✓.</div></div>
+</div>
+</div>
+
+<!-- ===================== 8.6 ===================== -->
+<h3 class="sh" id="8-6-comparing-the-two-methods-mixed-exam-practic">8.6 Comparing the two methods; mixed exam practice</h3>
+<div class="fig"><svg width="620" height="200" viewBox="0 0 620 200" font-family="Inter,DejaVu Sans,sans-serif">
+<rect x="0.5" y="0.5" width="619" height="199" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<line x1="72.2" y1="14" x2="72.2" y2="170" stroke="#eef2f7"/>
+<text x="72.2" y="181" font-size="8" text-anchor="middle" fill="#334155">1980</text>
+<line x1="128.6" y1="14" x2="128.6" y2="170" stroke="#eef2f7"/>
+<text x="128.6" y="181" font-size="8" text-anchor="middle" fill="#334155">1981</text>
+<line x1="185.0" y1="14" x2="185.0" y2="170" stroke="#eef2f7"/>
+<text x="185.0" y="181" font-size="8" text-anchor="middle" fill="#334155">1982</text>
+<line x1="241.4" y1="14" x2="241.4" y2="170" stroke="#eef2f7"/>
+<text x="241.4" y="181" font-size="8" text-anchor="middle" fill="#334155">1983</text>
+<line x1="297.8" y1="14" x2="297.8" y2="170" stroke="#eef2f7"/>
+<text x="297.8" y="181" font-size="8" text-anchor="middle" fill="#334155">1984</text>
+<line x1="354.2" y1="14" x2="354.2" y2="170" stroke="#eef2f7"/>
+<text x="354.2" y="181" font-size="8" text-anchor="middle" fill="#334155">1985</text>
+<line x1="410.6" y1="14" x2="410.6" y2="170" stroke="#eef2f7"/>
+<text x="410.6" y="181" font-size="8" text-anchor="middle" fill="#334155">1986</text>
+<line x1="467.0" y1="14" x2="467.0" y2="170" stroke="#eef2f7"/>
+<text x="467.0" y="181" font-size="8" text-anchor="middle" fill="#334155">1987</text>
+<line x1="523.4" y1="14" x2="523.4" y2="170" stroke="#eef2f7"/>
+<text x="523.4" y="181" font-size="8" text-anchor="middle" fill="#334155">1988</text>
+<line x1="579.8" y1="14" x2="579.8" y2="170" stroke="#eef2f7"/>
+<text x="579.8" y="181" font-size="8" text-anchor="middle" fill="#334155">1989</text>
+<line x1="44" y1="170.0" x2="608" y2="170.0" stroke="#eef2f7"/>
+<text x="40" y="173.0" font-size="8" text-anchor="end" fill="#334155">380</text>
+<line x1="44" y1="146.0" x2="608" y2="146.0" stroke="#eef2f7"/>
+<text x="40" y="149.0" font-size="8" text-anchor="end" fill="#334155">400</text>
+<line x1="44" y1="122.0" x2="608" y2="122.0" stroke="#eef2f7"/>
+<text x="40" y="125.0" font-size="8" text-anchor="end" fill="#334155">420</text>
+<line x1="44" y1="98.0" x2="608" y2="98.0" stroke="#eef2f7"/>
+<text x="40" y="101.0" font-size="8" text-anchor="end" fill="#334155">440</text>
+<line x1="44" y1="74.0" x2="608" y2="74.0" stroke="#eef2f7"/>
+<text x="40" y="77.0" font-size="8" text-anchor="end" fill="#334155">460</text>
+<line x1="44" y1="50.0" x2="608" y2="50.0" stroke="#eef2f7"/>
+<text x="40" y="53.0" font-size="8" text-anchor="end" fill="#334155">480</text>
+<line x1="44" y1="26.0" x2="608" y2="26.0" stroke="#eef2f7"/>
+<text x="40" y="29.0" font-size="8" text-anchor="end" fill="#334155">500</text>
+<line x1="44" y1="170" x2="608" y2="170" stroke="#334155" stroke-width="1.2"/>
+<line x1="44" y1="170" x2="44" y2="14" stroke="#334155" stroke-width="1.2"/>
+<text x="11" y="92.0" font-size="9" text-anchor="middle" fill="#334155" transform="rotate(-90 11 92.0)">Index number</text>
+<polyline points="72.2,146.0 128.6,62.0 185.0,86.0 241.4,134.0 297.8,107.6 354.2,56.0 410.6,72.8 467.0,26.0 523.4,50.0 579.8,110.0" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="72.2" cy="146.0" r="2.6" fill="#2563eb"/>
+<circle cx="128.6" cy="62.0" r="2.6" fill="#2563eb"/>
+<circle cx="185.0" cy="86.0" r="2.6" fill="#2563eb"/>
+<circle cx="241.4" cy="134.0" r="2.6" fill="#2563eb"/>
+<circle cx="297.8" cy="107.6" r="2.6" fill="#2563eb"/>
+<circle cx="354.2" cy="56.0" r="2.6" fill="#2563eb"/>
+<circle cx="410.6" cy="72.8" r="2.6" fill="#2563eb"/>
+<circle cx="467.0" cy="26.0" r="2.6" fill="#2563eb"/>
+<circle cx="523.4" cy="50.0" r="2.6" fill="#2563eb"/>
+<circle cx="579.8" cy="110.0" r="2.6" fill="#2563eb"/>
+<polyline points="185.0,102.2 241.4,96.7 297.8,94.2 354.2,79.1 410.6,58.4 467.0,58.0" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="185.0" cy="102.2" r="2.4" fill="#d97706"/>
+<circle cx="241.4" cy="96.7" r="2.4" fill="#d97706"/>
+<circle cx="297.8" cy="94.2" r="2.4" fill="#d97706"/>
+<circle cx="354.2" cy="79.1" r="2.4" fill="#d97706"/>
+<circle cx="410.6" cy="58.4" r="2.4" fill="#d97706"/>
+<circle cx="467.0" cy="58.0" r="2.4" fill="#d97706"/>
+<polyline points="60.9,111.9 591.1,58.2" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 3" stroke-linejoin="round"/>
+<line x1="56" y1="23" x2="74" y2="23" stroke="#2563eb" stroke-width="2"/>
+<text x="78" y="26" font-size="8.5" fill="#334155">actual series (Book Ex 10)</text>
+<line x1="56" y1="35" x2="74" y2="35" stroke="#d97706" stroke-width="2"/>
+<text x="78" y="38" font-size="8.5" fill="#334155">4-year centred moving average (1982–1987 only)</text>
+<line x1="56" y1="47" x2="74" y2="47" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="78" y="50" font-size="8.5" fill="#334155">least-squares line  Y<tspan font-size="75%" baseline-shift="sub">t</tspan> = 450.8 + 2.38X  (X in half-years from 1984.5)</text>
+<circle cx="326.0" cy="85.0" r="3.4" fill="#fff" stroke="#e11d48" stroke-width="1.6"/>
+<text x="332.0" y="99.0" font-size="8" fill="#e11d48" text-anchor="start" font-weight="700">origin 1984.5: Y<tspan font-size="75%" baseline-shift="sub">t</tspan> = a = 450.8 = mean</text>
+<text x="100.4" y="162.8" font-size="7.5" fill="#d97706" text-anchor="middle">← no MA value →</text>
+<text x="551.6" y="162.8" font-size="7.5" fill="#d97706" text-anchor="middle">← no MA value →</text>
+</svg><div class="cap">Book Ex 10 data with both trends. Least squares on the same data (n = 10, even): A = 1984.5, X = −9, −7, …, 9, ΣY = 4508, ΣX<sup>2</sup> = 330, ΣXY = 786 ⇒ a = 450.8, b = 2.382. The moving average follows the 4-year wave but loses two years at each end; the straight line covers every year and can be extended.</div></div>
+<div class="tw"><table><tr><th style="width:18%">Point</th><th>Moving averages</th><th>Method of least squares</th></tr>
+<tr><td>Result</td><td>a smooth series of trend values (a curve)</td><td>an equation Y<sub>t</sub> = a + bX (a straight line)</td></tr>
+<tr><td>End years</td><td>no trend values at the ends ((k − 1)/2 or k/2 at each end)</td><td>a trend value for <b>every</b> year</td></tr>
+<tr><td>Forecasting</td><td><b>not</b> possible (no equation)</td><td>possible — put the future X in the line</td></tr>
+<tr><td>Choice</td><td>depends on the period chosen; best when the period = length of the cycle</td><td>objective — the same data always give the same line</td></tr>
+<tr><td>Shape</td><td>follows any shape (linear or not)</td><td>assumes a linear trend</td></tr>
+<tr><td>New data</td><td>only a few new averages are added</td><td>the whole line must be recomputed</td></tr>
+<tr><td>Work</td><td>simple additions; also removes seasonal / cyclical waves</td><td>more calculation; the most widely used method for trend forecasts</td></tr></table></div>
+
+<h4 class="ssh" id="assertion-reason-a-both-true-r-explains-a-b-both">Assertion–Reason <span class="pill">(a) both true, R explains A · (b) both true, R does not explain A · (c) A true, R false · (d) A false, R true</span></h4>
+<div class="two">
+<div>
+<div class="ex"><div class="q">A: A 4-year moving average has to be centred. R: The average of an even number of consecutive years falls midway between two years.</div><div class="sol">Both true and R is exactly why we centre. <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">A: Moving averages can be used to forecast next year's sales. R: The moving-average method gives no trend values for the first and last years.</div><div class="sol">A is false (no equation to extend); R is true. <span class="ans">(d)</span></div></div>
+<div class="ex"><div class="q">A: The rise in the sale of umbrellas every monsoon is a cyclical variation. R: Cyclical variations have a period of more than one year.</div><div class="sol">The monsoon effect repeats each year ⇒ seasonal, so A is false; R is true. <span class="ans">(d)</span></div></div>
+</div>
+<div>
+<div class="ex"><div class="q">A: In a least-squares trend with the middle year as origin, a is the mean of the observations. R: When ΣX = 0, the first normal equation ΣY = na + bΣX gives a = ΣY/n.</div><div class="sol">Both true; R proves A. <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">A: For 6 years of data we take X = (year − A)/0.5. R: This turns the deviations ±0.5, ±1.5, ±2.5 into the whole numbers ±1, ±3, ±5.</div><div class="sol">Both true; R is the reason. <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">A: For the least-squares trend, Σ(Y − Y<sub>t</sub>) = 0. R: The least-squares line passes through every data point.</div><div class="sol">A is true (a property of the line). R is false: the line passes through (mean X, mean Y), not through every point. <span class="ans">(c)</span></div></div>
+</div>
+</div>
+
+<h4 class="ssh" id="competency-based-and-case-study">Competency-based and case study</h4>
+<div class="two">
+<div>
+<div class="ex"><div class="q">Competency. (i) A series of yearly figures shows a regular 5-year wave. Which moving-average period removes it? (ii) A 12-year series is smoothed by a 4-year centred moving average. How many trend values are obtained? (iii) A manager needs an estimate of 2027 sales. Which method should be used, and why?</div><div class="sol">(i) <span class="ans">5-year moving average</span> (period = cycle length). (ii) 12 − 4 = <span class="ans">8</span> (two lost at each end). (iii) <span class="ans">Least squares</span> — it gives an equation that can be extended to 2027; moving averages cannot forecast.</div></div>
+<div class="ex"><div class="q">Competency. Using the case-study line below, Y<sub>t</sub> = 50.43 + 2.857X (origin 2022), in which year will the trend of sales first reach ₹70 lakh?</div><div class="sol">50.43 + 2.857X ≥ 70 ⇒ X ≥ 19.57/2.857 = 6.85 ⇒ X = 7 ⇒ <span class="ans">2029</span> (X = 6 gives 67.57, X = 7 gives 70.43).</div></div>
+</div>
+<div class="ex"><div class="q">Case study. A sweet shop in Madurai recorded its yearly sales (₹ lakh): 2019 — 42, 2020 — 46, 2021 — 45, 2022 — 51, 2023 — 55, 2024 — 54, 2025 — 60. The owner fits a straight-line trend by least squares with 2022 as origin.<br>(i) ΣX and ΣX<sup>2</sup> are: (a) 0, 28 (b) 0, 14 (c) 28, 0 (d) 7, 28<br>(ii) The value of b is: (a) 2.50 (b) 2.86 (c) 11.43 (d) 50.43<br>(iii) The trend equation is: (a) Y<sub>t</sub> = 50.43 + 2.86X (b) Y<sub>t</sub> = 2.86 + 50.43X (c) Y<sub>t</sub> = 50 + 2.5X (d) Y<sub>t</sub> = 353 + 80X<br>(iv) The estimated sales for 2027 are: (a) ₹61.86 lakh (b) ₹64.71 lakh (c) ₹67.57 lakh (d) ₹60 lakh<br>(v) The 3-year moving average for 2022 is: (a) 47.33 (b) 50.33 (c) 51 (d) 53.33</div>
+<div class="sol">X = −3 … 3; ΣY = 353; ΣXY = −126 − 92 − 45 + 0 + 55 + 108 + 180 = 80.<br>(i) ΣX = 0, ΣX<sup>2</sup> = 9 + 4 + 1 + 0 + 1 + 4 + 9 = 28 ⇒ <span class="ans">(a)</span><br>(ii) b = 80/28 = 2.857 ⇒ <span class="ans">(b)</span><br>(iii) a = 353/7 = 50.43 ⇒ <span class="ans">(a)</span> — sales grow by about ₹2.86 lakh a year.<br>(iv) 2027: X = 5 ⇒ 50.43 + 14.29 = 64.71 ⇒ <span class="ans">(b)</span> ((a) is 2026, X = 4.)<br>(v) (45 + 51 + 55)/3 = 151/3 = 50.33 ⇒ <span class="ans">(b)</span></div></div>
+</div>
+<div class="tip"><h4>💡 How marks are given (3–5 mark trend questions)</h4>1 mark for the correct origin and X column (with ΣX = 0); 1 mark for ΣY, ΣX<sup>2</sup>, ΣXY; 1 mark for a and b and the equation <b>with origin and unit</b>; 1 mark for the trend values; 1 mark for the estimate. Write the units (₹ lakh, tons) in the final answer and one line of interpretation ("the trend rises by … a year").</div>
+
+<!-- ===================== BOOK SLIPS ===================== -->
+<div class="card t2"><h3>📕 Book slips (every example and exercise answer recomputed)</h3><ul style="font-size:.95em">
+<li><b>Example 9</b> (3-year MA): 2007 = 120.17 ÷ 3 = <b>40.06</b> and 2009 = 120.12 ÷ 3 = <b>40.04</b>; the book prints 40.6 and 40.4.</li>
+<li><b>Example 10</b> (4-year MA): the second total is 1762, but the book writes "1772/4 = 443"; the 4-year average is <b>440.5</b>, so the trend for 1982 and 1983 is <b>436.5 and 441.13</b> (book 437.75, 442.38).</li>
+<li><b>Example 11</b> (least squares): ΣY = <b>1275</b>, not 1065 ⇒ a = <b>182.14</b>, Y<sub>t</sub> = <b>182.14 + 16.61X</b>, trend 132.32, 148.93, 165.54, 182.14, 198.75, 215.36, 231.96 (book: 152.1 + 16.6x, values 102.3 … 201.9).</li>
+<li><b>Example 12</b>: a, b rounded to 5.9 and 0.13 too early; accurate a = 5.933, b = 0.1314, trend 5.28 … 6.59 (sum 35.6), 2002 estimate <b>₹6.85 lakh</b> (book 6.81).</li>
+<li><b>Practice Q10</b>: the key divides the 3-year totals by 2 (2.55, 2.65 …); the 3-year averages are <b>1.70, 1.77, 1.83, 1.60, 1.73, 1.40, 1.40</b>.</li>
+<li><b>Practice Q11</b>: after 1812.5 the key's values are 5–10 low; correct <b>1717.5, 1796.25, 1902.5, 2148.75, 2398.75</b>. (It also calls yearly data "seasonal indices".)</li>
+<li><b>Practice Q12</b>: trend for 2004 = 275 + 81.5 = <b>356.5</b>; the key prints 381.5 (equation and 2006 estimate 519.5 are right).</li>
+<li><b>Practice Q13</b>: with unrounded a = 234.17, b = 1.643 the 1998 trend is <b>245.67 tons</b>; the key's 245.2 comes from a = 234, b = 1.6.</li>
+<li>Index numbers (not examined): 6.10 Q5 — the key says Fisher; base-year quantities are <b>Laspeyres</b>. Practice Q4 = 510/370 × 100 = 137.84 ≈ <b>138</b> (key 137). Example 8: Σp<sub>0</sub>Q<sub>0</sub> = <b>358</b> (book 359); Fisher = 121.24 ≈ 121.2 as printed. Practice Q5 and Q7: the years in the question do not match the table — use the table's years.</li></ul></div>
+
+<!-- ===================== BEYOND ===================== -->
+<h3 class="sh" id="beyond-the-2026-27-syllabus">Beyond the 2026-27 syllabus</h3>
+<p style="font-size:.9em"><i>The first half of the book unit is about index numbers. They are not examined in 2026-27; read this once for understanding. Book answers to all their exercises are in the Book answers page of this chapter.</i></p>
+
+<h4 class="ssh" id="a-index-numbers-meaning-uses-and-types-not-in-20">A. Index numbers — meaning, uses and types <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Index number</div>A measure of the <b>change in a group of related variables</b> between two situations (two times or two places). The <b>base period</b> (subscript 0) has index <b>100</b>; the current period is n (or 1). A list of index numbers on the same base is an <b>index series</b>. An index is a pure number (no unit, no % sign) and a special kind of average.<br>Price relative: <span class="f">I<sub>n</sub> = <span class="fr"><span>p<sub>n</sub></span><span>p<sub>0</sub></span></span> × 100</span> (crude oil ₹2.5 → ₹3.5 ⇒ 140, i.e. 40 % above the base).</div>
+<ul style="font-size:.95em">
+<li><b>Uses</b>: measure changes in prices and standards of living; frame government policy (pay, DA); forecast; compare across time and place. Examples: CPI, WPI, IIP, Sensex, Nifty.</li>
+<li><b>Construction issues</b>: clear purpose, a large enough sample of items, a <b>normal</b> base year (no boom, slump or calamity; not too short or long), representative items, suitable weights.</li>
+<li><b>Types</b>: <b>price index</b> (CPI), <b>quantity index</b> (IIP), <b>value index</b> (price × quantity: sales, inventory).</li>
+<li><b>Limitations</b>: based on samples (sampling errors), items may go out of use, different methods give different answers, the choice of items may be biased.</li></ul>
+</div>
+<div>
+<div class="tw"><table style="font-size:.93em"><tr><th>Method</th><th>Index (× 100)</th></tr>
+<tr><td>Simple aggregative</td><td>Σp<sub>n</sub> / Σp<sub>0</sub></td></tr>
+<tr><td>Simple average of relatives</td><td>[Σ(p<sub>n</sub>/p<sub>0</sub> × 100)] ÷ N</td></tr>
+<tr><td>Weighted aggregative</td><td>Σp<sub>n</sub>Q / Σp<sub>0</sub>Q</td></tr>
+<tr><td>Laspeyres (base-year quantities)</td><td>Σp<sub>1</sub>Q<sub>0</sub> / Σp<sub>0</sub>Q<sub>0</sub></td></tr>
+<tr><td>Paasche (current-year quantities)</td><td>Σp<sub>1</sub>Q<sub>1</sub> / Σp<sub>0</sub>Q<sub>1</sub></td></tr>
+<tr><td>Fisher's ideal</td><td>√(Laspeyres × Paasche) — the G.M.</td></tr>
+<tr><td>Marshall–Edgeworth</td><td>Σp<sub>1</sub>(Q<sub>0</sub> + Q<sub>1</sub>) / Σp<sub>0</sub>(Q<sub>0</sub> + Q<sub>1</sub>)</td></tr>
+<tr><td>Weighted average of relatives</td><td>Σ[(p<sub>n</sub>/p<sub>0</sub>) p<sub>0</sub>Q<sub>0</sub>] / Σp<sub>0</sub>Q<sub>0</sub></td></tr>
+<tr><td>Quantity index (simple)</td><td>ΣQ<sub>n</sub> / ΣQ<sub>0</sub></td></tr></table></div>
+<p style="font-size:.9em">Memory hook: <b>L</b>aspeyres = <b>L</b>ast (base) year's quantities; <b>P</b>aasche = <b>P</b>resent year's; <b>F</b>isher = the <b>F</b>air middle. Laspeyres tends to overstate a rise in the cost of living, Paasche to understate it.</p>
+</div>
+</div>
+
+<h4 class="ssh" id="b-worked-examples-not-in-2026-27-exam">B. Worked examples <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 3–5) Raw materials A, B, C, D: prices 2000 — 3.20, 1.70, 148.10, 34; 2008 — 3.80, 2.10, 149.50, 45; quantities used 100, 20, 15, 50. Find the 2008 price index (base 2000) by the simple aggregative, simple average of relatives and weighted aggregative (quantity weights) methods.</div>
+<div class="sol">Simple aggregative: 200.4/187 × 100 = <span class="ans">107.17</span> (dominated by the costly item C).<br>Average of relatives: (118.75 + 123.53 + 100.95 + 132.35)/4 = <span class="ans">118.89 ≈ 119</span>.<br>Weighted aggregative: Σp<sub>0</sub>Q = 4275.5, Σp<sub>n</sub>Q = 4914.5 ⇒ <span class="ans">114.95 ≈ 115</span>.<br>The method changes the answer — weights make it fair.</div></div>
+<div class="ex"><div class="q">(Practice Q2) Commodities P, Q, R, S — prices in 2008: 2, 5, 4, 2; prices in 2010: 4, 6, 5, 4; quantities in 2008: 8, 12, 15, 18; quantities in 2010: 5, 10, 12, 20. Find the 2010 price index (base 2008) by Laspeyres, Paasche and Fisher.</div>
+<div class="sol">Σp<sub>0</sub>Q<sub>0</sub> = 172, Σp<sub>1</sub>Q<sub>0</sub> = 251, Σp<sub>0</sub>Q<sub>1</sub> = 148, Σp<sub>1</sub>Q<sub>1</sub> = 220.<br>Laspeyres = 251/172 × 100 = <span class="ans">145.93</span>; Paasche = 220/148 × 100 = <span class="ans">148.65</span>; Fisher = √(145.93 × 148.65) = <span class="ans">147.28</span> (always between the two).</div></div>
+</div>
+
+<h4 class="ssh" id="c-tests-of-adequacy-not-in-2026-27-exam">C. Tests of adequacy <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div><ul style="font-size:.95em">
+<li><b>Unit test</b>: the index must not depend on the units of prices or quantities (kg, litre, quintal). Every method passes <b>except the simple aggregative</b> method.</li>
+<li><b>Time-reversal test</b>: swapping the base and current periods must give the reciprocal: <span class="f">P<sub>01</sub> × P<sub>10</sub> = 1</span> (indices as ratios, without × 100). <b>Fisher passes</b>; Laspeyres and Paasche fail.</li>
+<li>The book also names the <b>factor-reversal</b> and <b>circular</b> tests (not worked).</li></ul></div>
+<div class="ex"><div class="q">(Book Ex 8) Rice, wheat, rent, fuel: p<sub>0</sub> 10, 15, 25, 11; p<sub>1</sub> 13, 18, 29, 14; Q<sub>0</sub> 4, 7, 5, 8; Q<sub>1</sub> 6, 8, 9, 10. Find Fisher's index; check the time-reversal test.</div>
+<div class="sol">Σp<sub>0</sub>Q<sub>0</sub> = 40 + 105 + 125 + 88 = 358, Σp<sub>0</sub>Q<sub>1</sub> = 515, Σp<sub>1</sub>Q<sub>0</sub> = 435, Σp<sub>1</sub>Q<sub>1</sub> = 623.<br>P<sub>01</sub> = √(435/358 × 623/515) = 1.2124 ⇒ <span class="ans">Fisher = 121.24</span>.<br>P<sub>10</sub> = √(515/623 × 358/435) = 0.8248; P<sub>01</sub> × P<sub>10</sub> = √(1) = <span class="ans">1 ✓</span><br><i>Book slip: it totals Σp<sub>0</sub>Q<sub>0</sub> as 359; the index 121.2 is still right to one decimal.</i></div></div>
+</div>
+
+<!-- ===================== CHECK + RECAP ===================== -->
+<div class="check"><h4>✅ Self-check</h4><ol style="columns:2;column-gap:22px">
+<li>Monthly sales of a shop for 2025 form which kind of data? <span class="a">→ time series (univariate)</span></li>
+<li>Prices of 50 shares on one day? <span class="a">→ cross-sectional data</span></li>
+<li>Sale of crackers rises every Diwali — component? <span class="a">→ seasonal</span></li>
+<li>A 10-year boom–slump pattern — component? <span class="a">→ cyclical</span></li>
+<li>A cyclone cuts production for one month? <span class="a">→ irregular</span></li>
+<li>3-year MA of 12, 15, 18, 21 for the 2nd and 3rd years. <span class="a">→ 15, 18</span></li>
+<li>Number of 5-year moving averages from 15 years. <span class="a">→ 11</span></li>
+<li>4-year totals 200 and 220: the centred MA? <span class="a">→ 420/8 = 52.5</span></li>
+<li>n = 7, ΣY = 350, ΣXY = 84, ΣX<sup>2</sup> = 28: the trend line? <span class="a">→ Y<sub>t</sub> = 50 + 3X</span></li>
+<li>For n = 6 (1990–1995), X for 1990 and for 1997? <span class="a">→ −5 and 9</span></li>
+<li>Y<sub>t</sub> = 40 + 1.5X, X in half-years: yearly rise? <span class="a">→ 3</span></li>
+<li>Which method can forecast — moving averages or least squares? <span class="a">→ least squares</span></li>
+</ol></div>
+
+<h3 class="sh" id="formula-key-points-recap">📌 Formula &amp; key-points recap</h3>
+<div class="card"><ul style="columns:2;column-gap:22px">
+<li>Time series = values of a variable at successive times, in time order. Cross-sectional = same time; pooled = both.</li>
+<li>Components: secular trend (long-term), seasonal (within a year), cyclical (wave &gt; 1 year), irregular (random).</li>
+<li>Trend methods: graphical, semi-averages, <b>moving averages</b>, <b>least squares</b> (last two examined).</li>
+<li>Odd-period MA: total of k values against the middle year ÷ k; (k − 1)/2 values lost at each end.</li>
+<li>Even-period MA: k-year totals ÷ k sit between years; centre: (A<sub>1</sub> + A<sub>2</sub>)/2 = (T<sub>1</sub> + T<sub>2</sub>)/8; k/2 lost at each end.</li>
+<li>MA period = cycle length; MA cannot forecast.</li>
+<li>Least squares: Σ(Y − Y<sub>t</sub>) = 0, Σ(Y − Y<sub>t</sub>)<sup>2</sup> least; ΣY = na + bΣX; ΣXY = aΣX + bΣX<sup>2</sup>.</li>
+<li>Middle origin ⇒ ΣX = 0 ⇒ a = ΣY/n, b = ΣXY/ΣX<sup>2</sup>.</li>
+<li>Odd n: X = year − middle year. Even n: X = (year − A)/0.5, X = ±1, ±3, …; yearly change = 2b.</li>
+<li>Check ΣY<sub>t</sub> = ΣY; state origin and unit; estimate: put the future X.</li>
+<li>Book extras (not examined): index numbers — relatives, aggregative and weighted methods, Laspeyres, Paasche, Fisher, Marshall–Edgeworth; unit and time-reversal tests.</li></ul></div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch07-detail.html"><small>Previous</small><b>← Ch 7 · Inferential Statistics</b></a><a class="pn-next" href="ch09-detail.html"><small>Next</small><b>→ Ch 9 · Financial Mathematics</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

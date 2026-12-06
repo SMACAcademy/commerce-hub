@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 6 · Probability Distributions — Book answers · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="answers reader" data-path="site/read/maths12/ch06-answers.html" data-title="Ch 6 · Probability Distributions — Book answers" data-sec="Maths 12" data-kind="Book answers">
+<header class="rbar">
+  <a class="rbtn" href="../../../index.html#c12-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c12-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 6 · Probability Distributions</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Probability_Distributions_Lab.html" title="Probability Distributions Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch06-detail.html"><i>📘</i> Notes</a><a class="rtab" href="ch06-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch06-quick.html"><i>⚡</i> One-glance</a><a class="rtab on" href="ch06-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this book answers</div><ol><li class="l1"><a href="#cyp-4-8">✏️ Check your progress 4.8 · Random variables, binomial, Poisson and normal distributions</a></li><li class="l2"><a href="#q1-11-random-variables-expectation-variance-and-">Q1–11 · Random variables, expectation, variance and the binomial distribution</a></li><li class="l2"><a href="#q12-18-poisson-distribution-p-x-x-e-x-x-mean-var">Q12–18 · Poisson distribution · P(X = x) = e−λλx/x!, mean = variance = λ</a></li><li class="l2"><a href="#q19-24-normal-distribution-z-x-areas-from-the-z-">Q19–24 · Normal distribution · Z = (X − μ)/σ, areas from the Z-table</a></li></ol></nav>
+  <main class="rmain t4">
+<section class="chap t4">
+ <div class="chead"><div><div class="cnum">Chapter 6 · Book answers</div><h2>Probability Distributions</h2>
+  <div class="sub">Every exercise of the book, in the book's order and numbering, answered step by step.</div></div><div class="cmeta">Unit IV · 10 marks</div></div>
+ <div class="bqnav"><span>Jump to:</span><a href="#cyp-4-8">Check your progress 4.8</a><a href="#cyp-4-8-q1">Random variables &amp; binomial</a><a href="#cyp-4-8-q12">Poisson</a><a href="#cyp-4-8-q19">Normal</a></div>
+ <div class="tip"><h4>💡 How to use this page</h4>Find the section and tap the question number. Try the question in your book first, then read the working. Questions are shown in short form: the data and numbers are the book's, the wording is ours. In this unit (book Unit 4) the book has <b>one</b> question set, <b>4.8 Check your progress</b> (24 questions, pages 4.27–4.28); the answer key is on page 4.32 and the Z-table on pages 4.33–4.34. Normal-distribution answers use the book's table, which gives the area to the <b>left</b> of z, P(Z ≤ z), to 4 decimals. Every question here is in the 2026-27 syllabus: the book's <b>Z-test</b> (section 4.7.3) is <span class="pill">Not in 2026-27 exam</span>, but no exercise asks for it — Q20 only uses a z-score and the table, which <i>is</i> examined.</div>
+ <div class="bqtool"></div>
+
+ <!-- ===================== CHECK YOUR PROGRESS 4.8 ===================== -->
+ <h3 class="sh" id="cyp-4-8">✏️ Check your progress 4.8 · Random variables, binomial, Poisson and normal distributions</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#cyp-4-8-q1">1</a><a href="#cyp-4-8-q2">2</a><a href="#cyp-4-8-q3">3</a><a href="#cyp-4-8-q4">4</a><a href="#cyp-4-8-q5">5</a><a href="#cyp-4-8-q6">6</a><a href="#cyp-4-8-q7">7</a><a href="#cyp-4-8-q8">8</a><a href="#cyp-4-8-q9">9</a><a href="#cyp-4-8-q10">10</a><a href="#cyp-4-8-q11">11</a><a href="#cyp-4-8-q12">12</a><a href="#cyp-4-8-q13">13</a><a href="#cyp-4-8-q14">14</a><a href="#cyp-4-8-q15">15</a><a href="#cyp-4-8-q16">16</a><a href="#cyp-4-8-q17">17</a><a href="#cyp-4-8-q18">18</a><a href="#cyp-4-8-q19">19</a><a href="#cyp-4-8-q20">20</a><a href="#cyp-4-8-q21">21</a><a href="#cyp-4-8-q22">22</a><a href="#cyp-4-8-q23">23</a><a href="#cyp-4-8-q24">24</a></div>
+
+ <h4 class="ssh" id="q1-11-random-variables-expectation-variance-and-">Q1–11 · Random variables, expectation, variance and the binomial distribution</h4>
+
+ <div class="ex bq" id="cyp-4-8-q1"><div class="q"><span class="qn">1</span><span>Which of these are <b>not</b> probability distributions of a random variable? Give reasons.
+  (a) X: −1, 0, 1, 2 with P: 0.1, 0.8, 0.001, 0.2 &nbsp; (b) X: 1, 2, 3, 4, 5 with P: 0.1, 0.4, 0.05, −0.2, 0.2 &nbsp; (c) X: −2, 2, 5 with P: 0.5, 0.2, 0.3</span></div>
+  <div class="sol"><p>A table is a probability distribution only if <b>(1) every P(X) lies between 0 and 1</b> and <b>(2) ΣP(X) = 1</b>.</p>
+   <p>(a) All values are between 0 and 1, but ΣP = 0.1 + 0.8 + 0.001 + 0.2 = <b>1.101 ≠ 1</b> ⇒ not a distribution.</p>
+   <p>(b) P(X = 4) = <b>−0.2 &lt; 0</b>; a probability can never be negative ⇒ not a distribution. (Also ΣP = 0.55 ≠ 1.)</p>
+   <p>(c) Every P is between 0 and 1 and ΣP = 0.5 + 0.2 + 0.3 = 1 ⇒ it <b>is</b> a distribution. (X itself may be negative: only the probabilities must be non-negative.)</p>
+   <div class="fa">Answer: <b>(a) and (b)</b> are not probability distributions — (a) because ΣP = 1.101 ≠ 1, (b) because a probability is negative; (c) is a valid distribution.</div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q2"><div class="q"><span class="qn">2</span><span>A bag has 2 black and 1 red pen. A pen is drawn, its colour noted and it is put back; this is done twice. X = number of red pens recorded. Describe X.</span></div>
+  <div class="sol"><p>The pen is put back, so the two draws are independent and P(red) = <b>1/3</b>, P(black) = 2/3 on each draw.</p>
+   <p>X can take the values <b>0, 1, 2</b>.</p>
+   <p>P(X = 0) = P(BB) = 2/3 × 2/3 = 4/9</p>
+   <p>P(X = 1) = P(RB) + P(BR) = 1/3 × 2/3 + 2/3 × 1/3 = 4/9</p>
+   <p>P(X = 2) = P(RR) = 1/3 × 1/3 = 1/9</p>
+   <div class="tw"><table><tr><th>X</th><th>0</th><th>1</th><th>2</th></tr><tr><td>P(X)</td><td>4/9</td><td>4/9</td><td>1/9</td></tr></table></div>
+   <p>Check: 4/9 + 4/9 + 1/9 = 1. (This is the binomial B(2, 1/3).)</p>
+   <div class="fa">Answer: X is a discrete random variable taking values <b>0, 1, 2</b> with probabilities <b>4/9, 4/9, 1/9</b>.</div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q3"><div class="q"><span class="qn">3</span><span>A die has 1 on three faces, 2 on two faces and 5 on one face. Find the mean of the number obtained when it is thrown.</span></div>
+  <div class="sol"><div class="tw"><table><tr><th>X</th><th>1</th><th>2</th><th>5</th></tr><tr><td>P(X)</td><td>3/6</td><td>2/6</td><td>1/6</td></tr></table></div>
+   <p>Mean = E(X) = Σ x<sub>i</sub>p<sub>i</sub> = 1 × 3/6 + 2 × 2/6 + 5 × 1/6 = (3 + 4 + 5)/6 = 12/6 = 2</p>
+   <div class="fa">Answer: Mean = E(X) = <b>2</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q4"><div class="q"><span class="qn">4</span><span>Raheem tosses a fair coin 10 times. Find P(i) exactly 6 heads (ii) at least 6 heads (iii) at most 6 heads.</span></div>
+  <div class="sol"><p>Binomial with n = 10, p = q = 1/2: P(X = r) = <sup>10</sup>C<sub>r</sub> (1/2)<sup>10</sup> = <sup>10</sup>C<sub>r</sub>/1024.</p>
+   <p>Useful values: <sup>10</sup>C<sub>6</sub> = 210, <sup>10</sup>C<sub>7</sub> = 120, <sup>10</sup>C<sub>8</sub> = 45, <sup>10</sup>C<sub>9</sub> = 10, <sup>10</sup>C<sub>10</sub> = 1.</p>
+   <p>(i) P(X = 6) = 210/1024 = <b>105/512</b></p>
+   <p>(ii) P(X ≥ 6) = (210 + 120 + 45 + 10 + 1)/1024 = 386/1024 = <b>193/512</b></p>
+   <p>(iii) P(X ≤ 6) = 1 − P(X ≥ 7) = 1 − (120 + 45 + 10 + 1)/1024 = 1 − 176/1024 = 848/1024 = <b>53/64</b></p>
+   <div class="fa">Answer: (i) <b>105/512</b> (ii) <b>193/512</b> (iii) <b>53/64</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q5"><div class="q"><span class="qn">5</span><span>Find the probability of getting a 5 exactly twice in 7 throws of a fair die.</span></div>
+  <div class="sol"><p>Success = "a 5 shows": n = 7, p = 1/6, q = 5/6, r = 2.</p>
+   <p>P(X = 2) = <sup>7</sup>C<sub>2</sub> (1/6)<sup>2</sup> (5/6)<sup>5</sup> = 21 × 5<sup>5</sup>/6<sup>7</sup> = 21 × 3125/279936 = 65625/279936 = 21875/93312 ≈ 0.2344</p>
+   <div class="fa">Answer: P = <sup>7</sup>C<sub>2</sub> × 5<sup>5</sup>/6<sup>7</sup> = <b>21875/93312 ≈ 0.234</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q6"><div class="q"><span class="qn">6</span><span>X = hours a student studies on a school day; P(X = x) = 0.1 if x = 0; kx if x = 1 or 2; k(5 − x) if x = 3 or 4. (a) Find k. (b) Find P(at least 2 h), P(exactly 2 h), P(at most 2 h).</span></div>
+  <div class="sol"><div class="tw"><table><tr><th>X</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>P(X)</td><td>0.1</td><td>k</td><td>2k</td><td>2k</td><td>k</td></tr></table></div>
+   <p>(a) ΣP = 1 ⇒ 0.1 + k + 2k + 2k + k = 1 ⇒ 6k = 0.9 ⇒ <b>k = 0.15</b></p>
+   <p>(b) P(X ≥ 2) = 2k + 2k + k = 5k = 0.75</p>
+   <p>P(X = 2) = 2k = 0.30</p>
+   <p>P(X ≤ 2) = 0.1 + k + 2k = 0.1 + 0.45 = 0.55</p>
+   <div class="fa">Answer: (a) <b>k = 0.15</b> (b) at least 2 h: <b>0.75</b>; exactly 2 h: <b>0.3</b>; at most 2 h: <b>0.55</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q7"><div class="q"><span class="qn">7</span><span>How many times must Sumit toss a fair coin so that P(at least one head) is more than 90%?</span></div>
+  <div class="sol"><p>In n tosses, P(no head) = (1/2)<sup>n</sup>, so P(at least one head) = 1 − (1/2)<sup>n</sup>.</p>
+   <p>Need 1 − (1/2)<sup>n</sup> &gt; 0.9 ⇒ (1/2)<sup>n</sup> &lt; 0.1 ⇒ 2<sup>n</sup> &gt; 10.</p>
+   <p>n = 3: 2<sup>3</sup> = 8 (P = 0.875, not enough); n = 4: 2<sup>4</sup> = 16 (P = 15/16 = 0.9375 &gt; 0.9).</p>
+   <div class="fa">Answer: at least <b>4 tosses</b> (n ≥ 4)</div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q8"><div class="q"><span class="qn">8</span><span>A pair of dice is thrown; X = sum of the two numbers. Find E(X).</span></div>
+  <div class="sol"><p>36 equally likely outcomes. Number of ways for each sum:</p>
+   <div class="tw"><table><tr><th>X</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr><tr><td>36·P(X)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table></div>
+   <p>Σx<sub>i</sub>p<sub>i</sub> = (2 + 6 + 12 + 20 + 30 + 42 + 40 + 36 + 30 + 22 + 12)/36 = 252/36 = 7</p>
+   <p>Short cut: E(sum) = E(first die) + E(second die) = 3.5 + 3.5 = 7.</p>
+   <div class="fa">Answer: E(X) = <b>7</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q9"><div class="q"><span class="qn">9</span><span>Find the variance of a Bernoulli random variable with probability of success 0.6.</span></div>
+  <div class="sol"><p>A Bernoulli variable takes 1 (success, p) and 0 (failure, q). E(X) = p, E(X<sup>2</sup>) = p ⇒ Var(X) = p − p<sup>2</sup> = pq.</p>
+   <p>p = 0.6, q = 0.4 ⇒ Var(X) = 0.6 × 0.4 = 0.24</p>
+   <div class="fa">Answer: Var(X) = <b>0.24</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q10"><div class="q"><span class="qn">10</span><span>The mean and variance of a binomial distribution are 4/3 and 8/9. Find P(X = 1).</span></div>
+  <div class="sol"><p>np = 4/3 and npq = 8/9. Divide: q = (8/9) ÷ (4/3) = 2/3 ⇒ p = 1 − q = 1/3.</p>
+   <p>n = (4/3) ÷ (1/3) = 4.</p>
+   <p>P(X = 1) = <sup>4</sup>C<sub>1</sub> (1/3)<sup>1</sup> (2/3)<sup>3</sup> = 4 × 1/3 × 8/27 = 32/81 ≈ 0.395</p>
+   <div class="fa">Answer: n = 4, p = 1/3; P(X = 1) = <b>32/81</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q11"><div class="q"><span class="qn">11</span><span>What is the expected number of tails in one throw of a fair coin?</span></div>
+  <div class="sol"><div class="tw"><table><tr><th>X (tails)</th><th>0</th><th>1</th></tr><tr><td>P(X)</td><td>1/2</td><td>1/2</td></tr></table></div>
+   <p>E(X) = 0 × 1/2 + 1 × 1/2 = 1/2</p>
+   <div class="fa">Answer: E(X) = <b>0.5</b></div></div></div>
+
+ <h4 class="ssh" id="q12-18-poisson-distribution-p-x-x-e-x-x-mean-var">Q12–18 · Poisson distribution · P(X = x) = e<sup>−λ</sup>λ<sup>x</sup>/x!, mean = variance = λ</h4>
+
+ <div class="ex bq" id="cyp-4-8-q12"><div class="q"><span class="qn">12</span><span>A call centre gets on average 4.5 calls per 5 minutes (Poisson). Each executive handles one call per 5-minute period; extra calls go on hold. Find the fewest executives so that calls are on hold at most 10% of the time.</span></div>
+  <div class="sol"><p>X = calls in a 5-minute period, λ = 4.5. With k executives, calls go on hold when X &gt; k. Need the smallest k with <b>P(X &gt; k) ≤ 0.10</b>, i.e. P(X ≤ k) ≥ 0.90.</p>
+   <p>P(X = x) = e<sup>−4.5</sup> × (4.5)<sup>x</sup>/x!, with e<sup>−4.5</sup> ≈ 0.011109.</p>
+   <div class="tw"><table><tr><th>x</th><th>P(X = x)</th><th>P(X ≤ x)</th><th>P(X &gt; x) (on hold)</th></tr>
+    <tr><td>0</td><td>0.0111</td><td>0.0111</td><td>0.9889</td></tr>
+    <tr><td>1</td><td>0.0500</td><td>0.0611</td><td>0.9389</td></tr>
+    <tr><td>2</td><td>0.1125</td><td>0.1736</td><td>0.8264</td></tr>
+    <tr><td>3</td><td>0.1687</td><td>0.3423</td><td>0.6577</td></tr>
+    <tr><td>4</td><td>0.1898</td><td>0.5321</td><td>0.4679</td></tr>
+    <tr><td>5</td><td>0.1708</td><td>0.7029</td><td>0.2971</td></tr>
+    <tr><td>6</td><td>0.1281</td><td>0.8311</td><td>0.1689</td></tr>
+    <tr><td>7</td><td>0.0824</td><td>0.9134</td><td>0.0866</td></tr></table></div>
+   <p>k = 6: P(X &gt; 6) = 1 − 0.8311 = 0.1689 &gt; 0.10 ✗ &nbsp; k = 7: P(X &gt; 7) = 1 − 0.9134 = 0.0866 ≤ 0.10 ✓</p>
+   <div class="fa">Answer: at least <b>7 executives</b> (calls on hold only about 8.7% of the time)</div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q13"><div class="q"><span class="qn">13</span><span>On average 1.6 trucks reach a crossing per minute (Poisson). Find P(3 or more trucks in a minute).</span></div>
+  <div class="sol"><p>λ = 1.6; P(X ≥ 3) = 1 − [P(0) + P(1) + P(2)] = 1 − e<sup>−1.6</sup>(1 + 1.6 + 1.6<sup>2</sup>/2)</p>
+   <p>= 1 − 0.2019 × (1 + 1.6 + 1.28) = 1 − 0.2019 × 3.88 = 1 − 0.7834 = 0.2166</p>
+   <div class="fa">Answer: P(X ≥ 3) ≈ <b>0.217</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q14"><div class="q"><span class="qn">14</span><span>Errors per test area on a disk follow Poisson with λ = 0.2. What percentage of test areas have 2 or fewer errors?</span></div>
+  <div class="sol"><p>P(X ≤ 2) = e<sup>−0.2</sup>(1 + 0.2 + 0.2<sup>2</sup>/2) = 0.81873 × (1 + 0.2 + 0.02) = 0.81873 × 1.22 = 0.99885</p>
+   <div class="fa">Answer: ≈ <b>99.89%</b> of test areas</div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q15"><div class="q"><span class="qn">15</span><span>In a Poisson distribution the mean is 2. What is the variance?</span></div>
+  <div class="sol"><p>For a Poisson distribution, <b>mean = variance = λ</b>. So variance = 2.</p>
+   <div class="fa">Answer: Variance = <b>2</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q16"><div class="q"><span class="qn">16</span><span>3% of a company's bulbs are defective. Using Poisson, find P(no defective bulb in 100 bulbs). (Use e<sup>−3</sup> = 0.05.)</span></div>
+  <div class="sol"><p>n = 100, p = 0.03 ⇒ λ = np = 3.</p>
+   <p>P(X = 0) = e<sup>−3</sup> × 3<sup>0</sup>/0! = e<sup>−3</sup> = 0.05 (more exactly 0.0498).</p>
+   <div class="fa">Answer: P(no defective) = <b>0.05</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q17"><div class="q"><span class="qn">17</span><span>Mortality rate of a disease is 0.007. Using Poisson, find P(2 deaths in a group of 400 people).</span></div>
+  <div class="sol"><p>λ = np = 400 × 0.007 = 2.8.</p>
+   <p>P(X = 2) = e<sup>−2.8</sup> × (2.8)<sup>2</sup>/2! = 0.06081 × 7.84/2 = 0.06081 × 3.92 = 0.2384</p>
+   <div class="bk">📕 Book note: the key prints <b>0.235</b>. That is what you get if e<sup>−2.8</sup> is cut to 0.06 (0.06 × 3.92 = 0.2352). With e<sup>−2.8</sup> = 0.0608 the answer is <b>0.238</b>. Either way the method is the same; if the paper gives a value of e<sup>−2.8</sup>, use it.</div>
+   <div class="fa">Answer: P(X = 2) ≈ <b>0.238</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q18"><div class="q"><span class="qn">18</span><span>An ice-cream parlour gets on average 4 customers per minute (Poisson). Find P(exactly 16 customers in a 4-minute period).</span></div>
+  <div class="sol"><p>The mean must be for the <b>same time interval</b>: λ = 4 × 4 = 16 per 4 minutes.</p>
+   <p>P(X = 16) = e<sup>−16</sup> × 16<sup>16</sup>/16! ≈ 0.0992</p>
+   <div class="trap"><h4>🪤 Trap</h4>Using λ = 4 with x = 16 is wrong: the rate is per minute but the question is about 4 minutes. Scale λ first.</div>
+   <div class="fa">Answer: P(X = 16) ≈ <b>0.099</b></div></div></div>
+
+ <h4 class="ssh" id="q19-24-normal-distribution-z-x-areas-from-the-z-">Q19–24 · Normal distribution · Z = (X − μ)/σ, areas from the Z-table</h4>
+
+ <div class="ex bq" id="cyp-4-8-q19"><div class="q"><span class="qn">19</span><span>Using the Z-table find (a) P(Z &lt; 1.20) (b) P(Z ≤ 1.20) (c) P(−0.5 ≤ Z ≤ 1.0) (d) P(−1.0 ≤ Z ≤ 1.0).</span></div>
+  <div class="sol"><p>The book's table gives Φ(z) = P(Z ≤ z), the area to the left of z. Values used: Φ(1.20) = 0.8849, Φ(1.00) = 0.8413, Φ(−0.50) = 0.3085, Φ(−1.00) = 0.1587.</p>
+   <p>(a) P(Z &lt; 1.20) = Φ(1.20) = 0.8849</p>
+   <p>(b) For a <b>continuous</b> variable P(Z = 1.20) = 0, so P(Z ≤ 1.20) = P(Z &lt; 1.20) = 0.8849.</p>
+   <p>(c) P(−0.5 ≤ Z ≤ 1.0) = Φ(1.0) − Φ(−0.5) = 0.8413 − 0.3085 = 0.5328</p>
+   <p>(d) P(−1.0 ≤ Z ≤ 1.0) = Φ(1.0) − Φ(−1.0) = 0.8413 − 0.1587 = 0.6826 (the "68% rule"; 5-decimal tables give 0.68269)</p>
+   <div class="bk">📕 Book note: the key prints <b>0.11507</b> for (a). That is P(Z &gt; 1.20) = 1 − 0.88493, the area to the <b>right</b>. P(Z &lt; 1.20) is the area to the left, <b>0.88493</b> — the same as (b), which the key gets right.</div>
+   <div class="fa">Answer: (a) <b>0.8849</b> (b) <b>0.8849</b> (c) <b>0.5328</b> (d) <b>0.6826</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q20"><div class="q"><span class="qn">20</span><span>50 employees took an IQ test (out of 120). Mean 62, SD 11. Volunteer A scored 74. How well did A do compared with the others?</span></div>
+  <div class="sol"><p>Z = (X − μ)/σ = (74 − 62)/11 = 12/11 = 1.09 (to 2 decimals).</p>
+   <p>From the table, Φ(1.09) = 0.8621: about <b>86.21%</b> of scores lie below 74.</p>
+   <p>Out of 50 volunteers: 0.8621 × 50 = 43.1 ≈ 43.</p>
+   <div class="fa">Answer: A's z-score is 1.09; A did better than about <b>86%</b> of the volunteers, i.e. better than <b>43</b> of them.</div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q21"><div class="q"><span class="qn">21</span><span>Fan life is normal with mean 300 days and SD 50 days. Find P(a fan lasts at most 365 days).</span></div>
+  <div class="sol"><p>Z = (365 − 300)/50 = 65/50 = 1.30</p>
+   <p>P(X ≤ 365) = P(Z ≤ 1.30) = Φ(1.30) = 0.9032 (table)</p>
+   <div class="fa">Answer: P ≈ <b>0.9032</b>, i.e. about <b>90%</b></div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q22"><div class="q"><span class="qn">22</span><span>Travel times (min) of 20 students: 26, 33, 65, 28, 34, 55, 25, 44, 50, 36, 26, 37, 43, 62, 35, 38, 45, 32, 28, 34. Mean 38.8, SD 11.4. Convert each to a z-score.</span></div>
+  <div class="sol"><p>Z = (x − 38.8)/11.4 for each student (rounded to 2 decimals).</p>
+   <div class="tw"><table><tr><th>Student</th><th>x</th><th>x − 38.8</th><th>Z</th></tr>
+    <tr><td>1</td><td>26</td><td>−12.8</td><td>−1.12</td></tr>
+    <tr><td>2</td><td>33</td><td>−5.8</td><td>−0.51</td></tr>
+    <tr><td>3</td><td>65</td><td>26.2</td><td>2.30</td></tr>
+    <tr><td>4</td><td>28</td><td>−10.8</td><td>−0.95</td></tr>
+    <tr><td>5</td><td>34</td><td>−4.8</td><td>−0.42</td></tr>
+    <tr><td>6</td><td>55</td><td>16.2</td><td>1.42</td></tr>
+    <tr><td>7</td><td>25</td><td>−13.8</td><td>−1.21</td></tr>
+    <tr><td>8</td><td>44</td><td>5.2</td><td>0.46</td></tr>
+    <tr><td>9</td><td>50</td><td>11.2</td><td>0.98</td></tr>
+    <tr><td>10</td><td>36</td><td>−2.8</td><td>−0.25</td></tr>
+    <tr><td>11</td><td>26</td><td>−12.8</td><td>−1.12</td></tr>
+    <tr><td>12</td><td>37</td><td>−1.8</td><td>−0.16</td></tr>
+    <tr><td>13</td><td>43</td><td>4.2</td><td>0.37</td></tr>
+    <tr><td>14</td><td>62</td><td>23.2</td><td>2.04</td></tr>
+    <tr><td>15</td><td>35</td><td>−3.8</td><td>−0.33</td></tr>
+    <tr><td>16</td><td>38</td><td>−0.8</td><td>−0.07</td></tr>
+    <tr><td>17</td><td>45</td><td>6.2</td><td>0.54</td></tr>
+    <tr><td>18</td><td>32</td><td>−6.8</td><td>−0.60</td></tr>
+    <tr><td>19</td><td>28</td><td>−10.8</td><td>−0.95</td></tr>
+    <tr><td>20</td><td>34</td><td>−4.8</td><td>−0.42</td></tr></table></div>
+   <p>Check: the given mean 38.8 and SD 11.4 are exactly the mean and the population SD (divide by n = 20) of these data, and the z-scores add up to 0. A positive z means longer than the average trip; the 65-minute trip (z = 2.30) is the most unusual.</p>
+   <div class="bk">📕 Book note: the answer key skips Q22; the table above is the full answer.</div>
+   <div class="fa">Answer: the z-scores are <b>−1.12, −0.51, 2.30, −0.95, −0.42, 1.42, −1.21, 0.46, 0.98, −0.25, −1.12, −0.16, 0.37, 2.04, −0.33, −0.07, 0.54, −0.60, −0.95, −0.42</b> (in the given order).</div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q23"><div class="q"><span class="qn">23</span><span>2000 students; marks normal with mean 30, SD 6.25. How many are expected to score (i) between 20 and 40 (ii) less than 25?</span></div>
+  <div class="sol"><p>(i) Z<sub>1</sub> = (20 − 30)/6.25 = −1.6; Z<sub>2</sub> = (40 − 30)/6.25 = 1.6.</p>
+   <p>P(20 &lt; X &lt; 40) = Φ(1.6) − Φ(−1.6) = 0.9452 − 0.0548 = 0.8904</p>
+   <p>Expected number = 2000 × 0.8904 = 1780.8 ≈ <b>1781</b></p>
+   <p>(ii) Z = (25 − 30)/6.25 = −0.8; P(X &lt; 25) = Φ(−0.8) = 0.2119</p>
+   <p>Expected number = 2000 × 0.2119 = 423.8 ≈ <b>424</b></p>
+   <div class="fa">Answer: (i) about <b>1781</b> students (ii) about <b>424</b> students</div></div></div>
+
+ <div class="ex bq" id="cyp-4-8-q24"><div class="q"><span class="qn">24</span><span>In a normal distribution, 31% of items are under 45 and 8% are over 64. Find the mean and SD.</span></div>
+  <div class="sol"><p><b>Under 45:</b> area to the left of z<sub>1</sub> is 0.31. The table gives Φ(−0.50) = 0.3085 ≈ 0.31 ⇒ z<sub>1</sub> = −0.5.</p>
+   <p><b>Over 64:</b> 8% to the right ⇒ area to the left = 0.92. The table gives Φ(1.40) = 0.9192 ≈ 0.92 ⇒ z<sub>2</sub> = 1.4.</p>
+   <p>(45 − μ)/σ = −0.5 ⇒ μ − 0.5σ = 45 … (1)</p>
+   <p>(64 − μ)/σ = 1.4 ⇒ μ + 1.4σ = 64 … (2)</p>
+   <p>(2) − (1): 1.9σ = 19 ⇒ σ = 10; then μ = 45 + 0.5 × 10 = 50.</p>
+   <p>Check: (45 − 50)/10 = −0.5 and (64 − 50)/10 = 1.4. (Taking z<sub>2</sub> = 1.41, which is just as close to 0.92, gives μ ≈ 49.97 and σ ≈ 9.95 — the same answer after rounding.)</p>
+   <div class="fa">Answer: Mean μ = <b>50</b>, standard deviation σ = <b>10</b></div></div></div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch05-answers.html"><small>Previous</small><b>← Ch 5 · Differential Equations and Modeling</b></a><a class="pn-next" href="ch07-answers.html"><small>Next</small><b>→ Ch 7 · Inferential Statistics</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

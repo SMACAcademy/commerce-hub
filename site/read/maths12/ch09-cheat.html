@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 9 · Financial Mathematics — Cheat sheet · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/maths12/ch09-cheat.html" data-title="Ch 9 · Financial Mathematics — Cheat sheet" data-sec="Maths 12" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../index.html#c12-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c12-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 9 · Financial Mathematics</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-12%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch09_cheat.pdf&amp;t=Ch%209%20%C2%B7%20Financial%20Mathematics%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Financial_Mathematics_Lab.html" title="Financial Mathematics Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch09-detail.html"><i>📘</i> Notes</a><a class="rtab on" href="ch09-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch09-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch09-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#toolkit">🧰 Toolkit</a></li><li class="l1"><a href="#perpetuity">♾️ Perpetuity</a></li><li class="l1"><a href="#sinking-fund">🏦 Sinking fund</a></li><li class="l1"><a href="#bonds">📜 Bonds</a></li><li class="l1"><a href="#emi">💳 EMI</a></li><li class="l1"><a href="#cagr">📈 CAGR</a></li><li class="l1"><a href="#linear-depreciation">🏭 Linear depreciation</a></li></ol></nav>
+  <main class="rmain t6">
+<section class="chap t6">
+  <div class="chead"><div><div class="cnum">Chapter 9 · Unit VII Financial Mathematics</div><h2>Financial Mathematics — Cheat Sheet</h2>
+    <div class="sub">Perpetuity · Sinking fund · Valuation of bonds · EMI (flat rate, reducing balance) · CAGR · Linear depreciation</div></div><div class="cmeta">Unit VII · 15 marks</div></div>
+<div class="cols">
+
+<div class="card t6"><h3 id="toolkit">🧰 Toolkit</h3>
+<div class="fbig">i = <span class="fr"><span>r</span><span>100 m</span></span> · n = m t</div>
+<div class="fbig">s(n, i) = <span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span> &nbsp;&nbsp; a(n, i) = <span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span></div>
+<ul><li>s = value at the <b>end</b> of n payments of ₹1; a = value <b>now</b>. (Book: s<sub>n⌉i</sub>, a<sub>n⌉i</sub>.)</li>
+<li>m = 2 half-yearly, 4 quarterly, 12 monthly; "effective" / plain "p.a." ⇒ m = 1.</li>
+<li>Draw a time-line: end, beginning, for ever, or + lump sum?</li>
+<li><b>Rounding:</b> powers to 6 s.f. — (1.015)<sup>40</sup> = 1.814018 — and ₹ to 2 decimals only at the end. Use table values given in the question.</li></ul></div>
+
+<div class="card t4"><h3 id="perpetuity">♾️ Perpetuity</h3>
+<div class="fbig">End: P = <span class="fr"><span>R</span><span>i</span></span> &nbsp;·&nbsp; Beginning: P = R + <span class="fr"><span>R</span><span>i</span></span></div>
+<ul><li>Payments for ever; <b>amount not defined</b>, PV finite (sum of an infinite GP, ratio 1/(1 + i)).</li>
+<li>R = P × i; i = R/P, annual rate = m × i.</li>
+<li>₹60 every 6 months, 4% semi-annual: 60/0.02 = ₹3,000. ₹2,500 at the beginning of each year, 3%: 2,500 + 83,333.33 = ₹85,833.33.</li>
+<li>Uses: endowed scholarships, prizes, perpetual rent.</li></ul></div>
+
+<div class="card t2"><h3 id="sinking-fund">🏦 Sinking fund</h3>
+<div class="fbig">R = <span class="fr"><span>A · i</span><span>(1 + i)<sup>n</sup> − 1</span></span> = <span class="fr"><span>A</span><span>s(n, i)</span></span></div>
+<ul><li>Equal deposits earning interest to have <b>A on a fixed date</b> (replace a machine, repay debentures).</li>
+<li>Beginning deposits: A = R · s(n, i)(1 + i) = R[s(n + 1, i) − 1].</li>
+<li>Replacement: <b>A = new cost − scrap value</b> (52,000 − 4,000).</li>
+<li>₹1,00,000 in 4 yrs at 18%: s = 5.215432 ⇒ R = ₹19,173.87.</li>
+<li><b>vs savings account</b>: one purpose, fixed target and date, planned equal deposits, no withdrawal till due.</li>
+<li><b>Advantages</b>: money ready on time; burden spread; interest helps; lower default risk ⇒ cheaper borrowing.</li></ul></div>
+
+<div class="card t7"><h3 id="bonds">📜 Bonds</h3>
+<div class="fbig">V = R · a(n, i) + C (1 + i)<sup>−n</sup></div>
+<ul><li>F = face (par) value; <b>R = F × coupon rate per period</b> (always on F); C = redemption price (par: C = F; "at 105": 1.05 F); i = yield per period.</li>
+<li>Coupon rate = annual coupon/F; <b>current yield</b> = annual coupon/price P<sub>0</sub>; <b>YTM</b> = rate that makes PV of all flows = P<sub>0</sub>.</li>
+<li>Discount: YTM &gt; CY &gt; coupon. Premium: coupon &gt; CY &gt; YTM. Par: all equal. <b>Price ↑ ⇔ yield ↓.</b></li>
+<li>₹2,000, 10%, 5 yrs, YTM 11%: 739.18 + 1,186.90 = ₹1,926.08 (discount).</li>
+<li>YTM: estimate [R + (F − P<sub>0</sub>)/n] ÷ [(F + P<sub>0</sub>)/2], then try values of i.</li>
+<li>V &gt; market price ⇒ undervalued (buy).</li></ul></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">PERPETUITY: P = R ÷ i</span><br><span class="big">SINKING FUND: AMOUNT ⇒ s(n, i)</span><br><span class="big">LOAN / BOND: VALUE NOW ⇒ a(n, i)</span><br><span class="big">BEGINNING? × (1 + i)</span></div>
+
+<div class="card t5"><h3 id="emi">💳 EMI</h3>
+<div class="fbig">Flat: EMI = <span class="fr"><span>P + P r t</span><span>n</span></span></div><div class="fbig">Reducing: R = <span class="fr"><span>P · i</span><span>1 − (1 + i)<sup>−n</sup></span></span></div>
+<ul><li>Each EMI = interest on the balance + part of the principal. i = annual rate ÷ 12, n = months.</li>
+<li>Also R = P i (1 + i)<sup>n</sup>/[(1 + i)<sup>n</sup> − 1]. <b>Total interest = nR − P.</b></li>
+<li>Balance before the k<sup>th</sup> payment = R · a(n − k + 1, i); after 12 of 120 payments use a(108, i).</li>
+<li>Interest part ↓, principal part ↑ every month.</li>
+<li>Flat: ₹2,00,000, 10%, 5 yrs ⇒ 3,00,000/60 = ₹5,000. Reducing: ₹6,00,000, 9%, 5 yrs ⇒ ₹12,455.01.</li>
+<li>Flat costs more (₹1,20,000, 10%, 2 yrs: interest 24,000 vs 12,897.36).</li></ul></div>
+
+<div class="card t3"><h3 id="cagr">📈 CAGR</h3>
+<div class="fbig">CAGR = [(EV/SV)<sup>1/n</sup> − 1] × 100</div>
+<ul><li>n = gaps between first and last year (2012 → 2016: n = 4); middle values not used.</li>
+<li>EV = SV(1 + CAGR)<sup>n</sup>; n = log(EV/SV) ÷ log(1 + CAGR).</li>
+<li>₹10,000 → ₹60,000 in 4 yrs: 6<sup>1/4</sup> − 1 = 56.51%.</li>
+<li><b>AAGR</b> = mean of yearly rates, ignores compounding, overstates: +50%, −50% ⇒ AAGR 0% but CAGR −13.40%.</li></ul></div>
+
+<div class="card t1"><h3 id="linear-depreciation">🏭 Linear depreciation</h3>
+<div class="fbig">D = <span class="fr"><span>C − S</span><span>n</span></span> · rate = <span class="fr"><span>D</span><span>C</span></span> × 100 · BV<sub>k</sub> = C − kD</div>
+<ul><li>C = price + freight + carriage + installation; S = scrap/residual/salvage; n = useful life.</li>
+<li>Same D every year; book value falls in a straight line to S.</li>
+<li>Bought mid-year with "p.a." and date given ⇒ charge for months held.</li>
+<li>7,40,000 + 60,000, S 40,000, 5 yrs ⇒ D = 1,52,000, rate 19%.</li>
+<li>+ simple, equal charge, ends at S. − repairs rise with age; ignores faster early loss.</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Annual rate used with half-yearly/quarterly payments.</li><li>Coupon taken on the redemption price; yield "6.75%" taken per half-year.</li><li>Down payment left in the loan; i cut to 0.0058.</li><li>n = years listed instead of gaps (CAGR).</li><li>Installation left out of cost; "value after life" = S, not C.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>Write Given: R / A / P, i per period, n — then the formula, then substitute.</li><li>Show the power value, e.g. (1.0075)<sup>60</sup> = 1.565681.</li><li>Sanity check: yield &lt; coupon ⇒ bond above par; flat EMI &gt; reducing EMI.</li><li>Box the answer with ₹ and "approx." if rounded.</li></ul>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> nominal vs effective rate (r<sub>eff</sub> = (1 + r/m)<sup>m</sup> − 1); stocks, shares and debentures; sum-of-years-digits and reducing-balance depreciation.</p></div>
+</div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch08-cheat.html"><small>Previous</small><b>← Ch 8 · Time-based Data</b></a><a class="pn-next" href="ch10-cheat.html"><small>Next</small><b>→ Ch 10 · Linear Programming</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

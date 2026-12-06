@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 4 · Integration and its Applications — Cheat sheet · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="cheat reader" data-path="site/read/maths12/ch04-cheat.html" data-title="Ch 4 · Integration and its Applications — Cheat sheet" data-sec="Maths 12" data-kind="Cheat sheet">
+<header class="rbar">
+  <a class="rbtn" href="../../../index.html#c12-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c12-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 4 · Integration and its Applications</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  <a class="rbtn" href="../../../site/view.html?f=CBSE-12%2FApplied-Maths%2FStudy-Guides%2Fchapter-pdfs%2Fch04_cheat.pdf&amp;t=Ch%204%20%C2%B7%20Integration%20and%20its%20Applications%20%E2%80%94%20Cheat%20sheet" title="Open the printable PDF">PDF</a>
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Integration_Applications_Lab.html" title="Integration &amp; Applications Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch04-detail.html"><i>📘</i> Notes</a><a class="rtab on" href="ch04-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch04-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch04-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#anti-derivative">∫ Anti-derivative</a></li><li class="l1"><a href="#standard-integrals">📋 Standard integrals</a></li><li class="l1"><a href="#substitution">🔁 Substitution</a></li><li class="l1"><a href="#partial-fractions">✂️ Partial fractions</a></li><li class="l1"><a href="#by-parts">🧩 By parts</a></li><li class="l1"><a href="#cost-and-revenue-from-marginals">💰 Cost and revenue from marginals</a></li><li class="l1"><a href="#definite-integral-area">📐 Definite integral &amp; area</a></li><li class="l1"><a href="#consumers-producers-surplus">⚖️ Consumers&#x27; &amp; producers&#x27; surplus</a></li></ol></nav>
+  <main class="rmain t3">
+<section class="chap t3">
+  <div class="chead"><div><div class="cnum">Chapter 4 · Unit III Calculus</div><h2>Integration and its Applications — Cheat Sheet</h2>
+    <div class="sub">Anti-derivative · Family of curves · Substitution · Partial fractions · By parts · Definite integral &amp; area · Cost/revenue from marginals · CS &amp; PS</div></div><div class="cmeta">Unit III · 15 marks (Ch 3–5)</div></div>
+<div class="cols">
+
+<div class="card t3"><h3 id="anti-derivative">∫ Anti-derivative</h3>
+<div class="fbig">d/dx F(x) = f(x) ⇔ ∫ f(x) dx = F(x) + C</div>
+<ul><li>f = <b>integrand</b>, x = variable of integration, C = arbitrary constant ⇒ <b>indefinite</b> integral.</li>
+<li><b>Family of curves</b> y = F(x) + C: shifted parallel to the y-axis; a point fixes C (slope 3x<sup>2</sup> − 4x + 5 through (1, 3) ⇒ y = x<sup>3</sup> − 2x<sup>2</sup> + 5x − 1).</li>
+<li>P1 d/dx ∫ f = f, ∫ f′ = f + C · P2 ∫ (f ± g) = ∫ f ± ∫ g · P3 ∫ kf = k ∫ f.</li></ul></div>
+
+<div class="card t1"><h3 id="standard-integrals">📋 Standard integrals</h3>
+<div class="fgrid">
+<span class="f">∫ x<sup>n</sup> dx = x<sup>n+1</sup>/(n + 1) (n ≠ −1)</span><span class="f">∫ 1/x dx = log |x|</span>
+<span class="f">∫ e<sup>x</sup> dx = e<sup>x</sup></span><span class="f">∫ a<sup>x</sup> dx = a<sup>x</sup>/log a</span>
+<span class="f">∫ f(ax + b) dx = F(ax + b)/a</span><span class="f">∫ e<sup>ax+b</sup> dx = e<sup>ax+b</sup>/a</span></div>
+<div class="tw"><table><tr><th>∫ … dx</th><th>= … + C</th></tr>
+<tr><td>1/√(x<sup>2</sup> ± a<sup>2</sup>)</td><td>log |x + √(x<sup>2</sup> ± a<sup>2</sup>)|</td></tr>
+<tr><td>√(x<sup>2</sup> ± a<sup>2</sup>)</td><td>(x/2)√(x<sup>2</sup> ± a<sup>2</sup>) ± (a<sup>2</sup>/2) log |x + √(x<sup>2</sup> ± a<sup>2</sup>)|</td></tr>
+<tr><td>1/(x<sup>2</sup> − a<sup>2</sup>)</td><td>(1/2a) log |(x − a)/(x + a)|</td></tr>
+<tr><td>1/(a<sup>2</sup> − x<sup>2</sup>)</td><td>(1/2a) log |(a + x)/(a − x)|</td></tr></table></div></div>
+
+<div class="card t2"><h3 id="substitution">🔁 Substitution</h3>
+<div class="fbig">∫ f(g(x)) g′(x) dx = ∫ f(t) dt, t = g(x)</div>
+<ul><li>∫ f′/f dx = <b>log |f|</b>; ∫ f<sup>n</sup> f′ dx = f<sup>n+1</sup>/(n + 1).</li>
+<li>√f or f<sup>m/n</sup> ⇒ f = t, t<sup>2</sup>, t<sup>n</sup>; log x ⇒ log x = t; e<sup>x</sup>, a<sup>x</sup> ⇒ = t; x√(x + k) ⇒ x + k = t.</li>
+<li>1/√(ax<sup>2</sup> + bx + c): complete the square (x<sup>2</sup> + 4x + 5 = (x + 2)<sup>2</sup> + 1).</li>
+<li>(3e<sup>x</sup> − 5e<sup>−x</sup>)/(4e<sup>x</sup> + 5e<sup>−x</sup>): Num = A·Den + B·Den′ ⇒ −x/8 + (7/8) log (4e<sup>x</sup> + 5e<sup>−x</sup>).</li>
+<li>∫ 3<sup>3<sup>x</sup></sup>3<sup>x</sup> dx = 3<sup>3<sup>x</sup></sup>/(log 3)<sup>2</sup>; ∫ x√(x + 2) dx = (2/5)(x + 2)<sup>5/2</sup> − (4/3)(x + 2)<sup>3/2</sup>.</li></ul></div>
+
+<div class="card t4"><h3 id="partial-fractions">✂️ Partial fractions</h3>
+<ul><li><b>Proper</b> (deg P &lt; deg Q) first; else divide: P/Q = T + R/Q.</li>
+<li>(x + a)(x + b) → A/(x + a) + B/(x + b); (x + a)<sup>2</sup> → A/(x + a) + B/(x + a)<sup>2</sup>; (x + a)(x<sup>2</sup> + b) → A/(x + a) + (Bx + C)/(x<sup>2</sup> + b).</li>
+<li>Put x = each root, then compare coefficients for the rest.</li>
+<li>∫ A/(x + a) = A log |x + a|; ∫ B/(x + b)<sup>2</sup> = −B/(x + b); ∫ x/(x<sup>2</sup> + b) = ½ log (x<sup>2</sup> + b).</li>
+<li>(3x − 2)/((x + 1)(x − 2)<sup>2</sup>): A = −5/9, B = 5/9, C = 4/3.</li>
+<li>Substitute first: log x = t, e<sup>x</sup> = t, x<sup>2</sup> = t, x<sup>4</sup> = t (∫ dx/(x(x<sup>4</sup> − 1)) = ¼ log |(x<sup>4</sup> − 1)/x<sup>4</sup>|).</li></ul></div>
+
+<div class="card t6"><h3 id="by-parts">🧩 By parts</h3>
+<div class="fbig">∫ fg dx = f ∫ g dx − ∫ (f′ ∫ g dx) dx</div>
+<ul><li>First function by <b>ILATE</b>: for us <b>Log → Algebraic → Exponential</b>. ∫ log x = ∫ (log x)·1.</li>
+<li>∫ log x = x log x − x; ∫ xe<sup>2x</sup> = xe<sup>2x</sup>/2 − e<sup>2x</sup>/4; ∫ x<sup>2</sup>e<sup>x</sup> = e<sup>x</sup>(x<sup>2</sup> − 2x + 2).</li>
+<li>∫ x<sup>n</sup> log x = x<sup>n+1</sup> log x/(n + 1) − x<sup>n+1</sup>/(n + 1)<sup>2</sup> (x<sup>2</sup> log x ⇒ − x<sup>3</sup>/9).</li>
+<li><b>∫ e<sup>x</sup>[f(x) + f′(x)] dx = e<sup>x</sup> f(x) + C</b>: e<sup>x</sup>(x − 1)/x<sup>2</sup> ⇒ e<sup>x</sup>/x; e<sup>x</sup>(x + 1)/(x + 2)<sup>2</sup> ⇒ e<sup>x</sup>/(x + 2); 1/log x − 1/(log x)<sup>2</sup> ⇒ x/log x.</li></ul></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">ADD ONE, DIVIDE BY THE NEW POWER</span><br><span class="big">TOP = (BOTTOM)′ ⇒ LOG</span><br><span class="big">L · A · E</span> — log is always first.<br><span class="big">CONSUMERS UP, PRODUCERS DOWN</span> (of the price line).</div>
+
+<div class="card t5"><h3 id="cost-and-revenue-from-marginals">💰 Cost and revenue from marginals</h3>
+<ul><li><b>C(x) = ∫ MC dx + K</b>, K from <b>C(0) = fixed cost</b>; AC = C/x.</li>
+<li><b>R(x) = ∫ MR dx + K</b>, R(0) = 0 (or the given point); <b>demand p = R/x</b>.</li>
+<li>Extra cost a → b units = ∫<sub>a</sub><sup>b</sup> MC dx. Profit P = R − C, P(0) = −fixed cost; max where MR = MC.</li>
+<li>MC = 17 + 200/(x + 1), FC 2000 ⇒ C = 17x + 200 log (x + 1) + 2000. MR = 80 + 20x + 3x<sup>2</sup>, R(2) = 240 ⇒ C = 32.</li></ul></div>
+
+<div class="card t7"><h3 id="definite-integral-area">📐 Definite integral &amp; area</h3>
+<div class="fbig">∫<sub>a</sub><sup>b</sup> f(x) dx = [F(x)]<sub>a</sub><sup>b</sup> = F(b) − F(a)</div>
+<ul><li>= area under y = f(x) (f ≥ 0) between x = a and x = b; a number, <b>no C</b>.</li>
+<li>Area function A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt; <b>A′(x) = f(x)</b> (1st FTC).</li>
+<li>Substitution: <b>change the limits</b>, don't return to x.</li>
+<li>Area: split at roots, take each part positive: x<sup>2</sup> − 4x + 3 on [0, 3] ⇒ 4/3 + 4/3 = 8/3 (net integral 0!).</li>
+<li>y = 4 − x<sup>2</sup> above axis: 32/3; y = x<sup>2</sup>, 0 to 3: 9; y<sup>2</sup> = 4x to x = 4 (1st quadrant): 32/3.</li></ul></div>
+
+<div class="card t4"><h3 id="consumers-producers-surplus">⚖️ Consumers' &amp; producers' surplus</h3>
+<div class="fbig">CS = ∫<sub>0</sub><sup>x<sub>0</sub></sup> D(x) dx − p<sub>0</sub>x<sub>0</sub><br>PS = p<sub>0</sub>x<sub>0</sub> − ∫<sub>0</sub><sup>x<sub>0</sub></sup> S(x) dx</div>
+<ul><li>CS: below demand, above p = p<sub>0</sub>. PS: above supply, below p = p<sub>0</sub>. Integrate to <b>x<sub>0</sub></b>, not p<sub>0</sub>.</li>
+<li>Equilibrium: D = S ⇒ x<sub>0</sub>, p<sub>0</sub> (drop negative roots).</li>
+<li>p = 25 − x − x<sup>2</sup>, p<sub>0</sub> = 19 ⇒ x<sub>0</sub> = 2, CS = 22/3. p = 10/(x + 1), p<sub>0</sub> = 5 ⇒ CS = 10 log 2 − 5.</li>
+<li>p = x<sup>2</sup> + 4x + 5, p<sub>0</sub> = 10 ⇒ PS = 8/3. 56 − x<sup>2</sup> = x<sup>2</sup> + 6 ⇒ (5, 31), CS = PS = 250/3.</li>
+<li>Linear: triangles. p = 12 − 2x/15, p = 5 + x/10 ⇒ E(30, 8), CS 60, PS 45.</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>No + C (indefinite) / a + C (definite).</li><li>∫ (ax + b)<sup>n</sup>: forgetting ÷ a; ∫ a<sup>2x</sup>: forgetting log a.</li><li>Improper fraction not divided; missing the B/(x − a) term of a repeated factor.</li><li>x as first function in ∫ x log x.</li><li>Cost: K = fixed cost, not 0. Demand = R/x.</li><li>Area across a root taken as one integral.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>"Let I = …", show the substitution and dt, put back x.</li><li>Name first/second functions in by parts.</li><li>Sketch and shade every area / CS / PS question; end with sq units or ₹.</li><li>Check an indefinite answer by differentiating.</li></ul>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> properties of definite integrals P1–P8 (a + b − x trick, even/odd); ∫ √(a<sup>2</sup> − x<sup>2</sup>) with sin<sup>−1</sup>.</p></div>
+</div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch03-cheat.html"><small>Previous</small><b>← Ch 3 · Differentiation and its Applications</b></a><a class="pn-next" href="ch05-cheat.html"><small>Next</small><b>→ Ch 5 · Differential Equations and Modeling</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>

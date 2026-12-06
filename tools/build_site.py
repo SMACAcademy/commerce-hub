@@ -199,6 +199,7 @@ def write_reader(cfg, sec, entries):
     out_dir = f"site/read/{sec['id']}"
     os.makedirs(full(out_dir), exist_ok=True)
     up = '../../../'  # from site/read/<sec>/ to the repo root
+    hub = f"{up}index.html#c{sec['class']}-{sec['subject']}"  # the subject's page in the Hub (class → subject), not the home page
     pages = []  # (entry, kind, src, out)
     for e in entries:
         key = f"ch{e['num']:02d}" if e.get('num') is not None else e['id'].split('-', 1)[1]
@@ -250,8 +251,8 @@ def write_reader(cfg, sec, entries):
 </head>
 <body class="{kind} reader" data-path="{out_dir}/{name}" data-title="{esc(ctitle + ' — ' + label)}" data-sec="{esc(sec['short'])}" data-kind="{label}">
 <header class="rbar">
-  <a class="rbtn" href="{up}" title="Back to Study Hub" aria-label="Back to Study Hub">←</a>
-  <div class="rttl"><small>{esc(sec['title'])}</small><b>{esc(ctitle)}</b></div>
+  <a class="rbtn" href="{hub}" title="Back to {esc(sec['title'])}" aria-label="Back to {esc(sec['title'])}">←</a>
+  <div class="rttl"><small><a href="{hub}" title="All {esc(sec['title'])} chapters">{esc(sec['title'])}</a></small><b>{esc(ctitle)}</b></div>
   {f'<button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>' if toc else ''}
   {app_link}{pdf_link}
 </header>
@@ -283,7 +284,7 @@ def write_reader(cfg, sec, entries):
 <link rel="icon" href="{up}site/icons/icon.svg" type="image/svg+xml">{FONTS}
 <link rel="stylesheet" href="{up}{css}"><link rel="stylesheet" href="{up}site/read.css"></head>
 <body class="detail reader contents" data-path="{out_dir}/index.html" data-title="{esc(sec['title'])} — contents" data-sec="{esc(sec['short'])}" data-kind="Contents">
-<header class="rbar"><a class="rbtn" href="{up}" aria-label="Back to Study Hub">←</a><div class="rttl"><small>Read online</small><b>{esc(sec['title'])} — all chapters &amp; topics</b></div></header>
+<header class="rbar"><a class="rbtn" href="{hub}" aria-label="Back to {esc(sec['title'])}">←</a><div class="rttl"><small>Read online</small><b>{esc(sec['title'])} — all chapters &amp; topics</b></div></header>
 <main class="rmain cmain"><p class="lead">Tap a chapter to see its topics. Every topic opens at the right place. The printable PDFs are on each page's <b>PDF</b> button.</p>{''.join(rows)}</main>
 <script src="{up}site/reader.js"></script></body></html>
 '''

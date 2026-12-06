@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ch 3 · Differentiation and its Applications — Book answers · Applied Mathematics</title>
+<meta name="theme-color" content="#2747A6">
+<link rel="icon" href="../../../site/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../../site/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../CBSE-11/Applied-Maths/Study-Guides/src/style.css">
+<link rel="stylesheet" href="../../../site/read.css">
+</head>
+<body class="answers reader" data-path="site/read/maths12/ch03-answers.html" data-title="Ch 3 · Differentiation and its Applications — Book answers" data-sec="Maths 12" data-kind="Book answers">
+<header class="rbar">
+  <a class="rbtn" href="../../../index.html#c12-maths" title="Back to Applied Mathematics" aria-label="Back to Applied Mathematics">←</a>
+  <div class="rttl"><small><a href="../../../index.html#c12-maths" title="All Applied Mathematics chapters">Applied Mathematics</a></small><b>Ch 3 · Differentiation and its Applications</b></div>
+  <button class="rbtn" type="button" id="tocBtn" aria-expanded="false" aria-controls="toc">☰ Topics</button>
+  
+</header>
+<div class="rtabs"><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Differentiation_Applications_Lab.html" title="Differentiation &amp; Applications Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch03-detail.html"><i>📘</i> Notes</a><a class="rtab" href="ch03-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch03-quick.html"><i>⚡</i> One-glance</a><a class="rtab on" href="ch03-answers.html"><i>✍️</i> Book answers</a></div>
+<div class="rlayout">
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this book answers</div><ol><li class="l1"><a href="#ex-3-1">✏️ Exercise 3.1 · Implicit, parametric and second-order derivatives</a></li><li class="l1"><a href="#ex-3-2">✏️ Exercise 3.2 · Rate of change, cost and revenue</a></li><li class="l1"><a href="#ex-3-3">✏️ Exercise 3.3 · Tangents and normals Not in 2026-27 exam</a></li><li class="l1"><a href="#ex-3-4">✏️ Exercise 3.4 · Critical points, increasing and decreasing functions</a></li><li class="l1"><a href="#ex-3-5">✏️ Exercise 3.5 · Maxima and minima</a></li><li class="l1"><a href="#case">✏️ Case based questions</a></li><li class="l2"><a href="#case-study-i-fruit-trees">Case Study I · Fruit trees</a></li><li class="l2"><a href="#case-study-ii-toy-factory-costs">Case Study II · Toy factory costs</a></li><li class="l1"><a href="#project">✏️ Suggested project</a></li></ol></nav>
+  <main class="rmain t3">
+<section class="chap t3">
+ <div class="chead"><div><div class="cnum">Chapter 3 · Book answers</div><h2>Differentiation and its Applications</h2>
+  <div class="sub">Every exercise of the book, in the book's order and numbering, answered step by step.</div></div><div class="cmeta">Unit III · 15 marks (shared with Ch 4–5)</div></div>
+ <div class="bqnav"><span>Jump to:</span><a href="#ex-3-1">Exercise 3.1</a><a href="#ex-3-2">3.2</a><a href="#ex-3-3">3.3</a><a href="#ex-3-4">3.4</a><a href="#ex-3-5">3.5</a><a href="#case">Case studies</a><a href="#project">Project</a></div>
+ <div class="tip"><h4>💡 How to use this page</h4>Find the section and tap the question number. Try the question in your book first, then read the working. Questions are shown in short form: the data and numbers are the book's, the wording is ours. In this unit <b>log x</b> means the natural log log<sub>e</sub>x, and y<sub>1</sub> = <span class="fr"><span>dy</span><span>dx</span></span>, y<sub>2</sub> = <span class="fr"><span>d<sup>2</sup>y</span><span>dx<sup>2</sup></span></span>, as in the book. The answer key is at the end of the unit (pages 3a.37–3a.38). <b>Exercise 3.3</b> (tangents and normals) and <b>Q3 of Exercise 3.1</b> (logarithmic differentiation) are <span class="pill">Not in 2026-27 exam</span> but are answered in full. The syllabus limits applied maxima–minima problems to <b>cost, revenue and profit</b>, so <b>Exercise 3.5 Q2</b> (numbers) and <b>Q3</b> (rectangle area) also carry the pill; Q5–Q8 (profit, receipts, cost) are in the syllabus.</div>
+ <div class="bqtool"></div>
+
+ <!-- ===================== EXERCISE 3.1 ===================== -->
+ <h3 class="sh" id="ex-3-1">✏️ Exercise 3.1 · Implicit, parametric and second-order derivatives</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-3-1-q1">1</a><a href="#ex-3-1-q2">2</a><a href="#ex-3-1-q3">3</a><a href="#ex-3-1-q4">4</a><a href="#ex-3-1-q5">5</a><a href="#ex-3-1-q6">6</a><a href="#ex-3-1-q7">7</a><a href="#ex-3-1-q8">8</a></div>
+ <div class="memo"><h4>🧠 Implicit differentiation in three moves</h4>(1) Differentiate every term with respect to x; each time you differentiate a term in y, multiply by <span class="fr"><span>dy</span><span>dx</span></span> (chain rule). (2) Collect the <span class="fr"><span>dy</span><span>dx</span></span> terms on one side. (3) Factor out <span class="fr"><span>dy</span><span>dx</span></span> and divide.</div>
+
+ <div class="ex bq" id="ex-3-1-q1"><div class="q"><span class="qn">1</span><span>Find <span class="fr"><span>dy</span><span>dx</span></span>: (i) x<sup>3</sup> + y<sup>3</sup> = 3axy (ii) e<sup>xy</sup> − axy = a (iii) 3x<sup>3</sup> − 5x<sup>2</sup>y + 2xy<sup>2</sup> + 4y<sup>3</sup> = 0 (iv) x<sup>1/3</sup> + y<sup>1/3</sup> = a<sup>2/3</sup> (v) x = y log(xy)</span></div>
+  <div class="sol"><p><b>(i)</b> Differentiate: 3x<sup>2</sup> + 3y<sup>2</sup>y<sub>1</sub> = 3a(y + xy<sub>1</sub>). Divide by 3: x<sup>2</sup> + y<sup>2</sup>y<sub>1</sub> = ay + axy<sub>1</sub></p>
+   <p>⇒ y<sub>1</sub>(y<sup>2</sup> − ax) = ay − x<sup>2</sup> ⇒ <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>ay − x<sup>2</sup></span><span>y<sup>2</sup> − ax</span></span></p>
+   <p><b>(ii)</b> Differentiate (product rule on xy): e<sup>xy</sup>(y + xy<sub>1</sub>) − a(y + xy<sub>1</sub>) = 0 ⇒ (y + xy<sub>1</sub>)(e<sup>xy</sup> − a) = 0.</p>
+   <p>From the equation, e<sup>xy</sup> − a = axy ≠ 0 (x, y ≠ 0), so y + xy<sub>1</sub> = 0 ⇒ <span class="fr"><span>dy</span><span>dx</span></span> = −<span class="fr"><span>y</span><span>x</span></span></p>
+   <p><b>(iii)</b> Differentiate term by term: 9x<sup>2</sup> − 5(2xy + x<sup>2</sup>y<sub>1</sub>) + 2(y<sup>2</sup> + 2xyy<sub>1</sub>) + 12y<sup>2</sup>y<sub>1</sub> = 0</p>
+   <p>⇒ 9x<sup>2</sup> − 10xy + 2y<sup>2</sup> + y<sub>1</sub>(−5x<sup>2</sup> + 4xy + 12y<sup>2</sup>) = 0 ⇒ <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>10xy − 9x<sup>2</sup> − 2y<sup>2</sup></span><span>4xy − 5x<sup>2</sup> + 12y<sup>2</sup></span></span></p>
+   <p><b>(iv)</b> Differentiate (a<sup>2/3</sup> is a constant): <span class="fr"><span>1</span><span>3</span></span>x<sup>−2/3</sup> + <span class="fr"><span>1</span><span>3</span></span>y<sup>−2/3</sup>y<sub>1</sub> = 0 ⇒ y<sub>1</sub> = −<span class="fr"><span>x<sup>−2/3</sup></span><span>y<sup>−2/3</sup></span></span> = −<span class="fr"><span>y<sup>2/3</sup></span><span>x<sup>2/3</sup></span></span> = −∛(<span class="fr"><span>y<sup>2</sup></span><span>x<sup>2</sup></span></span>)</p>
+   <p><b>(v)</b> Write log(xy) = log x + log y. Differentiate x = y log(xy) (product rule):</p>
+   <p>1 = y<sub>1</sub> log(xy) + y(<span class="fr"><span>1</span><span>x</span></span> + <span class="fr"><span>y<sub>1</sub></span><span>y</span></span>) = y<sub>1</sub> log(xy) + <span class="fr"><span>y</span><span>x</span></span> + y<sub>1</sub></p>
+   <p>⇒ y<sub>1</sub>(1 + log xy) = 1 − <span class="fr"><span>y</span><span>x</span></span> = <span class="fr"><span>x − y</span><span>x</span></span> ⇒ <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>x − y</span><span>x(1 + log xy)</span></span></p>
+   <div class="bk">📕 Book note: for (iv) the key prints −∛(y/x). That is the answer for <b>x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup></b> (then <span class="fr"><span>2</span><span>3</span></span>x<sup>−1/3</sup> + <span class="fr"><span>2</span><span>3</span></span>y<sup>−1/3</sup>y<sub>1</sub> = 0 ⇒ y<sub>1</sub> = −(y/x)<sup>1/3</sup>), which is probably what was meant. For the question as printed (powers 1/3) the answer is −(y/x)<sup>2/3</sup>.</div>
+   <div class="fa">Answer: (i) <b><span class="fr"><span>ay − x<sup>2</sup></span><span>y<sup>2</sup> − ax</span></span></b> (ii) <b>−<span class="fr"><span>y</span><span>x</span></span></b> (iii) <b><span class="fr"><span>10xy − 9x<sup>2</sup> − 2y<sup>2</sup></span><span>4xy − 5x<sup>2</sup> + 12y<sup>2</sup></span></span></b> (iv) <b>−(y/x)<sup>2/3</sup></b> as printed (−(y/x)<sup>1/3</sup> if the powers are 2/3) (v) <b><span class="fr"><span>x − y</span><span>x(1 + log xy)</span></span></b></div></div></div>
+
+ <div class="ex bq" id="ex-3-1-q2"><div class="q"><span class="qn">2</span><span>Find <span class="fr"><span>dy</span><span>dx</span></span> (parametric): (i) x = at, y = <span class="fr"><span>a</span><span>t</span></span> (ii) x = t log t, y = <span class="fr"><span>log t</span><span>t</span></span> (iii) x = <span class="fr"><span>a(1 − t<sup>2</sup>)</span><span>1 + t<sup>2</sup></span></span>, y = <span class="fr"><span>2bt</span><span>1 + t<sup>2</sup></span></span></span></div>
+  <div class="sol"><p><b>Rule:</b> <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>dy/dt</span><span>dx/dt</span></span> (dx/dt ≠ 0).</p>
+   <p><b>(i)</b> <span class="fr"><span>dx</span><span>dt</span></span> = a, <span class="fr"><span>dy</span><span>dt</span></span> = −<span class="fr"><span>a</span><span>t<sup>2</sup></span></span> ⇒ <span class="fr"><span>dy</span><span>dx</span></span> = −<span class="fr"><span>a</span><span>t<sup>2</sup></span></span> ÷ a = −<span class="fr"><span>1</span><span>t<sup>2</sup></span></span></p>
+   <p><b>(ii)</b> <span class="fr"><span>dx</span><span>dt</span></span> = log t + t·<span class="fr"><span>1</span><span>t</span></span> = 1 + log t; &nbsp; <span class="fr"><span>dy</span><span>dt</span></span> = <span class="fr"><span>t·(1/t) − log t</span><span>t<sup>2</sup></span></span> = <span class="fr"><span>1 − log t</span><span>t<sup>2</sup></span></span> (quotient rule)</p>
+   <p>⇒ <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>1 − log t</span><span>t<sup>2</sup>(1 + log t)</span></span></p>
+   <p><b>(iii)</b> Quotient rule: <span class="fr"><span>dx</span><span>dt</span></span> = a·<span class="fr"><span>(−2t)(1 + t<sup>2</sup>) − (1 − t<sup>2</sup>)(2t)</span><span>(1 + t<sup>2</sup>)<sup>2</sup></span></span> = <span class="fr"><span>−4at</span><span>(1 + t<sup>2</sup>)<sup>2</sup></span></span></p>
+   <p><span class="fr"><span>dy</span><span>dt</span></span> = 2b·<span class="fr"><span>(1 + t<sup>2</sup>) − t(2t)</span><span>(1 + t<sup>2</sup>)<sup>2</sup></span></span> = <span class="fr"><span>2b(1 − t<sup>2</sup>)</span><span>(1 + t<sup>2</sup>)<sup>2</sup></span></span></p>
+   <p>⇒ <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>2b(1 − t<sup>2</sup>)</span><span>−4at</span></span> = −<span class="fr"><span>b</span><span>2a</span></span>·<span class="fr"><span>1 − t<sup>2</sup></span><span>t</span></span></p>
+   <div class="fa">Answer: (i) <b>−<span class="fr"><span>1</span><span>t<sup>2</sup></span></span></b> (ii) <b><span class="fr"><span>1 − log t</span><span>t<sup>2</sup>(1 + log t)</span></span></b> (iii) <b>−<span class="fr"><span>b</span><span>2a</span></span>(<span class="fr"><span>1 − t<sup>2</sup></span><span>t</span></span>)</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-1-q3"><div class="q"><span class="qn">3</span><span>Find <span class="fr"><span>dy</span><span>dx</span></span>: (i) x<sup>y</sup> = y<sup>x</sup> (ii) x<sup>y</sup> = e<sup>x − y</sup> (iii) (x − y)e<sup>x/(x − y)</sup> = 7 (iv) y = x<sup>log x</sup> <span class="pill">Not in 2026-27 exam</span></span></div>
+  <div class="sol"><p><b>Method (logarithmic differentiation):</b> take log of both sides first, then differentiate.</p>
+   <p><b>(i)</b> y log x = x log y ⇒ y<sub>1</sub> log x + <span class="fr"><span>y</span><span>x</span></span> = log y + <span class="fr"><span>x</span><span>y</span></span>y<sub>1</sub> ⇒ y<sub>1</sub>(log x − <span class="fr"><span>x</span><span>y</span></span>) = log y − <span class="fr"><span>y</span><span>x</span></span></p>
+   <p>Multiply top and bottom by xy: <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>y(x log y − y)</span><span>x(y log x − x)</span></span> = <span class="fr"><span>(y − x log y)y</span><span>(x − y log x)x</span></span></p>
+   <p><b>(ii)</b> y log x = x − y ⇒ y(1 + log x) = x ⇒ y = <span class="fr"><span>x</span><span>1 + log x</span></span></p>
+   <p><span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>(1 + log x)·1 − x·(1/x)</span><span>(1 + log x)<sup>2</sup></span></span> = <span class="fr"><span>log x</span><span>(1 + log x)<sup>2</sup></span></span></p>
+   <p><b>(iii)</b> log(x − y) + <span class="fr"><span>x</span><span>x − y</span></span> = log 7. Differentiate: <span class="fr"><span>1 − y<sub>1</sub></span><span>x − y</span></span> + <span class="fr"><span>(x − y) − x(1 − y<sub>1</sub>)</span><span>(x − y)<sup>2</sup></span></span> = 0</p>
+   <p>Multiply by (x − y)<sup>2</sup>: (1 − y<sub>1</sub>)(x − y) − y + xy<sub>1</sub> = 0 ⇒ x − 2y + yy<sub>1</sub> = 0 ⇒ <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>2y − x</span><span>y</span></span></p>
+   <p><b>(iv)</b> log y = log x · log x = (log x)<sup>2</sup> ⇒ <span class="fr"><span>1</span><span>y</span></span>y<sub>1</sub> = <span class="fr"><span>2 log x</span><span>x</span></span> ⇒ y<sub>1</sub> = x<sup>log x</sup>·<span class="fr"><span>2 log x</span><span>x</span></span> = 2x<sup>log x − 1</sup> log x</p>
+   <div class="fa">Answer: (i) <b><span class="fr"><span>(y − x log y)y</span><span>(x − y log x)x</span></span></b> (ii) <b><span class="fr"><span>log x</span><span>(1 + log x)<sup>2</sup></span></span></b> (iii) <b><span class="fr"><span>2y − x</span><span>y</span></span></b> (iv) <b>2x<sup>log x − 1</sup>·log x</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-1-q4"><div class="q"><span class="qn">4</span><span>Find <span class="fr"><span>d<sup>2</sup>y</span><span>dx<sup>2</sup></span></span>: (i) y = x log x (ii) y = x<sup>2</sup>e<sup>x</sup> (iii) y = log(log x) (iv) y = 3e<sup>2x</sup> + 2e<sup>3x</sup></span></div>
+  <div class="sol"><p><b>(i)</b> y<sub>1</sub> = log x + x·<span class="fr"><span>1</span><span>x</span></span> = log x + 1 ⇒ y<sub>2</sub> = <span class="fr"><span>1</span><span>x</span></span></p>
+   <p><b>(ii)</b> y<sub>1</sub> = 2xe<sup>x</sup> + x<sup>2</sup>e<sup>x</sup> = e<sup>x</sup>(x<sup>2</sup> + 2x) ⇒ y<sub>2</sub> = e<sup>x</sup>(x<sup>2</sup> + 2x) + e<sup>x</sup>(2x + 2) = e<sup>x</sup>(x<sup>2</sup> + 4x + 2)</p>
+   <p><b>(iii)</b> Chain rule: y<sub>1</sub> = <span class="fr"><span>1</span><span>log x</span></span>·<span class="fr"><span>1</span><span>x</span></span> = (x log x)<sup>−1</sup></p>
+   <p>y<sub>2</sub> = −(x log x)<sup>−2</sup> · <span class="fr"><span>d</span><span>dx</span></span>(x log x) = −<span class="fr"><span>log x + 1</span><span>(x log x)<sup>2</sup></span></span></p>
+   <p><b>(iv)</b> y<sub>1</sub> = 6e<sup>2x</sup> + 6e<sup>3x</sup> ⇒ y<sub>2</sub> = 12e<sup>2x</sup> + 18e<sup>3x</sup> = 6(2e<sup>2x</sup> + 3e<sup>3x</sup>)</p>
+   <div class="fa">Answer: (i) <b><span class="fr"><span>1</span><span>x</span></span></b> (ii) <b>e<sup>x</sup>(x<sup>2</sup> + 4x + 2)</b> (iii) <b>−<span class="fr"><span>log x + 1</span><span>(x log x)<sup>2</sup></span></span></b> (iv) <b>6(2e<sup>2x</sup> + 3e<sup>3x</sup>)</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-1-q5"><div class="q"><span class="qn">5</span><span>If x√(1 + y) + y√(1 + x) = 0, show that (1 + x)<sup>2</sup><span class="fr"><span>dy</span><span>dx</span></span> + 1 = 0 (book prints (1 + x<sup>2</sup>)).</span></div>
+  <div class="sol"><p>First find y in terms of x. x√(1 + y) = −y√(1 + x). Square both sides: x<sup>2</sup>(1 + y) = y<sup>2</sup>(1 + x)</p>
+   <p>⇒ x<sup>2</sup> − y<sup>2</sup> + x<sup>2</sup>y − xy<sup>2</sup> = 0 ⇒ (x − y)(x + y) + xy(x − y) = 0 ⇒ (x − y)(x + y + xy) = 0</p>
+   <p>x = y is not possible (it would give 2x√(1 + x) = 0, i.e. only x = 0). So x + y + xy = 0 ⇒ y(1 + x) = −x ⇒ y = −<span class="fr"><span>x</span><span>1 + x</span></span></p>
+   <p><span class="fr"><span>dy</span><span>dx</span></span> = −<span class="fr"><span>(1 + x)·1 − x·1</span><span>(1 + x)<sup>2</sup></span></span> = −<span class="fr"><span>1</span><span>(1 + x)<sup>2</sup></span></span> ⇒ (1 + x)<sup>2</sup><span class="fr"><span>dy</span><span>dx</span></span> = −1 ⇒ (1 + x)<sup>2</sup><span class="fr"><span>dy</span><span>dx</span></span> + 1 = 0. Hence proved.</p>
+   <div class="bk">📕 Book note: the question prints (1 + x<sup>2</sup>)<span class="fr"><span>dy</span><span>dx</span></span> + 1 = 0. That is false: (1 + x<sup>2</sup>)·(−<span class="fr"><span>1</span><span>(1 + x)<sup>2</sup></span></span>) + 1 = <span class="fr"><span>2x</span><span>(1 + x)<sup>2</sup></span></span>, not 0. The result to prove is <b>(1 + x)<sup>2</sup><span class="fr"><span>dy</span><span>dx</span></span> + 1 = 0</b>.</div>
+   <div class="fa">Answer: y = −<span class="fr"><span>x</span><span>1 + x</span></span>, <span class="fr"><span>dy</span><span>dx</span></span> = −<span class="fr"><span>1</span><span>(1 + x)<sup>2</sup></span></span>, so <b>(1 + x)<sup>2</sup><span class="fr"><span>dy</span><span>dx</span></span> + 1 = 0</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-1-q6"><div class="q"><span class="qn">6</span><span>If y<sup>1/m</sup> + y<sup>−1/m</sup> = 2x, prove that (x<sup>2</sup> − 1)y<sub>1</sub><sup>2</sup> = m<sup>2</sup>y<sup>2</sup>.</span></div>
+  <div class="sol"><p>Differentiate with respect to x: <span class="fr"><span>1</span><span>m</span></span>y<sup>1/m − 1</sup>y<sub>1</sub> − <span class="fr"><span>1</span><span>m</span></span>y<sup>−1/m − 1</sup>y<sub>1</sub> = 2</p>
+   <p>Take <span class="fr"><span>y<sub>1</sub></span><span>my</span></span> common: <span class="fr"><span>y<sub>1</sub></span><span>my</span></span>(y<sup>1/m</sup> − y<sup>−1/m</sup>) = 2 ⇒ y<sub>1</sub>(y<sup>1/m</sup> − y<sup>−1/m</sup>) = 2my</p>
+   <p>Square: y<sub>1</sub><sup>2</sup>(y<sup>1/m</sup> − y<sup>−1/m</sup>)<sup>2</sup> = 4m<sup>2</sup>y<sup>2</sup> … (1)</p>
+   <p>Use (A − B)<sup>2</sup> = (A + B)<sup>2</sup> − 4AB with AB = y<sup>1/m</sup>·y<sup>−1/m</sup> = 1: (y<sup>1/m</sup> − y<sup>−1/m</sup>)<sup>2</sup> = (2x)<sup>2</sup> − 4 = 4(x<sup>2</sup> − 1)</p>
+   <p>Put in (1): 4(x<sup>2</sup> − 1)y<sub>1</sub><sup>2</sup> = 4m<sup>2</sup>y<sup>2</sup> ⇒ (x<sup>2</sup> − 1)y<sub>1</sub><sup>2</sup> = m<sup>2</sup>y<sup>2</sup>. Hence proved.</p>
+   <div class="fa">Answer: <b>(x<sup>2</sup> − 1)y<sub>1</sub><sup>2</sup> = m<sup>2</sup>y<sup>2</sup></b> (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-1-q7"><div class="q"><span class="qn">7</span><span>If y = log(x + √(a<sup>2</sup> + x<sup>2</sup>)), show that (a<sup>2</sup> + x<sup>2</sup>)y<sub>2</sub> + xy<sub>1</sub> = 0.</span></div>
+  <div class="sol"><p>Chain rule: y<sub>1</sub> = <span class="fr"><span>1</span><span>x + √(a<sup>2</sup> + x<sup>2</sup>)</span></span> · (1 + <span class="fr"><span>x</span><span>√(a<sup>2</sup> + x<sup>2</sup>)</span></span>) = <span class="fr"><span>1</span><span>x + √(a<sup>2</sup> + x<sup>2</sup>)</span></span> · <span class="fr"><span>√(a<sup>2</sup> + x<sup>2</sup>) + x</span><span>√(a<sup>2</sup> + x<sup>2</sup>)</span></span> = <span class="fr"><span>1</span><span>√(a<sup>2</sup> + x<sup>2</sup>)</span></span></p>
+   <p>So √(a<sup>2</sup> + x<sup>2</sup>) · y<sub>1</sub> = 1. Differentiate again (product rule):</p>
+   <p>√(a<sup>2</sup> + x<sup>2</sup>) · y<sub>2</sub> + <span class="fr"><span>x</span><span>√(a<sup>2</sup> + x<sup>2</sup>)</span></span> · y<sub>1</sub> = 0</p>
+   <p>Multiply by √(a<sup>2</sup> + x<sup>2</sup>): (a<sup>2</sup> + x<sup>2</sup>)y<sub>2</sub> + xy<sub>1</sub> = 0. Hence proved.</p>
+   <div class="fa">Answer: <b>(a<sup>2</sup> + x<sup>2</sup>)y<sub>2</sub> + xy<sub>1</sub> = 0</b> (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-1-q8"><div class="q"><span class="qn">8</span><span>If y = (x + √(x<sup>2</sup> + 1))<sup>p</sup>, prove that (x<sup>2</sup> + 1)y<sub>2</sub> + xy<sub>1</sub> − p<sup>2</sup>y = 0.</span></div>
+  <div class="sol"><p>y<sub>1</sub> = p(x + √(x<sup>2</sup> + 1))<sup>p − 1</sup> · (1 + <span class="fr"><span>x</span><span>√(x<sup>2</sup> + 1)</span></span>) = p(x + √(x<sup>2</sup> + 1))<sup>p − 1</sup> · <span class="fr"><span>√(x<sup>2</sup> + 1) + x</span><span>√(x<sup>2</sup> + 1)</span></span> = <span class="fr"><span>py</span><span>√(x<sup>2</sup> + 1)</span></span></p>
+   <p>So √(x<sup>2</sup> + 1) · y<sub>1</sub> = py. Square: (x<sup>2</sup> + 1)y<sub>1</sub><sup>2</sup> = p<sup>2</sup>y<sup>2</sup></p>
+   <p>Differentiate: 2x·y<sub>1</sub><sup>2</sup> + (x<sup>2</sup> + 1)·2y<sub>1</sub>y<sub>2</sub> = p<sup>2</sup>·2yy<sub>1</sub></p>
+   <p>Divide by 2y<sub>1</sub> (y<sub>1</sub> ≠ 0): xy<sub>1</sub> + (x<sup>2</sup> + 1)y<sub>2</sub> = p<sup>2</sup>y ⇒ (x<sup>2</sup> + 1)y<sub>2</sub> + xy<sub>1</sub> − p<sup>2</sup>y = 0. Hence proved.</p>
+   <div class="tip"><h4>💡 Exam tip</h4>In Q7 and Q8, clear the root first (write √(…)·y<sub>1</sub> = …, or square it) and only then differentiate a second time. It saves a messy quotient rule.</div>
+   <div class="fa">Answer: <b>(x<sup>2</sup> + 1)y<sub>2</sub> + xy<sub>1</sub> − p<sup>2</sup>y = 0</b> (proved)</div></div></div>
+
+ <!-- ===================== EXERCISE 3.2 ===================== -->
+ <h3 class="sh" id="ex-3-2">✏️ Exercise 3.2 · Rate of change, cost and revenue</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-3-2-q1">1</a><a href="#ex-3-2-q2">2</a><a href="#ex-3-2-q3">3</a><a href="#ex-3-2-q4">4</a><a href="#ex-3-2-q5">5</a><a href="#ex-3-2-q6">6</a><a href="#ex-3-2-q7">7</a><a href="#ex-3-2-q8">8</a><a href="#ex-3-2-q9">9</a><a href="#ex-3-2-q10">10</a></div>
+
+ <div class="ex bq" id="ex-3-2-q1"><div class="q"><span class="qn">1</span><span>Find the rate of change of the circumference of a circle with respect to its radius r.</span></div>
+  <div class="sol"><p>C = 2πr ⇒ <span class="fr"><span>dC</span><span>dr</span></span> = 2π (a constant: the same for every radius).</p>
+   <div class="fa">Answer: <b>2π</b> units of length per unit of radius</div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q2"><div class="q"><span class="qn">2</span><span>Find the rate of change of the lateral surface area of a cube with respect to its side x, when x = 4 cm.</span></div>
+  <div class="sol"><p>Lateral surface = 4 side faces: A = 4x<sup>2</sup> ⇒ <span class="fr"><span>dA</span><span>dx</span></span> = 8x</p>
+   <p>At x = 4: <span class="fr"><span>dA</span><span>dx</span></span> = 8 × 4 = 32 cm<sup>2</sup>/cm</p>
+   <div class="fa">Answer: <b>32 cm<sup>2</sup>/cm</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q3"><div class="q"><span class="qn">3</span><span>The rate of change of the volume of a sphere equals the rate of change of its radius. Find the radius and the surface area.</span></div>
+  <div class="sol"><p>V = <span class="fr"><span>4</span><span>3</span></span>πr<sup>3</sup> ⇒ <span class="fr"><span>dV</span><span>dt</span></span> = 4πr<sup>2</sup><span class="fr"><span>dr</span><span>dt</span></span></p>
+   <p>Given <span class="fr"><span>dV</span><span>dt</span></span> = <span class="fr"><span>dr</span><span>dt</span></span> (≠ 0): 4πr<sup>2</sup> = 1 ⇒ r<sup>2</sup> = <span class="fr"><span>1</span><span>4π</span></span> ⇒ r = <span class="fr"><span>1</span><span>2√π</span></span> (r &gt; 0)</p>
+   <p>Surface area S = 4πr<sup>2</sup> = 4π × <span class="fr"><span>1</span><span>4π</span></span> = 1 square unit</p>
+   <div class="bk">📕 Book note: the key gives only r = <span class="fr"><span>1</span><span>2√π</span></span>; the question also asks for the surface area, which is <b>1 square unit</b> (S = 4πr<sup>2</sup> is exactly the quantity set equal to 1).</div>
+   <div class="fa">Answer: r = <b><span class="fr"><span>1</span><span>2√π</span></span> unit</b> (≈ 0.282); surface area = <b>1 square unit</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q4"><div class="q"><span class="qn">4</span><span>A cone's volume changes at 40 cm<sup>3</sup>/s and its height always equals its diameter. Find the rate of change of the radius when the base area is 1 m<sup>2</sup>.</span></div>
+  <div class="sol"><p>h = 2r ⇒ V = <span class="fr"><span>1</span><span>3</span></span>πr<sup>2</sup>h = <span class="fr"><span>2</span><span>3</span></span>πr<sup>3</sup> ⇒ <span class="fr"><span>dV</span><span>dt</span></span> = 2πr<sup>2</sup><span class="fr"><span>dr</span><span>dt</span></span></p>
+   <p>Base area πr<sup>2</sup> = 1 m<sup>2</sup> = 10000 cm<sup>2</sup> (convert to cm to match cm<sup>3</sup>/s).</p>
+   <p>40 = 2 × 10000 × <span class="fr"><span>dr</span><span>dt</span></span> ⇒ <span class="fr"><span>dr</span><span>dt</span></span> = <span class="fr"><span>40</span><span>20000</span></span> = 0.002 cm/s</p>
+   <div class="fa">Answer: the radius increases at <b>0.002 cm/s</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q5"><div class="q"><span class="qn">5</span><span>For what x is the rate of increase of C(x) = x<sup>3</sup> − 5x<sup>2</sup> + 5x + 8 twice the rate of increase of x? (book prints "− 5x")</span></div>
+  <div class="sol"><p><span class="fr"><span>dC</span><span>dt</span></span> = C′(x)·<span class="fr"><span>dx</span><span>dt</span></span>. We need <span class="fr"><span>dC</span><span>dt</span></span> = 2<span class="fr"><span>dx</span><span>dt</span></span>, so C′(x) = 2.</p>
+   <p>C′(x) = 3x<sup>2</sup> − 10x + 5 = 2 ⇒ 3x<sup>2</sup> − 10x + 3 = 0 ⇒ (3x − 1)(x − 3) = 0 ⇒ x = 3 or <span class="fr"><span>1</span><span>3</span></span></p>
+   <div class="bk">📕 Book note: the question prints C(x) = x<sup>3</sup> − 5x + 5x + 8; the second term must be <b>−5x<sup>2</sup></b> (the key's answer 3, 1/3 comes from it). As printed, C = x<sup>3</sup> + 8 and 3x<sup>2</sup> = 2 would give x = √(2/3).</div>
+   <div class="fa">Answer: x = <b>3</b> or x = <b><span class="fr"><span>1</span><span>3</span></span></b></div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q6"><div class="q"><span class="qn">6</span><span>A cone's base radius increases at 3 cm/min and its height decreases at 4 cm/min. Find the rate of change of the lateral surface area when r = 7 cm, h = 24 cm.</span></div>
+  <div class="sol"><p>Lateral (curved) surface S = πrl, slant height l = √(r<sup>2</sup> + h<sup>2</sup>) = √(49 + 576) = 25 cm.</p>
+   <p><span class="fr"><span>dr</span><span>dt</span></span> = 3, <span class="fr"><span>dh</span><span>dt</span></span> = −4. From l<sup>2</sup> = r<sup>2</sup> + h<sup>2</sup>: <span class="fr"><span>dl</span><span>dt</span></span> = <span class="fr"><span>r(dr/dt) + h(dh/dt)</span><span>l</span></span> = <span class="fr"><span>7(3) + 24(−4)</span><span>25</span></span> = <span class="fr"><span>−75</span><span>25</span></span> = −3 cm/min</p>
+   <p><span class="fr"><span>dS</span><span>dt</span></span> = π(l<span class="fr"><span>dr</span><span>dt</span></span> + r<span class="fr"><span>dl</span><span>dt</span></span>) = π(25 × 3 + 7 × (−3)) = π(75 − 21) = 54π cm<sup>2</sup>/min</p>
+   <div class="fa">Answer: the lateral surface area increases at <b>54π cm<sup>2</sup>/min</b> (≈ 169.6 cm<sup>2</sup>/min)</div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q7"><div class="q"><span class="qn">7</span><span>A 10 m ladder leans on a wall; its foot slides away at 2 m/min. How fast does the top fall when the foot is 6 m from the wall?</span></div>
+  <div class="sol"><p>Foot at distance x, top at height y: x<sup>2</sup> + y<sup>2</sup> = 100. When x = 6, y = √(100 − 36) = 8 m.</p>
+   <p>Differentiate with respect to t: 2x<span class="fr"><span>dx</span><span>dt</span></span> + 2y<span class="fr"><span>dy</span><span>dt</span></span> = 0 ⇒ <span class="fr"><span>dy</span><span>dt</span></span> = −<span class="fr"><span>x</span><span>y</span></span>·<span class="fr"><span>dx</span><span>dt</span></span> = −<span class="fr"><span>6</span><span>8</span></span> × 2 = −<span class="fr"><span>3</span><span>2</span></span> m/min</p>
+   <p>The minus sign means the height is decreasing.</p>
+   <div class="fa">Answer: <span class="fr"><span>dy</span><span>dt</span></span> = −<span class="fr"><span>3</span><span>2</span></span> m/min, i.e. the top falls at <b>1.5 m/min</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q8"><div class="q"><span class="qn">8</span><span>An iron ball of radius 10 cm has an ice coat of uniform thickness melting at 50 cm<sup>3</sup>/min. How fast does the thickness decrease when it is 5 cm?</span></div>
+  <div class="sol"><p>Let the thickness be h. Volume of ice V = <span class="fr"><span>4</span><span>3</span></span>π(10 + h)<sup>3</sup> − <span class="fr"><span>4</span><span>3</span></span>π(10)<sup>3</sup></p>
+   <p><span class="fr"><span>dV</span><span>dt</span></span> = 4π(10 + h)<sup>2</sup><span class="fr"><span>dh</span><span>dt</span></span>; melting ⇒ <span class="fr"><span>dV</span><span>dt</span></span> = −50</p>
+   <p>At h = 5: −50 = 4π(15)<sup>2</sup><span class="fr"><span>dh</span><span>dt</span></span> = 900π<span class="fr"><span>dh</span><span>dt</span></span> ⇒ <span class="fr"><span>dh</span><span>dt</span></span> = −<span class="fr"><span>50</span><span>900π</span></span> = −<span class="fr"><span>1</span><span>18π</span></span> cm/min</p>
+   <div class="fa">Answer: the thickness decreases at <b><span class="fr"><span>1</span><span>18π</span></span> cm/min</b> (≈ 0.0177 cm/min)</div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q9"><div class="q"><span class="qn">9</span><span>Pens: raw material cost = (pens)<sup>2</sup>, transport = 2 × pens, property tax ₹5000. (i) C(x) (ii) cost of producing the 21st pen (iii) marginal cost of producing 50 pens.</span></div>
+  <div class="sol"><p><b>(i)</b> C(x) = variable cost + fixed cost = x<sup>2</sup> + 2x + 5000</p>
+   <p><b>(ii)</b> Cost of the 21st pen = C(21) − C(20) = (441 + 42 + 5000) − (400 + 40 + 5000) = 5483 − 5440 = ₹43</p>
+   <p><b>(iii)</b> MC = C′(x) = 2x + 2 ⇒ MC at x = 50: 2(50) + 2 = ₹102</p>
+   <div class="trap"><h4>🪤 Trap</h4>"Cost of the 21st unit" = C(21) − C(20) (exact). MC(20) = ₹42 only approximates it. Use the method the question names.</div>
+   <div class="fa">Answer: (i) <b>C(x) = x<sup>2</sup> + 2x + 5000</b> (ii) <b>₹43</b> (iii) <b>₹102</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-2-q10"><div class="q"><span class="qn">10</span><span>Price p is linear in x: 1400 units sell at ₹4, 1800 units at ₹2. Find p(x), the revenue function and the marginal revenue function.</span></div>
+  <div class="sol"><p>Line through (x, p) = (1400, 4) and (1800, 2): slope = <span class="fr"><span>2 − 4</span><span>1800 − 1400</span></span> = −<span class="fr"><span>1</span><span>200</span></span></p>
+   <p>p − 4 = −<span class="fr"><span>1</span><span>200</span></span>(x − 1400) ⇒ p = 4 − <span class="fr"><span>x</span><span>200</span></span> + 7 = 11 − <span class="fr"><span>x</span><span>200</span></span></p>
+   <p>R = px = 11x − <span class="fr"><span>x<sup>2</sup></span><span>200</span></span>; &nbsp; MR = <span class="fr"><span>dR</span><span>dx</span></span> = 11 − <span class="fr"><span>x</span><span>100</span></span></p>
+   <p>Check: x = 1400 ⇒ p = 11 − 7 = 4 ✓; x = 1800 ⇒ p = 11 − 9 = 2 ✓</p>
+   <div class="fa">Answer: <b>p = 11 − <span class="fr"><span>x</span><span>200</span></span></b>, <b>R = 11x − <span class="fr"><span>x<sup>2</sup></span><span>200</span></span></b>, <b>MR = 11 − <span class="fr"><span>x</span><span>100</span></span></b></div></div></div>
+
+ <!-- ===================== EXERCISE 3.3 ===================== -->
+ <h3 class="sh" id="ex-3-3">✏️ Exercise 3.3 · Tangents and normals <span class="pill">Not in 2026-27 exam</span></h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-3-3-q1">1</a><a href="#ex-3-3-q2">2</a><a href="#ex-3-3-q3">3</a><a href="#ex-3-3-q4">4</a><a href="#ex-3-3-q5">5</a><a href="#ex-3-3-q6">6</a><a href="#ex-3-3-q7">7</a><a href="#ex-3-3-q8">8</a><a href="#ex-3-3-q9">9</a><a href="#ex-3-3-q10">10</a></div>
+ <div class="memo"><h4>🧠 Two formulas</h4>Slope of tangent at (x<sub>0</sub>, y<sub>0</sub>) = m = <span class="fr"><span>dy</span><span>dx</span></span> there; slope of normal = −<span class="fr"><span>1</span><span>m</span></span>. Tangent: y − y<sub>0</sub> = m(x − x<sub>0</sub>); normal: y − y<sub>0</sub> = −<span class="fr"><span>1</span><span>m</span></span>(x − x<sub>0</sub>).</div>
+
+ <div class="ex bq" id="ex-3-3-q1"><div class="q"><span class="qn">1</span><span>Slopes of the tangent and the normal: (i) y = x<sup>3</sup> − x at x = 1 (ii) y = 3x<sup>2</sup> − 6x at x = 2 (iii) y = <span class="fr"><span>x − 1</span><span>x − 2</span></span> at x = 10 (iv) x<sup>2/3</sup> + y<sup>2/3</sup> = 2 at (1, 1)</span></div>
+  <div class="sol"><p><b>(i)</b> y′ = 3x<sup>2</sup> − 1 = 2 at x = 1; normal slope −<span class="fr"><span>1</span><span>2</span></span></p>
+   <p><b>(ii)</b> y′ = 6x − 6 = 6 at x = 2; normal slope −<span class="fr"><span>1</span><span>6</span></span></p>
+   <p><b>(iii)</b> y′ = <span class="fr"><span>(x − 2) − (x − 1)</span><span>(x − 2)<sup>2</sup></span></span> = −<span class="fr"><span>1</span><span>(x − 2)<sup>2</sup></span></span> = −<span class="fr"><span>1</span><span>64</span></span> at x = 10; normal slope 64</p>
+   <p><b>(iv)</b> <span class="fr"><span>2</span><span>3</span></span>x<sup>−1/3</sup> + <span class="fr"><span>2</span><span>3</span></span>y<sup>−1/3</sup>y′ = 0 ⇒ y′ = −(y/x)<sup>1/3</sup> = −1 at (1, 1); normal slope 1</p>
+   <div class="fa">Answer: (i) <b>2, −<span class="fr"><span>1</span><span>2</span></span></b> (ii) <b>6, −<span class="fr"><span>1</span><span>6</span></span></b> (iii) <b>−<span class="fr"><span>1</span><span>64</span></span>, 64</b> (iv) <b>−1, 1</b> (tangent, normal)</div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q2"><div class="q"><span class="qn">2</span><span>Equations of the tangent and normal: (i) y = x<sup>3</sup> − 3x + 5 at (2, 7) (ii) x = at<sup>2</sup>, y = 2at at t = 2</span></div>
+  <div class="sol"><p><b>(i)</b> y′ = 3x<sup>2</sup> − 3 = 9 at x = 2.</p>
+   <p>Tangent: y − 7 = 9(x − 2) ⇒ 9x − y − 11 = 0. &nbsp; Normal: y − 7 = −<span class="fr"><span>1</span><span>9</span></span>(x − 2) ⇒ 9y − 63 = −x + 2 ⇒ x + 9y − 65 = 0</p>
+   <p><b>(ii)</b> At t = 2 the point is (4a, 4a). <span class="fr"><span>dy</span><span>dx</span></span> = <span class="fr"><span>2a</span><span>2at</span></span> = <span class="fr"><span>1</span><span>t</span></span> = <span class="fr"><span>1</span><span>2</span></span>.</p>
+   <p>Tangent: y − 4a = <span class="fr"><span>1</span><span>2</span></span>(x − 4a) ⇒ x − 2y + 4a = 0. &nbsp; Normal (slope −2): y − 4a = −2(x − 4a) ⇒ 2x + y − 12a = 0</p>
+   <div class="fa">Answer: (i) tangent <b>9x − y − 11 = 0</b>, normal <b>x + 9y − 65 = 0</b> (ii) tangent <b>x − 2y + 4a = 0</b>, normal <b>2x + y − 12a = 0</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q3"><div class="q"><span class="qn">3</span><span>Find the tangents to y = 2x<sup>3</sup> − 15x<sup>2</sup> + 36x − 21 that are parallel to the x-axis.</span></div>
+  <div class="sol"><p>Parallel to the x-axis ⇒ slope 0: y′ = 6x<sup>2</sup> − 30x + 36 = 6(x − 2)(x − 3) = 0 ⇒ x = 2 or 3.</p>
+   <p>x = 2: y = 16 − 60 + 72 − 21 = 7. &nbsp; x = 3: y = 54 − 135 + 108 − 21 = 6.</p>
+   <p>Horizontal tangents: y = 7 and y = 6.</p>
+   <div class="fa">Answer: <b>y − 7 = 0</b> and <b>y − 6 = 0</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q4"><div class="q"><span class="qn">4</span><span>Find the tangents to y = x<sup>3</sup> + 2x − 4 that are perpendicular to x + 14y + 3 = 0.</span></div>
+  <div class="sol"><p>Slope of the given line = −<span class="fr"><span>1</span><span>14</span></span>, so the tangent's slope = 14 (product −1).</p>
+   <p>3x<sup>2</sup> + 2 = 14 ⇒ x<sup>2</sup> = 4 ⇒ x = ±2. Points: (2, 8 + 4 − 4) = (2, 8) and (−2, −8 − 4 − 4) = (−2, −16).</p>
+   <p>At (2, 8): y − 8 = 14(x − 2) ⇒ 14x − y − 20 = 0. &nbsp; At (−2, −16): y + 16 = 14(x + 2) ⇒ 14x − y + 12 = 0</p>
+   <div class="fa">Answer: <b>14x − y − 20 = 0</b> and <b>14x − y + 12 = 0</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q5"><div class="q"><span class="qn">5</span><span>Tangent and normal to y = <span class="fr"><span>x − 7</span><span>x<sup>2</sup> − 5x + 6</span></span> where it cuts the x-axis.</span></div>
+  <div class="sol"><p>On the x-axis y = 0 ⇒ x − 7 = 0 ⇒ point (7, 0).</p>
+   <p>Quotient rule: y′ = <span class="fr"><span>(x<sup>2</sup> − 5x + 6) − (x − 7)(2x − 5)</span><span>(x<sup>2</sup> − 5x + 6)<sup>2</sup></span></span>. At x = 7 the second term is 0: y′ = <span class="fr"><span>1</span><span>49 − 35 + 6</span></span> = <span class="fr"><span>1</span><span>20</span></span></p>
+   <p>Tangent: y − 0 = <span class="fr"><span>1</span><span>20</span></span>(x − 7) ⇒ x − 20y − 7 = 0. &nbsp; Normal (slope −20): y = −20(x − 7) ⇒ 20x + y − 140 = 0</p>
+   <div class="fa">Answer: tangent <b>x − 20y − 7 = 0</b>, normal <b>20x + y − 140 = 0</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q6"><div class="q"><span class="qn">6</span><span>Find the normal to x<sup>2</sup> = 4y that passes through (1, 2).</span></div>
+  <div class="sol"><p>Let the foot of the normal be (h, <span class="fr"><span>h<sup>2</sup></span><span>4</span></span>). y′ = <span class="fr"><span>x</span><span>2</span></span> ⇒ tangent slope <span class="fr"><span>h</span><span>2</span></span>, normal slope −<span class="fr"><span>2</span><span>h</span></span>.</p>
+   <p>Normal: y − <span class="fr"><span>h<sup>2</sup></span><span>4</span></span> = −<span class="fr"><span>2</span><span>h</span></span>(x − h). It passes through (1, 2): 2 − <span class="fr"><span>h<sup>2</sup></span><span>4</span></span> = −<span class="fr"><span>2</span><span>h</span></span> + 2 ⇒ <span class="fr"><span>h<sup>2</sup></span><span>4</span></span> = <span class="fr"><span>2</span><span>h</span></span> ⇒ h<sup>3</sup> = 8 ⇒ h = 2</p>
+   <p>Point (2, 1), normal slope −1: y − 1 = −(x − 2) ⇒ x + y − 3 = 0</p>
+   <div class="fa">Answer: <b>x + y − 3 = 0</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q7"><div class="q"><span class="qn">7</span><span>For y = x<sup>2</sup> + 3x + 4, find all points where the tangent passes through the origin.</span></div>
+  <div class="sol"><p>Let the point be (h, k), k = h<sup>2</sup> + 3h + 4; slope = 2h + 3. Tangent through (0, 0) ⇒ k = (2h + 3)h.</p>
+   <p>h<sup>2</sup> + 3h + 4 = 2h<sup>2</sup> + 3h ⇒ h<sup>2</sup> = 4 ⇒ h = ±2</p>
+   <p>h = 2: k = 4 + 6 + 4 = 14 (tangent y = 7x). h = −2: k = 4 − 6 + 4 = 2 (tangent y = −x).</p>
+   <div class="fa">Answer: <b>(2, 14)</b> and <b>(−2, 2)</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q8"><div class="q"><span class="qn">8</span><span>Show that the line <span class="fr"><span>x</span><span>a</span></span> + <span class="fr"><span>y</span><span>b</span></span> = 1 touches y = be<sup>−x/a</sup> where the curve crosses the y-axis.</span></div>
+  <div class="sol"><p>On the y-axis x = 0 ⇒ y = be<sup>0</sup> = b: point (0, b). It lies on the line too: 0 + <span class="fr"><span>b</span><span>b</span></span> = 1 ✓</p>
+   <p>Slope of the curve: y′ = −<span class="fr"><span>b</span><span>a</span></span>e<sup>−x/a</sup> = −<span class="fr"><span>b</span><span>a</span></span> at x = 0.</p>
+   <p>Tangent at (0, b): y − b = −<span class="fr"><span>b</span><span>a</span></span>x ⇒ <span class="fr"><span>y</span><span>b</span></span> − 1 = −<span class="fr"><span>x</span><span>a</span></span> ⇒ <span class="fr"><span>x</span><span>a</span></span> + <span class="fr"><span>y</span><span>b</span></span> = 1, which is the given line. So the line touches the curve at (0, b).</p>
+   <div class="fa">Answer: the tangent at <b>(0, b)</b> is <b><span class="fr"><span>x</span><span>a</span></span> + <span class="fr"><span>y</span><span>b</span></span> = 1</b> (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q9"><div class="q"><span class="qn">9</span><span>Show that the curves xy = a<sup>2</sup> and x<sup>2</sup> + y<sup>2</sup> = 2a<sup>2</sup> touch each other.</span></div>
+  <div class="sol"><p><b>Common points:</b> y = <span class="fr"><span>a<sup>2</sup></span><span>x</span></span> ⇒ x<sup>2</sup> + <span class="fr"><span>a<sup>4</sup></span><span>x<sup>2</sup></span></span> = 2a<sup>2</sup> ⇒ x<sup>4</sup> − 2a<sup>2</sup>x<sup>2</sup> + a<sup>4</sup> = 0 ⇒ (x<sup>2</sup> − a<sup>2</sup>)<sup>2</sup> = 0 ⇒ x = ±a. Points (a, a) and (−a, −a).</p>
+   <p><b>Slopes:</b> xy = a<sup>2</sup> ⇒ y + xy′ = 0 ⇒ y′ = −<span class="fr"><span>y</span><span>x</span></span> = −1 at both points. x<sup>2</sup> + y<sup>2</sup> = 2a<sup>2</sup> ⇒ y′ = −<span class="fr"><span>x</span><span>y</span></span> = −1 at both points.</p>
+   <p>At each common point the two curves have the same tangent (slope −1), so they touch.</p>
+   <div class="fa">Answer: both curves have slope <b>−1</b> at their common points <b>(a, a)</b> and <b>(−a, −a)</b> ⇒ they touch (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-3-q10"><div class="q"><span class="qn">10</span><span>Prove that the curves xy = 4 and x<sup>2</sup> + y<sup>2</sup> = 8 touch each other.</span></div>
+  <div class="sol"><p>This is Q9 with a = 2. y = <span class="fr"><span>4</span><span>x</span></span> ⇒ x<sup>2</sup> + <span class="fr"><span>16</span><span>x<sup>2</sup></span></span> = 8 ⇒ (x<sup>2</sup> − 4)<sup>2</sup> = 0 ⇒ x = ±2: points (2, 2) and (−2, −2).</p>
+   <p>xy = 4 ⇒ y′ = −<span class="fr"><span>y</span><span>x</span></span> = −1; x<sup>2</sup> + y<sup>2</sup> = 8 ⇒ y′ = −<span class="fr"><span>x</span><span>y</span></span> = −1 at both points. Equal slopes at the common points ⇒ the curves touch.</p>
+   <div class="fa">Answer: common points <b>(2, 2), (−2, −2)</b>, slope <b>−1</b> on both curves ⇒ they touch (proved)</div></div></div>
+
+ <!-- ===================== EXERCISE 3.4 ===================== -->
+ <h3 class="sh" id="ex-3-4">✏️ Exercise 3.4 · Critical points, increasing and decreasing functions</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-3-4-q1">1</a><a href="#ex-3-4-q2">2</a><a href="#ex-3-4-q3">3</a><a href="#ex-3-4-q4">4</a><a href="#ex-3-4-q5">5</a><a href="#ex-3-4-q6">6</a><a href="#ex-3-4-q7">7</a><a href="#ex-3-4-q8">8</a></div>
+ <div class="memo"><h4>🧠 Sign of f′ decides</h4>Find f′(x), factorise, mark the points where f′ = 0 on a number line, test the sign in each interval: f′ &gt; 0 ⇒ <b>increasing</b>, f′ &lt; 0 ⇒ <b>decreasing</b>.</div>
+
+ <div class="ex bq" id="ex-3-4-q1"><div class="q"><span class="qn">1</span><span>Find the critical points: (i) x<sup>3</sup> − 6x<sup>2</sup> + 9x − 10 (ii) <span class="fr"><span>log x</span><span>x</span></span>, x &gt; 0 (iii) 50√x − 0.5x − 1000 (iv) 5xe<sup>−x/3</sup></span></div>
+  <div class="sol"><p><b>(i)</b> f′ = 3x<sup>2</sup> − 12x + 9 = 3(x − 1)(x − 3) = 0 ⇒ x = 1, 3</p>
+   <p><b>(ii)</b> f′ = <span class="fr"><span>x·(1/x) − log x</span><span>x<sup>2</sup></span></span> = <span class="fr"><span>1 − log x</span><span>x<sup>2</sup></span></span> = 0 ⇒ log x = 1 ⇒ x = e</p>
+   <p><b>(iii)</b> f′ = <span class="fr"><span>50</span><span>2√x</span></span> − 0.5 = <span class="fr"><span>25</span><span>√x</span></span> − 0.5 = 0 ⇒ √x = 50 ⇒ x = 2500. (x = 0 is an end point of the domain x ≥ 0, not an interior point, so it is not a critical point.)</p>
+   <p><b>(iv)</b> f′ = 5e<sup>−x/3</sup> + 5x·(−<span class="fr"><span>1</span><span>3</span></span>)e<sup>−x/3</sup> = 5e<sup>−x/3</sup>(1 − <span class="fr"><span>x</span><span>3</span></span>) = 0 ⇒ x = 3 (e<sup>−x/3</sup> is never 0)</p>
+   <div class="fa">Answer: (i) <b>x = 1, 3</b> (ii) <b>x = e</b> (iii) <b>x = 2500</b> (iv) <b>x = 3</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-4-q2"><div class="q"><span class="qn">2</span><span>Intervals of increase and decrease: (i) x<sup>4</sup> − 8x<sup>3</sup> + 22x<sup>2</sup> − 24x + 1 (ii) (x + 2)<sup>3</sup>(x − 3)<sup>3</sup> (iii) x<sup>2</sup>e<sup>x</sup></span></div>
+  <div class="sol"><p><b>(i)</b> f′ = 4x<sup>3</sup> − 24x<sup>2</sup> + 44x − 24 = 4(x<sup>3</sup> − 6x<sup>2</sup> + 11x − 6) = 4(x − 1)(x − 2)(x − 3) (x = 1 makes the cubic 0, then divide).</p>
+   <p>Signs of the factors (x − 1)(x − 2)(x − 3): (−)(−)(−) for x &lt; 1, (+)(−)(−) on (1, 2), (+)(+)(−) on (2, 3), all + for x &gt; 3.</p>
+   <div class="tw"><table><tr><th>Interval</th><th>(−∞, 1)</th><th>(1, 2)</th><th>(2, 3)</th><th>(3, ∞)</th></tr>
+    <tr><td>f′</td><td>−</td><td>+</td><td>−</td><td>+</td></tr>
+    <tr><td>f</td><td>↓ dec.</td><td>↑ inc.</td><td>↓ dec.</td><td>↑ inc.</td></tr></table></div>
+   <p><b>(ii)</b> f′ = 3(x + 2)<sup>2</sup>(x − 3)<sup>3</sup> + 3(x + 2)<sup>3</sup>(x − 3)<sup>2</sup> = 3(x + 2)<sup>2</sup>(x − 3)<sup>2</sup>[(x − 3) + (x + 2)] = 3(x + 2)<sup>2</sup>(x − 3)<sup>2</sup>(2x − 1)</p>
+   <p>The squares are never negative, so the sign of f′ is the sign of (2x − 1): negative for x &lt; <span class="fr"><span>1</span><span>2</span></span>, positive for x &gt; <span class="fr"><span>1</span><span>2</span></span>. (At x = −2 and x = 3, f′ = 0 but the sign does not change.)</p>
+   <p><b>(iii)</b> f′ = 2xe<sup>x</sup> + x<sup>2</sup>e<sup>x</sup> = e<sup>x</sup>x(x + 2); e<sup>x</sup> &gt; 0 always. x(x + 2) &gt; 0 for x &lt; −2 or x &gt; 0; &lt; 0 for −2 &lt; x &lt; 0.</p>
+   <div class="fa">Answer: (i) increasing on <b>(1, 2) and (3, ∞)</b>, decreasing on <b>(−∞, 1) and (2, 3)</b> (ii) decreasing on <b>(−∞, <span class="fr"><span>1</span><span>2</span></span>)</b>, increasing on <b>(<span class="fr"><span>1</span><span>2</span></span>, ∞)</b> (iii) increasing on <b>(−∞, −2) and (0, ∞)</b>, decreasing on <b>(−2, 0)</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-4-q3"><div class="q"><span class="qn">3</span><span>Show that f(x) = log(1 + x) + <span class="fr"><span>1</span><span>1 + x</span></span> increases on (0, ∞).</span></div>
+  <div class="sol"><p>f′(x) = <span class="fr"><span>1</span><span>1 + x</span></span> − <span class="fr"><span>1</span><span>(1 + x)<sup>2</sup></span></span> = <span class="fr"><span>(1 + x) − 1</span><span>(1 + x)<sup>2</sup></span></span> = <span class="fr"><span>x</span><span>(1 + x)<sup>2</sup></span></span></p>
+   <p>For x &gt; 0: numerator x &gt; 0 and denominator (1 + x)<sup>2</sup> &gt; 0 ⇒ f′(x) &gt; 0. So f is increasing on (0, ∞).</p>
+   <div class="fa">Answer: f′(x) = <b><span class="fr"><span>x</span><span>(1 + x)<sup>2</sup></span></span> &gt; 0</b> on (0, ∞) ⇒ f is increasing (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-4-q4"><div class="q"><span class="qn">4</span><span>Prove that f(x) = x<sup>2</sup> − x + 1 is neither increasing nor decreasing on (0, 1).</span></div>
+  <div class="sol"><p>f′(x) = 2x − 1. On (0, <span class="fr"><span>1</span><span>2</span></span>): f′ &lt; 0 ⇒ f decreases. On (<span class="fr"><span>1</span><span>2</span></span>, 1): f′ &gt; 0 ⇒ f increases.</p>
+   <p>f falls and then rises inside (0, 1), so it is neither increasing nor decreasing on the whole interval. (E.g. f(0.2) = 0.84 &gt; f(0.5) = 0.75 &lt; f(0.8) = 0.84.)</p>
+   <div class="fa">Answer: f′ changes sign at <b>x = <span class="fr"><span>1</span><span>2</span></span></b> inside (0, 1) ⇒ <b>neither increasing nor decreasing</b> (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-4-q5"><div class="q"><span class="qn">5</span><span>Revenue R(x) = 240000 − (x − 500)<sup>2</sup>. When is R increasing and when decreasing?</span></div>
+  <div class="sol"><p>R′(x) = −2(x − 500)</p>
+   <p>x &lt; 500 ⇒ x − 500 &lt; 0 ⇒ R′ &gt; 0 ⇒ increasing. x &gt; 500 ⇒ R′ &lt; 0 ⇒ decreasing. (Revenue is highest, ₹2,40,000, at x = 500.)</p>
+   <div class="fa">Answer: R is <b>increasing for 0 &lt; x &lt; 500</b> and <b>decreasing for x &gt; 500</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-4-q6"><div class="q"><span class="qn">6</span><span>Units sold x = <span class="fr"><span>1</span><span>3</span></span>p<sup>2</sup> − 2p + 3 at price p. (i) Find R. (ii) Find the price intervals where R increases and decreases.</span></div>
+  <div class="sol"><p><b>(i)</b> R = p·x = p(<span class="fr"><span>1</span><span>3</span></span>p<sup>2</sup> − 2p + 3) = <span class="fr"><span>1</span><span>3</span></span>p<sup>3</sup> − 2p<sup>2</sup> + 3p</p>
+   <p><b>(ii)</b> <span class="fr"><span>dR</span><span>dp</span></span> = p<sup>2</sup> − 4p + 3 = (p − 1)(p − 3)</p>
+   <p>p &lt; 1: (−)(−) = + ⇒ increasing; 1 &lt; p &lt; 3: (+)(−) = − ⇒ decreasing; p &gt; 3: + ⇒ increasing. (Price is positive, so the first interval is 0 &lt; p &lt; 1.)</p>
+   <div class="bk">📕 Book note: the key prints R = <span class="fr"><span>1</span><span>3</span></span>p<sup>3</sup> − 2p<sup>2</sup> + 3; the last term must be <b>3p</b> (R = p × x, and x has the term 3). The intervals in the key are right.</div>
+   <div class="fa">Answer: (i) <b>R = <span class="fr"><span>1</span><span>3</span></span>p<sup>3</sup> − 2p<sup>2</sup> + 3p</b> (ii) increasing for <b>p &lt; 1 or p &gt; 3</b>, decreasing for <b>1 &lt; p &lt; 3</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-4-q7"><div class="q"><span class="qn">7</span><span>Total cost C(x) = 2x(<span class="fr"><span>x + 4</span><span>x + 3</span></span>) + 3. Show that the marginal cost falls continuously as output x increases.</span></div>
+  <div class="sol"><p>Simplify first: 2x(x + 4) = 2x<sup>2</sup> + 8x = (x + 3)(2x + 2) − 6, so C(x) = 2x + 2 − <span class="fr"><span>6</span><span>x + 3</span></span> + 3 = 2x + 5 − <span class="fr"><span>6</span><span>x + 3</span></span></p>
+   <p>MC = C′(x) = 2 + <span class="fr"><span>6</span><span>(x + 3)<sup>2</sup></span></span> (same as the quotient-rule form <span class="fr"><span>2(x<sup>2</sup> + 6x + 12)</span><span>(x + 3)<sup>2</sup></span></span>)</p>
+   <p><span class="fr"><span>d(MC)</span><span>dx</span></span> = −<span class="fr"><span>12</span><span>(x + 3)<sup>3</sup></span></span> &lt; 0 for every x ≥ 0 (output is never negative).</p>
+   <p>So MC is a decreasing function of x: it falls continuously as output rises (from ₹2.67 at x = 0 towards ₹2).</p>
+   <div class="fa">Answer: MC = <b>2 + <span class="fr"><span>6</span><span>(x + 3)<sup>2</sup></span></span></b> and <b><span class="fr"><span>d(MC)</span><span>dx</span></span> = −<span class="fr"><span>12</span><span>(x + 3)<sup>3</sup></span></span> &lt; 0</b> ⇒ MC falls continuously (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-4-q8"><div class="q"><span class="qn">8</span><span>p = 29 − x, C(x) = 45 + 11x, P = R − C. Find where the profit increases and decreases.</span></div>
+  <div class="sol"><p>R = px = 29x − x<sup>2</sup>; P(x) = 29x − x<sup>2</sup> − 45 − 11x = −x<sup>2</sup> + 18x − 45</p>
+   <p>P′(x) = 18 − 2x: positive for x &lt; 9, negative for x &gt; 9.</p>
+   <div class="fa">Answer: profit is <b>increasing on (0, 9)</b> and <b>decreasing on (9, ∞)</b></div></div></div>
+
+ <!-- ===================== EXERCISE 3.5 ===================== -->
+ <h3 class="sh" id="ex-3-5">✏️ Exercise 3.5 · Maxima and minima</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-3-5-q1">1</a><a href="#ex-3-5-q2">2</a><a href="#ex-3-5-q3">3</a><a href="#ex-3-5-q4">4</a><a href="#ex-3-5-q5">5</a><a href="#ex-3-5-q6">6</a><a href="#ex-3-5-q7">7</a><a href="#ex-3-5-q8">8</a></div>
+ <div class="memo"><h4>🧠 Second derivative test</h4>Solve f′(c) = 0. f″(c) &lt; 0 ⇒ <b>local maximum</b> at c; f″(c) &gt; 0 ⇒ <b>local minimum</b>; f″(c) = 0 ⇒ use the first derivative test (sign change of f′).</div>
+
+ <div class="ex bq" id="ex-3-5-q1"><div class="q"><span class="qn">1</span><span>Local maxima/minima and their values: (i) x<sup>2</sup> − 6x + 16 (ii) <span class="fr"><span>log x</span><span>x</span></span>, x &gt; 0 (iii) (1 − x<sup>2</sup>)e<sup>x</sup> (iv) <span class="fr"><span>x<sup>2</sup> − 7x + 6</span><span>x − 10</span></span> (v) 2x + <span class="fr"><span>1</span><span>2x</span></span></span></div>
+  <div class="sol"><p><b>(i)</b> f′ = 2x − 6 = 0 ⇒ x = 3; f″ = 2 &gt; 0 ⇒ local minimum. f(3) = 9 − 18 + 16 = 7</p>
+   <p><b>(ii)</b> f′ = <span class="fr"><span>1 − log x</span><span>x<sup>2</sup></span></span> = 0 ⇒ x = e. f′ &gt; 0 for x &lt; e and &lt; 0 for x &gt; e (+ to −) ⇒ local maximum (f″(e) = −<span class="fr"><span>1</span><span>e<sup>3</sup></span></span> &lt; 0). f(e) = <span class="fr"><span>log e</span><span>e</span></span> = <span class="fr"><span>1</span><span>e</span></span></p>
+   <p><b>(iii)</b> f′ = −2xe<sup>x</sup> + (1 − x<sup>2</sup>)e<sup>x</sup> = −e<sup>x</sup>(x<sup>2</sup> + 2x − 1) = 0 ⇒ x = −1 ± √2</p>
+   <p>f″ = −e<sup>x</sup>(x<sup>2</sup> + 4x + 1). At x = −1 + √2: f″ = −2√2e<sup>x</sup> &lt; 0 ⇒ local maximum, value (2√2 − 2)e<sup>√2 − 1</sup> ≈ 1.254.</p>
+   <p>At x = −1 − √2: f″ = 2√2e<sup>x</sup> &gt; 0 ⇒ local minimum, value −(2 + 2√2)e<sup>−(1 + √2)</sup> ≈ −0.432.</p>
+   <p><b>(iv)</b> f′ = <span class="fr"><span>(2x − 7)(x − 10) − (x<sup>2</sup> − 7x + 6)</span><span>(x − 10)<sup>2</sup></span></span> = <span class="fr"><span>x<sup>2</sup> − 20x + 64</span><span>(x − 10)<sup>2</sup></span></span> = <span class="fr"><span>(x − 4)(x − 16)</span><span>(x − 10)<sup>2</sup></span></span> = 0 ⇒ x = 4, 16</p>
+   <p>x = 4: f′ goes + to − ⇒ local maximum, f(4) = <span class="fr"><span>16 − 28 + 6</span><span>−6</span></span> = 1. x = 16: f′ goes − to + ⇒ local minimum, f(16) = <span class="fr"><span>256 − 112 + 6</span><span>6</span></span> = 25. (The local maximum value is smaller than the local minimum value; that is possible because the graph breaks at x = 10.)</p>
+   <p><b>(v)</b> f′ = 2 − <span class="fr"><span>1</span><span>2x<sup>2</sup></span></span> = 0 ⇒ x<sup>2</sup> = <span class="fr"><span>1</span><span>4</span></span> ⇒ x = ±<span class="fr"><span>1</span><span>2</span></span>; f″ = <span class="fr"><span>1</span><span>x<sup>3</sup></span></span>.</p>
+   <p>x = <span class="fr"><span>1</span><span>2</span></span>: f″ = 8 &gt; 0 ⇒ local minimum, f = 1 + 1 = 2. x = −<span class="fr"><span>1</span><span>2</span></span>: f″ = −8 &lt; 0 ⇒ local maximum, f = −1 − 1 = −2.</p>
+   <div class="bk">📕 Book note: for (iii) the key prints "x = −1 is a point of local maximum, value 4/e". That does not fit (1 − x<sup>2</sup>)e<sup>x</sup>: f′(−1) = 2e<sup>−1</sup> ≠ 0 and f(−1) = 0. It is the answer for <b>(1 − x)<sup>2</sup>e<sup>x</sup></b> (f′ = e<sup>x</sup>(x − 1)(x + 1): local max at x = −1, value 4/e, and also a local min at x = 1, value 0). For the question as printed the answer is the one worked above.</div>
+   <div class="fa">Answer: (i) local min at <b>x = 3</b>, value <b>7</b> (ii) local max at <b>x = e</b>, value <b><span class="fr"><span>1</span><span>e</span></span></b> (iii) local max at <b>x = √2 − 1</b>, value <b>(2√2 − 2)e<sup>√2 − 1</sup></b> ≈ 1.254; local min at <b>x = −1 − √2</b>, value <b>−(2 + 2√2)e<sup>−(1 + √2)</sup></b> ≈ −0.432 (iv) local max at <b>x = 4</b>, value <b>1</b>; local min at <b>x = 16</b>, value <b>25</b> (v) local min at <b>x = <span class="fr"><span>1</span><span>2</span></span></b>, value <b>2</b>; local max at <b>x = −<span class="fr"><span>1</span><span>2</span></span></b>, value <b>−2</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-5-q2"><div class="q"><span class="qn">2</span><span>Two positive numbers add up to 16. Find them if the product of their squares is to be maximum. <span class="pill">Not in 2026-27 exam</span></span></div>
+  <div class="sol"><p>Numbers x and 16 − x (0 &lt; x &lt; 16). S = x<sup>2</sup>(16 − x)<sup>2</sup>.</p>
+   <p>S′ = 2x(16 − x)<sup>2</sup> − 2x<sup>2</sup>(16 − x) = 2x(16 − x)(16 − 2x) = 0 ⇒ x = 8 (x = 0, 16 are not allowed)</p>
+   <p>S′ changes from + to − at x = 8 (or S″(8) = −256 &lt; 0) ⇒ maximum. Numbers 8 and 8; S = 64 × 64 = 4096.</p>
+   <div class="bk">📕 Book note: the key line reads "8,85. 200, ₹36,500": it is Q2's answer <b>8, 8</b> run together with Q5's answer <b>200, ₹36,500</b>.</div>
+   <div class="fa">Answer: <b>8 and 8</b> (maximum product of squares 4096)</div></div></div>
+
+ <div class="ex bq" id="ex-3-5-q3"><div class="q"><span class="qn">3</span><span>Show that of all rectangles with a given perimeter, the square has the largest area. <span class="pill">Not in 2026-27 exam</span></span></div>
+  <div class="sol"><p>Let the perimeter be P (fixed) and one side x. The other side = <span class="fr"><span>P</span><span>2</span></span> − x. Area A = x(<span class="fr"><span>P</span><span>2</span></span> − x) = <span class="fr"><span>P</span><span>2</span></span>x − x<sup>2</sup>.</p>
+   <p>A′ = <span class="fr"><span>P</span><span>2</span></span> − 2x = 0 ⇒ x = <span class="fr"><span>P</span><span>4</span></span>; A″ = −2 &lt; 0 ⇒ maximum.</p>
+   <p>Other side = <span class="fr"><span>P</span><span>2</span></span> − <span class="fr"><span>P</span><span>4</span></span> = <span class="fr"><span>P</span><span>4</span></span> = x. Both sides are equal, so the rectangle of largest area is a square (area <span class="fr"><span>P<sup>2</sup></span><span>16</span></span>).</p>
+   <div class="fa">Answer: area is greatest when both sides are <b><span class="fr"><span>P</span><span>4</span></span></b>, i.e. the rectangle is a <b>square</b> (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-5-q4"><div class="q"><span class="qn">4</span><span>Show that f(x) = x<sup>3</sup> − 6x<sup>2</sup> + 12x + 50 has neither a local maximum nor a local minimum.</span></div>
+  <div class="sol"><p>f′(x) = 3x<sup>2</sup> − 12x + 12 = 3(x − 2)<sup>2</sup> ≥ 0 for all x; f′ = 0 only at x = 2.</p>
+   <p>f″(x) = 6x − 12 = 0 at x = 2, so the second derivative test fails. First derivative test: f′ &gt; 0 on both sides of x = 2 (no change of sign).</p>
+   <p>So x = 2 is a point of inflexion, not an extreme point; f is increasing on R and has no local maximum or minimum.</p>
+   <div class="fa">Answer: f′ = <b>3(x − 2)<sup>2</sup></b> does not change sign at x = 2 ⇒ <b>no local maximum or minimum</b> (proved)</div></div></div>
+
+ <div class="ex bq" id="ex-3-5-q5"><div class="q"><span class="qn">5</span><span>Profit P(x) = (400 − x)x − 3500 (x ≥ 0 items per week). How many items give maximum profit? Find the maximum profit.</span></div>
+  <div class="sol"><p>P(x) = 400x − x<sup>2</sup> − 3500 ⇒ P′(x) = 400 − 2x = 0 ⇒ x = 200; P″ = −2 &lt; 0 ⇒ maximum.</p>
+   <p>P(200) = (400 − 200) × 200 − 3500 = 40000 − 3500 = ₹36,500</p>
+   <div class="fa">Answer: sell <b>200 items</b>; maximum profit <b>₹36,500</b> per week</div></div></div>
+
+ <div class="ex bq" id="ex-3-5-q6"><div class="q"><span class="qn">6</span><span>A tour operator charges ₹136 per passenger for 100 passengers, less ₹4 for every 10 passengers above 100. Find the number of passengers that maximises his receipts.</span></div>
+  <div class="sol"><p>Let there be n groups of 10 extra passengers: passengers = 100 + 10n, fare = 136 − 4n.</p>
+   <p>R(n) = (100 + 10n)(136 − 4n) ⇒ R′(n) = 10(136 − 4n) − 4(100 + 10n) = 960 − 80n = 0 ⇒ n = 12; R″ = −80 &lt; 0 ⇒ maximum.</p>
+   <p>Passengers = 100 + 120 = 220, fare = 136 − 48 = ₹88, receipts = 220 × 88 = ₹19,360.</p>
+   <p>(Same result with x = extra passengers: fare = 136 − 0.4x, R = (100 + x)(136 − 0.4x), R′ = 96 − 0.8x = 0 ⇒ x = 120.)</p>
+   <div class="fa">Answer: <b>220 passengers</b> (fare ₹88, receipts ₹19,360)</div></div></div>
+
+ <div class="ex bq" id="ex-3-5-q7"><div class="q"><span class="qn">7</span><span>p = 75 − 2x and C(x) = 350 + 12x + <span class="fr"><span>x<sup>2</sup></span><span>4</span></span>. Find the output and price for maximum profit, and the maximum profit.</span></div>
+  <div class="sol"><p>R = px = 75x − 2x<sup>2</sup>. P(x) = R − C = 75x − 2x<sup>2</sup> − 350 − 12x − <span class="fr"><span>x<sup>2</sup></span><span>4</span></span> = 63x − <span class="fr"><span>9</span><span>4</span></span>x<sup>2</sup> − 350</p>
+   <p>P′(x) = 63 − <span class="fr"><span>9</span><span>2</span></span>x = 0 ⇒ x = 14; P″ = −<span class="fr"><span>9</span><span>2</span></span> &lt; 0 ⇒ maximum.</p>
+   <p>Price p = 75 − 2(14) = ₹47. P(14) = 63(14) − <span class="fr"><span>9</span><span>4</span></span>(196) − 350 = 882 − 441 − 350 = ₹91</p>
+   <p>Check: R(14) = 14 × 47 = 658; C(14) = 350 + 168 + 49 = 567; P = 658 − 567 = 91 ✓</p>
+   <div class="bk">📕 Book note: the key prints the maximum profit as <b>₹83,323</b>. With the data given, P(14) = ₹658 − ₹567 = <b>₹91</b>. (x = 14 and p = ₹47 in the key are correct.)</div>
+   <div class="fa">Answer: <b>x = 14 units</b>, price <b>₹47</b>, maximum profit <b>₹91</b></div></div></div>
+
+ <div class="ex bq" id="ex-3-5-q8"><div class="q"><span class="qn">8</span><span>Fuel cost per hour ∝ (speed)<sup>2</sup>; it is ₹48 per hour at 16 km/h. Other costs are ₹300 per hour. Find the most economical speed.</span></div>
+  <div class="sol"><p>Fuel cost per hour = kv<sup>2</sup>: 48 = k(16)<sup>2</sup> ⇒ k = <span class="fr"><span>48</span><span>256</span></span> = <span class="fr"><span>3</span><span>16</span></span>. Total cost per hour = <span class="fr"><span>3</span><span>16</span></span>v<sup>2</sup> + 300.</p>
+   <p>The journey length is fixed, so minimise the cost <b>per km</b> = <span class="fr"><span>cost per hour</span><span>km per hour</span></span>: C(v) = <span class="fr"><span>3</span><span>16</span></span>v + <span class="fr"><span>300</span><span>v</span></span></p>
+   <p>C′(v) = <span class="fr"><span>3</span><span>16</span></span> − <span class="fr"><span>300</span><span>v<sup>2</sup></span></span> = 0 ⇒ v<sup>2</sup> = 1600 ⇒ v = 40 km/h; C″ = <span class="fr"><span>600</span><span>v<sup>3</sup></span></span> &gt; 0 ⇒ minimum.</p>
+   <p>Cost per km at 40 km/h = 7.5 + 7.5 = ₹15.</p>
+   <div class="trap"><h4>🪤 Trap</h4>Do not minimise the cost per <b>hour</b> (that would say "drive at 0 km/h"). Economy is about the cost of covering the distance, i.e. cost per km.</div>
+   <div class="fa">Answer: most economical speed = <b>40 km/h</b> (cost ₹15 per km)</div></div></div>
+
+ <!-- ===================== CASE STUDIES ===================== -->
+ <h3 class="sh" id="case">✏️ Case based questions</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#case-q1">Case I</a><a href="#case-q2">Case II</a></div>
+
+ <h4 class="ssh" id="case-study-i-fruit-trees">Case Study I · Fruit trees</h4>
+ <div class="ex bq" id="case-q1"><div class="q"><span class="qn">Case I</span><span>Up to 25 trees give 600 fruits per tree; 26 trees give 15210 fruits, 27 give 15390, 28 give 15540, and the pattern continues. x = trees above 25. (1) Fruits per tree: (i) 600 − 15x (ii) 600 + 15x (iii) 600x − 15 (iv) 600x + 15. (2) Total production: (i) (25 + x)(600 + 15x) (ii) (25 − x)(600 − 15x) (iii) (25 + x)(600 − 15x) (iv) (25 + x)(15x − 600). (3) Marginal production: (i) 225 + 30x (ii) 225 − 30x (iii) 225x + 30 (iv) 225x − 30. (4) Critical point: (i) 7 (ii) 8 (iii) 7.5 (iv) 8.5. (5) Trees for maximum production: (i) 30 or 31 (ii) 32 or 33 (iii) 33 or 34 (iv) 34 or 35.</span></div>
+  <div class="sol"><p><b>(1)</b> Per tree: 15210 ÷ 26 = 585, 15390 ÷ 27 = 570, 15540 ÷ 28 = 555. Each extra tree cuts the yield of every tree by 15 ⇒ 600 − 15x. <b>Option (i)</b>.</p>
+   <p><b>(2)</b> Total = (number of trees) × (fruits per tree) = (25 + x)(600 − 15x). <b>Option (iii)</b>.</p>
+   <p><b>(3)</b> P(x) = (25 + x)(600 − 15x) = 15000 + 225x − 15x<sup>2</sup> ⇒ P′(x) = 225 − 30x. <b>Option (ii)</b>.</p>
+   <p><b>(4)</b> 225 − 30x = 0 ⇒ x = 7.5 (P″ = −30 &lt; 0, a maximum). <b>Option (iii)</b>.</p>
+   <p><b>(5)</b> Trees must be whole: try x = 7 and x = 8. P(7) = 32 × 495 = 15840; P(8) = 33 × 480 = 15840 (equal, both just below P(7.5) = 15843.75). So grow 25 + 7 = 32 or 25 + 8 = 33 trees. <b>Option (ii)</b>.</p>
+   <div class="fa">Answer: (1) <b>(i) 600 − 15x</b> (2) <b>(iii) (25 + x)(600 − 15x)</b> (3) <b>(ii) 225 − 30x</b> (4) <b>(iii) 7.5</b> (5) <b>(ii) 32 or 33 trees</b></div></div></div>
+
+ <h4 class="ssh" id="case-study-ii-toy-factory-costs">Case Study II · Toy factory costs</h4>
+ <div class="ex bq" id="case-q2"><div class="q"><span class="qn">Case II</span><span>Costs (₹) for 100, 150, 200, 250, 300 toys: raw material 800–2400, production supply 2000–6000, freight 1000–3000 (all in proportion), property tax 5000 and salaries 20000 at every level. (1) Fixed cost: (i) number of toys (ii) raw material (iii) production supply (iv) salaries. (2) C(x): (i) 8x<sup>2</sup> + 30x + 25000 (ii) 8x<sup>2</sup> + 30x + 20000 (iii) 38x + 25000 (iv) 28x + 25000. (3) p = 5000 − 10x; R = (i) 5000x − 10x<sup>2</sup> (ii) 5000p − 10p<sup>2</sup> (iii) 5000 − 10x<sup>2</sup> (iv) 5000 − 10p<sup>2</sup>. (4) MR: (i) 5000 − 20x (ii) 5000 − 20p (iii) −20x (iv) −20p. (5) P(x): (i) −18x<sup>2</sup> + 4970x − 25000 (ii) −10x<sup>2</sup> + 4962x − 20000 (iii) 10x<sup>2</sup> + 4962x − 25000 (iv) −10x<sup>2</sup> + 4962x − 25000.</span></div>
+  <div class="sol"><p><b>(1)</b> A fixed cost does not change with output. Property tax (₹5000) and salaries (₹20000) stay the same at every level; of the options only <b>salaries</b> is a fixed cost. <b>Option (iv)</b>.</p>
+   <p><b>(2)</b> Per toy: raw material 800 ÷ 100 = ₹8, production supply 2000 ÷ 100 = ₹20, freight 1000 ÷ 100 = ₹10 (the same ratio in every row). Variable cost = (8 + 20 + 10)x = 38x; fixed cost = 5000 + 20000 = 25000 ⇒ C(x) = 38x + 25000. Check at x = 100: 3800 + 25000 = 28800 = 800 + 2000 + 1000 + 5000 + 20000 ✓. <b>Option (iii)</b>.</p>
+   <p><b>(3)</b> R = px = (5000 − 10x)x = 5000x − 10x<sup>2</sup>. <b>Option (i)</b>.</p>
+   <p><b>(4)</b> MR = <span class="fr"><span>dR</span><span>dx</span></span> = 5000 − 20x. <b>Option (i)</b>.</p>
+   <p><b>(5)</b> P = R − C = 5000x − 10x<sup>2</sup> − 38x − 25000 = −10x<sup>2</sup> + 4962x − 25000. <b>Option (iv)</b>.</p>
+   <div class="fa">Answer: (1) <b>(iv) salaries</b> (2) <b>(iii) 38x + 25000</b> (3) <b>(i) 5000x − 10x<sup>2</sup></b> (4) <b>(i) 5000 − 20x</b> (5) <b>(iv) −10x<sup>2</sup> + 4962x − 25000</b></div></div></div>
+
+ <!-- ===================== PROJECT ===================== -->
+ <h3 class="sh" id="project">✏️ Suggested project</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#project-q1">Plan</a></div>
+ <div class="ex bq" id="project-q1"><div class="q"><span class="qn">Project</span><span>Papaya seller: collect cost data and 30 days of price p and units sold x; fit a straight line p = a − bx; build C(x), R(x) and P(x); find where each increases or decreases, MC and MR, and the maximum profit.</span></div>
+  <div class="sol"><ol><li><b>Cost function.</b> Note the fixed costs per day (stall rent, licence, the cart) = F, and the cost per papaya (buying price + transport per papaya) = c. Then C(x) = cx + F.</li>
+   <li><b>Price data.</b> For 30 days write down the price p and the number sold x. Plot the 30 points (x, p) on graph paper; they should fall roughly on a line sloping down.</li>
+   <li><b>Price function.</b> Fit the line by least squares (regression, Class XI method, or a spreadsheet's SLOPE and INTERCEPT): p = a − bx.</li>
+   <li><b>Revenue and profit.</b> R(x) = px = ax − bx<sup>2</sup>; P(x) = R − C = −bx<sup>2</sup> + (a − c)x − F.</li>
+   <li><b>Analysis.</b> MC = c, MR = a − 2bx. R increases for x &lt; <span class="fr"><span>a</span><span>2b</span></span>; P′ = (a − c) − 2bx, so P increases for x &lt; <span class="fr"><span>a − c</span><span>2b</span></span> and decreases after it; P″ = −2b &lt; 0 gives the maximum profit at x = <span class="fr"><span>a − c</span><span>2b</span></span> (where MR = MC), price p = <span class="fr"><span>a + c</span><span>2</span></span>.</li>
+   <li><b>Report.</b> Table of data, the graph with the fitted line, the three functions, the working, and a short conclusion (best daily quantity and price, and whether the seller's actual price is close to it).</li></ol>
+   <div class="fa">Answer: a <b>plan</b>: C = cx + F, p = a − bx from the data, R = ax − bx<sup>2</sup>, maximum profit where <b>MR = MC</b>, i.e. x = <b><span class="fr"><span>a − c</span><span>2b</span></span></b></div></div></div>
+</section>
+
+    <nav class="pn"><a class="pn-prev" href="ch02-answers.html"><small>Previous</small><b>← Ch 2 · Matrices and Determinants</b></a><a class="pn-next" href="ch04-answers.html"><small>Next</small><b>→ Ch 4 · Integration and its Applications</b></a></nav>
+  </main>
+</div>
+<div class="rtoast" id="rtoast" hidden></div>
+<script src="../../../site/reader.js"></script>
+</body>
+</html>
