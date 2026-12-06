@@ -104,7 +104,7 @@ Equivalently, <b>P(E) = sum of the probabilities of the outcomes in E</b> (an ax
 <div class="two">
 <div class="ex"><div class="q">(Book Practice Q1) P(rain today) = 0.6. (a) P(no rain)? (b) Tomorrow's P(rain) = 0.4 — which day is more likely to have rain?</div>
 <div class="sol">(a) 1 − 0.6 = <span class="ans">0.4</span> (b) 0.6 &gt; 0.4 ⇒ <span class="ans">today</span></div></div>
-<div class="ex"><div class="q">(Book Practice Q2) 70% test positive for iron deficiency. P(has) and P(does not have)?</div>
+<div class="ex"><div class="q">(Book Practice Q2) In a health camp 70% of people test positive for iron deficiency. A person is picked at random: find P(has the deficiency) and P(does not have it).</div>
 <div class="sol"><span class="ans">0.7</span> and 1 − 0.7 = <span class="ans">0.3</span></div></div>
 </div>
 <div class="ex"><div class="q">Two dice are thrown. Find P(sum 7), P(doublet), P(sum ≥ 10). (Use the grid.)</div>
@@ -117,14 +117,14 @@ Equivalently, <b>P(E) = sum of the probabilities of the outcomes in E</b> (an ax
 <div class="ex"><div class="q">(Book Q17) A number is chosen from 1, 2, …, 30. P(prime)?</div>
 <div class="sol">Primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 = 10 ⇒ 10/30 = <span class="ans">1/3</span></div></div>
 </div>
-<div class="ex"><div class="q">(Book MCQ Q1) A card is drawn from a well-shuffled deck. P(neither a king nor a heart)?</div>
+<div class="ex"><div class="q">(Book MCQ Q1) A card is drawn from a well-shuffled deck. P(neither a king nor a heart)? (a) 11/26 (b) 9/13 (c) 10/13 (d) 12/13</div>
 <div class="sol">Kings or hearts = 4 + 13 − 1 (king of hearts) = 16. Neither = 52 − 16 = 36 ⇒ 36/52 = <span class="ans">9/13 (b)</span></div></div>
 
 <h3 class="sh">3. Types of Events (9.2.1, 9.2.2)</h3>
 <h4 class="ssh">(i) Independent and dependent events</h4>
 <div class="def"><div class="dt">Independent / Dependent</div>Events are <b>independent</b> if the probability of one is <b>completely unaffected</b> by the occurrence (or non-occurrence) of the other; otherwise they are <b>dependent</b>.
 <div class="fbig">A, B independent ⇔ P(A ∩ B) = P(A) × P(B) &nbsp;(⇔ P(A|B) = P(A))</div></div>
-<div class="ex"><div class="q">(Book — dependent events) A bag has 5 red and 4 yellow marbles. Two marbles are drawn one by one <b>without replacement</b>. A = first is red, B = second is red.</div>
+<div class="ex"><div class="q">(Book — dependent events) A bag has 5 red and 4 yellow marbles. Two marbles are drawn one by one <b>without replacement</b>. A = first is red, B = second is red. Are A and B independent or dependent? Find P(both red) and compare it with the "with replacement" value.</div>
 <div class="sol">P(A) = 5/9. Once a red is removed, 4 red remain out of 8: P(B | A) = 4/8 = ½ — the second draw depends on the first ⇒ <b>dependent</b>.<br>
 P(both red, without replacement) = 5/9 × 4/8 = <span class="ans">5/18</span>; with replacement it would be 5/9 × 5/9 = 25/81. Since these differ, the draws without replacement are not independent.
 <br><i>(The book's working of this example is muddled; the correct conclusion is the same: drawing without replacement ⇒ dependent.)</i></div></div>
@@ -178,9 +178,9 @@ Book: S<sub>1</sub> = covid +ve, S<sub>1</sub>′ = not covid +ve ⇒ exhaustive
 
 <div class="ex"><div class="q">(Book Practice Q7) A die is thrown once. A = even number, B = prime number. Are A and B (a) independent (b) mutually exclusive? Justify.</div>
 <div class="sol">A = {2, 4, 6}, B = {2, 3, 5}, A ∩ B = {2}.<br>(a) P(A∩B) = 1/6 but P(A)P(B) = ½ × ½ = ¼ ⇒ <span class="ans">not independent</span> (b) A ∩ B ≠ ∅ (outcome 2) ⇒ <span class="ans">not mutually exclusive</span></div></div>
-<div class="ex"><div class="q">(Book Practice Q3) Independent or not? (a) Head on a coin and 6 on a die (b) Drawing a red card, then another card from the same deck without replacement.</div>
+<div class="ex"><div class="q">(Book Practice Q3) Independent or not? (a) Head on a coin and 6 on a die (b) Drawing a red card, then another card from the same deck without replacement. Also MCQ Q7: which pairs are independent? (a) two cards drawn without replacement (b) head on the 1st toss, tail on the 2nd toss (c) even number on a die, then 5 on the next throw (d) both (b) and (c).</div>
 <div class="sol">(a) <span class="ans">Independent</span> — separate experiments, no influence. (b) <span class="ans">Not independent</span> — the first draw changes the deck (51 cards left). (MCQ Q7: (b) &amp; (c) independent ⇒ <b>(d)</b>.)</div></div>
-<div class="ex"><div class="q">(Book Q18) From 2 boys and 5 girls, two children are selected. A = both girls, B = one boy and one girl, C = at least one boy. Find probabilities and the mutually exclusive pairs.</div>
+<div class="ex"><div class="q">(Book Q18) From 2 boys and 5 girls, two children are selected. A = both girls, B = one boy and one girl, C = at least one boy. Find P(A), P(B), P(C) and say which pairs are mutually exclusive.</div>
 <div class="sol">n(S) = <sup>7</sup>C<sub>2</sub> = 21. P(A) = <sup>5</sup>C<sub>2</sub>/21 = <span class="ans">10/21</span>; P(B) = (2 × 5)/21 = <span class="ans">10/21</span>; P(C) = 1 − P(A) = <span class="ans">11/21</span>.<br>
 A∩B = ∅, A∩C = ∅ but B ⊂ C ⇒ ME pairs: <span class="ans">(A, B) and (A, C)</span></div></div>
 <div class="two">
@@ -215,29 +215,29 @@ A∩B = ∅, A∩C = ∅ but B ⊂ C ⇒ ME pairs: <span class="ans">(A, B) and 
 <text x="150" y="170" text-anchor="middle" fill="#555" font-size="9">Neither = 1 − P(A∪B)</text>
 </svg><div class="cap">Four regions of a two-event Venn diagram.</div></div>
 </div>
-<div class="ex"><div class="q">(Book Practice Q4) A, B mutually exclusive, P(A) = 0.35, P(B) = 0.45. Find P(A ∪ B) and its meaning.</div>
+<div class="ex"><div class="q">(Book Practice Q4) A, B mutually exclusive, P(A) = 0.35, P(B) = 0.45. Find P(A ∪ B) and its meaning. Also MCQ Q4: A, B mutually exclusive, P(A) = 0.3, P(B) = 0.4; P(A ∪ B) = ? (a) 0.12 (b) 0.7 (c) 1.0 (d) 0.5</div>
 <div class="sol">P(A ∪ B) = 0.35 + 0.45 = <span class="ans">0.80</span> — 80% chance that A or B happens (they can never happen together). (MCQ Q4: 0.3 + 0.4 = <b>0.7 (b)</b>)</div></div>
 <div class="two">
-<div class="ex"><div class="q">(Book MCQ Q9) 40 students: 28 cricket, 16 football, 10 both. P(at least one game)?</div>
+<div class="ex"><div class="q">(Book MCQ Q9) 40 students: 28 play cricket, 16 football, 10 both. A student is chosen at random: P(plays at least one game)? (a) 17/20 (b) 9/20 (c) 3/4 (d) 7/8</div>
 <div class="sol">n(C ∪ F) = 28 + 16 − 10 = 34 ⇒ 34/40 = <span class="ans">17/20 (a)</span></div></div>
-<div class="ex"><div class="q">(Book Q21) P(cleaning) = 0.44, P(filling) = 0.24, P(cleaning or filling) = 0.60. P(both)?</div>
+<div class="ex"><div class="q">(Book Q21) At a dentist's clinic, P(cleaning) = 0.44, P(filling) = 0.24, P(cleaning or filling) = 0.60. P(both)?</div>
 <div class="sol">P(C∩F) = 0.44 + 0.24 − 0.60 = <span class="ans">0.08</span> (8% have both)</div></div>
 </div>
 <div class="ex"><div class="q">(Book MCQ Q14) 70% like Maths, 40% like Science, 25% like both. P(likes only Maths)? (a) 25% (b) 45% (c) 30% (d) 15%</div>
 <div class="sol">Only Maths = 70% − 25% = <span class="ans">45% → (b)</span>. <i>The book's key prints (c) 30% — that is a misprint; 30% would be "only Maths" only if "both" were 40%.</i></div></div>
-<div class="ex"><div class="q">(Book Q20) Two cards are drawn from 52. P(both black or both kings)?</div>
+<div class="ex"><div class="q">(Book Q20) Two cards are drawn together from a pack of 52. P(both black or both kings)?</div>
 <div class="sol">n(S) = <sup>52</sup>C<sub>2</sub> = 1326. Both black: <sup>26</sup>C<sub>2</sub> = 325; both kings: <sup>4</sup>C<sub>2</sub> = 6; both black kings (♠K, ♣K): 1.<br>
 P = (325 + 6 − 1)/1326 = 330/1326 = <span class="ans">55/221</span>. <i>The book's answer 331/1326 forgets to subtract the overlap (adds instead) — use the addition rule correctly.</i></div></div>
 <div class="two">
-<div class="ex"><div class="q">(Book MCQ Q8) A coin is tossed 3 times. P(at least one head)?</div>
+<div class="ex"><div class="q">(Book MCQ Q8) A coin is tossed 3 times. P(at least one head)? (a) 1/8 (b) 3/8 (c) 7/8 (d) 1/2</div>
 <div class="sol">1 − P(TTT) = 1 − 1/8 = <span class="ans">7/8 (c)</span></div></div>
-<div class="ex"><div class="q">(Book MCQ Q15) P(success) = 0.35. P(no success in two independent trials)?</div>
+<div class="ex"><div class="q">(Book MCQ Q15) P(success) = 0.35. P(no success in two independent trials)? (a) 0.245 (b) 0.4225 (c) 0.65 (d) 0.09</div>
 <div class="sol">(1 − 0.35)<sup>2</sup> = 0.65<sup>2</sup> = <span class="ans">0.4225 (b)</span></div></div>
 </div>
 <div class="two">
-<div class="ex"><div class="q">(Book MCQ Q3) 5 red, 4 blue, 3 green balls; two drawn without replacement. P(both blue)?</div>
+<div class="ex"><div class="q">(Book MCQ Q3) 5 red, 4 blue, 3 green balls; two drawn without replacement. P(both blue)? (a) 1/11 (b) 3/22 (c) 2/33 (d) 4/33</div>
 <div class="sol">4/12 × 3/11 = 12/132 = <span class="ans">1/11 (a)</span> (or <sup>4</sup>C<sub>2</sub>/<sup>12</sup>C<sub>2</sub> = 6/66)</div></div>
-<div class="ex"><div class="q">(Book MCQ Q6) Two cards drawn without replacement. P(both aces)?</div>
+<div class="ex"><div class="q">(Book MCQ Q6) Two cards are drawn one after another without replacement from a pack of 52. P(both aces)? (a) 1/221 (b) 2/169 (c) 3/221 (d) 4/221</div>
 <div class="sol">4/52 × 3/51 = 12/2652 = <span class="ans">1/221 (a)</span></div></div>
 </div>
 
@@ -264,38 +264,38 @@ E = "at least two heads" = {HHH, HHT, HTH, THH} ⇒ P(E) = 4/8 = ½. F = "first 
 <div class="fbig">P(E|F) = <span class="fr"><span>Number of elementary events favourable to E ∩ F</span><span>Number of elementary events favourable to F</span></span> = <span class="fr"><span>P(E ∩ F)</span><span>P(F)</span></span>, &nbsp;P(F) ≠ 0</div>
 Read "P(E|F)" as "probability of E <b>given that</b> F has already occurred". F acts as the new sample space.
 Rearranged: <span class="f"><b>P(E ∩ F) = P(F) · P(E|F)</b></span> (multiplication rule). If E, F are independent, P(E|F) = P(E).</div>
-<div class="memo"><h4>🧠 "Given" goes DOWN</h4>The event after the bar (the given/condition) is the <b>denominator</b>: <span class="big">P(A|B) = P(A∩B) / P(B)</span> — "B is the boss below". (MCQ Q11 → (c))</div>
+<div class="memo"><h4>🧠 "Given" goes DOWN</h4>The event after the bar (the given/condition) is the <b>denominator</b>: <span class="big">P(A|B) = P(A∩B) / P(B)</span> — "B is the boss below". (MCQ Q11: P(A | B) = ? (a) P(A∪B)/P(B) (b) P(A∩B)/P(A) (c) P(A∩B)/P(B) (d) P(B)/P(A) → (c))</div>
 
-<div class="ex"><div class="q">(Book) A family has two children. P(both boys | at least one boy)?</div>
+<div class="ex"><div class="q">(Book) A family has two children. Given that at least one is a boy, find the probability that both are boys.</div>
 <div class="sol">S = {bb, bg, gb, gg}. E = both boys = {bb}; F = at least one boy = {bb, gb, bg}; E ∩ F = {bb}.<br>P(E|F) = n(E∩F)/n(F) = <span class="ans">1/3</span> (Check: (1/4)/(3/4) = 1/3)</div></div>
 <div class="two">
-<div class="ex"><div class="q">(Book CYP 9.3 Q1) Of 100 car buyers, 40 bought alarms, 30 bucket seats, 20 both. P(bucket seats | alarm)?</div>
+<div class="ex"><div class="q">(Book CYP 9.3 Q1) Of 100 car buyers, 40 bought alarms, 30 bucket seats, 20 both. A buyer chosen at random bought an alarm: P(he also bought bucket seats)?</div>
 <div class="sol">P(B|A) = n(A∩B)/n(A) = 20/40 = <span class="ans">0.5</span></div></div>
 <div class="ex"><div class="q">(Book Practice Q6) Class of 40: 25 study Maths, 18 Science, 10 both. P(Science | Maths)?</div>
 <div class="sol">P(S|M) = 10/25 = <span class="ans">0.4</span></div></div>
 </div>
-<div class="ex"><div class="q">(Book CYP 9.3 Q2) Find P(male | owns a pet).</div>
+<div class="ex"><div class="q">(Book CYP 9.3 Q2) In a survey the joint probabilities are: male with pets 0.41, male without pets 0.08, female with pets 0.45, female without pets 0.06. A person chosen at random owns a pet: find P(male | owns a pet).</div>
 <div class="sol"><table class="c" style="width:auto;margin:2px 0"><tr><th></th><th>Have pets</th><th>No pets</th><th>Total</th></tr>
 <tr><td><b>Male</b></td><td>0.41</td><td>0.08</td><td>0.49</td></tr><tr><td><b>Female</b></td><td>0.45</td><td>0.06</td><td>0.51</td></tr><tr><td><b>Total</b></td><td>0.86</td><td>0.14</td><td>1</td></tr></table>
 P(M|Pet) = P(M ∩ Pet)/P(Pet) = 0.41/0.86 ≈ <span class="ans">0.477 (47.7%)</span> — divide by the <b>column total</b> of the given condition.</div></div>
 <div class="two">
-<div class="ex"><div class="q">(Book Practice Q8) 30% of drivers are young (Y); P(accident | young) = 0.4. P(accident and young)?</div>
+<div class="ex"><div class="q">(Book Practice Q8) 30% of drivers are young (Y); P(accident | young) = 0.4. Find P(a driver is young and has an accident).</div>
 <div class="sol">P(A ∩ Y) = P(Y) × P(A|Y) = 0.3 × 0.4 = <span class="ans">0.12</span></div></div>
-<div class="ex"><div class="q">(Book Q22) 5% of bulbs are defective; P(fails test | defective) = 0.9. P(defective and fails)?</div>
+<div class="ex"><div class="q">(Book Q22) 5% of bulbs are defective; P(fails the test | defective) = 0.9. Find P(a bulb is defective and fails the test).</div>
 <div class="sol">0.05 × 0.9 = 0.045 = <span class="ans">9/200</span></div></div>
 </div>
-<div class="ex"><div class="q">(Book MCQs) Q5: P(A) = 2/5, P(B|A) = ½ ⇒ P(A∩B)? · Q10: card is black; P(spade)? · Q13: die; A = even, B = multiple of 3; P(A|B)? · Q12: P(A∩B) = P(A)P(B) means?</div>
+<div class="ex"><div class="q">(Book MCQs) Q5: P(A) = 2/5, P(B|A) = ½. P(A∩B) = ? (a) 1/10 (b) 2/5 (c) 1/5 (d) 3/10 · Q10: a card drawn from a pack is black; P(it is a spade)? (a) 1/26 (b) 1/4 (c) 1/2 (d) 1/13 · Q13: a die is thrown; A = even number, B = multiple of 3; P(A|B) = ? (a) 1 (b) 2/3 (c) 1/2 (d) 1/3 · Q12: if P(A∩B) = P(A)P(B), A and B are (a) mutually exclusive (b) dependent (c) independent (d) exhaustive</div>
 <div class="sol">Q5: 2/5 × ½ = <span class="ans">1/5 (c)</span> · Q10: 13 spades among 26 black = <span class="ans">½ (c)</span> · Q13: B = {3, 6}, A∩B = {6} ⇒ <span class="ans">½ (c)</span> · Q12: <span class="ans">independent (c)</span></div></div>
 
 <h4 class="ssh">Case studies (book Q23–Q26)</h4>
-<div class="ex"><div class="q">(Case 1 — Clubs) 100 students: Music M = 55, Dance D = 40, both = 25. (a) P(M|D) (b) only one club (c) neither (d) are M and D independent?</div>
+<div class="ex"><div class="q">(Case 1 — Clubs) 100 students: Music M = 55, Dance D = 40, both = 25. A student is chosen at random. Find (a) P(M|D) (b) P(in only one club) (c) P(in neither club) (d) Are M and D independent?</div>
 <div class="sol">(a) P(M|D) = 25/40 = <span class="ans">5/8 = 0.625</span> (b) only M = 30, only D = 15 ⇒ 45/100 = <span class="ans">0.45</span> (c) n(M∪D) = 55 + 40 − 25 = 70 ⇒ neither = <span class="ans">0.30</span><br>
 (d) P(M)P(D) = 0.55 × 0.40 = 0.22 ≠ P(M∩D) = 0.25 ⇒ <span class="ans">not independent</span> (also P(M|D) = 0.625 ≠ P(M) = 0.55)</div></div>
-<div class="ex"><div class="q">(Case 2 — Hospital) 200 patients: Diabetes D = 80, High BP B = 65, both = 35. (a) P(B|D) (b) only diabetes (c) neither (d) D and B mutually exclusive?</div>
+<div class="ex"><div class="q">(Case 2 — Hospital) 200 patients: Diabetes D = 80, High BP B = 65, both = 35. A patient is chosen at random. Find (a) P(B|D) (b) P(only diabetes) (c) P(neither) (d) Are D and B mutually exclusive?</div>
 <div class="sol">(a) 35/80 = <span class="ans">7/16 = 0.4375</span> (b) (80 − 35)/200 = <span class="ans">0.225</span> (c) n(D∪B) = 110 ⇒ 90/200 = <span class="ans">9/20 = 0.45</span> (d) D ∩ B has 35 patients ≠ ∅ ⇒ <span class="ans">not ME</span></div></div>
-<div class="ex"><div class="q">(Case 3 — Sports academy) P(C) = 0.6, P(F) = 0.5, P(C∩F) = 0.3. (a) P(C|F) (b) at least one sport (c) exactly one (d) independent?</div>
+<div class="ex"><div class="q">(Case 3 — Sports academy) 60% of trainees play Cricket (C), 50% Football (F), 30% both: P(C) = 0.6, P(F) = 0.5, P(C∩F) = 0.3. Find (a) P(C|F) (b) P(at least one sport) (c) P(exactly one sport) (d) Are C and F independent?</div>
 <div class="sol">(a) 0.3/0.5 = <span class="ans">0.6</span> (b) 0.6 + 0.5 − 0.3 = <span class="ans">0.8</span> (c) 0.8 − 0.3 = <span class="ans">0.5</span> (d) P(C)P(F) = 0.30 = P(C∩F) ⇒ <span class="ans">independent</span> (also P(C|F) = P(C))</div></div>
-<div class="ex"><div class="q">(Case 4 — Cards) Two cards drawn successively without replacement. (a) P(2nd Queen | 1st Queen) (b) both spades (c) at least one spade (d) why not independent?</div>
+<div class="ex"><div class="q">(Case 4 — Cards) Two cards are drawn one after another without replacement from a pack of 52. Find (a) P(2nd is a Queen | 1st is a Queen) (b) P(both spades) (c) P(at least one spade) (d) Using (a), explain why the two draws are not independent.</div>
 <div class="sol">(a) 3 queens left in 51: <span class="ans">3/51 = 1/17</span> (b) 13/52 × 12/51 = <span class="ans">13/221 (= 1/17)</span><br>
 (c) 1 − P(no spade) = 1 − (39/52)(38/51) = 1 − 19/34 = <span class="ans">15/34</span><br>
 (d) P(2nd Q | 1st Q) = 1/17 ≠ P(2nd Q) = 1/13 — the first draw changes the deck ⇒ <span class="ans">dependent</span></div></div>
