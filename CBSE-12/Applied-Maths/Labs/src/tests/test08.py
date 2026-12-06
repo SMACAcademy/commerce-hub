@@ -81,6 +81,61 @@ def py_gen(g):
     if t == 'rel': return ('list', [x / p['p'][0] * 100 for x in p['p']])
     return None
 
+# ---------- upgrade (2026-12-06): example dropdowns (xbox) + animations on every concept tab ----------
+import re
+XBT = {'xcp': 'comp', 'xma': 'ma', 'xls': 'ls', 'xcv': 'compare', 'xix': 'extra'}
+def lsX(y, y0):
+    n = len(y); A = y0 + (n - 1) / 2; h = 1 if n % 2 else 0.5
+    return [(y0 + i - A) / h for i in range(n)]
+def sse(y, y0, a, b): return sum((v - a - b * x) ** 2 for v, x in zip(y, lsX(y, y0)))
+FMCG = [310, 342, 335, 318, 352, 380, 371, 356, 390, 418]
+# answers of the dropdown items that are not built from a template, worked out here
+XEXP = {'Ice-cream parlour: the summer peak': 'seasonal', 'Cement sales and the building boom': 'cyclical', 'A warehouse fire stops dispatches': 'irregular', 'UPI payments since 2016': 'trend',
+        'A retail chain: 40 stores × 36 months': 'pooled', 'Quarterly pattern: which MA period?': 4,
+        'Q12: MA and least squares for 2003': L([sum(Q12[1:4]) / 3, ls(Q12, 2001)[2][2]]), 'Sweet shop: how many trend values?': L([len(ma(SHOP, 3)), len(SHOP)]),
+        'Sum of the deviations': 'a', "Why can't a moving average forecast?": 'a', "Next year's sales target": 'a', 'Between Laspeyres and Paasche': 'a',
+        'Q12: a guessed line vs least squares': L([sse(Q12, 2001, 280, 80), sse(Q12, 2001, *ls(Q12, 2001)[:2])]),
+        "Store manager's line vs least squares": L([sse(SHOP, 2019, 50, 3), sse(SHOP, 2019, *ls(SHOP, 2019)[:2])])}
+# hand cross-checks of the commerce numbers quoted in the "Commerce in action" texts
+assert abs(ma([48, 52, 55, 51, 57, 63, 60, 66, 71, 68, 74], 5)[3] - 59.4) < 1e-9 and abs(ls(FMCG, 2016)[3](2026) - 410.5333) < 1e-3 and abs(ls([42, 55, 61, 68, 74, 83], 2020)[3](2027) - 98.419) < 1e-3
+assert sse(Q12, 2001, 280, 80) == 13925 and abs(sse(Q12, 2001, 275, 81.5) - 13777.5) < 1e-9 and sse(SHOP, 2019, 50, 3) == 19 and abs(idx([('r', 48, 56, 25, 0), ('d', 110, 132, 8, 0), ('o', 150, 165, 5, 0), ('s', 42, 46, 6, 0)], 'las') - 115.41) < 0.005
+SCN = [(r'every (winter|summer|monsoon|May)|rush every year|same quarter every year|wedding season', 'Seasonal'), (r'risen steadily|fallen year after year|fallen over several decades|grown for', 'Secular trend'),
+       (r'alternate every|business cycle|boom and a slump', 'Cyclical'), (r'strike|earthquake|flood|lockdown|cyclone', 'Irregular')]
+KND = [(r'Monthly sales of one shop|Daily opening price', 'Time-series data'), (r'Marks of|Prices of 30 shares', 'Cross-sectional data'), (r'GDP of|car makers', 'Pooled data')]
+GIQ = [('base-year quantities as weights', 'Laspeyres'), ('current-year quantities as weights', 'Paasche'), ('geometric mean of Laspeyres', 'Fisher'), ('satisfies the time-reversal', 'Fisher'), ('fails which test', 'Unit test'),
+       ('+ q<sub>1</sub>) as weights', 'Marshall–Edgeworth'), ('purchasing power', 'Consumer price index'), ('(IIP)', 'Quantity index'), ('checks P<sub>01</sub>', 'Time-reversal test')]
+def classify(q):
+    """The answer of a generated word question, read from its wording (independent of the lab's answer)."""
+    rules = KND if 'which kind of data' in q else SCN if 'Which component' in q else None
+    if rules: hits = [a for r, a in rules if re.search(r, q)]; return hits[0] if len(hits) == 1 else None
+    hits = [a for k, a in GIQ if k in q]; return hits[0] if len(hits) == 1 else None
+def py_item(tp, p, q):
+    if tp == 'word': return classify(q)
+    if tp == 'idx' and isinstance(p['m'], list): return L([idx([(r['n'], r['p0'], r['p1'], r['q0'], r['q1']) for r in p['it']], m) for m in p['m']], 6)
+    r = py_gen({'tpl': tp, 'p': p})
+    if r is None: return None
+    return r[1] if r[0] == 'num' else L(r[1], 6)
+def strip(h): return re.sub(r'<[a-zA-Z/][^>]*>', '', h).replace('&lt;', '<').replace('&gt;', '>').strip()
+def bold(step):
+    m = re.search(r'<b>(.*?)</b>', step); return strip(m.group(1)) if m else ''
+def nums_in(s):
+    out = []
+    for x in re.findall(r'-?\d*\.?\d+(?:/\d+)?', s.replace('−', '-').replace(',', ' ')):
+        a, _, d = x.partition('/'); out.append(float(a) / float(d) if d else float(a))
+    return out
+def close(x, e): return abs(x - e) <= max(0.006, 6e-4 * abs(e)) or (x == round(x) and abs(x - e) <= 0.5)   # 2-decimal rounding, or a whole-number answer
+def same(e, b):
+    """Does the bold answer b show the expected answer e (number, option letter, list of numbers or words)?"""
+    if isinstance(e, (int, float)): ns = nums_in(b); return bool(ns) and close(ns[-1], e)
+    e = str(e)
+    if re.fullmatch('[a-d]', e): return b.lower().startswith(f'({e})')
+    if re.fullmatch(r'[-\d.,\s]+', e):
+        ne = nums_in(e.replace(',', ' ')); nb = nums_in(re.sub(r'^[^:]*–[^:]*:\s*', '', b))
+        if len(nb) >= len(ne) and all(close(x, y) for x, y in zip(nb, ne)): return True
+        return len(nb) == 2 * len(ne) and all(close(x, y) for x, y in zip(nb[1::2], ne))      # "2005 100, 2010 140, …"
+    w = lambda z: set(re.findall(r'[a-z]+', z.lower())); return w(e) <= w(b)
+JS_ITEM = 'it => ({t:it.t, tag:it.tag, id:it.id || null, tp:it.tp || null, p:it.p ? JSON.parse(JSON.stringify(it.p)) : null, key:it.key || null, steps:it.steps, biz:it.biz || "", q:it.q})'
+
 URL = 'file:///' + _LABS.replace('\\', '/') + '/chapter-labs/Time_Series_Lab.html'
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={'width':1280, 'height':900}); errs = []
@@ -151,10 +206,56 @@ with sync_playwright() as pw:
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
     pg.click('#tabs [data-tab="ma"]'); pg.click('[data-ma="ex10"]'); pg.screenshot(path=f'{SH}/ma_ex10.png', full_page=True)
     pg.click('#tabs [data-tab="ls"]'); pg.click('[data-ls="ex12"]'); pg.screenshot(path=f'{SH}/ls_ex12.png', full_page=True)
-    m = b.new_page(viewport={'width':390, 'height':800}); m.goto(URL)
+    # ---------- example dropdowns + animations ----------
+    xprob, xui, xtags, ngen = [], [], {}, {}
+    for pre, tab in XBT.items():
+        pg.click(f'#tabs [data-tab="{tab}"]'); pg.wait_for_timeout(150); e0 = len(errs)
+        if pg.evaluate('document.querySelectorAll("#main .bizcard").length') < 2: xui.append(('commerce cards', tab))
+        while pg.evaluate(f'xbItems("{pre}").filter(x => x.tag === "New").length') < 53: pg.click(f'[data-xb="{pre}"] [data-xb-gen]')
+        its = pg.evaluate(f'xbItems("{pre}").map({JS_ITEM})'); tg = {}
+        for i, it in enumerate(its):
+            tg[it['tag']] = tg.get(it['tag'], 0) + 1
+            if not it['steps'] or not it['steps'][-1].startswith('Answer:'): xui.append(('no Answer line', pre, it['t']))
+            if it['tag'] == 'Commerce' and not it['biz']: xui.append(('commerce item without biz', pre, it['t']))
+            if re.search(r'undefined|NaN|Infinity|\bnull\b|\[object', it['t'] + it['q'] + ''.join(it['steps'])): xui.append(('bad text', pre, it['t']))
+            if it['t'] in XEXP: e = XEXP[it['t']]
+            elif it['id']: e = exp[it['id']] if it['id'] in exp else typed.get(it['id'])
+            elif it['tp']: e = py_item(it['tp'], it['p'], it['q'])
+            else: e = None
+            if e is None: xprob.append(('NO EXPECTED ANSWER', pre, it['t'])); continue
+            if it['key'] and it['key'] != e: xprob.append(('key', pre, it['t'], it['key'], e))
+            b0 = bold(it['steps'][-1])
+            if not same(e, b0): xprob.append((pre, it['t'], b0[:70], e))
+            pg.select_option(f'[data-xb="{pre}"] select', str(i))
+            try: pg.evaluate(f'[0, 0.25, 0.5, 0.75, 1].forEach(t => PLAY["{pre}"].frame(t))')
+            except Exception as ex: xui.append(('animation', pre, it['t'], str(ex)[:100]))
+        xtags[pre] = tg; ngen[pre] = tg.get('New', 0)
+        if not 10 <= len(its) - tg.get('New', 0) <= 20 or not tg.get('Commerce'): xui.append(('fixed items', pre, tg))
+        pg.click(f'[data-xb="{pre}"] [data-xb-step]'); n1 = pg.inner_text(f'[data-xb="{pre}"] .xb-n'); pg.click(f'[data-xb="{pre}"] [data-xb-all]'); n2 = pg.inner_text(f'[data-xb="{pre}"] .xb-n')
+        if not n1.startswith('1 /') or n2.split(' / ')[0] != n2.split(' / ')[1].split(' ')[0]: xui.append(('step reveal', pre, n1, n2))
+        for v in (0, 500, 1000):
+            pg.evaluate(f'(() => {{ const e = document.querySelector("[data-scrub=\\"{pre}\\"]"); e.value = {v}; e.dispatchEvent(new Event("input")); }})()')
+            if abs(pg.evaluate(f'PLAY["{pre}"].t') - v / 1000) > 1e-9: xui.append(('scrub', pre, v))
+        pg.select_option(f'[data-xb="{pre}"] select', '0'); pg.click(f'[data-play="{pre}"]')
+        try: pg.wait_for_function(f'PLAY["{pre}"].t >= 1', timeout=15000)
+        except Exception: xui.append(('play did not reach t = 1', pre))
+        if len(errs) > e0: xui.append(('errors', pre, errs[e0:e0 + 2]))
+        pg.screenshot(path=f'{SH}/x_{tab}.png', full_page=True)
+    print('dropdown tags', xtags)
+    print('generated per dropdown', ngen)
+    print('dropdown answer problems', xprob[:8], len(xprob))
+    print('dropdown/animation UI problems', xui[:8])
+    m = b.new_page(viewport={'width':390, 'height':800}); m.on('pageerror', lambda e: errs.append('mobile ' + str(e))); m.goto(URL)
     for t in tabs:
         m.click(f'#tabs [data-tab="{t}"]'); m.wait_for_timeout(150)
         sw = m.evaluate('document.documentElement.scrollWidth')
         if sw > 392: print('mobile overflow', t, sw)
         if t in ('start', 'comp', 'ma', 'ls', 'compare', 'extra', 'ex', 'which'): m.screenshot(path=f'{SH}/m_{t}.png', full_page=True)
+    for pre, tab in XBT.items():
+        m.click(f'#tabs [data-tab="{tab}"]'); m.wait_for_timeout(120); n = m.evaluate(f'xbItems("{pre}").length'); wide = []
+        for i in range(n):
+            m.select_option(f'[data-xb="{pre}"] select', str(i)); m.evaluate(f'PLAY["{pre}"].frame(0.5)')
+            if m.evaluate('document.documentElement.scrollWidth') > 392: wide.append(i)
+        if wide: print('mobile overflow in dropdown', pre, wide[:6])
+        m.evaluate(f'PLAY["{pre}"].frame(1)'); m.screenshot(path=f'{SH}/m_x_{tab}.png', full_page=True)
     print('ERRORS', errs)

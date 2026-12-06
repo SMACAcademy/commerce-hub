@@ -72,6 +72,68 @@ def py_gen(name, p, ans):
     if name == 'sched' and len(p.get('ask', ['awt'])) == 1: return fcfs_sjf([(q['at'], q['bt']) for q in p['P']], p['alg'])[1]
     return None
 
+
+# ---------- upgrade checks (2026-12-06): example dropdowns, animations, commerce cards ----------
+import re, json
+def bold_of(step):
+    m = re.findall(r'<b>(.*?)</b>', step, re.S); t = ' '.join(m) if m else step
+    t = re.sub(r'<[a-zA-Z/][^>]*>', ' ', t).replace('−', '-').replace('&lt;', '<').replace('&gt;', '>')
+    return re.sub(r'(?<=\d),(?=\d)', '', t)
+def toks(t):
+    out = []
+    for m in re.finditer(r'(-?\d+)\s+(\d+)/(\d+)|-?\d*\.?\d+(?:/\d+)?', t):
+        if m.group(1): out.append(int(m.group(1)) + int(m.group(2)) / int(m.group(3)))
+        else:
+            x = m.group(0); a, _, b = x.partition('/'); out.append(float(a) / float(b) if b else float(a))
+    return out
+def close(u, v): return abs(u - v) <= max(0.006, 0.002 * abs(v)) + 1e-9
+SCENE_JS = '''(() => { const p = PLAY["%s"]; if (!p) return "no player"; p.frame(0); p.frame(0.5); p.frame(1); const it = xbItems("%s")[%d], key = it.sc && it.sc.key;
+  const res = JSON.parse(document.getElementById("sc-%s").dataset.res || "{}"); return key ? [key, res[key], it.sc.want != null ? it.sc.want : (isNaN(it.ans) ? null : it.ans)] : null; })()'''
+GEN_JS = '''Array.from({length:60}, () => { const i = XB["%s"].gen(); return {tpl:i.tpl, p:i.p, ans:isNaN(i.ans) ? null : i.ans, last:i.steps[i.steps.length - 1], all:i.q + i.steps.join(" ")}; })'''
+SHOWN_JS = '''(() => { const l = [...document.querySelectorAll('[data-xb="%s"] .xb-st li')]; return [l.filter(x => !x.hidden).length, l.length]; })()'''
+def ftime(h): return f"{(h + 11) % 12 + 1}:00 {'am' if h < 12 else 'pm'}"
+def py_check(tpl, p, ans, last):
+    """Recompute any template item in Python and check the bold answer of its last step. None = fine."""
+    b = bold_of(last); tk = toks(b)
+    if not last.startswith('Answer:'): return 'no Answer line'
+    want = py_gen(tpl, p, ans)
+    if tpl == 'gainMix':
+        P, Q = p['g2'] - p['gm'], p['gm'] - p['g1']; a = p['tot'] * P / (P + Q); bb = p['tot'] - a
+        want = a if p.get('ask') == 1 else bb if p.get('ask') == 2 else None
+        if want is None: return None if len(tk) >= 2 and close(tk[0], a) and close(tk[1], bb) else f'gainMix {tk}'
+    if tpl == 'share':
+        w = [sum(x * t for x, t in c) for c in p['cap']]; S = sum(w); sh = [p['P'] * x / S for x in w]
+        if p.get('ask') is not None: want = sh[p['ask']]
+        else: return None if len(tk) == len(sh) and all(close(u, v) for u, v in zip(tk, sh)) else f'share {tk} vs {sh}'
+    if tpl == 'sched':
+        P = [(q['at'], q['bt']) for q in p['P']]; r = fcfs_sjf(P, p['alg']); mm = {'end': r[0], 'awt': r[1], 'atat': r[2]}
+        w = [mm[a] for a in p.get('ask', ['awt'])]; return None if len(tk) == len(w) and all(close(u, v) for u, v in zip(tk, w)) else f'sched {tk} vs {w}'
+    if want is not None:
+        if ans is None or not close(ans, want): return f'ans {ans} vs python {want}'
+        cand = [tk[-1]] if tpl == 'fn' else tk[:1] + tk[-1:]
+        return None if any(close(u, want) for u in cand) else f'bold {b!r} vs {want}'
+    if tpl == 'hours': return None if ftime((p['h0'] + p['n']) % 24) in b else f'hours {b!r}'
+    if tpl == 'cls':
+        xs = [x for x in range(p['lo'], p['hi'] + 1) if x % p['m'] == p['r'] % p['m'] and (not p.get('strict') or p['lo'] < x < p['hi'])]
+        return None if tk == xs else f'cls {tk} vs {xs}'
+    if tpl == 'congr': return None if b.strip().startswith('Yes' if (p['a'] - p['b']) % p['m'] == 0 else 'No') else f'congr {b!r}'
+    if tpl == 'allig':
+        P, Q = p['d'] - p['mn'], p['mn'] - p['c']; return None if len(tk) == 2 and close(tk[0] / tk[1], P / Q) else f'allig {tk} vs {P}:{Q}'
+    if tpl == 'boatBS': return None if len(tk) == 2 and close(tk[0], (p['dn'] + p['up']) / 2) and close(tk[1], (p['dn'] - p['up']) / 2) else f'boatBS {tk}'
+    if tpl == 'amgm': return None if close(tk[0], (p['a'] + p['b']) / 2) and close(tk[1], math.sqrt(p['a'] * p['b'])) else f'amgm {tk}'
+    if tpl == 'ineqLin':
+        k = (Fr(str(p['c'])) - Fr(str(p['b']))) / Fr(str(p['a'])); op = p['op']
+        if p['a'] < 0: op = {'<': '>', '≤': '≥', '>': '<', '≥': '≤'}[op]
+        return None if op in b and tk and close(tk[0], float(k)) else f'ineq {b!r} vs {op} {k}'
+    return f'no Python check for {tpl}'
+def item_check(i):
+    if i['id'] in exp:
+        w = exp[i['id']]; tk = toks(bold_of(i['last']))
+        return None if i['ans'] is not None and close(i['ans'], w) and any(close(u, w) for u in tk[:1] + tk[-1:]) else ('book', w, bold_of(i['last'])[:60])
+    if i['id'] in typed: return None   # non-numeric book answer: typed in and accepted in the Examples tab above
+    return py_check(i['tpl'], i['p'], i['ans'], i['last']) if i['tpl'] != 'custom' else 'unchecked custom item'
+CONCEPT = ['mod', 'mix', 'boat', 'tank', 'race', 'ineq', 'extra']
+
 URL = 'file:///' + _LABS.replace('\\', '/') + '/chapter-labs/Numbers_Numerical_Applications_Lab.html'
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={'width':1280, 'height':900}); errs = []
@@ -132,6 +194,43 @@ with sync_playwright() as pw:
     pg.click('#tabs [data-tab="race"]'); print('  race chain:', pg.inner_text('#chOut').split('\n')[-1])
     pg.click('#tabs [data-tab="extra"]'); pg.select_option('#scR', 'SJF'); print('  sched:', pg.inner_text('#scOut').split('\n')[-1])
     pg.click('#tabs [data-tab="ineq"]'); print('  ineq:', pg.inner_text('#lnOut').split('\n')[-1])
+    # ===== upgrade: every concept tab: animation, example dropdown, commerce cards =====
+    xb_bad, xb_count, scene_bad, gen_bad, ui_bad, play_bad = [], {}, [], [], [], []
+    for t in CONCEPT:
+        pg.click(f'#tabs [data-tab="{t}"]'); pg.wait_for_timeout(150)
+        nb = pg.evaluate('document.querySelectorAll("#main .bizcard").length')
+        if nb < 2: ui_bad.append((t, 'bizcards', nb))
+        for x in pg.eval_on_selector_all('#main [data-xb]', 'e => e.map(x => x.dataset.xb)'):
+            its = pg.evaluate(f'xbItems("{x}").map(i => ({{t:i.t, tag:i.tag, id:i.id || null, tpl:i.tpl, p:i.p, ans:isNaN(i.ans) ? null : i.ans, last:i.steps[i.steps.length - 1]}}))')
+            fixed = [i for i in its if i['tag'] != 'New']; xb_count[x] = {g: sum(1 for i in fixed if i['tag'] == g) for g in ('Book', 'Commerce', 'Exam')}
+            if len(fixed) < 10: xb_bad.append((x, 'only', len(fixed)))
+            for n, i in enumerate(its):
+                e = item_check(i)
+                if e: xb_bad.append((x, i['t'], e))
+                pg.select_option(f'[data-xb="{x}"] select', str(n))
+                r = pg.evaluate(SCENE_JS % (t, x, n, t))
+                if r == 'no player': scene_bad.append((t, i['t'], r))
+                elif r and (r[1] is None or r[2] is None or not close(r[1], r[2])): scene_bad.append((t, i['t'], r))
+            # generated examples: 60 per dropdown, each recomputed in Python
+            for g in pg.evaluate(GEN_JS % x):
+                e = py_check(g['tpl'], g['p'], g['ans'], g['last'])
+                if e or any(z in g['all'] for z in ('NaN', 'undefined', 'Infinity')): gen_bad.append((g['tpl'], g['p'], e))
+            # UI: + 5 new, reveal one step, show all
+            n0 = pg.evaluate(f'xbItems("{x}").length'); pg.click(f'[data-xb="{x}"] [data-xb-gen]'); n1 = pg.evaluate(f'xbItems("{x}").length')
+            if n1 != n0 + 5: ui_bad.append((x, 'gen', n0, n1))
+            pg.click(f'[data-xb="{x}"] [data-xb-step]'); a1 = pg.evaluate(SHOWN_JS % x)
+            pg.click(f'[data-xb="{x}"] [data-xb-all]'); a2 = pg.evaluate(SHOWN_JS % x)
+            if a1[0] != 1 or a2[0] != a2[1]: ui_bad.append((x, 'steps', a1, a2))
+        # the player: play to the end, then scrub to 0, 0.5, 1
+        pg.select_option('#main [data-xb] select', '0'); pg.evaluate(f'PLAY["{t}"].secs = 0.4'); pg.click(f'#pl-{t} [data-play]'); pg.wait_for_timeout(900)
+        if pg.evaluate(f'PLAY["{t}"].t') < 1: play_bad.append((t, 'did not reach t = 1'))
+        for v in ('0', '500', '1000'): pg.fill(f'#pl-{t} [data-scrub]', v); pg.dispatch_event(f'#pl-{t} [data-scrub]', 'input')
+        pg.screenshot(path=f'{SH}/up_{t}.png', full_page=True)
+    print('dropdown items (fixed, by tag)', xb_count)
+    print('dropdown problems', xb_bad)
+    print('scene vs answer mismatches', scene_bad)
+    print('generated dropdown items checked', 60 * len(xb_count), 'problems', gen_bad[:5])
+    print('dropdown/biz UI problems', ui_bad, '| player problems', play_bad)
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
     m = b.new_page(viewport={'width':390, 'height':800}); m.goto(URL)
     for t in tabs:
@@ -139,4 +238,11 @@ with sync_playwright() as pw:
         sw = m.evaluate('document.documentElement.scrollWidth')
         if sw > 392: print('mobile overflow', t, sw)
         if t in ('start', 'mod', 'mix', 'extra', 'ex'): m.screenshot(path=f'{SH}/m_{t}.png', full_page=True)
+        if t in CONCEPT:
+            x = m.eval_on_selector('#main [data-xb]', 'e => e.dataset.xb'); over = []
+            for n in range(m.evaluate(f'xbItems("{x}").length')):
+                m.select_option(f'[data-xb="{x}"] select', str(n)); m.evaluate(f'PLAY["{t}"].frame(0.5); PLAY["{t}"].frame(1)')
+                if m.evaluate('document.documentElement.scrollWidth') > 392: over.append(n)
+            if over: print('mobile overflow in examples', t, over[:10])
+            m.screenshot(path=f'{SH}/m_up_{t}.png', full_page=True)
     print('ERRORS', errs)

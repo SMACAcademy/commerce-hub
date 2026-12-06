@@ -161,10 +161,98 @@ with sync_playwright() as pw:
     if '3,440' not in pg.inner_text('#skOut'): wf.append('stock 3,440')
     print('widget check fails', wf)
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
+    # ---------- upgrade (2026-12-06): example dropdown + animation + commerce cards on every concept tab ----------
+    import re
+    ZT = {'perp':'zpp', 'sink':'zsf', 'bond':'zbd', 'emi':'zem', 'cagr':'zcg', 'dep':'zdp', 'extra':'zxt'}
+    strip = lambda h: re.sub(r'<[^>]*>', '', h)
+    def num1(x):
+        mm = re.search(r'-?[\d,]*\.?\d+', str(x).replace('−', '-')); return float(mm.group().replace(',', '')) if mm else None
+    def py_item(x):
+        if x['tpl'] == 'custom': return exp.get(x['id'])
+        if x['tpl'] == 'emiYear':
+            p = x['p']; pr = p['L'] - p['R'] * a_(p['n'] - p['k'], p['r'] / 1200); return pr if p['ask'] == 'prin' else p['k'] * p['R'] - pr
+        return py_gen(x)
+    def bold_ok(x, tag):
+        """last step = 'Answer: <b>…</b>'; its number equals the value recomputed here (2-decimal display, bond parts added as printed)."""
+        last = x['last']; mb = re.search(r'<b>(.*?)</b>', last)
+        if not last.startswith('Answer:') or not mb: return (tag, x['id'], 'no bold Answer line')
+        if x['tpl'] == 'syd':
+            p = x['p']; sm = p['n'] * (p['n'] + 1) / 2; want = [(p['C'] - p.get('S', 0)) * (p['n'] - k) / sm for k in range(p['n'])]
+            got = [float(v.replace(',', '')) for v in re.findall(r'[\d,]+(?:\.\d+)?', strip(mb.group(1)))]
+            return None if len(got) == len(want) and all(abs(u - w) < 0.006 for u, w in zip(got, want)) else (tag, x['id'], got, want)
+        want = py_item(x)
+        if want is None: return None if x['ans'] is None else (tag, x['id'], 'numeric answer not recomputed')
+        got = num1(strip(mb.group(1)))
+        if got is None or abs(got - want) > 0.0101 + 1e-6 * abs(want): return (tag, x['id'], got, want)
+        if x['ans'] is not None and abs(x['ans'] - want) > 1e-6 * max(1, abs(want)) and x['tpl'] != 'custom': return (tag, x['id'], 'ans', x['ans'], want)
+        return None
+    JSI = 'k => xbItems(k).map(x => ({id:x.id, tag:x.tag, tpl:x.tpl, p:x.p, ans:isNaN(x.ans) ? null : x.ans, last:x.steps[x.steps.length - 1], txt:x.q + " " + x.steps.join(" ") + " " + x.t}))'
+    xb_cnt, xb_bad, load_bad, gen_bad, play_bad, biz_bad, ngen = {}, [], [], [], [], [], 0
+    for tab, k in ZT.items():
+        pg.click(f'#tabs [data-tab="{tab}"]'); pg.wait_for_timeout(150)
+        nb = pg.evaluate('document.querySelectorAll("#main .bizcard").length')
+        if nb < 2: biz_bad.append((tab, nb))
+        items = pg.evaluate(JSI, k); fixed = [x for x in items if x['tag'] != 'New']
+        xb_cnt[tab] = {g: sum(1 for x in fixed if x['tag'] == g) for g in ('Book', 'Commerce', 'Exam')}
+        if len(fixed) < 10: xb_bad.append((tab, 'only', len(fixed)))
+        for x in fixed:
+            r = bold_ok(x, tab)
+            if r: xb_bad.append(r)
+        # step reveal on the first item
+        pg.select_option(f'[data-xb="{k}"] select', '0')
+        pg.click(f'[data-xb="{k}"] [data-xb-step]'); n1 = pg.evaluate(f'[...document.querySelectorAll(\'[data-xb="{k}"] .xb-st li\')].filter(x => !x.hidden).length')
+        pg.click(f'[data-xb="{k}"] [data-xb-all]'); na = pg.evaluate(f'[...document.querySelectorAll(\'[data-xb="{k}"] .xb-st li\')].map(x => x.hidden)')
+        if n1 != 1 or any(na): load_bad.append((tab, 'step reveal', n1, na))
+        # +5 new examples, ten times: 50 more generated items (plus the 3 made on opening)
+        for _ in range(10): pg.click(f'[data-xb="{k}"] [data-xb-gen]')
+        items = pg.evaluate(JSI, k); new = [x for x in items if x['tag'] == 'New']; ngen += len(new)
+        if len(new) < 53: gen_bad.append((tab, 'only', len(new), 'generated'))
+        for x in new:
+            if any(w in x['txt'] for w in ('NaN', 'undefined', 'Infinity')): gen_bad.append((tab, 'bad text', x['txt'][:80]))
+            r = bold_ok(x, tab)
+            if r: gen_bad.append(r + (x['p'],))
+        # choose every item: load() must run, the scene must draw, and its final frame must show the example's answer
+        for i, x in enumerate(items):
+            pg.select_option(f'[data-xb="{k}"] select', str(i))
+            fin = pg.evaluate(f'(() => {{ const f = document.querySelector("#{k}R .zfin"), g = document.querySelector("#{k}G svg"); return [f ? f.textContent : null, !!g, PLAY["{k}"] ? PLAY["{k}"].t : -1]; }})()')
+            if not fin[1] or fin[0] is None or fin[2] != 1: load_bad.append((tab, x['id'], fin)); continue
+            mb = re.search(r'<b>(.*?)</b>', x['last'])
+            if x['ans'] is not None and mb:
+                a, z = num1(strip(mb.group(1))), num1(fin[0])
+                if a is None or z is None or abs(a - z) > 0.0101 + 1e-6 * abs(a): load_bad.append((tab, x['id'], 'final frame', fin[0], strip(mb.group(1))))
+            elif mb and x['tpl'] in ('custom', 'syd') and not all(v in fin[0] for v in re.findall(r'\(?[ab]\)|[\d,]+\.\d\d', strip(mb.group(1)))[:4]):
+                load_bad.append((tab, x['id'], 'final frame', fin[0], strip(mb.group(1))))
+            if i in (0, 1, len(items) // 2, len(items) - 1): pg.locator(f'section:has(#{k}G)').screenshot(path=f'{SH}/xb_{tab}_{i}.png')
+        # player: scrub to 0, 0.5, 1, then play to the end
+        for v in ('0', '500', '1000'):
+            pg.eval_on_selector(f'[data-scrub="{k}"]', '(e, v) => { e.value = v; e.dispatchEvent(new Event("input")); }', v)
+            st = pg.evaluate(f'[PLAY["{k}"].t, !!document.querySelector("#{k}G svg"), (document.querySelector("#{k}R .zfin") || {{}}).textContent]')
+            if abs(st[0] - int(v) / 1000) > 1e-9 or not st[1] or (v == '1000') == ('…' in (st[2] or '…')): play_bad.append((tab, v, st))
+            if v == '500': pg.locator(f'section:has(#{k}G)').screenshot(path=f'{SH}/play_{tab}_mid.png')
+        pg.eval_on_selector(f'[data-scrub="{k}"]', 'e => { e.value = 0; e.dispatchEvent(new Event("input")); }')
+        pg.click(f'[data-play="{k}"]')
+        try: pg.wait_for_function(f'PLAY["{k}"].t >= 1 && !PLAY["{k}"].on', timeout=20000)
+        except Exception as ex: play_bad.append((tab, 'did not reach t = 1', str(ex)[:60]))
+    print('xbox fixed items by tag', xb_cnt)
+    print('xbox answer mismatches', xb_bad)
+    print('xbox generated', ngen, 'mismatches', gen_bad[:6])
+    print('xbox load / final-frame fails', load_bad[:8])
+    print('player fails', play_bad)
+    print('bizcard fails', biz_bad)
     m = b.new_page(viewport={'width':390, 'height':800}); m.on('pageerror', lambda e: errs.append('m:' + str(e))); m.goto(URL)
     for t in tabs:
         m.click(f'#tabs [data-tab="{t}"]'); m.wait_for_timeout(150)
         sw = m.evaluate('document.documentElement.scrollWidth')
         if sw > 392: print('mobile overflow', t, sw)
         m.screenshot(path=f'{SH}/m_{t}.png', full_page=True)
+    mo = []
+    for tab, k in ZT.items():
+        m.click(f'#tabs [data-tab="{tab}"]'); m.wait_for_timeout(120)
+        n = m.evaluate(f'xbItems("{k}").length')
+        for i in range(n):
+            m.select_option(f'[data-xb="{k}"] select', str(i))
+            sw = m.evaluate('document.documentElement.scrollWidth')
+            if sw > 392: mo.append((tab, i, sw))
+        m.select_option(f'[data-xb="{k}"] select', '0'); m.locator(f'section:has(#{k}G)').screenshot(path=f'{SH}/m_xb_{tab}.png')
+    print('xbox mobile overflow', mo)
     print('ERRORS', errs)

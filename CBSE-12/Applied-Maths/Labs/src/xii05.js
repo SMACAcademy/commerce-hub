@@ -865,3 +865,322 @@ RD.sheet = () => `
   <li>Book slips: every example and every key of Exercises 1–4 (the examined part) was recomputed and matches. Beyond the syllabus: Ex 5 Q4 key prints 13.8 years (13.86 ≈ 13.9); Ex 5 Q8 key prints 2365.8 years (2365.7 with the exact k; "leaving creatures" means living creatures); Example 14(b) prints 17.32 years (17.33); Example 15 prints 136.92 °F (136.93; its "137 °F (approx.)" is right).</li></ul></section>`;
 
 LAB.examples = EX;
+
+
+/* ==================== UPGRADE (2026-12): an animation, a dropdown of worked examples and "Commerce in action" on every concept tab ====================
+   Items are built by the same templates as the Worked examples tab (buildEx), so the dropdown, the picture and the tests read one source.
+   Scenes: u5Ladder = climb to the highest derivative, then count its power; u5Fam = a family of solutions and the one curve a point picks;
+   u5Ver = y, y′, y″ substituted along the curve; u5Form = members of a family and their one equation; u5Sep = slope field and the solution
+   through the point; u5Mod = growth, decay and cooling curves with the readings marked. */
+const u5Plain = h => String(h).replace(/<span class="frac"><span>(.*?)<\/span><span class="den">(.*?)<\/span><\/span>/g, '$1/$2').replace(/<sup>/g, '^').replace(/<[^>]+>/g, '')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const u5Cut = (s, n = 64) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const u5Tidy = s => String(s).replace(/^Book /, '').replace(/^Exercise /, 'Ex ');
+const u5Q = q => u5Plain(q).replace(/^(Find the order and degree of|Order and degree of|Find|Solve|Verify that|Show that|Form the differential equation of( the family of)?)\s+/i, '');
+function u5From(b, tag, x = {}){
+  const ans = typeof b.ans === 'number' && isFinite(b.ans) ? b.ans : null;
+  return Object.assign({id:b.id, t:x.t || u5Cut((tag === 'New' ? '' : u5Tidy(b.src) + ': ') + u5Q(b.q)), tag, q:b.q, steps:b.steps, ans, ansText:b.ansText, od:b.od || null, p:b.p, topic:b.topic, sc:x.sc || null}, x.biz ? {biz:x.biz} : {});
+}
+const u5Book = (topic, ex = []) => { ex.forEach((x, i) => x.id = 'n' + topic + (i + 1));   // stable ids for the new items: nod1, ngp2, …
+  return EX.filter(e => e.topic === topic).map(e => u5From(buildEx(Object.assign({topicLabel:TOPICS[e.topic]}, e)), 'Book')).concat(ex); };
+const u5New = (tag, topic, q, tp, x = {}) => u5From(buildEx(Object.assign({id:'new', topic, topicLabel:TOPICS[topic], src:tag === 'Exam' ? 'Exam style' : 'Commerce', q}, tp)), tag, x);
+const u5Gen = topic => () => u5From(genEx(topic), 'New');
+
+const u5W = id => Math.max(280, Math.min(720, ($('#' + id) || {}).clientWidth || 560));
+const u5Row = (k, v, hot) => `<tr class="${hot ? 'hot' : ''}"><td style="text-align:left">${k}</td><td>${v}</td></tr>`;
+const u5Tab = rows => `<div class="atw"><table class="atab">${rows.join('')}</table></div>`;
+const u5Ans = (it, t) => t > 0.999 ? `<p class="tip"><b>Answer:</b> ${String(it.steps[it.steps.length - 1]).replace(/^Answer:\s*/, '')}</p>` : '';
+const u5Cl = v => Math.max(0, Math.min(1, v));
+const u5Lerp = (a, b, s) => a + (b - a) * s;
+const u5Pt = (x, y, color, label) => isFinite(x) && isFinite(y) ? [Object.assign({x, y, color}, label ? {label} : {})] : [];
+const u5None = (pid, it, t, msg) => { $('#u5G-' + pid).innerHTML = `<p class="note">${msg || 'No picture for this one: it is a written answer.'}</p>`; $('#u5R-' + pid).innerHTML = u5Ans(it, t); };
+function u5Range(fs, a, b, pad = 0.12){
+  const ys = []; fs.forEach(f => { for (let i = 0; i <= 200; i++){ const y = f(a + (b - a) * i / 200); if (isFinite(y)) ys.push(y); } });
+  ys.sort((p, q) => p - q); if (!ys.length) return [-1, 1];
+  let lo = ys[Math.floor(ys.length * 0.03)], hi = ys[Math.ceil(ys.length * 0.97) - 1]; if (hi - lo < 1e-9){ lo -= 1; hi += 1; }
+  const m = (hi - lo) * pad; return [lo - m, hi + m];
+}
+
+/* ---- scene 1: the derivative ladder. Climb to the highest derivative (order), then count its power (degree) ---- */
+const U5OD = {o20:[3, 4], o21:[2, null], o22:[2, 1]};
+const U5DN = ['y', 'y′', 'y″', 'y‴'];
+function u5Ladder(pid, it, t){
+  const G = $('#u5G-' + pid), R = $('#u5R-' + pid); if (!G) return;
+  const od = it.od || U5OD[it.id]; if (!od) return u5None(pid, it, t);
+  const o = Math.min(3, od[0]), d = od[1], w = u5W('u5G-' + pid), h = 250, base = h - 34, gap = 56, lx = 76, s1 = u5Cl(t / 0.45), s2 = u5Cl((t - 0.5) / 0.35), lev = o * s1;
+  let g = `<line x1="${lx - 22}" y1="${base + 14}" x2="${lx - 22}" y2="${base - 3 * gap - 16}" style="stroke:var(--muted);stroke-width:3"/><line x1="${lx + 22}" y1="${base + 14}" x2="${lx + 22}" y2="${base - 3 * gap - 16}" style="stroke:var(--muted);stroke-width:3"/>`;
+  for (let k = 0; k <= 3; k++){ const y = base - k * gap, top = k === o && s1 >= 1, on = k <= lev + 1e-9;
+    g += `<line x1="${lx - 22}" x2="${lx + 22}" y1="${y}" y2="${y}" style="stroke:${top ? 'var(--accent)' : on ? 'var(--a2)' : 'var(--line)'};stroke-width:${top ? 6 : 3}"/>`
+      + `<text x="${lx - 34}" y="${y + 5}" text-anchor="end" style="fill:${top ? 'var(--accent)' : 'var(--ink)'};font-weight:${top ? 700 : 400};font-size:16px">${U5DN[k]}</text>`; }
+  g += `<circle cx="${lx}" cy="${(base - lev * gap - 10).toFixed(1)}" r="8" style="fill:var(--accent)"/>`;
+  const x0 = lx + 44, room = w - x0 - 8, yb = base - o * gap - 15;
+  if (s2 > 0){
+    if (d == null) g += `<rect x="${x0}" y="${yb - 8}" width="${Math.min(room, 190)}" height="44" rx="6" style="fill:var(--neg);opacity:${(0.3 + 0.7 * s2).toFixed(2)}"/><text x="${x0 + 8}" y="${yb + 9}" style="fill:#fff;font-weight:600;font-size:13px">not a polynomial</text><text x="${x0 + 8}" y="${yb + 27}" style="fill:#fff;font-weight:600;font-size:13px">⇒ degree not defined</text>`;
+    else { const n = Math.min(d, Math.ceil(s2 * d)), bw = Math.min(34, room / d); for (let i = 0; i < n; i++) g += `<rect x="${(x0 + i * bw).toFixed(1)}" y="${yb}" width="${(bw - 4).toFixed(1)}" height="28" rx="4" style="fill:var(--a3)"/>` + (bw >= 20 ? `<text x="${(x0 + i * bw + (bw - 4) / 2).toFixed(1)}" y="${yb + 19}" text-anchor="middle" style="fill:#fff;font-weight:700">${i + 1}</text>` : '');
+      g += `<text x="${x0}" y="${yb - 8}" style="fill:var(--muted);font-size:12px">power of ${U5DN[o]}: ${n}</text>`; } }
+  G.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="max-width:100%;height:auto" role="img" aria-label="ladder of derivatives">${g}</svg>`;
+  R.innerHTML = u5Tab([u5Row('equation', it.p && it.p.eq ? it.p.eq : 'as in the question'), u5Row('highest derivative', s1 >= 1 ? U5DN[o] : 'climbing … ' + U5DN[Math.floor(lev)], s1 < 1), u5Row('order', s1 >= 1 ? o : '…', s1 >= 1 && s2 <= 0),
+      u5Row('a polynomial in the derivatives?', s2 > 0 ? (d == null ? 'no' : 'yes') : '…'), u5Row('degree', s2 >= 1 ? (d == null ? 'not defined' : d) : '…', s2 >= 1)])
+    + '<p class="note">Order = the highest derivative present. Degree = its power, and only when the equation is a polynomial in its derivatives (clear roots and fractions first). Powers on lower derivatives do not count.</p>' + u5Ans(it, t);
+}
+
+/* ---- scene 2: a family of solution curves; the given point picks one (the constant morphs to its value) ---- */
+const u5Poly = (x, K) => K.reduce((s, k, i) => s + k * x ** i, 0);
+const u5e2 = (x, K) => K[0] * Math.exp(2 * x) + K[1] * Math.exp(-x), u5lg = (x, K) => Math.log(x) + K[0], u5ex = (x, K) => K[0] * Math.exp(2 * x);
+const U5GP = {
+  g1:{f:u5lg, Ks:[-3, -2, -1, 1, 2, 3].map(c => [c]), K1:[0], pt:[1, 0], win:[0.05, 5, -4, 4], F:x => 1 / x},
+  g2:{f:u5e2, Ks:[[1, 1], [-1, 1], [1, -1], [0.5, -2], [-1, -1], [2, 0]], K1:[2, -3], win:[-1.5, 1, -8, 8]},
+  g3:{f:u5Poly, Ks:[[0, 0, 1], [1, -1, 0.5], [-1, 0, -0.5], [2, 1, -0.3], [0, 2, 0.2], [-2, -1, 0.4]], K1:null, win:[-3, 3, -5, 5]},
+  g4:{f:u5ex, Ks:[-3, -2, -1, 1, 2].map(c => [c]), K1:[3], pt:[0, 3], win:[-2, 1.2, -6, 6], F:(x, y) => 2 * y},
+  g5:{f:u5e2, Ks:[[1, 1], [-1, 1], [1, -1], [0.5, -2], [-1, -1], [2, 0]], K1:null, win:[-1.5, 1, -8, 8]},
+  g6:{f:u5lg, Ks:[-2, -1, 0, 1, 3].map(c => [c]), K1:[2], pt:[Math.E, 3], win:[0.05, 5, -4, 5], F:x => 1 / x},
+  g7:{f:u5ex, Ks:[-3, -2, -1, 1, 2, 3].map(c => [c]), K1:null, win:[-2, 1.2, -6, 6], F:(x, y) => 2 * y}};
+function u5GpGen(p){
+  if (p.kind === 'count') return {f:u5Poly, Ks:[[1, 0, 0, 0], [-1, 1, 0, 0], [2, -1, 0.5, 0], [0, 1, -0.5, 0.2], [-2, 0, 1, -0.3], [0.5, -1, -0.5, 0.3]].map(K => K.slice(0, p.n)), K1:null, win:[-3, 3, -5, 5]};
+  if (p.kind === 'poly'){ const c = p.y0 - p.a * p.x0 ** 2 - p.b * p.x0; return {f:(x, K) => p.a * x * x + p.b * x + K[0], Ks:[-6, -3, 3, 6].map(d => [c + d]), K1:[c], pt:[p.x0, p.y0], F:x => 2 * p.a * x + p.b, xw:[p.x0 - 3, p.x0 + 3]}; }
+  if (p.kind === 'pow'){ const c = p.y0 / p.x0 ** p.n, m = Math.abs(c); return {f:(x, K) => K[0] * x ** p.n, Ks:[-2, -1, 0.5, 2].map(k => [k * m]), K1:[c], pt:[p.x0, p.y0], F:(x, y) => p.n * y / x, xw:[-3.5, 3.5]}; }
+  if (p.kind === 'log'){ const x0 = Math.exp(p.m), c = p.y0 - p.m; return {f:u5lg, Ks:[-3, -1.5, 1.5, 3].map(d => [c + d]), K1:[c], pt:[x0, p.y0], F:x => 1 / x, xw:[0.05, x0 * 1.35]}; }
+  if (p.kind === 'exp'){ const A = p.y0 + p.b, sp = 1.6 / Math.abs(p.k); return {f:(x, K) => K[0] * Math.exp(p.k * x) - p.b, Ks:[-6, -3, 3, 6].map(d => [A + d]), K1:[A], pt:[0, p.y0], F:(x, y) => p.k * (y + p.b), xw:[-sp, sp]}; }
+  return null;
+}
+function u5FamData(it){
+  if ('_fam' in it) return it._fam;
+  let d = U5GP[it.id] || (it.sc && it.sc.fam) || (it.p ? u5GpGen(it.p) : null);
+  if (d){ d = Object.assign({}, d); if (!d.win){ const [a, b] = d.xw, fs = d.Ks.concat(d.K1 ? [d.K1] : []).map(K => x => d.f(x, K)); let [lo, hi] = u5Range(fs, a, b);
+    if (d.pt){ lo = Math.min(lo, d.pt[1] - 1); hi = Math.max(hi, d.pt[1] + 1); } d.win = [a, b, lo, hi]; } }
+  return it._fam = d;
+}
+function u5Fam(pid, it, t){
+  const G = $('#u5G-' + pid), R = $('#u5R-' + pid); if (!G) return; const d = u5FamData(it); if (!d) return u5None(pid, it, t);
+  const n = d.Ks.length, shown = Math.min(n, Math.floor(u5Cl(t / 0.5) * n + 1e-9)), s = u5Cl((t - 0.55) / 0.3), K0 = d.Ks[Math.floor(n / 2)];
+  const fns = d.Ks.slice(0, shown).map(K => ({f:x => d.f(x, K), color:'var(--muted)', w:1.3, op:0.7}));
+  let Kn = null; if (d.K1 && t >= 0.55){ Kn = K0.map((k, i) => u5Lerp(k, d.K1[i], s)); fns.push({f:x => d.f(x, Kn), color:'var(--neg)', w:3}); }
+  const pts = d.pt && t >= 0.5 ? u5Pt(d.pt[0], d.pt[1], 'var(--neg)', `(${fmt(d.pt[0], 3)}, ${fmt(d.pt[1], 3)})`) : [];
+  G.innerHTML = plot({win:d.win, F:d.F, fns, points:pts, w:u5W('u5G-' + pid), aria:'family of solution curves'});
+  const rows = [u5Row('members of the family drawn', `${shown} of ${n}`, t < 0.5), u5Row('arbitrary constants in the family', K0.length)];
+  if (d.pt) rows.push(u5Row('given point', t >= 0.5 ? `(${fmt(d.pt[0], 4)}, ${fmt(d.pt[1], 4)})` : '…'));
+  if (d.K1) rows.push(u5Row('constant now', Kn ? Kn.map(k => fmt(k, 4)).join(', ') : '…', t >= 0.55 && s < 1), u5Row('fixed by the point', s >= 1 ? d.K1.map(k => fmt(k, 4)).join(', ') : '…', s >= 1));
+  else rows.push(u5Row('particular curve', 'none: every constant stays arbitrary'));
+  R.innerHTML = u5Tab(rows) + `<p class="note">${d.K1 ? 'Grey: the general solution, one curve for each value of the constant. Red: the particular solution — the point fixes the constant.' : 'Every grey curve solves the same equation: the general solution is the whole family, with as many arbitrary constants as the order.'}${d.F ? ' The short dashes are the slopes dy/dx.' : ''}</p>` + u5Ans(it, t);
+}
+
+/* ---- scene 3: verify. The curve is drawn, then a tangent runs along it; at each checkpoint y, y′, y″ go into both sides ---- */
+const U5VER = {
+  v12:{fy:x => x + 2 / x, de:(x, y, P, Q) => [x * x * Q + x * P - y, 0], xs:[0.5, 1, 1.5, 2, 3], note:'Drawn for A = 1, B = 2.'},
+  v13:{fy:x => 4 / x, de:(x, y, P) => [x * P + y, 0], xs:[0.5, 1, 1.5, 2, 3], note:'Drawn for c = 2 (xy = 4).'},
+  v14:{fy:x => Math.exp(-2 * x), de:(x, y, P, Q) => [Q - 4 * y, 0], xs:[-1, -0.5, 0, 0.5, 1], note:'Drawn for option (b).'},
+  v15:{fy:x => 5 * Math.exp(x) - 1, de:(x, y, P) => [P, y + 1], xs:[-1, -0.5, 0, 0.5, 1]},
+  v16:{fy:x => Math.exp(-3 * x), de:(x, y, P, Q) => [Q + 2 * P - 3 * y, 0], xs:[-0.6, -0.3, 0, 0.3, 0.6]},
+  v17:{fy:x => x * x, de:(x, y, P) => [x * P, 2 * y], xs:[-2, -1, 0.5, 1, 2]},
+  v18:{fy:x => Math.exp(3 * x), de:(x, y, P, Q) => [Q + 2 * P - 3 * y, 0], xs:[-1, -0.5, 0, 0.3, 0.6]}};
+function u5VerData(it){
+  if ('_ver' in it) return it._ver;
+  let d = U5VER[it.id] || (it.sc && it.sc.ver) || null; const v = VP.find(z => z.ex === it.id), p = it.p || {};
+  if (!d && v) d = {fy:x => v.fy(x, v.a, v.b), de:(x, y, P, Q) => v.de(x, y, P, Q, v.a, v.b), xs:v.xs, note:v.a != null ? `Drawn for a = ${fmt(v.a)}${v.b ? `, b = ${fmt(v.b)}` : ''}.` : ''};
+  if (!d && p.f && p.de){ const f = fxParse(p.f, ['x']), g = fxParse(p.de, ['x', 'y', 'P', 'Q']); if (f && g) d = {fy:x => f({x}), de:(x, y, P, Q) => [g({x, y, P, Q}), 0], xs:['pow', 'euler'].includes(p.kind) ? [0.4, 0.8, 1.2, 1.6, 2] : [-0.6, -0.2, 0.2, 0.6, 1]}; }
+  if (d){ d = Object.assign({}, d); const a = Math.min(...d.xs), b = Math.max(...d.xs), m = (b - a) * 0.15; d.win = [a - m, b + m, ...u5Range([d.fy], a - m, b + m)];
+    d.rows = d.xs.map(x => { const [y, P, Q] = derivs(d.fy, x), [L, Rt] = d.de(x, y, P, Q); return {x, y, P, Q, L, R:Rt, ok:isFinite(L) && isFinite(Rt) && Math.abs(L - Rt) < 1e-6 * (1 + Math.abs(L) + Math.abs(Rt))}; }); }
+  return it._ver = d;
+}
+function u5Ver(pid, it, t){
+  const G = $('#u5G-' + pid), R = $('#u5R-' + pid); if (!G) return; const d = u5VerData(it); if (!d) return u5None(pid, it, t);
+  const [a, b] = d.win, xe = a + (b - a) * u5Cl(t / 0.25), s1 = u5Cl((t - 0.25) / 0.65), x0 = d.xs[0], x1 = d.xs[d.xs.length - 1], xm = x0 + (x1 - x0) * s1, w = u5W('u5G-' + pid);
+  const fns = [{f:x => x <= xe + 1e-12 ? d.fy(x) : NaN, color:'var(--a1)', w:2.6}], passed = t > 0.25 ? d.rows.filter(r => r.x <= xm + 1e-9) : [];
+  let pts = [], cur = null;
+  if (t > 0.25){ const [ym, Pm, Qm] = derivs(d.fy, xm); if (isFinite(ym) && isFinite(Pm)){ const hw = (b - a) * 0.12; fns.push({f:x => Math.abs(x - xm) <= hw ? ym + Pm * (x - xm) : NaN, color:'var(--accent)', w:2}); pts = u5Pt(xm, ym, 'var(--accent)'); cur = [ym, Pm, Qm]; } }
+  passed.forEach(r => pts.push(...u5Pt(r.x, r.y, r.ok ? 'var(--pos)' : 'var(--neg)')));
+  const body = d.rows.map(r => passed.includes(r) ? `<tr class="${r === passed[passed.length - 1] ? 'hot' : ''}"><td>${fmt(r.x, 3)}</td><td>${fmt(r.y, 4)}</td><td>${fmt(r.P, 4)}</td><td>${fmt(r.Q, 4)}</td><td>${r.ok ? '≈ 0 ✓' : fmt(r.L - r.R, 4) + ' ✗'}</td></tr>` : `<tr><td>${fmt(r.x, 3)}</td><td colspan="4" style="text-align:left">…</td></tr>`).join('');
+  G.innerHTML = plot({win:d.win, fns, points:pts, w, aria:'the function, its tangent and the checkpoints'})
+    + `<div class="atw"><table class="atab"><tr><th>x</th><th>y</th><th>y′</th><th>y″</th><th>LHS − RHS</th></tr>${body}</table></div>`;
+  const all = d.rows.every(r => r.ok), done = passed.length === d.rows.length;
+  R.innerHTML = u5Tab([u5Row('x now', t > 0.25 ? fmt(xm, 3) : '…', true), u5Row('y', cur ? fmt(cur[0], 4) : '…'), u5Row('y′ (slope of the tangent)', cur ? fmt(cur[1], 4) : '…'), u5Row('y″', cur ? fmt(cur[2], 4) : '…'), u5Row('checkpoints passed', `${passed.length} of ${d.rows.length}`), u5Row('LHS at the last checkpoint', passed.length ? fmt(passed[passed.length - 1].L, 4) : '…'), u5Row('RHS at the last checkpoint', passed.length ? fmt(passed[passed.length - 1].R, 4) : '…')])
+    + `<p class="${done ? (all ? 'tip' : 'trap') : 'note'}">${done ? (all ? '<b>LHS = RHS at every checkpoint</b> — the function satisfies the equation.' : '<b>LHS ≠ RHS</b> — the function does not satisfy the equation.') : 'The short straight line is the tangent: its slope is y′. At each checkpoint y, y′, y″ go into both sides of the equation.'}${d.note ? ' ' + d.note : ''}</p>` + u5Ans(it, t);
+}
+
+/* ---- scene 4: forming. Members of the family appear one by one; the one equation holds on each of them ---- */
+const U5FORM = {
+  f2:{fam:{h:'(x − 2)² + (y − 3)² = 25', order:1, y:(x, K) => 3 + K[0] * Math.sqrt(25 - (x - 2) ** 2), xr:[-1, 5]}, Ks:[[1], [-1]], de:"y' = (2 - x)/(y - 3)", win:[-4, 8, -3, 9]},
+  f17:{fam:{h:'(x − h)² + (y − k)² = r²', order:2, y:(x, K) => K[1] + K[2] * Math.sqrt(2.25 - (x - K[0]) ** 2), xr:[-1, 1]}, Ks:[[-2, 0, 1], [-2, 0, -1], [0, 1, 1], [0, 1, -1], [2, -1, 1], [2, -1, -1]], de:"(1 + (y')^2)^3 = 2.25*(y'')^2", win:[-4, 4, -3.5, 3.5], note:'Drawn for r = 1.5: [1 + (y′)²]³ = r²(y″)².'},
+  f18:{fam:{h:'y = ae<sup>x + b</sup>', order:1, y:(x, K) => K[0] * Math.exp(x + K[1]), xr:[-1, 1]}, Ks:[[1, 0], [0.5, 1], [2, -1], [-1, 0.5], [-0.5, -0.5]], de:"y' = y", win:[-2, 2, -6, 8], note:'Every member is Ce<sup>x</sup>: one constant, y′ = y.'}};
+function u5FormData(it){
+  if ('_form' in it) return it._form;
+  const o = U5FORM[it.id], fp = FP.find(z => z.ex === it.id), fam = o ? o.fam : it.p && it.p.fam; if (!fam || !fam.y) return it._form = null;
+  let Ks = o ? o.Ks : fp ? fp.ks : null;
+  if (!Ks){ Ks = []; for (let i = 0; i < 80 && Ks.length < 5; i++){ const K = fam.k(), m = (fam.xr[0] + fam.xr[1]) / 2; if (derivs(x => fam.y(x, K), m).every(isFinite)) Ks.push(K); } }
+  const xr = fam.xr, wd = xr[1] - xr[0], win0 = o ? o.win : fp ? fp.win : null, a = win0 ? win0[0] : xr[0] - wd * 0.5, b = win0 ? win0[1] : xr[1] + wd * 0.5;
+  const win = win0 || [a, b, ...u5Range(Ks.map(K => x => fam.y(x, K)), a, b)], r = relC(o ? o.de : it.ansText || '', ['x', 'y', 'P', 'Q']);
+  const rows = Ks.map(K => { const fy = x => fam.y(x, K); let x = NaN, q = null;
+    for (const [lo, hi] of [xr, [a, b]]) for (const f of [0.5, 0.3, 0.7, 0.15, 0.85]){ if (q) break; const z = lo + (hi - lo) * f, v = derivs(fy, z); if (v.every(isFinite) && Math.abs(v[1]) < 1e3){ x = z; q = v; } }
+    if (!q) return {K, x:NaN, y:NaN, P:NaN, Q:NaN, res:NaN, ok:false};
+    const e = {x, y:q[0], P:q[1], Q:q[2]}, L = r ? r.L(e) : NaN, Rr = r ? r.R(e) : NaN;
+    return {K, x, y:q[0], P:q[1], Q:q[2], res:L - Rr, ok:isFinite(L - Rr) && Math.abs(L - Rr) < 1e-5 * (1 + Math.abs(L) + Math.abs(Rr))}; });
+  return it._form = {fam, Ks, win, rows, note:o && o.note};
+}
+const U5COL = ['var(--a1)', 'var(--a2)', 'var(--a3)', 'var(--accent)', 'var(--pos)', 'var(--neg)'];
+function u5Form(pid, it, t){
+  const G = $('#u5G-' + pid), R = $('#u5R-' + pid); if (!G) return; const d = u5FormData(it); if (!d) return u5None(pid, it, t);
+  const n = d.Ks.length, per = 0.7 / n, fns = [], pts = [], done = [];
+  d.Ks.forEach((K, i) => { const s = u5Cl((t - i * per) / per); if (s <= 0) return; const xe = d.win[0] + (d.win[1] - d.win[0]) * s;
+    fns.push({f:x => x <= xe + 1e-12 ? d.fam.y(x, K) : NaN, color:U5COL[i % U5COL.length], w:2.2}); if (s >= 1){ done.push(i); pts.push(...u5Pt(d.rows[i].x, d.rows[i].y, U5COL[i % U5COL.length])); } });
+  G.innerHTML = plot({win:d.win, fns, points:pts, w:u5W('u5G-' + pid), aria:'members of the family'});
+  const body = d.rows.map((r, i) => done.includes(i) ? `<tr class="${i === done[done.length - 1] && t < 0.75 ? 'hot' : ''}"><td style="text-align:left">${r.K.slice(0, 3).map(k => fmt(k, 2)).join(', ')}</td><td>${fmt(r.x, 2)}</td><td>${fmt(r.P, 3)}</td><td>${fmt(r.Q, 3)}</td><td>${isFinite(r.res) ? (r.ok ? '≈ 0 ✓' : fmt(r.res, 4)) : '—'}</td></tr>` : `<tr><td style="text-align:left">member ${i + 1}</td><td colspan="4" style="text-align:left">…</td></tr>`).join('');
+  const de = String(it.steps[it.steps.length - 1]).replace(/^Answer:\s*/, '');
+  R.innerHTML = `<div class="atw"><table class="atab"><tr><th style="text-align:left">constants</th><th>x</th><th>y′</th><th>y″</th><th>LHS − RHS</th></tr>${body}</table></div>`
+    + `<p class="${t >= 0.75 ? 'tip' : 'note'}">${d.fam.h}: ${d.fam.order} arbitrary constant${d.fam.order > 1 ? 's' : ''} ⇒ differentiate ${d.fam.order === 1 ? 'once' : 'twice'} and eliminate. ${t >= 0.75 ? 'Every member satisfies the one equation — and it contains no constant.' : 'Each colour is one member of the family.'}${d.note ? ' ' + d.note : ''}</p>`
+    + (t >= 0.75 && t <= 0.999 ? `<p class="note">The equation: ${de}</p>` : '') + u5Ans(it, t);
+}
+
+/* ---- scene 5: slope field; the particular solution grows out of the point along the dashes, then other members appear ---- */
+const U5SEP = {
+  s1:[(x, y) => 1 - y, [0, 2], [-2, 3, -3, 5]], s2:[(x, y) => y * Math.log(y) / x, [1, Math.E], [0.2, 2.5, 0, 10]], s3:[(x, y) => Math.exp(y) * (Math.exp(x) + x * x), [0, -1], [-2, 1.5, -5, 1]],
+  s4:[x => x * (2 * Math.log(x) + 1), [2, 0], [0.1, 3, -4, 6], [2]], s5:[(x, y) => (Math.exp(x) + 1) * y, [0, 0.5], [-3, 1.2, -4, 4]], s6:[(x, y) => -(y ** 5) / x ** 5, [1, 1], [0.5, 3, 0.3, 3]],
+  s7:[(x, y) => (x + 1) / (2 - y), [0, 0], [-4, 2, -1, 5]], s8:[(x, y) => -(x * x - 1) * Math.exp(y) / (x * (Math.exp(2 * y) - 1)), [1, 1], [0.3, 3, 0.2, 3]],
+  s9:[(x, y) => -x * Math.exp(x) * Math.sqrt(1 - y * y) / y, [0.5, 0.5], [-1, 1.5, 0.05, 1]], s10:[(x, y) => (x + 2) * (y + 2) / (x * y), [1, -1], [0.3, 3, -4, -0.2]],
+  s11:[(x, y) => 2 * x * y / (x + 1), [2, 3], [-0.5, 3, -1, 10]], s12:[(x, y) => Math.exp(3 * x + 4 * y), [0, 0], [-2, 1, -2, 0.5]], s13:[x => x * Math.exp(x), [0, 1], [-3, 1.5, -1, 5]],
+  s14:[(x, y) => y * y, [0, 1], [-3, 3, -4, 4]], s15:[(x, y) => 2 * y + 3, [0, 0], [-2, 1, -3, 5]], s16:[(x, y) => Math.exp(x - y), [0, 0], [-2, 2, -2, 2.5]],
+  s17:[(x, y) => (2 * x + 1) / (3 * y * y), [0, 1], [-2, 2, -0.5, 3]], s18:[(x, y) => y * (1 + x) / x, [1, Math.E], [0.2, 2.5, 0, 32]], s19:[(x, y) => y / (x * (x + 1)), [1, 1], [0.2, 4, 0, 2.5]],
+  s20:[(x, y) => Math.exp(2 * x - y), [0, 0], [-2, 2, -3, 3]], s21:[(x, y) => y / x, [1, 2], [-4, 4, -4, 4]], s22:[(x, y) => Math.exp(x + y), [0, -1], [-3, 1, -4, 0.5]],
+  s23:[(x, y) => x + y, [0, 0], [-2, 2, -2, 3]], s24:[x => 3 * x * x - 8 * x + 10, [0, 500], [0, 11, 400, 1400], [10]], s25:[x => 3 * x * x - 8 * x + 10, [0, 500], [0, 11, 400, 1400], [5, 10]],
+  s26:[(x, y) => -x / y, [3, 4], [-6, 6, -6, 6]], s27:[(x, y) => x / y, [1, 2], [-4, 4, -4, 4]], s28:[(x, y) => Math.exp(2 * x + 3 * y), [0, 0], [-2, 1, -2, 0.5]],
+  s29:[x => 2 * x + 1, [1, 3], [-3, 2, -1, 6], [1]], s30:[(x, y) => y / (x + 1), [0, 1], [-0.9, 3, -1, 5]], s31:[(x, y) => (1 + y) / x, [1, 1], [0.2, 3, -1, 6]]};
+const U5PHI = [x => x, x => x * x, x => 2 * x + 1, Math.exp, x => Math.exp(2 * x), x => 1 / x, () => 3, x => x * Math.exp(x)];
+const U5PSI = [y => y, y => y * y, y => 1 / y, Math.exp, y => Math.exp(-y), y => 1 / (y * y), y => 1 + y];
+function u5SepData(it){
+  if ('_sep' in it) return it._sep;
+  let s = U5SEP[it.id] || (it.sc && it.sc.sep), others = null; const p = it.p || {};
+  if (!s && p.kind === 'case1'){ const Fx = x => p.a * x ** 3 / 3 + p.b * x * x / 2 + p.c * x, a = p.x0 - 1, b = p.x1 + 1; s = [x => p.a * x * x + p.b * x + p.c, [p.x0, p.y0], [a, b, ...u5Range([x => p.y0 + Fx(x) - Fx(p.x0)], a, b, 0.15)], [p.x1]]; }
+  if (!s && (p.kind === 'par' || p.kind === 'gen')){ const st = p.kind === 'gen' ? p.starts : [[p.x0, p.y0]], ys = st.map(q => q[1]), x0 = st[0][0];
+    s = [(x, y) => U5PHI[p.i](x) * U5PSI[p.j](y), st[0], [p.i === 5 ? 0.05 : x0 - 2, p.i === 5 ? 3 : x0 + 2, Math.min(...ys) - 2.5, Math.max(...ys) + 2.5]]; others = st.slice(1); }
+  if (!s) return it._sep = null;
+  const [F, [x0, y0], win, marks] = s, dy = (win[3] - win[2]) * 0.22;
+  if (!others) others = [[x0, y0 + dy], [x0, y0 - dy]];
+  others = others.filter(([x, y]) => isFinite(F(x, y))).map(([x, y]) => trace(F, x, y, win, 900));
+  const path = trace(F, x0, y0, win), i0 = path.findIndex(q => q[0] === x0 && q[1] === y0);
+  const mk = (marks || []).map(m => { for (let i = 1; i < path.length; i++){ const [xa, ya] = path[i - 1], [xb, yb] = path[i]; if ((xa - m) * (xb - m) <= 0 && xb !== xa) return [m, ya + (yb - ya) * (m - xa) / (xb - xa)]; } return null; }).filter(Boolean);
+  const near = q => Math.hypot((q[0] - x0) / (win[1] - win[0]), (q[1] - y0) / (win[3] - win[2])) < 0.02, closed = path.length > 40 && near(path[0]) && near(path[path.length - 1]);
+  return it._sep = {F, x0, y0, win, path, i0:Math.max(0, i0), closed:closed && i0 >= 0, others, mk};
+}
+function u5Sep(pid, it, t){
+  const G = $('#u5G-' + pid), R = $('#u5R-' + pid); if (!G) return; const d = u5SepData(it); if (!d) return u5None(pid, it, t);
+  const u = u5Cl((t - 0.15) / 0.65), s2 = u5Cl((t - 0.82) / 0.15), P = d.path, lo = d.closed ? d.i0 : Math.round(d.i0 * (1 - u)), hi = d.i0 + Math.round((P.length - 1 - d.i0) * u);
+  const paths = []; if (s2 > 0) d.others.forEach(o => paths.push({pts:o, color:'var(--a2)', w:1.5, op:(0.65 * s2).toFixed(2)}));
+  if (u > 0) paths.push({pts:P.slice(lo, hi + 1), color:'var(--neg)', w:3});
+  const pts = u5Pt(d.x0, d.y0, 'var(--neg)', `(${fmt(d.x0, 2)}, ${fmt(d.y0, 2)})`); if (t >= 0.82) d.mk.forEach(([x, y]) => pts.push(...u5Pt(x, y, 'var(--accent)')));
+  G.innerHTML = plot({win:d.win, F:d.F, paths, points:pts, w:u5W('u5G-' + pid), aria:'slope field and the solution curve'});
+  const fr0 = P[hi] || [d.x0, d.y0], s0 = d.F(d.x0, d.y0), sf = d.F(fr0[0], fr0[1]);
+  const rows = [u5Row('start (x₀, y₀)', `(${fmt(d.x0, 4)}, ${fmt(d.y0, 4)})`), u5Row('slope there, dy/dx', fmt(s0, 4)), u5Row('curve front (x, y)', u > 0 ? `(${fmt(fr0[0], 3)}, ${fmt(fr0[1], 3)})` : '…', u > 0 && u < 1), u5Row('slope at the front', u > 0 ? fmt(sf, 4) : '…')];
+  d.mk.forEach(([x, y]) => rows.push(u5Row(`y(${fmt(x, 3)}) on the curve`, t >= 0.82 ? `≈ ${fmt(y, 2)}` : '…', t >= 0.82)));
+  R.innerHTML = u5Tab(rows) + '<p class="note">Each dash is the slope dy/dx at that point. The red curve is the particular solution through the point: it follows the dashes. Blue: other members of the general solution (other values of c).</p>' + u5Ans(it, t);
+}
+
+/* ---- scene 6: growth, decay and cooling. The model runs forward in time; the readings and the answer are marked ---- */
+const U5L2 = Math.log(2);
+const U5MOD = {x1:{A:1250, k:U5L2, T:6, m:[0, 3, 5]}, x2:{A:10000, k:0.04, T:20, m:[10]}, x3:{A:10000, k:0.04, T:25, m:[U5L2 / 0.04]}, x4:{Am:75, T0:185, k:Math.log(110 / 75) / 30, T:90, m:[30, 45]},
+  x5:{A:100, k:-U5L2 / 5700, T:12000, m:[5700]}, x6:{A:100, k:-U5L2 / 5700, T:13000, m:[11400]}, x7:{A:2250 * 2 ** 0.2, k:-U5L2 / 5, T:12, m:[1, 5]}, x8:{A:1, k:U5L2 / 5, T:15, m:[5, 10]},
+  x9:{A:5, k:0.02, T:50, m:[0, 25]}, x10:{A:Math.exp(-Math.log(100) / 9), k:Math.log(100) / 9, T:11, m:[1, 10]}, x11:{A:5000, k:0.03, T:25, m:[5]}, x12:{A:5000, k:0.03, T:30, m:[U5L2 / 0.03]},
+  x13:{A:1, k:Math.log(5) / 10, T:12, m:[10 * U5L2 / Math.log(5), 10]}, x14:{A:100, k:-0.1, T:30, m:[10 * Math.log(4)]}, x15:{Am:21, T0:95, k:Math.log(74 / 64), T:12, m:[1, Math.log(74 / 30) / Math.log(74 / 64)]},
+  x16:{Am:70, T0:250, k:Math.log(2.25) / 30, T:100, m:[30, 30 * Math.log(6) / Math.log(2.25)]}, x17:{A:100, k:-U5L2 / 1600, T:3500, m:[100, 1600]}, x18:{A:100, k:-U5L2 / 5700, T:8000, m:[5700 * Math.log(4 / 3) / U5L2]},
+  x19:{A:600, k:-U5L2 / 3, T:9, m:[3, 6]}, x20:{A:50, k:-0.004, T:400, m:[90]}, x21:{A:50, k:-0.004, T:400, m:[U5L2 / 0.004]}, x22:{A:1, k:0.3, T:8, m:[U5L2 / 0.3], note:'Drawn for k = 0.3; any k > 0 gives the same picture.'}};
+function u5ModGen(p){
+  if (p.kind === 'double'){ const k = U5L2 / p.T2, t = Math.log(p.m) / k; return {A:1, k, T:t * 1.15, m:[p.T2, t]}; }
+  if (p.kind === 'half') return {A:100, k:-U5L2 / p.H, T:Math.max(p.t, p.H) * 1.25, m:[p.H, p.t]};
+  if (p.kind === 'interest') return {A:p.P, k:p.r / 100, T:p.t * 1.25, m:[p.t]};
+  if (p.kind === 'cool'){ const k = Math.log((p.T0 - p.Am) / (p.T1 - p.Am)) / p.t1, t = Math.log((p.T0 - p.Am) / (p.T2 - p.Am)) / k; return {Am:p.Am, T0:p.T0, k, T:t * 1.3, m:[p.t1, t]}; }
+  return null;
+}
+function u5ModData(it){
+  if ('_mod' in it) return it._mod;
+  let d = U5MOD[it.id] || (it.sc && it.sc.mod) || (it.p && it.p.kind ? u5ModGen(it.p) : null); if (!d) return it._mod = null;
+  d = Object.assign({}, d); d.cool = d.Am != null; d.f = d.cool ? t => d.Am + (d.T0 - d.Am) * Math.exp(-d.k * t) : t => d.A * Math.exp(d.k * t);
+  const ys = [d.f(0), d.f(d.T)].concat(d.m.map(d.f)); d.win = d.cool ? [0, d.T, d.Am - (d.T0 - d.Am) * 0.08, d.T0 + (d.T0 - d.Am) * 0.08] : [0, d.T, 0, Math.max(...ys) * 1.12];
+  return it._mod = d;
+}
+function u5Mod(pid, it, t){
+  const G = $('#u5G-' + pid), R = $('#u5R-' + pid); if (!G) return; const d = u5ModData(it); if (!d) return u5None(pid, it, t);
+  const te = d.T * u5Cl(t / 0.85), fns = [{f:x => x <= te + 1e-9 ? d.f(x) : NaN, color:'var(--a1)', w:2.6}];
+  if (d.cool) fns.push({f:() => d.Am, color:'var(--muted)', w:1.4, dash:'5 4', label:'room', lx:d.T * 0.9});
+  const pts = []; d.m.filter(m => m <= te + 1e-9).forEach(m => pts.push(...u5Pt(m, d.f(m), 'var(--neg)', m <= d.T * 0.62 ? `(${fmt(m, 2)}, ${fmt(d.f(m), 2)})` : '')));
+  G.innerHTML = plot({win:d.win, fns, points:pts, w:u5W('u5G-' + pid), aria:'growth, decay or cooling curve'});
+  const form = d.cool ? `T = ${fmt(d.Am, 2)} + ${fmt(d.T0 - d.Am, 2)}e<sup>−${fmt(d.k, 6)}t</sup>` : `y = ${fmt(d.A, 4)}e<sup>${fmt(d.k, 6)}t</sup>`;
+  const rows = [u5Row('model', form), u5Row('t now', fmt(te, 3), true), u5Row(d.cool ? 'temperature now' : 'value now', fmt(d.f(te), 4), true)].concat(d.m.map(m => u5Row(`at t = ${fmt(m, 3)}`, m <= te + 1e-9 ? fmt(d.f(m), 4) : '…')));
+  const note = d.cool ? 'Newton\'s law of cooling: the gap to the room temperature shrinks by the same factor in equal times.' : d.k > 0 ? `Growth: the value doubles every log 2/k = ${fmt(U5L2 / d.k, 4)} time units, whatever its size.` : `Decay: half of it goes every log 2/|k| = ${fmt(-U5L2 / d.k, 4)} time units (the half-life).`;
+  R.innerHTML = u5Tab(rows) + `<p class="note">${note}${d.note ? ' ' + d.note : ''}</p>` + u5Ans(it, t);
+}
+const U5DRAW = {od:u5Ladder, gp:u5Fam, ver:u5Ver, form:u5Form, sep:u5Sep, model:u5Mod};
+const u5Load = pid => it => playLoop('u5' + pid, pid === 'od' ? 4 : 5, t => U5DRAW[pid](pid, it, t), 1);
+
+/* ---- new commerce and exam items (answers recomputed in tests/test05.py) ---- */
+const U5X = {
+ od:() => u5Book('od', [
+  u5New('Commerce', 'od', `A firm's marginal cost satisfies ${F('dC', 'dx')} = 3x<sup>2</sup> − 8x + 10. Find the order and degree of this differential equation.`, OD('dC/dx = 3x<sup>2</sup> − 8x + 10', 1, 1, ['The only derivative is dC/dx, a first derivative ⇒ order 1', 'It appears to the power 1']), {biz:'Order 1: one starting fact (the fixed cost C(0)) is enough to pin down the whole cost function.'}),
+  u5New('Commerce', 'od', `A shop's stock level I(t) follows (${F('d<sup>2</sup>I', 'dt<sup>2</sup>')})<sup>2</sup> + 5${F('dI', 'dt')} = 4I. Find the order and degree.`, OD('(d²I/dt²)<sup>2</sup> + 5 dI/dt = 4I', 2, 2, ['Highest derivative: d²I/dt² ⇒ order 2', 'Every derivative has a whole-number power (a polynomial in the derivatives); d²I/dt² is squared']), {biz:'Order 2: you need two starting facts — today\'s stock and how fast it is changing.'}),
+  u5New('Exam', 'od', `Find the order and degree of (${D3Y})<sup>2</sup> + (${D2Y})<sup>5</sup> + y = 0.`, OD('(y‴)<sup>2</sup> + (y″)<sup>5</sup> + y = 0', 3, 2, ['Highest derivative: d³y/dx³ ⇒ order 3', 'Its power is 2; the 5 belongs to the lower derivative y″ and does not count'])),
+  u5New('Exam', 'od', `Find the order and degree of ${D2Y} = √(1 + ${DY}).`, OD('y″ = √(1 + y′)', 2, 2, ['Clear the root first: square both sides ⇒ (y″)<sup>2</sup> = 1 + y′', 'Highest derivative y″ ⇒ order 2; now a polynomial, and y″ is squared'])),
+  u5New('Exam', 'od', `Find the order and degree of ${DY} + log(${D2Y}) = 0.`, OD('y′ + log(y″) = 0', 2, null, ['Highest derivative: d²y/dx² ⇒ order 2', 'y″ sits inside log ⇒ not a polynomial in its derivatives ⇒ the degree is not defined']))]),
+ gp:() => u5Book('gp', [
+  u5New('Commerce', 'gp', `Sales grow as ${F('dS', 'dt')} = 0.2S, whose general solution is S = Ae<sup>0.2t</sup>. Launch sales are S(0) = 500 units. Find the particular solution and S(5).`, C('S(5)', 500 * Math.E, ['Put t = 0, S = 500 in the general solution: 500 = Ae<sup>0</sup> = A', 'Particular solution: S = 500e<sup>0.2t</sup>', 'S(5) = 500e<sup>1</sup> = 500 × 2.718282', 'Answer: <b>S(5) ≈ 1,359.14 units</b>']),
+    {sc:{fam:{f:(x, K) => K[0] * Math.exp(0.2 * x), Ks:[200, 350, 650, 800].map(c => [c]), K1:[500], pt:[0, 500], win:[0, 8, 0, 2600], F:(x, y) => 0.2 * y}}, biz:'Every firm growing 20% a year obeys the same equation; its own launch figure picks its curve.'}),
+  u5New('Commerce', 'gp', `Marginal cost is ${F('dC', 'dx')} = 4 + 0.2x, so C = 4x + 0.1x<sup>2</sup> + K. The fixed cost is ₹300. Find the cost of 20 units.`, C('C(20) in ₹', 420, ['Fixed cost = cost at zero output: C(0) = 300 ⇒ 0 + 0 + K = 300 ⇒ K = 300', 'Particular solution: C = 4x + 0.1x<sup>2</sup> + 300', 'C(20) = 80 + 40 + 300', 'Answer: <b>C(20) = ₹420</b>']),
+    {sc:{fam:{f:(x, K) => 4 * x + 0.1 * x * x + K[0], Ks:[100, 200, 400, 500].map(c => [c]), K1:[300], pt:[0, 300], win:[0, 25, 0, 800], F:x => 4 + 0.2 * x}}, biz:'The fixed cost is the point that picks the one cost curve out of the family C = ∫MC dx + K.'}),
+  u5New('Commerce', 'gp', `Marginal revenue is ${F('dR', 'dx')} = 100 − 2x, so R = 100x − x<sup>2</sup> + c. With no sales there is no revenue (R(0) = 0). Find R(30).`, C('R(30) in ₹', 2100, ['R(0) = 0 ⇒ 0 − 0 + c = 0 ⇒ c = 0', 'Particular solution: R = 100x − x<sup>2</sup>', 'R(30) = 3000 − 900', 'Answer: <b>R(30) = ₹2,100</b>']),
+    {sc:{fam:{f:(x, K) => 100 * x - x * x + K[0], Ks:[-1000, -500, 500, 1000].map(c => [c]), K1:[0], pt:[0, 0], win:[0, 60, -1200, 3600], F:x => 100 - 2 * x}}, biz:'Revenue is zero when nothing is sold: that natural condition fixes the constant in R = ∫MR dx.'}),
+  u5New('Exam', 'gp', `y = x<sup>3</sup> + c is the general solution of ${DY} = 3x<sup>2</sup>. Find the particular solution through (1, 4) and the value of y(2).`, C('y(2)', 11, ['Put x = 1, y = 4 in the solution: 4 = 1 + c ⇒ c = 3', 'Particular solution: y = x<sup>3</sup> + 3', 'y(2) = 8 + 3', 'Answer: <b>y(2) = 11</b>']),
+    {sc:{fam:{f:(x, K) => x ** 3 + K[0], Ks:[-3, -1, 1, 5].map(c => [c]), K1:[3], pt:[1, 4], win:[-2.2, 2.2, -8, 14], F:x => 3 * x * x}}}),
+  u5New('Exam', 'gp', `y = cx is the general solution of x ${DY} = y. Find c for the line through (2, 6).`, C('c', 3, ['Put x = 2, y = 6 in the solution: 6 = 2c', 'Answer: <b>c = 3</b> (the line y = 3x)']),
+    {sc:{fam:{f:(x, K) => K[0] * x, Ks:[-2, -1, 1, 2].map(c => [c]), K1:[3], pt:[2, 6], win:[-4, 4, -8, 10], F:(x, y) => y / x}}})]),
+ ver:() => u5Book('ver', [
+  u5New('Commerce', 'ver', `A deposit grows as P = 1000e<sup>0.05t</sup>. Verify that it satisfies ${F('dP', 'dt')} = 0.05P, and find P(10).`, C('P(10) in ₹', 1000 * Math.exp(0.5), ['dP/dt = 1000 × 0.05e<sup>0.05t</sup> = 0.05 × 1000e<sup>0.05t</sup> = 0.05P: LHS = RHS ✓', 'P(10) = 1000e<sup>0.5</sup> = 1000 × 1.648721', 'Answer: <b>P(10) ≈ ₹1,648.72</b>']),
+    {sc:{ver:{fy:x => 1000 * Math.exp(0.05 * x), de:(x, y, P) => [P, 0.05 * y], xs:[0, 5, 10, 15, 20]}}, biz:'Continuous compounding at 5%: the growth rate is always 5% of the balance — that is what the equation says.'}),
+  u5New('Commerce', 'ver', `Demand is q = 100/p. Is it a solution of p ${F('dq', 'dp')} = −q (unit elasticity)? (yes / no)`, C('yes or no', NaN, ['dq/dp = −100/p<sup>2</sup>', 'p · dq/dp = −100/p = −q: LHS = RHS', 'So revenue pq = 100 at every price', 'Answer: <b>yes</b>'], {check:chkYN(true), ph:'yes / no', ansText:'yes'}),
+    {sc:{ver:{fy:x => 100 / x, de:(x, y, P) => [x * P, -y], xs:[1, 2, 4, 5, 10]}}, biz:'With unit elasticity a price cut raises quantity in exactly the same proportion, so revenue stays the same.'}),
+  u5New('Exam', 'ver', 'Is y = xe<sup>x</sup> a solution of y″ − 2y′ + y = 0? (yes / no)', C('yes or no', NaN, ['y′ = (x + 1)e<sup>x</sup>, y″ = (x + 2)e<sup>x</sup>', 'LHS = (x + 2 − 2x − 2 + x)e<sup>x</sup> = 0 = RHS', 'Answer: <b>yes</b>'], {check:chkYN(true), ph:'yes / no', ansText:'yes'}),
+    {sc:{ver:{fy:x => x * Math.exp(x), de:(x, y, P, Q) => [Q - 2 * P + y, 0], xs:[-1, -0.5, 0, 0.5, 1]}}}),
+  u5New('Exam', 'ver', 'Is y = x<sup>2</sup> + 2x a solution of xy′ − y = x<sup>2</sup>? (yes / no)', C('yes or no', NaN, ['y′ = 2x + 2 ⇒ xy′ = 2x<sup>2</sup> + 2x', 'xy′ − y = 2x<sup>2</sup> + 2x − x<sup>2</sup> − 2x = x<sup>2</sup> = RHS', 'Answer: <b>yes</b>'], {check:chkYN(true), ph:'yes / no', ansText:'yes'}),
+    {sc:{ver:{fy:x => x * x + 2 * x, de:(x, y, P) => [x * P - y, x * x], xs:[-2, -1, 0.5, 1, 2]}}}),
+  u5New('Exam', 'ver', 'Is y = e<sup>x</sup> + 1 a solution of y′ = y? (yes / no)', C('yes or no', NaN, ['y′ = e<sup>x</sup>, but y = e<sup>x</sup> + 1', 'LHS − RHS = e<sup>x</sup> − (e<sup>x</sup> + 1) = −1 ≠ 0', 'Answer: <b>no</b> (y = e<sup>x</sup> + 1 solves y′ = y − 1 instead)'], {check:chkYN(false), ph:'yes / no', ansText:'no'}),
+    {sc:{ver:{fy:x => Math.exp(x) + 1, de:(x, y, P) => [P, y], xs:[-1, -0.5, 0, 0.5, 1]}}})]),
+ form:() => u5Book('form', [
+  u5New('Commerce', 'form', 'In a market every firm\'s sales (₹ lakh) after x years follow y = Ae<sup>0.08x</sup>, where A differs from firm to firm. Form the differential equation.', FM({h:'y = Ae<sup>0.08x</sup>', order:1, y:(x, K) => K[0] * Math.exp(0.08 * x), k:() => [U(1, 5)], xr:[0, 10]}, ['One constant A ⇒ differentiate once', 'y′ = 0.08Ae<sup>0.08x</sup> = 0.08y'], 'dy/dx = 0.08y', "y' = 0.08y"),
+    {biz:'A is the firm\'s own size; eliminating it leaves the law every firm shares: sales grow at 8% of their current level.'}),
+  u5New('Commerce', 'form', 'A firm\'s cost is y = Ae<sup>0.1x</sup> + B (x = output; A, B arbitrary — B is the fixed part). Form the differential equation.', FM({h:'y = Ae<sup>0.1x</sup> + B', order:2, y:(x, K) => K[0] * Math.exp(0.1 * x) + K[1], k:() => [U(1, 5), U(10, 50)], xr:[0, 20]}, ['Two constants ⇒ differentiate twice', 'y′ = 0.1Ae<sup>0.1x</sup> (B, the fixed cost, has gone)', 'y″ = 0.01Ae<sup>0.1x</sup> = 0.1y′ (A has gone)'], 'y″ = 0.1y′', "y'' = 0.1y'"),
+    {biz:'The fixed cost disappears on the first differentiation: marginal cost never depends on it.'}),
+  u5New('Exam', 'form', 'Form the differential equation of y = Ax<sup>3</sup> (A arbitrary).', FM({h:'y = Ax<sup>3</sup>', order:1, y:(x, K) => K[0] * x ** 3, k:() => [sg() * U(0.5, 3)], xr:[0.4, 2]}, ['One constant ⇒ differentiate once', 'y′ = 3Ax<sup>2</sup>; multiply by x: xy′ = 3Ax<sup>3</sup> = 3y'], 'x dy/dx = 3y', "x y' = 3y")),
+  u5New('Exam', 'form', 'Form the differential equation of y = Ae<sup>x</sup> + Be<sup>−2x</sup> (A, B arbitrary).', FM({h:'y = Ae<sup>x</sup> + Be<sup>−2x</sup>', order:2, y:(x, K) => K[0] * Math.exp(x) + K[1] * Math.exp(-2 * x), k:() => [U(-3, 3), U(-3, 3)], xr:[-0.7, 0.7]}, ['Two constants ⇒ differentiate twice', 'y′ = Ae<sup>x</sup> − 2Be<sup>−2x</sup>, y″ = Ae<sup>x</sup> + 4Be<sup>−2x</sup>', 'y″ + y′ = 2Ae<sup>x</sup> + 2Be<sup>−2x</sup> = 2y'], 'y″ + y′ − 2y = 0', "y'' + y' - 2y = 0"))]),
+ sep:() => u5Book('sep', [
+  u5New('Commerce', 'sep', `A shop's customers grow as ${F('dN', 'dt')} = 0.1N (t in months). It has 2,000 customers now. How many after 10 months?`, C('N(10)', 2000 * Math.E, ['Case 2 — separate: dN/N = 0.1 dt', 'Integrate: log N = 0.1t + c ⇒ N = Ae<sup>0.1t</sup>', 'N(0) = 2000 ⇒ A = 2000', 'N(10) = 2000e<sup>1</sup> = 2000 × 2.718282', 'Answer: <b>N(10) ≈ 5,436.56 customers</b>']),
+    {sc:{sep:[(x, y) => 0.1 * y, [0, 2000], [0, 12, 0, 7500], [10]]}, biz:'Word of mouth: each customer brings new ones, so growth is proportional to the number already there.'}),
+  u5New('Commerce', 'sep', `A price p moves towards ₹20 as ${F('dp', 'dt')} = 0.5(20 − p) (t in months). Today p = ₹10. Find p after 2 months.`, C('p(2) in ₹', 20 - 10 * Math.exp(-1), ['Case 2 — separate: dp/(20 − p) = 0.5 dt', 'Integrate: −log|20 − p| = 0.5t + c ⇒ 20 − p = Ae<sup>−0.5t</sup>', 'p(0) = 10 ⇒ A = 10, so p = 20 − 10e<sup>−0.5t</sup>', 'p(2) = 20 − 10e<sup>−1</sup> = 20 − 3.678794', 'Answer: <b>p(2) ≈ ₹16.32</b>']),
+    {sc:{sep:[(x, y) => 0.5 * (20 - y), [0, 10], [0, 8, 0, 25], [2]]}, biz:'Price adjustment: the further the price is from equilibrium, the faster it moves — it levels off at ₹20.'}),
+  u5New('Commerce', 'sep', `A workshop's marginal cost is ${F('dC', 'dx')} = 20 + 0.6x (₹ per unit) and its fixed cost is ₹1,000. Find the cost of 50 units.`, C('C(50) in ₹', 2750, ['Case 1 — integrate directly: C = 20x + 0.3x<sup>2</sup> + c', 'Fixed cost: C(0) = 1000 ⇒ c = 1000', 'C(50) = 1000 + 750 + 1000', 'Answer: <b>C(50) = ₹2,750</b>']),
+    {sc:{sep:[x => 20 + 0.6 * x, [0, 1000], [0, 60, 800, 3500], [50]]}, biz:'Case 1 is how a cost accountant rebuilds total cost from the marginal cost and the fixed cost.'}),
+  u5New('Exam', 'sep', `Solve ${DY} = 3x<sup>2</sup>y, given y(0) = 2, and find y(1).`, C('y(1)', 2 * Math.E, ['Case 3 — separate: dy/y = 3x<sup>2</sup> dx', 'Integrate: log|y| = x<sup>3</sup> + c', 'At (0, 2): c = log 2 ⇒ y = 2e<sup>x³</sup>', 'y(1) = 2e', 'Answer: <b>y(1) = 2e ≈ 5.4366</b>']),
+    {sc:{sep:[(x, y) => 3 * x * x * y, [0, 2], [-1.5, 1.3, 0, 12], [1]]}}),
+  u5New('Exam', 'sep', `Solve ${DY} = 2x/y, given y(0) = 3, and find y(2).`, C('y(2)', Math.sqrt(17), ['Case 3 — separate: y dy = 2x dx', 'Integrate: y<sup>2</sup>/2 = x<sup>2</sup> + c', 'At (0, 3): c = 9/2 ⇒ y<sup>2</sup> = 2x<sup>2</sup> + 9 (y > 0)', 'y(2) = √(8 + 9) = √17', 'Answer: <b>y(2) = √17 ≈ 4.1231</b>']),
+    {sc:{sep:[(x, y) => 2 * x / y, [0, 3], [-3, 3, 0, 7], [2]]}})]),
+ model:() => u5Book('model', [
+  u5New('Commerce', 'model', '₹50,000 is invested at 6% a year compounded continuously. Find the amount after 5 years.', C('A(5) in ₹', 50000 * Math.exp(0.3), ['dA/dt = 0.06A ⇒ A = 50000e<sup>0.06t</sup>', 'A(5) = 50000e<sup>0.3</sup> = 50000 × 1.349859', 'Answer: <b>≈ ₹67,492.94</b>']),
+    {sc:{mod:{A:50000, k:0.06, T:12, m:[5]}}, biz:'Banks quote continuous compounding as the limit of compounding more and more often: A = Pe<sup>rt</sup>.'}),
+  u5New('Commerce', 'model', 'A machine bought for ₹2,00,000 loses value continuously at 10% a year (dV/dt = −0.1V). Find its value after 3 years.', C('V(3) in ₹', 200000 * Math.exp(-0.3), ['dV/V = −0.1 dt ⇒ V = 200000e<sup>−0.1t</sup>', 'V(3) = 200000e<sup>−0.3</sup> = 200000 × 0.740818', 'Answer: <b>≈ ₹1,48,163.64</b>']),
+    {sc:{mod:{A:200000, k:-0.1, T:10, m:[3]}}, biz:'Continuous depreciation: like the written-down value method, but without year-end jumps.'}),
+  u5New('Commerce', 'model', 'Demand for a product in a town grows continuously at 5% a year. After how many years is it 50% higher than now?', C('t in years', Math.log(1.5) / 0.05, ['D = D<sub>0</sub>e<sup>0.05t</sup>; 50% higher ⇒ e<sup>0.05t</sup> = 1.5', 't = log 1.5/0.05 = 0.405465/0.05', 'Answer: <b>≈ 8.11 years</b>']),
+    {sc:{mod:{A:100, k:0.05, T:12, m:[Math.log(1.5) / 0.05]}}, biz:'Capacity planning: how soon a shop must expand if demand keeps growing at the same rate.'}),
+  u5New('Exam', 'model', 'A sum doubles in 10 years when interest is compounded continuously. Find the rate of interest.', C('rate r in %', 100 * Math.log(2) / 10, ['A = Pe<sup>rt</sup>; doubling: e<sup>10r</sup> = 2', 'r = log 2/10 = 0.0693147', 'Answer: <b>r ≈ 6.93% a year</b>']),
+    {sc:{mod:{A:1, k:U5L2 / 10, T:14, m:[10]}}})])};
+const U5HEAD = {od:['Watch the order and degree being read', 'climb to the highest derivative, then count its power'], gp:['Watch one curve picked from the family', 'the family appears, then the point fixes the constant'],
+  ver:['Watch the check run along the curve', 'y, y′, y″ go into both sides at each checkpoint'], form:['Watch the family and its one equation', 'members appear; every one satisfies the same equation'],
+  sep:['Watch the solution follow the slope field', 'the curve grows from the given point along the dashes'], model:['Watch the model run forward', 'growth, decay or cooling, with the readings marked']};
+const U5BIZ = {
+  od:[['Read a model before solving it', 'An analyst first checks the order of a cost, demand or stock equation: order 1 needs one starting value, order 2 needs two.'], ['Stock and production models', 'Stock that reacts to its own rate of change gives order-2 models; the degree tells you whether the usual methods apply.'], ['When the degree is not defined', 'Models with e<sup>y′</sup> or log y″ are solved by software that follows the slope step by step — the idea in the Variable separable tab.']],
+  gp:[['One equation, many businesses', 'dS/dt = 0.2S fits every firm whose sales grow 20% a year; each firm\'s own starting figure S(0) picks its particular curve.'], ['The fixed cost fixes the constant', 'Integrating marginal cost gives the family C = ∫MC dx + K; the fixed cost (the cost at zero output) picks K.'], ['A forecast needs a starting value', 'A growth rate alone cannot give a number: you also need where you start — the condition that turns the general solution into a particular one.']],
+  ver:[['Test a pricing model', 'If q = 100/p then p·dq/dp = −q, so revenue p·q is 100 at every price: substituting back proves the claim.'], ['Check a spreadsheet forecast', 'Put the forecast column into the growth rule: every row should give LHS = RHS, just like the checkpoint table.'], ['Audit a formula', 'Verification is how an auditor tests a claimed formula: recompute both sides at a few points and compare.']],
+  form:[['From a pattern to a rule', 'If sales always look like y = Ae<sup>0.08x</sup> whatever A is, the rule behind them is y′ = 0.08y: growth proportional to size.'], ['Constants are business details', 'A and B (starting level, fixed cost) differ from firm to firm; eliminating them leaves the law all the firms share.'], ['Both directions', 'Economists go from observed curves to the differential equation (forming) and from the equation back to the curves (solving).']],
+  sep:[['Customer growth', 'dN/dt = 0.1N: customers grow in proportion to customers. Separate and integrate: N = N<sub>0</sub>e<sup>0.1t</sup>.'], ['Price adjustment', 'dp/dt = k(p* − p): the price closes the gap to equilibrium at a rate proportional to the gap, and levels off at p*.'], ['Cost from marginal cost', 'Case 1: dC/dx = MC ⇒ C = ∫MC dx + fixed cost. The bakery case study is exactly this.']],
+  model:[['Continuous compounding', 'Money at r compounded continuously: A = Pe<sup>rt</sup>. Doubling time = log 2/r — about 69.3 ÷ (rate in %) years.'], ['Depreciation', 'A machine losing value at a steady rate k: V = V<sub>0</sub>e<sup>−kt</sup>, the written-down value without year-end jumps.'], ['Product life cycle', 'Demand for an old model often decays exponentially; the half-life tells a shop when to clear the stock.']]};
+Object.keys(U5X).forEach(k => { const r0 = RD[k];
+  RD[k] = () => r0() + `<section class="panel"><h2>${U5HEAD[k][0]}</h2>
+   <p class="note">Pick an example below: it loads into this picture. Press Play or drag the slider to watch the working build up.</p>
+   ${player('u5' + k, U5HEAD[k][1])}
+   <div class="scene"><div id="u5G-${k}"></div><div id="u5R-${k}"></div></div>
+   <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>
+   ${xbox('u5' + k, {items:U5X[k], gen:u5Gen(k), load:u5Load(k), label:'Examples', preGen:3})}</section>
+  <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${U5BIZ[k].map(([t, x]) => bizCard(t, x)).join('')}</div></section>`; });

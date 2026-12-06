@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 12 Applied Mathematics · Chapter 6 · Unit IV</div><h1>Probability Distributions Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -406,6 +435,70 @@ const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u =
 function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
 
 /* ================= Class XII · Chapter 6 · Probability Distributions ================= */
 const NOT = '<span class="badge warn">Not in 2026-27 exam</span>';
@@ -656,7 +749,7 @@ const EX = [
  {id:'q22d', topic:'nor', src:'CYP Q22 (no key)', q:'Same data: z-scores of students 16–20: 38, 45, 32, 28, 34.', tpl:T.zList, p:{xs:[38, 45, 32, 28, 34], mu:38.8, sd:11.4, from:16}},
  {id:'q23a', topic:'nor', src:'CYP Q23(i)', q:'2000 students; marks normal with mean 30 and SD 6.25. How many are expected to score between 20 and 40?', tpl:T.nP, p:{mu:30, sd:6.25, kind:'btw', a:20, b:40, N:2000}},
  {id:'q23b', topic:'nor', src:'CYP Q23(ii)', q:'Same exam (μ = 30, σ = 6.25, 2000 students): how many are expected to score less than 25?', tpl:T.nP, p:{mu:30, sd:6.25, kind:'lt', a:25, N:2000}},
- {id:'q24', topic:'nor', src:'CYP Q24', q:'In a normal distribution 31% of items are under 45 and 8% are over 64. Find the mean and SD.', ...C('μ, σ', NaN, ['Under 45: Φ(z₁) = 0.31 ⇒ nearest table value Φ(−0.50) = 0.3085 ⇒ z₁ = −0.5', 'Over 64: left area = 0.92 ⇒ Φ(1.40) = 0.9192 ⇒ z₂ = 1.4 (Φ(1.41) = 0.9207 is just as close)', 'μ − 0.5σ = 45 and μ + 1.4σ = 64 ⇒ 1.9σ = 19', 'σ = 10, μ = 45 + 5 = 50 (with z₂ = 1.41: μ ≈ 49.97, σ ≈ 9.95 — the same after rounding)', 'Answer: <b>μ = 50, σ = 10</b>'], {check:chkOr(chkNums([50, 10]), chkNums([49.97, 9.95])), ph:'μ, σ', ansText:'μ = 50, σ = 10'})},
+ {id:'q24', topic:'nor', src:'CYP Q24', q:'In a normal distribution 31% of items are under 45 and 8% are over 64. Find the mean and SD.', ...C('μ, σ', NaN, ['Under 45: Φ(z₁) = 0.31 ⇒ nearest table value Φ(−0.50) = 0.3085 ⇒ z₁ = −0.5', 'Over 64: left area = 0.92 ⇒ Φ(1.40) = 0.9192 ⇒ z₂ = 1.4 (Φ(1.41) = 0.9207 is a shade closer: 0.0007 against 0.0008)', 'μ − 0.5σ = 45 and μ + 1.4σ = 64 ⇒ 1.9σ = 19', 'σ = 10, μ = 45 + 5 = 50 (with z₂ = 1.41: μ ≈ 49.97, σ ≈ 9.95 — the same after rounding)', 'Answer: <b>μ = 50, σ = 10</b>'], {check:chkOr(chkNums([50, 10]), chkNums([49.97, 9.95])), ph:'μ, σ', ansText:'μ = 50, σ = 10'})},
  {id:'s22', topic:'nor', src:'Practice', q:'The life of 2000 bulbs is normal with mean 800 h and SD 40 h. How many bulbs last between 760 h and 880 h?', tpl:T.nP, p:{mu:800, sd:40, kind:'btw', a:760, b:880, N:2000}},
  {id:'s23', topic:'nor', src:'Practice (competency)', q:'Tanvi scored 78 in Maths (class mean 70, SD 5) and 82 in Accountancy (mean 75, SD 8). In which subject did she do better compared with her class?', ...C('subject', NaN, ['Compare z-scores, not marks', 'Maths: z = (78 − 70)/5 = 1.6', 'Accountancy: z = (82 − 75)/8 = 0.875', 'Answer: <b>Maths</b> (higher z, even though the Accountancy mark is higher)'], {check:chkWord(['maths', 'math', 'mathematics']), ph:'subject', ansText:'Maths'})},
  {id:'s24', topic:'nor', src:'Practice (case)', q:'Rice packets: mean 500 g, SD 4 g (normal). What fraction weigh less than 494 g?', tpl:T.nP, p:{mu:500, sd:4, kind:'lt', a:494}},
@@ -1035,7 +1128,7 @@ AD.norm = () => {
     const A = zFor(pb / 100), B = zFor(1 - pa / 100); if (B.z <= A.z){ $('#tpOut').innerHTML = '<p class="trap">These percentages overlap — no normal curve fits.</p>'; return; }
     const s = (x2 - x1) / (B.z - A.z), m = x1 - A.z * s;
     $('#tpOut').innerHTML = steps([`Below ${fmt(x1, 4)}: Φ(z₁) = ${fix(pb / 100, 4)} ⇒ nearest table value Φ(${zf(A.z)}) = ${fix(A.v, 4)} ⇒ z₁ = ${zf(A.z)}`, `Above ${fmt(x2, 4)}: Φ(z₂) = ${fix(1 - pa / 100, 4)} ⇒ Φ(${zf(B.z)}) = ${fix(B.v, 4)} ⇒ z₂ = ${zf(B.z)}`,
-      `μ ${A.z < 0 ? '−' : '+'} ${zf(Math.abs(A.z))}σ = ${fmt(x1, 4)} and μ ${B.z < 0 ? '−' : '+'} ${zf(Math.abs(B.z))}σ = ${fmt(x2, 4)}`, `Subtract: ${zf(B.z - A.z)}σ = ${fmt(x2 - x1, 4)} ⇒ σ = <b>${fmt(s, 4)}</b>, μ = <b>${fmt(m, 4)}</b>`]) + `<p class="note">For CYP 24 the book takes z₂ = 1.40 (0.9192); 1.41 (0.9207) is just as close and gives μ ≈ 49.97, σ ≈ 9.95 — the same after rounding.</p>`; };
+      `μ ${A.z < 0 ? '−' : '+'} ${zf(Math.abs(A.z))}σ = ${fmt(x1, 4)} and μ ${B.z < 0 ? '−' : '+'} ${zf(Math.abs(B.z))}σ = ${fmt(x2, 4)}`, `Subtract: ${zf(B.z - A.z)}σ = ${fmt(x2 - x1, 4)} ⇒ σ = <b>${fmt(s, 4)}</b>, μ = <b>${fmt(m, 4)}</b>`]) + `<p class="note">For CYP 24 the book takes z₂ = 1.40 (0.9192); 1.41 (0.9207) is a shade closer (0.0007 against 0.0008) and gives μ ≈ 49.97, σ ≈ 9.95 — the same after rounding.</p>`; };
   ['#tpB', '#tpX1', '#tpA', '#tpX2'].forEach(s => $(s).oninput = tp); tp();
   const er = () => { const k = +$('#erK').value, a = r4(PHI(k) - PHI(-k)); $('#erKv').textContent = k; $('#erOut').innerHTML = bellSVG(0, 1, -k, k, {label:`${fmt(a * 100, 2)}%`}) + `<p class="tip">P(μ − ${k}σ &lt; X &lt; μ + ${k}σ) = Φ(${k}) − Φ(−${k}) = ${fix(PHI(k), 4)} − ${fix(PHI(-k), 4)} = <b>${fix(a, 4)}</b>. Remember: ±1σ ≈ 68.27%, ±2σ ≈ 95.45%, ±3σ ≈ 99.73% (the tails never reach 0).</p>`; };
   $('#erK').oninput = er; er();
@@ -1132,6 +1225,424 @@ RD.sheet = () => `
   <li>Book slips: p 4.7 illustration — E(X) = 17/7 ≈ 2.43 (book 2.71) and E(Y) = 16/7, so the means are not equal; Ex 7 SD = √(8/9) ≈ 0.94 (book 0.95); Ex 8(c) P(X ≥ 6) = 130/512 (book writes 131/512; its final 382/512 is right); Ex 9 uses n = 4 for E and Var — with n = 2 they are 0.6 and 0.42 (book 1.2, 0.84); Ex 10 he must SHOOT at least 5 times; Ex 12 = 3125/93312 ≈ 0.0335 (book leaves out the last 1/6); Ex 14 = 0.380 and 0.620 (book 0.381, 0.619 from rounded terms); Ex 15 says "50 years" for 10; Ex 16(d) left unfinished (≈ 1); Ex 17 butterfly 6 has z = −1.18 (book drops the minus); CYP Q17 = 0.238 (key 0.235); CYP Q19(a) P(Z &lt; 1.20) = 0.8849 (key 0.11507 is the right-hand area); CYP Q22 has no key; Ex 2–3 say "die" for coin, Ex 5 calls marks "years".</li></ul></section>`;
 
 LAB.examples = EX;
+
+/* ==================== UPGRADE (2026-12): an animation, a dropdown of worked examples and "Commerce in action" on every concept tab ====================
+   Items are built by the same templates as the Worked examples tab (buildEx), so the dropdown, the picture and the tests read one source.
+   Scenes: u6Dist = a distribution built bar by bar (ΣP, k, E(X), Var); u6Bin = binomial bars and the event's terms adding up;
+   u6Poi = Poisson bars, the event or its complement; u6Bell = area under the normal curve with the z-working;
+   u6Ztab = the Z-table read row → column → cell, then the area; u6Zt = the Z-test statistic sliding against the rejection region. */
+const u6Plain = h => String(h).replace(/<span class="frac"><span>(.*?)<\/span><span class="den">(.*?)<\/span><\/span>/g, '$1/$2').replace(/<sup>/g, '^').replace(/<[^>]+>/g, '')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const u6Cut = (s, n = 66) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const u6Tidy = s => String(s).replace(/^Book /, '');
+const u6Q = q => u6Plain(q).replace(/^(Using the Z-table, find|Find)\s+/i, '');
+function u6From(b, tag, x = {}){
+  const ans = typeof b.ans === 'number' && isFinite(b.ans) ? b.ans : null;
+  return Object.assign({id:b.id, t:x.t || u6Cut((tag === 'New' ? '' : u6Tidy(b.src) + ': ') + u6Q(b.q)), tag, q:b.q, steps:b.steps, ans, ansText:b.ansText, p:b.p, tpl:b.tpl ? b.tpl.name : '', topic:b.topic}, x.biz ? {biz:x.biz} : {});
+}
+const u6Book = (tab, keep, ex = []) => { ex.forEach((x, i) => x.id = 'n' + tab + (i + 1));   // stable ids for the new items: nrv1, nbinom2, …
+  return EX.filter(keep).map(e => u6From(buildEx(Object.assign({topicLabel:TOPICS[e.topic]}, e)), 'Book')).concat(ex); };
+const u6New = (tag, topic, q, tp, x = {}) => u6From(buildEx(Object.assign({id:'new', topic, topicLabel:TOPICS[topic], src:tag === 'Exam' ? 'Exam style' : 'Commerce', q}, tp)), tag, x);
+const U6GT = {rv:['rv', 'ev'], binom:['bin'], pois:['poi'], norm:['nor'], ztab:['nor'], extra:['ztest']};
+const u6Gen = tab => () => { for (;;){ const g = genEx(pick(U6GT[tab])); if (tab !== 'ztab' || ['nP', 'nInv', 'twoPct'].includes(g.tpl.name)) return u6From(g, 'New'); } };
+
+const u6W = id => Math.max(280, Math.min(720, ($('#' + id) || {}).clientWidth || 560));
+const u6Row = (k, v, hot) => `<tr class="${hot ? 'hot' : ''}"><td style="text-align:left;white-space:normal">${k}</td><td style="white-space:normal">${v}</td></tr>`;
+const u6Tab = rows => rows.length ? `<div class="atw"><table class="atab">${rows.join('')}</table></div>` : '';
+const u6Grid = (head, rows) => `<div class="atw"><table class="atab"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(([c, hot]) => `<tr class="${hot ? 'hot' : ''}">${c.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const u6Ans = (it, t) => t > 0.999 ? `<p class="tip"><b>Answer:</b> ${String(it.steps[it.steps.length - 1]).replace(/^Answer:\s*/, '')}</p>` : '';
+const u6Cl = v => Math.max(0, Math.min(1, v));
+const u6Seg = (t, a, b) => u6Cl((t - a) / (b - a));
+const u6Lerp = (a, b, s) => a + (b - a) * s;
+const u6Sum = a => a.reduce((s, v) => s + v, 0);
+const u6P = v => v !== 0 && Math.abs(v) < 1e-4 ? v.toExponential(2).replace('-', '−') : fmt(v, 4);
+const u6Some = (arr, f) => arr.length > 8 ? arr.slice(0, 3).map(f).concat([u6Row('…', '…')], arr.slice(-4).map(f)) : arr.map(f);
+const u6Note = s => s ? `<p class="note">${s}</p>` : '';
+const u6Head = s => `<p class="note" style="margin:0 0 4px"><b>${s}</b></p>`;
+const u6Bars = (pid, pts, o = {}) => barsSVG(pts, Object.assign({w:u6W('u6G-' + pid), h:220}, o));
+const u6BellW = (pid, mu, sd, lo, hi, o = {}) => bellSVG(mu, sd, lo, hi, Object.assign({w:u6W('u6G-' + pid), h:210}, o));
+function u6Put(pid, it, t, gr, note){ const G = $('#u6G-' + pid), R = $('#u6R-' + pid); if (!G || !R) return;
+  if (!gr){ G.innerHTML = '<p class="note">No picture for this one: it is a written answer.</p>'; R.innerHTML = u6Ans(it, t); return; }
+  G.innerHTML = gr[0]; R.innerHTML = gr[1] + u6Note(note) + u6Ans(it, t); }
+
+/* ---- scene data for the book's written-answer items (the template items carry their own numbers) ---- */
+const U6R20 = Math.sqrt(20 / 7);
+const U6SC = {
+ rv:{
+  r0:{mode:'set', tabs:[{lab:'Y = tails − heads, 2 coins', xs:[-2, 0, 2], ps:[1 / 4, 1 / 2, 1 / 4]}], note:'HH → −2; HT, TH → 0; TT → 2. The values of Y are −2, 0, 2.'},
+  r1:{mode:'set', tabs:[{lab:'X = amount won (₹)', xs:[-2, 5], ps:[1 / 2, 1 / 2]}], note:'Odd number → −2 (a loss), even number → 5.'},
+  r2:{mode:'set', tabs:[{lab:'X = heads in 3 tosses', xs:[0, 1, 2, 3], ps:[1 / 8, 3 / 8, 3 / 8, 1 / 8]}]},
+  r4:{mode:'set', tabs:[{lab:'X = defective baskets, 2 drawn without replacement', xs:[0, 1, 2], ps:[182 / 380, 168 / 380, 30 / 380]}]},
+  q1:{mode:'valid', tabs:[{lab:'(a)', xs:[-1, 0, 1, 2], ps:[0.1, 0.8, 0.001, 0.2]}, {lab:'(b)', xs:[1, 2, 3, 4, 5], ps:[0.1, 0.4, 0.05, -0.2, 0.2]}, {lab:'(c)', xs:[-2, 2, 5], ps:[0.5, 0.2, 0.3]}]},
+  q2:{mode:'set', tabs:[{lab:'X = red pens in 2 draws, put back', xs:[0, 1, 2], ps:[4 / 9, 4 / 9, 1 / 9]}]},
+  s1:{mode:'valid', tabs:[{lab:'(a)', xs:[1, 2, 3], ps:[0.4, 0.4, 0.3]}, {lab:'(b)', xs:[-1, 0, 1], ps:[0.6, -0.1, 0.5]}, {lab:'(c)', xs:[-2, 0, 2], ps:[0.25, 0.5, 0.25]}, {lab:'(d)', xs:[1, 2], ps:[0.7, 0.2]}],
+    note:'Tables (a) and (d) give no X values; 1, 2, 3 are used only to draw them.'},
+  s3:{mode:'cont', mu:14, sd:1.2, note:'An illustrative curve (μ = 14 s, σ = 1.2 s): a measured time can be any value, so probability is an area under a curve, not a bar.'},
+  s4:{mode:'set', tabs:[{lab:'X = defective bulbs in a box of 50', xs:range(0, 8), ps:binPmf(50, 0.04).slice(0, 9)}], nosum:true,
+    note:'Only whole numbers 0, 1, 2, … are possible: separate bars with gaps. (A defect rate of 4% is assumed only to draw it; bars after 8 are too small to see.)'},
+  v47:{mode:'ev', tabs:[{lab:'X: 1, 2, 3, 4', v:'X', xs:[1, 2, 3, 4], ps:[1 / 7, 3 / 7, 2 / 7, 1 / 7]}, {lab:'Y: −1, 0, 4, 5', v:'Y', xs:[-1, 0, 4, 5], ps:[1 / 7, 2 / 7, 3 / 7, 1 / 7]}], ask:'E'},
+  s7:{mode:'ev', tabs:[{lab:'P(X = x) = kx, k = 0.1', xs:[1, 2, 3, 4], ps:[0.1, 0.2, 0.3, 0.4]}], ask:'Var', pre:[['k + 2k + 3k + 4k = 1', 'k = 0.1']]},
+  s8:{mode:'ev', tabs:[{lab:'one X with E(X) = 2, E(X²) = 5: X = 1 or 3, each ½', xs:[1, 3], ps:[0.5, 0.5]}], ask:'SD', note:'Any X with E(X) = 2 and E(X²) = 5 has the same σ; this one is drawn as an example.'}},
+ binom:{
+  b7:{mode:'event', n:4, p:2 / 3, use:[0, 1, 2, 3, 4], lbl:'P(0) + … + P(4)'},
+  b9:{mode:'event', n:2, p:0.3, use:[0, 1, 2], lbl:'P(0) + P(1) + P(2)'},
+  b11:{mode:'geo', p:1 / 6, K:12},
+  b12:{mode:'event', n:6, p:1 / 6, use:[2], lbl:'P(two 5s in 6 throws)', times:[1 / 6, '× P(a 5 on the 7th throw)']},
+  s16:{mode:'mv', n:20, p:0.2, note:'Mean 4 is possible (here n = 20, p = 0.2), but then the variance is npq = 3.2, less than the mean. Variance 5 would need q = 5/4 > 1: impossible.'}},
+ pois:{
+  p13a:{mode:'fit', obs:[109, 65, 22, 3, 1]}, p13b:{mode:'fit', obs:[109, 65, 22, 3, 1]},
+  p14c:{mode:'mean', lam:3.2, rows:[['mean = λ', '3.2'], ['variance = λ', '3.2']]},
+  p16a:{mode:'mean', lam:5, rows:[['rate', '30 an hour'], ['10 minutes', '1/6 hour'], ['λ = 30 × 1/6', '5']]},
+  p16d:{mode:'event', lam:25, use:[0, 1], comp:true, lbl:'P(X ≥ 2)', scale:'last 50 minutes: 30 × 50/60 = 25'},
+  q12:{mode:'cum', lam:4.5, target:0.9},
+  q15:{mode:'mean', lam:2, rows:[['mean = λ', '2'], ['variance = λ', '2']]},
+  q16:{mode:'event', lam:3, use:[0], lbl:'P(X = 0)', scale:'np = 100 × 0.03 = 3', note:'The question rounds e<sup>−3</sup> = 0.0498 to 0.05.'},
+  s18:{mode:'event', lam:2, use:[0], lbl:'P(X = 0)', scale:'P(1) = P(2) ⇒ λ = 2'},
+  s21:{mode:'mean', lam:9, rows:[['variance = mean', '9'], ['SD = √9', '3']]}},
+ norm:{
+  n17:{mode:'two', mu:3, sd:U6R20, lo:3 - U6R20, hi:3 + U6R20, label:'μ ± σ', rows:[['μ = 21/7', '3'], ['Σ(x − μ)²', '20'], ['σ = √(20/7)', fmt(U6R20, 4)], ['μ ± σ', `${fmt(3 - U6R20, 2)} to ${fmt(3 + U6R20, 2)}`]],
+    note:'A normal curve with μ = 3, σ ≈ 1.69 is drawn only to show where μ ± σ lies.'},
+  n19a:{mode:'area', mu:700, sd:180, lo:-Infinity, hi:800, pct:true},
+  n19b:{mode:'area', mu:700, sd:180, lo:-Infinity, hi:420, pct:true},
+  q20:{mode:'area', mu:62, sd:11, lo:-Infinity, hi:74, pct:true},
+  q20b:{mode:'area', mu:62, sd:11, lo:-Infinity, hi:74, N:50},
+  q24:{mode:'two', mu:50, sd:10, lo:45, hi:64, label:'61%', rows:[['31% under 45: Φ(z₁) = 0.31', 'z₁ = −0.50'], ['8% over 64: Φ(z₂) = 0.92', 'z₂ = 1.40'], ['μ − 0.5σ = 45, μ + 1.4σ = 64', '1.9σ = 19'], ['σ, μ', '10, 50']]},
+  s23:{mode:'two', mu:0, sd:1, lo:0.875, hi:1.6, label:'', rows:[['Accountancy: z = (82 − 75)/8', '0.875'], ['Maths: z = (78 − 70)/5', '1.6'], ['higher z', 'Maths']],
+    note:'Both marks on one standard scale: the shaded gap (0.725 SD) is how much further above its class mean the Maths mark is.'},
+  s26:{mode:'inv', mu:500, sd:4, z:1.645, left:0.95, side:'above'}},
+ ztab:{
+  n19a:{looks:[{z:0.56}], lo:-Infinity, hi:0.56}, n19b:{looks:[{z:-1.56}], lo:-Infinity, hi:-1.56},
+  q20:{looks:[{z:1.09}], lo:-Infinity, hi:1.09}, q20b:{looks:[{z:1.09}], lo:-Infinity, hi:1.09},
+  q24:{looks:[{z:-0.5, inv:true, area:0.31}, {z:1.4, inv:true, area:0.92}], lo:-0.5, hi:1.4,
+    note:'For 0.92 the table has Φ(1.40) = 0.9192 and Φ(1.41) = 0.9207: 1.41 is a shade closer (0.0007 against 0.0008), but the book takes 1.40, which gives μ = 50, σ = 10 (1.41 gives 49.97 and 9.95).'},
+  s26:{looks:[{z:1.64, inv:true, area:0.95}, {z:1.65, inv:true, area:0.95}], lo:1.645, hi:Infinity, label:'5%', finLab:'area above z = 1.645',
+    note:'0.95 lies exactly half-way between Φ(1.64) = 0.9495 and Φ(1.65) = 0.9505, so z = 1.645.'}},
+ extra:{
+  t1:{mu:500, sd:12, n:36, xbar:497, note:'The book\'s question asks only for the size rule (n > 30); the picture runs this tab\'s example: claim 500 g, σ = 12 g, n = 36, x̄ = 497 g.'}}};
+
+/* ---- random variables: build the distribution ---- */
+function u6DistData(it){
+  if (it._d) return it._d;
+  const p = it.p || {}, S = U6SC.rv[it.id]; let d = {mode:'none'};
+  if (S) d = S;
+  else if (it.tpl === 'ev') d = {mode:'ev', tabs:[{lab:'the distribution of X', xs:p.xs, ps:p.ps}], ask:p.ask || 'E'};
+  else if (it.tpl === 'kfind'){ const ab = p.cells.map(cellAB), A = u6Sum(ab.map(c => c.a)), B = u6Sum(ab.map(c => c.b)), k = (1 - B) / A, ask = p.ask || {t:'k'};
+    const set = ask.t === 'k' ? [] : p.xs.map((x, i) => i).filter(i => ({eq:p.xs[i] === ask.v, ge:p.xs[i] >= ask.v, le:p.xs[i] <= ask.v, gt:p.xs[i] > ask.v, lt:p.xs[i] < ask.v})[ask.t]);
+    d = {mode:'k', xs:p.xs, cells:p.cells, ab, A, B, k, set, lbl:ask.t === 'k' ? '' : evLbl(ask.t, ask.v)}; }
+  else if (it.tpl === 'valid') d = {mode:'valid', tabs:[{lab:'', xs:p.xs, ps:p.ps}]};
+  else if (it.tpl === 'bin') d = {mode:'set', tabs:[{lab:`X ~ B(${p.n}, ${pS(p.p)})`, xs:range(0, p.n), ps:binPmf(p.n, p.p)}], set:binSet(p.n, p.kind, p.r), lbl:evLbl(p.kind, p.r)};
+  return it._d = d;
+}
+function u6Ev(pid, it, t, d){
+  const m = d.tabs.length, span = 0.92 / m, j = Math.min(m - 1, Math.floor(Math.min(t, 0.9199) / span)), s = t >= 0.92 ? 1 : u6Cl((t - j * span) / span), tb = d.tabs[j], n = tb.xs.length, two = d.ask !== 'E';
+  const Ev = b => u6Sum(b.xs.map((x, i) => x * b.ps[i])), E = Ev(tb), E2 = u6Sum(tb.xs.map((x, i) => x * x * tb.ps[i])), V = Math.max(0, E2 - E * E), g = u6Seg(s, 0, 0.6) * n, v = tb.v || 'X';
+  const G = u6Head(tb.lab) + u6Bars(pid, tb.xs.map((x, i) => ({x, p:tb.ps[i] * u6Cl(g - i)})), {ymax:Math.max(...tb.ps) * 1.15, xl:'x', mean:s >= 0.6 ? u6Lerp(tb.xs[0], E, u6Seg(s, 0.6, 0.8)) : null});
+  const rows = tb.xs.slice(0, Math.floor(g + 1e-9)).map((x, i) => [[x, nf(tb.ps[i]), nf(x * tb.ps[i])].concat(two ? [nf(x * x * tb.ps[i])] : []), false]);
+  if (s >= 0.6) rows.push([['Σ', nf(u6Sum(tb.ps)), nf(E)].concat(two ? [nf(E2)] : []), true]);
+  const r2 = (d.pre || []).map(([a, b]) => u6Row(a, b)).concat(d.tabs.slice(0, j).map(b => u6Row(`E(${b.v || 'X'})`, vS(Ev(b)))));
+  if (s >= 0.6) r2.push(u6Row(`E(${v}) = Σxp`, vS(E), s < 0.85 || !two));
+  if (two && s >= 0.85) r2.push(u6Row('E(X²) = Σx²p', vS(E2)), u6Row('Var = E(X²) − [E(X)]²', vS(V), true), u6Row('σ = √Var', fmt(Math.sqrt(V), 4), true));
+  return [G, u6Grid(['x', 'p', 'xp'].concat(two ? ['x²p'] : []), rows) + u6Tab(r2)];
+}
+function u6K(pid, it, t, d){
+  const s1 = u6Seg(t, 0.05, 0.5), kk = d.k * s1, ps = d.ab.map(c => c.a * kk + c.b), fin = d.ab.map(c => c.a * d.k + c.b), S = d.A * kk + d.B;
+  const on = d.set.slice(0, Math.round(u6Seg(t, 0.55, 0.85) * d.set.length));
+  const G = u6Head(`P(X) = ${d.cells.map(pretty).join(', ')}`) + u6Bars(pid, d.xs.map((x, i) => ({x, p:ps[i], on:on.includes(i)})), {ymax:Math.max(...fin) * 1.15, xl:'x'});
+  const rows = [u6Row('ΣP(X) = 1 gives', `${nf(d.A)}k${d.B ? ` + ${nf(d.B)}` : ''} = 1`), u6Row('k now', fmt(kk, 4), t < 0.5), u6Row('ΣP now', fmt(S, 4) + (s1 >= 1 ? ' ✓' : ''), t < 0.5)];
+  if (t >= 0.5) rows.push(u6Row('k', fr(d.k), !d.set.length));
+  if (d.set.length && t >= 0.55){ on.forEach(i => rows.push(u6Row(`P(X = ${d.xs[i]})`, nf(fin[i])))); rows.push(u6Row(`${d.lbl} so far`, nf(u6Sum(on.map(i => fin[i]))), true)); }
+  else if (t >= 0.55) rows.push(u6Row('so P(X)', d.xs.map((x, i) => `${x} → ${nf(fin[i])}`).join(', ')));
+  return [G, u6Tab(rows)];
+}
+function u6Valid(pid, it, t, d){
+  const m = d.tabs.length, span = 0.95 / m, j = Math.min(m - 1, Math.floor(Math.min(t, 0.9499) / span)), s = t >= 0.95 ? 1 : u6Cl((t - j * span) / span), tb = d.tabs[j], n = tb.xs.length, g = u6Seg(s, 0, 0.55) * n;
+  const bad = p => p < 0 || p > 1, ok = b => !b.ps.some(bad) && Math.abs(u6Sum(b.ps) - 1) < 1e-9, S = u6Sum(tb.ps), name = b => b.lab ? `table ${b.lab}` : 'verdict';
+  const G = u6Head(tb.lab ? `Table ${tb.lab}` : 'Is it a probability distribution?') + u6Bars(pid, tb.xs.map((x, i) => ({x, p:Math.max(0, tb.ps[i]) * u6Cl(g - i), on:bad(tb.ps[i])})), {ymax:Math.max(...tb.ps.map(Math.abs)) * 1.15, xl:'x'})
+    + (tb.ps.some(bad) ? u6Note('Highlighted = a probability outside 0 … 1 (a negative one is drawn at 0).') : '');
+  const rows = tb.xs.slice(0, Math.floor(g + 1e-9)).map((x, i) => [[x, fmt(tb.ps[i], 4), bad(tb.ps[i]) ? '✗' : '✓'], bad(tb.ps[i])]);
+  if (s >= 0.65) rows.push([['Σ', fmt(S, 4), Math.abs(S - 1) < 1e-9 ? '= 1 ✓' : '≠ 1 ✗'], true]);
+  const r2 = d.tabs.slice(0, j).map(b => u6Row(name(b), ok(b) ? 'valid' : 'not valid'));
+  if (s >= 0.85) r2.push(u6Row(name(tb), ok(tb) ? 'valid ✓' : 'not valid ✗', true));
+  return [G, u6Grid(['x', 'P', '0 ≤ P ≤ 1'], rows) + u6Tab(r2)];
+}
+function u6Set(pid, it, t, d){
+  const tb = d.tabs[0], n = tb.xs.length, g = u6Seg(t, 0, 0.45) * n, set = d.set || [], on = set.slice(0, Math.round(u6Seg(t, 0.5, 0.85) * set.length));
+  const G = u6Head(tb.lab) + u6Bars(pid, tb.xs.map((x, i) => ({x, p:tb.ps[i] * u6Cl(g - i), on:on.includes(i)})), {ymax:Math.max(...tb.ps) * 1.15, xl:'x'});
+  const rows = tb.xs.slice(0, Math.floor(g + 1e-9)).map((x, i) => [[x, vS(tb.ps[i])], on.includes(i)]), r2 = [];
+  if (set.length){ if (t >= 0.5) r2.push(u6Row(`${d.lbl} so far`, vS(u6Sum(on.map(i => tb.ps[i]))), true)); }
+  else if (!d.nosum && t >= 0.6) r2.push(u6Row('ΣP', `${vS(u6Sum(tb.ps))} ✓`, true));
+  return [G, u6Grid(['x', 'P(X = x)'], rows) + u6Tab(r2)];
+}
+function u6Cont(pid, it, t, d){
+  const x = d.mu - 3 * d.sd + 6 * d.sd * u6Seg(t, 0.05, 0.85), a = PhiX((x - d.mu) / d.sd);
+  return [u6Head('A continuous variable: probability = area') + u6BellW(pid, d.mu, d.sd, -Infinity, x, {label:t >= 0.85 ? fmt(a, 4) : ''}),
+    u6Tab([u6Row('values possible', 'any number in an interval'), u6Row('P(one exact value)', '0'), u6Row(`P(X ≤ ${fmt(x, 2)})`, fmt(a, 4), true)])];
+}
+function u6Dist(pid, it, t){ const d = u6DistData(it), f = {ev:u6Ev, k:u6K, valid:u6Valid, set:u6Set, cont:u6Cont}[d.mode]; u6Put(pid, it, t, f ? f(pid, it, t, d) : null, d.note); }
+
+/* ---- an event on a bar chart: the terms light up and add (binomial and Poisson) ---- */
+function u6Event(pid, t, P, d, head, rows0, term, xl){
+  const xs = range(0, P.length - 1), grow = u6Seg(t, 0, 0.35), on = d.use.slice(0, Math.round(u6Seg(t, 0.4, 0.85) * d.use.length)), sum = u6Sum(on.map(k => P[k])), full = u6Sum(d.use.map(k => P[k]));
+  const G = u6Head(head) + u6Bars(pid, xs.map(k => ({x:k, p:P[k] * grow, on:on.includes(k)})), {ymax:Math.max(...P) * 1.15, xl, mean:t >= 0.9 ? d.mean : null})
+    + (d.comp ? u6Note(`Highlighted = the complement; ${d.lbl} = 1 − their sum.`) : '');
+  const rows = rows0.concat(u6Some(on, k => u6Row(term(k), u6P(P[k]))));
+  if (t >= 0.4) rows.push(u6Row(d.comp ? 'complement so far' : 'sum so far', u6P(sum), t < 0.9));
+  if (t >= 0.9) rows.push(d.comp ? u6Row(`${d.lbl} = 1 − ${u6P(full)}`, u6P(1 - full), true) : d.times ? u6Row(`${d.times[1]} = ${fr(d.times[0])}`, `${u6P(full)} × ${fr(d.times[0])} = ${u6P(full * d.times[0])}`, true) : u6Row(d.lbl, u6P(full), true));
+  return [G, u6Tab(rows)];
+}
+
+/* ---- binomial ---- */
+function u6BinData(it){
+  if (it._d) return it._d;
+  const p = it.p || {}, S = U6SC.binom[it.id]; let d = {mode:'none'};
+  if (S) d = S;
+  else if (it.tpl === 'bin'){ const set = binSet(p.n, p.kind, p.r), other = range(0, p.n).filter(k => !set.includes(k)), comp = p.kind !== 'eq' && other.length < set.length;
+    d = {mode:'event', n:p.n, p:p.p, use:comp ? other : set, comp, lbl:evLbl(p.kind, p.r)}; }
+  else if (it.tpl === 'binMV') d = {mode:'mv', n:p.n, p:p.p};
+  else if (it.tpl === 'binInv'){ const q = p.v / p.m, pp = 1 - q; d = {mode:'inv', m:p.m, v:p.v, q, p:pp, n:Math.round(p.m / pp), r:p.r}; }
+  else if (it.tpl === 'atLeast'){ const q = 1 - p.p; let n = 1; while (p.strict ? !(1 - q ** n > p.target + 1e-12) : !(1 - q ** n >= p.target - 1e-12)) n++; d = {mode:'atl', p:p.p, target:p.target, strict:!!p.strict, n}; }
+  return it._d = d;
+}
+function u6Bin(pid, it, t){
+  const d = u6BinData(it), q = 1 - d.p; let gr = null;
+  if (d.mode === 'event'){ d.mean = d.n * d.p;
+    gr = u6Event(pid, t, binPmf(d.n, d.p), d, `X ~ B(${d.n}, ${pS(d.p)})`, [u6Row('n, p, q', `${d.n}, ${pS(d.p)}, ${pS(q)}`), u6Row('event', d.lbl + (d.comp ? ' — use the complement' : ''))],
+      k => `P(${k}) = ${Cn(d.n, k)}p<sup>${k}</sup>q<sup>${d.n - k}</sup>`, 'r'); }
+  else if (d.mode === 'mv' || d.mode === 'inv'){ const P = binPmf(d.n, d.p), inv = d.mode === 'inv', g0 = inv ? 0.45 : 0, grow = u6Seg(t, g0, g0 + 0.3), m = d.n * d.p, v = m * q;
+    const mt = inv ? 0.8 : 0.4, mean = t >= mt ? u6Lerp(0, m, u6Seg(t, mt, mt + 0.15)) : null, hit = inv && d.r != null && t >= 0.85;
+    const G = u6Head(`X ~ B(${d.n}, ${pS(d.p)})`) + u6Bars(pid, range(0, d.n).map(k => ({x:k, p:P[k] * grow, on:hit && k === d.r})), {ymax:Math.max(...P) * 1.15, xl:'r', mean}), rows = [];
+    if (inv){ if (t >= 0.05) rows.push(u6Row('q = npq ÷ np', `${fr(d.v)} ÷ ${fr(d.m)} = ${fr(d.q)}`, t < 0.2)); if (t >= 0.2) rows.push(u6Row('p = 1 − q', fr(d.p), t < 0.33));
+      if (t >= 0.33) rows.push(u6Row('n = np ÷ p', `${fr(d.m)} ÷ ${fr(d.p)} = ${d.n}`, t < 0.45)); if (hit) rows.push(u6Row(`P(X = ${d.r})`, u6P(P[d.r]), true)); }
+    else { rows.push(u6Row('n, p, q', `${d.n}, ${pS(d.p)}, ${pS(q)}`)); if (t >= 0.4) rows.push(u6Row('mean = np', `${d.n} × ${pS(d.p)} = ${vS(m)}`, t < 0.7));
+      if (t >= 0.7) rows.push(u6Row('variance = npq', vS(v), t < 0.85)); if (t >= 0.85) rows.push(u6Row('SD = √(npq)', fmt(Math.sqrt(v), 4), true)); }
+    gr = [G, u6Tab(rows)]; }
+  else if (d.mode === 'atl'){ const K = d.n + 2, ks = range(1, K), vals = ks.map(k => 1 - q ** k), g = u6Seg(t, 0, 0.85) * K, okv = v => d.strict ? v > d.target + 1e-12 : v >= d.target - 1e-12;
+    const G = u6Head(`P(at least one success in n trials) = 1 − (${pS(q)})<sup>n</sup>`) + u6Bars(pid, ks.map((k, i) => ({x:k, p:vals[i] * u6Cl(g - i), on:g >= i + 1 && okv(vals[i])})), {ymax:1.1, xl:'n'});
+    const rows = [u6Row('target', `${d.strict ? '>' : '≥'} ${d.target}`)].concat(ks.slice(0, Math.floor(g + 1e-9)).slice(-6).map(k => u6Row(`n = ${k}`, `${fmt(1 - q ** k, 4)} ${okv(1 - q ** k) ? '✓' : '✗'}`, k === d.n)));
+    if (t >= 0.9) rows.push(u6Row('smallest n', String(d.n), true));
+    gr = [G + u6Note('Highlighted = enough trials.'), u6Tab(rows)]; }
+  else if (d.mode === 'geo'){ const ks = range(1, d.K), P = ks.map(k => q ** (k - 1) * d.p), g = u6Seg(t, 0, 0.7) * d.K, shown = ks.filter((k, i) => g >= i + 1);
+    const so = u6Sum(shown.filter(k => k % 2).map(k => P[k - 1])), ev = u6Sum(shown.filter(k => !(k % 2)).map(k => P[k - 1]));
+    const G = u6Head('P(the first 1 comes on throw k) = (5/6)<sup>k−1</sup>(1/6)') + u6Bars(pid, ks.map((k, i) => ({x:k, p:P[i] * u6Cl(g - i), on:k % 2 === 1})), {ymax:d.p * 1.15, xl:'throw k'})
+      + u6Note('Highlighted = Sonal\'s throws (1, 3, 5, …); the bars go on for ever.');
+    const rows = [u6Row(`Sonal so far (${shown.filter(k => k % 2).length} terms)`, fmt(so, 4), t < 0.8), u6Row(`Anannya so far (${shown.filter(k => !(k % 2)).length} terms)`, fmt(ev, 4), t < 0.8)];
+    if (t >= 0.8) rows.push(u6Row('Sonal: a/(1 − r) = (1/6) ÷ (11/36)', `6/11 ≈ ${fmt(6 / 11, 4)}`, true), u6Row('Anannya: 1 − 6/11', `5/11 ≈ ${fmt(5 / 11, 4)}`, true));
+    gr = [G, u6Tab(rows)]; }
+  u6Put(pid, it, t, gr, d.note);
+}
+
+/* ---- Poisson ---- */
+function u6PoiData(it){
+  if (it._d) return it._d;
+  const p = it.p || {}, S = U6SC.pois[it.id]; let d = {mode:'none'};
+  if (S) d = S;
+  else if (it.tpl === 'pois'){ const k = p.kind || 'eq', x = p.x, use = k === 'eq' ? [x] : k === 'le' ? range(0, x) : k === 'lt' ? range(0, x - 1) : k === 'ge' ? range(0, x - 1) : range(0, x);
+    d = {mode:'event', lam:p.lam, use, comp:k === 'ge' || k === 'gt', lbl:evLbl(k, x), pct:!!p.pct, scale:p.scale}; }
+  return it._d = d;
+}
+function u6Poi(pid, it, t){
+  const d = u6PoiData(it); if (d.mode === 'none') return u6Put(pid, it, t, null);
+  if (d.mode === 'fit'){ const N = u6Sum(d.obs), xs = range(0, d.obs.length - 1), kf = xs.map(k => k * d.obs[k]), L = u6Sum(kf) / N, PP = poisPmf(L, xs.length - 1);
+    const grow = u6Seg(t, 0, 0.3), nr = Math.floor(u6Seg(t, 0.1, 0.45) * xs.length + 1e-9), nd = Math.floor(u6Seg(t, 0.55, 0.9) * xs.length + 1e-9);
+    const G = u6Head('Observed share of corps-years (bars) and the Poisson model (dots)') + u6Bars(pid, xs.map(k => ({x:k, p:d.obs[k] / N * grow})), {ymax:Math.max(...d.obs) / N * 1.15, xl:'deaths k', dots:nd ? xs.slice(0, nd).map(k => ({x:k, p:PP[k]})) : undefined});
+    const rows = xs.slice(0, nr).map(k => [[k, d.obs[k], kf[k], k < nd ? fmt(N * PP[k], 1) : '…'], false]);
+    if (t >= 0.45) rows.push([['Σ', N, u6Sum(kf), t >= 0.9 ? fmt(N * u6Sum(PP), 1) : ''], true]);
+    return u6Put(pid, it, t, [G, u6Grid(['k', 'f', 'kf', `${N}·P(k)`], rows) + (t >= 0.5 ? u6Tab([u6Row('λ = Σkf ÷ Σf', `${u6Sum(kf)}/${N} = ${fmt(L, 4)}`, true)]) : '')],
+      t >= 0.9 ? 'Expected counts close to the observed ones ⇒ the Poisson model fits.' : ''); }
+  const lam = d.lam, top = Math.min(60, Math.max(5, Math.ceil(lam + 3 * Math.sqrt(lam)), ...(d.use || [0]).map(k => k + 2))), P = poisPmf(lam, top), xs = range(0, top);
+  let gr = null;
+  if (d.mode === 'event'){ d.mean = lam;
+    gr = u6Event(pid, t, P, d, `Poisson, λ = ${fmt(lam, 4)}`, [u6Row('λ', d.scale || fmt(lam, 4)), u6Row('e<sup>−λ</sup>', Math.exp(-lam) < 1e-4 ? u6P(Math.exp(-lam)) : fmt(Math.exp(-lam), 5)), u6Row('event', d.lbl + (d.comp ? ' — no upper limit: use the complement' : ''))],
+      k => `P(${k}) = e<sup>−λ</sup>λ<sup>${k}</sup>/${k}!`, 'x');
+    if (d.pct && t >= 0.9){ const v = u6Sum(d.use.map(k => P[k])); gr[1] += u6Tab([u6Row('as a %', `${fmt((d.comp ? 1 - v : v) * 100, 2)}%`, true)]); } }
+  else if (d.mode === 'mean'){ const nr = Math.ceil(u6Seg(t, 0.4, 0.9) * d.rows.length);
+    gr = [u6Head(`Poisson, λ = ${fmt(lam, 4)}`) + u6Bars(pid, xs.map(k => ({x:k, p:P[k] * u6Seg(t, 0, 0.4)})), {ymax:Math.max(...P) * 1.15, xl:'x', mean:t >= 0.45 ? u6Lerp(0, lam, u6Seg(t, 0.45, 0.75)) : null}),
+      u6Tab(d.rows.slice(0, nr).map(([a, b], i) => u6Row(a, b, i === nr - 1)))]; }
+  else if (d.mode === 'cum'){ const cum = []; P.forEach((v, k) => cum.push((k ? cum[k - 1] : 0) + v)); const K = cum.findIndex(c => c >= d.target), nOn = Math.round(u6Seg(t, 0.35, 0.85) * (K + 1));
+    const G = u6Head(`Poisson, λ = ${fmt(lam, 4)}: k executives cope when X ≤ k`) + u6Bars(pid, xs.map(k => ({x:k, p:P[k] * u6Seg(t, 0, 0.3), on:k < nOn})), {ymax:Math.max(...P) * 1.15, xl:'calls in 5 minutes'});
+    const rows = [u6Row('need', `P(X ≤ k) ≥ ${d.target}`)].concat(range(0, nOn - 1).slice(-5).map(k => u6Row(`P(X ≤ ${k})`, `${fmt(cum[k], 4)} ${cum[k] >= d.target ? '✓' : '✗'}`, k === K)));
+    if (t >= 0.9) rows.push(u6Row('fewest executives', String(K), true));
+    gr = [G, u6Tab(rows)]; }
+  u6Put(pid, it, t, gr, d.note);
+}
+
+/* ---- normal: the area grows under the curve ---- */
+function u6NormData(it){
+  if (it._d) return it._d;
+  const p = it.p || {}, S = U6SC.norm[it.id]; let d = {mode:'none'};
+  if (S) d = S;
+  else if (it.tpl === 'nP'){ const k = p.kind, std = !!p.std; d = {mode:'area', mu:std ? 0 : p.mu, sd:std ? 1 : p.sd, std, lo:k === 'btw' || k === 'gt' || k === 'ge' ? p.a : -Infinity, hi:k === 'btw' ? p.b : k === 'lt' || k === 'le' ? p.a : Infinity, N:p.N, pct:p.pct}; }
+  else if (it.tpl === 'zs') d = {mode:'z', mu:p.mu, sd:p.sd, x:p.x};
+  else if (it.tpl === 'xz') d = {mode:'z', mu:p.mu, sd:p.sd, x:p.mu + p.z * p.sd, back:true, z:p.z};
+  else if (it.tpl === 'nInv'){ const left = (p.side || 'below') === 'below' ? p.area : r4(1 - p.area); d = {mode:'inv', mu:p.mu, sd:p.sd, z:zFor(left).z, left, side:p.side || 'below'}; }
+  else if (it.tpl === 'zList') d = {mode:'list', mu:p.mu, sd:p.sd, xs:p.xs};
+  else if (it.tpl === 'twoPct'){ const z1 = zFor(p.pb / 100).z, z2 = zFor(1 - p.pa / 100).z, s = (p.x2 - p.x1) / (z2 - z1), m = p.x1 - z1 * s;
+    d = {mode:'two', mu:m, sd:s, lo:p.x1, hi:p.x2, label:`${fmt(100 - p.pb - p.pa, 2)}%`, rows:[[`${fmt(p.pb, 2)}% below ${p.x1}`, `z₁ = ${zf(z1)}`], [`${fmt(p.pa, 2)}% above ${p.x2}`, `z₂ = ${zf(z2)}`], ['σ = (x₂ − x₁)/(z₂ − z₁)', fmt(s, 4)], ['μ = x₁ − z₁σ', fmt(m, 4)]]}; }
+  return it._d = d;
+}
+function u6Bell(pid, it, t){
+  const d = u6NormData(it); if (d.mode === 'none') return u6Put(pid, it, t, null);
+  const mu = d.mu, sd = d.sd, a0 = mu - 3.7 * sd, a1 = mu + 3.7 * sd, rows = [], exact = (l, h) => PhiX((h - mu) / sd) - PhiX((l - mu) / sd);
+  let G = '';
+  if (d.mode === 'area'){ const zz = x => d.std ? x : zr((x - mu) / sd), bs = [d.lo, d.hi].filter(isFinite), zs = bs.map(zz), s = u6Seg(t, 0.25, 0.85);
+    const area = !isFinite(d.lo) ? PHI(zz(d.hi)) : !isFinite(d.hi) ? r4(1 - PHI(zz(d.lo))) : r4(PHI(zz(d.hi)) - PHI(zz(d.lo)));
+    let hi = d.hi; if (s < 1) hi = !isFinite(d.lo) ? u6Lerp(a0, Math.max(a0, d.hi), s) : !isFinite(d.hi) ? u6Lerp(d.lo, a1, s) : u6Lerp(d.lo, d.hi, s);
+    G = u6BellW(pid, mu, sd, d.lo, hi, {label:t >= 0.88 ? fix(area, 4) : ''});
+    if (!d.std) rows.push(u6Row('μ, σ', `${mu}, ${sd}`));
+    bs.forEach((b, i) => { if (t >= 0.06 + 0.08 * i) rows.push(u6Row(d.std ? 'z' : `z for ${b}`, d.std ? zf(b) : `(${b} − ${mu})/${sd} ≈ ${zf(zs[i])}`)); });
+    if (t >= 0.2) zs.forEach(z => rows.push(u6Row('table', PhiLine(z))));
+    if (t >= 0.25 && t < 0.88) rows.push(u6Row('shaded so far', fmt(exact(d.lo, hi), 4), true));
+    if (t >= 0.88){ rows.push(u6Row('area', fix(area, 4), !d.N && !d.pct)); if (d.N) rows.push(u6Row(`× ${d.N}`, `${fmt(d.N * area, 2)} ≈ ${Math.round(d.N * area)}`, true)); if (d.pct) rows.push(u6Row('as a %', `${fmt(area * 100, 2)}%`, true)); } }
+  else if (d.mode === 'z'){ const z = (d.x - mu) / sd, xc = u6Lerp(mu, d.x, u6Seg(t, 0.15, 0.8));
+    G = u6BellW(pid, mu, sd, Math.min(mu, xc), Math.max(mu, xc), {label:t >= 0.85 ? `z = ${fmt(z, 2)}` : ''});
+    rows.push(u6Row('μ, σ', `${mu}, ${sd}`));
+    if (d.back){ rows.push(u6Row('z', fmt(d.z, 4))); if (t >= 0.3) rows.push(u6Row('zσ', `${fmt(d.z, 4)} × ${sd} = ${fmt(d.z * sd, 4)}`, t < 0.85)); if (t >= 0.85) rows.push(u6Row('x = μ + zσ', fmt(d.x, 4), true)); }
+    else { rows.push(u6Row('x', d.x)); if (t >= 0.3) rows.push(u6Row('x − μ', fmt(d.x - mu, 4), t < 0.85)); if (t >= 0.85) rows.push(u6Row('z = (x − μ)/σ', fmt(z, 4), true)); }
+    if (t > 0.15 && t < 0.85) rows.push(u6Row('distance so far', `${fmt((xc - mu) / sd, 2)} σ`)); }
+  else if (d.mode === 'inv'){ const x = mu + d.z * sd, xc = u6Lerp(a0, x, u6Seg(t, 0.1, 0.75));
+    G = u6BellW(pid, mu, sd, -Infinity, xc, {label:t >= 0.85 ? fix(d.left, 4) : ''});
+    rows.push(u6Row('μ, σ', `${mu}, ${sd}`), u6Row('area to the left wanted', d.side === 'above' ? `1 − ${fix(1 - d.left, 4)} = ${fix(d.left, 4)}` : fix(d.left, 4)));
+    if (t < 0.85) rows.push(u6Row('left area so far', fmt(PhiX((xc - mu) / sd), 4), true));
+    if (t >= 0.75) rows.push(u6Row('z from the table', fmt(d.z, 3)));
+    if (t >= 0.85) rows.push(u6Row('x = μ + zσ', `${mu} ${d.z < 0 ? '−' : '+'} ${fmt(Math.abs(d.z), 3)} × ${sd} = ${fmt(x, 2)}`, true)); }
+  else if (d.mode === 'list'){ const n = d.xs.length, j = Math.min(n - 1, Math.floor(u6Seg(t, 0, 0.92) * n)), xc = d.xs[j], z = (xc - mu) / sd;
+    G = u6BellW(pid, mu, sd, Math.min(mu, xc), Math.max(mu, xc), {label:`z = ${fix(z, 2)}`});
+    return u6Put(pid, it, t, [G, u6Grid(['x', 'x − μ', 'z'], d.xs.slice(0, j + 1).map((x, i) => [[x, fmt(x - mu, 4), fix((x - mu) / sd, 2)], i === j]))], `μ = ${fmt(mu, 4)}, σ = ${fmt(sd, 4)}: shaded = from the mean to the value.`); }
+  else if (d.mode === 'two'){ const hi = u6Lerp(d.lo, d.hi, u6Seg(t, 0.3, 0.85)), nr = Math.ceil(u6Seg(t, 0, 0.9) * d.rows.length);
+    G = u6BellW(pid, mu, sd, d.lo, hi, {label:t >= 0.88 ? d.label || '' : ''});
+    d.rows.slice(0, nr).forEach(([a, b], i) => rows.push(u6Row(a, b, i === nr - 1))); }
+  u6Put(pid, it, t, [G, u6Tab(rows)], d.note);
+}
+
+/* ---- the Z-table: row, column, cell, then the area ---- */
+function u6ZtData(it){
+  if (it._d) return it._d;
+  const p = it.p || {}, S = U6SC.ztab[it.id]; let d = {looks:[]};
+  if (S) d = S;
+  else if (it.tpl === 'nP'){ const zz = x => p.std ? x : zr((x - p.mu) / p.sd), k = p.kind;
+    if (k === 'btw'){ const z1 = zz(p.a), z2 = zz(p.b); d = {looks:[{z:z1}, {z:z2}], lo:z1, hi:z2}; }
+    else { const z = zz(p.a); d = {looks:[{z}], lo:k === 'gt' || k === 'ge' ? z : -Infinity, hi:k === 'lt' || k === 'le' ? z : Infinity}; } }
+  else if (it.tpl === 'nInv'){ const left = (p.side || 'below') === 'below' ? p.area : r4(1 - p.area), z = zFor(left).z; d = {looks:[{z, inv:true, area:left}], lo:-Infinity, hi:z}; }
+  else if (it.tpl === 'twoPct'){ const a1 = p.pb / 100, a2 = 1 - p.pa / 100, z1 = zFor(a1).z, z2 = zFor(a2).z; d = {looks:[{z:z1, inv:true, area:a1}, {z:z2, inv:true, area:a2}], lo:z1, hi:z2}; }
+  return it._d = d;
+}
+function u6Ztab(pid, it, t){
+  const d = u6ZtData(it), L = d.looks; if (!L.length) return u6Put(pid, it, t, null);
+  const m = L.length, span = 0.78 / m, j = Math.min(m - 1, Math.floor(Math.min(t, 0.7799) / span)), s = t >= 0.78 ? 1 : u6Cl((t - j * span) / span), lk = L[j];
+  const neg = lk.z < 0, az = Math.abs(lk.z), rI = Math.min(34, Math.floor(az * 10 + 1e-9)), cI = Math.max(0, Math.min(9, Math.round((az - rI / 10) * 100))), w0 = Math.max(0, Math.min(28, rI - 3));
+  const ri = Math.round(u6Lerp(w0, rI, u6Seg(s, 0, 0.4))), ci = s < 0.4 ? -1 : Math.round(u6Lerp(0, cI, u6Seg(s, 0.4, 0.72))), glow = s >= 0.75, sg = neg ? -1 : 1, mi = neg ? '−' : '';
+  const hl = 'background:color-mix(in srgb,var(--accent) 16%,transparent)';
+  const cell = (r, c) => { const on = glow && r === rI && c === cI, trail = r === ri && (ci < 0 || c <= ci) || c === ci && r <= ri;
+    return `<td${r === rI && c === ci ? ' data-zcur' : ''}${on ? ' data-zglow' : ''} style="padding:2px 4px;${on ? 'background:var(--accent);color:#fff;font-weight:700' : trail ? hl : ''}">${fix(PHI(sg * (r / 10 + c / 100)), 4)}</td>`; };
+  const tbl = `<div class="atw"><table class="atab" style="font-size:11px"><tr><th>${neg ? '−z' : 'z'}</th>${range(0, 9).map(c => `<th style="${c === ci ? hl : ''}">.0${c}</th>`).join('')}</tr>`
+    + range(w0, w0 + 6).map(r => `<tr><td style="padding:2px 4px;${r === ri ? hl : ''}"><b>${mi}${(r / 10).toFixed(1)}</b></td>${range(0, 9).map(c => cell(r, c)).join('')}</tr>`).join('') + '</table></div>';
+  const area = !isFinite(d.lo) ? PHI(d.hi) : !isFinite(d.hi) ? r4(1 - PHI(d.lo)) : r4(PHI(d.hi) - PHI(d.lo)), fin = t >= 0.8;
+  const G = u6Note((lk.inv ? `Reverse look-up ${j + 1} of ${m}: find ${fix(lk.area, 4)} in the body, then read z from its row and column.` : `Look-up ${j + 1} of ${m}: row = z to one decimal, column = the second decimal.`)
+      + (neg ? ' Negative z: the book\'s negative half, Φ(−z) = 1 − Φ(z).' : '')) + tbl
+    + bellSVG(0, 1, fin ? d.lo : -Infinity, fin ? d.hi : -Infinity, {w:u6W('u6G-' + pid), h:170, label:t >= 0.85 ? d.label || fix(area, 4) : ''});
+  const rows = [];
+  L.forEach((q, i) => { if (i < j || i === j && glow) rows.push(u6Row(q.inv ? `area ${fix(q.area, 4)}` : `z = ${zf(q.z)}`, q.inv ? `Φ(${zf(q.z)}) = ${fix(PHI(q.z), 4)} ⇒ z = ${zf(q.z)}` : `Φ(${zf(q.z)}) = ${fix(PHI(q.z), 4)}`, i === j && !fin)); });
+  if (!glow) rows.push(u6Row('pointer', ci < 0 ? `row ${mi}${(ri / 10).toFixed(1)}` : `row ${mi}${(rI / 10).toFixed(1)}, column .0${ci}`, true));
+  if (t >= 0.85) rows.push(u6Row(d.finLab || (!isFinite(d.lo) ? `Φ(${zf(d.hi)})` : !isFinite(d.hi) ? `1 − Φ(${zf(d.lo)})` : `Φ(${zf(d.hi)}) − Φ(${zf(d.lo)})`), d.label || fix(area, 4), true));
+  u6Put(pid, it, t, [G, u6Tab(rows)], d.note);
+  // narrow screens: scroll the table's own box (never the page) so the pointer's cell, and then the glowing cell, stays in view
+  const wr = $('#u6G-' + pid + ' .atw'), cc = wr && wr.querySelector('[data-zcur]');
+  if (wr && cc){ const a = wr.getBoundingClientRect(), b = cc.getBoundingClientRect(); if (b.left < a.left || b.right > a.right) wr.scrollLeft = Math.max(0, wr.scrollLeft + b.left - a.left - (a.width - b.width) / 2); }
+}
+
+/* ---- Z-test: z slides out from 0 against the ±1.96 rejection region ---- */
+function u6Zt(pid, it, t){
+  const S = U6SC.extra[it.id], p = S || it.p || {}, c = 1.96, se = p.sd / Math.sqrt(p.n), z = (p.xbar - p.mu) / se, w = u6W('u6G-' + pid), H = 210, rej = Math.abs(z) >= c;
+  const zc = u6Lerp(0, z, u6Seg(t, 0.35, 0.85)), X = v => 12 + (Math.max(-3.6, Math.min(3.6, v)) + 3.7) / 7.4 * (w - 24), xp = X(zc);
+  const mk = t >= 0.35 ? `<line x1="${xp}" x2="${xp}" y1="26" y2="${H - 44}" style="stroke:var(--a2);stroke-width:3"/><text x="${xp}" y="20" text-anchor="${xp > w * 0.8 ? 'end' : xp < w * 0.2 ? 'start' : 'middle'}" style="fill:var(--a2);font-weight:700">z = ${fmt(zc, 2)}</text>` : '';
+  const G = u6Head('Red tails = rejection region at the 5% level (|z| ≥ 1.96)') + bellSVG(0, 1, 0, 0, {w, h:H, tails:c}).replace('</svg>', mk + '</svg>');
+  const rows = [u6Row('claimed μ, σ', `${p.mu}, ${p.sd}`), u6Row('sample n, x̄', `${p.n}, ${p.xbar}`)];
+  if (t >= 0.15) rows.push(u6Row('σ/√n', `${p.sd}/√${p.n} = ${fmt(se, 4)}`, t < 0.35));
+  if (t >= 0.35) rows.push(u6Row(t >= 0.85 ? 'z = (x̄ − μ)/(σ/√n)' : 'z so far', fmt(zc, 4), t < 0.9));
+  if (t >= 0.9) rows.push(u6Row('decision', `|z| ${rej ? '≥' : '&lt;'} 1.96 ⇒ ${rej ? 'reject the claim' : 'claim not rejected'}`, true));
+  u6Put(pid, it, t, [G, u6Tab(rows)], S ? S.note : '');
+}
+const U6DRAW = {rv:u6Dist, binom:u6Bin, pois:u6Poi, norm:u6Bell, ztab:u6Ztab, extra:u6Zt}, U6SECS = {rv:6, binom:6, pois:6, norm:5, ztab:7, extra:5};
+const u6Load = pid => it => playLoop('u6' + pid, U6SECS[pid], t => U6DRAW[pid](pid, it, t), 1);
+
+/* ---- new commerce and exam items (answers recomputed in tests/test06.py) ---- */
+const U6ZB = ['n19a', 'n19b', 'q20', 'q20b', 'q24', 's26'];
+const U6X = {
+ rv:() => u6Book('rv', e => e.topic === 'rv' || e.topic === 'ev', [
+  u6New('Commerce', 'ev', 'A trader\'s profit on a deal is a loss of ₹2,000, a profit of ₹1,000 or a profit of ₹5,000, with probabilities 0.2, 0.5 and 0.3. Find the expected profit.', {tpl:T.ev, p:{xs:[-2000, 1000, 5000], ps:[0.2, 0.5, 0.3], unit:' rupees'}},
+    {biz:'Expected profit is what the deal earns per try in the long run; any single deal still ends in one of the three results.'}),
+  u6New('Commerce', 'rv', 'Daily demand X (dozens of cakes) at a bakery is 0, 1, 2, 3 or 4 with P(X) = k, 2k, 3k, 3k, k. Find P(X ≥ 2), the chance that at least 2 dozen are sold.', {tpl:T.kfind, p:{xs:[0, 1, 2, 3, 4], cells:['k', '2k', '3k', '3k', 'k'], ask:{t:'ge', v:2}}},
+    {biz:'The baker reads from the demand table how often a 2-dozen batch sells out.'}),
+  u6New('Commerce', 'ev', 'A ₹10 lottery ticket wins ₹1,000 with probability 0.001 and ₹100 with probability 0.02. Counting the price of the ticket, find the expected gain per ticket.', {tpl:T.ev, p:{xs:[-10, 90, 990], ps:[0.979, 0.02, 0.001], unit:' rupees', note:'Negative ⇒ the seller keeps ₹7 a ticket on average'}},
+    {biz:'Lotteries are designed so that E(gain) is negative for the buyer: the seller keeps the difference.'}),
+  u6New('Exam', 'ev', 'X = number of heads when two fair coins are tossed (X = 0, 1, 2 with P = 1/4, 1/2, 1/4). Find Var(X) and the standard deviation.', {tpl:T.ev, p:{xs:[0, 1, 2], ps:[0.25, 0.5, 0.25], ask:'VS'}}),
+  u6New('Exam', 'rv', 'Is this a probability distribution? X: 0, 1, 2, 3 with P(X): 0.3, 0.2, 0.4, 0.2. (yes / no)', {tpl:T.valid, p:{xs:[0, 1, 2, 3], ps:[0.3, 0.2, 0.4, 0.2]}})]),
+ binom:() => u6Book('binom', e => e.topic === 'bin', [
+  u6New('Commerce', 'bin', '10% of the invoices a clerk prepares contain an error. An auditor checks 6 invoices at random. Find P(at most one has an error).', {tpl:T.bin, p:{n:6, p:0.1, kind:'le', r:1, what:'invoices with an error', one:'an invoice with an error'}},
+    {biz:'An audit sample: if more than one error turns up, the auditor widens the check.'}),
+  u6New('Commerce', 'bin', '30% of the visitors to a showroom buy something. Find the probability that exactly 2 of the next 6 visitors buy.', {tpl:T.bin, p:{n:6, p:0.3, kind:'eq', r:2, what:'buyers', one:'a visitor buys'}},
+    {biz:'A 30% conversion rate: the manager plans staff for the likely number of buyers.'}),
+  u6New('Commerce', 'bin', 'A courier delivers 80% of its orders on time. For a batch of 8 orders, find the mean, variance and standard deviation of the number delivered on time.', {tpl:T.binMV, p:{n:8, p:0.8}},
+    {biz:'"6.4 of 8 on time, give or take about 1.1" — a service report in one line.'}),
+  u6New('Exam', 'bin', 'A fair coin is tossed 4 times. Find P(at least 3 heads).', {tpl:T.bin, p:{n:4, p:0.5, kind:'ge', r:3, what:'heads'}}),
+  u6New('Exam', 'bin', 'A binomial distribution has mean 4 and variance 2.4. Find n and p.', {tpl:T.binInv, p:{m:4, v:2.4}})]),
+ pois:() => u6Book('pois', e => e.topic === 'poi', [
+  u6New('Commerce', 'poi', 'A shop sells on average 3 pressure cookers a day (Poisson). Find the probability that it sells none on a given day.', {tpl:T.pois, p:{lam:3, x:0, kind:'eq', what:'sales a day'}},
+    {biz:'P(no sale) tells the shop how often a day passes without selling that product.'}),
+  u6New('Commerce', 'poi', '2% of the parcels a courier handles are damaged. Using the Poisson approximation, find P(at most 2 damaged parcels) in a load of 150.', {tpl:T.pois, p:{lam:3, x:2, kind:'le', scale:'λ = np = 150 × 0.02 = 3'}},
+    {biz:'Rare damage in a big load: λ = np replaces a long binomial sum.'}),
+  u6New('Commerce', 'poi', 'A help desk receives on average 4 complaints an hour (Poisson). Find P(at least 2 complaints in an hour).', {tpl:T.pois, p:{lam:4, x:2, kind:'ge', what:'complaints an hour'}},
+    {biz:'The help desk staffs for busy hours: 2 or more complaints happen in about 91% of hours.'}),
+  u6New('Exam', 'poi', 'X is a Poisson variable with mean 2. Find P(X > 1).', {tpl:T.pois, p:{lam:2, x:1, kind:'gt'}}),
+  u6New('Exam', 'poi', 'X is a Poisson variable with mean 0.5. Find P(X = 1).', {tpl:T.pois, p:{lam:0.5, x:1, kind:'eq'}})]),
+ norm:() => u6Book('norm', e => e.topic === 'nor', [
+  u6New('Commerce', 'nor', 'A shop\'s monthly sales are normal with mean ₹20,000 and SD ₹2,500. In what percentage of months are sales above ₹24,000?', {tpl:T.nP, p:{mu:20000, sd:2500, kind:'gt', a:24000, pct:true, what:'sales'}},
+    {biz:'How often the ₹24,000 target is beaten — and a bonus is paid.'}),
+  u6New('Commerce', 'nor', 'The daily output of each of 2,000 machines is normal with mean 600 units and SD 40 units. How many machines are expected to produce between 560 and 680 units?', {tpl:T.nP, p:{mu:600, sd:40, kind:'btw', a:560, b:680, N:2000, what:'output'}},
+    {biz:'Maintenance planning: about 1,637 of the 2,000 machines run inside the normal band.'}),
+  u6New('Commerce', 'nor', 'Delivery times average 50 minutes with SD 4 minutes. One order took 58 minutes. Find its z-score.', {tpl:T.zs, p:{mu:50, sd:4, x:58}},
+    {biz:'z = 2: this delivery was unusually slow, 2 SDs above the mean — worth a look.'}),
+  u6New('Exam', 'nor', 'μ = 60, σ = 8. Find the data value whose z-score is −1.5.', {tpl:T.xz, p:{mu:60, sd:8, z:-1.5}}),
+  u6New('Exam', 'nor', 'X is normal with μ = 40 and σ = 5. Find P(X &lt; 32).', {tpl:T.nP, p:{mu:40, sd:5, kind:'lt', a:32}})]),
+ ztab:() => u6Book('ztab', e => e.topic === 'nor' && (['nP', 'nInv', 'twoPct'].includes(e.tpl && e.tpl.name) || U6ZB.includes(e.id)), [
+  u6New('Exam', 'nor', 'Using the Z-table, find P(Z &lt; 1.23).', {tpl:T.nP, p:{std:true, kind:'lt', a:1.23, what:'Z'}}),
+  u6New('Exam', 'nor', 'Using the Z-table, find P(Z > −0.85).', {tpl:T.nP, p:{std:true, kind:'gt', a:-0.85, what:'Z'}}),
+  u6New('Exam', 'nor', 'Using the Z-table, find P(−1.2 &lt; Z &lt; 2.05).', {tpl:T.nP, p:{std:true, kind:'btw', a:-1.2, b:2.05, what:'Z'}}),
+  u6New('Commerce', 'nor', 'Delivery times are normal with mean 30 minutes and SD 5 minutes. Find the probability that a delivery takes more than 37 minutes.', {tpl:T.nP, p:{mu:30, sd:5, kind:'gt', a:37, what:'time'}},
+    {biz:'If the shop promises 37 minutes, this is the share of deliveries that break the promise.'}),
+  u6New('Commerce', 'nor', 'Monthly demand is normal with mean 1,200 units and SD 150 units. What stock level meets the demand in 90% of months?', {tpl:T.nInv, p:{mu:1200, sd:150, area:0.9, side:'below', what:'stock level'}},
+    {biz:'Safety stock: stock = μ + 1.28σ covers demand in 90% of months.'})]),
+ extra:() => u6Book('extra', e => e.topic === 'ztest', [
+  u6New('Commerce', 'ztest', 'A tea company claims its packs weigh 48 g on average (σ = 6 g). A random sample of 36 packs has mean 50 g. Find z.', {tpl:T.ztest, p:{mu:48, sd:6, n:36, xbar:50}},
+    {biz:'A buyer checks a supplier\'s weight claim: z = 2 means the gap is too big to be chance at the 5% level.'}),
+  u6New('Commerce', 'ztest', 'A bakery says its loaves weigh 200 g on average (σ = 5 g). A random sample of 100 loaves has mean 199.2 g. Find z.', {tpl:T.ztest, p:{mu:200, sd:5, n:100, xbar:199.2}},
+    {biz:'An inspector tests the label weight: |z| = 1.6 &lt; 1.96, so the shortfall can be chance.'}),
+  u6New('Commerce', 'ztest', 'A store claims average monthly spending of ₹1,500 per customer (σ = ₹240). A random sample of 64 customers averages ₹1,560. Find z.', {tpl:T.ztest, p:{mu:1500, sd:240, n:64, xbar:1560}},
+    {biz:'Marketing checks whether customers now spend more than the old average.'}),
+  u6New('Commerce', 'ztest', 'A courier claims an average delivery time of 4 days (σ = 1.2 days). A random sample of 144 deliveries averages 4.15 days. Find z.', {tpl:T.ztest, p:{mu:4, sd:1.2, n:144, xbar:4.15}},
+    {biz:'A client tests the courier\'s promise from its own delivery records.'}),
+  u6New('Exam', 'ztest', 'Claim μ = 100 with σ = 15. A sample of 225 has mean 102.5. Find the Z-test statistic.', {tpl:T.ztest, p:{mu:100, sd:15, n:225, xbar:102.5}}),
+  u6New('Exam', 'ztest', 'Claim μ = 50 with σ = 8. A sample of 64 has mean 47. Find z.', {tpl:T.ztest, p:{mu:50, sd:8, n:64, xbar:47}}),
+  u6New('Exam', 'ztest', 'Claim μ = 80 with σ = 10. A sample of 49 has mean 82. Find z.', {tpl:T.ztest, p:{mu:80, sd:10, n:49, xbar:82}}),
+  u6New('Exam', 'ztest', 'Claim μ = 250 with σ = 20. A sample of 400 has mean 251.5. Find z.', {tpl:T.ztest, p:{mu:250, sd:20, n:400, xbar:251.5}})])};
+const U6HEAD = {rv:['Watch the distribution being built', 'bars appear with their running ΣP, then the mean settles at E(X)'], binom:['Watch the binomial terms add up', 'the bars grow, then the event\'s terms light up one by one'],
+  pois:['Watch the Poisson terms add up', 'the bars grow, then the event (or its complement) lights up'], norm:['Watch the area under the normal curve', 'the z-working first, then the shading grows'],
+  ztab:['Watch the table being read', 'row, then column, then the cell — then the area'], extra:['Watch the Z-test decide', 'the sample\'s z slides out from 0; red = rejection region']};
+const U6BIZ = {
+  rv:[['Expected profit', 'A trader weighs each outcome by its chance: E(profit) = Σ profit × probability says whether a deal pays on average.'], ['Insurance and warranties', 'A premium is the expected payout plus costs; the insurer gains in the long run because its E(gain) is positive.'], ['Demand planning', 'A baker who knows P(demand = x) stocks near the expected demand and checks the risk P(X ≥ stock) of selling out.']],
+  binom:[['Quality control', 'If 5% of items are faulty, the faulty ones in a sample of 20 follow B(20, 0.05): a buyer can set a rule like "accept the lot if at most 1 is faulty".'], ['Sales calls', 'A salesperson who closes 30% of calls: sales in 10 calls ~ B(10, 0.3), mean 3, SD √2.1 ≈ 1.45.'], ['On-time delivery', 'With 0.8 on time per order, P(at least one late in 8) = 1 − 0.8<sup>8</sup> ≈ 0.83: some order slips in most weeks.']],
+  pois:[['Counter staffing', 'Customers arriving at random at a steady rate: the manager picks the fewest counters with P(queue) ≤ 10% — the call-centre question.'], ['Rare defects', 'Small defect rate, big batch: λ = np gives quick answers, and P(no defect) = e<sup>−λ</sup>.'], ['Insurance claims', 'Claims arriving at random at a steady rate are Poisson; the insurer keeps reserves for P(X ≥ k).']],
+  norm:[['Pack weights', 'A filling machine set to μ = 500 g, σ = 4 g: the share of packets under the label weight is a normal area, and it decides the machine setting.'], ['Sales forecasts', 'With monthly sales normal, P(sales > target) tells a manager how often a bonus will be paid.'], ['Comparing performance', 'z-scores put different branches (or subjects) on one scale: compare (x − μ)/σ, not raw figures.']],
+  ztab:[['Safety stock', 'Stock that covers 90% of months: find z with Φ(z) = 0.90 (z = 1.28), then stock = μ + 1.28σ.'], ['Service levels', 'Promising delivery within T on 95% of orders: read z = 1.645 from the table and set T = μ + 1.645σ.'], ['Credit screening', 'A bank flags the lowest 5% of scores: Φ(z) = 0.05 gives z = −1.645.']],
+  extra:[['Checking a supplier\'s claim', 'A buyer samples 36 packs: z = (x̄ − μ)/(σ/√n) shows whether the gap from the claimed weight is just chance.'], ['Auditing an average', 'An auditor tests a claimed average invoice value: |z| ≥ 1.96 ⇒ the claim is rejected at the 5% level.']]};
+Object.keys(U6X).forEach(k => { const r0 = RD[k];
+  RD[k] = () => r0() + `<section class="panel"><h2>${U6HEAD[k][0]}</h2>
+   <p class="note">Pick an example below: it loads into this picture. Press Play or drag the slider to watch the working build up.</p>
+   ${player('u6' + k, U6HEAD[k][1])}
+   <div class="scene"><div id="u6G-${k}"></div><div id="u6R-${k}"></div></div>
+   <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>
+   ${xbox('u6' + k, {items:U6X[k], gen:u6Gen(k), load:u6Load(k), label:'Examples', preGen:3})}</section>
+  <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${U6BIZ[k].map(([t, x]) => bizCard(t, x)).join('')}</div></section>`; });
 
 setupLab({id:'xii06', tabs:[['start','Start'],['rv','Random variables'],['binom','Binomial'],['pois','Poisson'],['norm','Normal'],['ztab','Z-table'],['extra','Book extras'],['which','Which method?'],['ex','Examples'],['quiz','Quiz'],['sheet','Formula sheet']]});
 </script><script src="../../../../site/labnav.js"></script></body></html>

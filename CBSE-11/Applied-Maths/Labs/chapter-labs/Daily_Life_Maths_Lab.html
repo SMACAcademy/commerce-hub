@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 11 Applied Mathematics · Chapter 2 · Unit I</div><h1>Daily-life Maths Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -407,6 +436,70 @@ function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
 
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
+
 /* ================= Chapter 2 · Numbers in Day-to-Day Life ================= */
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -586,7 +679,7 @@ const GEN2 = {
     return {q:`Between ${H} and ${H + 1} o'clock, when ${A === 0 ? 'do the hands coincide' : 'are the hands ' + what}?${timesForAngle(H, A).length > 1 ? ' (Either answer.)' : ''}`, tpl:T2.timeAt, p:{H, A}}; },
   cal(){ if (Math.random() < 0.7){ const Y = rnd(1600, 2200), M = rnd(1, 12), d = rnd(1, mDays(Y)[M - 1]); return {q:`What day of the week is ${d} ${MONF[M - 1]} ${Y}?`, tpl:T2.dow, p:{d, M, Y}}; }
     const day = rnd(0, 6), n = rnd(20, 5000); return {q:`Today is ${DAYS[day]}. What day will it be after ${n} days?`, tpl:T2.after, p:{day, n}}; },
-  work(){ const ds = shuffle([4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30]); if (Math.random() < 0.3){ const f = ds[0], l = ds.find(x => x > f); return {q:`A pipe fills a tank in ${f} h; a leak empties it in ${l} h. How long to fill with both open?`, tpl:T2.together, p:{w:[{n:'Pipe', d:f, s:1}, {n:'Leak', d:l, s:-1}], unit:'hours'}}; }
+  work(){ const ds = shuffle([4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30]); if (Math.random() < 0.3){ const f = Math.min(ds[0], ds[1]), l = Math.max(ds[0], ds[1]); return {q:`A pipe fills a tank in ${f} h; a leak empties it in ${l} h. How long to fill with both open?`, tpl:T2.together, p:{w:[{n:'Pipe', d:f, s:1}, {n:'Leak', d:l, s:-1}], unit:'hours'}}; }
     const k = pick([2, 2, 3]), w = ds.slice(0, k).map((d, i) => ({n:'ABC'[i], d, s:1})); return {q:`${w.map(x => `${x.n} takes ${x.d} days`).join(', ')}. How long working together?`, tpl:T2.together, p:{w}}; },
   sdt(){ const r = Math.random();
     if (r < 0.33){ const [a, b] = pick([[30, 60], [40, 60], [20, 30], [30, 70], [45, 90], [36, 54], [50, 75]]); return {q:`Equal distances are covered at ${a} km/h and ${b} km/h. Average speed?`, tpl:T2.avg, p:{a, b}}; }
@@ -869,6 +962,297 @@ RD.sheet = () => `
   <li>Book slips: formula box prints 1/11 (it is 2/11); Ex 2 has a second answer 18 2/11 min past 4; meeting table entries; Big Ben area is 18π ≈ 56.55 sq ft (not 42.92); Ex 8 answer is Kavya and Priya; Q14 key should be (a) 43 7/11.</li></ul></section>`;
 
 LAB.examples = EX2;
+
+/* ================= LAB02 UPGRADE (2026-12-06): an animation + example dropdown + commerce cards on every concept tab =================
+   xbox ids: ck (Clocks) · cl (Calendar) · wk (Time & work) · sd (Speed & distance) · st (Seating). Item = {id, t, tag, q, steps, k, d, biz};
+   k/d drive the scene and tests/test02.py re-solves k/d in Python. Book items reuse the verified EX2 steps. */
+document.head.insertAdjacentHTML('beforeend', `<style>.u2svg{width:100%;height:auto;display:block}.u2svg text{font-family:var(--f-mono)}body .lights i.on{background:var(--pos)}body .lights i.off{background:var(--neg)}</style>`);
+const u2seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const u2Lbl = s => { s = s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return s.length > 58 ? s.slice(0, 56) + '…' : s; };
+const u2Set = (sel, v) => { const e = $(sel); if (!e) return; e.value = v; e.dispatchEvent(new Event('input')); };
+function u2FromEx(id, k, d, extra){ const e = EX2.find(x => x.id === id), r = buildEx(e);
+  const steps = /Answer:/.test(r.steps[r.steps.length - 1]) ? r.steps : r.steps.concat([`Answer: <b>${r.ansText}</b>`]);
+  return Object.assign({id, t:u2Lbl(e.q), tag:'Book', q:`${e.q} <span class="note">(${e.src})</span>`, steps, k, d}, extra || {}); }
+const u2Sec = (id, lbl, items, gen, load, intro) => `
+ <section class="panel"><h3>Watch it build up</h3><p class="note">${intro}</p>
+  ${player(id, lbl)}<div class="scene"><div id="${id}G" style="min-width:0"></div><div id="${id}R" style="min-width:0"></div></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>
+  ${xbox(id, {items, gen, load, label:'Examples', preGen:3})}</section>`;
+const u2Biz = cards => `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${cards.map(c => bizCard(c[0], c[1])).join('')}</div></section>`;
+const u2Clock = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60 + 1e-9), mi = m - 60 * h; return {H:h % 12 || 12, m:mi, h24:h}; };
+const u2T = m => { const {h24, m:mi} = u2Clock(m), [mm, ss] = minSec(mi); return `${((h24 + 11) % 12) + 1}:${pad2(mm)}${ss ? ':' + pad2(ss) : ''} ${h24 < 12 ? 'am' : 'pm'}`; };
+
+/* ---------- Clocks ---------- */
+function ckScene(it, t){
+  const G = $('#ckG'), R = $('#ckR'); if (!G || !R) return; const d = it.d, cur = d.s + d.dur * u2seg(t, 0.02, 0.95), {H, m} = u2Clock(cur), a = clockAngle(H, m);
+  G.innerHTML = `<div style="text-align:center">${clockSVG(H, m, 250)}</div>`;
+  R.innerHTML = `<div class="stats-row"><div class="stat"><span>time</span><b>${u2T(cur)}</b></div><div class="stat acc"><span>angle between hands</span><b>${fmt(a, 2)}°</b></div></div>
+   <ol class="steps"><li>Hour hand: 30 × ${H % 12} + ${fmt(m, 2)}/2 = ${fmt(30 * (H % 12) + m / 2, 2)}°</li><li>Minute hand: 6 × ${fmt(m, 2)} = ${fmt(6 * m, 2)}°</li><li>Gap = |30H − 5½m| ${Math.abs(30 * (H % 12) - 5.5 * m) > 180 ? '(over 180° ⇒ 360 − gap)' : ''} = ${fmt(a, 2)}°</li></ol>
+   <p class="note">${t >= 0.95 ? (d.note || '') : 'The minute hand turns 6° a minute, the hour hand ½°: watch the minute hand gain 5½° every minute.'}</p>`;
+}
+const ckLoad = it => { const {H, m} = u2Clock(it.d.s + it.d.dur); u2Set('#ckH', H); u2Set('#ckM', +m.toFixed(2)); playLoop('ck', 3 + Math.min(4, Math.abs(it.d.dur) / 120), t => ckScene(it, t), 1); };
+const u2Ck = (k, p, o = {}) => { let steps, d;
+  if (k === 'angle'){ steps = T2.angle(p).steps; d = {s:p.H * 60, dur:p.m, note:`At ${p.H}:${pad2(p.m)} the angle is ${fmt(clockAngle(p.H, p.m), 1)}°.`}; }
+  else if (k === 'timeAt'){ steps = T2.timeAt(p).steps; const s = timesForAngle(p.H, p.A); d = {s:p.H * 60, dur:s.length ? s[0].num / 11 : 0, note:s.length > 1 ? `Second answer: ${mixS(s[1].num, 11)} min past ${p.H}.` : ''}; }
+  else if (k === 'shift'){ const mins = p.e - p.s, paid = (mins - p.brk) / 60, pay = paid * p.rate;
+    steps = [`From ${u2T(p.s)} to ${u2T(p.e)}: ${Math.floor(mins / 60)} h ${mins % 60} min = ${fmt(mins / 60, 2)} h`, `Less the ${p.brk}-minute break: ${fmt(paid, 2)} h paid`, `Pay = ${fmt(paid, 2)} × ₹${p.rate} = ₹${fmt(pay, 2)}`, `Answer: <b>₹${fmt(pay, 2)}</b>`]; d = {s:p.s, dur:mins, note:`${fmt(paid, 2)} paid hours.`}; }
+  else { const e = p.s + p.add; steps = [`Start ${u2T(p.s)}; add ${Math.floor(p.add / 60)} h ${p.add % 60} min`, `${u2T(p.s)} + ${Math.floor(p.add / 60)} h = ${u2T(p.s + 60 * Math.floor(p.add / 60))}`, `+ ${p.add % 60} min = ${u2T(e)}`, `Answer: <b>${u2T(e)}</b>`]; d = {s:p.s, dur:p.add, note:'Deadline reached.'}; }
+  return {id:o.id, t:o.t, tag:o.tag || 'New', q:o.q, steps, k, d:Object.assign(d, {p}), biz:o.biz}; };
+const CK_SC = {k7:{s:300, dur:20, note:'Hour hand: 150° + 10° = 160° from 12.'}, k17:{s:0, dur:720 / 11, note:'First meeting after 12:00 is at 1:05 5/11; 11 meetings every 12 hours ⇒ 22 a day.'}, k18:{s:0, dur:180 / 11, note:'First right angle after 12:00 is at 12:16 4/11; 22 every 12 hours ⇒ 44 a day.'},
+  k19:{s:0, dur:720 / 11, note:'The minute hand gains a full 360° in 720/11 = 65 5/11 min.'}, k21:{s:660, dur:360, note:'6 hours: the hour hand sweeps 180°, half a circle.'}, k23:{s:855, dur:-270, note:'Counting back 4 h 30 min.'}, k24:{s:85, dur:-570, note:'Counting back 9 h 30 min: the previous day.'}};
+const CK_ITEMS = [
+  ...EX2.filter(e => e.topic === 'clock').map(e => e.tpl === T2.angle ? u2FromEx(e.id, 'angle', {s:e.p.H * 60, dur:e.p.m, p:e.p}) : e.tpl === T2.timeAt ? u2FromEx(e.id, 'timeAt', Object.assign(u2Ck('timeAt', e.p).d)) : u2FromEx(e.id, 'sc', CK_SC[e.id])),
+  u2Ck('shift', {s:585, e:1095, brk:30, rate:120}, {id:'ckc1', tag:'Commerce', t:'Shift 9:45 am – 6:15 pm: the day\'s pay', q:'A shop assistant works from 9:45 am to 6:15 pm with a 30-minute unpaid lunch break. She is paid ₹120 an hour. What does she earn for the day?', biz:'Payroll is time arithmetic: shops and factories turn punch-in and punch-out times into paid hours, then multiply by the hourly rate.'}),
+  u2Ck('add', {s:630, add:285}, {id:'ckc2', tag:'Commerce', t:'Delivery promised within 4 h 45 min of 10:30 am', q:'An order placed at 10:30 am is promised "within 4 h 45 min". By what time must it be delivered?', biz:'Delivery apps and couriers promise time windows; the deadline is the order time plus the promise, the same "add hours and minutes" sum.'}),
+  u2Ck('angle', {H:9, m:30}, {id:'ckc3', tag:'Commerce', t:'Mall clock at closing time 9:30 pm', q:'A mall closes at 9:30 pm. What is the angle between the hands of its tower clock at closing time?', biz:'Clock geometry is used in designing dials and meters; for business the useful skill is reading time correctly across shifts and closing hours.'}),
+  u2Ck('angle', {H:2, m:20}, {id:'cke1', tag:'Exam', t:'Angle between the hands at 2:20', q:'MCQ: the angle between the hands at 2:20 is (a) 40° (b) 50° (c) 60° (d) 70°'}),
+  u2Ck('timeAt', {H:7, A:0}, {id:'cke2', tag:'Exam', t:'When do the hands meet between 7 and 8?', q:'At what time between 7 and 8 o\'clock are the hands together?'}),
+];
+const ckGen = () => { const g = GEN2.clock(); return u2Ck(g.tpl === T2.angle ? 'angle' : 'timeAt', g.p, {t:u2Lbl(g.q), q:g.q}); };
+const U2RN = {clock:RD.clock, cal:RD.cal, work:RD.work, sdt:RD.sdt, seat:RD.seat};
+RD.clock = () => U2RN.clock() + u2Sec('ck', 'the hands turn to the chosen time', CK_ITEMS, ckGen, ckLoad, 'Press Play: the clock runs from the starting time to the example\'s time. Watch the angle change: the minute hand gains 5½° on the hour hand every minute.') + u2Biz([
+  ['Payroll and overtime', 'Wages are paid by the hour: 9:45 am to 6:15 pm minus a 30-minute break is 8 paid hours. Overtime after 8 hours is often paid at 1.5 or 2 times the rate.'],
+  ['Deadlines and service windows', 'Banks close cash counters at fixed times; couriers promise delivery within so many hours. Adding hours and minutes correctly avoids missed deadlines and penalties.'],
+  ['Time zones and global trade', 'India (IST) is 9 h 30 min ahead of Ottawa and 5 h 30 min ahead of London. Exporters schedule calls and payments around these gaps.']]);
+
+/* ---------- Calendar ---------- */
+function clScene(it, t){
+  const G = $('#clG'), R = $('#clR'); if (!G || !R) return; const d = it.d;
+  if (d.wheel){
+    const adds = d.wheel.adds, nA = adds.length, k = Math.min(nA, Math.floor(u2seg(t, 0.05, 0.85) * nA + 1e-9)), part = u2seg(t, 0.05, 0.85) * nA - k, cum = adds.slice(0, k).reduce((s, a) => s + a[1], 0) + (k < nA ? adds[k][1] * Math.min(1, part) : 0);
+    const pos = d.wheel.start + cum, S = 250, c = S / 2, R0 = 92, ang = i => (-90 + i * 360 / 7) * Math.PI / 180;
+    let g = `<circle cx="${c}" cy="${c}" r="${R0 + 22}" style="fill:none;stroke:var(--line)"/>`;
+    for (let i = 0; i < 7; i++){ const on = t >= 0.9 && ((Math.round(pos) % 7) + 7) % 7 === i; g += `<circle cx="${c + R0 * Math.cos(ang(i))}" cy="${c + R0 * Math.sin(ang(i))}" r="21" style="fill:${on ? 'var(--hl)' : 'var(--paper)'};stroke:${on ? 'var(--a1)' : 'var(--muted)'};stroke-width:${on ? 2.5 : 1}"/><text x="${c + R0 * Math.cos(ang(i))}" y="${c + R0 * Math.sin(ang(i)) + 5}" text-anchor="middle" style="font-size:13px;fill:var(--ink)">${DAYS[i].slice(0, 3)}</text>`; }
+    const pa = ang(pos), px = c + (R0 - 30) * Math.cos(pa), py = c + (R0 - 30) * Math.sin(pa);
+    g += `<line x1="${c}" y1="${c}" x2="${px}" y2="${py}" style="stroke:var(--a1);stroke-width:4;stroke-linecap:round"/><circle cx="${c}" cy="${c}" r="6" style="fill:var(--a1)"/><text x="${c}" y="${c + 30}" text-anchor="middle" style="font-size:12px;fill:var(--muted)">+${fmt(cum, 0)}</text>`;
+    G.innerHTML = `<svg class="u2svg" viewBox="0 0 ${S} ${S}" style="max-width:${S}px;margin:auto" role="img" aria-label="weekday wheel turning by odd days">${g}</svg>`;
+    const fin = ((d.wheel.start + adds.reduce((s, a) => s + a[1], 0)) % 7 + 7) % 7;
+    R.innerHTML = `<div class="lbl">Start: ${d.wheel.startLbl || DAYS[d.wheel.start] + ' (code ' + d.wheel.start + ')'}</div><div class="atw"><table class="atab"><tr><th>step</th><th>odd days</th></tr>${adds.map((a, i) => `<tr class="${i === k - 1 ? 'hot' : ''}"><td style="text-align:left">${i < k ? a[0] : '…'}</td><td>${i < k ? (a[1] < 0 ? '−' + -a[1] : a[1]) : ''}</td></tr>`).join('')}</table></div>
+      ${t >= 0.9 ? `<p>Total ${fmt(adds.reduce((s, a) => s + a[1], 0), 0)} ⇒ mod 7 = <b>${d.wheel.odd ? fin + ' odd day(s)' : DAYS[fin]}</b></p>` : '<p class="note">Only the odd days (leftover after whole weeks) turn the wheel.</p>'}`;
+  } else if (d.bars){
+    const segs = d.bars, tot = segs.reduce((s, x) => s + x[1], 0), W = 600, u = u2seg(t, 0.05, 0.9) * tot; let x = 10, run = 0, g = '';
+    segs.forEach((s, i) => { const w = (W - 20) * s[1] / tot, f = Math.max(0, Math.min(1, (u - run) / s[1])); g += `<rect x="${x}" y="20" width="${w}" height="34" style="fill:var(--paper);stroke:var(--muted)"/><rect x="${x}" y="20" width="${w * f}" height="34" style="fill:color-mix(in srgb,var(--a${i % 3 + 1}) 35%,var(--paper))"/><text x="${x + w / 2}" y="76" text-anchor="middle" style="font-size:12px;fill:var(--muted)">${s[0]}</text><text x="${x + w / 2}" y="42" text-anchor="middle" style="font-size:13px;fill:var(--ink)">${f > 0 ? s[1] : ''}</text>`; x += w; run += s[1]; });
+    G.innerHTML = `<svg class="u2svg" viewBox="0 0 ${W} 90" role="img" aria-label="days counted month by month">${g}</svg>`;
+    R.innerHTML = `<div class="stats-row"><div class="stat acc"><span>days counted</span><b>${Math.round(Math.min(u, tot))}</b></div></div><p class="note">${segs.map(s => `${s[0]} ${s[1]}`).join(' + ')}${t >= 0.9 ? ` = <b>${tot}</b>` : ''}</p>`;
+  } else {   // checks
+    const n = d.checks.length, k = Math.min(n, Math.floor(u2seg(t, 0.05, 0.9) * n + 1e-9));
+    G.innerHTML = `<div class="lights">${d.checks.map((c, i) => `<div><i class="${i < k ? (c[1] ? 'on' : 'off') : ''}"></i>${i < k ? c[0] : '…'}</div>`).join('')}</div>`;
+    R.innerHTML = `<p class="note">${t >= 0.9 ? d.fin : 'Each test lights up green (passes) or red (fails).'}</p>`;
+  }
+}
+const clLoad = it => { const p = it.d.p; if (p && p.d){ $('#cD').value = p.d; $('#cM').value = p.M; u2Set('#cY', p.Y); } else if (p && p.n != null){ $('#afD').value = p.day; u2Set('#afN', p.n); } playLoop('cl', 4, t => clScene(it, t), 1); };
+const u2Wd = (d, M, Y) => { const r = dowSteps(d, M, Y).parts; return {start:0, startLbl:'1 Jan, 1 AD count (code 0 = Sunday)', adds:[['whole centuries', r.oC], ['leftover years', r.oR], ['completed months', r.oM], [`date ${d}`, r.oD]]}; };
+const u2Cl = (k, p, o = {}) => { let steps, d;
+  if (k === 'dow'){ steps = T2.dow(p).steps; d = {wheel:u2Wd(p.d, p.M, p.Y)}; }
+  else if (k === 'after'){ steps = T2.after(p).steps.concat([`Answer: <b>${T2.after(p).ansText}</b>`]); d = {wheel:{start:p.day, adds:[[`${p.n} days = ${Math.floor(p.n / 7)} weeks + ${p.n % 7}`, p.n % 7]]}}; }
+  else { const tot = p.segs.reduce((s, x) => s + x[1], 0); steps = [`Count month by month${p.excl ? ' (the start day is not counted)' : ''}:`, ...p.segs.map(s => `${s[0]}: ${s[1]} days`), `${p.segs.map(s => s[1]).join(' + ')} = ${tot}`, ...(p.extra || []), `Answer: <b>${tot} days</b>`]; d = {bars:p.segs}; }
+  return {id:o.id, t:o.t, tag:o.tag || 'New', q:o.q, steps, k, d:Object.assign(d, {p}), biz:o.biz}; };
+const CL_SC = {c9:{bars:[['Jan 27–31', 5], ['Feb (leap)', 29], ['Mar', 31], ['Apr', 30], ['May 1–15', 15]]}, c11:{bars:[['Mar 25–31', 7], ['Apr', 30], ['May 1–3', 3]]}, c13:{wheel:{start:0, adds:[['1997, 1998, 1999 (ordinary)', 3], ['back from 11 Jan to 7 Jan', -4]]}},
+  c14:{wheel:{start:0, startLbl:'0 odd days', odd:true, adds:[['first 100 years', 5], ['second 100 years', 5], ['third 100 years', 5]]}}, c16:{wheel:{start:0, adds:[['76 ordinary years × 1', 76], ['24 leap years × 2', 48]]}},
+  c15:{checks:[['1900 ÷ 4 = 475: passes the "÷ 4" test', true], ['1900 is a century year, so it must also pass "÷ 400"', true], ['1900 ÷ 400 = 4.75: fails', false]], fin:'<b>Not a leap year.</b>'}, c17:{checks:[['Pranil: after 17 and before 21 ⇒ 18, 19, 20', true], ['Colleague: after 19 and before 24 ⇒ 20, 21, 22, 23', true], ['Common date: 20', true]], fin:'<b>20 October</b>'}};
+const CL_ITEMS = [
+  ...EX2.filter(e => e.topic === 'cal').map(e => e.tpl === T2.dow ? u2FromEx(e.id, 'dow', {wheel:u2Wd(e.p.d, e.p.M, e.p.Y), p:e.p}) : e.tpl === T2.after ? u2FromEx(e.id, 'after', u2Cl('after', e.p).d) : u2FromEx(e.id, 'sc', CL_SC[e.id])),
+  u2Cl('after', {day:1, n:45}, {id:'clc1', tag:'Commerce', t:'Invoice due 45 days after Monday 10 March', q:'An invoice dated Monday, 10 March 2025 allows 45 days of credit. On which day of the week is the payment due?', biz:'Credit terms like "net 45" decide when cash comes in. Knowing the due day (a Thursday here) helps a firm plan its bank balance and avoid weekend delays.'}),
+  u2Cl('count', {segs:[['Aug 6–31', 26], ['Sep', 30], ['Oct 1–20', 20]], excl:true, extra:['Interest = 50000 × 12/100 × 76/365 ≈ ₹1,249.32']}, {id:'clc2', tag:'Commerce', t:'Loan from 5 Aug to 20 Oct: days of interest', q:'A ₹50,000 loan at 12 % a year is taken on 5 August and repaid on 20 October. Banks count the days without the first day. For how many days is interest charged?', biz:'Banks charge interest by the day: ₹50,000 × 12 % × 76/365. Counting the days wrongly by even one changes the interest.'}),
+  u2Cl('dow', {d:20, M:1, Y:2026}, {id:'clc3', tag:'Commerce', t:'GST return due 20 January 2026: which day?', q:'A monthly GST return is due on 20 January 2026. What day of the week is that?', biz:'Tax and filing deadlines fall on fixed dates; accountants check the weekday so that a weekend or holiday does not cause a late fee.'}),
+  u2Cl('dow', {d:2, M:10, Y:1869}, {id:'cle1', tag:'Exam', t:'What day was 2 October 1869?', q:'What day of the week was 2 October 1869 (Gandhiji\'s birthday)?'}),
+  u2Cl('after', {day:3, n:1000}, {id:'cle2', tag:'Exam', t:'Wednesday + 1000 days', q:'Today is Wednesday. What day will it be after 1000 days?'}),
+];
+const clGen = () => { const g = GEN2.cal(); return u2Cl(g.tpl === T2.dow ? 'dow' : 'after', g.p, {t:u2Lbl(g.q), q:g.q}); };
+RD.cal = () => U2RN.cal() + u2Sec('cl', 'the weekday wheel turns by odd days', CL_ITEMS, clGen, clLoad, 'Press Play: the pointer on the weekday wheel turns by the odd days of each part: centuries, leftover years, months, then the date. Day-count examples fill month by month.') + u2Biz([
+  ['Credit periods and due dates', '"Net 30" or "net 45" on an invoice means pay within 30 or 45 days. Accountants turn that into a date and a weekday to plan cash.'],
+  ['Interest by the day', 'Banks and fixed deposits count days exactly (the first day is not counted). Interest = principal × rate × days/365.'],
+  ['Working days and payroll', 'Monthly salaries, attendance and leave depend on which days are Sundays and holidays. A wrong calendar means wrong wages.']]);
+
+/* ---------- Time & work ---------- */
+const u2Ph = (l, t, parts) => ({l, t, parts});
+function wkScene(it, t){
+  const G = $('#wkG'), R = $('#wkR'); if (!G || !R) return; const ph = it.d.ph, T = ph.reduce((s, p) => s + p.t, 0), now = T * u2seg(t, 0.03, 0.92), unit = it.d.unit || 'days';
+  let run = 0, fill = 0; const segs = [];
+  ph.forEach(p => { const dt = Math.max(0, Math.min(p.t, now - run)), r = p.parts.reduce((s, x) => s + x[1], 0); segs.push({p, dt, r, f0:fill}); fill += r * dt; run += p.t; });
+  const W = 300, H = 230, x0 = 70, tw = 150, ty = 14, th = 180;
+  let g = `<rect x="${x0}" y="${ty}" width="${tw}" height="${th}" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>`;
+  segs.forEach((s, i) => { const h = th * s.r * s.dt; if (h > 0) g += `<rect x="${x0 + 1}" y="${ty + th - th * (s.f0 + s.r * s.dt)}" width="${tw - 2}" height="${h}" style="fill:color-mix(in srgb,var(--a${i % 3 + 1}) 40%,transparent)"/>`; });
+  for (let q = 1; q < 4; q++) g += `<line x1="${x0}" x2="${x0 + 10}" y1="${ty + th * q / 4}" y2="${ty + th * q / 4}" style="stroke:var(--muted)"/><text x="${x0 - 6}" y="${ty + th * (1 - q / 4) + 4}" text-anchor="end" style="font-size:11px;fill:var(--muted)">${q * 25}%</text>`;
+  g += `<text x="${x0 + tw / 2}" y="${H - 14}" text-anchor="middle" style="font-size:13px;fill:var(--ink)">${fmt(Math.min(1, fill) * 100, 1)}% done after ${fmt(now, 2)} ${unit}</text>`;
+  G.innerHTML = `<svg class="u2svg" viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:auto" role="img" aria-label="the job filling up over time">${g}</svg>`;
+  R.innerHTML = `<div class="atw"><table class="atab"><tr><th style="text-align:left">stage</th><th>${unit}</th><th>rate / ${unit.replace(/s$/, '')}</th><th>done</th></tr>${segs.map((s, i) => `<tr class="${s.dt > 0 && s.dt < s.p.t ? 'hot' : ''}"><td style="text-align:left">${s.p.l}</td><td>${fmt(s.dt, 2)}</td><td>${s.p.parts.map(x => fr(x[1])).join(' + ').replace(/\+ −/g, '− ')}</td><td>${fmt(s.r * s.dt * 100, 1)}%</td></tr>`).join('')}</table></div>
+    <p class="note">${t >= 0.92 ? (it.d.note || `Job complete after ${frBoth(T, 2)} ${unit}.`) : 'Rates add (a leak subtracts). The tank shows the fraction of the job done.'}</p>`;
+}
+const wkLoad = it => { const b = $('[data-wp]'); if (it.d.w && b){ const k = b.dataset.wp; WPRE.__u2 = it.d.w; b.dataset.wp = '__u2'; b.click(); b.dataset.wp = k; delete WPRE.__u2; } playLoop('wk', 4, t => wkScene(it, t), 1); };
+const u2Tog = (w, unit) => { const net = w.reduce((s, x) => s + x.s / x.d, 0); return {w, unit:unit || 'days', ph:[u2Ph(w.map(x => x.n).join(' + '), 1 / net, w.map(x => [x.n, x.s / x.d]))]}; };
+const WK_SC = {w2:{ph:[u2Ph('pipe + leak', 60, [['Pipe', 1 / 20], ['Leak', -1 / 30]])], unit:'hours', note:'With the leak the net rate is 1/60, so the leak alone empties at 1/30: 30 hours.'},
+  w3:{ph:[u2Ph('Navya + Nitti', 10, [['Navya', 1 / 15], ['Nitti', 1 / 30]])], note:'Navya\'s share of the rate is 2/3: alone she needs 15 days.'},
+  w5:{ph:[u2Ph('X + Y', 18, [['X', 1 / 60], ['Y', 1 / 40]]), u2Ph('Y alone', 10, [['Y', 1 / 40]])], note:'18 + 10 = 28 days.'},
+  w6:{ph:[u2Ph('100 people', 25, [['100 people', 1 / 40]]), u2Ph('60 people', 25, [['60 people', 3 / 200]])], note:'40 people left after 25 days.'},
+  w7:{ph:[u2Ph('x, y, z together', 2, [['x', 3 / 22], ['y', 2 / 22], ['z', 6 / 22]])], unit:'hours', note:'x alone: rate 3/22 ⇒ 22/3 h.'},
+  w8:{ph:[u2Ph('A + B', 45 / 4, [['A', 1 / 15], ['B', 1 / 45]])]}, w9:{ph:[u2Ph('P + Q', 17.5, [['P', 1 / 30], ['Q', 1 / 42]])], unit:'hours', note:'Rates in "100-bag jobs" per hour.'},
+  w10:{ph:[u2Ph('56 labourers, 6 h a day', 30, [['56 labourers', 1 / 30]])], note:'Same man-hours: 80 × 7 × 18 = 56 × 6 × 30.'},
+  w11:{ph:[u2Ph('95 men eat', 5, [['95 men', 1 / 200]]), u2Ph('65 men eat', 285, [['65 men', 65 / 19000]])], note:'The tank is the food store being used up.'},
+  w12:{ph:[u2Ph('9 men (15 − 6)', 15, [['9 men', 1 / 15]])], note:'15 men would have taken 9 days.'},
+  w13:{ph:[u2Ph('B', 10, [['B', 1 / 15]]), u2Ph('A', 6, [['A', 1 / 18]])]}, w14:{ph:[u2Ph('B + C', 3, [['B', 1 / 9], ['C', 1 / 12]]), u2Ph('A', 10, [['A', 1 / 24]])]},
+  w15:{ph:[u2Ph('first minute', 60, [['pipe', 1 / 100]]), u2Ph('the rest', 40, [['pipe', 1 / 100]])], unit:'seconds'},
+  w16:{ph:[u2Ph('B + C', 30 / 7, [['B', 3 / 20], ['C', 1 / 12]])]}, w17:{ph:[u2Ph('A + B + C', 8, [['A', 1 / 20], ['B', 1 / 40], ['C', 1 / 20]])], note:'C did 8/20 = 2/5 of the job ⇒ 2/5 of ₹450.'}};
+const u2Wk = (k, p, o = {}) => { let steps, d;
+  if (k === 'tog'){ steps = T2.together(p).steps; d = u2Tog(p.w, p.unit); }
+  else if (k === 'share'){ const L = lcm(p.a, p.b), ra = L / p.a, rb = L / p.b, sh = p.pay * ra / (ra + rb);
+    steps = [`Rates: A does 1/${p.a}, B does 1/${p.b} of the job a day (LCM ${L} units: ${ra} and ${rb} units a day)`, `Working together, wages are shared in the ratio of work done = ratio of rates ${ra} : ${rb}`, `A's share = ₹${fmt(p.pay, 0)} × ${ra}/${ra + rb}`, `Answer: <b>₹${fmt(sh, 0)}</b>`]; d = u2Tog([{n:'A', d:p.a, s:1}, {n:'B', d:p.b, s:1}]); }
+  else { const v = p.m1 * p.h1 * p.d1 / (p.m2 * p.h2);
+    steps = [`Total work = workers × hours a day × days = ${p.m1} × ${p.h1} × ${p.d1} = ${p.m1 * p.h1 * p.d1} worker-hours`, `New team: ${p.m2} workers × ${p.h2} hours a day = ${p.m2 * p.h2} worker-hours a day`, `Days = ${p.m1 * p.h1 * p.d1} ÷ ${p.m2 * p.h2}`, `Answer: <b>${fr(v)} days</b>`]; d = {ph:[u2Ph(`${p.m2} workers, ${p.h2} h a day`, v, [[`${p.m2} workers`, 1 / v]])]}; }
+  return {id:o.id, t:o.t, tag:o.tag || 'New', q:o.q, steps, k, d:Object.assign(d, {p}), biz:o.biz}; };
+const WK_ITEMS = [
+  ...EX2.filter(e => e.topic === 'work').map(e => e.tpl === T2.together ? u2FromEx(e.id, 'tog', Object.assign(u2Tog(e.p.w, e.p.unit), {p:e.p})) : u2FromEx(e.id, 'sc', WK_SC[e.id])),
+  u2Wk('tog', {w:[{n:'Packer A', d:6, s:1}, {n:'Packer B', d:3, s:1}], unit:'hours'}, {id:'wkc1', tag:'Commerce', t:'Two packers: 6 h and 3 h, together?', q:'At a warehouse, packer A packs a day\'s orders in 6 hours and packer B in 3 hours. How long do they take together?', biz:'Warehouses plan staff this way: add the packing rates to see how many hours a batch needs and whether the trucks can leave on time.'}),
+  u2Wk('share', {a:10, b:15, pay:15000}, {id:'wkc2', tag:'Commerce', t:'Contract fee ₹15,000: A\'s share', q:'A can finish a job in 10 days and B in 15 days. They take the contract together for ₹15,000. What is A\'s share?', biz:'Contractors split a fee in the ratio of work done, which for the same time worked is the ratio of their rates (efficiencies), not of their days.'}),
+  u2Wk('mdh', {m1:20, h1:8, d1:6, m2:16, h2:6}, {id:'wkc3', tag:'Commerce', t:'Stock audit: 20 workers × 8 h × 6 days', q:'20 workers working 8 hours a day finish a stock audit in 6 days. How many days will 16 workers take working 6 hours a day?', biz:'Worker-hours (man-hours) are how firms quote labour: the same job needs the same worker-hours, however the team is arranged.'}),
+  u2Wk('tog', {w:[{n:'A', d:10, s:1}, {n:'B', d:15, s:1}, {n:'C', d:30, s:1}]}, {id:'wke1', tag:'Exam', t:'A 10, B 15, C 30 days: together', q:'A, B and C can do a job in 10, 15 and 30 days. How long do they take together?'}),
+  u2Wk('tog', {w:[{n:'Pipe', d:4, s:1}, {n:'Leak', d:12, s:-1}], unit:'hours'}, {id:'wke2', tag:'Exam', t:'Pipe 4 h, leak 12 h: both open', q:'A pipe fills a tank in 4 hours; a leak empties the full tank in 12 hours. How long to fill it with both open?'}),
+];
+const wkGen = () => { const g = GEN2.work(); return u2Wk('tog', g.p, {t:u2Lbl(g.q), q:g.q}); };
+RD.work = () => U2RN.work() + u2Sec('wk', 'the job fills at the combined rate', WK_ITEMS, wkGen, wkLoad, 'Press Play: the tank is the whole job. Each stage fills it at the combined rate of the people (or pipes) working then; a leak or someone eating food takes it down.') + u2Biz([
+  ['Staffing and deadlines', 'If one packer clears orders in 6 h and another in 3 h, together they need 2 h. Managers use rates like this to decide how many people a shift needs.'],
+  ['Sharing a contract fee', 'Partners in a job are paid in the ratio of work done: A (10 days) and B (15 days) working together share ₹15,000 as ₹9,000 and ₹6,000.'],
+  ['Worker-hours in quotes', 'Builders and auditors quote labour in worker-hours. The rule M₁D₁H₁ = M₂D₂H₂ re-plans a job when the team or the hours change.']]);
+
+/* ---------- Speed & distance ---------- */
+const u2At = (keys, tm) => { if (tm <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (tm <= keys[i][0]){ const [t0, x0] = keys[i - 1], [t1, x1] = keys[i]; return t1 === t0 ? x1 : x0 + (x1 - x0) * (tm - t0) / (t1 - t0); } return keys[keys.length - 1][1]; };
+function sdScene(it, t){
+  const G = $('#sdG'), R = $('#sdR'); if (!G || !R) return; const d = it.d, W = 620;
+  if (d.train){
+    const {L1, L2, rel} = d.train, ms = rel * 5 / 18, T = (L1 + L2) / ms, u = u2seg(t, 0.03, 0.93), front = (L1 + L2) * u, lo = -L1 - 20, hi = Math.max(L2, 1) + L1 + 20, X = v => 10 + (v - lo) / (hi - lo) * (W - 20);
+    let g = `<line x1="10" x2="${W - 10}" y1="80" y2="80" style="stroke:var(--muted);stroke-width:2"/>`;
+    g += L2 > 0 ? `<rect x="${X(0)}" y="${d.train.obj === 'train' ? 84 : 82}" width="${X(L2) - X(0)}" height="${d.train.obj === 'train' ? 22 : 10}" rx="3" style="fill:color-mix(in srgb,var(--a2) 35%,var(--paper));stroke:var(--a2)"/><text x="${(X(0) + X(L2)) / 2}" y="124" text-anchor="middle" style="font-size:12px;fill:var(--a2)">${d.train.obj} ${L2} m</text>` : `<line x1="${X(0)}" x2="${X(0)}" y1="40" y2="80" style="stroke:var(--a2);stroke-width:4"/><text x="${X(0)}" y="34" text-anchor="middle" style="font-size:12px;fill:var(--a2)">${d.train.obj}</text>`;
+    g += `<rect x="${X(front - L1)}" y="52" width="${X(front) - X(front - L1)}" height="24" rx="4" style="fill:color-mix(in srgb,var(--accent) 45%,var(--paper));stroke:var(--accent)"/><text x="${(X(front - L1) + X(front)) / 2}" y="69" text-anchor="middle" style="font-size:12px;fill:var(--ink)">train ${L1} m</text>`;
+    G.innerHTML = `<svg class="u2svg" viewBox="0 0 ${W} 134" role="img" aria-label="train crossing, seen from the other object">${g}</svg><p class="note">Seen from the ${d.train.obj}: the train moves at the relative speed and must clear ${L2 ? 'both lengths' : 'its own length'}.</p>`;
+    R.innerHTML = `<div class="stats-row"><div class="stat"><span>time</span><b>${fmt(T * u, 2)} s</b></div><div class="stat acc"><span>distance covered</span><b>${fmt(front, 1)} m</b></div></div><p class="note">Relative speed ${rel} km/h = ${fmt(ms, 3)} m/s; distance ${L1}${L2 ? ' + ' + L2 : ''} = ${L1 + L2} m${t >= 0.93 ? `; time = <b>${fr(T)} s</b>` : ''}.</p>`;
+  } else if (d.poles){
+    const n = Math.min(13, d.poles.n), k = Math.max(1, Math.ceil(u2seg(t, 0.03, 0.9) * n - 1e-9)), X = i => 20 + i * (W - 40) / (n - 1); let g = `<line x1="20" x2="${W - 20}" y1="70" y2="70" style="stroke:var(--muted);stroke-width:2"/>`;
+    for (let i = 0; i < k; i++){ g += `<line x1="${X(i)}" x2="${X(i)}" y1="30" y2="70" style="stroke:var(--a1);stroke-width:4"/>`; if (i) g += `<text x="${(X(i) + X(i - 1)) / 2}" y="92" text-anchor="middle" style="font-size:12px;fill:var(--muted)">gap</text>`; }
+    G.innerHTML = `<svg class="u2svg" viewBox="0 0 ${W} 104" role="img" aria-label="poles and gaps">${g}</svg>`;
+    R.innerHTML = `<p>${k} poles ⇒ ${k - 1} gaps. In the question: ${d.poles.n} poles ⇒ ${d.poles.n - 1} gaps.</p>${t >= 0.9 ? `<p>Gap = ${d.poles.L} ÷ ${d.poles.n - 1} = <b>${fmt(d.poles.L / (d.poles.n - 1), 2)} ${d.poles.u}</b></p>` : ''}`;
+  } else {
+    const {mv, T, span, u:unit, tu} = d.path, now = T * u2seg(t, 0.03, 0.93), X = v => 20 + (v - span[0]) / (span[1] - span[0]) * (W - 40);
+    let g = `<line x1="20" x2="${W - 20}" y1="70" y2="70" style="stroke:var(--line);stroke-width:8;stroke-linecap:round"/><text x="20" y="100" style="font-size:12px;fill:var(--muted)">${fmt(span[0], 1)} ${unit}</text><text x="${W - 20}" y="100" text-anchor="end" style="font-size:12px;fill:var(--muted)">${fmt(span[1], 1)} ${unit}</text>`;
+    mv.forEach((m, i) => { const x = u2At(m.keys, now), col = ['var(--accent)', 'var(--a1)', 'var(--a2)'][i]; g += `<circle cx="${X(x)}" cy="70" r="10" style="fill:${col};opacity:.9"/><text x="${X(x)}" y="${i % 2 ? 46 : 36}" text-anchor="middle" style="font-size:13px;fill:${col}">${m.n}</text>`; });
+    G.innerHTML = `<svg class="u2svg" viewBox="0 0 ${W} 110" role="img" aria-label="movers on a track">${g}</svg>`;
+    const xs = mv.map(m => u2At(m.keys, now));
+    R.innerHTML = `<div class="stats-row"><div class="stat"><span>time</span><b>${fmt(now, 2)} ${tu}</b></div>${mv.length > 1 ? `<div class="stat acc"><span>gap</span><b>${fmt(Math.abs(xs[0] - xs[1]), 2)} ${unit}</b></div>` : `<div class="stat acc"><span>position</span><b>${fmt(xs[0], 2)} ${unit}</b></div>`}</div><p class="note">${t >= 0.93 ? (d.note || '') : mv.length > 1 ? 'Watch the gap: it changes at the RELATIVE speed.' : 'Distance = speed × time.'}</p>`;
+  }
+}
+const sdLoad = it => { const p = it.d.p; if (it.k === 'meet'){ $('#mvMode').value = 'meet'; u2Set('#mvD', p.D); u2Set('#mvA', p.a); u2Set('#mvB', p.b); }
+  if (it.k === 'train'){ $('#trK').value = p.L2 ? (p.v2 ? p.dir : 'plat') : 'pole'; u2Set('#trL1', p.L1); u2Set('#trV1', p.v1); u2Set('#trL2', p.L2 || 0); u2Set('#trV2', p.v2 || 0); }
+  if (it.k === 'avg'){ u2Set('#avA', p.a); u2Set('#avB', p.b); } playLoop('sd', 4, t => sdScene(it, t), 1); };
+const u2Path = (mv, span, u, tu, note) => ({path:{mv, T:Math.max(...mv.map(m => m.keys[m.keys.length - 1][0])), span, u, tu}, note});
+const u2Meet = p => { const tm = p.D / (p.a + p.b); return u2Path([{n:'A →', keys:[[0, 0], [tm, p.a * tm]]}, {n:'← B', keys:[[0, p.D], [tm, p.a * tm]]}], [0, p.D], 'km', 'h', `They meet after ${fr(tm)} h, ${fmt(p.a * tm, 2)} km from A.`); };
+const u2Avg = p => { const D = lcm(p.a, p.b); return u2Path([{n:'car', keys:[[0, 0], [D / p.a, D], [D / p.a + D / p.b, 0]]}], [0, D], 'km', 'h', `Out ${fr(D / p.a)} h, back ${fr(D / p.b)} h: ${2 * D} km in ${fr(D / p.a + D / p.b)} h.`); };
+const u2Sd = (k, p, o = {}) => { let steps, d;
+  if (k === 'meet'){ steps = T2.meet(p).steps; d = u2Meet(p); }
+  else if (k === 'avg'){ steps = T2.avg(p).steps; d = u2Avg(p); }
+  else { steps = T2.train(p).steps; d = {train:{L1:p.L1, L2:p.L2, rel:p.dir === 'opp' ? p.v1 + p.v2 : Math.abs(p.v1 - p.v2), obj:p.obj}}; }
+  return {id:o.id, t:o.t, tag:o.tag || 'New', q:o.q, steps, k, d:Object.assign(d, {p}), biz:o.biz}; };
+const SD_SC = {s1:u2Path([{n:'insect', keys:[[0, 0], [14 / 3, 7], [6, 5]]}], [0, 7], 'cm', 's', '9 cm in 6 s = 1.5 cm/s.'),
+  s2:u2Path([{n:'40 km/h', keys:[[0, 0], [3, 120]]}, {n:'60 km/h', keys:[[0, 0], [2, 120]]}], [0, 120], 'km', 'h', '3 h against 2 h: 1 hour saved.'),
+  s3:u2Path([{n:'traveller', keys:[[0, 0], [4, 120], [5, 0]]}], [0, 120], 'km', 'h', '4 h out at 30 km/h, 1 h back at 120 km/h: 5 h in all.'),
+  s4:u2Path([{n:'usual', keys:[[0, 0], [28, 308]]}, {n:'in fog', keys:[[0, 0], [44, 308]]}], [0, 308], 'units', 'h', 'Speed × 7/11 ⇒ time × 11/7: 28 h becomes 44 h.'),
+  s5:{poles:{n:7201, L:360000, u:'m'}}, s6:u2Path([{n:'boy', keys:[[0, 0], [3, 12], [5, 0]]}], [0, 12], 'km', 'h', '3 h out, 2 h back.'),
+  s7:u2Path([{n:'5 km/h', keys:[[0, 0], [30, 150]]}, {n:'14/3 km/h', keys:[[0, 0], [30, 140]]}], [0, 150], 'km', 'h', 'Same 30 hours: 10 km less at the lower speed.'),
+  s8:u2Path([{n:'60 km/h', keys:[[0, 0], [8, 480]]}, {n:'64 km/h', keys:[[0, 0], [7.5, 480]]}], [0, 480], 'km', 'h', '8 h at 60 = 7.5 h at 64 = 480 km.'),
+  s9:u2Path([{n:'police', keys:[[0, 0], [0.1, 1.1]]}, {n:'thief', keys:[[0, 0.2], [0.1, 1.2]]}], [0, 1.2], 'km', 'h', 'Gap 200 m → 100 m in 6 minutes.'),
+  s10:{train:{L1:178.5, L2:0, rel:76.5, obj:'man'}}, s11:u2Path([{n:'from A (7 am)', keys:[[0, 0], [3, 60]]}, {n:'from B (8 am)', keys:[[0, 110], [1, 110], [3, 60]]}], [0, 110], 'km', 'h after 7 am', 'They meet 3 h after 7 am: at 10 am, 60 km from A.'),
+  s12:u2Path([{n:'S₁ = 4', keys:[[0, 0], [21, 84]]}, {n:'S₂ = 3', keys:[[0, 84], [28, 0]]}], [0, 84], 'units', 'h', 'They meet at 12 h; then 9 h and 16 h more: speeds 4 : 3.'),
+  s15:u2Path([{n:'car', keys:[[0, 0], [4, 60]]}], [0, 60], 'm', 's', '15 m every second = 54 km/h.')};
+const SD_ITEMS = [
+  ...EX2.filter(e => e.topic === 'sdt').map(e => e.tpl === T2.meet ? u2FromEx(e.id, 'meet', Object.assign(u2Meet(e.p), {p:e.p})) : e.tpl === T2.avg ? u2FromEx(e.id, 'avg', Object.assign(u2Avg(e.p), {p:e.p})) : e.tpl === T2.train ? u2FromEx(e.id, 'train', u2Sd('train', e.p).d) : u2FromEx(e.id, 'sc', SD_SC[e.id])),
+  u2Sd('meet', {D:180, a:50, b:40}, {id:'sdc1', tag:'Commerce', t:'Two delivery vans 180 km apart', q:'Two delivery vans start at the same time from depots 180 km apart and drive towards each other at 50 km/h and 40 km/h to swap parcels. After how many hours do they meet?', biz:'Logistics firms meet halfway to swap loads ("relay delivery"): the meeting time decides when the swap point must be staffed.'}),
+  u2Sd('avg', {a:40, b:60}, {id:'sdc2', tag:'Commerce', t:'Courier average speed: 40 out, 60 back', q:'A courier rides to a client at 40 km/h and returns by the same road at 60 km/h. What is the average speed for the trip?', biz:'Fuel and time budgets use the true average speed (48 km/h here), not the plain average 50; quoting 50 would underestimate delivery time.'}),
+  u2Sd('train', {L1:300, v1:54, L2:450, v2:0, dir:'same', obj:'bridge'}, {id:'sdc3', tag:'Commerce', t:'Goods train 300 m crossing a 450 m bridge', q:'A 300 m goods train at 54 km/h crosses a 450 m bridge. How long does it take (seconds)?', biz:'Railways schedule freight paths to the second: the time a train occupies a bridge or a platform blocks other trains.'}),
+  u2Sd('train', {L1:120, v1:72, L2:180, v2:36, dir:'opp', obj:'train'}, {id:'sde1', tag:'Exam', t:'Trains 120 m and 180 m, opposite directions', q:'Trains of 120 m and 180 m run at 72 km/h and 36 km/h in opposite directions. How long do they take to cross each other (seconds)?'}),
+  u2Sd('meet', {D:300, a:45, b:55}, {id:'sde2', tag:'Exam', t:'Cars 300 km apart at 45 and 55 km/h', q:'Two cars 300 km apart drive towards each other at 45 km/h and 55 km/h. After how many hours do they meet?'}),
+];
+const sdGen = () => { const g = GEN2.sdt(); return u2Sd(g.tpl === T2.meet ? 'meet' : g.tpl === T2.avg ? 'avg' : 'train', g.p, {t:u2Lbl(g.q), q:g.q}); };
+RD.sdt = () => U2RN.sdt() + u2Sec('sd', 'the movers run; watch the gap', SD_ITEMS, sdGen, sdLoad, 'Press Play: the movers run on the track (or the train slides past the object). The gap between two movers always changes at the relative speed: a + b towards each other, a − b in the same direction.') + u2Biz([
+  ['Delivery planning', 'Travel time = distance ÷ speed sets delivery promises. Courier firms add loading and waiting time on top.'],
+  ['The true average speed', 'Out at 40 and back at 60 is 48 km/h on average, not 50. Fuel, driver hours and freight charges are planned with the true average.'],
+  ['Railway and freight timetables', 'A train occupies a platform or bridge for (train + platform length) ÷ speed. Timetables and freight slots are built from this.']]);
+
+/* ---------- Seating ---------- */
+const u2Ord = k => k + (k === 1 ? 'st' : k === 2 ? 'nd' : k === 3 ? 'rd' : 'th');
+function u2CF(c, n, circ){   // declarative clue → {text, need, f}; circle: seat index grows clockwise = to the LEFT of a person facing the centre
+  const [t, A, B, C] = c, cwd = (a, b) => ((a - b) % n + n) % n, adjf = P => circ ? [1, n - 1].includes(cwd(P[A], P[B])) : Math.abs(P[A] - P[B]) === 1;
+  if (t === 'pos') return {text:`${A} sits in seat ${B + 1} from the left`, need:[A], f:P => P[A] === B};
+  if (t === 'end') return {text:`${A} sits at one end`, need:[A], f:P => P[A] === 0 || P[A] === n - 1};
+  if (t === 'adj') return {text:`${A} sits next to ${B}`, need:[A, B], f:adjf};
+  if (t === 'nadj') return {text:`${A} does NOT sit next to ${B}`, need:[A, B], f:P => !adjf(P)};
+  if (t === 'right') return {text:C === 1 ? `${A} is immediately to the right of ${B}` : `${A} is ${u2Ord(C)} to the right of ${B}`, need:[A, B], f:P => P[A] - P[B] === C};
+  if (t === 'rightany') return {text:`${A} is somewhere to the right of ${B}`, need:[A, B], f:P => P[A] > P[B]};
+  if (t === 'between') return {text:`${A} is somewhere between ${B} and ${C}`, need:[A, B, C], f:P => P[A] > Math.min(P[B], P[C]) && P[A] < Math.max(P[B], P[C])};
+  if (t === 'cw') return {text:C === 1 ? `${A} is immediately to the left of ${B}` : `${A} is ${u2Ord(C)} to the left of ${B}`, need:[A, B], f:P => cwd(P[A], P[B]) === C};
+  return {text:`${A} sits opposite ${B}`, need:[A, B], f:P => cwd(P[A], P[B]) === n / 2};
+}
+const u2Ans = (ask, sol, circ) => { const n = sol.length, i = sol.indexOf(ask[1]);
+  if (ask[0] === 'at') return sol[ask[1]];
+  if (ask[0] === 'opp') return sol[(i + n / 2) % n];
+  const nb = circ ? [sol[(i + 1) % n], sol[(i + n - 1) % n]] : [sol[i - 1], sol[i + 1]].filter(Boolean); return nb.sort((a, b) => sol.indexOf(a) - sol.indexOf(b)).join(' and '); };
+const u2AskTxt = (ask, circ) => ask[0] === 'at' ? `Who sits in seat ${ask[1] + 1} from the left?` : ask[0] === 'opp' ? `Who sits opposite ${ask[1]}?` : `Who are ${ask[1]}'s neighbours?`;
+function u2Perms(a){ if (a.length <= 1) return [a]; const out = []; a.forEach((x, i) => u2Perms(a.slice(0, i).concat(a.slice(i + 1))).forEach(p => out.push([x].concat(p)))); return out; }
+function u2Solve(names, clues, circ){ const n = names.length, F = clues.map(c => u2CF(c, n, circ).f), out = [];
+  (circ ? u2Perms(names.slice(1)).map(r => [names[0]].concat(r)) : u2Perms(names)).forEach(s => { const P = {}; s.forEach((x, i) => P[x] = i); if (F.every(f => f(P))) out.push(s); });
+  return out; }
+function u2Seat(name, names, clues, circ, ask, o = {}){
+  const sol = u2Solve(names, clues, circ)[0], CF = clues.map(c => u2CF(c, names.length, circ)), ans = u2Ans(ask, sol, circ);
+  const steps = [`Draw the frame: ${circ ? `a circle of ${names.length} seats, everyone facing the centre (left = clockwise)` : `a row of ${names.length} seats, numbered from the left`}`,
+    `Place the sure clues first: ${CF.filter((c, i) => ['pos', 'end', 'opp'].includes(clues[i][0]) || (circ && i === 0)).map(c => c.text).join('; ') || CF[0].text}`,
+    `Then the relative clues, trying each case: ${CF.filter((c, i) => !['pos', 'end', 'nadj'].includes(clues[i][0])).map(c => c.text).join('; ')}`,
+    `Use the NOT clues to kill the other cases. Only one arrangement is left: ${sol.join(', ')}${circ ? ' (clockwise)' : ' (left to right)'}`,
+    `Answer: <b>${ans}</b>`];
+  return {id:o.id, t:o.t || `Seating puzzle: ${name}`, tag:o.tag || 'New', q:`${o.lead || ''} ${CF.map(c => c.text).join('. ')}. ${u2AskTxt(ask, circ)}`, steps, k:'seat', d:{names, clues, circ, ask, sol, title:name}, biz:o.biz};
+}
+function stScene(it, t){
+  const G = $('#stG'), R = $('#stR'); if (!G || !R) return; const d = it.d;
+  if (d.slots){ const W = 600, X = h => 90 + (h - 9) / 9 * (W - 110), u = u2seg(t, 0.05, 0.9); let g = '';
+    for (let h = 9; h <= 18; h += 1) g += `<text x="${X(h)}" y="14" text-anchor="middle" style="font-size:11px;fill:var(--muted)">${((h + 11) % 12) + 1}</text><line x1="${X(h)}" x2="${X(h)}" y1="18" y2="${20 + 40 * d.slots.length}" style="stroke:var(--grid)"/>`;
+    d.slots.forEach((r, i) => { const y = 24 + 40 * i; g += `<text x="6" y="${y + 20}" style="font-size:13px;fill:var(--ink)">${r[0]}</text>`;
+      r[1].forEach(([a, b], j) => g += `<rect x="${X(a)}" y="${y + 2 + 16 * j}" width="${(X(b) - X(a)) * u}" height="13" rx="3" style="fill:color-mix(in srgb,var(${j ? '--a1' : '--accent'}) 40%,transparent)"/>`);
+      if (t >= 0.9 && r[2]) g += `<rect x="${X(r[2][0])}" y="${y}" width="${X(r[2][1]) - X(r[2][0])}" height="34" rx="4" style="fill:none;stroke:var(--pos);stroke-width:3"/>`; });
+    G.innerHTML = `<svg class="u2svg" viewBox="0 0 ${W} ${30 + 40 * d.slots.length}" role="img" aria-label="timetable bars and their overlap">${g}</svg><p class="note">Blue: Chabbra. Orange: Roy. Green box: both present.</p>`;
+    R.innerHTML = `<p class="note">${t >= 0.9 ? 'Only on <b>Tuesday</b> do the bars overlap for a real stretch (11 am – 1 pm).' : 'A meeting needs both bars on the same day at the same time.'}</p>`; return; }
+  const P0 = d.pz != null ? PZ[d.pz] : null, names = P0 ? P0.names : d.names, sol = P0 ? P0.sol : d.sol, circ = P0 ? P0.kind === 'circle' : d.circ, n = names.length;
+  const CF = P0 ? P0.clues.map(([text, need, f]) => ({text, need, f})) : d.clues.map(c => u2CF(c, n, circ));
+  const order = []; CF.forEach(c => c.need.forEach(x => { if (!order.includes(x)) order.push(x); })); names.forEach(x => { if (!order.includes(x)) order.push(x); });
+  const k = Math.min(n, Math.floor(u2seg(t, 0.05, 0.85) * n + 1e-9)), placed = order.slice(0, k), P = {}; sol.forEach((x, i) => P[x] = i);
+  const W = circ ? 300 : Math.max(n * 96 + 20, 300), H = circ ? 300 : 110; let g = '';
+  const pos = i => circ ? [150 + 112 * Math.cos((-90 + i * 360 / n) * Math.PI / 180), 150 + 112 * Math.sin((-90 + i * 360 / n) * Math.PI / 180)] : [10 + 96 * i + 48, 56];
+  if (circ) g += `<circle cx="150" cy="150" r="62" style="fill:none;stroke:var(--line);stroke-dasharray:5 4"/><text x="150" y="146" text-anchor="middle" style="font-size:12px;fill:var(--muted)">table</text><text x="150" y="164" text-anchor="middle" style="font-size:12px;fill:var(--muted)">↻ = left</text>`;
+  else g += `<text x="10" y="16" style="font-size:12px;fill:var(--muted)">← left</text><text x="${W - 10}" y="16" text-anchor="end" style="font-size:12px;fill:var(--muted)">right →</text>`;
+  sol.forEach((x, i) => { const [cx, cy] = pos(i), on = placed.includes(x), hot = on && x === placed[k - 1] && t < 1;
+    g += `<rect x="${cx - 42}" y="${cy - 18}" width="84" height="36" rx="9" style="fill:${hot ? 'var(--hl)' : on ? 'color-mix(in srgb,var(--a2) 18%,var(--paper))' : 'var(--paper)'};stroke:${hot ? 'var(--a1)' : 'var(--muted)'};${on ? '' : 'stroke-dasharray:4 3'}"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" style="font-size:${x.length > 8 ? 11 : 13}px;fill:${on ? 'var(--ink)' : 'var(--muted)'}">${on ? x : 'seat ' + (i + 1)}</text>`; });
+  G.innerHTML = `<div class="atw"><svg class="u2svg" viewBox="0 0 ${W} ${H}" style="max-width:${W}px;margin:auto" role="img" aria-label="people placed seat by seat">${g}</svg></div>`;
+  R.innerHTML = `<div class="lights">${CF.map(c => { const ready = c.need.every(x => placed.includes(x)); return `<div><i class="${ready ? (c.f(P) ? 'on' : 'off') : ''}"></i>${c.text}</div>`; }).join('')}</div>${t >= 0.9 ? `<p class="note" style="margin-top:8px">Every clue is green: the arrangement is ${sol.join(', ')}${circ ? ' (clockwise)' : ''}.</p>` : ''}`;
+}
+const stLoad = it => { if (it.d.pz != null){ const b = $(`[data-pz="${it.d.pz}"]`); if (b) b.click(); } playLoop('st', 2 + 0.6 * (it.d.names || (it.d.pz != null ? PZ[it.d.pz].names : [1, 2, 3])).length, t => stScene(it, t), 1); };
+const ST_ITEMS = [
+  ...['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].map((id, i) => u2FromEx(id, 'pz', {pz:i})),
+  u2FromEx('p7', 'slots', {slots:[['Tue', [[11, 15], [10, 13]], [11, 13]], ['Fri', [[11, 15], [15, 17]]], ['Sun', [[11, 15], [15, 17]]]]}),
+  u2Seat('shelf display', ['Amul', 'Britannia', 'Cadbury', 'Dabur', 'Emami'], [['pos', 'Cadbury', 2], ['end', 'Amul'], ['right', 'Dabur', 'Cadbury', 1], ['nadj', 'Britannia', 'Amul'], ['rightany', 'Dabur', 'Amul']], false, ['at', 4], {id:'stc1', tag:'Commerce', t:'Shelf display: five brands in a row', lead:'A shop arranges five brands in a row on its front shelf, left to right as the customer sees it.', biz:'Retailers plan shelf positions (planograms): the middle and eye-level spots sell more, so brands pay for them. Placing items under conditions is exactly a seating puzzle.'}),
+  u2Seat('office cabins', ['Manager', 'Accountant', 'Clerk', 'HR', 'Sales', 'IT'], [['pos', 'Accountant', 0], ['right', 'Manager', 'Accountant', 2], ['right', 'IT', 'HR', 1], ['nadj', 'Sales', 'Manager'], ['rightany', 'HR', 'Clerk']], false, ['nbrs', 'Manager'], {id:'stc2', tag:'Commerce', t:'Six office cabins in a corridor', lead:'Six cabins stand in a row along a corridor, numbered from the left.', biz:'Office layouts put teams that work together side by side (HR next to IT for payroll systems, the clerk near the accountant). Layout rules are seating clues.'}),
+  u2Seat('partners\' meeting', ['Arun', 'Bela', 'Chetan', 'Divya', 'Esha'], [['cw', 'Bela', 'Arun', 1], ['cw', 'Arun', 'Chetan', 2], ['adj', 'Divya', 'Chetan'], ['nadj', 'Esha', 'Arun']], true, ['nbrs', 'Esha'], {id:'stc3', tag:'Commerce', t:'Five partners at a round table', lead:'Five partners of a firm sit round a table facing the centre.', biz:'Partnership firms hold meetings where seating follows rules (senior partners together, the auditor apart). Round-table clues use "left = clockwise" when facing the centre.'}),
+  u2Seat('food stalls', ['Tea', 'Juice', 'Snacks', 'Books', 'Toys'], [['end', 'Toys'], ['between', 'Books', 'Tea', 'Toys'], ['right', 'Juice', 'Tea', 1], ['pos', 'Snacks', 0], ['rightany', 'Toys', 'Tea']], false, ['at', 2], {id:'ste1', tag:'Exam', t:'Five stalls at a fair', lead:'Five stalls stand in a row at a school fair, seen from the front.'}),
+  u2Seat('round table of six', ['P', 'Q', 'R', 'S', 'T', 'U'], [['opp', 'Q', 'P'], ['cw', 'R', 'P', 1], ['adj', 'S', 'Q'], ['nadj', 'S', 'R'], ['nadj', 'U', 'Q']], true, ['opp', 'T'], {id:'ste2', tag:'Exam', t:'Six people round a table', lead:'Six people sit round a circular table facing the centre.'}),
+];
+const ST_POOL = ['Anil', 'Bina', 'Charu', 'Dev', 'Ela', 'Farid', 'Gita', 'Hari', 'Isha', 'Jai'];
+function stGen(){ for (;;){ const names = shuffle(ST_POOL).slice(0, 5), sol = shuffle(names), P = {}; sol.forEach((x, i) => P[x] = i); const clues = [];
+    const cand = () => { const a = pick(names), b = pick(names.filter(x => x !== a)), c = pick(names.filter(x => x !== a && x !== b)), r = Math.random();
+      if (r < 0.15) return ['pos', a, P[a]]; if (r < 0.25) return P[a] === 0 || P[a] === 4 ? ['end', a] : null;
+      if (r < 0.45) return P[a] - P[b] >= 1 && P[a] - P[b] <= 3 ? ['right', a, b, P[a] - P[b]] : null; if (r < 0.6) return Math.abs(P[a] - P[b]) === 1 ? ['adj', a, b] : ['nadj', a, b];
+      if (r < 0.75) return P[a] > P[b] ? ['rightany', a, b] : null; return P[a] > Math.min(P[b], P[c]) && P[a] < Math.max(P[b], P[c]) ? ['between', a, b, c] : null; };
+    for (let tries = 0; tries < 60 && clues.length < 7; tries++){ const c = cand(); if (!c || clues.some(x => x.join() === c.join())) continue; clues.push(c); if (u2Solve(names, clues, false).length === 1) break; }
+    const S = u2Solve(names, clues, false); if (S.length !== 1 || clues.length < 3) continue;
+    const ask = Math.random() < 0.5 ? ['at', rnd(0, 4)] : ['nbrs', pick(names)];
+    return u2Seat('new puzzle', names, clues, false, ask, {t:`Seating: ${u2AskTxt(ask, false).replace('Who sits in', 'who is in').replace('Who are', 'who are')}`, lead:'Five friends sit in a row, seen from the front.'}); } }
+RD.seat = () => U2RN.seat() + u2Sec('st', 'people take their seats, clues turn green', ST_ITEMS, stGen, stLoad, 'Press Play: people are placed in the order the clues mention them, sure clues first. Each clue lights green once everyone it mentions is seated (red would mean a broken clue).') + u2Biz([
+  ['Shelf planning (planograms)', 'Supermarkets decide which brand goes where on a shelf under rules like "not next to a rival" and "at eye level". That is a seating puzzle with products.'],
+  ['Office and stall layouts', 'Trade fairs and offices allot stalls or cabins with conditions (food away from books, HR next to IT). Planners solve them the same way: fix the sure ones first.'],
+  ['Meetings and protocol', 'Board meetings seat the chairman, directors and auditors by rules. Reading "left" correctly round a table avoids embarrassment.']]);
 
 setupLab({id:'lab02', tabs:[['start','Start'],['clock','Clocks'],['cal','Calendar'],['work','Time &amp; work'],['sdt','Speed &amp; distance'],['seat','Seating'],['which','Which tool?'],['ex','Examples'],['quiz','Quiz'],['sheet','Formula sheet']]});
 </script><script src="../../../../site/labnav.js"></script></body></html>

@@ -75,7 +75,7 @@ def py_gen(name, p):
     if name == 'chance': return 1 / p['N'] if p.get('one') else p['n'] / p['N']
     if name == 'sys': return L(*[p['r'] + p['N'] // p['n'] * i for i in range(p['n'])])
     if name == 'rnt': return L(*srs_walk(p['N'], p['n'], p['seq']))
-    if name == 'bias': return 'biased' if BIAS_ANS[p['i']] else 'unbiased'
+    if name == 'bias': return ('biased' if BIAS_ANS[p['i']] else 'unbiased') if 'i' in p else None
     if name == 'serr': return sum(p['smp']) / len(p['smp']) - sum(p['pop']) / len(p['pop'])
     if name == 'se': return p['sigma'] / math.sqrt(p['n'])
     if name == 'seN': return (p['sigma'] / p['e']) ** 2
@@ -85,12 +85,48 @@ def py_gen(name, p):
     if name == 'dfLast': return (len(p['xs']) + 1) * p['m'] - sum(p['xs'])
     if name == 'tcrit': df = p['n'] - 1 if p.get('n') else p['df']; return f'±{crit(df, p["a"]):.3f}'
     if name == 'tone': c = crit(p['df'], p['a'], 1); return -c if p['side'] == 'left' else c
-    if name == 'two': return welch_t(p['x1'], p['s1'], p['n1'], p['x2'], p['s2'], p['n2'])
+    if name == 'two':
+        t = welch_t(p['x1'], p['s1'], p['n1'], p['x2'], p['s2'], p['n2']); return t if p.get('ask', 't') == 't' else ('reject' if abs(t) > crit(min(p['n1'], p['n2']) - 1, p.get('a', 0.05)) else 'do not reject')
+    if name == 'twoP':
+        t, df = pooled(p['xs1'], p['xs2']); return t if p.get('ask', 't') == 't' else dec(t, df, p.get('a', 0.05))
+    if name == 'tdir': return one_dec(p['xb'], p['mu'], p['S'], p['n'], p.get('a', 0.05), p['side'])
     if name in ('ttest', 'traw'):
         if name == 'traw': xb, S = msd(p['xs']); n = len(p['xs'])
         else: xb, S, n = p['xb'], p['S'], p['n']
         t = tstat(xb, p['mu'], S, n); return t if p.get('ask', 't') == 't' else dec(t, n - 1, p.get('a', 0.05))
     return None
+
+# ---------- upgrade (2026-12-06): example dropdowns (xbox) + animations on every concept tab ----------
+import re
+XBT = {'xsp': 'sample', 'xds': 'dist', 'xci': 'ci', 'xhy': 'hyp', 'xtt': 'ttest', 'xtb': 'ttable', 'xex': 'extra'}
+# answers of the dropdown items that are not built from a template (option letters, classifications), worked out here
+XEXP = {'Insurance claims and the CLT': 'b', '99% vs 95% interval': 'b', 'A larger sample': 'b', 'Courier: delivery-time claim': 'a', 'Bank: waiting-time promise': 'b',
+        'df = 24: the sample size': 'c', 'Feedback cards at a restaurant': 'biased'}
+# a few commerce answers written out by hand as a cross-check of py_gen
+assert srs_walk(60, 5, [47, 8, 75, 33, 8, 61, 19, 52, 26]) == [47, 8, 33, 19, 52] and math.comb(12, 3) == 220 and 7 * 54 - (52 + 47 + 60 + 55 + 49 + 58) == 57
+assert abs(tstat(0.985, 1, 0.02, 20) + 3.354) < 1e-3 and dec(tstat(2380, 2500, 300, 25), 24) == 'do not reject' and abs(pooled([48, 52, 50, 47, 53], [44, 46, 45, 47, 43])[0] - 3.727) < 1e-3
+def strip(h): return re.sub(r'<[a-zA-Z/][^>]*>', '', h).replace('&lt;', '<').replace('&gt;', '>').strip()
+def bold(step):
+    m = re.search(r'<b>(.*?)</b>', step); return strip(m.group(1)) if m else ''
+def nums_in(s):
+    out = []
+    for x in re.findall(r'-?\d*\.?\d+(?:/\d+)?', s.replace('−', '-').replace(',', '')):
+        a, _, d = x.partition('/'); out.append(float(a) / float(d) if d else float(a))
+    return out
+def close(x, e): return abs(x - e) <= max(0.006, 6e-4 * abs(e))
+def same(e, b):
+    """Does the bold answer b show the expected answer e (number, decisions, option letter, ±c, number list or words)?"""
+    bl = b.lower()
+    if isinstance(e, (int, float)): ns = nums_in(b); return bool(ns) and close(ns[-1], e)
+    e = str(e)
+    if re.fullmatch('[a-d]', e): return bl.startswith(f'({e})')
+    parts = [x.strip() for x in e.split(',')]
+    if all(p in ('reject', 'do not reject') for p in parts):
+        segs = [x.strip() for x in re.split(r',| and ', bl) if x.strip()]; return len(segs) == len(parts) and all(g.startswith(p) for g, p in zip(segs, parts))
+    if e.startswith('±'): ns = nums_in(b); return '±' in b and bool(ns) and close(abs(ns[-1]), float(e[1:]))
+    if re.fullmatch(r'[-\d.,\s]+', e): ne, nb = nums_in(e), nums_in(b); return len(ne) == len(nb) and all(close(x, y) for x, y in zip(nb, ne))
+    w = lambda z: re.findall(r'[a-z]+', z.lower()); return w(e) == w(b)
+JS_ITEM = 'it => ({t:it.t, tag:it.tag, id:it.id || null, tp:it.tp || null, p:it.p || null, key:it.key || null, steps:it.steps, biz:it.biz || "", q:it.q})'
 
 URL = 'file:///' + _LABS.replace('\\', '/') + '/chapter-labs/Inferential_Statistics_Lab.html'
 with sync_playwright() as pw:
@@ -176,6 +212,45 @@ with sync_playwright() as pw:
     pg.click('#tabs [data-tab="ttest"]'); pg.click('[data-tp="0"]'); pg.click('#ttNext'); pg.click('#ttNext'); pg.click('#ttNext'); pg.screenshot(path=f'{SH}/ttest_steps.png', full_page=True)
     pg.click('#tabs [data-tab="dist"]'); pg.click('#ds1000'); pg.screenshot(path=f'{SH}/dist_run.png', full_page=True)
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
+    # ---------- example dropdowns + animations ----------
+    xprob, xui, xtags, ngen = [], [], {}, {}
+    for pre, tab in XBT.items():
+        pg.click(f'#tabs [data-tab="{tab}"]'); pg.wait_for_timeout(150); e0 = len(errs)
+        if pg.evaluate('document.querySelectorAll("#main .bizcard").length') < 2: xui.append(('commerce cards', tab))
+        while pg.evaluate(f'xbItems("{pre}").filter(x => x.tag === "New").length') < 53: pg.click(f'[data-xb="{pre}"] [data-xb-gen]')
+        its = pg.evaluate(f'xbItems("{pre}").map({JS_ITEM})'); tg = {}
+        for i, it in enumerate(its):
+            tg[it['tag']] = tg.get(it['tag'], 0) + 1
+            if not it['steps'] or not it['steps'][-1].startswith('Answer:'): xui.append(('no Answer line', pre, it['t']))
+            if it['tag'] == 'Commerce' and not it['biz']: xui.append(('commerce item without biz', pre, it['t']))
+            if re.search(r'undefined|NaN|Infinity|\bnull\b(?! hyp|\))|\[object', it['t'] + it['q'] + ''.join(it['steps'])): xui.append(('bad text', pre, it['t']))
+            if it['t'] in XEXP: e = XEXP[it['t']]
+            elif it['id']: e = exp[it['id']] if it['id'] in exp else typed.get(it['id'])
+            elif it['tp']: e = py_gen(it['tp'], it['p'])
+            else: e = None
+            if e is None: xprob.append(('NO EXPECTED ANSWER', pre, it['t'])); continue
+            if it['key'] and it['key'] != e: xprob.append(('key', pre, it['t'], it['key'], e))
+            b0 = bold(it['steps'][-1])
+            if not same(e, b0): xprob.append((pre, it['t'], b0[:60], e))
+            pg.select_option(f'[data-xb="{pre}"] select', str(i))
+            try: pg.evaluate(f'[0, 0.25, 0.5, 0.75, 1].forEach(t => PLAY["{pre}"].frame(t))')
+            except Exception as ex: xui.append(('animation', pre, it['t'], str(ex)[:100]))
+        xtags[pre] = tg; ngen[pre] = tg.get('New', 0)
+        if len(its) - tg.get('New', 0) < 10 or not tg.get('Commerce'): xui.append(('too few fixed items', pre, tg))
+        pg.click(f'[data-xb="{pre}"] [data-xb-step]'); n1 = pg.inner_text(f'[data-xb="{pre}"] .xb-n'); pg.click(f'[data-xb="{pre}"] [data-xb-all]'); n2 = pg.inner_text(f'[data-xb="{pre}"] .xb-n')
+        if not n1.startswith('1 /') or n2.split(' / ')[0] != n2.split(' / ')[1].split(' ')[0]: xui.append(('step reveal', pre, n1, n2))
+        for v in (0, 500, 1000):
+            pg.evaluate(f'(() => {{ const e = document.querySelector("[data-scrub=\\"{pre}\\"]"); e.value = {v}; e.dispatchEvent(new Event("input")); }})()')
+            if abs(pg.evaluate(f'PLAY["{pre}"].t') - v / 1000) > 1e-9: xui.append(('scrub', pre, v))
+        pg.select_option(f'[data-xb="{pre}"] select', '0'); pg.click(f'[data-play="{pre}"]')
+        try: pg.wait_for_function(f'PLAY["{pre}"].t >= 1', timeout=15000)
+        except Exception: xui.append(('play did not reach t = 1', pre))
+        if len(errs) > e0: xui.append(('errors', pre, errs[e0:e0 + 2]))
+        pg.screenshot(path=f'{SH}/x_{tab}.png', full_page=True)
+    print('dropdown tags', xtags)
+    print('generated per dropdown', ngen)
+    print('dropdown answer problems', xprob[:8], len(xprob))
+    print('dropdown/animation UI problems', xui[:8])
     m = b.new_page(viewport={'width':390, 'height':800}); m.on('pageerror', lambda e: errs.append('mobile ' + str(e))); m.goto(URL)
     ACT = {'sample': ['#spGo', '#spGo'], 'dist': ['#ds1000'], 'ci': ['#cs100'], 'ttest': ['#ttAll'], 'extra': []}
     for t in tabs:
@@ -184,4 +259,11 @@ with sync_playwright() as pw:
         sw = m.evaluate('document.documentElement.scrollWidth')
         if sw > 392: print('mobile overflow', t, sw)
         m.screenshot(path=f'{SH}/m_{t}.png', full_page=True)
+    for pre, tab in XBT.items():
+        m.click(f'#tabs [data-tab="{tab}"]'); m.wait_for_timeout(120); n = m.evaluate(f'xbItems("{pre}").length'); wide = []
+        for i in range(n):
+            m.select_option(f'[data-xb="{pre}"] select', str(i))
+            if m.evaluate('document.documentElement.scrollWidth') > 392: wide.append(i)
+        if wide: print('mobile overflow in dropdown', pre, wide[:6])
+        m.screenshot(path=f'{SH}/m_x_{tab}.png', full_page=True)
     print('ERRORS', errs)

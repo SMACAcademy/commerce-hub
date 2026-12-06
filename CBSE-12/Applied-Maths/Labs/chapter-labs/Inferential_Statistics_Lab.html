@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 12 Applied Mathematics · Chapter 7 · Unit V</div><h1>Inferential Statistics Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -406,6 +435,70 @@ const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u =
 function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
 
 /* ================= Class XII · Chapter 7 · Inferential Statistics ================= */
 const NOT = '<span class="badge warn">Not in 2026-27 exam</span>';
@@ -1175,6 +1268,318 @@ RD.sheet = () => `
   <li>Writing hypotheses with x̄, or H₀ with "≠".</li><li>Confusing σ with the standard error σ/√n; saying a 95% CI contains 95% of the data.</li>
   <li>df = n instead of n − 1; S computed with n instead of n − 1; dividing by S instead of S/√n.</li><li>Using the one-tail column for a two-tailed test (1.734 instead of 2.101 at df 18, α = 0.05); comparing t instead of |t| when t is negative.</li><li>Writing "H₀ is proved" — say "do not reject" (or "accept"); not ending with a sentence in the words of the question.</li>
   <li>Book slips: rainfall example — H₁ is worded "significantly higher" but x̄ = 6.2 &lt; 8, the test is two-tailed (±2.776) and the conclusion is "less than average", so H₁: μ ≠ 8 (t = −3.10 with S rounded to 1.30; −3.09 unrounded); the rule "reject if t is greater than the critical t" should compare |t|; Ex 5.1 Q4 key "Yes. Null hypothesis accepted" contradicts itself — H₀ is not rejected, so No; Q5 gives no n (Σx = 127808 = 64 × 1997 ⇒ n = 64); Q6 key "Null hypothesis is accepted" — t = −3.10, H₀ is rejected (the inspector is right); "Undercover" should be undercoverage; "probability of every selection is 1/50" is one draw — being among the 10 is 1/5; two-group example prints critical values "−2.365 and −2.365" (±2.365) and drops the squares in s₁²/n₁ + s₂²/n₂; "Interferences" = inferences, "degrees of independence" = degrees of freedom.</li></ul></section>`;
+
+/* ================= UPGRADE (2026-12-06): an animation, an example dropdown and commerce cards on every concept tab =================
+   x7Scene(id, sc, t) draws scene sc (kind sc.k) at time t ∈ [0, 1] into #<id>G (picture) and #<id>R (working).
+   Dropdown items {t, tag, q, steps, sc, biz?, id? (EX id) | tp + p (template name + parameters) | key (option letter)};
+   every item's steps come from the same templates T as the Examples tab (numbers are never typed twice). */
+const sg01 = (t, a, b) => clamp((t - a) / (b - a), 0, 1), ease = u => u * u * (3 - 2 * u);
+const nShown = (t, n, a = 0.08, b = 0.92) => t <= a ? 0 : Math.min(n, Math.floor(sg01(t, a, b) * n) + 1);
+const svgBox = (W, H, g, aria) => `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="width:100%;max-width:${W}px;display:block;margin:0 auto" role="img" aria-label="${aria}">${g}</svg>`;
+const seeded = (N, seed) => { const r = rng(seed), a = Array.from({length:N}, (_, i) => i + 1); for (let i = N - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const FILL7 = {pick:'var(--a1)', cur:'var(--a3)', ok:'color-mix(in srgb,var(--a2) 26%,var(--paper))', mine:'var(--a2)'};
+function x7Grid(N, st, aria){
+  if (N > 150) return x7Strip(N, st, aria);
+  const C = 10, R = Math.ceil(N / C), cw = 44, ch = R > 8 ? 24 : 30, W = C * cw + 8, H = R * ch + 8; let g = '';
+  for (let i = 1; i <= N; i++){ const s = st(i) || '', x = 4 + (i - 1) % C * cw, y = 4 + Math.floor((i - 1) / C) * ch, dark = s === 'pick' || s === 'cur' || s === 'mine';
+    g += `<g ${s === 'no' ? 'opacity=".2"' : ''}><rect x="${x + 1.5}" y="${y + 1.5}" width="${cw - 3}" height="${ch - 3}" rx="5" style="fill:${FILL7[s] || 'var(--paper)'};stroke:${s === 'cur' ? 'var(--ink)' : 'var(--line)'};stroke-width:${s === 'cur' ? 2.5 : 1}"/><text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" style="font-size:12px;fill:${dark ? '#fff' : 'var(--ink)'}">${i}</text></g>`; }
+  return svgBox(W, H, g, aria || 'population, one box per member');
+}
+function x7Strip(N, st, aria){ const W = 460, H = 84, X = i => 20 + (i - 1) / (N - 1) * (W - 40);
+  let g = `<line class="axis" x1="20" x2="${W - 20}" y1="50" y2="50"/><text x="20" y="70" text-anchor="middle">1</text>`;
+  niceTicks(1, N, 6).filter(v => v > N * 0.06).forEach(v => g += `<line x1="${X(v)}" x2="${X(v)}" y1="50" y2="55" style="stroke:var(--ink)"/><text x="${X(v)}" y="70" text-anchor="middle">${v}</text>`);
+  for (let i = 1; i <= N; i++){ const s = st(i); if (s === 'pick') g += `<circle cx="${X(i)}" cy="42" r="4" style="fill:var(--a1)"/>`; if (s === 'ok') g += `<rect x="${X(i) - 1.5}" y="38" width="3" height="10" style="fill:var(--a2);opacity:.5"/>`; }
+  for (let i = 1; i <= N; i++) if (st(i) === 'cur') g += `<circle cx="${X(i)}" cy="36" r="6" style="fill:var(--a3)"/><text x="${clamp(X(i), 30, W - 30)}" y="22" text-anchor="middle" style="fill:var(--ink);font-weight:600;font-size:12px">${i}</text>`;
+  return svgBox(W, H, g, aria || `members 1 to ${N}`); }
+const lst = (a, k = 18) => a.length > k ? a.slice(0, k).join(', ') + ', …' : a.join(', ');
+const BIASK = ['all', 'first', 'sys', 'vol', 'under', 'all', 'first', 'lead', 'all', 'end5', 'sys', 'under', 'all'];   // the picture for each plan of the BIAS bank
+const BIASW = {all:['Everyone can be chosen and every member has the same chance: simple random sampling.', false], sys:['A random start, then every k-th member: before the start is drawn, every member has the same chance.', false],
+  first:['Only the easiest-to-reach members (the first few) can ever be chosen: convenience sampling.', true], vol:['Only the members who choose to answer are in the sample: voluntary response.', true],
+  under:['The faded part of the population can never be reached: undercoverage.', true], lead:['Everyone can be chosen, but the leading question pushes every answer one way: response bias.', true]};
+function biasOf(pat){ if (/^end/.test(pat)){ const d = +pat.slice(3); return [`Only roll numbers ending in ${d} can be chosen; everyone else has no chance at all.`, true, i => i % 10 === d % 10]; }
+  const V = new Set(seeded(40, 5).slice(0, 9)), reach = {all:() => true, sys:() => true, lead:() => true, first:i => i <= 8, vol:i => V.has(i), under:i => i <= 28}[pat];
+  return [BIASW[pat][0], BIASW[pat][1], reach]; }
+const POPS2 = {right:POPS.right, book:POPS.book};
+const CONV = {};
+function meanDist(key, n){ const id = key + n; if (CONV[id]) return CONV[id]; const P = POPS2[key], p = P.w.map(w => w / P.W); let d = [1];
+  for (let k = 0; k < n; k++){ const e = Array(d.length + p.length - 1).fill(0); d.forEach((a, i) => p.forEach((b, j) => e[i + j] += a * b)); d = e; }
+  return CONV[id] = d.map((q, i) => [P.v[0] + i * P.step / n, q / (P.step / n)]); }
+const Z20 = [0.3, -1.2, 0.8, -0.4, 2.3, 0.1, -0.9, 1.4, -0.2, 0.6, -1.7, 0.9, -0.6, 1.1, -0.1, 0.4, -1.3, 1.8, -0.8, 0.2];   // 20 fixed sample results (in SE units) for the "how often does it catch μ" picture
+const SC7 = {
+  ps(s, t){ const smp = new Set(seeded(s.N, s.N * 7 + s.n).slice(0, s.n)), all = nShown(t, s.N, 0, 0.35), m = nShown(t, s.n, 0.4, 0.92), order = [...smp];
+    const lit = new Set(order.slice(0, m));
+    return {g:x7Grid(s.N, i => lit.has(i) ? (t < 1 && i === order[m - 1] ? 'cur' : 'pick') : i <= all ? 'ok' : ''),
+      r:`<div class="stats-row">${stat('population N', s.N, 'acc')}${stat('sample n', `${m} / ${s.n}`, 'a1')}</div><p class="note"><span class="sw" style="background:var(--a2)"></span> ${s.lab ? s.lab[0] : 'the population: the whole group'} · <span class="sw" style="background:var(--a1)"></span> ${s.lab ? s.lab[1] : 'the sample: the part we study'}</p>${s.sym ? `<p class="note">Measured on all N ⇒ <b>parameter</b> (${s.sym[0]}); measured on the n chosen ⇒ <b>statistic</b> (${s.sym[1]}).</p>` : ''}`}; },
+  sys(s, t){ const k = s.N / s.n, picks = Array.from({length:s.n}, (_, i) => s.r + k * i), m = nShown(t, s.n, 0.15), P = new Set(picks.slice(0, m));
+    const st = i => P.has(i) ? (t < 1 && i === picks[m - 1] ? 'cur' : 'pick') : m === 0 && i <= k ? (t > 0.06 && i === s.r ? 'cur' : 'ok') : '';
+    return {g:x7Grid(s.N, st, 'systematic sample'), r:`<div class="stats-row">${stat('k = N/n', `${s.N}/${s.n} = ${fmt(k, 2)}`, 'acc')}${stat('random start', t > 0.06 ? s.r : '…', 'a3')}${stat('chosen', `${m} / ${s.n}`, 'a1')}</div>
+      <p class="note">${m ? 'Chosen: ' + lst(picks.slice(0, m)) + (m === s.n ? ` — every ${k}${[11, 12, 13].includes(k % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][k % 10] || 'th'} member after ${s.r}.` : ' …') : `Draw a random start between 1 and k = ${fmt(k, 2)} (shaded), then keep adding ${fmt(k, 2)}.`}</p>`}; },
+  rnt(s, t){ const ev = [], ch = []; for (const x of s.seq){ if (ch.length >= s.n) break; const ok = x >= 1 && x <= s.N && !ch.includes(x); ev.push([x, ok ? '✓ chosen' : x < 1 || x > s.N ? (x ? `✗ above ${s.N}` : '✗ 00 not used') : '✗ repeat']); if (ok) ch.push(x); }
+    const m = nShown(t, ev.length, 0.06), got = new Set(ev.slice(0, m).filter(e => e[1][0] === '✓').map(e => e[0])), cur = m ? ev[m - 1][0] : null;
+    return {g:x7Grid(s.N, i => i === cur && t < 1 && got.has(i) ? 'cur' : got.has(i) ? 'pick' : ''), r:`<div class="atw"><table class="atab"><tr><th>random number</th><th style="text-align:left">what to do</th></tr>${ev.slice(0, m).map((e, i) => `<tr class="${i === m - 1 ? 'hot' : ''}"><td>${p2(e[0])}</td><td style="text-align:left">${e[1]}</td></tr>`).join('')}</table></div>
+      <p class="note">Sample so far (${got.size} of ${s.n}): ${[...got].map(p2).join(', ') || '—'}</p>`}; },
+  comb(s, t){ const {N, n} = s, C = comb(N, n);
+    if (N <= 6 && n === 2){ const L = 'ABCDEF'.slice(0, N).split(''), pr = []; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) pr.push(L[i] + L[j]); const m = nShown(t, pr.length);
+      return {g:`<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px 0">${pr.map((p, i) => `<span class="badge ${i < m ? 'big' : 'ghost'}" style="font-size:20px;padding:8px 14px;opacity:${i < m ? 1 : 0.25}">${p}</span>`).join('')}</div>`,
+        r:`<div class="stats-row">${stat('samples listed', `${m} / ${C}`, 'a1')}${stat(`<sup>${N}</sup>C<sub>2</sub>`, C, 'acc')}</div><p class="note">Each of the ${C} samples is equally likely: chance 1/${C} each.</p>`}; }
+    const m = nShown(t, n), smp = new Set(seeded(N, N * 3 + n).slice(0, m)), rows = []; let c = 1;
+    for (let j = 1; j <= n; j++){ c = c * (N - j + 1) / j; rows.push([j, `× ${N - j + 1} ÷ ${j}`, Math.round(c).toLocaleString('en-IN')]); }
+    return {g:x7Grid(N, i => smp.has(i) ? 'pick' : ''), r:`<div class="atw"><table class="atab"><tr><th>size j</th><th>step</th><th><sup>${N}</sup>C<sub>j</sub></th></tr>${rows.map((x, i) => `<tr class="${i === m - 1 ? 'hot' : ''}"><td>${x[0]}</td><td>${i < m ? x[1] : ''}</td><td>${i < m ? x[2] : '…'}</td></tr>`).join('')}</table></div><p class="note"><sup>${N}</sup>C<sub>j</sub> = <sup>${N}</sup>C<sub>j−1</sub> × (${N} − j + 1) ÷ j. ${m === n ? `<b>${C.toLocaleString('en-IN')}</b> possible samples of ${n}.` : ''}</p>`}; },
+  chance(s, t){ const {N, n, one} = s, me = Math.max(1, Math.round(N / 3));
+    if (one){ const seq = seeded(N, N + 11).slice(0, 14), m = Math.min(13, Math.floor(t * 14)), cur = seq[m];
+      return {g:x7Grid(N, i => i === cur ? 'cur' : i === me ? 'mine' : ''), r:`<div class="stats-row">${stat('members N', N, 'acc')}${stat('your chance on one draw', `1/${N}`, 'a1')}</div><p class="note"><span class="sw" style="background:var(--a2)"></span> member ${me} (you). On a single draw the pointer can stop on any of the ${N} boxes with the same chance: 1/${N} = ${fmt(1 / N, 4)}.</p>`}; }
+    const smp = seeded(N, N * 5 + n).filter(i => i !== me).slice(0, n), m = nShown(t, n), S = new Set(smp.slice(0, m));
+    return {g:x7Grid(N, i => S.has(i) ? 'pick' : i === me ? 'mine' : ''), r:`<div class="stats-row">${stat('chosen', `${m} / ${N}`, 'a1')}${stat('chance of being chosen', `${n}/${N} = ${fmt(n / N, 4)}`, 'acc')}</div><div style="height:12px;border-radius:6px;background:var(--line);overflow:hidden"><div style="height:100%;width:${(m / N * 100).toFixed(1)}%;background:var(--a1)"></div></div><p class="note">${n} of the ${N} boxes end up chosen, so any one member (like box ${me}) is in the sample with chance ${n}/${N}.</p>`}; },
+  bias(s, t){ const [why, biased, reach] = biasOf(s.pat), N = 40, sh = seeded(N, 23), first = s.pat === 'first', sys = s.pat === 'sys';
+    const picks = (sys ? [3, 8, 13, 18, 23, 28, 33, 38] : first ? [1, 2, 3, 4, 5, 6, 7, 8] : sh.filter(reach)).slice(0, 8), a = nShown(t, N, 0, 0.42), m = nShown(t, picks.length, 0.48, 0.9), P = new Set(picks.slice(0, m));
+    const st = i => P.has(i) ? 'pick' : i <= a ? (reach(i) ? 'ok' : 'no') : '';
+    return {g:x7Grid(N, st, 'who can be chosen'), r:`<p class="note"><span class="sw" style="background:color-mix(in srgb,var(--a2) 26%,var(--paper))"></span> can be chosen · faded = no chance · <span class="sw" style="background:var(--a1)"></span> chosen</p>
+      ${s.pat === 'lead' && m ? `<p class="note">Each chosen person hears: <i>"Don't you agree…?"</i> → answers pushed to "yes".</p>` : ''}
+      <div class="lights"><div><i class="${t >= 0.94 ? (biased ? 'off' : 'on') : ''}"></i>${t >= 0.94 ? `<b>${biased ? 'Biased' : 'Unbiased'}.</b> ${why}` : 'Who has a chance of being chosen?'}</div></div>`}; },
+  rep(s, t){ const N = 40, A = Math.round(s.pct * N / 100), inA = sh => sh.filter(i => i <= A), sh = seeded(N, 41), k = Math.round(s.pct * 8 / 100), picks = inA(sh).slice(0, k).concat(sh.filter(i => i > A).slice(0, 8 - k)).sort((x, y) => sh.indexOf(x) - sh.indexOf(y));
+    const m = nShown(t, 8, 0.3), P = picks.slice(0, m), hit = P.filter(i => i <= A).length;
+    return {g:x7Grid(N, i => P.includes(i) ? 'pick' : t > 0.05 && i <= A ? 'ok' : ''), r:`<div class="stats-row">${stat('share in the population', s.pct + '%', 'acc')}${stat('share in the sample', m ? `${hit}/${m} = ${fmt(hit / m * 100, 1)}%` : '…', 'a1')}</div><p class="note"><span class="sw" style="background:color-mix(in srgb,var(--a2) 26%,var(--paper))"></span> members with the feature. A representative sample mirrors the population: its share carries over.</p>`}; },
+  exact(s, t){ const v = [2, 4, 6, 8], n = s.n, all = []; const rec = p => { if (p.length === n){ all.push(p); return; } v.forEach(x => rec(p.concat([x]))); }; rec([]);
+    const m = nShown(t, all.length, 0.02, 0.9), cnt = {}, W = 460, H = 220, X = x => 30 + (x - 1.5) / 7 * (W - 60), r = n === 2 ? 7 : 5;
+    let g = `<line class="axis" x1="20" x2="${W - 20}" y1="190" y2="190"/>`; [2, 3, 4, 5, 6, 7, 8].forEach(x => g += `<text x="${X(x)}" y="206" text-anchor="middle">${x}</text>`);
+    g += `<line x1="${X(5)}" x2="${X(5)}" y1="20" y2="190" style="stroke:var(--neg);stroke-width:1.4" stroke-dasharray="5 4"/><text x="${X(5) + 5}" y="30" style="fill:var(--neg);font-weight:600">μ = 5</text>`;
+    all.slice(0, m).forEach((p, i) => { const x = mean(p), k = cnt[x] = (cnt[x] || 0) + 1; g += `<circle cx="${X(x)}" cy="${190 - r - (k - 1) * (2 * r + 1)}" r="${r}" style="fill:${i === m - 1 && t < 1 ? 'var(--a3)' : 'var(--accent)'};opacity:.85"/>`; });
+    const ms = all.slice(0, m).map(mean), mm = m ? mean(ms) : NaN, sd = m ? Math.sqrt(sum(ms.map(x => (x - mm) ** 2)) / m) : NaN, last = all[m - 1];
+    return {g:svgBox(W, H, g, 'sample means stacking up'), r:`<div class="stats-row">${stat('samples', `${m} / ${all.length}`, 'a1')}${stat('mean of the x̄\'s', m ? fmt(mm, 3) : '…', 'acc')}${stat('SD of the x̄\'s', m ? fmt(sd, 4) : '…', 'a2')}</div><p class="note">${last ? `Latest sample (${last.join(', ')}) ⇒ x̄ = ${fmt(mean(last), 3)}. ` : ''}${m === all.length ? `All ${all.length} samples: mean of the means = μ = 5; SD = σ/√${n} = ${fmt(Math.sqrt(5 / n), 4)}.` : 'Each dot is one sample mean.'}</p>`}; },
+  se(s, t){ const ses = s.ns.map(n => s.sigma / Math.sqrt(n)), K = ses.length, m = nShown(t, K, 0.05, 0.9), smax = Math.max(...ses), smin = Math.min(...ses), W = 460, H = 210, X = v => 20 + (v + 3.6 * smax) / (7.2 * smax) * (W - 40), pk = npdf(0, 0, smin), Y = v => 175 - v / pk * 145;
+    let g = `<line class="axis" x1="20" x2="${W - 20}" y1="175" y2="175"/><text x="${X(0)}" y="193" text-anchor="middle">μ</text>`;
+    niceTicks(-3.4 * smax, 3.4 * smax, 6).filter(v => v).forEach(v => g += `<line x1="${X(v)}" x2="${X(v)}" y1="175" y2="179" style="stroke:var(--ink)"/><text x="${X(v)}" y="193" text-anchor="middle">${v > 0 ? '+' : ''}${fmt(v, 2)}</text>`);
+    const COL = ['var(--a2)', 'var(--a1)', 'var(--accent)', 'var(--a3)'];
+    ses.slice(0, m).forEach((se, j) => { const pts = Array.from({length:121}, (_, i) => { const x = -3.6 * smax + 7.2 * smax * i / 120; return `${X(x).toFixed(1)},${Y(npdf(x, 0, se)).toFixed(1)}`; });
+      g += `<path d="M${pts.join(' L')}" fill="none" style="stroke:${COL[j % 4]};stroke-width:${j === m - 1 ? 2.6 : 1.4}"/>`; });
+    if (m){ const se = ses[m - 1]; g += `<line x1="${X(-se)}" x2="${X(se)}" y1="${Y(npdf(se, 0, se))}" y2="${Y(npdf(se, 0, se))}" style="stroke:var(--ink);stroke-width:1.5"/><text x="${X(se) + 4}" y="${Y(npdf(se, 0, se)) + 4}" style="fill:var(--ink);font-size:12px">±SE</text>`; }
+    return {g:svgBox(W, H, g, 'sampling distributions of the mean'), r:`<div class="atw"><table class="atab"><tr><th>n</th><th>√n</th><th>SE = ${s.sigma}/√n</th></tr>${s.ns.map((n, j) => `<tr class="${j === m - 1 ? 'hot' : ''}"><td>${n}</td><td>${j < m ? fmt(Math.sqrt(n), 4) : '…'}</td><td>${j < m ? fmt(ses[j], 4) : '…'}</td></tr>`).join('')}</table></div><p class="note">σ = ${s.sigma}. A bigger sample ⇒ a narrower curve of x̄: four times the sample halves the SE.</p>`}; },
+  err(s, t){ const xs = s.xbs, lo0 = Math.min(s.mu, ...xs), hi0 = Math.max(s.mu, ...xs), pad = Math.max(1, (hi0 - lo0) * 0.25), lo = lo0 - pad, hi = hi0 + pad, W = 460, H = 60 + 26 * xs.length, X = v => 30 + (v - lo) / (hi - lo) * (W - 60), m = nShown(t, xs.length, 0.18, 0.9);
+    let g = `<line class="axis" x1="20" x2="${W - 20}" y1="${H - 30}" y2="${H - 30}"/>`; niceTicks(lo, hi, 6).filter(v => v >= lo && v <= hi).forEach(v => g += `<text x="${X(v)}" y="${H - 12}" text-anchor="middle">${fmt(v, 2)}</text>`);
+    g += `<line x1="${X(s.mu)}" x2="${X(s.mu)}" y1="12" y2="${H - 30}" style="stroke:var(--ink);stroke-width:1.5;opacity:${ease(sg01(t, 0, 0.15))}" stroke-dasharray="4 3"/><text x="${X(s.mu) + 4}" y="14" style="fill:var(--ink);font-weight:600">μ = ${fmt(s.mu, 3)}</text>`;
+    xs.slice(0, m).forEach((x, i) => { const y = 34 + i * 26, u = i === m - 1 ? ease(sg01(t, 0.18 + 0.72 * i / xs.length, 0.18 + 0.72 * (i + 1) / xs.length)) : 1, xe = s.mu + (x - s.mu) * (t >= 1 ? 1 : u), col = x >= s.mu ? 'var(--pos)' : 'var(--neg)';
+      g += `<line x1="${X(s.mu)}" x2="${X(xe)}" y1="${y}" y2="${y}" style="stroke:${col};stroke-width:3"/><circle cx="${X(xe)}" cy="${y}" r="5" style="fill:var(--a1)"/><text x="${X(x) + (x >= s.mu ? 9 : -9)}" y="${y + 4}" text-anchor="${x >= s.mu ? 'start' : 'end'}" style="fill:var(--ink);font-size:12px">x̄ = ${fmt(x, 3)}</text>`; });
+    return {g:svgBox(W, H, g, 'sampling errors'), r:`<div class="atw"><table class="atab"><tr><th>sample</th><th>x̄</th><th>error x̄ − μ</th></tr>${xs.map((x, i) => `<tr class="${i === m - 1 ? 'hot' : ''}"><td>${i + 1}</td><td>${i < m ? fmt(x, 3) : '…'}</td><td>${i < m ? (x - s.mu > 0 ? '+' : '') + fmt(x - s.mu, 3) : '…'}</td></tr>`).join('')}</table></div><p class="note">Green arrows: the sample over-estimates; red: it under-estimates. Different samples, different errors — that is sampling error.</p>`}; },
+  clt(s, t){ const key = s.pop || 'right', P = POPS2[key], n = 1 + Math.round(ease(t) * (s.nMax - 1)), d = meanDist(key, n), se = P.sd / Math.sqrt(n), W = 460, H = 210, x0 = P.v[0] - 0.5, x1 = P.v[P.v.length - 1] + 0.5, X = x => 30 + (x - x0) / (x1 - x0) * (W - 50);
+    const ym = Math.max(...d.map(p => p[1]), npdf(0, 0, se)) * 1.12, Y = v => 180 - v / ym * 160;
+    let g = `<line class="axis" x1="20" x2="${W - 20}" y1="180" y2="180"/>`; P.v.forEach(v => g += `<text x="${X(v)}" y="196" text-anchor="middle">${v}</text>`);
+    g += n <= 2 ? d.map(p => `<rect x="${X(p[0] - 0.4 * P.step / n).toFixed(1)}" y="${Y(p[1]).toFixed(1)}" width="${(X(0.8 * P.step / n) - X(0)).toFixed(1)}" height="${(180 - Y(p[1])).toFixed(1)}" style="fill:var(--accent);opacity:.6"/>`).join('')
+      : `<path d="M${X(d[0][0]).toFixed(1)},180 ${d.map(p => `L${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')} L${X(d[d.length - 1][0]).toFixed(1)},180 Z" style="fill:var(--accent);opacity:.45;stroke:var(--accent)"/>`;
+    const nc = Array.from({length:121}, (_, i) => { const x = x0 + (x1 - x0) * i / 120; return `${X(x).toFixed(1)},${Y(npdf(x, P.mu, se)).toFixed(1)}`; });
+    g += `<path d="M${nc.join(' L')}" fill="none" style="stroke:var(--a1);stroke-width:1.8" stroke-dasharray="5 4"/><line x1="${X(P.mu)}" x2="${X(P.mu)}" y1="16" y2="180" style="stroke:var(--neg)" stroke-dasharray="3 3"/><text x="${X(P.mu) + 4}" y="22" style="fill:var(--neg);font-weight:600">μ = ${fmt(P.mu, 2)}</text>`;
+    return {g:svgBox(W, H, g, 'distribution of the sample mean as n grows'), r:`<div class="stats-row">${stat('sample size n', n, 'a1')}${stat('mean of x̄', fmt(P.mu, 3), 'acc')}${stat('SE = σ/√n', fmt(se, 3), 'a2')}</div><p class="note">${P.name} population (n = 1 shows the population itself). Exact distribution of x̄ for samples of ${n}; dashed orange = normal curve. ${n >= 30 ? '<b>n ≥ 30: practically a bell — the Central Limit Theorem.</b>' : n > 1 ? 'The lopsided shape is melting into a bell…' : ''}</p>`}; },
+  ci(s, t){ const {est, m} = s, u = s.u || '', a = est - 2.3 * m, b = est + 2.3 * m, W = 460, H = 110, X = v => 20 + (v - a) / (b - a) * (W - 40), k = ease(sg01(t, 0.25, 0.85)), lo = est - m * k, hi = est + m * k;
+    let g = `<line class="axis" x1="20" x2="${W - 20}" y1="72" y2="72"/>`; niceTicks(a, b, 6).filter(v => v >= a && v <= b).forEach(v => g += `<line x1="${X(v)}" x2="${X(v)}" y1="72" y2="76" style="stroke:var(--ink)"/><text x="${X(v)}" y="92" text-anchor="middle">${fmt(v, 3)}</text>`);
+    if (k > 0) g += `<rect x="${X(lo)}" y="48" width="${Math.max(0, X(hi) - X(lo))}" height="14" rx="7" style="fill:var(--accent);opacity:.25"/><line x1="${X(lo)}" x2="${X(hi)}" y1="55" y2="55" style="stroke:var(--accent);stroke-width:3"/>`;
+    g += `<circle cx="${X(est)}" cy="55" r="${6 * ease(sg01(t, 0, 0.2))}" style="fill:var(--a1)"/>`;
+    if (t >= 0.85) g += `<text x="${X(est - m)}" y="38" text-anchor="middle" style="fill:var(--accent);font-weight:600">${fmt(est - m, 4)}</text><text x="${X(est + m)}" y="38" text-anchor="middle" style="fill:var(--accent);font-weight:600">${fmt(est + m, 4)}</text>`;
+    return {g:svgBox(W, H, g, 'confidence interval'), r:`<div class="stats-row">${stat('estimate', fmt(est, 4) + u, 'a1')}${stat('margin', '± ' + fmt(m, 4), 'acc')}${stat('interval', t >= 0.85 ? `${fmt(est - m, 4)} to ${fmt(est + m, 4)}${u}` : '…', 'a2')}</div><p class="note">Start at the estimate, then go one margin of error each way.${s.lvl ? ` We are ${s.lvl}% confident the population value is inside.` : ''}</p>`}; },
+  ciBack(s, t){ const {lo, hi} = s, u = s.u || '', est = (lo + hi) / 2, m = (hi - lo) / 2, a = lo - 1.2 * m, b = hi + 1.2 * m, W = 460, H = 110, X = v => 20 + (v - a) / (b - a) * (W - 40), k = ease(sg01(t, 0.3, 0.7)), pos = lo + (est - lo) * k;
+    let g = `<line class="axis" x1="20" x2="${W - 20}" y1="72" y2="72"/>`; niceTicks(a, b, 6).filter(v => v >= a && v <= b).forEach(v => g += `<text x="${X(v)}" y="92" text-anchor="middle">${fmt(v, 3)}</text>`);
+    g += `<g opacity="${ease(sg01(t, 0, 0.25))}"><rect x="${X(lo)}" y="48" width="${X(hi) - X(lo)}" height="14" rx="7" style="fill:var(--accent);opacity:.25"/><line x1="${X(lo)}" x2="${X(hi)}" y1="55" y2="55" style="stroke:var(--accent);stroke-width:3"/><text x="${X(lo)}" y="38" text-anchor="middle" style="fill:var(--accent);font-weight:600">${fmt(lo, 4)}</text><text x="${X(hi)}" y="38" text-anchor="middle" style="fill:var(--accent);font-weight:600">${fmt(hi, 4)}</text></g>`;
+    if (t > 0.3) g += `<circle cx="${X(pos)}" cy="55" r="6" style="fill:var(--a1)"/>`;
+    if (t >= 0.75) g += `<text x="${X(est)}" y="22" text-anchor="middle" style="fill:var(--a1);font-weight:600">estimate ${fmt(est, 4)}</text>`;
+    return {g:svgBox(W, H, g, 'interval back to estimate and margin'), r:`<div class="stats-row">${stat('estimate = midpoint', t >= 0.7 ? fmt(est, 4) + u : '…', 'a1')}${stat('margin = half-width', t >= 0.85 ? fmt(m, 4) + u : '…', 'acc')}</div><p class="note">The interval is centred on the estimate: estimate = (lower + upper)/2, margin = (upper − lower)/2.</p>`}; },
+  catch(s, t){ const z = ZL[s.lvl], m = nShown(t, 20, 0.05, 0.92), W = 460, H = 240, X = v => 30 + (clamp(v, -5.2, 5.2) + 5.2) / 10.4 * (W - 60);
+    let g = `<line x1="${X(0)}" x2="${X(0)}" y1="10" y2="${H - 28}" style="stroke:var(--ink);stroke-width:1.5" stroke-dasharray="4 3"/><text x="${X(0) + 4}" y="12" style="fill:var(--ink)">μ</text><line class="axis" x1="20" x2="${W - 20}" y1="${H - 28}" y2="${H - 28}"/>`;
+    let hit = 0; Z20.slice(0, m).forEach((v, i) => { const ok = Math.abs(v) <= z, y = 22 + i * 9.6; hit += ok; g += `<line x1="${X(v - z)}" x2="${X(v + z)}" y1="${y}" y2="${y}" style="stroke:${ok ? 'var(--pos)' : 'var(--neg)'};stroke-width:${ok ? 2.2 : 3.2}"/><circle cx="${X(v)}" cy="${y}" r="2.6" style="fill:${ok ? 'var(--pos)' : 'var(--neg)'}"/>`; });
+    return {g:svgBox(W, H, g, 'twenty confidence intervals'), r:`<div class="stats-row">${stat('intervals', `${m} / 20`, 'a1')}${stat('contain μ', m ? `${hit} (${fmt(hit / m * 100, 0)}%)` : '…', 'a2')}${stat('level', s.lvl + '%', 'acc')}</div><p class="note">Each line is the interval from one sample (estimate ± ${fmt(z, 3)} SE). Red ones miss μ. "${s.lvl}% confident" means about ${s.lvl} of every 100 such intervals catch μ — μ itself never moves.</p>`}; },
+  hyp(s, t){ const W = 460, H = 130, cx = 230, y = 66, par = s.par || 'μ', tails = s.tails || 'two', u1 = ease(sg01(t, 0, 0.3)), u2 = ease(sg01(t, 0.35, 0.9)), L = 180 * u2;
+    const h0 = s.h0 || `H₀: ${par} = ${s.mu}`, h1 = s.h1 || `H₁: ${par} ${tails === 'two' ? '≠' : tails === 'left' ? '&lt;' : '>'} ${s.mu}`;
+    let g = `<line class="axis" x1="20" x2="${W - 20}" y1="${y}" y2="${y}"/><text x="${cx}" y="${y + 20}" text-anchor="middle" style="fill:var(--ink);font-size:12px">${s.mu}${s.u ? ' ' + s.u : ''}</text>`;
+    if (tails !== 'right' && L > 1) g += `<line x1="${cx - 10}" x2="${cx - 10 - L}" y1="${y - 16}" y2="${y - 16}" style="stroke:var(--neg);stroke-width:5;opacity:.7"/><path d="M${cx - 18 - L},${y - 16} l10,-7 v14 z" style="fill:var(--neg)"/>`;
+    if (tails !== 'left' && L > 1) g += `<line x1="${cx + 10}" x2="${cx + 10 + L}" y1="${y - 16}" y2="${y - 16}" style="stroke:var(--neg);stroke-width:5;opacity:.7"/><path d="M${cx + 18 + L},${y - 16} l-10,-7 v14 z" style="fill:var(--neg)"/>`;
+    if (u2 > 0.5) g += `<text x="${tails === 'two' ? cx : tails === 'left' ? cx - 100 : cx + 100}" y="${y - 34}" text-anchor="middle" style="fill:var(--neg);font-weight:600;font-size:14px">${h1}</text>`;
+    g += `<circle cx="${cx}" cy="${y}" r="${7 * u1}" style="fill:var(--pos)"/>` + (u1 > 0.5 ? `<text x="${cx}" y="${y + 44}" text-anchor="middle" style="fill:var(--pos);font-weight:600;font-size:14px">${h0}</text>` : '');
+    return {g:svgBox(W, H, g, 'null and alternative hypotheses'), r:`<div class="lights"><div><i style="background:var(--pos)"></i><b>H₀</b>: no difference — always holds the "=" (green dot).</div><div><i style="background:var(--neg)"></i><b>H₁</b>: the values H₀ leaves out (red arrows).</div></div><p class="note">${tails === 'two' ? 'H₁ points BOTH ways ⇒ non-directional ⇒ two-tailed test: reject H₀ if t is far out in either tail.' : `H₁ points one way ⇒ directional ⇒ one-tailed (${tails}) test — book extra, not in the 2026-27 exam.`}</p>`}; },
+  df(s, t){ const n = s.n, C = Math.min(10, n), R = Math.ceil(n / C), bw = 44, bh = 30, W = C * bw + 8, H = R * bh + 8, m = nShown(t, n - 1, 0.05, 0.78), last = t >= 0.86;
+    const lastV = s.xs ? n * s.m - sum(s.xs) : null; let g = '';
+    for (let i = 0; i < n; i++){ const x = 4 + i % C * bw, y = 4 + Math.floor(i / C) * bh, isL = i === n - 1, on = isL ? last : i < m;
+      g += `<rect x="${x + 1.5}" y="${y + 1.5}" width="${bw - 3}" height="${bh - 3}" rx="5" style="fill:${on ? (isL ? 'var(--a3)' : 'color-mix(in srgb,var(--a2) 30%,var(--paper))') : 'var(--paper)'};stroke:var(--line)"/><text x="${x + bw / 2}" y="${y + bh / 2 + 4}" text-anchor="middle" style="font-size:${s.xs ? 12 : 11}px;fill:${on && isL ? '#fff' : 'var(--ink)'}">${on ? (isL ? (s.xs ? fmt(lastV, 3) : 'fixed') : s.xs ? fmt(s.xs[i], 3) : '✓') : ''}</text>`; }
+    return {g:svgBox(W, H, g, 'values free to vary'), r:`<div class="stats-row">${stat('free choices', `${m} / ${n - 1}`, 'a2')}${s.xs ? stat('total must be', `${n} × ${s.m} = ${n * s.m}`, 'acc') : ''}${stat('df = n − 1', last ? n - 1 : '…', 'a1')}</div><p class="note">${last ? (s.xs ? `The last value is forced: ${n * s.m} − ${sum(s.xs)} = <b>${fmt(lastV, 3)}</b>. Only ${n - 1} values were free.` : `The last ${s.lab || 'one'} has no choice left, so only ${n - 1} were free.`) : `Choosing freely… (${s.lab || 'values'})`}</p>`}; },
+  tt(s, t){ let xb = s.xb, S = s.S, n = s.n, df, tv, se = null;
+    if (s.xs){ n = s.xs.length; xb = mean(s.xs); S = sdS(s.xs); }
+    if (s.t != null){ tv = s.t; df = s.df; } else { se = S / Math.sqrt(n); tv = (xb - s.mu) / se; df = n - 1; }
+    const tails = s.tails || 'two', a = s.a || 0.05, c = tcrit(df, a, tails === 'two' ? 2 : 1), u = ease(sg01(t, 0.25, 0.65)), rej = tails === 'two' ? Math.abs(tv) > c : tails === 'left' ? tv < -c : tv > c, sgn = tails === 'two' ? '±' : tails === 'left' ? '−' : '+';
+    const g = tCurve({df:Math.min(df, 2000), c:t >= 0.65 ? c : null, tails, t:t >= 0.25 ? tv * u : null, W:480, H:230});
+    return {g, r:`<div class="stats-row">${se != null ? stat('x̄ − μ₀', fmt(xb - s.mu, 4), 'acc') + stat('SE = S/√n', t >= 0.12 ? fmt(se, 4) : '…', 'a2') : ''}${stat('t', t >= 0.25 ? t2s(tv * u) : '…', 'a1')}${stat('df', df)}${stat(`table (α = ${a})`, t >= 0.65 ? sgn + c.toFixed(3) : '…', 'a3')}</div>
+      <div class="lights"><div><i class="${t >= 0.88 ? (rej ? 'off' : 'on') : ''}"></i>${t >= 0.88 ? (rej ? '<b>Reject H₀</b>: t lies in a rejection tail.' : '<b>Do not reject H₀</b>: t lies in the middle region.') : 't slides out from 0; then the table value marks the tails.'}</div></div>${s.xs ? `<p class="note">Data: ${s.xs.join(', ')} ⇒ x̄ = ${fmt(xb, 4)}, S = ${fmt(S, 4)}.</p>` : ''}`}; },
+  tab(s, t){ const tails = s.tails || 'two', L = tails === 'two' ? TWO : ONE, j = L.indexOf(s.a), row = tRow(s.df), ri = TROWS.indexOf(row), st0 = clamp(ri - 4, 0, TROWS.length - 6), win = TROWS.slice(st0, st0 + 6);
+    const cr = st0 + Math.round(ease(sg01(t, 0, 0.4)) * (ri - st0)), cc = Math.round(ease(sg01(t, 0.42, 0.7)) * j), done = t >= 0.72, c = TT[row][j];
+    const tab = `<div class="atw"><table class="atab"><tr><th>df</th>${L.map((x, k) => `<th style="${k === cc && t > 0.4 ? 'background:var(--hl);color:var(--hl-ink)' : ''}">${x}</th>`).join('')}</tr>${win.map(r => `<tr class="${TROWS.indexOf(r) === cr ? 'hot' : ''}"><td><b>${r}</b></td>${TT[r].map((x, k) => `<td style="${r === row && k === j && done ? 'background:var(--a1);color:#fff;font-weight:700' : k === cc && t > 0.4 ? 'background:color-mix(in srgb,var(--hl) 60%,transparent)' : ''}">${x.toFixed(3)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    return {g:tCurve({df:Math.min(s.df, 2000), c:t >= 0.8 ? c : null, tails, W:480, H:220}), r:`<p class="note">Row = df ${s.df}${row !== s.df ? ` (not listed ⇒ nearest smaller row <b>${row}</b>)` : ''}; column = "Area in ${tails === 'two' ? 'Two Tails' : 'One Tail'}" ${s.a}.</p>${tab}<p class="note">${done ? `Critical value${tails === 'two' ? 's' : ''}: <b>${tails === 'two' ? '±' : tails === 'left' ? '−' : '+'}${c.toFixed(3)}</b>` : 'Run down to the row, then across to the column…'}</p>`}; },
+  two(s, t){ let x1, s1, n1, x2, s2, n2, se, df; const pooled = !!s.xs1;
+    if (pooled){ n1 = s.xs1.length; n2 = s.xs2.length; x1 = mean(s.xs1); x2 = mean(s.xs2); s1 = sdS(s.xs1); s2 = sdS(s.xs2); se = Math.sqrt((ssq(s.xs1) + ssq(s.xs2)) / (n1 + n2 - 2)) * Math.sqrt(1 / n1 + 1 / n2); df = n1 + n2 - 2; }
+    else { ({x1, s1, n1, x2, s2, n2} = s); se = Math.sqrt(s1 * s1 / n1 + s2 * s2 / n2); df = Math.min(n1, n2) - 1; }
+    const tv = (x1 - x2) / se, c = tcrit(df, 0.05, 2), rej = Math.abs(tv) > c, av = (x1 + x2) / 2, u = ease(sg01(t, 0.05, 0.55)), m1 = av + (x1 - av) * u, m2 = av + (x2 - av) * u;
+    const sm = Math.max(s1, s2), lo = Math.min(x1, x2) - 3.2 * sm, hi = Math.max(x1, x2) + 3.2 * sm, W = 460, H = 200, X = v => 20 + (v - lo) / (hi - lo) * (W - 40), pk = Math.max(npdf(0, 0, s1), npdf(0, 0, s2)), Y = v => 160 - v / pk * 130;
+    let g = `<line class="axis" x1="20" x2="${W - 20}" y1="160" y2="160"/>`; niceTicks(lo, hi, 6).filter(v => v >= lo && v <= hi).forEach(v => g += `<text x="${X(v)}" y="194" text-anchor="middle">${fmt(v, 2)}</text>`);
+    [[m1, s1, 'var(--a2)', '1', -8], [m2, s2, 'var(--a1)', '2', 8]].forEach(([m, sd, col, lab, dx]) => { const pts = Array.from({length:101}, (_, i) => { const x = lo + (hi - lo) * i / 100; return `${X(x).toFixed(1)},${Y(npdf(x, m, sd)).toFixed(1)}`; });
+      g += `<path d="M${pts.join(' L')}" fill="none" style="stroke:${col};stroke-width:2.4"/><line x1="${X(m)}" x2="${X(m)}" y1="${Y(npdf(m, m, sd))}" y2="160" style="stroke:${col}" stroke-dasharray="3 3"/><text x="${X(m) + dx}" y="${Y(npdf(m, m, sd)) - 6}" text-anchor="middle" style="fill:${col};font-weight:700;font-size:13px">${lab}</text>`; });
+    if (pooled) [[s.xs1, 'var(--a2)', 170], [s.xs2, 'var(--a1)', 178]].forEach(([xs, col, y]) => xs.forEach(x => g += `<circle cx="${X(x)}" cy="${y}" r="3" style="fill:${col};opacity:.8"/>`));
+    return {g:svgBox(W, H, g, 'two groups'), r:`<div class="stats-row">${stat('x̄₁', fmt(x1, 4), 'a2')}${stat('x̄₂', fmt(x2, 4), 'a1')}${stat('SE of the difference', t >= 0.55 ? fmt(se, 4) : '…', 'acc')}${stat('t', t >= 0.7 ? t2s(tv) : '…', 'a3')}${stat('df', df)}</div>
+      <div class="lights"><div><i class="${t >= 0.88 ? (rej ? 'off' : 'on') : ''}"></i>${t >= 0.88 ? `|t| = ${t2s(Math.abs(tv))} ${rej ? '>' : '≤'} ${c.toFixed(3)} (two tails, 5%) ⇒ <b>${rej ? 'reject H₀: the means differ' : 'do not reject H₀'}</b>` : 'The two group curves move apart to their own means…'}</div></div><p class="note">${pooled ? 'Equal variances: pooled S<sub>p</sub>, df = n₁ + n₂ − 2.' : 'Unequal variances: SE = √(s₁²/n₁ + s₂²/n₂), df = smaller of n₁ − 1, n₂ − 1 (book).'} Book extra — not in the 2026-27 exam.</p>`}; },
+};
+function x7Scene(id, sc, t){ const G = document.getElementById(id + 'G'), R = document.getElementById(id + 'R'); if (!G || !R || !sc) return; const o = SC7[sc.k](sc, t); G.innerHTML = o.g; R.innerHTML = o.r;
+  $$('.lights > div', R).forEach(d => { const w = document.createElement('span'); while (d.childNodes.length > 1) w.appendChild(d.childNodes[1]); d.appendChild(w); }); }   // light + one text block (keeps the sentence together on phones)
+const x7Secs = sc => ({sys:2 + 0.25 * (sc.n || 0), rnt:2 + 0.45 * (sc.seq ? sc.seq.length : 0), exact:sc.n === 3 ? 7 : 4, clt:6, catch:6, df:2 + 0.12 * (sc.n || 0)}[sc.k] || 4);
+
+/* ---------- item builders: the same templates T as the Examples tab ---------- */
+const EXI = Object.fromEntries(EX.map(e => [e.id, e]));
+function x7sc(tpl, p){ switch (tpl.name){
+  case 'comb': return {k:'comb', N:p.N, n:p.n};
+  case 'chance': return {k:'chance', N:p.N, n:p.n, one:!!p.one};
+  case 'sys': return {k:'sys', N:p.N, n:p.n, r:p.r};
+  case 'rnt': return {k:'rnt', N:p.N, n:p.n, seq:p.seq};
+  case 'bias': return {k:'bias', pat:p.i != null ? BIASK[p.i] : p.pat};
+  case 'serr': return {k:'err', mu:mean(p.pop), xbs:[mean(p.smp)]};
+  case 'se': return {k:'se', sigma:p.sigma, ns:[p.n]};
+  case 'seN': return {k:'se', sigma:p.sigma, ns:[Math.round((p.sigma / p.e) ** 2)]};
+  case 'ci': return {k:'ci', est:p.est, m:p.m, u:p.u || '', lvl:p.lvl};
+  case 'ciBack': return {k:'ciBack', lo:p.lo, hi:p.hi, u:p.u || ''};
+  case 'df': return {k:'df', n:p.n};
+  case 'dfLast': return {k:'df', n:p.xs.length + 1, m:p.m, xs:p.xs};
+  case 'tcrit': return {k:'tab', df:p.n ? p.n - 1 : p.df, a:p.a, tails:'two'};
+  case 'tone': return {k:'tab', df:p.df, a:p.a, tails:p.side};
+  case 'ttest': return {k:'tt', xb:p.xb, mu:p.mu, S:p.S, n:p.n, a:p.a || 0.05, tails:'two'};
+  case 'traw': return {k:'tt', xs:p.xs, mu:p.mu, a:p.a || 0.05, tails:'two'};
+  case 'tdir': return {k:'tt', xb:p.xb, mu:p.mu, S:p.S, n:p.n, a:p.a || 0.05, tails:p.side};
+  case 'two': return {k:'two', x1:p.x1, s1:p.s1, n1:p.n1, x2:p.x2, s2:p.s2, n2:p.n2};
+  case 'twoP': return {k:'two', xs1:p.xs1, xs2:p.xs2};
+} return {k:'ps', N:40, n:6}; }
+const x7tag = e => /^(Book|Exercise)/.test(e.src) ? 'Book' : 'Exam';
+const XE = (id, t, sc, biz) => { const e = EXI[id], r = e.tpl(e.p); return Object.assign({t, tag:x7tag(e), q:e.q, steps:r.steps, sc:sc || x7sc(e.tpl, e.p), id}, biz ? {biz} : {}); };
+const XT = (t, tag, q, tpl, p, biz, sc) => { const r = tpl(p); return Object.assign({t, tag, q, steps:r.steps, sc:sc || x7sc(tpl, p), tp:tpl.name, p}, biz ? {biz} : {}); };
+const XO = (t, tag, q, opts, k, steps, sc, biz) => Object.assign({t, tag, q:q + OPTS(opts), steps:steps.concat([`Answer: <b>(${'abcd'[k]}) ${opts[k]}</b>`]), sc, key:'abcd'[k]}, biz ? {biz} : {});
+const PS = (N, n, lab, sym) => ({k:'ps', N, n, lab, sym}), BI = pat => ({k:'bias', pat}), HY = (mu, u, tails, o = {}) => Object.assign({k:'hyp', mu, u, tails}, o);
+
+const X7I = {
+  xsp:() => [
+    XE('p1', 'Population: students who exercise', PS(60, 8, ['all students of the school (population)', 'the students you ask (sample)'])),
+    XE('p2', 'Population: a week of computer chips', PS(80, 10, ['every chip made in the week', 'the chips the expert tests'])),
+    XE('p4', 'Census or sample survey?', PS(40, 6, ['census: every member is counted', 'sample survey: only a part is studied'])),
+    XE('p5', '4 members, samples of 2'), XE('p8', 'How many samples of 10 from 50?'), XE('p6', 'Chance on one draw (10 of 50)'), XE('p7', 'Chance of being among the 10 (book slip)'),
+    XE('s1', 'Every 3rd of 12 roll numbers'), XE('s2', 'Random-number table: 5 of 80'), XE('s3', 'Systematic: 15 of 90 households'), XE('s5', 'Canteen survey: 30 of 600, start 13'),
+    XE('b1', 'Teacher picks one student at random', BI('all')), XE('b2', 'Every fifth student at the gate', BI('sys')), XE('b3', 'Only roll numbers ending in 2', BI('end2')),
+    XE('b4', 'TV ratings from phone directories', BI('under')), XE('b5', 'Representative sample: 75% male', {k:'rep', pct:75}), XE('b7', 'SMS vote for a TV show', BI('vol')),
+    XE('b11', 'A leading survey question', BI('lead')), XE('b12', 'Online-only survey of farmers (book slip)', BI('under')),
+    XT('Audit: every 20th of 400 vouchers', 'Commerce', 'An auditor checks a systematic sample of 20 vouchers out of 400 numbered vouchers. The random start is 7. Which vouchers are checked?', T.sys, {N:400, n:20, r:7}, 'Auditors cannot check every voucher. A systematic sample spreads the checks evenly over the year, and the random start means nobody can guess in advance which vouchers will be checked.'),
+    XT('Mystery shopper: 5 of 60 stores', 'Commerce', 'A retail chain numbers its 60 stores 01 to 60 and picks 5 for a mystery-shopper visit using the random numbers 47 08 75 33 08 61 19 52 26. Which stores are visited?', T.rnt, {N:60, n:5, seq:[47, 8, 75, 33, 8, 61, 19, 52, 26]}, 'Random numbers stop managers from sending the shopper only to their best (or worst) stores, so the visit scores are fair across the chain.'),
+    XT('Feedback cards at a restaurant', 'Commerce', 'A restaurant judges customer satisfaction only from the feedback cards that diners choose to fill in. Biased or unbiased?', T.bias, {b:true, pat:'vol', why:'voluntary response: only diners with strong feelings (very happy or very angry) bother to fill in the card'}, 'Self-selected feedback over-represents extreme views. A chain that wants a fair score asks a random sample of bills instead.'),
+    XT('Packet testing: chance of being picked', 'Commerce', 'A packing unit fills 200 packets an hour and tests a simple random sample of 10 of them. What is the chance that a particular packet is tested?', T.chance, {N:200, n:10, one:false}, 'Every packet has the same 1-in-20 chance of being tested, so a worker cannot predict which packets escape the check — a cheap way to keep the whole batch honest.'),
+    XT('Inspect 3 of 12 bank branches', 'Commerce', 'A bank will inspect 3 of its 12 branches, chosen at random. How many different samples of 3 branches are possible?', T.comb, {N:12, n:3}, 'With 220 equally likely sets of branches, no branch manager can assume they will be skipped.'),
+  ],
+  xds:() => [
+    XE('d1', 'All samples of 2 from {2, 4, 6, 8}', {k:'exact', n:2}), XE('d2', 'Standard error of the 16 sample means', {k:'exact', n:2}), XE('d3', 'Samples of 3: 64 of them', {k:'exact', n:3}),
+    XE('d9', 'A–R: mean of the sample means', {k:'exact', n:2}), XE('d4', 'SE for n = 9, 36, 144', {k:'se', sigma:12, ns:[9, 36, 144]}), XE('d5', 'SE: σ = 20, n = 25'),
+    XE('d6', 'Halve the SE: multiply n by?', {k:'se', sigma:10, ns:[25, 100]}), XE('d8', 'A–R: SE falls as n grows', {k:'se', sigma:12, ns:[9, 36, 144]}),
+    XE('d7', 'CLT: shape of the sampling distribution', {k:'clt', pop:'right', nMax:30}), XE('d10', 'CLT: how large a sample?', {k:'clt', pop:'right', nMax:30}),
+    XE('r1', 'Parameter or statistic? (incomes)', PS(60, 10, ['all the people of the region', '1000 residents chosen'], ['μ', 'x̄'])), XE('r5', 'Symbols for population mean and SD', PS(60, 10, null, ['μ, σ', 'x̄, S'])),
+    XE('r6', 'Two sampling errors (μ = 64)', {k:'err', mu:64, xbs:[66.4, 61.8]}), XE('r7', 'Sampling error: μ = 50, x̄ = 47.5', {k:'err', mu:50, xbs:[47.5]}), XE('r8', 'Three samples from {2, 4, 6, 8}', {k:'err', mu:5, xbs:[3, 7, 6]}),
+    XT('Supermarket bills: standard error', 'Commerce', 'A supermarket\'s bills have σ = ₹400. For random samples of 64 bills, find the standard error of the mean bill (₹).', T.se, {sigma:400, n:64}, 'A single bill can be ₹400 away from the average, but the average of 64 bills is typically only ₹50 away — that is why chains plan on averages.'),
+    XT('Survey size for a target SE', 'Commerce', 'Monthly spending of a city\'s households has σ = ₹200. How many households must be sampled so that the standard error of the mean is ₹20?', T.seN, {sigma:200, e:20}, 'Each interview costs money. Knowing that SE = σ/√n lets a research agency quote the smallest sample that gives the accuracy the client wants.'),
+    XT('Outlet orders: sampling error', 'Commerce', 'Daily orders at a chain\'s 8 outlets are 42, 55, 38, 61, 47, 50, 44, 63. A manager visits only three of them: 55, 61, 44. Find the sampling error x̄ − μ.', T.serr, {pop:[42, 55, 38, 61, 47, 50, 44, 63], smp:[55, 61, 44]}, 'Judging the chain from three outlets over-states orders by about 3 a day. A random (not hand-picked) sample keeps such errors small on average.'),
+    XT('Bakery loaves: standard error', 'Commerce', 'Loaf weights at a bakery have σ = 15 g. A checker weighs random samples of 25 loaves. Find the standard error of the mean weight (g).', T.se, {sigma:15, n:25}, 'The average of 25 loaves wobbles by only about 3 g, so a sample average far from the target weight is a real warning, not chance.'),
+    XO('Insurance claims and the CLT', 'Commerce', 'Claim amounts at an insurer are heavily skewed to the right. The mean claim of random samples of 50 claims has a distribution that is', ['skewed to the right, like single claims', 'approximately normal, centred on the mean claim μ', 'uniform (flat)', 'centred well above μ'], 1,
+      ['The Central Limit Theorem: for a large sample (n ≥ 30) the distribution of x̄ is approximately normal, whatever the shape of the population', 'Its centre is μ and its spread is σ/√n'], {k:'clt', pop:'right', nMax:50}, 'Insurers price premiums from the average claim of a large pool. The CLT says that average behaves like a bell curve, so the risk of a bad year can be estimated.'),
+  ],
+  xci:() => [
+    XE('c1', 'Pre-poll: 30% ± 5%'), XE('c2', 'What does a 95% CI mean?', {k:'catch', lvl:95}), XE('c3', 'Interval 100 to 300: estimate and margin'), XE('c4', 'Screen time: 3.2 h ± 0.4 h'), XE('c5', 'CI 40 ± 6'),
+    XE('c6', 'The three parts of a CI', {k:'ci', est:30, m:5, u:'%', lvl:95}),
+    XT('Average order value ₹850 ± ₹40', 'Commerce', 'An online store estimates its average order value as ₹850 with a margin of error of ₹40 at 95% confidence. Write the interval (₹).', T.ci, {est:850, m:40, lvl:95}, 'Planning with a range: revenue = orders × ₹810 in a bad case and × ₹890 in a good case, instead of betting on one number.'),
+    XT('Market share 22% ± 3%', 'Commerce', 'A survey estimates a brand\'s market share at 22% with a margin of error of 3% (95% confidence). Write the interval.', T.ci, {est:22, m:3, lvl:95, u:'%'}, 'If a rival\'s share is 26%, the whole interval 19%–25% lies below it: the brand can be fairly sure it is behind.'),
+    XT('Delivery time 3.5 ± 0.25 days', 'Commerce', 'A logistics firm estimates its mean delivery time as 3.5 days ± 0.25 days at 90% confidence. Write the interval.', T.ci, {est:3.5, m:0.25, lvl:90, u:' days'}, 'Promising "delivery in 4 days" is safe: the whole interval is below 4 days.'),
+    XT('Wage interval ₹1,200 to ₹1,500', 'Commerce', 'A 95% confidence interval for the mean daily wage in a cluster of factories is ₹1,200 to ₹1,500. Find the point estimate and the margin of error (₹).', T.ciBack, {lo:1200, hi:1500, lvl:95}, 'A new factory offering ₹1,350 a day pays about the local average; the ±₹150 tells HR how uncertain that average is.'),
+    XT('Customer satisfaction 64% ± 4%', 'Commerce', 'A bank finds that 64% of sampled customers are satisfied, with a margin of error of 4% at 99% confidence. Write the interval.', T.ci, {est:64, m:4, lvl:99, u:'%'}, 'If the target is "at least 60% satisfied", the interval 60%–68% just touches it: management should not relax yet.'),
+    XT('Defect rate 2.4% to 3.8%', 'Commerce', 'An auditor\'s 95% interval for the error rate in invoices is 2.4% to 3.8%. Find the point estimate and the margin of error.', T.ciBack, {lo:2.4, hi:3.8, lvl:95, u:'%'}, 'If the tolerable error rate is 5%, the whole interval is below it, so the auditor can accept the invoicing system.'),
+    XO('99% vs 95% interval', 'Exam', 'From the same sample, a 99% confidence interval compared with a 95% interval is', ['narrower', 'wider', 'the same width', 'centred at a different point'], 1,
+      ['More confidence needs a wider net: the margin of error grows', 'The centre (the statistic) stays the same'], {k:'catch', lvl:99}),
+    XO('A larger sample', 'Exam', 'If the sample size is increased (same confidence level), the margin of error', ['increases', 'decreases', 'stays the same', 'becomes zero'], 1,
+      ['The margin depends on the standard error σ/√n', 'A larger n ⇒ a smaller SE ⇒ a narrower interval (more precise)'], {k:'se', sigma:10, ns:[25, 100]}),
+    XT('Interval 46.5 to 53.5', 'Exam', 'A 95% confidence interval for μ is 46.5 to 53.5. Find the point estimate and the margin of error.', T.ciBack, {lo:46.5, hi:53.5, lvl:95}),
+  ],
+  xhy:() => [
+    XE('h1', 'Cake baking: the null hypothesis', HY('μ₀', 'days', 'two')), XE('h2', 'Mean height 160 cm', HY(160, 'cm', 'two')), XE('h3', 'Bulbs last 1200 hours', HY(1200, 'hours', 'two')),
+    XE('h4', 'A–R: H₀: x̄ = 50?', HY(50, '', 'two')), XE('h5', 'Rainfall: two-tailed hypotheses (book slip)', HY(8, 'inches', 'two')),
+    XE('h6', '30 seats, 30 students', {k:'df', n:30, lab:'student'}), XE('h7', 'Three one-hour tasks', {k:'df', n:3, lab:'task'}), XE('h8', 'Five numbers with mean 10'), XE('h9', 't-test on 15 observations'), XE('h10', 'df for n = 26'),
+    XO('Courier: delivery-time claim', 'Commerce', 'A courier company claims its mean delivery time is 48 hours. A rival wants to test whether the true mean is different. The hypotheses are', ['H₀: μ = 48, H₁: μ ≠ 48', 'H₀: μ ≠ 48, H₁: μ = 48', 'H₀: x̄ = 48, H₁: x̄ ≠ 48', 'H₀: μ = 48, H₁: μ = 50'], 0,
+      ['H₀ is the claim with "=": μ = 48 hours', '"Different" ⇒ non-directional H₁: μ ≠ 48 ⇒ two-tailed test', '(b) is upside down; (c) uses the statistic x̄; (d) leaves out every other value'], HY(48, 'hours', 'two'), 'Rivals, consumer courts and regulators test advertised claims this way: assume the claim is true (H₀) and look for strong evidence against it.'),
+    XO('Bank: waiting-time promise', 'Commerce', 'A bank says its customers wait 10 minutes on average. Which is the correctly framed null hypothesis?', ['H₀: x̄ = 10', 'H₀: μ = 10', 'H₀: μ ≠ 10', 'H₀: μ > 10'], 1,
+      ['A hypothesis is about the population parameter μ, never the sample mean x̄', 'H₀ always carries the "=" sign'], HY(10, 'min', 'two'), 'Service-level agreements quote a mean time. Testing H₀: μ = 10 against the branch\'s own data shows whether the promise holds.'),
+    XT('Weekly sales: the forced last day', 'Commerce', 'A shop\'s average daily sales over a 7-day week were ₹54 thousand. Sales on six days were 52, 47, 60, 55, 49 and 58 (₹ thousand). What were the sales on the seventh day?', T.dfLast, {xs:[52, 47, 60, 55, 49, 58], m:54}, 'Once the weekly total (7 × 54 = 378) is fixed, only six days are free — the seventh is forced. Budgets work the same way: fix the total and one line is no longer a free choice.'),
+    XT('Price check on 18 stores: df', 'Commerce', 'A retailer runs a one-sample t-test on the mean shelf price charged by 18 stores. Find the degrees of freedom.', T.df, {n:18, what:'stores'}, 'The df decides which row of the t-table the analyst reads, and so how big a gap counts as "significant".'),
+    XT('Four numbers with mean 12', 'Exam', 'Four numbers have mean 12. Three of them are 14, 9 and 11. Find the fourth.', T.dfLast, {xs:[14, 9, 11], m:12}),
+    XO('df = 24: the sample size', 'Exam', 'For a one-sample t-test with df = 24, the sample size is', ['23', '24', '25', '26'], 2, ['df = n − 1', 'n = df + 1 = 24 + 1'], {k:'df', n:25}),
+  ],
+  xtt:() => [
+    XE('t2', 'Rainfall: t statistic (book)'), XE('t3', 'Rainfall: decision at 5% (book slip)'), XE('t4', 'Ex 5.1 Q4 shoes: t'), XE('t5', 'Ex 5.1 Q4 shoes: decision (key slip)'),
+    XE('t7', 'Ex 5.1 Q5 bulbs: t'), XE('t8', 'Ex 5.1 Q5 bulbs: decision at 1%'), XE('t9', 'Ex 5.1 Q6 bags: t'), XE('t10', 'Ex 5.1 Q6 bags: decision (key slip)'),
+    XE('t11', 'Ex 5.1 Q7 heart rate: t'), XE('t12', 'Ex 5.1 Q7 heart rate: decision'), XE('t13', 'Machine fills 500 ml: t'), XE('t14', 'Machine fills 500 ml: decision'),
+    XE('t16', 'Study hours (raw data): decision'), XE('t18', 'Coaching mock tests: decision'), XE('t19', 'Tea packets at 5% and 1%', {k:'tt', xb:247.5, mu:250, S:5, n:25, a:0.05}), XE('t24', 'x̄ = 46, μ₀ = 50, S = 6, n = 9'),
+    XT('Courier: 48-hour claim', 'Commerce', 'A courier claims a mean delivery time of 48 hours. 16 parcels took x̄ = 51 hours with S = 4 hours. Test the claim at 5% (two-tailed): reject or do not reject H₀?', T.ttest, {xb:51, mu:48, S:4, n:16, ask:'dec', u:'hours'}, 'A 3-hour gap on 16 parcels is too big to be chance: the claim is not supported, and a business customer can negotiate penalties for late delivery.'),
+    XT('ATM withdrawals', 'Commerce', 'A bank plans cash for its ATMs assuming a mean withdrawal of ₹2,500. 25 withdrawals give x̄ = ₹2,380, S = ₹300. Test at 5% (two-tailed): reject or do not reject H₀?', T.ttest, {xb:2380, mu:2500, S:300, n:25, ask:'dec'}, 'The ₹120 shortfall can be sampling error, so the bank keeps its cash plan of ₹2,500 per withdrawal for now.'),
+    XT('Sugar packets labelled 1 kg', 'Commerce', 'Packets are labelled 1 kg. 20 packets give x̄ = 0.985 kg, S = 0.02 kg. Find t.', T.ttest, {xb:0.985, mu:1, S:0.02, n:20, ask:'t', u:'kg'}, 't ≈ −3.35 is far beyond ±2.093 (df 19): the packets are short-filled. Under legal metrology rules the packer must reset the machine before inspectors find it.'),
+    XT('Call-centre waiting time (raw)', 'Commerce', 'A call centre promises a mean wait of 5.5 minutes. Ten calls waited 6.2, 5.8, 7.1, 5.5, 6.4, 6.9, 5.2, 6.0, 6.6 and 5.9 minutes. Test at 5%: reject or do not reject H₀?', T.traw, {xs:[6.2, 5.8, 7.1, 5.5, 6.4, 6.9, 5.2, 6.0, 6.6, 5.9], mu:5.5, ask:'dec', u:'min'}, 'The mean wait (6.16 min) is significantly above the promise: the centre needs more staff at peak hours.'),
+    XT('Café: mean bill ₹450?', 'Commerce', 'A café\'s mean bill used to be ₹450. After a menu change, 36 bills give x̄ = ₹468, S = ₹60. Find t.', T.ttest, {xb:468, mu:450, S:60, n:36, ask:'t'}, 't = 1.8 is below the 5% table value 2.032 (row 34): the ₹18 rise may still be chance, so the owner should collect more bills before celebrating.'),
+    XT('x̄ = 23.4, μ₀ = 25, S = 2.4, n = 9', 'Exam', 'x̄ = 23.4, μ₀ = 25, S = 2.4, n = 9. Two-tailed test at 5%: reject or do not reject H₀?', T.ttest, {xb:23.4, mu:25, S:2.4, n:9, ask:'dec'}),
+  ],
+  xtb:() => [
+    XE('k1', 'Ex 5.1 Q2(ii): df 18, α = 0.10'), XE('k2', 'Rainfall: n = 5, α = 0.05'), XE('k3', 'n = 12, α = 0.05'), XE('k4', 'df 20, α = 0.01'), XE('k5', 'df 20, α = 0.05'),
+    XE('k6', 'MCQ: n = 11, reject if |t| > ?', {k:'tab', df:10, a:0.05, tails:'two'}), XE('k7', 'Ex 5.1 Q6: n = 60 (no row 59)'), XE('k8', 'df 16, α = 0.05'),
+    XT('Bank: 21 branches at 1%', 'Commerce', 'A bank compares the mean service time of 21 randomly chosen branches with its target (two-tailed, α = 0.01). Find the critical values.', T.tcrit, {n:21, a:0.01}, 'A 1% level is used when a wrong "significant" result would be costly — here, reorganising every branch.'),
+    XT('Retail survey: 41 stores at 10%', 'Commerce', 'A retailer tests whether the mean daily footfall of 41 stores differs from 500 (two-tailed, α = 0.10). Find the critical values.', T.tcrit, {n:41, a:0.10}, 'A 10% level suits early screening: the firm only decides whether a closer study is worth it.'),
+    XT('Pharma: 8 tablets at 2%', 'Commerce', 'A quality lab weighs 8 tablets to test whether the mean weight differs from 500 mg (two-tailed, α = 0.02). Find the critical values.', T.tcrit, {n:8, a:0.02}, 'With only 8 tablets (df 7) the gap must be large (|t| > 2.998) before the lab rejects a whole batch.'),
+    XT('Ad test: 76 customers at 5%', 'Commerce', 'A marketing team tests whether 76 customers\' mean rating of a new advert differs from 7 (two-tailed, α = 0.05). Find the critical values.', T.tcrit, {n:76, a:0.05}, 'With a large sample (df 75) the critical value is close to the normal value 1.96: big samples need smaller gaps to be significant.'),
+    XT('df 33: not in the table', 'Exam', 'Find the two-tailed critical values for df = 33 at α = 0.05.', T.tcrit, {df:33, a:0.05}),
+    XT('df 120 at 1%', 'Exam', 'Find the two-tailed critical values for df = 120 at α = 0.01.', T.tcrit, {df:120, a:0.01}),
+  ],
+  xex:() => [
+    XE('x1', 'Less than five years in college', HY(5, 'years', 'left', {h0:'H₀: μ ≥ 5', h1:'H₁: μ &lt; 5'})), XE('x2', 'Launch an app if more than 60% shop online', HY('0.60', '', 'right', {par:'p', h0:'H₀: p ≤ 0.60', h1:'H₁: p > 0.60'})),
+    XE('x3', 'Infection chance under 25%', HY('0.25', '', 'left', {par:'p', h0:'H₀: p ≥ 0.25', h1:'H₁: p &lt; 0.25'})), XE('x4', 'Fewer than 7% ride two-wheelers', HY('0.07', '', 'left', {par:'p', h0:'H₀: p = 0.07', h1:'H₁: p &lt; 0.07'})),
+    XE('x5', 'Salary package at least ₹10 lakh', HY('₹10,00,000', '', 'left', {h0:'H₀: μ ≥ 10,00,000', h1:'H₁: μ &lt; 10,00,000'})),
+    XE('x6', 'Right-tailed: df 16, α = 0.05'), XE('x7', 'Ex 5.1 Q2(i): left-tailed, df 22, α = 0.01'), XE('x8', 'Heart rate: left-tailed test'), XE('x9', 'Bulbs: left-tailed at 1%'), XE('x10', 'Shoes: right-tailed at 5%'),
+    XE('w1', 'Farm sizes: t (book slip)'), XE('w2', 'Farm sizes: decision (book slip)'), XE('w3', 'Groups A and B: pooled t'), XE('w4', 'Groups A and B: decision'),
+    XE('w5', 'Boys vs girls: two-group hypotheses', HY('μ₂', '', 'two', {par:'μ₁', h0:'H₀: μ₁ = μ₂', h1:'H₁: μ₁ ≠ μ₂'})),
+    XT('New pack: more than 120 a day?', 'Commerce', 'A brand\'s old pack sold 120 units a day on average. Over 25 days with a new pack, mean sales were 128 units, S = 16. Right-tailed test at 5% (H₁: μ > 120): reject or do not reject H₀?', T.tdir, {xb:128, mu:120, S:16, n:25, a:0.05, side:'right'}, 'The question is one-sided — "does the new pack sell MORE?" — so all 5% goes in the right tail. t = 2.5 > 1.711: roll out the new pack.'),
+    XT('Two branches: mean bill', 'Commerce', 'Branch 1: 15 bills, x̄₁ = ₹620, s₁ = ₹90. Branch 2: 12 bills, x̄₂ = ₹560, s₂ = ₹70. Variances unequal. Do the mean bills differ at 5%? Reject or do not reject H₀?', T.two, {x1:620, s1:90, n1:15, x2:560, s2:70, n2:12, ask:'dec'}, 'A ₹60 gap looks big, but with such small, spread-out samples it may be chance. The chain should not copy Branch 1\'s menu just yet.'),
+    XT('A/B test: machine A vs B (pooled)', 'Commerce', 'Hourly output of machine A: 48, 52, 50, 47, 53; machine B: 44, 46, 45, 47, 43. Equal variances. Find the pooled t.', T.twoP, {xs1:[48, 52, 50, 47, 53], xs2:[44, 46, 45, 47, 43], ask:'t'}, 't ≈ 3.73 > 2.306 (df 8): machine A really is faster — useful evidence before buying more of it.'),
+  ],
+};
+const GEN7 = {xsp:['pop', 'samp', 'bias'], xds:['dist', 'par'], xci:['ci'], xhy:['hyp'], xtt:['ttest'], xtb:['ttab'], xex:['dirx', 'two']};
+function x7Gen(id){ const g = GEN[pick(GEN7[id])](), r = g.tpl(g.p), plain = g.q.replace(/<[a-zA-Z\/][^>]*>/g, '');
+  return {t:plain.length > 56 ? plain.slice(0, 54) + '…' : plain, tag:'New', q:g.q, steps:r.steps, sc:x7sc(g.tpl, g.p), tp:g.tpl.name, p:g.p}; }
+const BIZ7 = {
+  xsp:[['Market research', 'A soap company cannot ask 140 crore people which brand they prefer. A random sample of a few thousand homes, from villages and cities alike, gives a fair picture; asking only mall visitors would mislead the launch.'],
+    ['Audit sampling', 'Auditors test a sample of vouchers and invoices — often every k-th voucher after a random start — and judge the whole year\'s books from it.'],
+    ['Quality control', 'Testing a bulb\'s life or a car\'s crash safety destroys it, so factories inspect a random sample from each batch and accept or reject the whole batch.']],
+  xds:[['Averages are steadier than single values', 'One store\'s daily sales swing a lot; the average of 36 stores swings six times less (σ/√36). Chains plan stock and staff on averages.'],
+    ['Insurance and the CLT', 'Single claims are lopsided (many small, a few huge), but the average claim of a large pool is nearly normal — so insurers can price premiums with confidence.'],
+    ['Accuracy costs money', 'To halve the standard error a survey needs four times the sample. Research agencies balance the accuracy a client wants against the cost of each interview.']],
+  xci:[['Polls and forecasts', 'Pre-poll surveys and sales forecasts are quoted as "estimate ± margin": 30% ± 5% means somewhere between 25% and 35%, with 95% confidence.'],
+    ['Budgeting with a range', 'A firm that estimates average spend as ₹850 ± ₹40 plans revenue for both ends of the range, so a bad month does not catch it unprepared.'],
+    ['Audit decisions', 'If the whole 95% interval for an error rate lies below the tolerable limit, the auditor accepts the system; if the interval crosses the limit, more testing is needed.']],
+  xhy:[['Checking a supplier\'s claim', 'A buyer starts from the supplier\'s claim (H₀: μ = 50 kg a bag) and switches suppliers only if the data give strong evidence against it.'],
+    ['Innocent until proven guilty', 'H₀ works like the presumption of innocence: a company keeps its current process unless the evidence of a difference is strong. "Not rejected" is not "proved".'],
+    ['Degrees of freedom in a budget', 'If a 12-month budget total is fixed, only 11 months can be set freely; the 12th is whatever is left. That is df = n − 1 in everyday money.']],
+  xtt:[['Is the machine filling short?', 'Packers test a sample of packets against the printed weight. A significant shortfall means fines under legal metrology rules, so the machine is reset at once.'],
+    ['Did the change work?', 'After a training programme or a new menu, managers test whether the mean output or mean bill really moved, or whether the change is just day-to-day noise.'],
+    ['Service promises', 'Couriers, banks and call centres advertise mean times. A one-sample t-test on recent cases shows whether the promise is being kept.']],
+  xtb:[['Rules fixed in advance', 'The critical value is chosen before the data arrive, so nobody can move the goalposts after seeing a result they dislike.'],
+    ['Small samples need bigger gaps', 'With df 4 the gap must reach |t| > 2.776; with df 60 only 2.000. A small pilot study must show a large effect to convince.'],
+    ['Choosing α', '1% for costly decisions (recalling a medicine), 5% for routine checks, 10% for early screening of new ideas.']],
+  xex:[['A/B testing', 'Online shops show two versions of a page to two groups of visitors; a two-group t-test tells whether the mean spend really differs.'],
+    ['One-sided business questions', '"Does the new pack sell MORE?" is directional, so all of α goes into one tail — a one-tailed test (book extra).'],
+    ['Comparing branches or machines', 'Two branches\' mean bills, or two machines\' hourly output, are compared before copying a practice or buying more equipment.']],
+};
+const x7Panel = (id, title, lab) => `<section class="panel"><h2>${title}</h2>
+  <p class="lede">Pick a worked example: it loads into the picture. Press ▶ Play (or drag the slider) to watch the working build up, then reveal the solution one step at a time.</p>
+  ${player(id, lab)}<div class="scene" style="margin-top:10px"><div id="${id}G"></div><div id="${id}R"></div></div>
+  <h3 style="margin-top:16px">Worked examples</h3>
+  ${xbox(id, {items:X7I[id], gen:() => x7Gen(id), load:it => playLoop(id, x7Secs(it.sc), t => x7Scene(id, it.sc, t), 1), label:'Examples', preGen:3})}</section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${BIZ7[id].map(c => bizCard(c[0], c[1])).join('')}</div></section>`;
+[['sample', 'xsp', 'Watch it: drawing a sample', 'drawing the sample'], ['dist', 'xds', 'Watch it: sample means and the standard error', 'building the sampling distribution'], ['ci', 'xci', 'Watch it: building an interval', 'estimate, then ± margin'],
+ ['hyp', 'xhy', 'Watch it: H₀, H₁ and degrees of freedom', 'framing the hypotheses'], ['ttest', 'xtt', 'Watch it: where does t land?', 't slides out, then the tails'], ['ttable', 'xtb', 'Watch it: reading the t-table', 'row, column, value'],
+ ['extra', 'xex', 'Watch it: one-tailed and two-group tests', 'the extra tests']].forEach(([tab, id, title, lab]) => { const r0 = RD[tab]; RD[tab] = () => r0() + x7Panel(id, title, lab); });
 
 LAB.examples = EX;
 

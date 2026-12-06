@@ -194,6 +194,122 @@ with sync_playwright() as pw:
     pg.click('#tabs [data-tab="extra"]'); pg.click('[data-pre="7"]'); pg.wait_for_timeout(150); pg.click('#isoBest'); print('  iso Ex 13:', pg.inner_text('#isoOut').split('\n')[0][:120])
     pg.screenshot(path=f'{SH}/extra_best.png', full_page=True)
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
+    # ---------- upgrade (2026-12-06): example dropdown + animation + commerce cards on every concept tab ----------
+    ZT = {'form':'lzfm', 'graph':'lzgr', 'region':'lzrg', 'opt':'lzop', 'extra':'lzis'}
+    strip = lambda h: re.sub(r'<[^>]*>', '', h).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
+    def frs(s): s = s.replace('−', '-').replace(',', ''); return Fr(s) if '/' in s else F(float(s))
+    def ptsof(s): return [(frs(a), frs(b)) for a, b in re.findall(r'\(([-−\d./,]+), ([-−\d./,]+)\)', s)]
+    def py_bold(x, bold):
+        """recompute the item in Python and compare with the bold answer text; None = agrees"""
+        p, t = x['p'], x['tpl']
+        if t == 'custom':
+            if x['id'] == 'g9':
+                pts = [(1, 2), (2, 1), (2, 3), (-3, 2)]; i = [k for k, (u, v) in enumerate(pts) if 2 * u + 3 * v - 12 > 0]; want = f'({"abcd"[i[0]]}) {P(pts[i[0]])}' if len(i) == 1 else None
+            elif x['id'] == 'g10': want = 'Yes' if 1 - 0 >= 0 else 'No'
+            elif x['id'] == 'k12': want = 'No'      # an unbounded region: the best corner value is only a candidate (Theorem 2 (ii))
+            elif x['id'] == 'k13':
+                # same Z at (3, 4) and (0, 5): 3p + 4q = 5q  =>  q = 3p (option c)
+                opts = {'a':(1, 1), 'b':(3, 1), 'c':(1, 3), 'd':(1, 2)}; good = [k for k, (pp, qq) in opts.items() if 3 * pp + 4 * qq == 5 * qq]; want = f'({good[0]}) q = 3p' if good == ['c'] else None
+            else: return ('custom not covered', x['id'])
+            return None if bold == want else ('custom', x['id'], bold, want)
+        if t == 'cz':
+            Z = [F(p['obj']['a']) * F(u) + F(p['obj']['b']) * F(v) for u, v in p['pts']]; best = max(Z) if p['sense'] == 'max' else min(Z)
+            at = [(F(u), F(v)) for (u, v), z in zip(p['pts'], Z) if z == best]
+            mz = re.search(r'Z = ([-−\d,./]+)', bold); return None if mz and frs(mz.group(1)) == best and ptsof(strip(x['last'])) == at else ('cz', x['id'], bold, best)
+        if t == 'feas':
+            good = ok([C(c['a'], c['b'], c['op'], c['c']) for c in p['cons']], F(p['x']), F(p['y'])); return None if bold == ('Yes' if good else 'No') else ('feas', x['id'], bold, good)
+        if t == 'side':
+            tw = (p['op'] == '<=' and 0 <= p['c']) or (p['op'] == '>=' and 0 >= p['c']); return None if bold == ('shade towards O' if tw else 'shade away from O') else ('side', x['id'], bold)
+        if t == 'icpt': return None if bold == f"({fs(F(p['c']) / F(p['a']))}, 0) and (0, {fs(F(p['c']) / F(p['b']))})" else ('icpt', x['id'], bold)
+        if t == 'meet':
+            l1, l2 = p['l1'], p['l2']; D = F(l1['a']) * F(l2['b']) - F(l2['a']) * F(l1['b'])
+            w = ((F(l1['c']) * F(l2['b']) - F(l2['c']) * F(l1['b'])) / D, (F(l1['a']) * F(l2['c']) - F(l2['a']) * F(l1['c'])) / D); return None if ptsof(bold) == [w] else ('meet', x['id'], bold, P(w))
+        if t == 'lp':
+            cons = [(c['a'], c['b'], c['op'], c['c']) for c in p['cons']]
+            if p['ask'] == 'corners':
+                want = set(corners([C(*c) for c in cons])); return None if set(ptsof(bold)) == want and len(ptsof(bold)) == len(want) else ('corners', x['id'], bold, sorted(want))
+            o = p['obj']; kind, v, at = solve(cons, (o['a'], o['b'], o.get('k', 0)), p['sense'])
+            if kind == 'empty': return None if bold == 'No feasible solution' else ('empty', x['id'], bold)
+            if kind == 'none': return None if bold == f"Z has no {'maximum' if p['sense'] == 'max' else 'minimum'}" else ('none', x['id'], bold)
+            if p['ask'] == 'point': got = ptsof(bold); return None if got and all(q in at for q in got) else ('point', x['id'], bold, at)
+            mz = re.search(r'Z = ([-−\d,./]+)', bold); got = ptsof(bold)
+            return None if mz and frs(mz.group(1)) == v and got and all(q in at for q in got) and (x['ans'] is None or abs(x['ans'] - float(v)) < 1e-9 * max(1, abs(float(v)))) else ('value', x['id'], bold, v, at)
+        if t == 'lpp':
+            if x['id'] in typed: return ('lppT', typed[x['id']])
+            if 'tr' in p: cons, o = transport(p['tr']['S'], p['tr']['D'], p['tr']['C'])
+            elif 'rows' in p: cons, o = [(r['u'][0], r['u'][1], '>=' if r['kind'] == 'need' else '<=', r['amt']) for r in p['rows']], (p['obj']['u'][0], p['obj']['u'][1], 0)
+            else: return ('lpp not covered', x['id'])
+            return ('lppT', LP(p['goal'], o, cons).replace('+ -', '- '))
+        return ('unknown tpl', t)
+    JSI = 'k => xbItems(k).map(x => ({id:x.id, tag:x.tag, tpl:x.tpl, p:x.p, ans:isNaN(x.ans) ? null : x.ans, txt:x.ansText, last:x.steps[x.steps.length - 1], all:x.q + " " + x.steps.join(" ") + " " + x.t}))'
+    def check_item(k, i, x, tag):
+        last = x['last']; mb = re.search(r'<b>(.*?)</b>', last)
+        if not last.startswith('Answer:') or not mb: return (tag, x['id'], 'no bold Answer line')
+        r = py_bold(x, strip(mb.group(1)))
+        if r and r[0] == 'lppT':   # a formulation: the LPP built here from the story data must be accepted by the item's own checker
+            v = pg.evaluate('([k, i, v]) => xbItems(k)[i].chk(v)', [k, i, r[1]]); return None if v == 'ok' else (tag, x['id'], 'lpp typed', r[1], v)
+        return r and (tag,) + r
+    xb_cnt, xb_bad, load_bad, gen_bad, play_bad, biz_bad, ngen = {}, [], [], [], [], [], 0
+    for tab, k in ZT.items():
+        pg.click(f'#tabs [data-tab="{tab}"]'); pg.wait_for_timeout(150)
+        nb = pg.evaluate('document.querySelectorAll("#main .bizcard").length')
+        if nb < 2: biz_bad.append((tab, nb))
+        items = pg.evaluate(JSI, k); fixed = [x for x in items if x['tag'] != 'New']
+        xb_cnt[tab] = {g: sum(1 for x in fixed if x['tag'] == g) for g in ('Book', 'Commerce', 'Exam')}
+        if len(fixed) < 10: xb_bad.append((tab, 'only', len(fixed)))
+        for i, x in enumerate(items):
+            if x['tag'] == 'New': continue
+            r = check_item(k, i, x, tab)
+            if r: xb_bad.append(r)
+        pg.select_option(f'[data-xb="{k}"] select', '0')
+        pg.click(f'[data-xb="{k}"] [data-xb-step]'); n1 = pg.evaluate(f'[...document.querySelectorAll(\'[data-xb="{k}"] .xb-st li\')].filter(x => !x.hidden).length')
+        pg.click(f'[data-xb="{k}"] [data-xb-all]'); na = pg.evaluate(f'[...document.querySelectorAll(\'[data-xb="{k}"] .xb-st li\')].map(x => x.hidden)')
+        if n1 != 1 or any(na): load_bad.append((tab, 'step reveal', n1, na))
+        for _ in range(10): pg.click(f'[data-xb="{k}"] [data-xb-gen]')
+        items = pg.evaluate(JSI, k); ngn = 0
+        for i, x in enumerate(items):
+            if x['tag'] != 'New': continue
+            ngn += 1
+            if any(w in x['all'] for w in ('NaN', 'undefined', 'Infinity')): gen_bad.append((tab, 'bad text', x['all'][:80]))
+            g = {'p':x['p'], 'tpl':x['tpl'], 'txt':x['txt'], 'ans':x['ans']}; r0 = py_gen(g)
+            if r0: gen_bad.append((tab, 'py_gen', r0))
+            r = check_item(k, i, x, tab)
+            if r: gen_bad.append(r)
+        ngen += ngn
+        if ngn < 53: gen_bad.append((tab, 'only', ngn, 'generated'))
+        # choose every item: load() runs, the scene draws, and its final frame shows exactly the bold answer
+        for i, x in enumerate(items):
+            pg.select_option(f'[data-xb="{k}"] select', str(i))
+            fin = pg.evaluate(f'(() => {{ const f = document.querySelector("#{k}R .zfin"), g = document.querySelector("#{k}G svg"), b = document.querySelector(\'[data-xb="{k}"] .xb-st li.final b\'); return [f ? f.textContent : null, !!g, PLAY["{k}"] ? PLAY["{k}"].t : -1, b ? b.textContent : null]; }})()')
+            if not fin[1] or fin[0] is None or fin[2] != 1 or fin[0] != fin[3]: load_bad.append((tab, x['id'], fin))
+            if i in (0, 1, len(items) // 2, len(items) - 1): pg.locator(f'section:has(#{k}G)').screenshot(path=f'{SH}/xb_{tab}_{i}.png')
+        for v in ('0', '500', '1000'):
+            pg.eval_on_selector(f'[data-scrub="{k}"]', '(e, v) => { e.value = v; e.dispatchEvent(new Event("input")); }', v)
+            st = pg.evaluate(f'[PLAY["{k}"].t, !!document.querySelector("#{k}G svg"), (document.querySelector("#{k}R .zfin") || {{}}).textContent]')
+            if abs(st[0] - int(v) / 1000) > 1e-9 or not st[1] or (v == '1000') == ('…' in (st[2] or '…')): play_bad.append((tab, v, st))
+            if v == '500': pg.locator(f'section:has(#{k}G)').screenshot(path=f'{SH}/play_{tab}_mid.png')
+        pg.eval_on_selector(f'[data-scrub="{k}"]', 'e => { e.value = 0; e.dispatchEvent(new Event("input")); }')
+        pg.click(f'[data-play="{k}"]')
+        try: pg.wait_for_function(f'PLAY["{k}"].t >= 1 && !PLAY["{k}"].on', timeout=20000)
+        except Exception as ex: play_bad.append((tab, 'did not reach t = 1', str(ex)[:60]))
+    # picking an example also loads it into the tab's own tool
+    sync = []
+    pg.click('#tabs [data-tab="opt"]'); pg.wait_for_timeout(120)
+    i = pg.evaluate('xbItems("lzop").findIndex(x => x.id === "oc1")'); pg.select_option('[data-xb="lzop"] select', str(i)); pg.wait_for_timeout(120)
+    if '1,000' not in pg.inner_text('#opOut') or pg.input_value('#opA') != '30': sync.append(('opt', pg.inner_text('#opOut')[-120:]))
+    pg.click('#tabs [data-tab="graph"]'); pg.wait_for_timeout(120)
+    i = pg.evaluate('xbItems("lzgr").findIndex(x => x.id === "gc2")'); pg.select_option('[data-xb="lzgr"] select', str(i)); pg.wait_for_timeout(120)
+    if pg.input_value('#gC') != '60' or pg.input_value('#gOp') != '>=': sync.append(('graph', pg.input_value('#gC')))
+    pg.click('#tabs [data-tab="region"]'); pg.wait_for_timeout(120); pg.click('[data-pre="6"]'); pg.wait_for_timeout(150)   # a book button re-renders the tab: the tool keeps the book problem
+    want = pg.evaluate('String(PRE[6][1][0].c)'); got = pg.input_value('.lprow [data-k="c"][data-i="0"]')
+    if got != want: sync.append(('region book button overridden', got, want))
+    print('xbox fixed items by tag', xb_cnt)
+    print('xbox answer mismatches', xb_bad[:8])
+    print('xbox generated', ngen, 'mismatches', gen_bad[:6])
+    print('xbox load / final-frame fails', load_bad[:8])
+    print('player fails', play_bad)
+    print('bizcard fails', biz_bad)
+    print('tool sync fails', sync)
     m = b.new_page(viewport={'width':390, 'height':800}); m.on('pageerror', lambda e: errs.append('mobile: ' + str(e))); m.goto(URL)
     for t in tabs:
         m.click(f'#tabs [data-tab="{t}"]'); m.wait_for_timeout(150)
@@ -202,4 +318,14 @@ with sync_playwright() as pw:
         m.screenshot(path=f'{SH}/m_{t}.png', full_page=True)
     m.click('#tabs [data-tab="ex"]'); m.click('[data-gen="solve"]'); m.click('#genBox [data-exact="all"] >> nth=0') if m.locator('#genBox [data-exact="all"]').count() else None
     m.wait_for_timeout(200); sw = m.evaluate('document.documentElement.scrollWidth'); print('mobile ex with solution open, scrollWidth', sw); m.screenshot(path=f'{SH}/m_ex_open.png', full_page=False)
+    mo = []
+    for tab, k in ZT.items():
+        m.click(f'#tabs [data-tab="{tab}"]'); m.wait_for_timeout(120)
+        n = m.evaluate(f'xbItems("{k}").length')
+        for i in range(n):
+            m.select_option(f'[data-xb="{k}"] select', str(i))
+            sw = m.evaluate('document.documentElement.scrollWidth')
+            if sw > 392: mo.append((tab, i, sw, m.evaluate('[...document.querySelectorAll("body *")].filter(e => !e.closest(\".hubnav\") && e.getBoundingClientRect().right > 392).slice(-4).map(e => e.tagName + "." + e.className + "#" + e.id)') if len(mo) < 2 else '')); m.screenshot(path=f'{SH}/m_overflow.png', full_page=True) if len(mo) == 1 else None
+        m.select_option(f'[data-xb="{k}"] select', '0'); m.locator(f'section:has(#{k}G)').screenshot(path=f'{SH}/m_xb_{tab}.png')
+    print('xbox mobile overflow', mo)
     print('ERRORS', errs)

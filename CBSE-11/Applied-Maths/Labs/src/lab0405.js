@@ -363,6 +363,522 @@ RS.sheet = () => `
  <section class="panel"><h3>Where marks are lost</h3><ul class="clean">
   <li>{0} and {∅} are singletons, not empty. The empty set is finite.</li><li>∈ is element → set; ⊂ is set → set. In {1, 2, {3, 4}}, {3, 4} ∈ A but 3 ∉ A.</li><li>∞ is never included: [a, ∞), never [a, ∞].</li>
   <li>"Only A" ≠ n(A); in 3-set problems fill the centre first.</li><li>Number of relations is 2^(pq), not pq. Range ≠ co-domain.</li>
-  <li>Book slips: distributive law misprint; n(P(∅)) = 1 (key says 0); A − B for evens minus primes is infinite (key says null); {3} ∈ A is the false one; 100 students "neither" = 21 (key says 79); RBI case "none" should be 70.</li></ul></section>`;
+  <li>Book slips: distributive law misprint; n(P(∅)) = 1 (key says 0); A − B for evens minus primes is infinite (key says null); {3} ∈ A is the false one; 100 students "neither" = 21 (key says 79); RBI case "none" should be 70; R = {(x, y) : x² = y²} on {−2, …, 2} has 9 pairs, (x, x) as well as (x, −x) (the key lists only (x, −x)).</li></ul></section>`;
 
 LAB.examples = EX4;
+
+/* =====================================================================================
+   UPGRADE 2026-12-06 · every concept animated (▶ Play / scrub), a dropdown of worked examples on
+   every concept tab (Book · Commerce · Exam · New) and "Commerce in action" cards.
+   Item = {t, tag, q, d (data), steps, a (answer text), biz}. ONE builder per tab turns d into the
+   steps, the answer and the animation, so no number is typed twice. tests/test4.py recomputes
+   every answer (fixed and generated) in Python from d.
+   ===================================================================================== */
+const m4 = x => typeof x === 'number' && x < 0 ? M + (-x) : String(x);
+const set4 = arr => arr.length ? `{${arr.map(m4).join(', ')}}` : '∅';
+const prs4 = P => P.length ? `{${P.map(r => `(${m4(r[0])}, ${m4(r[1])})`).join(', ')}}` : '∅';
+const sg4 = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const fin4 = (txt, done) => `<p class="note" style="margin-top:8px">${done ? `Answer: <b data-final>${txt}</b>` : 'Answer: <b>…</b> (press ▶ Play or drag the slider)'}</p>`;
+const it4 = (t, tag, q, d, mk, biz) => Object.assign({t, tag, q, d, biz}, mk(d));
+const biz4 = cards => `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${cards.map(c => bizCard(c[0], c[1])).join('')}</div></section>`;
+const watch4 = (id, title, idea, label, items, gen, load) => `<section class="panel"><h2>${title}</h2><p class="big-idea">${idea}</p>${player(id, label)}
+  <div class="scene" style="margin-top:10px"><div id="${id}G"></div><div id="${id}R"></div></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>${xbox(id, {items, gen, load, label:'Examples', preGen:3})}</section>`;
+const fire4 = (sel, v) => { const el = $(sel); if (!el) return; el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); };
+const tbl4 = (head, rows, hot) => `<div class="atw"><table class="atab"><tr>${head.map(h => `<th style="text-align:left">${h}</th>`).join('')}</tr>${rows.map((r, i) => `<tr class="${i === hot ? 'hot' : ''}">${r.map(c => `<td style="text-align:left;white-space:normal;font-family:var(--f-body)">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* ---------- set-expression parser: ∪ ∩ − ′ and brackets over A, B, C, U, ∅ (left to right) ---------- */
+function sxParse(src){
+  const s = src.replace(/\s+/g, '').replace(/'/g, '′').replace(/-/g, '−'); let i = 0;
+  const atom = () => { const st = i; let n;
+    if (s[i] === '('){ i++; n = expr(); if (s[i] !== ')') throw new Error('bracket in ' + src); i++; }
+    else if ('ABCU∅'.includes(s[i] || '#')){ n = {op:'atom', v:s[i], src:s[i]}; i++; }
+    else throw new Error('bad set expression ' + src);
+    while (s[i] === '′'){ i++; n = {op:'c', a:n, src:s.slice(st, i)}; }
+    return n; };
+  const expr = () => { const st = i; let n = atom(); while (i < s.length && '∪∩−'.includes(s[i])){ const o = s[i++]; n = {op:o, a:n, b:atom(), src:s.slice(st, i)}; } return n; };
+  const n = expr(); if (i !== s.length) throw new Error('trailing ' + src); return n;
+}
+function sxEval(n, E){
+  if (n.op === 'atom') return n.v === '∅' ? new Set() : new Set(E[n.v]);
+  const a = sxEval(n.a, E); if (n.op === 'c') return new Set([...E.U].filter(x => !a.has(x)));
+  const b = sxEval(n.b, E);
+  if (n.op === '∪') return new Set([...a, ...b]);
+  if (n.op === '∩') return new Set([...a].filter(x => b.has(x)));
+  return new Set([...a].filter(x => !b.has(x)));
+}
+function sxSubs(n){ const out = [], walk = m => { if (m.op === 'atom') return; walk(m.a); if (m.b) walk(m.b); if (!out.some(o => o.src === m.src)) out.push(m); }; walk(n); return out.length ? out : [n]; }
+const sxP = s => s.replace(/([∪∩−])/g, ' $1 ');
+const K2 = ['10', '11', '01', '00'], K3 = ['100', '010', '001', '110', '101', '011', '111', '000'], keys4 = k => k === 2 ? K2 : K3;
+const RN4 = {'10':'only A', '01':'only B', '11':'A ∩ B', '00':'outside both', '100':'only A', '010':'only B', '001':'only C', '110':'A ∩ B only', '101':'A ∩ C only', '011':'B ∩ C only', '111':'A ∩ B ∩ C', '000':'outside all'};
+function regEnv(k){ const K = keys4(k), S = j => new Set(K.filter(x => x[j] === '1')); return {U:new Set(K), A:S(0), B:S(1), C:k === 3 ? S(2) : new Set()}; }
+const regL = (k, S) => { const r = keys4(k).filter(x => S.has(x)); return r.length ? r.map(x => RN4[x]).join(', ') : 'no region (∅)'; };
+const OPW4 = {'∪':'Union (in either)', '∩':'Intersection (in both)', '−':'Difference (in the first, not in the second)', c:'Complement (everything outside it)', atom:'The set itself'};
+
+/* ---------- Venn drawing for the animations (own geometry: room for elements and counts) ---------- */
+const G4 = {2:{W:400, H:270, C:[[150, 135, 95, 'A'], [250, 135, 95, 'B']], P:{'10':[100, 135], '11':[200, 135], '01':[300, 135], '00':[22, 252]}},
+  3:{W:420, H:330, C:[[165, 125, 88, 'A'], [255, 125, 88, 'B'], [210, 203, 88, 'C']], P:{'100':[120, 100], '010':[300, 100], '001':[210, 262], '110':[210, 82], '101':[160, 185], '011':[260, 185], '111':[210, 150], '000':[22, 316]}}};
+function ePos4(k, key, i, list){
+  const p = G4[k].P[key], L = Math.max(...list.map(x => m4(x).length)), dx = Math.max(24, L * 7.4 + 8);
+  if (/^0+$/.test(key)) return [p[0] + dx / 2 + i * dx, p[1]];
+  const n = list.length, cols = Math.min(n, L > 3 ? 2 : 3), rows = Math.ceil(n / cols), r = Math.floor(i / cols), c = i % cols, inRow = r === rows - 1 ? n - r * cols : cols;
+  return [p[0] + (c - (inRow - 1) / 2) * dx, p[1] + (r - (rows - 1) / 2) * 17 + 4];
+}
+function v4SVG(k, o = {}){
+  const G = G4[k], id = o.id || 'v4';
+  const defs = G.C.map((c, i) => `<clipPath id="${id}c${i}"><circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/></clipPath><mask id="${id}m${i}"><rect width="${G.W}" height="${G.H}" fill="#fff"/><circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#000"/></mask>`).join('');
+  const fill = (key, col, op) => { let inner = `<rect x="4" y="4" width="${G.W - 8}" height="${G.H - 8}" style="fill:${col};fill-opacity:${op}"/>`; key.split('').forEach((bit, i) => { inner = bit === '1' ? `<g clip-path="url(#${id}c${i})">${inner}</g>` : `<g mask="url(#${id}m${i})">${inner}</g>`; }); return inner; };
+  let g = '';
+  keys4(k).forEach(key => { if (o.shade && o.shade.has(key)) g += fill(key, 'var(--accent)', .45); else if (o.light && o.light.has(key)) g += fill(key, 'var(--a2)', .3); else if (o.hl && o.hl.has(key)) g += fill(key, 'var(--a3)', .32); });
+  g += `<rect x="4" y="4" width="${G.W - 8}" height="${G.H - 8}" rx="8" fill="none" style="stroke:var(--ink)"/><text x="14" y="24" style="font-weight:700;fill:var(--ink)">U</text>`;
+  G.C.forEach((c, i) => { const lx = i === 0 ? c[0] - c[2] * .74 : i === 1 ? c[0] + c[2] * .74 : c[0] + c[2] * .8, ly = i < 2 ? c[1] - c[2] * .74 : c[1] + c[2] * .74;
+    g += `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="none" style="stroke:var(--ink);stroke-width:1.6"/><text x="${lx}" y="${ly}" text-anchor="middle" style="font-weight:700;fill:var(--ink);font-size:15px">${c[3]}</text>`; });
+  if (o.labels) Object.entries(o.labels).forEach(([key, txt]) => { const p = G.P[key], out = /^0+$/.test(key); g += `<text x="${p[0]}" y="${p[1] + 5}" text-anchor="${out ? 'start' : 'middle'}" style="font-size:15px;font-weight:700;fill:${String(txt).startsWith(M) || / −/.test(txt) ? 'var(--neg)' : 'var(--ink)'}">${txt}</text>`; });
+  if (o.elems) Object.entries(o.elems).forEach(([key, list]) => list.forEach((x, i) => { if (o.vis && !o.vis.has(x)) return; const p = ePos4(k, key, i, list), hot = o.hot && o.hot.has(x);
+    g += `<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle" style="font-size:12.5px;font-family:var(--f-mono);fill:${hot ? 'var(--accent)' : 'var(--ink)'};font-weight:${hot ? 700 : 400}">${m4(x)}</text>`; }));
+  return `<svg class="chart" viewBox="0 0 ${G.W} ${G.H}" width="${G.W}" height="${G.H}" style="max-width:min(100%,${G.W + 40}px);height:auto" role="img" aria-label="${o.aria || 'Venn diagram'}"><defs>${defs}</defs>${g}</svg>`;
+}
+
+/* =============== 1 · Venn shader: build an expression region by region =============== */
+function vnMk(d){
+  const k = d.k, E = regEnv(k), n1 = sxParse(d.e), v1 = sxEval(n1, E);
+  const st = [`Name the ${k === 2 ? 4 : 8} regions: ${keys4(k).map(x => RN4[x]).join(' · ')}.`];
+  const add = n => sxSubs(n).forEach(m => st.push(`${OPW4[m.op]}: <b>${sxP(m.src)}</b> → ${regL(k, sxEval(m, E))}`));
+  add(n1); let a;
+  if (d.e2){ const n2 = sxParse(d.e2), v2 = sxEval(n2, E); add(n2); const dif = keys4(k).filter(x => v1.has(x) !== v2.has(x)); a = dif.length ? 'Not equal' : 'Equal';
+    st.push(dif.length ? `They differ in: ${dif.map(x => RN4[x]).join(', ')}. So ${sxP(d.e)} ≠ ${sxP(d.e2)} in general.` : `Same regions, so ${sxP(d.e)} = ${sxP(d.e2)} for every choice of sets.`); }
+  else a = regL(k, v1);
+  if (d.note) st.push(d.note);
+  st.push(`Answer: <b>${a}</b>`); return {steps:st, a};
+}
+function vnStages(d){ const roots = [d.e].concat(d.e2 ? [d.e2] : []).map(sxParse), S = []; roots.forEach((r, i) => sxSubs(r).forEach(m => S.push([i, m, m.src === r.src]))); return {roots, S}; }
+function vnScene(it, t){
+  const d = it.d, k = d.k, E = regEnv(k), {roots, S} = vnStages(d), done = Math.min(S.length, Math.floor(t * S.length + 1e-9));
+  const pics = roots.map((r, i) => { const mine = S.slice(0, done).filter(s => s[0] === i), last = mine[mine.length - 1], val = last ? sxEval(last[1], E) : null, fin = last && last[2];
+    return `<div>${v4SVG(k, {id:'vn' + i, shade:fin ? val : null, light:fin ? null : val, aria:'Venn diagram of ' + r.src})}<p class="note" style="text-align:center;margin:2px 0 0">${last ? (fin ? `<b>${sxP(r.src)}</b>` : `step: ${sxP(last[1].src)}`) : `${sxP(r.src)}: press ▶`}</p></div>`; });
+  $('#l4vnG').innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">${pics.join('')}</div>`;
+  $('#l4vnR').innerHTML = tbl4(['building up', 'regions'], S.map((s, j) => [sxP(s[1].src), j < done ? regL(k, sxEval(s[1], E)) : '…']), done - 1) + `<p class="note">Light colour = a part on the way; dark = the finished expression.</p>` + fin4(it.a, done === S.length);
+}
+const vnLoad = it => playLoop('l4vn', 1 + 0.9 * vnStages(it.d).S.length, t => vnScene(it, t), 1);
+const VN_ITEMS = () => [
+  it4('De Morgan: (A ∪ B)′ = A′ ∩ B′', 'Book', 'Show with Venn diagrams that (A ∪ B)′ = A′ ∩ B′ (De Morgan\'s first law).', {k:2, e:'(A∪B)′', e2:'A′∩B′'}, vnMk),
+  it4('De Morgan: (A ∩ B)′ = A′ ∪ B′', 'Book', 'Show with Venn diagrams that (A ∩ B)′ = A′ ∪ B′ (De Morgan\'s second law).', {k:2, e:'(A∩B)′', e2:'A′∪B′'}, vnMk),
+  it4('Distributive: A ∩ (B ∪ C)', 'Book', 'Verify A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) with Venn diagrams.', {k:3, e:'A∩(B∪C)', e2:'(A∩B)∪(A∩C)', note:'Table 4.2 of the book misprints the left side as A ∩ (B ∩ C); the law is A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).'}, vnMk),
+  it4('Distributive: A ∪ (B ∩ C)', 'Book', 'Verify A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) with Venn diagrams.', {k:3, e:'A∪(B∩C)', e2:'(A∪B)∩(A∪C)'}, vnMk),
+  it4('The misprinted law in Table 4.2', 'Book', 'The book\'s Table 4.2 prints A ∩ (B ∩ C) = (A ∩ B) ∪ (A ∩ C). Test it with Venn diagrams.', {k:3, e:'A∩(B∩C)', e2:'(A∩B)∪(A∩C)', note:'So the printed version is false: the correct distributive law has B ∪ C on the left.'}, vnMk),
+  it4('A − B = A ∩ B′', 'Book', 'Show that A − B = A ∩ B′.', {k:2, e:'A−B', e2:'A∩B′'}, vnMk),
+  it4('Shade (A − B) ∪ (B − A)', 'Book', 'Shade (A − B) ∪ (B − A) on a Venn diagram of two sets.', {k:2, e:'(A−B)∪(B−A)'}, vnMk),
+  it4('Shade A − (B ∪ C)', 'Book', 'Shade A − (B ∪ C) on a Venn diagram of three sets.', {k:3, e:'A−(B∪C)'}, vnMk),
+  it4('Associative law: (A ∪ B) ∪ C', 'Book', 'Verify (A ∪ B) ∪ C = A ∪ (B ∪ C).', {k:3, e:'(A∪B)∪C', e2:'A∪(B∪C)'}, vnMk),
+  it4('Complement law: A ∪ A′', 'Book', 'Shade A ∪ A′. What do you get?', {k:2, e:'A∪A′', note:'Every region is shaded: A ∪ A′ = U (and A ∩ A′ = ∅).'}, vnMk),
+  it4('Café coupon: (A ∪ B) − C', 'Commerce', 'A café records who bought tea (A), coffee (B) and a snack (C). A snack coupon goes to everyone who bought a drink but no snack: (A ∪ B) − C. Which regions get the coupon?', {k:3, e:'(A∪B)−C'}, vnMk, 'This is a cross-selling list: people who already buy drinks but not food are the easiest snack sales. Point-of-sale software builds such lists with OR, AND and NOT filters.'),
+  it4('Two loyalty plans, not on the app', 'Commerce', 'A = members of loyalty plan 1, B = plan 2, C = customers using the shop\'s app. Marketing wants people in both plans who do not use the app: (A ∩ B) − C. Which region?', {k:3, e:'(A∩B)−C'}, vnMk, 'Loyal customers who are not on the app are the best targets for an "install and get ₹50" offer.'),
+  it4('Exactly one of two schemes', 'Commerce', 'A = customers who took scheme 1, B = scheme 2. The accountant needs those in exactly one scheme. Show (A ∪ B) − (A ∩ B) = (A − B) ∪ (B − A).', {k:2, e:'(A∪B)−(A∩B)', e2:'(A−B)∪(B−A)'}, vnMk, 'Customers in exactly one scheme are counted once in each scheme\'s report; those in both need a combined statement.'),
+  it4('No-claim bonus: A′ ∩ B′', 'Commerce', 'An insurer gives a no-claim bonus to policy holders with no accident claim (A) and no theft claim (B): A′ ∩ B′. Which region?', {k:2, e:'A′∩B′', e2:'(A∪B)′'}, vnMk, '"Not A and not B" is the same as "not (A or B)": De Morgan\'s law is how insurance and bank rules are written in software.'),
+  it4('Registered online sellers who do not export', 'Commerce', 'A = GST-registered sellers, B = sellers on a marketplace, C = exporters. Shade A ∩ B ∩ C′.', {k:3, e:'A∩B∩C′'}, vnMk, 'Registered marketplace sellers who do not export file only domestic GST returns: one region, one set of rules.'),
+  it4('Absorption: A ∩ (A ∪ B) = A', 'Exam', 'Assertion: A ∩ (A ∪ B) = A for all sets A and B. Check with a Venn diagram.', {k:2, e:'A∩(A∪B)', e2:'A'}, vnMk),
+  it4('Is A − (B − C) = (A − B) − C?', 'Exam', 'Is A − (B − C) = (A − B) − C for all sets? Use Venn diagrams.', {k:3, e:'A−(B−C)', e2:'(A−B)−C'}, vnMk),
+  it4('(A ∪ B) ∩ (A ∪ B′) = A', 'Exam', 'Show (A ∪ B) ∩ (A ∪ B′) = A.', {k:2, e:'(A∪B)∩(A∪B′)', e2:'A'}, vnMk),
+  it4('Exactly two of A, B, C', 'Exam', 'Shade ((A ∩ B) ∪ (A ∩ C) ∪ (B ∩ C)) − (A ∩ B ∩ C). In words, what is it?', {k:3, e:'((A∩B)∪(A∩C)∪(B∩C))−(A∩B∩C)', note:'In words: the people in exactly two of the three sets.'}, vnMk),
+];
+function vnGen(){
+  for (let tries = 0; tries < 200; tries++){
+    const k = pick([2, 3]), L = k === 2 ? ['A', 'B'] : ['A', 'B', 'C'], ops = ['∪', '∩', '−'];
+    const atom = () => pick(L) + (Math.random() < .3 ? '′' : '');
+    const grp = () => { const x = pick(L), y = pick(L.filter(z => z !== x)); return `(${x}${pick(ops)}${y})${Math.random() < .25 ? '′' : ''}`; };
+    const X = Math.random() < .5 ? grp() : atom(), Y = Math.random() < .6 ? grp() : atom(), e = X + pick(ops) + Y;
+    if ((k === 3) !== e.includes('C') || X.replace(/′/g, '') === Y.replace(/′/g, '')) continue;
+    const v = sxEval(sxParse(e), regEnv(k)); if (v.size === 0 || v.size === keys4(k).length) continue;
+    if (Math.random() < .35){ const pool = k === 2 ? ['A∩B′', 'A′∪B', '(A∪B)′', 'A′∩B′', 'A−B', '(A∩B)′', 'B−A', 'A∪B′'] : ['A∩(B∪C)', '(A∩B)∪C', 'A−(B∩C)', '(A−B)∪(A−C)', '(A∪B)∩C′', 'A∪(B−C)'];
+      const e2 = pick(pool); if (e2 === e) continue;
+      return it4(`Is ${sxP(e)} = ${sxP(e2)}?`, 'New', `Is <b>${sxP(e)}</b> equal to <b>${sxP(e2)}</b> for all sets? Use Venn diagrams of ${k} sets.`, {k, e, e2}, vnMk); }
+    return it4(`Shade ${sxP(e)}`, 'New', `Shade <b>${sxP(e)}</b> on a Venn diagram of ${k} sets. Which regions are shaded?`, {k, e}, vnMk);
+  }
+  return it4('Shade A ∩ B′', 'New', 'Shade <b>A ∩ B′</b> on a Venn diagram of 2 sets.', {k:2, e:'A∩B′'}, vnMk);
+}
+
+/* =============== 2 · Set calculator: drop the elements into regions, then build the answer =============== */
+const k4 = d => d.C && d.C.length ? 3 : 2;
+const env4 = d => ({U:new Set(d.U), A:new Set(d.A), B:new Set(d.B), C:new Set(d.C || [])});
+const keyOf4 = (d, x) => [d.A, d.B].concat(k4(d) === 3 ? [d.C] : []).map(S => S.includes(x) ? '1' : '0').join('');
+function regs4(d){ const R = {}; d.U.forEach(x => { const key = keyOf4(d, x); (R[key] = R[key] || []).push(x); }); return R; }
+function scMk(d){
+  const k = k4(d), E = env4(d), R = regs4(d), n = sxParse(d.e);
+  const st = [`Place every element of U in exactly one region: ${keys4(k).filter(x => R[x]).map(x => `${RN4[x]} ${set4(R[x])}`).join('; ')}.`];
+  sxSubs(n).forEach(m => st.push(`${OPW4[m.op]}: <b>${sxP(m.src)}</b> = ${set4(sortV([...sxEval(m, E)]))}`));
+  if (d.note) st.push(d.note);
+  const a = set4(sortV([...sxEval(n, E)])); st.push(`Answer: <b>${a}</b>`); return {steps:st, a};
+}
+function scScene(it, t){
+  const d = it.d, k = k4(d), E = env4(d), R = regs4(d), subs = sxSubs(sxParse(d.e)), S = subs.length;
+  const shown = Math.ceil(sg4(t, 0, .45) * d.U.length), done = Math.min(S, Math.floor(sg4(t, .45, 1) * S + 1e-9));
+  const last = done ? subs[done - 1] : null, fin = done === S, val = last ? sxEval(last, E) : new Set(), rg = last ? sxEval(last, regEnv(k)) : null;
+  $('#l4scG').innerHTML = v4SVG(k, {id:'sc', shade:fin ? rg : null, light:fin ? null : rg, elems:R, vis:new Set(d.U.slice(0, shown)), hot:val, aria:'elements placed in a Venn diagram'});
+  $('#l4scR').innerHTML = `<p class="note">${shown < d.U.length ? `Placing the elements of U: ${shown} of ${d.U.length}…` : 'Every element sits in exactly one region.'}</p>` +
+    tbl4(['building up', 'elements'], subs.map((m, j) => [sxP(m.src), j < done ? set4(sortV([...sxEval(m, E)])) : '…']), done - 1) + fin4(it.a, fin && shown === d.U.length);
+}
+const scLoad = it => { const d = it.d; ['#cU', '#cA', '#cB', '#cC'].forEach((s, i) => { const el = $(s); if (el) el.value = [d.U, d.A, d.B, d.C || []][i].join(','); }); fire4('#cU', $('#cU') ? $('#cU').value : ''); playLoop('l4sc', 2.5 + 0.8 * sxSubs(sxParse(d.e)).length, t => scScene(it, t), 1); };
+const LTR = w => [...new Set(w.split(''))];
+const P20 = [2, 3, 5, 7, 11, 13, 17, 19], U8 = rng(1, 8), U10 = rng(1, 10);
+const SC_ITEMS = () => [
+  it4('MATHEMATICS ∩ TRIGONOMETRY', 'Book', 'A = letters of MATHEMATICS, B = letters of TRIGONOMETRY, U = all letters used. Find A ∩ B.', {U:LTR('MATHEICSRGONY'), A:LTR('MATHEMATICS'), B:LTR('TRIGONOMETRY'), e:'A∩B'}, scMk),
+  it4('A − (B ∪ C), U = {1, …, 8}', 'Book', 'U = {1, …, 8}, A = {1, 2, 3, 4}, B = {3, 4, 6}, C = {5, 6, 7, 8}. Find A − (B ∪ C).', {U:U8, A:[1, 2, 3, 4], B:[3, 4, 6], C:[5, 6, 7, 8], e:'A−(B∪C)'}, scMk),
+  it4('B′ ∪ A′, U = {1, …, 8}', 'Book', 'Same sets: find B′ ∪ A′.', {U:U8, A:[1, 2, 3, 4], B:[3, 4, 6], C:[5, 6, 7, 8], e:'B′∪A′', note:'By De Morgan this equals (A ∩ B)′ = U − {3, 4}.'}, scMk),
+  it4('A − (B ∪ C)′, U = {1, …, 8}', 'Book', 'Same sets: find A − (B ∪ C)′.', {U:U8, A:[1, 2, 3, 4], B:[3, 4, 6], C:[5, 6, 7, 8], e:'A−(B∪C)′'}, scMk),
+  it4('(A ∪ B)′, U = {1, …, 10}', 'Book', 'U = {1, …, 10}, A = {1, 2, 3, 4, 5}, B = {2, 4, 6, 8}. Find (A ∪ B)′.', {U:U10, A:[1, 2, 3, 4, 5], B:[2, 4, 6, 8], e:'(A∪B)′'}, scMk),
+  it4('A′ ∩ B′ (De Morgan check)', 'Book', 'Same sets: find A′ ∩ B′ and compare it with (A ∪ B)′.', {U:U10, A:[1, 2, 3, 4, 5], B:[2, 4, 6, 8], e:'A′∩B′', note:'Same answer as (A ∪ B)′: De Morgan\'s law in numbers.'}, scMk),
+  it4('A − B for two quadratics', 'Book', 'A = {x : x² − 5x + 6 = 0} = {2, 3}, B = {x : x² − 3x + 2 = 0} = {1, 2}, U = {1, 2, 3}. Find A − B.', {U:[1, 2, 3], A:[2, 3], B:[1, 2], e:'A−B', note:'B − A = {1}, so A − B ≠ B − A.'}, scMk),
+  it4('Primes < 20 ∩ evens < 15', 'Book', 'U = {1, …, 19}, A = primes less than 20, B = even numbers less than 15. Find A ∩ B.', {U:rng(1, 19), A:P20, B:[2, 4, 6, 8, 10, 12, 14], e:'A∩B'}, scMk),
+  it4('(A ∪ B)′ for primes and evens', 'Book', 'Same sets: find (A ∪ B)′.', {U:rng(1, 19), A:P20, B:[2, 4, 6, 8, 10, 12, 14], e:'(A∪B)′'}, scMk),
+  it4('A ∩ B′, U = {1, …, 6}', 'Book', 'U = {1, …, 6}, A = {1, 2, 3}, B = {3, 4}. Find A ∩ B′.', {U:rng(1, 6), A:[1, 2, 3], B:[3, 4], e:'A∩B′'}, scMk),
+  it4('Primes − odd numbers (< 10)', 'Book', 'U = {1, …, 9}. Find {primes less than 10} − {odd numbers less than 10}.', {U:rng(1, 9), A:[2, 3, 5, 7], B:[1, 3, 5, 7, 9], e:'A−B'}, scMk),
+  it4('Combined catalogue of two shops', 'Commerce', 'Shop 1 sells A = {Rice, Dal, Oil, Salt}; shop 2 sells B = {Oil, Salt, Soap, Tea}; U also has Milk. The owner merges both catalogues: find A ∪ B.', {U:['Rice', 'Dal', 'Oil', 'Salt', 'Soap', 'Tea', 'Milk'], A:['Rice', 'Dal', 'Oil', 'Salt'], B:['Oil', 'Salt', 'Soap', 'Tea'], e:'A∪B'}, scMk, 'A union lists each product once, so the merged price list has no duplicate rows (6 items, not 8).'),
+  it4('Subscribers who did not buy', 'Commerce', 'Customer IDs U = {101, …, 110}. A = newsletter subscribers {101, 102, 104, 106, 109}; B = bought this month {102, 103, 104, 108, 109, 110}. Find A − B.', {U:rng(101, 110), A:[101, 102, 104, 106, 109], B:[102, 103, 104, 108, 109, 110], e:'A−B'}, scMk, 'These subscribers read the mails but did not buy: they get a reminder with a discount code.'),
+  it4('Safe suppliers: registered, local, top-rated', 'Commerce', 'Suppliers U = {S1, …, S8}. A = GST-registered {S1, S2, S3, S5, S7}, B = local {S2, S4, S5, S6}, C = rated 5★ {S1, S5, S6, S8}. Find (A ∩ B) ∩ C.', {U:['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'], A:['S1', 'S2', 'S3', 'S5', 'S7'], B:['S2', 'S4', 'S5', 'S6'], C:['S1', 'S5', 'S6', 'S8'], e:'(A∩B)∩C'}, scMk, 'Buying from a registered supplier lets the firm claim input tax credit; local cuts transport; 5★ cuts returns. Only the intersection meets all three tests.'),
+  it4('New customers this year', 'Commerce', 'U = {Anu, Bala, Chen, Dev, Esha, Farid}. A = last year\'s buyers {Anu, Bala, Chen}, B = this year\'s buyers {Bala, Dev, Esha}. Find B − A.', {U:['Anu', 'Bala', 'Chen', 'Dev', 'Esha', 'Farid'], A:['Anu', 'Bala', 'Chen'], B:['Bala', 'Dev', 'Esha'], e:'B−A'}, scMk, 'B − A = new customers; A − B = customers lost; A ∩ B = repeat customers. The repeat share is a key retention figure.'),
+  it4('Symmetric difference', 'Exam', 'U = {1, …, 10}, A = {2, 4, 6, 8, 10}, B = {1, 2, 3, 4, 5}. Find (A − B) ∪ (B − A).', {U:U10, A:[2, 4, 6, 8, 10], B:[1, 2, 3, 4, 5], e:'(A−B)∪(B−A)'}, scMk),
+  it4('A ∩ (B ∪ C) in numbers', 'Exam', 'U = {1, …, 10}, A = {1, 2, 3, 4, 5}, B = {4, 5, 6, 7}, C = {1, 5, 7, 9}. Find A ∩ (B ∪ C).', {U:U10, A:[1, 2, 3, 4, 5], B:[4, 5, 6, 7], C:[1, 5, 7, 9], e:'A∩(B∪C)'}, scMk),
+  it4('(A ∩ B) ∪ (A ∩ C) in numbers', 'Exam', 'Same sets: find (A ∩ B) ∪ (A ∩ C). Compare with A ∩ (B ∪ C).', {U:U10, A:[1, 2, 3, 4, 5], B:[4, 5, 6, 7], C:[1, 5, 7, 9], e:'(A∩B)∪(A∩C)', note:'Same as A ∩ (B ∪ C): the distributive law.'}, scMk),
+];
+function scGen(){
+  const three = Math.random() < .4, U = rng(1, 10), sub = (lo, hi) => rs4(rnd(lo, hi), 1, 10);
+  const A = sub(3, 6), B = sub(3, 6), C = three ? sub(3, 5) : [];
+  const e = pick(three ? ['A∩(B∪C)', 'A−(B∪C)', '(A∪B)∩C′', '(A∩B)∪C', 'A∩B∩C', '(A∪B∪C)′', '(A∪B)−C'] : ['A∪B', 'A∩B', 'A−B', 'B−A', 'A′', '(A∪B)′', 'A′∪B′', 'A∩B′', '(A−B)∪(B−A)']);
+  return it4(`Find ${sxP(e)}`, 'New', `U = {1, …, 10}, A = ${set4(A)}, B = ${set4(B)}${three ? `, C = ${set4(C)}` : ''}. Find <b>${sxP(e)}</b>.`, three ? {U, A, B, C, e} : {U, A, B, e}, scMk);
+}
+
+/* =============== 3 · Counting with regions: fill from the centre outwards =============== */
+function ctFull(d){
+  switch (d.kind){
+    case 'three': return {k:3, N:d.N ?? null, a:d.a, b:d.b, c:d.c, ab:d.ab, bc:d.bc, ac:d.ac, abc:d.abc};
+    case 'two': return {k:2, N:d.N ?? null, a:d.a, b:d.b, ab:d.ab};
+    case 'findBoth': return {k:2, N:d.N, a:d.a, b:d.b, ab:d.a + d.b - (d.N - d.ne)};
+    case 'onlyGiven': return {k:2, N:d.N, a:d.oA + d.ab, b:d.N - d.oA, ab:d.ab};
+    case 'findN': return {k:2, N:d.a + d.b - d.ab + d.ne, a:d.a, b:d.b, ab:d.ab};
+    case 'least': return {k:2, N:d.N, a:d.a, b:d.b, ab:d.a + d.b - d.N};
+    case 'pct': return {k:2, N:100, a:d.pa, b:d.pb, ab:d.pa + d.pb - (100 - d.pn), pct:true};
+    case 'fromUnion': return {k:2, N:null, a:d.a, b:d.b, ab:d.a + d.b - d.un};
+  }
+}
+function ctRegs(f){
+  if (f.k === 2){ const r = {'11':f.ab, '10':f.a - f.ab, '01':f.b - f.ab}; r['00'] = f.N == null ? null : f.N - (f.a + f.b - f.ab); return r; }
+  const AB = f.ab - f.abc, BC = f.bc - f.abc, AC = f.ac - f.abc, r = {'111':f.abc, '110':AB, '011':BC, '101':AC, '100':f.a - AB - AC - f.abc, '010':f.b - AB - BC - f.abc, '001':f.c - AC - BC - f.abc};
+  r['000'] = f.N == null ? null : f.N - Object.values(r).reduce((s, v) => s + v, 0); return r;
+}
+const CTASK = {2:{both:['11'], onlyA:['10'], onlyB:['01'], union:['10', '11', '01'], neither:['00'], exactly:['10', '01'], N:K2, total:['11']},
+  3:{union:K3.slice(0, 7), none:['000'], onlyA:['100'], onlyB:['010'], onlyC:['001'], exactly1:['100', '010', '001'], exactly2:['110', '101', '011'], all:['111'], aOrBnotC:['100', '010', '110'], notA:['010', '001', '011']}};
+const CTW = {both:'both', onlyA:'only A', onlyB:'only B', union:'at least one', neither:'neither', exactly:'exactly one', N:'n(U)', total:'the total', none:'none', onlyC:'only C', exactly1:'exactly one', exactly2:'exactly two', all:'all three', aOrBnotC:'A or B but not C', notA:'not A but at least one other'};
+const n4 = (v, f) => fmt(v, 0) + (f && f.pct ? '%' : '');
+function ctVal(d){ const f = ctFull(d), r = ctRegs(f); if (d.ask === 'N') return f.N; if (d.ask === 'total') return d.both * 100 / f.ab; return CTASK[f.k][d.ask].reduce((s, x) => s + r[x], 0); }
+function ctMk(d){
+  const f = ctFull(d), r = ctRegs(f), v = ctVal(d), st = [], N = f.N, un = f.k === 2 ? f.a + f.b - f.ab : null, q = x => n4(x, f);
+  if (d.kind === 'findBoth') st.push(`At least one = n(U) − neither = ${q(d.N)} − ${q(d.ne)} = ${q(un)}`, `n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = ${q(f.a)} + ${q(f.b)} − ${q(un)} = ${q(f.ab)}`, `Check the regions: only A = ${q(r['10'])}, only B = ${q(r['01'])}`);
+  else if (d.kind === 'onlyGiven') st.push(`Everyone is in at least one set: only A + both + only B = ${q(N)}`, `${q(d.oA)} + ${q(d.ab)} + x = ${q(N)}`, `x = ${q(N)} − ${q(d.oA + d.ab)} = ${q(r['01'])}`);
+  else if (d.kind === 'findN') st.push(`n(A ∪ B) = ${q(f.a)} + ${q(f.b)} − ${q(f.ab)} = ${q(un)}`, `n(U) = n(A ∪ B) + n(neither) = ${q(un)} + ${q(d.ne)} = ${q(N)}`);
+  else if (d.kind === 'least') st.push(`n(A ∪ B) = n(A) + n(B) − n(A ∩ B), and n(A ∪ B) can be at most n(U) = ${q(N)}`, `${q(f.a + f.b)} − n(A ∩ B) ≤ ${q(N)} ⇒ n(A ∩ B) ≥ ${q(f.a + f.b)} − ${q(N)} = ${q(f.ab)}`, `The least value happens when nobody is outside both sets`);
+  else if (d.kind === 'pct') st.push(`Work per 100: at least one = 100 − ${d.pn} = ${100 - d.pn}%`, `Both = ${d.pa} + ${d.pb} − ${100 - d.pn} = ${f.ab}%`, `${f.ab}% of the total = ${fmt(d.both, 0)} ⇒ total = ${fmt(d.both, 0)} × 100 ÷ ${f.ab} = ${fmt(v, 0)}`);
+  else if (d.kind === 'fromUnion') st.push(`n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = ${q(f.a)} + ${q(f.b)} − ${q(d.un)} = ${q(f.ab)}`, `n(A − B) = n(A) − n(A ∩ B) = ${q(f.a)} − ${q(f.ab)} = ${q(r['10'])}`);
+  else if (f.k === 2){ st.push(`Fill the middle first: both = ${q(f.ab)}`, `Only A = ${q(f.a)} − ${q(f.ab)} = ${q(r['10'])}; only B = ${q(f.b)} − ${q(f.ab)} = ${q(r['01'])}`, `n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = ${q(f.a)} + ${q(f.b)} − ${q(f.ab)} = ${q(un)}`);
+    if (N != null) st.push(`Neither = n(U) − n(A ∪ B) = ${q(N)} − ${q(un)} = ${q(r['00'])}`);
+    if (d.ask === 'exactly') st.push(`Exactly one = only A + only B = ${q(r['10'])} + ${q(r['01'])}`); }
+  else { const U = Object.entries(r).filter(([x]) => x !== '000').reduce((s, [, y]) => s + y, 0);
+    st.push(`Region method: fill from the centre. All three = ${q(f.abc)}`, `Exactly two: A∩B only = ${q(f.ab)} − ${q(f.abc)} = ${q(r['110'])}; B∩C only = ${q(f.bc)} − ${q(f.abc)} = ${q(r['011'])}; A∩C only = ${q(f.ac)} − ${q(f.abc)} = ${q(r['101'])}`,
+      `Only one: A only = ${q(f.a)} − ${q(r['110'])} − ${q(r['101'])} − ${q(f.abc)} = ${q(r['100'])}; B only = ${q(r['010'])}; C only = ${q(r['001'])}`,
+      `At least one = ${q(f.a)} + ${q(f.b)} + ${q(f.c)} − ${q(f.ab)} − ${q(f.bc)} − ${q(f.ac)} + ${q(f.abc)} = ${q(U)}${N != null ? `; none = ${q(N)} − ${q(U)} = ${q(r['000'])}` : ''}`);
+    if (!['union', 'none', 'onlyA', 'onlyB', 'onlyC', 'all'].includes(d.ask)) st.push(`${CTW[d.ask][0].toUpperCase() + CTW[d.ask].slice(1)} = ${CTASK[3][d.ask].map(x => q(r[x])).join(' + ')}`); }
+  if (Object.values(r).some(x => x != null && x < 0)) st.push(`A region is negative (${q(Math.min(...Object.values(r).filter(x => x != null)))}), so these data are impossible: n(A ∪ B) cannot exceed n(U).`);
+  if (d.note) st.push(d.note);
+  const a = fmt(v, 0); st.push(`Answer: <b>${a}</b>`); return {steps:st, a};
+}
+function ctScene(it, t){
+  const d = it.d, f = ctFull(d), r = ctRegs(f), k = f.k, order = k === 2 ? [['11'], ['10', '01'], ['00']] : [['111'], ['110', '011', '101'], ['100', '010', '001'], ['000']];
+  const S = order.length + 1, done = Math.min(S, Math.floor(t * S + 1e-9)), labels = {};
+  order.forEach((grp, j) => grp.forEach(x => { if (r[x] == null) return; labels[x] = j < done ? (/^0+$/.test(x) ? (k === 2 ? 'neither ' : 'none ') : '') + n4(r[x], f) : '?'; }));
+  $('#l4ctG').innerHTML = v4SVG(k, {id:'ct', labels, hl:done === S ? new Set(CTASK[k][d.ask]) : null, aria:'region counts filled from the centre'});
+  const lines = k === 2 ? [`both (centre) = ${n4(f.ab, f)}`, `only A = ${n4(r['10'], f)}, only B = ${n4(r['01'], f)}`, r['00'] == null ? 'n(U) not given' : `neither = ${n4(r['00'], f)}`, `asked: ${CTW[d.ask]} (shaded)`]
+    : [`all three (centre) = ${n4(f.abc, f)}`, `exactly two: ${n4(r['110'], f)}, ${n4(r['011'], f)}, ${n4(r['101'], f)}`, `only one: ${n4(r['100'], f)}, ${n4(r['010'], f)}, ${n4(r['001'], f)}`, r['000'] == null ? 'n(U) not given' : `none = ${n4(r['000'], f)}`, `asked: ${CTW[d.ask]} (shaded)`];
+  $('#l4ctR').innerHTML = `<ol class="steps">${lines.map((x, j) => `<li ${j < done ? '' : 'style="opacity:.25"'}>${x}</li>`).join('')}</ol>` + fin4(it.a, done === S);
+}
+const ctLoad = it => { const f = ctFull(it.d), N = f.N == null ? (f.k === 2 ? f.a + f.b - f.ab : f.a + f.b + f.c - f.ab - f.bc - f.ac + f.abc) : f.N;
+  const vals = [N, f.a, f.b, f.c || 0, f.ab, f.bc || 0, f.ac || 0, f.abc || 0]; ['nU', 'nA', 'nB', 'nC', 'nAB', 'nBC', 'nAC', 'nABC'].forEach((id, i) => { const el = $('#' + id); if (el) el.value = vals[i]; }); fire4('#nU', N);
+  playLoop('l4ct', 4, t => ctScene(it, t), 1); };
+const NEWS = {N:60, a:25, b:26, c:26, ab:11, bc:8, ac:9, abc:3}, RBI = {N:1000, a:650, b:520, c:480, ab:350, bc:240, ac:280, abc:150};
+const CT_ITEMS = () => [
+  it4('Ex 15: tea and coffee', 'Book', '20 family members; 12 like tea (A), 15 like coffee (B); everyone likes at least one. How many like both?', {kind:'findBoth', N:20, a:12, b:15, ne:0, ask:'both'}, ctMk),
+  it4('Ex 16: Hindi or English', 'Book', '400 people speak Hindi (A) or English (B) or both; 230 speak only Hindi and 70 speak both. How many speak only English?', {kind:'onlyGiven', N:400, oA:230, ab:70, ask:'onlyB'}, ctMk),
+  it4('Ex 17: 10 speak neither', 'Book', 'Of 70 people, 45 speak Hindi (A), 33 English (B) and 10 neither. How many speak both?', {kind:'findBoth', N:70, a:45, b:33, ne:10, ask:'both'}, ctMk),
+  it4('Ex 18: phone and car owners', 'Book', '25% of families own a phone (A), 15% a car (B), 65% neither; 2000 families own both. How many families are there?', {kind:'pct', pa:25, pb:15, pn:65, both:2000, ask:'total'}, ctMk),
+  it4('Ex 19: are the data correct?', 'Book', '500 car owners: 400 own car A, 200 own car B, 50 own both. Find n(A ∪ B) and decide whether the data are correct.', {kind:'two', N:500, a:400, b:200, ab:50, ask:'union'}, ctMk),
+  it4('Ex 20: find n(U)', 'Book', 'n(A) = 200, n(B) = 300, n(A ∩ B) = 100. For what n(U) is n(A′ ∩ B′) = 300?', {kind:'findN', a:200, b:300, ab:100, ne:300, ask:'N'}, ctMk),
+  it4('Ex 21: least number who like both', 'Book', '1000 consumers: 720 like product A, 450 like product B. What is the least number who like both?', {kind:'least', N:1000, a:720, b:450, ask:'both'}, ctMk),
+  it4('Ex 22: exactly one newspaper', 'Book', '60 people: 25 read H (A), 26 read T (B), 26 read I (C); 11 read H & T, 8 read T & I, 9 read H & I, 3 read all three. How many read exactly one?', Object.assign({kind:'three', ask:'exactly1'}, NEWS), ctMk),
+  it4('Ex 22: at least one newspaper', 'Book', 'Same newspapers: how many read at least one?', Object.assign({kind:'three', ask:'union'}, NEWS), ctMk),
+  it4('Maths and Science: neither', 'Book', '100 students: 72 like Maths (A), 65 Science (B), 58 both. How many like neither?', {kind:'two', N:100, a:72, b:65, ab:58, ask:'neither', note:'The book key prints 79; that is n(A ∪ B), the number who like at least one.'}, ctMk),
+  it4('Three sports: exactly two', 'Book', '50 students: Cricket 30 (A), Football 25 (B), Basketball 20 (C); C&F 10, F&B 12, C&B 8, all three 5. How many play exactly two?', {kind:'three', N:50, a:30, b:25, c:20, ab:10, bc:12, ac:8, abc:5, ask:'exactly2'}, ctMk),
+  it4('RBI case: only cards', 'Book', '1000 young adults: UPI 650 (A), wallets 520 (B), cards 480 (C); UPI & wallets 350, wallets & cards 240, UPI & cards 280, all three 150. How many use only cards?', Object.assign({kind:'three', ask:'onlyC'}, RBI), ctMk),
+  it4('RBI case: exactly two methods', 'Book', 'Same RBI data: how many use exactly two methods?', Object.assign({kind:'three', ask:'exactly2'}, RBI), ctMk),
+  it4('RBI case: UPI or wallets but not cards', 'Book', 'Same RBI data: how many use UPI or wallets but not cards?', Object.assign({kind:'three', ask:'aOrBnotC'}, RBI), ctMk),
+  it4('RBI case: not UPI, at least one other', 'Book', 'Same RBI data: how many do not use UPI but use at least one other method?', Object.assign({kind:'three', ask:'notA'}, RBI), ctMk),
+  it4('RBI case: how many use none?', 'Book', 'Same RBI data: how many of the 1000 use none of the three?', Object.assign({kind:'three', ask:'none', note:'The book says 80 use none, but its own figures give n(A ∪ B ∪ C) = 930, so none = 70.'}, RBI), ctMk),
+  it4('NEP electives: only Financial Literacy', 'Book', '600 students: AI 280 (A), Financial Literacy 240 (B), Env. Science 200 (C); AI & FL 110, FL & ES 70, AI & ES 90, all three 40. How many take only Financial Literacy?', {kind:'three', N:600, a:280, b:240, c:200, ab:110, bc:70, ac:90, abc:40, ask:'onlyB'}, ctMk),
+  it4('n(A − B) from n(A ∪ B)', 'Book', 'n(A) = 15, n(B) = 20, n(A ∪ B) = 28. Find n(A − B).', {kind:'fromUnion', a:15, b:20, un:28, ask:'onlyA'}, ctMk),
+  it4('Passed both tests', 'Book', '70 students: 35 failed Test I (A), 28 failed Test II (B), 21 failed both. How many passed both (failed neither)?', {kind:'two', N:70, a:35, b:28, ab:21, ask:'neither'}, ctMk),
+  it4('Shoppers paying by UPI and card', 'Commerce', 'Of 200 shoppers, 120 paid by UPI (A), 90 by card (B) and 40 used both on different days. How many used neither (paid only cash)?', {kind:'two', N:200, a:120, b:90, ab:40, ask:'neither'}, ctMk, 'The cash-only share tells the shop how much cash to keep for change and how many people a card-reader offer could convert.'),
+  it4('Total reach of two ad campaigns', 'Commerce', 'A TV ad reached 5,000 people (A), an Instagram ad 3,500 (B); 1,200 saw both. How many people did the campaign reach in all?', {kind:'two', a:5000, b:3500, ab:1200, ask:'union'}, ctMk, 'Adding 5,000 + 3,500 double-counts the 1,200 who saw both. Media planners pay for reach, so they subtract the overlap.'),
+  it4('Accounting software survey', 'Commerce', '300 small firms: 180 use Tally (A), 150 use Excel (B) for accounts and 20 use neither. How many use both?', {kind:'findBoth', N:300, a:180, b:150, ne:20, ask:'both'}, ctMk, 'Firms using both tools are the market for a Tally-to-Excel export feature.'),
+  it4('Three products: bought exactly one', 'Commerce', '500 customers: product A 220, B 180, C 160; A & B 60, B & C 50, A & C 40, all three 20. How many bought exactly one product?', {kind:'three', N:500, a:220, b:180, c:160, ab:60, bc:50, ac:40, abc:20, ask:'exactly1'}, ctMk, 'Single-product buyers are the target for bundle offers ("add B for ₹99").'),
+  it4('Three products: bought none', 'Commerce', 'Same 500 customers: how many bought none of the three products?', {kind:'three', N:500, a:220, b:180, c:160, ab:60, bc:50, ac:40, abc:20, ask:'none'}, ctMk, 'Visitors who bought nothing measure how well the store converts footfall into sales.'),
+  it4('Bank: least with both accounts', 'Commerce', 'A bank branch has 800 customers: 600 have a savings account (A), 350 have a fixed deposit (B). At least how many have both?', {kind:'least', N:800, a:600, b:350, ask:'both'}, ctMk, 'A guaranteed minimum overlap is useful when planning a joint offer: at least this many customers qualify.'),
+  it4('Readers in percent: find the total', 'Exam', 'In a survey 60% read paper A, 45% read paper B and 15% read neither. If 300 people read both, how many were surveyed?', {kind:'pct', pa:60, pb:45, pn:15, both:300, ask:'total'}, ctMk),
+];
+function ctGen(){
+  const ctx = pick([['students', 'like', 'music', 'dance', 'art'], ['customers', 'use', 'UPI', 'cards', 'wallets'], ['shoppers', 'bought', 'tea', 'coffee', 'juice'], ['firms', 'advertise on', 'TV', 'radio', 'social media'], ['employees', 'opted for', 'health cover', 'a pension plan', 'meal cards']]);
+  if (Math.random() < .5){ const oA = rnd(5, 40), oB = rnd(5, 40), ab = rnd(3, 25), ne = rnd(1, 20), a = oA + ab, b = oB + ab, N = a + b - ab + ne;
+    const kind = pick(['two', 'two', 'findBoth', 'findN']);
+    if (kind === 'findBoth') return it4(`Find both (${ctx[2]} & ${ctx[3]})`, 'New', `Of ${N} ${ctx[0]}, ${a} ${ctx[1]} ${ctx[2]} (A), ${b} ${ctx[1]} ${ctx[3]} (B) and ${ne} ${ctx[1]} neither. How many ${ctx[1]} both?`, {kind, N, a, b, ne, ask:'both'}, ctMk);
+    if (kind === 'findN') return it4('Find n(U)', 'New', `n(A) = ${a}, n(B) = ${b}, n(A ∩ B) = ${ab} and ${ne} are in neither set. Find n(U).`, {kind, a, b, ab, ne, ask:'N'}, ctMk);
+    const ask = pick(['onlyA', 'onlyB', 'union', 'neither', 'exactly']);
+    return it4(`${CTW[ask]} (${ctx[2]} / ${ctx[3]})`, 'New', `Of ${N} ${ctx[0]}, ${a} ${ctx[1]} ${ctx[2]} (A), ${b} ${ctx[1]} ${ctx[3]} (B) and ${ab} ${ctx[1]} both. How many ${ctx[1]} ${({onlyA:'only ' + ctx[2], onlyB:'only ' + ctx[3], union:'at least one', neither:'neither', exactly:'exactly one of the two'})[ask]}?`, {kind:'two', N, a, b, ab, ask}, ctMk); }
+  const abc = rnd(2, 8), AB = rnd(2, 10), BC = rnd(2, 10), AC = rnd(2, 10), A = rnd(5, 20), B = rnd(5, 20), C = rnd(5, 20), ne = rnd(0, 12);
+  const a = A + AB + AC + abc, b = B + AB + BC + abc, c = C + AC + BC + abc, N = A + B + C + AB + BC + AC + abc + ne, ask = pick(['union', 'none', 'exactly1', 'exactly2', 'onlyA', 'onlyB', 'onlyC', 'aOrBnotC', 'notA']);
+  return it4(`${CTW[ask]} (three sets)`, 'New', `${N} ${ctx[0]}: ${a} ${ctx[1]} ${ctx[2]} (A), ${b} ${ctx[3]} (B), ${c} ${ctx[4]} (C); ${AB + abc} A & B, ${BC + abc} B & C, ${AC + abc} A & C, ${abc} all three. How many ${ctx[1]} ${({union:'at least one', none:'none', exactly1:'exactly one', exactly2:'exactly two', onlyA:'only ' + ctx[2], onlyB:'only ' + ctx[3], onlyC:'only ' + ctx[4], aOrBnotC:`${ctx[2]} or ${ctx[3]} but not ${ctx[4]}`, notA:`not ${ctx[2]} but at least one other`})[ask]}?`,
+    {kind:'three', N, a, b, c, ab:AB + abc, bc:BC + abc, ac:AC + abc, abc, ask}, ctMk);
+}
+
+/* =============== 4 · Power set: every new element doubles the list =============== */
+const PSL = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'];
+function psSet(d){ if (d.kind === 'ppe') return ['∅']; if (d.kind === 'pe') return []; if (d.S) return d.S; const n = d.kind === 'inv' ? Math.round(Math.log2(d.N)) : d.kind === 'invP' ? Math.round(Math.log2(d.P + 1)) : d.kind === 'diff' ? psDiff(d.D).m : d.n; return PSL.slice(0, n); }
+function psDiff(D){ let n = 0, q = D; while (q % 2 === 0){ q /= 2; n++; } return {n, m:n + Math.round(Math.log2(q + 1)), q}; }
+function psVal(d){ const n = psSet(d).length;
+  return {sub:2 ** n, proper:2 ** n - 1, nonempty:2 ** n - 1, withEl:2 ** (n - 1), ppe:2, pe:1, inv:n, invP:n, diff:d.kind === 'diff' ? psDiff(d.D).m : n}[d.kind]; }
+function psMk(d){
+  const S = psSet(d), n = S.length, v = psVal(d), two = `${n} element${n === 1 ? '' : 's'}: each is either in a subset or out (2 choices each)`, st = [];
+  if (d.kind === 'sub') st.push(two, `Number of subsets = 2${sup0(n)} = ${fmt(2 ** n, 0)}`);
+  if (d.kind === 'proper') st.push(two, `Subsets = 2${sup0(n)} = ${2 ** n}`, `Proper subsets leave out the set itself: ${2 ** n} − 1 = ${v}`);
+  if (d.kind === 'nonempty') st.push(two, `Subsets = 2${sup0(n)} = ${2 ** n}`, `Leave out the empty choice ∅: ${2 ** n} − 1 = ${v}`);
+  if (d.kind === 'withEl') st.push(`Put ${d.x} in every subset; the other ${n - 1} elements are still free (in or out)`, `2${sup0(n - 1)} = ${v}`, `Check: exactly half of the 2${sup0(n)} = ${2 ** n} subsets contain ${d.x}`);
+  if (d.kind === 'ppe') st.push('P(∅) = {∅}: one element (2⁰ = 1)', 'P(P(∅)) = P({∅}) = {∅, {∅}}: 2¹ = 2 elements', 'The book\'s MCQ key prints 0 for n(P(∅)); the correct value is 1, so this answer is 2.');
+  if (d.kind === 'pe') st.push('∅ has no elements: n = 0', 'Its only subset is ∅ itself, so P(∅) = {∅} and n(P(∅)) = 2⁰ = 1', 'The book\'s MCQ key prints 0: that is wrong.');
+  if (d.kind === 'inv') st.push(`n(P(A)) = 2ⁿ = ${d.N}`, `${d.N} = 2${sup0(n)}`, `So n = ${n}`);
+  if (d.kind === 'invP') st.push(`Proper subsets = 2ⁿ − 1 = ${d.P}`, `2ⁿ = ${d.P + 1} = 2${sup0(n)}`, `So n = ${n}`);
+  if (d.kind === 'diff'){ const r = psDiff(d.D); st.push(`2ᵐ − 2ⁿ = ${d.D}. Take out the common factor: 2ⁿ(2ᵐ⁻ⁿ − 1) = ${d.D}`, `${d.D} = ${2 ** r.n} × ${r.q}, and ${r.q} is odd, so 2ⁿ = ${2 ** r.n} ⇒ n = ${r.n}`, `2ᵐ⁻ⁿ − 1 = ${r.q} ⇒ 2ᵐ⁻ⁿ = ${r.q + 1} ⇒ m − n = ${r.m - r.n}`, `m = ${r.m}, n = ${r.n}. Check: ${2 ** r.m} − ${2 ** r.n} = ${d.D}`); }
+  const a = fmt(v, 0); st.push(`Answer: <b>${a}</b>`); return {steps:st, a};
+}
+function psList(S){ let L = [[]]; S.forEach(e => { L = L.concat(L.map(s => s.concat([e]))); }); return L; }
+function psScene(it, t){
+  const d = it.d, S = psSet(d), n = S.length, total = 2 ** n, prog = t * n, j = Math.min(n, Math.floor(prog + 1e-9)), end = t >= 1 - 1e-9;
+  const shownN = j >= n ? total : 2 ** j + Math.floor((prog - j) * 2 ** j);
+  if (n <= 4){ const L = psList(S).slice(0, shownN), fresh = j < n ? 2 ** j : -1;
+    const dim = s => end && ((d.kind === 'proper' && s.length === n) || (d.kind === 'nonempty' && s.length === 0) || (d.kind === 'withEl' && !s.includes(d.x)));
+    $('#l4psG').innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;font-family:var(--f-mono);min-height:90px;align-content:flex-start">${L.map((s, i) => `<span class="badge ${i >= fresh && fresh > 0 && !end ? 'big' : dim(s) ? 'ghost' : ''}" style="${dim(s) ? 'text-decoration:line-through' : ''}">${s.length ? '{' + s.join(', ') + '}' : '∅'}</span>`).join('')}</div>
+      <p class="note">${end ? `All 2${sup0(n)} = ${total} subsets.${d.kind === 'proper' ? ' Crossed out: the set itself (not proper).' : d.kind === 'nonempty' ? ' Crossed out: ∅ (no choice made).' : d.kind === 'withEl' ? ` Kept: the ${total / 2} that contain ${d.x}.` : ''}` : j < n ? `Adding <b>${S[j]}</b>: copy every subset so far and put ${S[j]} in the copy (yellow).` : ''}</p>`; }
+  else { const W = 420, H = 210, bw = (W - 40) / (n + 1), sc = (H - 50) / total; let g = `<line class="axis" x1="20" x2="${W - 10}" y1="${H - 26}" y2="${H - 26}"/>`;
+    for (let i = 0; i <= n; i++){ const h = (i <= j ? 2 ** i : 0) * sc; const x = 26 + i * bw;
+      if (i <= j) g += `<rect x="${x.toFixed(1)}" y="${(H - 26 - h).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" style="fill:${i === j ? 'var(--accent)' : 'var(--a2)'};opacity:.85"/><text x="${(x + bw * .35).toFixed(1)}" y="${(H - 30 - h).toFixed(1)}" text-anchor="middle" style="font-size:11px;fill:var(--ink)">${2 ** i}</text>`;
+      g += `<text x="${(x + bw * .35).toFixed(1)}" y="${H - 10}" text-anchor="middle" style="font-size:11px;fill:var(--muted)">${i === 0 ? 'start' : '+' + S[i - 1]}</text>`; }
+    $('#l4psG').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto" role="img" aria-label="number of subsets doubling">${g}</svg><p class="note">Too many to list (${fmt(total, 0)}), so the bars show the count doubling with each new element.</p>`; }
+  $('#l4psR').innerHTML = tbl4(['step', 'subsets so far'], [['start', '1 (just ∅)']].concat(S.map((e, i) => [`add ${e}`, i < j ? `${2 ** i} × 2 = ${2 ** (i + 1)}` : '…'])), j) + fin4(it.a, end);
+}
+const psLoad = it => { const S = psSet(it.d); if (S.length && S.length <= 6 && S.join(', ').length <= 24 && it.d.kind !== 'ppe') fire4('#psIn', S.join(', ')); playLoop('l4ps', 1.2 + 0.8 * Math.max(1, S.length), t => psScene(it, t), 1); };
+const PS_ITEMS = () => [
+  it4('Subsets of {a, b, c, d}', 'Book', 'How many subsets does {a, b, c, d} have?', {kind:'sub', S:['a', 'b', 'c', 'd']}, psMk),
+  it4('List P({1, 2, 3})', 'Book', 'Write the power set of A = {1, 2, 3}. How many elements does P(A) have?', {kind:'sub', S:[1, 2, 3]}, psMk),
+  it4('5 elements: subsets', 'Book', 'A set has 5 elements. How many subsets does it have?', {kind:'sub', n:5}, psMk),
+  it4('5 elements: proper subsets', 'Book', 'A set has 5 elements. How many proper subsets does it have?', {kind:'proper', n:5}, psMk),
+  it4('n(A) = 4: proper subsets', 'Book', 'n(A) = 4. How many proper subsets does A have?', {kind:'proper', S:['p', 'q', 'r', 's']}, psMk),
+  it4('2ᵐ − 2ⁿ = 56', 'Book', 'Two sets have m and n elements; the first has 56 more subsets than the second. Find m.', {kind:'diff', D:56}, psMk),
+  it4('n(P(∅))', 'Book', 'A = ∅. Find n(P(A)).', {kind:'pe'}, psMk),
+  it4('n(P(P(∅)))', 'Book', 'A = ∅. How many elements does P(P(A)) have?', {kind:'ppe'}, psMk),
+  it4('Subsets of {1, 2, 3} containing 1', 'Book', 'How many subsets of {1, 2, 3} contain the element 1?', {kind:'withEl', S:[1, 2, 3], x:1}, psMk),
+  it4('Coffee add-ons', 'Commerce', 'A café offers 4 add-ons: shot, syrup, cream, ice. A customer may choose any of them (or none). How many different orders of add-ons are possible?', {kind:'sub', S:['shot', 'syrup', 'cream', 'ice']}, psMk, 'Every subset is a different product the till must price. 4 add-ons already give 16 variants; that is why menus limit add-ons.'),
+  it4('Bank alerts (at least one)', 'Commerce', 'A bank lets a customer pick alerts by SMS, Email, App, WhatsApp and IVR; at least one must be chosen. How many choices are possible?', {kind:'nonempty', S:['SMS', 'Email', 'App', 'WhatsApp', 'IVR']}, psMk, 'Leaving out ∅ is a business rule: the bank must be able to reach every customer.'),
+  it4('Pizza toppings', 'Commerce', 'A pizza shop has 6 toppings and allows any combination (even a plain pizza). How many different pizzas can it sell?', {kind:'sub', n:6}, psMk, '64 combinations from just 6 toppings: "build your own" menus feel huge without stocking more items.'),
+  it4('Bundles that include delivery', 'Commerce', 'A store sells 5 services: Delivery, Gift wrap, Warranty, Install, Insurance. How many bundles include Delivery?', {kind:'withEl', S:['Delivery', 'Gift wrap', 'Warranty', 'Install', 'Insurance'], x:'Delivery'}, psMk, 'Half of all bundles contain any one service: useful to estimate how often a service is chosen when bundles are equally likely.'),
+  it4('Branch expansion plans', 'Commerce', 'A firm may open a branch in any of Pune, Kochi and Agra (or none this year). How many expansion plans are there?', {kind:'sub', S:['Pune', 'Kochi', 'Agra']}, psMk, 'Listing all 8 plans before choosing is how a board compares options: none, single cities, pairs and all three.'),
+  it4('n(P(A)) = 64: find n(A)', 'Exam', 'n(P(A)) = 64. Find n(A).', {kind:'inv', N:64}, psMk),
+  it4('127 proper subsets: find n', 'Exam', 'A set has 127 proper subsets. How many elements does it have?', {kind:'invP', P:127}, psMk),
+  it4('2ᵐ − 2ⁿ = 112', 'Exam', 'Two sets have m and n elements; the first has 112 more subsets than the second. Find m.', {kind:'diff', D:112}, psMk),
+];
+function psGen(){
+  const kind = pick(['sub', 'proper', 'nonempty', 'withEl', 'inv', 'invP', 'diff']), n = rnd(2, 7);
+  if (kind === 'inv') return it4(`n(P(A)) = ${2 ** n}`, 'New', `n(P(A)) = ${2 ** n}. Find n(A).`, {kind, N:2 ** n}, psMk);
+  if (kind === 'invP') return it4(`${2 ** n - 1} proper subsets`, 'New', `A set has ${2 ** n - 1} proper subsets. How many elements does it have?`, {kind, P:2 ** n - 1}, psMk);
+  if (kind === 'diff'){ const nn = rnd(1, 5), mm = nn + rnd(1, 4), D = 2 ** mm - 2 ** nn; return it4(`2ᵐ − 2ⁿ = ${D}`, 'New', `Two sets have m and n elements; the first has ${D} more subsets than the second. Find m.`, {kind, D}, psMk); }
+  const S = PSL.slice(0, n);
+  if (kind === 'withEl') return it4(`Subsets containing a (n = ${n})`, 'New', `How many subsets of ${set4(S)} contain a?`, {kind, S, x:'a'}, psMk);
+  return it4(`${({sub:'Subsets', proper:'Proper subsets', nonempty:'Non-empty subsets'})[kind]}, n = ${n}`, 'New', `How many ${({sub:'subsets', proper:'proper subsets', nonempty:'non-empty subsets'})[kind]} does ${set4(S)} have?`, {kind, S}, psMk);
+}
+
+/* =============== 5 · Intervals on the number line =============== */
+const ivI = a => ({lo:a[0] === '-∞' ? -Infinity : a[0], hi:a[1] === '∞' ? Infinity : a[1], lc:a[2], hc:a[3]});
+const ivS = J => `${J.lc ? '[' : '('}${isFinite(J.lo) ? m4(J.lo) : M + '∞'}, ${isFinite(J.hi) ? m4(J.hi) : '∞'}${J.hc ? ']' : ')'}`;
+const ivSB = J => isFinite(J.lo) && isFinite(J.hi) ? `${m4(J.lo)} ${J.lc ? '≤' : '<'} x ${J.hc ? '≤' : '<'} ${m4(J.hi)}` : isFinite(J.lo) ? `x ${J.lc ? '≥' : '>'} ${m4(J.lo)}` : `x ${J.hc ? '≤' : '<'} ${m4(J.hi)}`;
+function ivInter(a, b){ const lo = Math.max(a.lo, b.lo), hi = Math.min(a.hi, b.hi), lc = a.lo === b.lo ? a.lc && b.lc : a.lo > b.lo ? a.lc : b.lc, hc = a.hi === b.hi ? a.hc && b.hc : a.hi < b.hi ? a.hc : b.hc;
+  return lo > hi || (lo === hi && !(lc && hc)) ? null : {lo, hi, lc, hc}; }
+function ivUnion(a, b){ return {lo:Math.min(a.lo, b.lo), hi:Math.max(a.hi, b.hi), lc:a.lo === b.lo ? a.lc || b.lc : a.lo < b.lo ? a.lc : b.lc, hc:a.hi === b.hi ? a.hc || b.hc : a.hi > b.hi ? a.hc : b.hc}; }
+function ivRes(d){ const A = ivI(d.I1), B = d.I2 ? ivI(d.I2) : null;
+  if (d.kind === 'len') return {J:A, a:fmt(A.hi - A.lo, 0)};
+  if (d.kind === 'write') return {J:A, a:ivS(A)};
+  if (d.kind === 'inter'){ const J = ivInter(A, B); return {J, a:J ? ivS(J) : '∅'}; }
+  const J = ivUnion(A, B); return {J, a:ivS(J)}; }
+const endW = (J, left) => left ? (isFinite(J.lo) ? `${m4(J.lo)} ${J.lc ? 'included ⇒ [' : 'excluded ⇒ ('}` : `no left end (−∞) ⇒ (`) : (isFinite(J.hi) ? `${m4(J.hi)} ${J.hc ? 'included ⇒ ]' : 'excluded ⇒ )'}` : `no right end (∞) ⇒ ) (∞ is never included)`);
+function ivMk(d){
+  const A = ivI(d.I1), B = d.I2 ? ivI(d.I2) : null, R = ivRes(d), st = [];
+  if (d.kind === 'write') st.push(`≤ or ≥ means the end point is included: square bracket. < or > means excluded: round bracket`, `Left end: ${endW(A, true)}`, `Right end: ${endW(A, false)}`);
+  if (d.kind === 'len') st.push(`The length of (a, b), [a, b), (a, b] or [a, b] is b − a: brackets do not change it`, `${m4(A.hi)} − (${m4(A.lo)}) = ${fmt(A.hi - A.lo, 0)}`);
+  if (d.kind === 'inter'){ st.push(`Draw ${ivS(A)} and ${ivS(B)} on one number line`); if (R.J) st.push(`The common part starts at the larger left end: ${endW(R.J, true)}`, `and stops at the smaller right end: ${endW(R.J, false)}`); else st.push(`They have no point in common${A.hi === B.lo || B.hi === A.lo ? ' (the shared end point is excluded from one of them)' : ''}`); }
+  if (d.kind === 'union') st.push(`Draw ${ivS(A)} and ${ivS(B)}; they overlap, so the union is one interval`, `It starts at the smaller left end: ${endW(R.J, true)}`, `and ends at the larger right end: ${endW(R.J, false)}`);
+  if (d.note) st.push(d.note);
+  st.push(`Answer: <b>${R.a}</b>`); return {steps:st, a:R.a};
+}
+function ivScene(it, t){
+  const d = it.d, A = ivI(d.I1), B = d.I2 ? ivI(d.I2) : null, R = ivRes(d), fins = [A.lo, A.hi].concat(B ? [B.lo, B.hi] : []).filter(isFinite);
+  let lo = Math.min(...fins), hi = Math.max(...fins); if (lo === hi){ lo -= 4; hi += 4; } const pad = (hi - lo) * .18; lo -= pad; hi += pad;
+  const W = 560, H = 190, X = v => 20 + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - 40);
+  const bar = (I, y, col, u, lab) => { if (!I || u <= 0) return ''; const x0 = X(I.lo), x1 = x0 + (X(I.hi) - x0) * u;
+    return `<line x1="${x0.toFixed(1)}" x2="${x1.toFixed(1)}" y1="${y}" y2="${y}" style="stroke:${col};stroke-width:6"/>${isFinite(I.lo) ? `<circle cx="${x0.toFixed(1)}" cy="${y}" r="6" style="fill:${I.lc ? col : 'var(--paper)'};stroke:${col};stroke-width:2"/>` : `<path d="M${x0 + 8},${y - 7} L${x0},${y} L${x0 + 8},${y + 7}" fill="none" style="stroke:${col};stroke-width:2"/>`}${u >= 1 ? (isFinite(I.hi) ? `<circle cx="${x1.toFixed(1)}" cy="${y}" r="6" style="fill:${I.hc ? col : 'var(--paper)'};stroke:${col};stroke-width:2"/>` : `<path d="M${x1 - 8},${y - 7} L${x1},${y} L${x1 - 8},${y + 7}" fill="none" style="stroke:${col};stroke-width:2"/>`) : ''}<text x="${(x0 + 2).toFixed(1)}" y="${y - 11}" style="font-size:12px;fill:${col};font-weight:700">${lab}</text>`; };
+  const u1 = sg4(t, 0, B ? .33 : .5), u2 = B ? sg4(t, .33, .66) : 0, u3 = sg4(t, B ? .66 : .5, 1);
+  let g = ''; niceTicks(lo, hi, 7).forEach(v => g += `<line x1="${X(v)}" x2="${X(v)}" y1="150" y2="156" class="axis"/><text x="${X(v)}" y="172" text-anchor="middle" style="font-size:11px">${fmt(v, 2)}</text>`);
+  g += `<line class="axis" x1="16" x2="${W - 16}" y1="153" y2="153"/>` + bar(A, 34, 'var(--a2)', u1, B ? 'first ' + ivS(A) : (d.kind === 'write' ? ivSB(A) : ivS(A))) + bar(B, 72, 'var(--a1)', u2, B ? 'second ' + ivS(B) : '');
+  if (u3 > 0){ if (d.kind === 'len'){ const y = 112; g += `<line x1="${X(A.lo)}" x2="${X(A.lo) + (X(A.hi) - X(A.lo)) * u3}" y1="${y}" y2="${y}" style="stroke:var(--accent);stroke-width:2" marker-end="url(#ivar)"/><text x="${(X(A.lo) + X(A.hi)) / 2}" y="${y - 8}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--accent)">${u3 >= 1 ? 'length ' + R.a : ''}</text>`; }
+    else if (R.J) g += bar(R.J, B ? 112 : 80, 'var(--accent)', u3, ({inter:'∩ ', union:'∪ ', write:'interval '})[d.kind] + (u3 >= 1 ? R.a : ''));
+    else if (u3 >= 1) g += `<text x="${W / 2}" y="112" text-anchor="middle" style="font-weight:700;fill:var(--neg)">no common point: ∅</text>`; }
+  $('#l4ivG').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto" role="img" aria-label="intervals on the number line"><defs><marker id="ivar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>${g}</svg>`;
+  $('#l4ivR').innerHTML = `<ul class="clean"><li>● filled dot = end point included ([ or ])</li><li>○ open dot = excluded (( or ))</li><li>an arrow = the interval runs on to ∞</li></ul>` + fin4(it.a, t >= 1 - 1e-9);
+}
+const ivLoad = it => { const A = ivI(it.d.I1), B = it.d.I2 ? ivI(it.d.I2) : A, plain = J => ivS(J).replace(/−/g, '-'); fire4('#i1', plain(A)); fire4('#i2', plain(B)); playLoop('l4iv', 3.5, t => ivScene(it, t), 1); };
+const IV_ITEMS = () => [
+  it4('Length of (2, 7)', 'Book', 'Find the length of the interval (2, 7).', {kind:'len', I1:[2, 7, false, false]}, ivMk),
+  it4('Length of [−3, 4)', 'Book', 'Find the length of the interval [−3, 4).', {kind:'len', I1:[-3, 4, true, false]}, ivMk),
+  it4('[0, 3] ∪ [2, 6)', 'Book', 'On the real line A = [0, 3] and B = [2, 6). Find A ∪ B.', {kind:'union', I1:[0, 3, true, true], I2:[2, 6, true, false]}, ivMk),
+  it4('[0, 3] ∩ [2, 6)', 'Book', 'Same A and B: find A ∩ B.', {kind:'inter', I1:[0, 3, true, true], I2:[2, 6, true, false]}, ivMk),
+  it4('[1, 4] ∩ (3, 7)', 'Book', 'Find [1, 4] ∩ (3, 7).', {kind:'inter', I1:[1, 4, true, true], I2:[3, 7, false, false]}, ivMk),
+  it4('−3 < x ≤ 4 as an interval', 'Book', 'Write {x ∈ R : −3 < x ≤ 4} as an interval.', {kind:'write', I1:[-3, 4, false, true]}, ivMk),
+  it4('−5 < x < 0 as an interval', 'Book', 'Write {x ∈ R : −5 < x < 0} as an interval.', {kind:'write', I1:[-5, 0, false, false]}, ivMk),
+  it4('4 ≤ x ≤ 9 as an interval', 'Book', 'Write {x ∈ R : 4 ≤ x ≤ 9} as an interval.', {kind:'write', I1:[4, 9, true, true]}, ivMk),
+  it4('x ≥ 0 as an interval', 'Book', 'Write {x ∈ R : x ≥ 0} as an interval.', {kind:'write', I1:[0, '∞', true, false]}, ivMk),
+  it4('−2 ≤ x < 5 as an interval', 'Book', 'Write {x ∈ R : −2 ≤ x < 5} as an interval (self-check).', {kind:'write', I1:[-2, 5, true, false]}, ivMk),
+  it4('Free delivery from ₹499', 'Commerce', 'An app gives free delivery on orders of ₹499 or more. Write the order values (in ₹) that get free delivery as an interval.', {kind:'write', I1:[499, '∞', true, false]}, ivMk, 'Every "minimum order" rule is an interval [a, ∞). Pricing teams move a to change average order value.'),
+  it4('Vaccine cold chain', 'Commerce', 'Vaccines must be stored between 2 °C and 8 °C, both included. How wide (in °C) is the safe band?', {kind:'len', I1:[2, 8, true, true]}, ivMk, 'A 6-degree band is the whole margin a cold-storage firm works within; its sensors raise an alarm outside [2, 8].'),
+  it4('Tax slab as an interval', 'Commerce', 'A tax slab covers income more than ₹3,00,000 and up to ₹7,00,000. Write it as an interval (in ₹).', {kind:'write', I1:[300000, 700000, false, true]}, ivMk, 'Slabs are half-open intervals so that every income falls in exactly one slab: no gaps and no double taxing at 3,00,000.'),
+  it4('Two offers: both apply', 'Commerce', 'Offer 1 is valid on bills in [1000, 5000]; offer 2 on bills in (3000, 8000). For which bill values (₹) do both offers apply?', {kind:'inter', I1:[1000, 5000, true, true], I2:[3000, 8000, false, false]}, ivMk, 'The intersection is where the shop loses most margin; finance checks it before approving stacked offers.'),
+  it4('Two offers: at least one applies', 'Commerce', 'Same offers: for which bill values does at least one offer apply?', {kind:'union', I1:[1000, 5000, true, true], I2:[3000, 8000, false, false]}, ivMk, 'The union is the total range of bills that see some discount.'),
+  it4('Loan age limit', 'Commerce', 'A bank lends to applicants aged 21 or more and below 60. Write the eligible ages as an interval.', {kind:'write', I1:[21, 60, true, false]}, ivMk, 'Eligibility rules are intervals; written with brackets they leave no doubt about the boundary ages 21 and 60.'),
+  it4('(−∞, 2] ∩ [−1, ∞)', 'Exam', 'Find (−∞, 2] ∩ [−1, ∞).', {kind:'inter', I1:['-∞', 2, false, true], I2:[-1, '∞', true, false]}, ivMk),
+  it4('(1, 5) ∪ [5, 9]', 'Exam', 'Find (1, 5) ∪ [5, 9].', {kind:'union', I1:[1, 5, false, false], I2:[5, 9, true, true]}, ivMk),
+  it4('[2, 5) ∩ [5, 8]', 'Exam', 'Find [2, 5) ∩ [5, 8].', {kind:'inter', I1:[2, 5, true, false], I2:[5, 8, true, true]}, ivMk),
+];
+function ivGen(){
+  const kind = pick(['write', 'len', 'inter', 'union']), br = () => Math.random() < .5;
+  if (kind === 'write' || kind === 'len'){ const a = rnd(-8, 6), b = a + rnd(1, 9), inf = kind === 'write' && Math.random() < .25, I1 = inf ? (br() ? [a, '∞', br(), false] : ['-∞', b, false, br()]) : [a, b, br(), br()];
+    const J = ivI(I1); return it4(kind === 'len' ? `Length of ${ivS(J)}` : `Write ${ivSB(J)}`, 'New', kind === 'len' ? `Find the length of the interval ${ivS(J)}.` : `Write {x ∈ R : ${ivSB(J)}} as an interval.`, {kind, I1}, ivMk); }
+  const a = rnd(-6, 4), c = a + rnd(1, 4), b = c + rnd(1, 4), dd = b + rnd(1, 4), nested = Math.random() < .3;
+  const I1 = [a, nested ? dd : b, br(), br()], I2 = nested ? [c, b, br(), br()] : [c, dd, br(), br()];
+  return it4(`${ivS(ivI(I1))} ${kind === 'inter' ? '∩' : '∪'} ${ivS(ivI(I2))}`, 'New', `Find ${ivS(ivI(I1))} ${kind === 'inter' ? '∩' : '∪'} ${ivS(ivI(I2))}.`, {kind, I1, I2}, ivMk);
+}
+
+/* =============== 6 · Relations: A × B grid, test each pair, read domain and range =============== */
+const RL4 = {gt:['x > y', (x, y) => x > y], lt:['x < y', (x, y) => x < y], div:['x divides y', (x, y) => y % x === 0], even:['x − y is even', (x, y) => (x - y) % 2 === 0], odd:['x − y is odd', (x, y) => Math.abs(x - y) % 2 === 1],
+  x4:['4x − y = 0', (x, y) => 4 * x === y], p7:['y = x + 7', (x, y) => y === x + 7], m3:['y = x − 3', (x, y) => y === x - 3], dbl:['y = 2x', (x, y) => y === 2 * x], sqeq:['x² = y²', (x, y) => x * x === y * y],
+  univ:['x + y ∈ N (every pair)', () => true], empty:['x/y < 0', (x, y) => x / y < 0], list:['the given pairs', (x, y, d) => d.pairs.some(p => p[0] === x && p[1] === y)], cap:['(x, y) also in B × A', (x, y, d) => d.B.includes(x) && d.A.includes(y)]};
+RULES.push(['y = x + 7', (x, y) => y === x + 7], ['y = x − 3', (x, y) => y === x - 3], ['4x − y = 0', (x, y) => 4 * x === y], ['x² = y²', (x, y) => x * x === y * y]);
+const RLW = {gt:0, lt:1, div:2, dbl:4, odd:5, even:6, univ:7, empty:8, p7:10, m3:11, x4:12, sqeq:13};
+function rlPairs(d){ const f = RL4[d.rule][1], R = []; d.A.forEach(x => d.B.forEach(y => { if (f(x, y, d)) R.push([x, y]); })); return R; }
+function rlMk(d){
+  const R = rlPairs(d), p = d.A.length, q = d.B.length, pq = p * q, dom = sortV([...new Set(R.map(r => r[0]))]), ran = sortV([...new Set(R.map(r => r[1]))]), st = [];
+  let a;
+  if (['R', 'n', 'dom', 'ran'].includes(d.ask)){ st.push(`A × B has ${p} × ${q} = ${pq} pairs; keep the pairs with ${RL4[d.rule][0]}`, `R = ${prs4(R)} (${R.length} pair${R.length === 1 ? '' : 's'})`, `Domain = first elements = ${set4(dom)}; range = second elements = ${set4(ran)}; co-domain = B = ${set4(d.B)}`);
+    a = d.ask === 'R' ? prs4(R) : d.ask === 'n' ? String(R.length) : set4(d.ask === 'dom' ? dom : ran); }
+  if (d.ask === 'nrel'){ st.push(`n(A × B) = ${p} × ${q} = ${pq}`, 'Every subset of A × B (including ∅ and A × B itself) is a relation', `Number of relations = 2${sup0(pq)} = ${fmt(2 ** pq, 0)}`); a = fmt(2 ** pq, 0); }
+  if (d.ask === 'nAxB'){ st.push(`n(A × B) = n(A) × n(B) = ${p} × ${q} = ${pq}`, `Check: the number of relations is 2${sup0(pq)} = ${fmt(2 ** pq, 0)}`); a = String(pq); }
+  if (d.ask === 'cap'){ st.push(`A pair is in both A × B and B × A only if both entries lie in A ∩ B = ${set4(sortV(d.A.filter(x => d.B.includes(x))))}`, '(A × B) ∩ (B × A) = (A ∩ B) × (A ∩ B)'); a = prs4(R); }
+  if (d.ask === 'missing'){ const all = []; d.A.forEach(x => d.B.forEach(y => all.push([x, y]))); const miss = all.filter(([x, y]) => !d.pairs.some(r => r[0] === x && r[1] === y));
+    st.push(`${d.names || 'A × B'} = ${prs4(all)} (${pq} pairs)`, `Already there: ${prs4(R)}`, `Still missing: ${prs4(miss)}`); a = String(miss.length); }
+  if (d.note) st.push(d.note);
+  st.push(`Answer: <b>${a}</b>`); return {steps:st, a};
+}
+function rlScene(it, t){
+  const d = it.d, A = d.A, B = d.B, p = A.length, q = B.length, f = RL4[d.rule][1], all = [];
+  A.forEach(x => B.forEach(y => all.push([x, y, !!f(x, y, d)])));
+  const nShow = Math.ceil(sg4(t, 0, .3) * all.length), nTest = Math.floor(sg4(t, .3, .85) * all.length + 1e-9), end = t >= 1 - 1e-9, kept = all.slice(0, nTest).filter(r => r[2]);
+  const long = A.concat(B).some(x => m4(x).length > 2), cs = Math.max(20, Math.min(32, 300 / Math.max(p, q))), gx = 40, gyTop = 16, Hg = gyTop + cs * q, W1 = gx + cs * p + 10;
+  const sp = Math.min(28, 430 / Math.max(p, q)), Ha = 34 + sp * Math.max(p, q), H = Math.max(Hg + (long ? 70 : 46), Ha + 10), xa = W1 + 50, xb = W1 + 220, W = xb + 60;
+  let g = '';
+  A.forEach((x, i) => g += long ? `<text transform="translate(${gx + cs * i + cs / 2},${Hg + 10}) rotate(40)" style="font-size:11px">${m4(x)}</text>` : `<text x="${gx + cs * i + cs / 2}" y="${Hg + 16}" text-anchor="middle" style="font-size:11px">${m4(x)}</text>`);
+  B.forEach((y, j) => g += `<text x="${gx - 6}" y="${Hg - cs * j - cs / 2 + 4}" text-anchor="end" style="font-size:11px">${m4(y)}</text>`);
+  all.forEach(([x, y, on], k) => { if (k >= nShow) return; const cx = gx + cs * A.indexOf(x) + cs / 2, cy = Hg - cs * B.indexOf(y) - cs / 2, tested = k < nTest, cur = k === nTest && nTest < all.length && t > .3;
+    g += `<circle cx="${cx}" cy="${cy}" r="${tested && on ? 7 : 3.5}" style="fill:${tested ? (on ? 'var(--accent)' : 'var(--line)') : 'var(--muted)'};${cur ? 'stroke:var(--a1);stroke-width:3' : ''}"><title>(${m4(x)}, ${m4(y)})</title></circle>`; });
+  const yA = i => 34 + sp * i + sp / 2, yB = j => 34 + sp * j + sp / 2, inDom = new Set(kept.map(r => r[0])), inRan = new Set(kept.map(r => r[1]));
+  kept.forEach(([x, y]) => g += `<line x1="${xa + 26}" y1="${yA(A.indexOf(x))}" x2="${xb - 26}" y2="${yB(B.indexOf(y))}" style="stroke:var(--a1);stroke-width:1.4" marker-end="url(#rlar)"/>`);
+  const pill = (x, cx, cy, hot) => { const w = Math.max(24, m4(x).length * 7 + 12); return `<rect x="${cx - w / 2}" y="${cy - 10}" width="${w}" height="20" rx="10" style="fill:${hot ? 'var(--accent)' : 'var(--accent-soft)'};stroke:var(--accent)"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" style="font-size:11px;fill:${hot ? 'var(--paper)' : 'var(--ink)'}">${m4(x)}</text>`; };
+  A.forEach((x, i) => g += pill(x, xa, yA(i), end && inDom.has(x))); B.forEach((y, j) => g += pill(y, xb, yB(j), end && inRan.has(y)));
+  g += `<text x="${xa}" y="20" text-anchor="middle" style="font-weight:700;fill:var(--ink)">A</text><text x="${xb}" y="20" text-anchor="middle" style="font-weight:700;fill:var(--ink)">B</text><text x="${gx - 30}" y="${H - 6}" style="font-size:11px;fill:var(--muted)">grid: A across, B up</text>`;
+  $('#l4rlG').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:min(100%,${Math.round(W * 1.2)}px);height:auto" role="img" aria-label="A × B grid and arrow diagram"><defs><marker id="rlar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a1)"/></marker></defs>${g}</svg>`;
+  const cur = all[Math.min(nTest, all.length - 1)];
+  $('#l4rlR').innerHTML = `<div class="stats-row"><div class="stat"><span>pairs in A × B</span><b>${nShow} / ${p * q}</b></div><div class="stat acc"><span>kept so far</span><b>${kept.length}</b></div></div>
+    <p class="note">${t <= .3 ? 'Listing every pair of A × B (the grid).' : !end && cur ? `Testing (${m4(cur[0])}, ${m4(cur[1])}): ${RL4[d.rule][0]}? <b>${cur[2] ? 'yes, keep it' : 'no'}</b>` : `Domain (dark, left) = ${set4(sortV([...inDom]))}; range (dark, right) = ${set4(sortV([...inRan]))}; co-domain = all of B.`}</p>` + fin4(it.a, end);
+}
+const rlLoad = it => { const d = it.d; if (RLW[d.rule] != null && d.A.concat(d.B).every(x => typeof x === 'number')){ ['#rA', '#rB'].forEach((s, i) => { const el = $(s); if (el) el.value = [d.A, d.B][i].join(','); }); fire4('#rR', String(RLW[d.rule])); }
+  playLoop('l4rl', 2 + Math.min(6, 0.12 * d.A.length * d.B.length), t => rlScene(it, t), 1); };
+const R6 = rng(1, 6);
+const RL_ITEMS = () => [
+  it4('Ex 7: x > y, number of pairs', 'Book', 'A = {1, 2, 3, 4, 5, 6}, R = {(x, y) : x > y} on A. How many pairs does R have?', {A:R6, B:R6, rule:'gt', ask:'n'}, rlMk),
+  it4('Ex 7: domain of x > y', 'Book', 'Same relation (x > y on {1, …, 6}): find its domain.', {A:R6, B:R6, rule:'gt', ask:'dom'}, rlMk),
+  it4('Ex 7: range of x > y', 'Book', 'Same relation: find its range.', {A:R6, B:R6, rule:'gt', ask:'ran'}, rlMk),
+  it4('x divides y on {1, 2, 3, 4, 5, 8}', 'Book', 'A = {1, 2, 3, 4, 5, 8}; R = {(x, y) : x divides y} on A. How many pairs?', {A:[1, 2, 3, 4, 5, 8], B:[1, 2, 3, 4, 5, 8], rule:'div', ask:'n'}, rlMk),
+  it4('a − b even on {1, 2, 3, 4}', 'Book', 'R on A = {1, 2, 3, 4}: R = {(a, b) : a − b is even}. How many elements does R have?', {A:[1, 2, 3, 4], B:[1, 2, 3, 4], rule:'even', ask:'n'}, rlMk),
+  it4('4x − y = 0: range', 'Book', 'A = {1, 2, …, 16}; R = {(x, y) : 4x − y = 0} from A to A. Find the range.', {A:rng(1, 16), B:rng(1, 16), rule:'x4', ask:'ran'}, rlMk),
+  it4('x − y odd: roster form', 'Book', 'A = {1, 2, 3, 6}, B = {2, 4, 8}; R = {(x, y) : x − y is odd}. Write R in roster form.', {A:[1, 2, 3, 6], B:[2, 4, 8], rule:'odd', ask:'R'}, rlMk),
+  it4('y = x + 7, x < 5', 'Book', 'R = {(x, y) : y = x + 7, x ∈ N, x < 5}. Write R in roster form (take B = {8, …, 12}).', {A:[1, 2, 3, 4], B:[8, 9, 10, 11, 12], rule:'p7', ask:'R'}, rlMk),
+  it4('Arrow diagram: y = x − 3', 'Book', 'Arrows go 7 → 4, 8 → 5, 9 → 6 from A = {7, 8, 9} to B = {4, 5, 6, 7}. Write R in roster form.', {A:[7, 8, 9], B:[4, 5, 6, 7], rule:'m3', ask:'R'}, rlMk),
+  it4('Ex 4: subsets of A × B', 'Book', 'A = {2, 3}, B = {4, 5}. How many subsets (relations) does A × B have?', {A:[2, 3], B:[4, 5], rule:'univ', ask:'nrel'}, rlMk),
+  it4('Ex 8: relations on a 3-element set', 'Book', 'n(A) = 3. How many relations are there from A to itself?', {A:[1, 2, 3], B:[1, 2, 3], rule:'univ', ask:'nrel'}, rlMk),
+  it4('MCQ: relations from {1, 2} to {3, 4, 5}', 'Book', 'A = {1, 2}, B = {3, 4, 5}. How many relations from A to B?', {A:[1, 2], B:[3, 4, 5], rule:'univ', ask:'nrel'}, rlMk),
+  it4('MCQ: (A × B) ∩ (B × A)', 'Book', 'A = {1, 2, 3}, B = {2, 3, 4}. Find (A × B) ∩ (B × A).', {A:[1, 2, 3], B:[2, 3, 4], rule:'cap', ask:'cap'}, rlMk),
+  it4('Universal relation x + y ∈ N', 'Book', 'R = {(x, y) : x + y ∈ N} on A = {1, 2, 3, 4, 5}. How many pairs?', {A:rng(1, 5), B:rng(1, 5), rule:'univ', ask:'n', note:'Every pair qualifies: R = A × A, the universal relation.'}, rlMk),
+  it4('Self-check: y = 2x on {1, 2, 3}', 'Book', 'A = {1, 2, 3}, R = {(x, y) : y = 2x} on A. Write R.', {A:[1, 2, 3], B:[1, 2, 3], rule:'dbl', ask:'R'}, rlMk),
+  it4('x² = y² on {−2, …, 2}', 'Book', 'R = {(x, y) : x² = y²} on A = {−2, −1, 0, 1, 2}. How many pairs?', {A:rng(-2, 2), B:rng(-2, 2), rule:'sqeq', ask:'n', note:'x² = y² means y = x or y = −x. The book\'s key for this relation on Z lists only the pairs (x, −x); the pairs (x, x) belong to R too.'}, rlMk),
+  it4('Case 10: routes still to build', 'Book', 'Smart city: B = {R, A, S}, C = {H, U}. Routes (A, H), (S, H), (S, U) already exist. How many routes of B × C still need to be built?', {A:['R', 'A', 'S'], B:['H', 'U'], rule:'list', pairs:[['A', 'H'], ['S', 'H'], ['S', 'U']], ask:'missing', names:'B × C'}, rlMk),
+  it4('Q5: n(A × B)', 'Book', 'n(A) = 3, n(B) = 4. Find n(A × B).', {A:[1, 2, 3], B:['a', 'b', 'c', 'd'], rule:'univ', ask:'nAxB'}, rlMk),
+  it4('Who bought something?', 'Commerce', 'Customers A = {Asha, Ravi, Meena}, products B = {Tea, Milk, Bread}. Today\'s sales: (Asha, Tea), (Asha, Bread), (Ravi, Milk). Find the domain of this relation.', {A:['Asha', 'Ravi', 'Meena'], B:['Tea', 'Milk', 'Bread'], rule:'list', pairs:[['Asha', 'Tea'], ['Asha', 'Bread'], ['Ravi', 'Milk']], ask:'dom'}, rlMk, 'Domain = customers who bought today. Meena is in A but not in the domain: a customer to follow up.'),
+  it4('Price list: range vs co-domain', 'Commerce', 'Items A = {Pen, Book, Bag}, price points B = {10, 50, 400, 500} (₹). Price list: (Pen, 10), (Book, 50), (Bag, 500). Find the range.', {A:['Pen', 'Book', 'Bag'], B:[10, 50, 400, 500], rule:'list', pairs:[['Pen', 10], ['Book', 50], ['Bag', 500]], ask:'ran'}, rlMk, 'Range = prices actually used. ₹400 is in the co-domain but no item has that price: range ≠ co-domain.'),
+  it4('Delivery plans: warehouses → stores', 'Commerce', 'Warehouses A = {W1, W2} may each supply any of the stores B = {S1, S2, S3}. A delivery plan is any set of (warehouse, store) links. How many plans are possible?', {A:['W1', 'W2'], B:['S1', 'S2', 'S3'], rule:'univ', ask:'nrel'}, rlMk, 'Each plan is a relation from A to B. 64 plans from 6 possible links: planners use software to search them.'),
+  it4('Catalogue: products × sizes', 'Commerce', 'A brand sells products A = {Tee, Polo, Hood} in sizes B = {S, M, L, XL}. Each (product, size) pair is one SKU (stock item). How many SKUs?', {A:['Tee', 'Polo', 'Hood'], B:['S', 'M', 'L', 'XL'], rule:'univ', ask:'nAxB'}, rlMk, 'The Cartesian product is the full catalogue; every pair needs its own barcode and stock count.'),
+  it4('Empty relation', 'Exam', 'R = {(x, y) : x/y < 0} on A = {1, 2, 3}. How many pairs does R have?', {A:[1, 2, 3], B:[1, 2, 3], rule:'empty', ask:'n', note:'Natural numbers are positive, so x/y is never negative: R = ∅, the empty relation.'}, rlMk),
+];
+function rlGen(){
+  for (let tries = 0; tries < 200; tries++){
+    if (Math.random() < .25){ const p = rnd(1, 4), q = rnd(1, 4), A = rng(1, p), B = rng(1, q).map(x => x + p); if (p * q > 12) continue;
+      return it4(`Relations: n(A) = ${p}, n(B) = ${q}`, 'New', `A = ${set4(A)}, B = ${set4(B)}. How many relations are there from A to B?`, {A, B, rule:'univ', ask:'nrel'}, rlMk); }
+    const A = rs4(rnd(3, 5), 1, 9), B = rs4(rnd(3, 5), 1, 12), rule = pick(['gt', 'lt', 'div', 'even', 'odd', 'dbl']), ask = pick(['R', 'n', 'dom', 'ran']), R = rlPairs({A, B, rule});
+    if (A.length < 2 || B.length < 2 || !R.length || R.length > 12) continue;
+    return it4(`${RL4[rule][0]}: ${({R:'roster form', n:'number of pairs', dom:'domain', ran:'range'})[ask]}`, 'New', `A = ${set4(A)}, B = ${set4(B)}, R = {(x, y) : ${RL4[rule][0]}, x ∈ A, y ∈ B}. Find ${({R:'R in roster form', n:'the number of pairs in R', dom:'the domain of R', ran:'the range of R'})[ask]}.`, {A, B, rule, ask}, rlMk);
+  }
+  return it4('y = 2x on {1, 2, 3}', 'New', 'A = {1, 2, 3}, R = {(x, y) : y = 2x} on A. Write R.', {A:[1, 2, 3], B:[1, 2, 3], rule:'dbl', ask:'R'}, rlMk);
+}
+
+/* =============== wire the new panels into the existing tabs (add, never remove) =============== */
+function up4(tab, nth, html){ const r0 = RS[tab]; RS[tab] = () => { const h = r0(); let i = -1; for (let k = 0; k <= nth; k++){ i = h.indexOf('</section>', i + 1); if (i < 0) return h + html(); } i += 10; return h.slice(0, i) + html() + h.slice(i); }; }
+up4('venn', 0, () => watch4('l4vn', 'Watch it: build an expression region by region', 'Work from the inside out. Each step shades one part (light), and the last step shades the whole expression (dark). Two expressions are equal exactly when their final pictures match.', 'expression builds up', VN_ITEMS, vnGen, vnLoad) + biz4([
+  ['Customer segments', 'Marketing splits customers into Venn regions: bought A only, B only, both. A − B is the list for a "try B" offer; A ∩ B are the loyal ones.'],
+  ['AND, OR, NOT filters', 'Excel filters, database queries and online-shop search all use ∩ (AND), ∪ (OR) and ′ (NOT). Getting the brackets wrong sends an offer to the wrong people.'],
+  ['De Morgan in policies', '"Not (late or absent)" = "not late and not absent". HR and bank rules are written both ways; De Morgan shows they mean the same thing.']]));
+up4('calc', 0, () => watch4('l4sc', 'Watch it: elements drop into regions, then the answer lights up', 'Every element of U goes into exactly one region. Once they are placed, any operation is just "which regions?" and the elements in those regions are the answer.', 'elements placed, then the operation', SC_ITEMS, scGen, scLoad) + biz4([
+  ['Merging lists without duplicates', 'Two customer lists, two price lists, two supplier lists: the union keeps each entry once. n(A ∪ B) = n(A) + n(B) − n(A ∩ B) is the de-duplication count.'],
+  ['Who is new, who left?', 'B − A = new customers this year, A − B = customers lost, A ∩ B = repeat customers. Retention rate = n(A ∩ B) ÷ n(A).'],
+  ['Choosing suppliers', 'Registered ∩ local ∩ well-rated narrows a long supplier list to the safe ones: each ∩ is one more test passed.']]));
+up4('count', 0, () => watch4('l4ct', 'Watch it: fill the regions from the centre outwards', 'Survey data give totals like n(A) and n(A ∩ B), which overlap. The region method turns them into separate counts: centre first, then the "exactly two" regions, then the "only" regions, then "none".', 'regions fill from the centre', CT_ITEMS, ctGen, ctLoad) + biz4([
+  ['Market surveys', 'How many use our brand and the rival? How many use neither (the untapped market)? Every survey report is a Venn count.'],
+  ['Reach without double counting', 'Ad reach = TV + online − both. Paying for 8,500 "views" when only 7,300 different people saw the ad is a costly mistake.'],
+  ['Catching bad data', 'If a region comes out negative, the survey figures cannot all be true (book Ex 19). Auditors use this check on reported numbers.']]));
+up4('sub', 0, () => watch4('l4ps', 'Watch it: each new element doubles the list of subsets', 'Start with ∅. Add an element: keep every old subset and make a copy with the new element in it. The list doubles each time, so n elements give 2ⁿ subsets.', 'subsets double', PS_ITEMS, psGen, psLoad) + biz4([
+  ['Product options', 'n optional extras give 2ⁿ versions of a product (coffee add-ons, car features, pizza toppings). Firms limit extras to keep stock and pricing simple.'],
+  ['Bundles and plans', 'Any subset of services can be a bundle; "at least one" rules remove ∅ (2ⁿ − 1 bundles).']]));
+up4('sub', 3, () => watch4('l4iv', 'Watch it: intervals on the number line', 'Draw each interval: filled dot = included, open dot = excluded, arrow = goes on to infinity. The intersection is where the bars overlap; the union is everything covered.', 'intervals drawn, then combined', IV_ITEMS, ivGen, ivLoad) + biz4([
+  ['Tax slabs', 'Income-tax slabs are half-open intervals like (3,00,000, 7,00,000]: every income falls in exactly one slab.'],
+  ['Price bands and offers', '"Orders of ₹499 or more" = [499, ∞). When two offers overlap, the intersection is where both discounts stack.'],
+  ['Safe ranges', 'Cold storage [2, 8] °C, loan age [21, 60): quality and eligibility rules are intervals with clear end points.']]));
+up4('rel', 0, () => watch4('l4rl', 'Watch it: build A × B, test every pair, read domain and range', 'First list every pair of A × B (the grid). Then test each pair against the rule: kept pairs become big dots and arrows. Domain = arrows leaving A, range = arrows arriving in B.', 'pairs listed, then tested', RL_ITEMS, rlGen, rlLoad) + biz4([
+  ['Databases', 'A sales table is a relation from customers to products. Joining two tables starts from their Cartesian product.'],
+  ['Price lists', 'Item → price is a relation. Range = prices actually used; co-domain = all allowed price points.'],
+  ['Catalogues and routes', 'Products × sizes = the SKU catalogue; cities × cities = possible routes. The missing pairs show what is still to be built or stocked.']]));

@@ -327,6 +327,102 @@ with sync_playwright() as pw:
     if 'I = 2' not in last('#kgOut') or '13/2' not in last('#pcOut') or '= 0' not in last('#eoOut'): wf.append('extras')
     print('widget check fails', wf)
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
+
+    # ===== upgrade (2026-12): example dropdowns, animations and commerce cards on every concept tab =====
+    import re
+    def numtxt(s):
+        s = re.sub(r'<[^>]+>', ' ', s).replace('−', '-').replace(',', '')
+        out = []
+        for m_ in re.finditer(r'-?\d+(?:\.\d+)?(?:/\d+)?', s):
+            t_ = m_.group(0)
+            try: out.append(float(Fr(t_)))
+            except Exception: pass
+        return out
+    def has_num(s, v, rel=1e-3): return any(abs(u - v) <= rel * max(1, abs(v)) for u in numtxt(s))
+    XTABS = ['anti', 'sub', 'pf', 'parts', 'area', 'econ', 'extra']
+    BOLD = {'e7a':'proper', 'e7b':'not a rational', 'e7c':'improper', 'cs1':'(c)', 'cs2':'(a)', 'cs3':'(b)', 'cs4':'(d)', 'cs5':'(d)'}
+    MULTI = {'e20':[6, 200], 'necon3':[float(CS([40, -1], 10)), float(PS([10, 2], 10))]}
+    def pint(c, a, b): return poly_int(c, b) - poly_int(c, a)
+    NUMX = {'narea1':pint([50, -2], 10, 20), 'narea2':pint([5, 2, 3], 2, 4), 'narea3':pint([100, 20], 0, 3), 'narea4':abs(pint([0, -4, 1], 0, 4)),
+            'narea5':quad(lambda x: L(x) / x, 1, E), 'necon1':CS([50, -2], 10), 'necon2':PS([10, 0, 1], 4)}
+    assert 50 - 2 * 10 == 30 and 10 + 4 ** 2 == 26 and 40 - 10 == 10 + 2 * 10 == 30
+    NUMX = {k: float(v) for k, v in NUMX.items()}
+    # new antiderivative items: the integrand written independently here; the lab's answer must differentiate back to it
+    ANTX = {'nbasic1':('3*x**2-8*x+20', 'x'), 'nbasic2':('1200*sqrt(t)', 't'), 'nbasic3':('50*exp(0.1*t)', 't'), 'nbasic4':('(x-2/x)**2', 'x'),
+            'nsub3':('x**2/(x**3+5)', 'x'), 'nsub4':('(2*x+1)/sqrt(x**2+x+3)', 'x'), 'nsub5':('x*exp(x**2)', 'x'),
+            'npf3':('(x+5)/(x**2+x-6)', 'x'), 'npf4':('x**2/(x**2-1)', 'x'), 'nparts3':('x**3*log(x)', 'x'), 'nparts4':('exp(x)*(1/x-1/x**2)', 'x'), 'nparts5':('x*exp(-x)', 'x')}
+    # new function answers: marginal (independent), the variable, and the condition point
+    FNX = {'nbasic5':('4*x**3-6', 'x', 2, 1), 'nbasic6':('2*x+3', 'x', 1, 6), 'nsub1':('300/(2*x+1)', 'x', 0, 5000), 'nsub2':('40*t/(t**2+9)', 't', 0, 0),
+           'npf1':('10/((x+1)*(x+2))', 'x', 0, 50), 'npf2':('12/((x+1)*(x+4))', 'x', 0, 0), 'nparts1':('100*t*exp(-0.5*t)', 't', 0, 0),
+           'nparts2':('log(x+1)', 'x', 0, 100), 'necon4':('100-4*x', 'x', 0, 0)}
+    def same_f(a, b_, v):
+        fa, fb = pyf(a, v), pyf(b_, v); n_ = 0
+        for x in PTS:
+            u, w = fa(x), fb(x)
+            if math.isfinite(u) and math.isfinite(w):
+                n_ += 1
+                if abs(u - w) > 1e-9 * (1 + abs(u)): return False
+        return n_ >= 3
+    def v4(it):
+        """True/False = the lab item agrees with Python; second value = the number the last step must show (or None)"""
+        i, p = it['id'], it['p'] or {}; par = p.get('par'); v = p.get('v', 'x')
+        if i in ANTX: f_, vv = ANTX[i]; return is_anti(pyf(f_, vv), pyf(p['F'], vv, par)) and same_f(f_, p['f'], vv), None
+        if i in FNX: mf, vv, x0, y0 = FNX[i]; F_ = pyf(p['F'], vv, par); return is_anti(pyf(mf, vv), F_) and abs(F_(x0) - y0) < 1e-6 * (1 + abs(y0)), None
+        if i in NUMX: return it['ans'] is not None and abs(it['ans'] - NUMX[i]) <= 1e-6 * max(1, abs(NUMX[i])), NUMX[i]
+        if i in MULTI: return all(has_num(it['last'], w) for w in MULTI[i]), None
+        if i in BOLD: return BOLD[i] in it['last'], None
+        if i in IND: return is_anti(pyf(IND[i]['f'], par=IND[i].get('par')), pyf(p['F'], v, par), IND[i].get('pts', PTS)), None
+        if i in FNT: return FNT[i][2](pyf(p['F'], FNV.get(i, 'x'), FNP.get(i))), None
+        if i in exp: return it['ans'] is not None and abs(it['ans'] - exp[i]) <= 1e-6 * max(1, abs(exp[i])), exp[i]
+        return None, None
+    GETX = '''k => xbItems('u4' + k).map(x => ({id:x.id, tag:x.tag, tpl:x.tpl, t:x.t, p:JSON.parse(JSON.stringify(x.p || {})), ans:x.ans, last:x.steps[x.steps.length - 1], biz:!!x.biz}))'''
+    LOADX = '''k => { const id = 'u4' + k, el = document.querySelector(`[data-xb="${id}"]`), sel = el.querySelector('select'), n = xbItems(id).length, bad = [];
+      for (let i = 0; i < n; i++){ sel.value = String(i); sel.dispatchEvent(new Event('change', {bubbles:true}));
+        try { for (const t of [0, 0.1, 0.25, 0.4, 0.5, 0.65, 0.8, 0.9, 1]){ PLAY[id].frame(t); if (/NaN|undefined|Infinity/.test(document.getElementById('u4G-' + k).innerHTML + document.getElementById('u4R-' + k).innerText)) bad.push([i, 'NaN at t = ' + t]); } } catch(e){ bad.push([i, String(e)]); continue; }
+        const R = document.getElementById('u4R-' + k), G = document.getElementById('u4G-' + k);
+        if (!/Answer/.test(R.innerText)) bad.push([i, 'no answer at t = 1']);
+        if (/NaN|undefined|Infinity/.test(R.innerText + G.innerHTML)) bad.push([i, 'NaN/undefined in the scene']); }
+      return {n, bad}; }'''
+    xp = {'count':[], 'unverified':[], 'answer':[], 'laststep':[], 'gen':[], 'load':[], 'steps':[], 'play':[], 'biz':[], 'tags':{}}
+    for k in XTABS:
+        pg.click(f'#tabs [data-tab="{k}"]'); pg.wait_for_timeout(200)
+        nb = pg.evaluate('$$(".bizcard").length')
+        if nb < 2: xp['biz'].append((k, nb))
+        items = pg.evaluate(GETX, k); fixed = [x for x in items if x['tag'] != 'New']
+        xp['tags'][k] = {t_: sum(1 for x in fixed if x['tag'] == t_) for t_ in ('Book', 'Commerce', 'Exam')}
+        if len(fixed) < 10: xp['count'].append((k, len(fixed)))
+        for it in fixed:
+            ok, num = v4(it)
+            if ok is None: xp['unverified'].append((k, it['id']))
+            elif not ok: xp['answer'].append((k, it['id'], it['t']))
+            if num is not None and not has_num(it['last'], num): xp['laststep'].append((k, it['id'], it['last'][:80]))
+            if not it['last'].startswith('Answer: <b>'): xp['laststep'].append((k, it['id'], 'last step is not "Answer: <b>…"'))
+        r = pg.evaluate(LOADX, k)
+        if r['bad']: xp['load'].append((k, r['bad'][:4]))
+        sel = f'[data-xb="u4{k}"]'
+        pg.evaluate(f'''() => {{ const s = document.querySelector('{sel} select'); s.value = '0'; s.dispatchEvent(new Event('change', {{bubbles:true}})); }}''')
+        pg.click(f'{sel} [data-xb-step]'); n1 = pg.evaluate(f"$$('{sel} .xb-st li').filter(x => !x.hidden).length")
+        pg.click(f'{sel} [data-xb-all]'); n2 = pg.evaluate(f"[$$('{sel} .xb-st li').filter(x => !x.hidden).length, $$('{sel} .xb-st li').length]")
+        if n1 != 1 or n2[0] != n2[1]: xp['steps'].append((k, n1, n2))
+        pg.click(f'[data-play="u4{k}"]')
+        try: pg.wait_for_function(f'document.querySelector(\'[data-play="u4{k}"]\').textContent.includes("Replay")', timeout=9000)
+        except Exception: xp['play'].append((k, 'did not reach t = 1'))
+        for v_ in (0, 500, 1000):
+            pg.evaluate(f'''() => {{ const s = document.querySelector('[data-scrub="u4{k}"]'); s.value = {v_}; s.dispatchEvent(new Event('input')); }}''')
+            if abs(pg.evaluate(f'PLAY["u4{k}"].t') - v_ / 1000) > 1e-9: xp['play'].append((k, 'scrub', v_))
+        pg.screenshot(path=f'{SH}/x_{k}.png', full_page=True)
+        for _ in range(10): pg.click(f'{sel} [data-xb-gen]')
+        gen_items = [x for x in pg.evaluate(GETX, k) if x['tag'] == 'New']
+        for g in gen_items:
+            okg = py_gen(g)
+            if okg is False: xp['gen'].append((k, g['t'], 'Python disagrees'))
+            if any(s in (g['last'] + g['t']) for s in ('NaN', 'undefined', 'Infinity', 'null')): xp['gen'].append((k, g['t'], 'bad text'))
+            if g['ans'] is not None and not has_num(g['last'], g['ans']): xp['gen'].append((k, g['t'], 'last step'))
+        if len(gen_items) < 50: xp['gen'].append((k, 'only', len(gen_items)))
+        r = pg.evaluate(LOADX, k)
+        if r['bad']: xp['load'].append((k, 'generated', r['bad'][:4]))
+    print('xbox items by tag', xp.pop('tags'))
+    for k_, v_ in xp.items(): print('xbox', k_, v_)
     m = b.new_page(viewport={'width':390, 'height':800}); m.goto(URL)
     for t in tabs:
         m.click(f'#tabs [data-tab="{t}"]'); m.wait_for_timeout(150)

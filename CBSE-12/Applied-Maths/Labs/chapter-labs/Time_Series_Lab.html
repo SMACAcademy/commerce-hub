@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 12 Applied Mathematics · Chapter 8 · Unit VI</div><h1>Time Series & Trend Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -406,6 +435,70 @@ const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u =
 function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
 
 /* ================= Class XII · Chapter 8 · Time-based Data (book Unit 6: Index Numbers and Time-based Data) ================= */
 const NOT = '<span class="badge warn">Not in 2026-27 exam</span>';
@@ -1048,6 +1141,339 @@ RD.sheet = () => `
   <li>For even n: mixing the half-year X (±1, ±3) with the year X (±0.5, ±1.5); X for a future year is 2(year − A); the yearly change is 2b, not b.</li>
   <li>Writing the trend line without its origin and X unit; rounding a and b to one decimal before tabulating; not checking ΣY<sub>t</sub> = ΣY.</li>
   <li>Book slips: Ex 9 prints 40.6 and 40.4 (40.06, 40.04); Ex 10 divides "1772/4" (the total is 1762, so 1982 and 1983 are 436.5 and 441.13, not 437.75 and 442.38); Ex 11 adds ΣY to 1065 instead of 1275 (a = 182.14, not 152.14; every trend value is 30 too low); Ex 12 rounds a, b to 5.9, 0.13 (2002 = 6.85, book 6.81); Practice Q10 key divides the 3-year totals by 2 (1.70, 1.77, 1.83, 1.60, 1.73, 1.40, 1.40); Q11 key is 5–10 low after 1812.5 (1717.5, 1796.25, 1902.5, 2148.75, 2398.75) and calls yearly data "seasonal indices"; Q12 key prints 381.5 for 2004 (356.5); Q13 key rounds to 234 + 1.6X (1998 = 245.67 tons, key 245.2); index numbers (extra): 6.10 Q5 key says Fisher (Laspeyres); Q4 key 137 (137.84 ≈ 138); Ex 8 Σp<sub>0</sub>q<sub>0</sub> = 358 (book 359); Q5 and Q7 question years do not match their tables; 6.10 Q1 has no key.</li></ul></section>`;
+
+/* ================= UPGRADE (2026-12-06): an animation, an example dropdown and commerce cards on every concept tab =================
+   x8Scene(id, sc, t) draws scene sc (kind sc.v) at time t ∈ [0, 1] into #<id>G (picture) and #<id>R (working).
+   Dropdown items {t, tag, q, steps, sc, biz?, id? (EX id) | tp + p (template name + parameters) | key (option letter)};
+   template items reuse the templates T of the Examples tab, so no number is typed twice. */
+const x8c = (x, a, b) => Math.max(a, Math.min(b, x)), x8u = (t, a, b) => x8c((t - a) / (b - a), 0, 1), x8e = u => u * u * (3 - 2 * u);
+const x8n = (t, n, a = 0.08, b = 0.92) => t <= a ? 0 : Math.min(n, Math.floor(x8u(t, a, b) * n) + 1);
+const x8stat = (lbl, v, c = '') => `<div class="stat ${c}"><span>${lbl}</span><b>${v}</b></div>`;
+const x8opts = a => '<br>' + a.map((o, i) => `(${'abcd'[i]}) ${o}`).join('<br>');
+const x8light = (s, on) => `<div><i ${on == null ? '' : `style="background:var(${on ? '--pos' : '--neg'})"`}></i><span>${s}</span></div>`;
+const x8rng = (v, f = 0.12) => { const lo = Math.min(...v), hi = Math.max(...v), p = (hi - lo) * f || Math.abs(hi) * 0.1 || 1; return [lo - p, hi + p]; };
+const X8COL = ['var(--a1)', 'var(--a2)', 'var(--a3)', 'var(--accent)', 'var(--neg)'];
+/* a time chart with a sliding band, X-code rows, guide lines, deviation bars and ring marks */
+function x8ch(o){
+  const W = o.W || 560, H = o.H || 290, L = o.L || 52, R = 16, Tp = 16, B = o.xrow2 ? 58 : o.xrow ? 44 : 30;
+  const X = v => L + (v - o.x0) / (o.x1 - o.x0) * (W - L - R), Y = v => H - B - (v - o.y0) / (o.y1 - o.y0) * (H - B - Tp);
+  let g = '';
+  if (o.band){ const [a, b, s] = o.band; g += `<rect x="${X(a)}" y="${Tp}" width="${Math.max(0, X(b) - X(a))}" height="${H - B - Tp}" rx="6" style="fill:color-mix(in srgb,var(--a3) 14%,transparent);stroke:var(--a3);stroke-dasharray:4 3"/>`;
+    if (s) g += `<text x="${x8c((X(a) + X(b)) / 2, L + 60, W - R - 60)}" y="${Tp + 15}" text-anchor="middle" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;fill:var(--a3);font-weight:600">${s}</text>`; }
+  niceTicks(o.y0, o.y1, 5).filter(v => v >= o.y0 && v <= o.y1).forEach(v => g += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${dp(v, 2)}</text>`);
+  const st = o.xstep || Math.max(1, Math.ceil((o.x1 - o.x0) / 12));
+  for (let v = Math.ceil(o.x0); v <= o.x1 + 1e-9; v += st) g += `<text x="${X(v)}" y="${H - B + 15}" text-anchor="middle">${o.xf ? o.xf(v) : v}</text>`;
+  if (o.xrow){ g += `<text x="${L - 6}" y="${H - B + 30}" text-anchor="end" style="fill:var(--a1);font-weight:600">${o.xrowLab || 'X'}</text>`; o.xrow.forEach(([v, s, c]) => g += `<text x="${X(v)}" y="${H - B + 30}" text-anchor="middle" style="fill:${c || 'var(--a1)'};font-weight:600">${s}</text>`); }
+  if (o.xrow2){ g += `<text x="${L - 6}" y="${H - B + 46}" text-anchor="end" style="fill:var(--a2);font-weight:600">${o.xrow2Lab || 'X′'}</text>`; o.xrow2.forEach(([v, s]) => g += `<text x="${X(v)}" y="${H - B + 46}" text-anchor="middle" style="fill:var(--a2);font-weight:600">${s}</text>`); }
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${L}" y1="${Tp}" y2="${H - B}"/>`;
+  (o.hl || []).forEach(([v, s]) => g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--a2);stroke-dasharray:6 4;stroke-width:1.5"/>${s ? `<text x="${L + 6}" y="${Y(v) - 6}" style="fill:var(--a2);font-weight:600">${s}</text>` : ''}`);
+  (o.vl || []).forEach(([v, s]) => g += `<line x1="${X(v)}" x2="${X(v)}" y1="${Tp}" y2="${H - B}" style="stroke:var(--a2);stroke-dasharray:5 4;stroke-width:1.4"/>${s ? `<text x="${X(v) + 5}" y="${Tp + 12}" style="fill:var(--a2);font-weight:600">${s}</text>` : ''}`);
+  (o.segs || []).forEach(([x, a, b, c]) => g += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(a)}" y2="${Y(b)}" style="stroke:${c || 'var(--pos)'};stroke-width:1.8"/>`);
+  (o.series || []).forEach(s => { if (!s.pts.length) return;
+    if (s.line !== false && s.pts.length > 1) g += `<path d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('')}" fill="none" style="stroke:${s.color};stroke-width:${s.w || 2.2};stroke-linejoin:round" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''}/>`;
+    if (s.dots) s.pts.forEach(p => g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${s.r || 3.6}" style="fill:${s.ring ? 'var(--paper)' : s.color};stroke:${s.color};stroke-width:${s.ring ? 2 : 0}"/>`); });
+  (o.marks || []).forEach(m => { const x = X(m.x), y = Y(m.y), left = x > W * 0.62; g += `<circle cx="${x}" cy="${y}" r="7" style="fill:none;stroke:${m.color || 'var(--accent)'};stroke-width:2.4"/>`
+    + (m.label ? `<text x="${left ? x - 10 : x + 10}" y="${m.dy != null ? y + m.dy : y < Tp + 24 ? y + 22 : y - 10}" text-anchor="${left ? 'end' : 'start'}" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;fill:${m.color || 'var(--accent)'};font-weight:600">${m.label}</text>` : ''); });
+  const lg = (o.series || []).filter(s => s.label).map(s => `<span><i class="${s.dash ? 'd' : ''}" style="border-color:${s.color}"></i>${s.label}</span>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${o.aria || 'time-series chart'}">${g}</svg>${lg ? `<div class="lg">${lg}</div>` : ''}`;
+}
+const x8fit = (s, wd) => { s = String(s); const k = Math.floor((wd - 6) / 6.6); return k >= s.length ? s : k >= 3 ? s.slice(0, k - 1) + '.' : ''; };
+const x8svg = (W, H, g, aria) => `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${aria}">${g}</svg>`;
+const X8CC = {trend:'var(--a1)', seasonal:'var(--a2)', cyclical:'var(--a3)', irregular:'var(--neg)'};
+const X8Q = [['Does it come back every year (within the year)?', 'seasonal'], ['Does it come back, but only after several years?', 'cyclical'], ['Is it a one-time shock that never comes back?', 'irregular'], ['Is it a steady long-run direction?', 'trend']];
+const x8wave = p => p === 4 ? Array.from({length:12}, (_, i) => +(40 + 0.8 * i + 6 * SEAS[i % 4]).toFixed(1)) : Array.from({length:3 * p}, (_, i) => +(40 + 1.5 * i + 8 * Math.sin(2 * Math.PI * i / p)).toFixed(1));
+
+const SC8 = {
+  /* what kind of movement: the pattern is drawn, then the four questions are asked in turn */
+  comp(s, t){ const c = s.c, N = c === 'seasonal' ? 16 : 21, f = {trend:i => 10 + 1.2 * i + NZ[i % 24] * 0.8, seasonal:i => 20 + 6 * SEAS[i % 4], cyclical:i => 20 + 8 * Math.sin(2 * Math.PI * i / 12), irregular:i => 20 + 1.5 * NZ[i] + (i === 13 ? -10 : 0)}[c];
+    const m = x8n(t, N, 0.02, 0.6), done = t >= 0.62, k = x8n(t, 4, 0.62, 0.92), col = X8CC[c];
+    const marks = !done ? [] : c === 'seasonal' ? [1, 5, 9, 13].map((i, j) => ({x:i, y:f(i), label:j === 3 ? 'same quarter, every year' : '', color:col})) : c === 'cyclical' ? [3, 15].map((i, j) => ({x:i, y:f(i), label:j ? 'peak again ≈ 12 periods later' : 'peak', color:col}))
+      : c === 'irregular' ? [{x:13, y:f(13), label:'a one-off shock', color:col}] : [{x:20, y:f(20), label:'long-run rise', color:col}];
+    const g = x8ch({x0:-0.5, x1:N - 0.5, y0:c === 'trend' ? 0 : 6, y1:c === 'trend' ? 42 : 34, xstep:1, xf:c === 'seasonal' ? (i => i % 4 === 0 ? `Y${i / 4 + 1}` : '') : (i => i % 4 === 0 ? i : ''),
+      series:[{pts:Array.from({length:m}, (_, i) => [i, f(i)]), color:col, dots:true, r:3, label:c === 'seasonal' ? 'quarterly values' : 'yearly values'}].concat(c === 'trend' && done ? [{pts:[[0, 10], [20, 34]], color:col, dash:'6 4', w:1.4}] : []), marks, aria:`${c} pattern`});
+    return {g, r:`<div class="lights">${X8Q.map(([q, kk], i) => x8light(q, i < k ? kk === c : null)).join('')}</div>${t >= 0.94 ? `<p class="tip" style="margin-top:10px"><b>${NAMEC[c]}.</b> ${WHY[c]}</p>` : `<p class="note" style="margin-top:10px">Watch the shape first; then ask the four questions in order.</p>`}`}; },
+  /* kind of data: units down, time across, cells fill in the order they are recorded */
+  kind(s, t){ const [U, T] = {ts:[1, 10], cross:[8, 1], pooled:[6, 8]}[s.c], cw = 40, ch = 26, L = 92, Tp = 34, W = L + 10 * cw + 10, H = Tp + Math.max(U, 3) * ch + 12, m = x8n(t, U * T, 0.05, 0.8);
+    let g = `<text x="${L}" y="14" style="font-weight:600">time →</text><text x="6" y="${Tp - 8}" style="font-weight:600">units ↓</text>`;
+    for (let j = 0; j < T; j++) g += `<text x="${L + j * cw + cw / 2}" y="${Tp - 6}" text-anchor="middle">${T === 1 ? 'today' : 2016 + j}</text>`;
+    for (let i = 0; i < U; i++){ g += `<text x="${L - 8}" y="${Tp + i * ch + ch / 2 + 4}" text-anchor="end">${U === 1 ? 'one shop' : 'unit ' + (i + 1)}</text>`;
+      for (let j = 0; j < T; j++){ const on = i * T + j < m; g += `<rect x="${L + j * cw + 2}" y="${Tp + i * ch + 2}" width="${cw - 4}" height="${ch - 4}" rx="4" style="fill:${on ? 'var(--a1)' : 'var(--paper)'};stroke:var(--line);opacity:${on ? 0.85 : 1}"/>`; } }
+    const what = {ts:'one variable, recorded period after period', cross:'many units, all at the same point of time', pooled:'many units, each followed over many periods'}[s.c];
+    return {g:x8svg(W, H, g, 'units by time grid'), r:`<div class="stats-row">${x8stat('units', U, 'a1')}${x8stat('time points', T, 'acc')}${x8stat('values', `${Math.min(m, U * T)} / ${U * T}`, 'a2')}</div>
+      <p class="note" style="margin-top:8px">One row = time series · one column = cross-section · a full grid = both together.</p>${t >= 0.85 ? `<p class="tip"><b>${NAMEC[s.c]}:</b> ${what}.</p>` : ''}`}; },
+  /* moving averages: a window of k periods slides along; totals, averages and (even k) centring */
+  ma(s, t){ const {y, y0, k} = s, n = y.length, r = maCalc(y, k), odd = k % 2 === 1, Wn = r.tot.length, h = odd ? (k - 1) / 2 : k / 2, per = s.q ? 'quarter' : 'year', lab = s.q ? (i => qlab(i)) : (i => y0 + i);
+    const j = x8n(t, Wn, 0.1, 0.9) - 1, done = t >= 0.93, nT = odd ? j + 1 : Math.max(0, j), [lo, hi] = x8rng(y);
+    const ser = [{pts:y.map((v, i) => [y0 + i, v]).slice(0, x8n(t, n, 0, 0.1)), color:'var(--accent)', dots:true, label:'data'}];
+    if (!odd) ser.push({pts:r.av.slice(0, j + 1).map((a, i) => [y0 + i + h - 0.5, a]), color:'var(--a2)', dots:true, ring:true, line:false, label:`${k}-${per} averages (between ${per}s)`});
+    ser.push({pts:r.trend.slice(0, nT).map((m, i) => [y0 + i + h, m]), color:'var(--neg)', dots:true, w:2.8, label:odd ? `${k}-${per} moving average` : 'centred moving average (trend)'});
+    const atv = s.at != null ? r.trend[s.at - y0 - h] : null;
+    const g = x8ch({x0:y0 - 0.6, x1:y0 + n - 0.4, y0:lo, y1:hi, xstep:s.q ? 1 : n > 12 ? 2 : 1, xf:s.q ? (v => `${v % 4 ? '' : `Y${v / 4 + 1} `}Q${v % 4 + 1}`) : null, series:ser,
+      band:j >= 0 && !done ? [y0 + j - 0.42, y0 + j + k - 1 + 0.42, `${k}-${per} total ${dp(r.tot[j], 4)}`] : null, marks:done && atv != null ? [{x:s.at, y:atv, label:`${s.at}: ${dp(atv)}`}] : [], aria:'moving-average window'});
+    const rows = y.map((v, i) => { const ti = i - h, has = ti >= 0 && ti < nT, never = ti < 0 || ti >= r.trend.length;
+      return `<tr class="${has && ti === nT - 1 && !done ? 'hot' : ''}"><td>${lab(i)}</td><td>${dp(v, 4)}</td>${odd ? `<td>${has ? dp(r.tot[ti], 4) : ''}</td>` : ''}<td>${has ? `<b>${dp(r.trend[ti])}</b>` : never && t > 0.1 ? '–' : ''}</td></tr>`; }).join('');
+    const cur = j < 0 ? `A window of ${k} ${per}s will slide along the data one ${per} at a time.` : `Window ${lab(j)}–${lab(j + k - 1)}: total ${dp(r.tot[j], 4)}, ÷ ${k} = ${dp(r.av[j], 4)}${odd ? ` → against ${lab(j + h)}` : ` (between ${lab(j + h - 1)} and ${lab(j + h)})`}${!odd && j >= 1 ? `; centred: (${dp(r.av[j - 1], 4)} + ${dp(r.av[j], 4)}) ÷ 2 = ${dp(r.trend[j - 1], 4)} → ${lab(j - 1 + h)}` : ''}`;
+    return {g, r:`<div class="stats-row">${x8stat('period k', `${k} (${odd ? 'odd' : 'even'})`, 'acc')}${x8stat('window', `${Math.max(0, j + 1)} / ${Wn}`, 'a1')}${x8stat('trend values', `${nT} / ${r.trend.length}`, 'a2')}</div>
+      <p class="note" style="margin:8px 0">${done ? `${r.trend.length} trend values; ${h} ${per}${h > 1 ? 's' : ''} lost at each end${atv != null ? `; ${s.at}: <b>${dp(atv)}</b>` : ''}.` : cur}</p>
+      <div class="atw"><table class="atab"><tr><th>${per}</th><th>Y</th>${odd ? `<th>${k}-${per} total</th>` : ''}<th>${odd ? 'moving avg' : 'centred MA'}</th></tr>${rows}</table></div>`}; },
+  /* how many averages: count the window positions */
+  count(s, t){ const {n, k} = s, odd = k % 2 === 1, h = odd ? (k - 1) / 2 : k / 2, Wn = n - k + 1, nt = odd ? Wn : Wn - 1, W = 560, H = 176, L = 20, cw = (W - 2 * L) / n, bx = i => L + i * cw;
+    const j = x8n(t, Wn, 0.08, 0.85) - 1, done = t >= 0.88, cnt = odd ? j + 1 : Math.max(0, j);
+    let g = '';
+    for (let i = 0; i < n; i++){ const lost = done && (i < h || i >= n - h); g += `<rect x="${bx(i) + 2}" y="62" width="${cw - 4}" height="34" rx="5" style="fill:${lost ? 'color-mix(in srgb,var(--neg) 20%,var(--paper))' : 'var(--paper)'};stroke:var(--line)"/><text x="${bx(i) + cw / 2}" y="84" text-anchor="middle">${i + 1}</text>`; }
+    if (j >= 0 && !done) g += `<rect x="${bx(j) + 1}" y="54" width="${k * cw - 2}" height="50" rx="7" style="fill:none;stroke:var(--a3);stroke-width:2.5"/><text x="${x8c(bx(j) + k * cw / 2, 70, W - 70)}" y="44" text-anchor="middle" style="fill:var(--a3);font-weight:600">window ${j + 1}</text>`;
+    if (!odd) for (let i = 0; i <= j && i < Wn; i++) g += `<circle cx="${bx(i + h)}" cy="116" r="5" style="fill:var(--paper);stroke:var(--a2);stroke-width:2"/>`;
+    for (let i = 0; i < cnt; i++) g += `<circle cx="${bx(i + h) + cw / 2}" cy="${odd ? 120 : 138}" r="6" style="fill:var(--neg)"/>`;
+    if (done) g += `<text x="${L}" y="166" style="fill:var(--neg);font-weight:600">${h} lost</text><text x="${W - L}" y="166" text-anchor="end" style="fill:var(--neg);font-weight:600">${h} lost</text>`;
+    return {g:x8svg(W, H, g, 'window positions'), r:`<div class="stats-row">${x8stat('n', n, 'acc')}${x8stat('period k', k, 'a1')}${x8stat('trend values', `${cnt} / ${nt}`, 'a2')}</div>
+      <p class="note" style="margin-top:8px">${odd ? `Odd k: each window gives one average, written against its middle ${'year'} ⇒ n − k + 1 = ${n} − ${k} + 1 = <b>${nt}</b>.` : `Even k: ${Wn} windows give ${Wn} averages between years (hollow); centring neighbouring pairs gives one fewer ⇒ n − k = ${n} − ${k} = <b>${nt}</b>.`}</p>`}; },
+  /* centre two neighbouring averages of an even period */
+  centre(s, t){ const {t1, t2, k} = s, a1 = t1 / k, a2 = t2 / k, c = (a1 + a2) / 2, p1 = t >= 0.05, p2 = t >= 0.38, p3 = t >= 0.7, [lo, hi] = x8rng([a1, a2], 0.8);
+    const g = x8ch({x0:0.4, x1:k + 1.6, y0:lo, y1:hi, xf:v => `year ${v}`, xstep:1, band:p3 ? null : p2 ? [1.58, k + 1.42, `total ${t2}`] : p1 ? [0.58, k + 0.42, `total ${t1}`] : null,
+      series:[{pts:[[k / 2 + 0.5, a1]].concat(p2 ? [[k / 2 + 1.5, a2]] : []).slice(0, p1 ? 2 : 0), color:'var(--a2)', dots:true, ring:true, line:false, label:`${k}-year averages (between years)`}, {pts:p3 ? [[k / 2 + 1, c]] : [], color:'var(--neg)', dots:true, r:5, label:'centred average'}],
+      marks:p3 ? [{x:k / 2 + 1, y:c, label:`centred ${dp(c, 4)}`}] : [], aria:'centring two averages'});
+    return {g, r:`<div class="stats-row">${x8stat('A₁ = T₁/' + k, p1 ? dp(a1, 4) : '…', 'a2')}${x8stat('A₂ = T₂/' + k, p2 ? dp(a2, 4) : '…', 'a2')}${x8stat('centred', p3 ? dp(c, 4) : '…', 'acc')}</div>
+      <p class="note" style="margin-top:8px">A ${k}-year total sits between two years. Average two neighbours: (A₁ + A₂)/2 = (T₁ + T₂)/${2 * k}${p3 ? ` = ${t1 + t2}/${2 * k} = <b>${dp(c, 4)}</b>` : ''}.</p>`}; },
+  /* least squares: code X from the middle, fill the table, draw the line, read off the estimate */
+  ls(s, t){ const {y, y0} = s, r = lsCalc(y, y0), {n, Y, odd, A, X} = r, est = s.est, f = v => r.a + r.b * r.xOf(v);
+    const xS = est != null ? Math.min(y0, est) : y0, xEnd = est != null ? Math.max(y0 + n - 1, est) : y0 + n - 1;
+    const kx = x8n(t, n, 0.1, 0.3), kr = x8n(t, n, 0.32, 0.6), gl = x8u(t, 0.62, 0.82), dv = t >= 0.84, ev = t >= 0.9 && est != null, reach = xS + gl * (xEnd - xS);
+    const [lo, hi] = x8rng(y.concat(r.Yt, est != null ? [f(est)] : []));
+    const ser = [{pts:y.map((v, i) => [Y[i], v]), color:'var(--accent)', dots:true, line:false, r:4.2, label:'data Y'}, {pts:gl ? [[xS, f(xS)], [reach, f(reach)]] : [], color:'var(--neg)', w:2.4, label:'trend line Yₜ = a + bX'},
+      {pts:Y.map((v, i) => [v, r.Yt[i]]).filter(p => gl && p[0] <= reach + 1e-9), color:'var(--neg)', dots:true, ring:true, line:false}];
+    const g = x8ch({x0:xS - 0.6, x1:xEnd + 0.6, y0:lo, y1:hi, xstep:xEnd - xS > 12 ? 2 : 1, xrow:Y.slice(0, kx).map((v, i) => [v, dp(X[i])]).concat(ev ? [[est, dp(r.xOf(est)), 'var(--neg)']] : []),
+      vl:kx ? [[A, `origin ${A}`]] : [], series:ser, segs:dv ? Y.map((v, i) => [v, y[i], r.Yt[i]]) : [], marks:ev ? [{x:est, y:f(est), label:`${est}: ${dp(f(est))}`, color:'var(--neg)'}] : [], aria:'least-squares line'});
+    const rows = Y.slice(0, kr).map((v, i) => `<tr class="${i === kr - 1 && kr < n ? 'hot' : ''}"><td>${v}</td><td>${dp(y[i], 4)}</td><td>${dp(X[i])}</td><td>${dp(X[i] ** 2)}</td><td>${dp(X[i] * y[i], 4)}</td></tr>`).join('')
+      + (kr === n ? `<tr class="hot"><td>Σ</td><td>${dp(r.sY, 4)}</td><td>0</td><td>${dp(r.sXX)}</td><td>${dp(r.sXY, 4)}</td></tr>` : '');
+    return {g, r:`<p class="note" style="margin:0 0 6px">n = ${n} (${odd ? 'odd' : 'even'}) ⇒ origin ${A}; X = ${odd ? `year − ${A}` : `(year − ${A})/0.5, in half-years`}; ΣX = 0.</p>
+      <div class="atw"><table class="atab"><tr><th>year</th><th>Y</th><th>X</th><th>X²</th><th>XY</th></tr>${rows}</table></div>
+      ${gl ? `<div class="stats-row" style="margin-top:8px">${x8stat('a = ΣY/n', dp(r.a, 4), 'a1')}${x8stat('b = ΣXY/ΣX²', dp(r.b, 4), 'a2')}</div><p class="note">Y<sub>t</sub> = ${dp(r.a, 4)} ${sg(r.b)}X${odd ? '' : ` (yearly change 2b = ${dp(2 * r.b, 4)})`}${dv ? '; green bars = Y − Y<sub>t</sub>, they add to 0' : ''}${ev ? `; ${est}: X = ${dp(r.xOf(est))} ⇒ <b>${dp(f(est))}</b>` : ''}.</p>` : ''}`}; },
+  /* a given trend line: code the years, draw the line, put in the asked years */
+  line(s, t){ const h = s.h || 1, f = v => s.a + s.b * (v - s.A) / h, es = s.est || [], x0 = Math.min(s.y0, ...es), x1 = Math.max(s.y1, ...es), N = Math.round(x1 - x0) + 1, yrs = Array.from({length:N}, (_, i) => x0 + i);
+    const kx = x8n(t, N, 0.05, 0.35), gl = x8u(t, 0.38, 0.7), ke = x8n(t, es.length, 0.72, 0.92), done = t >= 0.94, reach = x0 + gl * (x1 - x0);
+    const goalYr = s.goal != null ? yrs.find(v => f(v) >= s.goal) : null, [lo, hi] = x8rng([f(x0), f(x1)].concat(s.goal != null ? [s.goal] : []));
+    const code = v => dp((v - s.A) / h);
+    const g = x8ch({x0:x0 - 0.5, x1:x1 + 0.5, y0:lo, y1:hi, xstep:1, xf:s.xIsX ? null : (v => N > 9 && (v - x0) % 2 ? '' : v), xrow:s.xIsX ? null : yrs.slice(0, kx).map(v => [v, code(v)]),
+      xrow2:s.A2 != null ? yrs.slice(0, kx).map(v => [v, dp(v - s.A2)]) : null, vl:[[s.A, s.xIsX ? 'X = 0' : `origin ${s.A}`]], hl:s.goal != null ? [[s.goal, `target ${s.goal}`]] : [],
+      series:[{pts:gl ? [[x0, f(x0)], [reach, f(reach)]] : [], color:'var(--a1)', w:2.6, label:`Yₜ = ${dp(s.a, 4)} ${sg(s.b)}X`}, {pts:yrs.filter(v => gl && v <= reach + 1e-9).map(v => [v, f(v)]), color:'var(--a1)', dots:true, ring:true, line:false}],
+      marks:es.slice(0, ke).map(e => ({x:e, y:f(e), label:`${e}: ${dp(f(e))}`, color:'var(--neg)'})).concat(done && goalYr != null ? [{x:goalYr, y:f(goalYr), label:`${goalYr}: ${dp(f(goalYr))}`, color:'var(--neg)'}] : []), aria:'trend line'});
+    const sm = s.sums, lines = [];
+    if (sm) lines.push(`ΣX = 0 (middle origin) ⇒ a = ΣY/n = ${sm.sY}/${sm.n} = ${dp(sm.sY / sm.n, 4)}; b = ΣXY/ΣX² = ${sm.sXY}/${sm.sXX} = ${dp(sm.sXY / sm.sXX, 4)}`);
+    if (!s.xIsX) lines.push(`X = ${h === 1 ? `year − ${s.A}` : `(year − ${s.A})/0.5`} (X unit = ${h === 1 ? '1 year' : 'half a year'})${h === 1 ? '' : `; one year = 2 units of X ⇒ yearly change 2b = ${dp(2 * s.b, 4)}`}`);
+    es.slice(0, ke).forEach(e => lines.push(`${e}: X = ${code(e)} ⇒ Y<sub>t</sub> = ${dp(s.a, 4)} ${sg(s.b)} × ${code(e)} = <b>${dp(f(e))}</b>`));
+    if (s.A2 != null && done) lines.push(`New origin ${s.A2}: X = X′ ${sg(s.A2 - s.A, 2)} ⇒ Y<sub>t</sub> = ${dp(f(s.A2), 4)} ${sg(s.b)}X′ — the slope stays, a becomes the old trend value of ${s.A2}`);
+    if (s.goal != null && done) lines.push(`First year with Y<sub>t</sub> ≥ ${s.goal}: ${goalYr} (${goalYr - 1} gives ${dp(f(goalYr - 1))})`);
+    return {g, r:`<div class="stats-row">${x8stat('a', dp(s.a, 4), 'a1')}${x8stat('b', dp(s.b, 4), 'a2')}${x8stat('origin', s.xIsX ? 'X = 0' : s.A, 'acc')}</div><ul class="clean" style="margin-top:8px">${lines.map(l => `<li>${l}</li>`).join('')}</ul>`}; },
+  /* code the years: X from the middle (odd n) or in half-years (even n) */
+  xcode(s, t){ const {y0, n} = s, ex = s.extra || [], odd = n % 2 === 1, A = odd ? y0 + (n - 1) / 2 : y0 + n / 2 - 0.5, h = odd ? 1 : 0.5, yrs = Array.from({length:n}, (_, i) => y0 + i).concat(ex), lo = Math.min(...yrs), hi = Math.max(...yrs);
+    const W = 560, H = 130, L = 34, R = 34, Xp = v => L + (v - lo) / Math.max(1, hi - lo) * (W - L - R), m = x8n(t, yrs.length, 0.15, 0.85), X = yrs.map(v => (v - A) / h);
+    let g = `<line class="axis" x1="${L - 14}" x2="${W - R + 14}" y1="74" y2="74"/><line x1="${Xp(A)}" x2="${Xp(A)}" y1="66" y2="108" style="stroke:var(--a2);stroke-dasharray:5 4"/><text x="${x8c(Xp(A), 70, W - 70)}" y="24" text-anchor="middle" style="fill:var(--a2);font-weight:600">origin ${A} ↓</text>`;
+    yrs.forEach((v, i) => { const isEx = i >= n; g += `<line x1="${Xp(v)}" x2="${Xp(v)}" y1="68" y2="80" style="stroke:var(--ink)"/><text x="${Xp(v)}" y="60" text-anchor="middle" style="${isEx ? 'fill:var(--neg);font-weight:600' : ''}">${v}</text>`;
+      if (i < m) g += `<text x="${Xp(v)}" y="102" text-anchor="middle" style="fill:${isEx ? 'var(--neg)' : 'var(--a1)'};font-weight:700;font-size:15px">${dp(X[i])}</text>`; });
+    const Xd = X.slice(0, n), done = m >= n;
+    return {g:x8svg(W, H, g, 'coding the years'), r:`<div class="stats-row">${x8stat('n', `${n} (${odd ? 'odd' : 'even'})`, 'acc')}${x8stat('origin', A, 'a2')}${x8stat('X unit', odd ? '1 year' : '½ year', 'a1')}</div>
+      <p class="note" style="margin-top:8px">${odd ? `X = year − ${A}: …, −1, 0, 1, …` : `X = (year − ${A})/0.5: …, −3, −1, 1, 3, … (steps of 2 per year)`}${done ? `; ΣX = ${dp(sum(Xd))}, ΣX² = ${dp(sum(Xd.map(x => x * x)))}` : ''}${ex.length && m === yrs.length ? `; ${ex.map((v, i) => `${v} ⇒ X = ${dp(X[n + i])}`).join(', ')}` : ''}.</p>`}; },
+  /* the two methods on the same data, then the forecast that only least squares can make */
+  cmp(s, t){ const {y, y0, k} = s, n = y.length, r = maCalc(y, k), L = lsCalc(y, y0), h = k % 2 ? (k - 1) / 2 : k / 2, yl = y0 + n - 1, est = s.est != null && s.est > yl ? s.est : yl + 1, f = v => L.a + L.b * L.xOf(v);
+    const km = x8n(t, r.trend.length, 0.08, 0.42), gl = x8u(t, 0.45, 0.7), fc = x8u(t, 0.74, 0.9), done = t >= 0.92, kr = x8n(t, 4, 0.74, 0.94), [lo, hi] = x8rng(y.concat([f(y0), f(est)]));
+    const ser = [{pts:y.map((v, i) => [y0 + i, v]), color:'var(--accent)', dots:true, label:'data'}, {pts:r.trend.slice(0, km).map((m, i) => [y0 + i + h, m]), color:'var(--a2)', dots:true, w:2.8, label:`${k}-year ${k % 2 ? '' : 'centred '}moving average`},
+      {pts:gl ? [[y0, f(y0)], [y0 + gl * (n - 1), f(y0 + gl * (n - 1))]] : [], color:'var(--neg)', dash:'7 4', label:'least-squares line'}, {pts:fc ? [[yl, f(yl)], [yl + fc * (est - yl), f(yl + fc * (est - yl))]] : [], color:'var(--neg)', dash:'2 4', w:2.6, label:'forecast'}];
+    const ends = y.map((v, i) => [y0 + i, v]).filter((p, i) => i < h || i >= n - h);
+    const g = x8ch({x0:y0 - 0.6, x1:est + 0.6, y0:lo, y1:hi, xstep:est - y0 > 12 ? 2 : 1, series:ser, marks:done ? ends.map((p, i) => ({x:p[0], y:p[1], label:i ? '' : 'no MA here', color:'var(--a2)', dy:-14})).concat([{x:est, y:f(est), label:`${est}: ${dp(f(est))}`, color:'var(--neg)', dy:-20}]) : [], aria:'moving average and least squares'});
+    const RW = [['a value for every year', 0, 1], ['a forecast', 0, 1], ['a curved trend', 1, 0], ['one objective answer', 0, 1]];
+    return {g, r:`<div class="atw"><table class="atab"><tr><th style="text-align:left">gives …</th><th>MA</th><th>LS</th></tr>${RW.map((x, i) => `<tr><td style="text-align:left">${x[0]}</td><td>${i < kr ? (x[1] ? '✓' : '✗') : ''}</td><td>${i < kr ? (x[2] ? '✓' : '✗') : ''}</td></tr>`).join('')}</table></div>
+      <div class="stats-row" style="margin-top:8px">${x8stat('MA values', `${km} / ${r.trend.length} (of ${n})`, 'a2')}${x8stat('LS line', gl ? `${dp(L.a, 2)} ${sg(L.b, 3)}X` : '…', 'a1')}${x8stat(`trend ${est}`, done ? dp(f(est)) : '…', 'acc')}</div>`}; },
+  /* why "least squares": a guessed line turns into the least-squares line; the squared total falls */
+  sse(s, t){ const L = lsCalc(s.y, s.y0), u = x8e(x8u(t, 0.1, 0.85)), a = s.a0 + (L.a - s.a0) * u, b = s.b0 + (L.b - s.b0) * u, Yt = L.X.map(x => a + b * x), S = sum(s.y.map((v, i) => (v - Yt[i]) ** 2)),
+      S0 = sum(s.y.map((v, i) => (v - s.a0 - s.b0 * L.X[i]) ** 2)), best = sum(s.y.map((v, i) => (v - L.Yt[i]) ** 2)), dev = sum(s.y.map((v, i) => v - Yt[i])), yl = s.y0 + s.y.length - 1, [lo, hi] = x8rng(s.y.concat(Yt, L.Yt));
+    const g = x8ch({x0:s.y0 - 0.6, x1:yl + 0.6, y0:lo, y1:hi, series:[{pts:s.y.map((v, i) => [s.y0 + i, v]), color:'var(--accent)', dots:true, line:false, r:4.2, label:'data'}, {pts:[[s.y0, Yt[0]], [yl, Yt[Yt.length - 1]]], color:'var(--a1)', w:2.4, label:'the line being tried'},
+      {pts:t >= 0.86 ? [[s.y0, L.Yt[0]], [yl, L.Yt[L.Yt.length - 1]]] : [], color:'var(--neg)', dash:'6 4', label:'least squares'}], segs:L.Y.map((v, i) => [v, s.y[i], Yt[i], 'var(--a1)']), aria:'squared deviations'});
+    const pct = S0 > 0 ? x8c(S / S0, 0, 1) * 100 : 0;
+    return {g, r:`<div class="stats-row">${x8stat('line', `${dp(a, 2)} ${sg(b, 3)}X`, 'a1')}${x8stat('Σ(Y − Yₜ)²', dp(S, 2), 'a1')}${x8stat('least possible', dp(best, 2), 'a2')}${x8stat('Σ(Y − Yₜ)', dp(dev, 2), 'acc')}</div>
+      <div style="margin:10px 0 4px;height:14px;border-radius:7px;background:var(--line);overflow:hidden"><div style="height:100%;width:${pct.toFixed(1)}%;background:var(--a1)"></div></div>
+      <p class="note">Bars = deviations Y − Y<sub>t</sub> (X from ${L.A}${L.odd ? '' : ', half-years'}). ${t >= 0.86 ? '<b>No straight line has a smaller Σ(Y − Y<sub>t</sub>)²</b>, and its deviations add to 0.' : 'As the line turns, the total of the squared bars falls.'}</p>`}; },
+  /* price relatives: bars of prices, then read against the base = 100 */
+  rel(s, t){ const b = s.base || 0, p = s.p, rl = p.map(x => x / p[b] * 100), n = p.length, W = 520, H = 270, L = 66, Bm = 36, Tp = 26, top = Math.max(...rl) * 1.18, slot = (W - L - 20) / n, bw = Math.min(70, slot * 0.6), gx = i => L + (i + 0.5) * slot, Yv = v => H - Bm - v / top * (H - Bm - Tp);
+    const grow = x8e(x8u(t, 0.02, 0.4)), sw = t >= 0.45, k = x8n(t, n, 0.45, 0.9);
+    let g = `<line class="axis" x1="${L}" x2="${W - 10}" y1="${H - Bm}" y2="${H - Bm}"/>`;
+    p.forEach((x, i) => { const v = rl[i] * grow; g += `<rect x="${gx(i) - bw / 2}" y="${Yv(v)}" width="${bw}" height="${H - Bm - Yv(v)}" rx="4" style="fill:${i === b ? 'var(--a2)' : 'var(--a1)'};opacity:${i === b ? 0.95 : 0.8}"/><text x="${gx(i)}" y="${H - Bm + 17}" text-anchor="middle">${s.lab[i]}</text>`
+      + (grow >= 1 ? `<text x="${gx(i)}" y="${Yv(v) - 6}" text-anchor="middle" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;font-weight:600">${sw && i < k ? dp(rl[i]) : dp(x, 4)}</text>` : ''); });
+    if (sw) g += `<line x1="${L}" x2="${W - 10}" y1="${Yv(100)}" y2="${Yv(100)}" style="stroke:var(--a2);stroke-dasharray:6 4;stroke-width:1.6"/><text x="${L - 6}" y="${Yv(100) + 4}" text-anchor="end" style="fill:var(--a2);font-weight:600">base 100</text>`;
+    return {g:x8svg(W, H, g, 'price relatives'), r:`<div class="stats-row">${x8stat('base', `${s.lab[b]}: ${p[b]}`, 'a2')}${x8stat('relatives', `${k} / ${n}`, 'a1')}</div><ul class="clean" style="margin-top:8px">${p.slice(0, k).map((x, i) => `<li>${s.lab[i]}: ${x}/${p[b]} × 100 = <b>${dp(rl[i])}</b></li>`).join('')}</ul>${t < 0.45 ? '<p class="note">First the prices themselves …</p>' : ''}`}; },
+  /* index numbers: price the same basket at base and at current prices; the index is the ratio × 100 */
+  idx(s, t){ const it = s.it, ms = [].concat(s.m), fis = ms.includes('fis'), mode = fis ? 'fis' : ms[0];
+    if (mode === 'arel') return SC8.arel(s, t);
+    const w = {sagg:() => 1, wagg:r => r.q0, las:r => r.q0, wrel:r => r.q0, paa:r => r.q1, me:r => r.q0 + r.q1}, wl = {sagg:'', wagg:'q₀', las:'q₀', wrel:'q₀', paa:'q₁', me:'(q₀+q₁)'};
+    const RW = fis ? [['Σp₀q₀', 'p0', w.las], ['Σp₁q₀', 'p1', w.las], ['Σp₀q₁', 'p0', w.paa], ['Σp₁q₁', 'p1', w.paa]] : [[`Σp₀${wl[mode]}`, 'p0', w[mode]], [`Σp₁${wl[mode]}`, 'p1', w[mode]]];
+    const k = x8n(t, it.length, 0.05, 0.65), tot = RW.map(([, f, ww]) => sum(it.map(r => r[f] * ww(r)))), part = RW.map(([, f, ww]) => sum(it.slice(0, k).map(r => r[f] * ww(r)))), mx = Math.max(...tot);
+    const W = 560, Lb = 100, Bw = W - Lb - 84, rh = 40, Tp = 12, H = Tp + RW.length * rh + (fis ? 14 : 0) + 8; let g = '';
+    RW.forEach(([lab, f, ww], i) => { const y = Tp + i * rh + (fis && i > 1 ? 14 : 0); let x = Lb;
+      g += `<text x="${Lb - 8}" y="${y + 20}" text-anchor="end" style="font-weight:600">${lab}</text><rect x="${Lb}" y="${y + 4}" width="${Bw}" height="24" rx="4" style="fill:none;stroke:var(--line)"/>`;
+      it.slice(0, k).forEach((r, j) => { const v = r[f] * ww(r), wd = v / mx * Bw; g += `<rect x="${x}" y="${y + 4}" width="${Math.max(0, wd)}" height="24" style="fill:${X8COL[j % 5]};opacity:.82"/>${x8fit(r.n, wd) ? `<text x="${x + wd / 2}" y="${y + 21}" text-anchor="middle" style="fill:#fff;font-size:11px">${x8fit(r.n, wd)}</text>` : ''}`; x += wd; });
+      g += `<text x="${x + 6}" y="${y + 21}" style="font-weight:600">${dp(part[i], 2)}</text>`; });
+    const done = t >= 0.7, Lx = tot[1] / tot[0] * 100, Px = fis ? tot[3] / tot[2] * 100 : null, nm = {sagg:'Simple aggregative', wagg:'Weighted aggregative', las:'Laspeyres', wrel:'Weighted average of relatives', paa:'Paasche', me:'Marshall–Edgeworth'}[mode];
+    const res = !done ? '' : fis ? `${x8stat('Laspeyres', dp(Lx), 'a1')}${x8stat('Paasche', dp(Px), 'a2')}${t >= 0.85 ? x8stat('Fisher √(L×P)', dp(Math.sqrt(Lx * Px)), 'acc') : ''}` : x8stat(nm, dp(Lx), 'acc');
+    const hdr = mode === 'sagg' ? '' : fis ? '<th>q₀</th><th>q₁</th>' : `<th>${mode === 'paa' ? 'q₁' : mode === 'me' ? 'q₀+q₁' : mode === 'wagg' || mode === 'wrel' ? 'weight' : 'q₀'}</th>`;
+    const rows = it.map((r, i) => `<tr class="${i === k - 1 && !done ? 'hot' : ''}"><td style="text-align:left">${r.n}</td><td>${dp(r.p0, 4)}</td><td>${dp(r.p1, 4)}</td>${mode === 'sagg' ? '' : fis ? `<td>${r.q0}</td><td>${r.q1}</td>` : `<td>${w[mode](r)}</td>`}</tr>`).join('');
+    return {g:x8svg(W, H, g, 'basket costs'), r:`<div class="atw"><table class="atab"><tr><th style="text-align:left">item</th><th>p₀</th><th>p₁</th>${hdr}</tr>${rows}</table></div>
+      <p class="note" style="margin:8px 0">${mode === 'sagg' ? 'Add the prices themselves (no weights).' : 'The same quantities are priced twice: at base prices and at current prices.'}${done ? ` Index = ${fis ? `${RW[1][0]}/${RW[0][0]} and ${RW[3][0]}/${RW[2][0]}` : `${RW[1][0]}/${RW[0][0]}`} × 100.` : ''}</p><div class="stats-row">${res}</div>${fis && s.tr && t >= 0.85 ? `<p class="note" style="margin-top:8px">Time reversal (swap 0 and 1, multiply the ratios): Laspeyres ${dp(tot[1] / tot[0] * tot[2] / tot[3], 4)}, Paasche ${dp(tot[3] / tot[2] * tot[0] / tot[1], 4)}, <b>Fisher ${dp(Math.sqrt(tot[1] / tot[0] * tot[3] / tot[2] * tot[2] / tot[3] * tot[0] / tot[1]), 4)}</b> — only Fisher gives 1 for every data set.</p>` : ''}`}; },
+  /* relatives item by item (average of relatives, or value ÷ volume) */
+  arel(s, t){ const it = s.it, rl = it.map(r => r.p1 / r.p0 * 100), n = it.length, av = sum(rl) / n, k = x8n(t, n, 0.05, 0.7), cols = s.cols || ['p₀', 'p₁'], top = Math.max(...rl, 100) * 1.15;
+    const W = 560, Lb = 96, Bw = W - Lb - 70, rh = 32, Tp = 22, H = Tp + n * rh + 10, Xv = v => Lb + v / top * Bw; let g = '';
+    it.forEach((r, i) => { const y = Tp + i * rh; g += `<text x="${Lb - 8}" y="${y + 18}" text-anchor="end">${r.n}</text>`; if (i < k) g += `<rect x="${Lb}" y="${y + 4}" width="${Xv(rl[i]) - Lb}" height="20" rx="4" style="fill:${X8COL[i % 5]};opacity:.82"/><text x="${Xv(rl[i]) + 6}" y="${y + 19}" style="font-weight:600">${dp(rl[i])}</text>`; });
+    g += `<line x1="${Xv(100)}" x2="${Xv(100)}" y1="${Tp - 6}" y2="${H - 4}" style="stroke:var(--a2);stroke-dasharray:5 4"/><text x="${Xv(100)}" y="${Tp - 10}" text-anchor="middle" style="fill:var(--a2);font-weight:600">100</text>`;
+    const showAv = !s.noAvg && t >= 0.78; if (showAv) g += `<line x1="${Xv(av)}" x2="${Xv(av)}" y1="${Tp - 6}" y2="${H - 4}" style="stroke:var(--neg);stroke-width:2"/><text x="${x8c(Xv(av) + 4, 0, W - 80)}" y="${H - 6}" style="fill:var(--neg);font-weight:600">mean ${dp(av)}</text>`;
+    return {g:x8svg(W, H, g, 'relatives'), r:`<div class="atw"><table class="atab"><tr><th style="text-align:left">item</th><th>${cols[0]}</th><th>${cols[1]}</th><th>${s.relLab || 'p₁/p₀ × 100'}</th></tr>${it.map((r, i) => `<tr class="${i === k - 1 && t < 0.78 ? 'hot' : ''}"><td style="text-align:left">${r.n}</td><td>${dp(r.p0, 4)}</td><td>${dp(r.p1, 4)}</td><td>${i < k ? `<b>${dp(rl[i])}</b>` : ''}</td></tr>`).join('')}</table></div>
+      ${showAv ? `<div class="stats-row" style="margin-top:8px">${x8stat('average of relatives', `${dp(sum(rl), 4)} ÷ ${n} = ${dp(av)}`, 'acc')}</div>` : s.note && t >= 0.78 ? `<p class="note" style="margin-top:8px">${s.note}</p>` : ''}`}; },
+};
+function x8Scene(id, sc, t){ const G = document.getElementById(id + 'G'), R = document.getElementById(id + 'R'); if (!G || !R || !sc) return; const o = SC8[sc.v](sc, t); G.innerHTML = o.g; R.innerHTML = o.r; }
+const x8Secs = sc => ({ma:2.5 + 0.6 * (sc.y ? sc.y.length - sc.k + 1 : 4), ls:7, line:5, cmp:6.5, sse:5, idx:5.5, rel:4.5, xcode:4, count:3 + 0.25 * (sc.n || 0), centre:4, comp:5, kind:4}[sc.v] || 4);
+
+/* ---------- item builders: the same templates T as the Examples tab ---------- */
+const EXI8 = Object.fromEntries(EX.map(e => [e.id, e]));
+const X8IDQ = {Laspeyres:'las', Paasche:'paa', Fisher:'fis', 'Marshall–Edgeworth':'me', 'Unit test':'sagg', 'Consumer price index':'las', 'Quantity index':'las', 'Time-reversal test':'fis'};
+function x8sc(tpl, p){ switch (tpl.name){
+  case 'maOdd': case 'maEven': return {v:'ma', y:p.y, y0:p.y0, k:p.k, at:p.at};
+  case 'ls': return {v:'ls', y:p.y, y0:p.y0, est:p.ask === 'est' ? p.est : null};
+  case 'idx': return {v:'idx', it:p.it, m:p.m};
+  case 'rel': return {v:'rel', p:p.p, lab:p.lab, base:p.base || 0};
+  case 'word': { const c = Object.keys(NAMEC).find(x => NAMEC[x] === p.ansText); if (c) return {v:COMP.includes(c) ? 'comp' : 'kind', c};
+    const m = X8IDQ[p.ansText] || 'las'; return {v:'idx', it:(m === 'sagg' ? IX.raw : IX.ex8).it, m}; }
+} return {v:'comp', c:'trend'}; }
+const x8tag = e => /^(Book|Practice|6\.1)/.test(e.src) ? 'Book' : 'Exam';
+const XE8 = (id, t, sc, biz) => { const e = EXI8[id], r = e.tpl(e.p); return Object.assign({t, tag:x8tag(e), q:e.q, steps:r.steps, sc:sc || x8sc(e.tpl, e.p), id}, biz ? {biz} : {}); };
+const XT8 = (t, tag, q, tpl, p, biz, sc) => { const r = tpl(p); return Object.assign({t, tag, q, steps:r.steps, sc:sc || x8sc(tpl, p), tp:tpl.name, p}, biz ? {biz} : {}); };
+const XO8 = (t, tag, q, opts, k, steps, sc, biz) => Object.assign({t, tag, q:q + x8opts(opts), steps:steps.concat([`Answer: <b>(${'abcd'[k]}) ${opts[k]}</b>`]), sc, key:'abcd'[k]}, biz ? {biz} : {});
+const XW8 = (find, k, fam, steps) => ({find, check:chkKind(k, fam), ansText:NAMEC[k], steps});
+const CO8 = c => ({v:'comp', c}), WV8 = p => ({v:'ma', y:x8wave(p), y0:p === 4 ? 0 : 2011, k:p, q:p === 4}), CM8 = (d, k = 3, est) => ({v:'cmp', y:DS[d].y, y0:DS[d].y0, k, est:est ?? DS[d].est});
+const SS8 = (d, a0, b0) => { const L = lsCalc(DS[d].y, DS[d].y0); return {v:'sse', y:DS[d].y, y0:DS[d].y0, a0:a0 ?? L.a * 1.08, b0:b0 ?? L.b * 0.35}; };
+const M8 = {mall:[12.4, 13.1, 12.2, 14.0, 14.8, 13.9, 15.6, 16.3, 15.7], bike:[820, 910, 870, 790, 860, 960, 925, 840, 905, 1010], bake:[48, 52, 55, 51, 57, 63, 60, 66, 71, 68, 74], power:[214, 228, 221, 240, 236, 252, 249],
+  d2c:[18, 22, 27, 30, 36, 39, 45], hotel:[42, 55, 61, 68, 74, 83], ins:[120, 132, 141, 155, 162], garm:[24, 27, 25, 30, 33, 32, 36, 39], fmcg:[310, 342, 335, 318, 352, 380, 371, 356, 390, 418]};
+const q8 = (y0, y) => dsQ({y0, y});
+const KIRANA = [I('Rice', 48, 56, 25), I('Dal', 110, 132, 8), I('Oil', 150, 165, 5), I('Sugar', 42, 46, 6)], RESTO = [I('Vegetables', 40, 48, 60, 55), I('Paneer', 320, 360, 12, 15), I('Gas', 1100, 1050, 4, 4), I('Milk', 54, 58, 90, 100)];
+
+const X8I = {
+  xcp:() => [
+    XE8('c1', 'Which is a time series? (MCQ)', {v:'kind', c:'ts'}), XE8('c2', '12 car makers, 10 years: kind of data', {v:'kind', c:'pooled'}), XE8('c3', '50 share prices on one day', {v:'kind', c:'cross'}),
+    XE8('c4', 'Long-term variation (MCQ)', CO8('trend')), XE8('c5', 'A wave longer than a year (MCQ)', CO8('cyclical')), XE8('c6', 'Woollen clothes every winter', CO8('seasonal')), XE8('c7', 'A two-week strike', CO8('irregular')),
+    XE8('c8', 'Boom and depression every 7–9 years', CO8('cyclical')), XE8('c9', 'Literacy rate over the decades', CO8('trend')), XE8('c10', 'A 5-year wave: which MA period?', WV8(5)), XE8('c11', 'Forecast next year: which method?', CM8('shop', 3, 2026)),
+    XT8('Ice-cream parlour: the summer peak', 'Commerce', 'An ice-cream parlour\'s sales are highest from April to June in every year. Which component of its sales series is this?', T.word,
+      XW8('component', 'seasonal', COMP, ['Does the peak come back? Yes — in the same months every year', 'A pattern that repeats within each year (weather, festivals, customs) is seasonal', 'Answer: <b>seasonal variation</b>']),
+      'The owner hires extra staff and orders extra stock only for the summer months; a seasonal peak is not a reason to open a second shop.', CO8('seasonal')),
+    XT8('Cement sales and the building boom', 'Commerce', 'A cement company\'s sales rise for several years during a construction boom, then fall for a few years; the pattern repeats about every 6 years. Which component?', T.word,
+      XW8('component', 'cyclical', COMP, ['It comes back, but only after several years', 'A boom–slump wave longer than a year is the business cycle', 'Answer: <b>cyclical variation</b>']),
+      'Cyclical swings last years, so the company times big investments (a new kiln) for the upswing and keeps costs flexible for the downswing.', CO8('cyclical')),
+    XT8('A warehouse fire stops dispatches', 'Commerce', 'A fire at a retailer\'s main warehouse stops dispatches for two weeks in March. Which component of the monthly sales series is this?', T.word,
+      XW8('component', 'irregular', COMP, ['A fire is sudden, unplanned and does not repeat', 'Such one-time shocks are irregular (random) variations', 'Answer: <b>irregular variation</b>']),
+      'A one-time shock is not a trend: the retailer claims insurance and does not cut next year\'s forecast because of it.', CO8('irregular')),
+    XT8('UPI payments since 2016', 'Commerce', 'The number of UPI payments made in India has grown year after year since 2016. Which component of the series is this?', T.word,
+      XW8('component', 'trend', COMP, ['A steady rise over many years, not a wave and not a one-off', 'The long-run general direction of a series is its secular trend', 'Answer: <b>secular trend</b> (upward)']),
+      'Banks and shops plan for a lasting shift to digital payments — more QR codes, fewer cash counters — because a secular trend is expected to continue.', CO8('trend')),
+    XT8('A retail chain: 40 stores × 36 months', 'Commerce', 'A retail chain records the monthly sales of each of its 40 stores for 36 months. What kind of data is this?', T.word,
+      XW8('kind of data', 'pooled', DATA, ['Many units (40 stores) = a cross-section', 'Each store over 36 months = a time series', 'Both together', 'Answer: <b>pooled data</b>']),
+      'Pooled data let the chain compare stores and follow each store over time in one data set — for example, to see whether a new store format grows faster.', {v:'kind', c:'pooled'}),
+    XT8('Quarterly pattern: which MA period?', 'Commerce', 'A shop\'s quarterly sales repeat the same pattern every 4 quarters. Which moving-average period removes the pattern, and must the averages be centred?', T.custom,
+      {given:[], find:'period', ans:4, ansText:'4 quarters (centred)', steps:['The pattern repeats every 4 quarters', 'A moving average removes a pattern completely when its period equals the length of the pattern: each average then holds every quarter exactly once', '4 is even, so each average falls between two quarters and must be centred', 'Answer: <b>4 quarters</b> — a centred 4-quarter moving average']},
+      'The centred 4-quarter average shows the true direction of sales, so a festive-quarter jump is not mistaken for lasting growth.', WV8(4)),
+  ],
+  xma:() => [
+    XE8('m1', 'Ex 9: bank loans, 3-year MA (book slip)'), XE8('m2', 'Q10: rainfall, 3-year MA (key slip)'), XE8('m3', '5-year MA of sales'), XE8('m4', 'Four values, 3-year MA'),
+    XE8('m5', 'How many 5-year MAs from 15 years?', {v:'count', n:15, k:5}), XE8('m6', 'Sweet shop: 3-year MA for 2022'),
+    XE8('n1', 'Ex 10: 4-year centred MA (book slip)'), XE8('n2', 'Q11: paper, 4-year MA (key slip)'), XE8('n3', 'Centre two 4-year totals', {v:'centre', t1:200, t2:220, k:4}),
+    XE8('n4', '12 years, 4-year centred MA: how many?', {v:'count', n:12, k:4}), XE8('n5', 'Ex 10: centred MA for 1985 only'),
+    XT8('Mall footfall: 3-year MA', 'Commerce', `Footfall at a shopping mall (lakh visitors), ${q8(2016, M8.mall)}. Find the 3-year moving averages.`, T.maOdd, {y:M8.mall, y0:2016, k:3, unit:'lakh visitors'},
+      'Footfall jumps with new shops and closures; the 3-year averages climb from 12.57 to 15.87 lakh — steady growth the owner can show when renewing rents.'),
+    XT8('Two-wheeler dealer: 4-year cycle', 'Commerce', `Annual sales (units) of a two-wheeler dealer, ${q8(2013, M8.bike)}. Sales follow a 4-year cycle. Find the trend by 4-year centred moving averages.`, T.maEven, {y:M8.bike, y0:2013, k:4, unit:'units'},
+      'Matching the period to the 4-year cycle wipes the cycle out; the centred averages rise from 852.5 to 913.75 units — real growth the dealer can plan stock around.'),
+    XT8('Bakery profit: 5-year MA for 2019', 'Commerce', `A bakery's profit (₹ thousand), ${q8(2014, M8.bake)}. Find the 5-year moving average for 2019.`, T.maOdd, {y:M8.bake, y0:2014, k:5, unit:'₹ thousand', at:2019},
+      'The 5-year average for 2019 (₹59.4 thousand) is a fairer "normal profit" than the single 2019 figure when a bank judges a loan request.'),
+    XT8('Factory power bill: 3-year MA for 2020', 'Commerce', `A factory's electricity bill (₹ thousand), ${q8(2017, M8.power)}. Find the 3-year moving average for 2020.`, T.maOdd, {y:M8.power, y0:2017, k:3, unit:'₹ thousand', at:2020},
+      'Averaging out one-off spikes gives the plant manager a fair baseline for judging whether new solar panels really cut the bill.'),
+  ],
+  xls:() => [
+    XE8('l1', 'Ex 11: CPI, a and b (book slip)'), XE8('l2', 'Ex 11: CPI trend values (book slip)'), XE8('l3', 'Ex 11: estimate for 2021'), XE8('l4', 'Q12: welfare trend values (key slip)'), XE8('l6', 'Q12: estimate for 2006'),
+    XE8('l10', 'From the sums: a and b', {v:'line', a:50, b:3, A:0, y0:-3, y1:3, xIsX:1, sums:{n:7, sY:350, sXY:84, sXX:28}}), XE8('l11', 'Sweet shop: ΣX and ΣX²', {v:'xcode', y0:2019, n:7}), XE8('l13', 'Sweet shop: estimate for 2027'),
+    XE8('l14', 'When does the trend reach ₹70 lakh?', {v:'line', a:50.43, b:2.857, A:2022, y0:2019, y1:2029, goal:70}),
+    XE8('e1', 'Ex 12: sales trend values (book rounds)'), XE8('e3', 'Ex 12: estimate for 2002 (book rounds)'), XE8('e6', 'Q13: trend for 1998 (key rounds)'), XE8('e7', 'Profits: estimate for 2026'),
+    XE8('e9', 'Half-year line: 2023 and the yearly rise', {v:'line', a:50, b:3, A:2019.5, h:0.5, y0:2016, y1:2023, est:[2023]}), XE8('e10', 'Half-year codes for 1990 and 1997', {v:'xcode', y0:1990, n:6, extra:[1997]}),
+    XE8('e12', 'Q13: slope per year from half-years', {v:'line', a:234.17, b:1.643, A:1994.5, h:0.5, y0:1992, y1:1998, est:[1998]}),
+    XT8('D2C brand: orders for 2027', 'Commerce', `Online orders (thousand) of a direct-to-consumer brand, ${q8(2019, M8.d2c)}. Fit a least-squares trend and estimate the orders for 2027.`, T.ls, {y:M8.d2c, y0:2019, ask:'est', est:2027, unit:'thousand'},
+      'A forecast of about 53 thousand orders for 2027 tells the brand how much warehouse space and how many delivery partners to book in advance.'),
+    XT8('Hotel chain: revenue for 2027', 'Commerce', `Revenue (₹ crore) of a hotel chain, ${q8(2020, M8.hotel)}. Fit a straight-line trend by least squares and estimate the revenue for 2027.`, T.ls, {y:M8.hotel, y0:2020, ask:'est', est:2027, unit:'₹ crore'},
+      'Lenders ask for projected revenue before funding a new hotel; the trend line gives an objective first estimate (≈ ₹98.42 crore for 2027). Note that n = 6 is even, so 2027 is X = 9 half-years.'),
+    XT8('Insurer: premium-income trend', 'Commerce', `Premium income (₹ crore) of an insurer, ${q8(2018, M8.ins)}. Fit Y<sub>t</sub> = a + bX by least squares: give a and b.`, T.ls, {y:M8.ins, y0:2018, ask:'ab'},
+      'b = 10.7 means premium income grows by about ₹10.7 crore a year — the figure the insurer uses when it sets next year\'s growth target.'),
+    XT8('Garment exports: trend values', 'Commerce', `Exports (₹ crore) of a garment unit, ${q8(2016, M8.garm)}. By least squares, tabulate the trend values.`, T.ls, {y:M8.garm, y0:2016, ask:'tv'},
+      'Comparing each year\'s exports with its trend value shows which years were genuinely good or bad once the steady growth is taken out.'),
+  ],
+  xcv:() => [
+    XE8('c11', 'Forecast next year: which method?', CM8('shop', 3, 2026)), XE8('l5', 'Q12: a and b (and the 3-year MA)', CM8('q12', 3, 2006)), XE8('e2', 'Ex 12: a and b (and the 3-year MA)', CM8('ex12', 3, 2002)),
+    XE8('e13', 'Ex 10 by least squares: a and b', CM8('ex10', 4, 1990)), XE8('l7', 'Q12 without moving the origin', SS8('q12')), XE8('l8', 'Shift the origin to 2001', {v:'line', a:275, b:81.5, A:2003, y0:2001, y1:2005, A2:2001}),
+    XT8('Q12: MA and least squares for 2003', 'Exam', `Welfare expenses (₹ lakh), ${dsQ(DS.q12)}. Find (i) the 3-year moving average for 2003 and (ii) the least-squares trend value for 2003.`, T.custom,
+      {given:[], find:'two trend values', ans:NaN, ansText:'235, 275', steps:['3-year MA for 2003 = (185 + 220 + 300)/3 = 705/3 = 235', 'Least squares with origin 2003: a = ΣY/n = 1375/5 = 275; at the origin X = 0, so the trend for 2003 is a itself', 'The moving average follows the nearby years; the line uses all five years (and the big 2005 value pulls it up)', 'Answer: <b>235 and 275</b>']}, null, CM8('q12', 3, 2006)),
+    XT8('Sweet shop: how many trend values?', 'Exam', `Sweet-shop sales, ${dsQ(DS.shop)} (7 years). How many trend values does (i) a 3-year moving average give, (ii) the least-squares line give?`, T.custom,
+      {given:[], find:'two counts', ans:NaN, ansText:'5, 7', steps:['3-year MA: one year is lost at each end ⇒ 7 − 2 = 5 values (2020–2024)', 'Least squares: the line gives a value for every year ⇒ 7 (and for any future year too)', 'Answer: <b>5 and 7</b>']}, null, CM8('shop', 3, 2026)),
+    XO8('Sum of the deviations', 'Exam', 'For the least-squares trend line, Σ(Y − Y<sub>t</sub>) is', ['always 0', 'always positive', 'the least possible, but not 0', 'equal to ΣY'], 0,
+      ['The first normal equation ΣY = na + bΣX says ΣY = ΣY<sub>t</sub>', 'So the deviations cancel: Σ(Y − Y<sub>t</sub>) = 0; it is Σ(Y − Y<sub>t</sub>)² that is made least'], SS8('shop')),
+    XO8('Why can\'t a moving average forecast?', 'Exam', 'A moving average cannot be used to forecast because', ['it gives no equation that can be extended to future years', 'it is too hard to compute', 'it always rises', 'it uses squared deviations'], 0,
+      ['A moving average is a list of smoothed values, one for each year it can be centred on', 'There is no formula in time to extend, and the last years have no value at all'], CM8('ex9', 3, 2016)),
+    XT8('Q12: a guessed line vs least squares', 'Exam', `Welfare expenses (₹ lakh), ${dsQ(DS.q12)}, origin 2003 (X = −2 … 2). Find Σ(Y − Y<sub>t</sub>)² for the guessed line Y<sub>t</sub> = 280 + 80X and for the least-squares line Y<sub>t</sub> = 275 + 81.5X.`, T.custom,
+      {given:[], find:'two totals', ans:NaN, ansText:'13925, 13777.5', steps:['Guess: Y<sub>t</sub> = 120, 200, 280, 360, 440; deviations 40, −15, −60, −60, 70; squares 1600 + 225 + 3600 + 3600 + 4900 = 13925', 'Least squares: Y<sub>t</sub> = 112, 193.5, 275, 356.5, 438; deviations 48, −8.5, −55, −56.5, 72; squares 2304 + 72.25 + 3025 + 3192.25 + 5184 = 13777.5', 'The least-squares line has the smaller total, as it must: no straight line can beat it', 'Answer: <b>13925 and 13777.5</b>']}, null, SS8('q12', 280, 80)),
+    XO8('Next year\'s sales target', 'Commerce', 'A retail chain needs next year\'s sales target from its sales of the last 7 years. Which method should its analyst use?', ['least squares: fit Y<sub>t</sub> = a + bX and put in next year\'s X', 'a 3-year moving average', 'a 5-year moving average', 'the average of the first two years'], 0,
+      ['A target for next year needs a value beyond the data', 'Moving averages stop before the last year and have no equation; least squares gives Y<sub>t</sub> = a + bX for any year'], CM8('shop', 3, 2026),
+      'Budgets, sales targets and stock orders all need a number for a year not yet seen; only a fitted trend line can give it.'),
+    XT8('FMCG sales with a 4-year cycle', 'Commerce', `An FMCG company's sales (₹ crore), ${q8(2016, M8.fmcg)}, move in a 4-year cycle. Fit a least-squares line and estimate the sales for 2026.`, T.ls, {y:M8.fmcg, y0:2016, ask:'est', est:2026, unit:'₹ crore'},
+      'The centred moving average shows the smooth rise without the cycle, but only the least-squares line reaches 2026 (≈ ₹410.53 crore) — the figure the budget needs.', {v:'cmp', y:M8.fmcg, y0:2016, k:4, est:2026}),
+    XT8('Store manager\'s line vs least squares', 'Commerce', `Sweet-shop sales (₹ lakh), ${dsQ(DS.shop)}. The manager draws the line Y<sub>t</sub> = 50 + 3X by eye (origin 2022). Find Σ(Y − Y<sub>t</sub>)² for his line and for the least-squares line (a = 353/7, b = 80/28).`, T.custom,
+      {given:[], find:'two totals', ans:NaN, ansText:'19, 17.14', steps:['Manager: Y<sub>t</sub> = 41, 44, 47, 50, 53, 56, 59; deviations 1, 2, −2, 1, 2, −2, 1; squares add to 19', 'Least squares: a = 353/7 = 50.4286, b = 80/28 = 2.8571; Σ(Y − Y<sub>t</sub>)² = ΣY² − aΣY − bΣXY = 18047 − 17801.29 − 228.57 = 17.14', 'The eye-drawn line is close, but the least-squares line is the best possible', 'Answer: <b>19 and 17.14</b>']},
+      'An eye-drawn line depends on who draws it; the least-squares line is the one every analyst gets from the same data, so targets based on it are not argued over.', SS8('shop', 50, 3)),
+  ],
+  xix:() => [
+    XE8('r1', 'Ex 1: crude-oil price relatives'), XE8('r2', 'Ex 2: newspaper and TV indices', {v:'idx', m:'arel', noAvg:1, it:[I('Newspaper', 1.3, 2.9), I('Television', 1.8, 3)], cols:['1990', '2000'], note:'Each mode has its own index; they are not averaged.'}),
+    XE8('r3', 'Q3: price relatives, base 1995'), XE8('r4', 'Q7: price index from value and volume (years slip)', {v:'idx', m:'arel', noAvg:1, it:[I('1995', 101, 105), I('1996', 113, 108), I('1997', 106, 124)], cols:['volume', 'value'], relLab:'value ÷ volume × 100', note:'Value = price × quantity, so the price index = value index ÷ volume index × 100.'}),
+    XE8('x1', 'Ex 3: simple aggregative index'), XE8('x2', 'Ex 4: average of relatives'), XE8('x3', 'Ex 5: weighted aggregative index'), XE8('x4', 'Ex 6(i): Laspeyres (energy)'), XE8('x5', 'Ex 6(ii): Paasche (energy)'),
+    XE8('x7', 'Ex 8: Fisher\'s index (book slip)'), XE8('x8', 'Ex 8: time-reversal test', {v:'idx', it:IX.ex8.it, m:'fis', tr:1}), XE8('x10', 'Q2: Laspeyres, Paasche, Fisher'), XE8('x15', 'Q9: which formulas pass time reversal?', {v:'idx', it:IX.q9.it, m:'fis', tr:1}),
+    XE8('t5', '6.10 Q5: base-period weights (key slip)', {v:'idx', it:IX.ex8.it, m:'las'}),
+    XO8('Between Laspeyres and Paasche', 'Exam', 'Which price index always lies between the Laspeyres and the Paasche index of the same data?', ['Fisher\'s index', 'the simple aggregative index', 'the average of price relatives', 'a quantity index'], 0,
+      ['Fisher = √(Laspeyres × Paasche), the geometric mean of the two', 'A mean of two numbers always lies between them'], {v:'idx', it:IX.q2.it, m:'fis'}),
+    XT8('Q2 data: Marshall–Edgeworth', 'Exam', 'Prices 2008, 2010 and quantities 2008, 2010: P 2, 4, 8, 5; Q 5, 6, 12, 10; R 4, 5, 15, 12; S 2, 4, 18, 20. Find the Marshall–Edgeworth price index.', T.idx, {it:IX.q2.it, m:'me', yr:IX.q2.yr}),
+    XT8('Kirana basket: Laspeyres', 'Commerce', 'A kirana store\'s monthly basket (base-year quantity; price ₹ 2024 → 2025): rice 25 kg, 48 → 56; dal 8 kg, 110 → 132; oil 5 L, 150 → 165; sugar 6 kg, 42 → 46. Find the Laspeyres price index for 2025.', T.idx, {it:KIRANA, m:'las', yr:['2024', '2025']},
+      'An index of about 115 means the same basket costs about 15% more; the store revises its price list and checks that its margins have kept up.'),
+    XT8('Restaurant inputs: L, P and Fisher', 'Commerce', 'A restaurant\'s inputs (price ₹ 2024, 2025; quantity 2024, 2025): vegetables (kg) 40, 48; 60, 55 · paneer (kg) 320, 360; 12, 15 · gas cylinder 1100, 1050; 4, 4 · milk (L) 54, 58; 90, 100. Find the Laspeyres, Paasche and Fisher price indices.', T.idx, {it:RESTO, m:['las', 'paa', 'fis'], yr:['2024', '2025']},
+      'The rise in input cost the owner should pass on lies near Fisher\'s index, which balances last year\'s and this year\'s buying pattern.'),
+    XT8('Gas-cylinder price relatives', 'Commerce', 'The price (₹) of a commercial gas cylinder in a case study: 2019 — 600, 2021 — 750, 2023 — 900, 2025 — 840. Find the price relatives with 2019 as base.', T.rel, {p:[600, 750, 900, 840], lab:['2019', '2021', '2023', '2025']},
+      'Relatives of 125, 150 and 140 show at a glance how much fuel cost has risen since 2019 — the figure a caterer quotes when renegotiating contracts.'),
+  ],
+};
+const GEN8 = {xcp:['comp'], xma:['ma', 'cma'], xls:['lso', 'lse'], xcv:['lso', 'lse', 'cma'], xix:['rel', 'idx', 'idq']};
+function x8Gen(id){ const g = GEN[pick(GEN8[id])](), r = g.tpl(g.p), plain = g.q.replace(/<[a-zA-Z\/][^>]*>/g, '');
+  const sc = id === 'xcv' && g.p.y ? {v:'cmp', y:g.p.y, y0:g.p.y0, k:g.tpl.name === 'maEven' ? 4 : 3, est:g.p.ask === 'est' ? g.p.est : null} : x8sc(g.tpl, g.p);
+  return {t:plain.length > 56 ? plain.slice(0, 54) + '…' : plain, tag:'New', q:g.q, steps:r.steps, sc, tp:g.tpl.name, p:g.p}; }
+const BIZ8 = {
+  xcp:[['Planning for the season', 'Seasonal peaks (summer for coolers, Diwali for sweets, June for school bags) come back every year, so shops plan stock, staff and cash for them in advance instead of treating them as growth.'],
+    ['Riding the business cycle', 'Cement, steel and housing move in waves of several years. Firms expand capacity in the upswing and keep costs flexible for the slump.'],
+    ['Shock or trend?', 'A strike, flood or fire is irregular: it is explained and insured, not projected. Only the secular trend is extended into next year\'s plan.']],
+  xma:[['Smoothing noisy sales', 'Monthly or yearly sales jump about; a moving average shows the underlying direction, so one good or bad year does not drive a big decision.'],
+    ['Seeing through the season', 'A centred 4-quarter (or 12-month) moving average contains every season once, so it removes the seasonal pattern and shows true growth.'],
+    ['Market watchers', 'Traders and analysts watch moving averages of share prices and of sales volumes to see whether the general direction has turned.']],
+  xls:[['Sales forecasts and budgets', 'Y<sub>t</sub> = a + bX turns past sales into next year\'s estimate — the starting point of the sales budget, the purchase plan and the cash budget.'],
+    ['Capacity planning', 'Warehouses, delivery fleets and hotel rooms take time to build; the trend line tells a firm how much capacity it will need two or three years ahead.'],
+    ['Reading b', 'b is the growth per period (per year, or per half-year when n is even — then the yearly growth is 2b). Managers quote it as "we grow by about ₹b crore a year".']],
+  xcv:[['Pick the method for the job', 'To see the direction and remove a known cycle: a moving average with period = cycle. To forecast or to get a value for every year: least squares.'],
+    ['An objective line', 'Two analysts drawing by eye get two lines; least squares gives everyone the same line from the same data, so targets based on it are not argued over.'],
+    ['Why squares?', 'Plain deviations always cancel to 0, so they cannot judge a line. Squared deviations are all positive; the line with the smallest total fits best.']],
+  xix:[['Inflation and pay', 'Dearness allowance and many wage agreements are linked to the Consumer Price Index: when the index rises, pay is revised so that purchasing power is kept.'],
+    ['Cost of a business basket', 'A restaurant or a kirana store can build its own Laspeyres index of input costs to decide how much to raise its own prices.'],
+    ['Real growth', 'Sales up 12% while prices are up 8% is real growth of only about 4%. Dividing sales by a price index (deflating) shows the true change in volume.']],
+};
+const x8Panel = (id, title, lab) => `<section class="panel"><h2>${title}</h2>
+  <p class="lede">Pick a worked example: it loads into the picture. Press ▶ Play (or drag the slider) to watch the working build up, then reveal the solution one step at a time.</p>
+  ${player(id, lab)}<div class="scene" style="margin-top:10px"><div id="${id}G"></div><div id="${id}R"></div></div>
+  <h3 style="margin-top:16px">Worked examples</h3>
+  ${xbox(id, {items:X8I[id], gen:() => x8Gen(id), load:it => playLoop(id, x8Secs(it.sc), t => x8Scene(id, it.sc, t), 1), label:'Examples', preGen:3})}</section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${BIZ8[id].map(c => bizCard(c[0], c[1])).join('')}</div></section>`;
+[['comp', 'xcp', 'Watch it: what kind of movement is it?', 'spotting the component'], ['ma', 'xma', 'Watch it: the moving window', 'sliding the window'], ['ls', 'xls', 'Watch it: fitting the least-squares line', 'code X, fill the table, draw the line'],
+ ['compare', 'xcv', 'Watch it: two trends, one data set', 'moving average vs least squares'], ['extra', 'xix', `Watch it: pricing a basket ${NOT}`, 'base prices vs current prices']].forEach(([tab, id, title, lab]) => { const r0 = RD[tab]; RD[tab] = () => r0() + x8Panel(id, title, lab); });
 
 LAB.examples = EX;
 

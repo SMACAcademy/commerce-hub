@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 12 Applied Mathematics · Chapter 1 · Unit I</div><h1>Numbers & Numerical Applications Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -406,6 +435,70 @@ const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u =
 function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
 
 /* ================= Class XII · Chapter 1 · Numbers, Quantification and Numerical Applications ================= */
 const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a), lcm = (a, b) => a / gcd(a, b) * b;
@@ -1062,6 +1155,387 @@ RD.sheet = () => `
   <li>Negative remainders (−31 mod 7 is 4); forgetting to reduce at the end of a product or power.</li><li>Listing only some members of a class or set: read "≤" and "&lt;" carefully.</li><li>Alligation ratio written the wrong way round; using simple subtraction for repeated replacement.</li>
   <li>Adding times instead of rates; minutes not changed to hours; outlet added instead of subtracted.</li><li>Race chains done by adding the leads (A beats C by 190, not 200).</li><li>Not turning the inequality sign when multiplying or dividing by a negative number.</li>
   <li>Book slips: the subtraction-modulo box says a −<sub>m</sub> b = a − b when a − b &lt; m, which fails for negative a − b (its own Ex 7(iv) uses (a − b) mod m); Ex 1 Q3 key gives only 30 (23 also fits); Ex 1 Q6 key leaves out 2; Ex 2 Q4 relation does not hold for 24 (16 ≠ 60) and has no key; Ex 3 Q5 key prints 400 kg and 600 kg (1 quintal = 100 kg ⇒ 40 kg and 60 kg); Ex 3 Q8 key rounds 29.52 L to 29.5 L; Ex 5 Q3 is 3 h 25 5/7 min (key "3 hrs 25 minutes"); Ex 7 Q5 salary is ₹3750 (key ₹2500); Ex 9 Q7 option (c) should read 2.45 &lt; 2.75.</li></ul></section>`;
+
+/* ==================== XII01 UPGRADE (2026-12-06): on every concept tab an animation you can play or scrub, a dropdown of
+   worked examples (book · commerce · exam · new) that loads into the animation, and "Commerce in action" cards.
+   Items are built by the SAME templates as the Worked examples tab (T.*), so every number is computed once. ==================== */
+const useg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const ulerp = (a, b, s) => a + (b - a) * s;
+const uStrip = s => String(s).replace(/<[a-zA-Z\/][^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const uShort = (s, n = 58) => { s = uStrip(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const uSet = (id, v) => { const e = document.getElementById(id); if (!e) return; e.value = v; e.dispatchEvent(new Event('input')); };
+const uTxt = (x, y, s, st = '', anc = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anc}" style="font:600 12px var(--f-mono);fill:var(--ink);${st}">${s}</text>`;
+const uSvg = (w, h, g, aria) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${aria}" style="display:block;margin:0 auto;max-width:min(100%, ${Math.round(w * 1.3)}px);height:auto">${g}</svg>`;
+const uLines = arr => `<ol class="steps">${arr.filter(Boolean).map(s => `<li>${s}</li>`).join('')}</ol>`;
+// one dropdown item from a template example {q, tpl, p} (+ id/src for book items, t/biz for new ones)
+function uIt(e, tag){ const b = buildEx(Object.assign({}, e));
+  return {t:e.t || `${e.src} · ${uShort(e.q, 44)}`, tag, q:e.q, steps:b.steps, ans:b.ans, ansText:b.ansText, tpl:(e.tpl || {}).name, p:e.p, id:e.id, biz:e.biz}; }
+
+/* ---------- scene 1: the remainder clock (walk a steps, or hop through a list of values) ---------- */
+function uWheel(m, pos, hot, lab){
+  const c = 130, R = 100, P = (k, r = R) => [c + r * Math.sin(2 * Math.PI * k / m), c - r * Math.cos(2 * Math.PI * k / m)], big = m > 30;
+  const rr = m <= 12 ? 13 : m <= 24 ? 10 : 8, fs = m <= 12 ? 12 : m <= 24 ? 10 : 9;
+  let g = `<circle cx="${c}" cy="${c}" r="${R}" style="fill:none;stroke:var(--line);stroke-width:2"/>`;
+  for (let k = 0; k < m; k++){ const [x, y] = P(k), on = hot.includes(k);
+    if (big){ const [x2, y2] = P(k, R - 7); g += `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" style="stroke:${on ? 'var(--accent)' : 'var(--muted)'};stroke-width:${on ? 3 : 1}"/>`;
+      if (k % 10 === 0){ const [lx, ly] = P(k, R - 20); g += uTxt(lx, ly + 4, k, 'font-size:10px;fill:var(--muted)'); } }
+    else g += `<circle cx="${x}" cy="${y}" r="${rr}" style="fill:${on ? 'var(--accent-soft)' : 'var(--paper)'};stroke:${on ? 'var(--accent)' : 'var(--muted)'}"/>${uTxt(x, y + fs / 2 - 1, k, `font-size:${fs}px`)}`; }
+  const [mx, my] = P(pos); g += `<circle cx="${mx}" cy="${my}" r="${big ? 8 : rr + 4}" style="fill:none;stroke:var(--a1);stroke-width:3.5"/>`;
+  g += uTxt(c, c - 4, lab[0], 'font-size:13px') + uTxt(c, c + 14, lab[1] || '', 'font-size:11px;fill:var(--muted)');
+  return uSvg(260, 260, g, `modulo ${m} clock`);
+}
+function uModScene(sc, t, k){
+  const m = sc.m; let svg, side, res;
+  if (sc.kind === 'walk'){
+    const n = Math.abs(sc.a), dir = sc.a < 0 ? -1 : 1, st = sc.start || 0, done = Math.floor(n * t + 1e-9), turns = Math.floor(done / m), r = md(st + sc.a, m), fin = t >= 1;
+    const pos = st + dir * n * t, q = Math.floor((st + sc.a) / m);
+    svg = uWheel(m, ((pos % m) + m) % m, fin ? [r] : [], [`${done} step${done === 1 ? '' : 's'}`, `${turns} full turn${turns === 1 ? '' : 's'}`]);
+    side = uLines([sc.lab || `Walk a = ${sc.a} steps round a clock with m = ${m} marks${sc.a < 0 ? ' (negative: walk backwards)' : ''}`, sc.clock ? `Start at ${ftime(st)} (mark ${st}); every step is one hour` : 'Start at 0',
+      `Steps walked: ${done} of ${n} · full turns so far: ${turns} (${turns} × ${m} = ${turns * m})`,
+      fin ? (sc.clock ? `Lands on mark <b>${r}</b> ⇒ ${n} = 24 × ${Math.floor(n / 24)} + ${n % 24}, so the time is <b>${ftime(r)}</b>` : `Lands on <b>${r}</b>: ${st + sc.a} = ${m} × (${q}) + ${r}, so ${st + sc.a} mod ${m} = <b>${r}</b>`) : 'Only where you STOP matters — the full turns are thrown away.']);
+    res = {r};
+  } else {
+    const L = sc.list, n = L.length, i = Math.max(0, Math.min(n - 1, Math.floor(t * n - 1e-9))), s = useg(t * n - i, 0, 0.7), prev = i ? md(L[i - 1][1], m) : 0, cur = md(L[Math.max(0, i)][1], m);
+    let a = prev, b = cur; if (b < a) b += m; const pos = t <= 0 ? 0 : ulerp(a, b, s) % m, shown = L.slice(0, t <= 0 ? 0 : (s >= 1 ? i + 1 : i));
+    svg = uWheel(m, pos, shown.map(x => md(x[1], m)), [sc.center || `mod ${m}`, `${shown.length} / ${n}`]);
+    side = `<div class="atw"><table class="atab"><tr><th>${sc.head || 'value'}</th><th>value</th><th>mod ${m}</th></tr>${shown.map(([l, v]) => `<tr><td>${l}</td><td>${v}</td><td><b>${md(v, m)}</b></td></tr>`).join('')}</table></div>${t >= 1 && sc.end ? `<p class="tip">${sc.end}</p>` : ''}`;
+    res = {last:md(L[n - 1][1], m)};
+  }
+  $('#sv-' + k).innerHTML = svg; $('#sp-' + k).innerHTML = side; $('#sc-' + k).dataset.res = JSON.stringify(res);
+}
+function uModSc(it){ const p = it.p;
+  switch (it.tpl){
+    case 'mod': return {kind:'walk', m:p.m, a:p.a, key:'r'};
+    case 'modOp': { const raw = p.op === '+' ? p.a + p.b : p.op === '−' ? p.a - p.b : p.a * p.b; return {kind:'walk', m:p.m, a:raw, key:'r', lab:`First work out a ${p.op} b = ${p.a} ${p.op} ${p.b} = ${raw}; then walk ${raw} steps on the mod ${p.m} clock`}; }
+    case 'modProd': { let acc = 1; return {kind:'hops', m:p.m, head:'multiply by', center:'running product', key:'last', list:p.xs.map((x, i) => { acc = acc * md(x, p.m) % p.m; return [i ? `× ${x} (≡ ${md(x, p.m)})` : `${x}`, acc]; }), end:'Each hop multiplies by the next REMAINDER and reduces at once — the numbers never get big.'}; }
+    case 'modPow': { const r = md(p.a, p.m), L = []; let x = 1; for (let i = 1; i <= 12; i++){ x = x * r % p.m; L.push([`${r}<sup>${i}</sup>`, x]); if (x === 1 || x === 0 || i >= p.k) break; }
+      return {kind:'hops', m:p.m, head:'power', center:`powers of ${r}`, key:'last', list:L.concat([[`${p.a}<sup>${p.k}</sup>`, powMod(p.a, p.k, p.m)]]), end:`The powers of ${r} repeat in a cycle of ${L.length}; ${p.k} mod ${L.length} = ${p.k % L.length} picks the answer.`}; }
+    case 'hours': return {kind:'walk', m:24, a:p.n, start:p.h0, clock:true};
+    case 'cls': { const xs = []; for (let x = p.lo; x <= p.hi; x++) if (md(x, p.m) === md(p.r, p.m) && (!p.strict || (x > p.lo && x < p.hi))) xs.push(x);
+      return {kind:'hops', m:p.m, head:'member', center:`class [${md(p.r, p.m)}]`, list:xs.map(x => [x, x]), end:`Every member lands on the SAME mark ${md(p.r, p.m)}: that is what one equivalence class means.`}; }
+    case 'congr': return {kind:'hops', m:p.m, head:'number', center:'same mark?', list:[['a', p.a], ['b', p.b]], end:md(p.a, p.m) === md(p.b, p.m) ? `Both land on ${md(p.a, p.m)}: ${p.a} ≡ ${p.b} (mod ${p.m}).` : `Different marks (${md(p.a, p.m)} and ${md(p.b, p.m)}): not congruent.`};
+  } return null; }
+function uModSet(it){ const p = it.p;
+  if (it.tpl === 'mod'){ uSet('mdA', p.a); uSet('mdM', p.m); }
+  if (it.tpl === 'modOp'){ uSet('opA', p.a); uSet('opB', p.b); uSet('opC', p.m); uSet('opO', p.op); }
+  if (it.tpl === 'modPow'){ uSet('pwA', p.a); uSet('pwK', p.k); uSet('pwM', p.m); }
+  if (it.tpl === 'congr'){ uSet('cgA', p.a); uSet('cgB', p.b); uSet('cgM', p.m); }
+  if (it.tpl === 'cls' && p.m <= 12){ uSet('clM', p.m); uSet('clN', Math.min(150, p.hi)); } }
+
+/* ---------- scene 2: mixtures (alligation number line + jars; repeated replacement tank) ---------- */
+function uJar(x, y, w, h, f, col, lab, sub){ const hh = Math.max(0, Math.min(1, f)) * (h - 4);
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"/><rect x="${x + 2}" y="${y + h - 2 - hh}" width="${w - 4}" height="${hh}" rx="4" style="fill:${col}"/>${uTxt(x + w / 2, y + h + 15, lab, 'font-size:11px')}${sub ? uTxt(x + w / 2, y + h + 29, sub, 'font-size:11px;fill:var(--muted)') : ''}`; }
+function uMixScene(sc, t, k){ let svg, side, res;
+  if (sc.kind === 'allig'){
+    const c = sc.c, d = sc.d, m = sc.m != null ? sc.m : (c * sc.r1 + d * sc.r2) / (sc.r1 + sc.r2), p = d - m, q = m - c, u = sc.unit || '₹', W = 360;
+    const X = v => 40 + (v - c) / (d - c) * (W - 80), s1 = useg(t, 0, 0.25), s2 = useg(t, 0.25, 0.6), s3 = useg(t, 0.6, 1);
+    const nm = sc.names || ['cheaper', 'dearer'];
+    let g = `<line x1="30" y1="40" x2="${W - 30}" y2="40" style="stroke:var(--ink)"/>`;
+    g += `<circle cx="${X(c)}" cy="40" r="6" style="fill:var(--a2);opacity:${s1}"/>${uTxt(X(c), 26, `c = ${fmt(c, 2)}`, `opacity:${s1}`)}<circle cx="${X(d)}" cy="40" r="6" style="fill:var(--a1);opacity:${s1}"/>${uTxt(X(d), 26, `d = ${fmt(d, 2)}`, `opacity:${s1}`)}`;
+    const mx = ulerp(X(c), X(m), s1); g += `<line x1="${mx}" y1="32" x2="${mx}" y2="62" style="stroke:var(--accent);stroke-width:2.5"/>${uTxt(mx, 76, `m = ${fmt(m, 2)}`, 'fill:var(--accent)')}`;
+    if (s2 > 0){ g += `<line x1="${X(m)}" y1="48" x2="${ulerp(X(m), X(d), s2)}" y2="48" style="stroke:var(--a1);stroke-width:5;opacity:.7"/><line x1="${X(m)}" y1="52" x2="${ulerp(X(m), X(c), s2)}" y2="52" style="stroke:var(--a2);stroke-width:5;opacity:.7"/>`;
+      if (s2 >= 1) g += uTxt((X(m) + X(d)) / 2, 96, `d − m = ${fmt(p, 2)}`, 'fill:var(--a1);font-size:11px') + uTxt((X(m) + X(c)) / 2, 96, `m − c = ${fmt(q, 2)}`, 'fill:var(--a2);font-size:11px');
+      g += `<path d="M${(X(m) + X(d)) / 2},104 Q${W / 2},${ulerp(104, 130, s2)} 70,${ulerp(104, 138, s2)}" style="fill:none;stroke:var(--a1);stroke-dasharray:4 3;opacity:${s2}"/><path d="M${(X(m) + X(c)) / 2},104 Q${W / 2},${ulerp(104, 130, s2)} ${W - 70},${ulerp(104, 138, s2)}" style="fill:none;stroke:var(--a2);stroke-dasharray:4 3;opacity:${s2}"/>`; }
+    const mxF = Math.max(p, q); g += uJar(40, 140, 60, 70, s3 * p / mxF, 'color-mix(in srgb,var(--a2) 55%,var(--paper))', nm[0], s3 >= 1 ? `${fmt(p, 2)} parts` : '') + uJar(W - 100, 140, 60, 70, s3 * q / mxF, 'color-mix(in srgb,var(--a1) 55%,var(--paper))', nm[1], s3 >= 1 ? `${fmt(q, 2)} parts` : '');
+    g += uJar(W / 2 - 35, 130, 70, 80, s3 * 0.85, 'color-mix(in srgb,var(--accent) 45%,var(--paper))', 'mixture', s3 >= 1 ? `at ${u === '%' ? fmt(m, 2) + '%' : u + fmt(m, 2)}` : '');
+    svg = uSvg(W, 245, g, 'alligation: the differences cross over');
+    const tot = sc.tot, qa = tot ? tot * p / (p + q) : sc.qd != null ? sc.qd * p / q : null, qb = tot ? tot * q / (p + q) : sc.qc != null ? sc.qc * q / p : null, fr2 = toFrac(p / q, 1000);
+    side = uLines([`${nm[0]} c = ${u === '%' ? fmt(c, 2) + '%' : u + fmt(c, 2)}, ${nm[1]} d = ${u === '%' ? fmt(d, 2) + '%' : u + fmt(d, 2)}`, sc.m != null ? `mean m = ${fmt(m, 2)}` : `mixed ${sc.r1} : ${sc.r2} ⇒ m = (${c} × ${sc.r1} + ${d} × ${sc.r2}) ÷ ${sc.r1 + sc.r2} = <b>${fmt(m, 2)}</b>`,
+      s2 > 0 ? `Distances from the mean: d − m = ${fmt(p, 3)}, m − c = ${fmt(q, 3)}` : '', s3 > 0 ? `They CROSS: ${nm[0]} : ${nm[1]} = (d − m) : (m − c) = <b>${fr2 ? `${fr2.n} : ${fr2.d}` : fmt(p / q, 3) + ' : 1'}</b>` : '',
+      s3 >= 1 && qa != null ? `Quantities: ${nm[0]} <b>${fmt(qa, 3)}</b>, ${nm[1]} <b>${fmt(qb, 3)}</b>${sc.qu ? ' ' + sc.qu : ''}` : '']);
+    res = {ratio:p / q, mean:m, qa, qb};
+  } else {
+    const {x, y, n} = sc, f = 1 - y / x, i = Math.max(0, Math.min(n - 1, Math.floor(t * n - 1e-9))), s = t <= 0 ? 0 : t * n - i, L0 = x * f ** i;
+    const out = useg(s, 0, 0.45), back = useg(s, 0.55, 1), tot = t <= 0 ? x : x - y * out + y * back, liq = t <= 0 ? x : L0 * (1 - (y / x) * out), H = 170;
+    let g = `<rect x="40" y="30" width="120" height="${H}" rx="8" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>`;
+    const hl = H * liq / x, ht = H * tot / x; g += `<rect x="42" y="${30 + H - ht}" width="116" height="${ht - hl}" style="fill:color-mix(in srgb,var(--a2) 30%,var(--paper))"/><rect x="42" y="${30 + H - hl}" width="116" height="${hl}" style="fill:color-mix(in srgb,var(--a1) 55%,var(--paper))"/>`;
+    g += uTxt(100, 30 + H - hl / 2 + 4, `${fmt(liq, 2)}`, 'font-size:13px') + uTxt(100, 222, `${sc.what || 'liquid'} (orange) · water (green)`, 'font-size:10px;fill:var(--muted)');
+    if (out > 0 && out < 1) g += `<path d="M160,${40} q30,-10 40,10" style="fill:none;stroke:var(--a1);stroke-width:3"/>${uTxt(225, 56, `− ${y}`, 'fill:var(--a1)')}`;
+    if (back > 0 && back < 1) g += `<path d="M230,20 q-50,0 -80,25" style="fill:none;stroke:var(--a2);stroke-width:3"/>${uTxt(240, 18, `+ ${y} water`, 'fill:var(--a2)', 'start')}`;
+    const rows = []; for (let r = 1; r <= n; r++) if (t >= 1 || (r <= i && t > 0)) rows.push([r, fmt(x * f ** r, 4)]);
+    g += uTxt(260, 120, `round ${Math.max(1, i + 1)} of ${n}`, 'font-size:13px');
+    svg = uSvg(330, 230, g, 'repeated replacement tank');
+    side = `<div class="atw"><table class="atab"><tr><th>after round</th><th>${sc.what || 'liquid'} left</th></tr><tr><td>0</td><td>${fmt(x, 4)}</td></tr>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div><p class="note">Each round keeps the fraction 1 − y/x = ${fr(f)} of the ${sc.what || 'liquid'}.${t >= 1 ? ` Left: ${x} × (${fr(f)})<sup>${n}</sup> = <b>${fmt(x * f ** n, 4)}</b>` : ''}</p>`;
+    res = {left:x * f ** n};
+  }
+  $('#sv-' + k).innerHTML = svg; $('#sp-' + k).innerHTML = side; $('#sc-' + k).dataset.res = JSON.stringify(res);
+}
+const USC = {  // scene data for book questions solved by hand (custom steps); every key is checked against the answer by the test
+  x4:{kind:'allig', c:5000, d:20000, m:5750, qd:4, key:'qa', names:['labourers', 'supervisors'], qu:'people'},
+  x8:{kind:'allig', c:40, d:100, m:50, qc:600, key:'qb', unit:'%', names:['syrup (40%)', 'jaggery (100%)'], qu:'g'},
+  b1:{x:4, y:1, d:20, key:'y'}, b2:{x:5, y:2.5, d:15, key:'y'}, b3:{x:13, y:3, d:16, key:'x'}, b4:{x:14, y:10, d:24, key:'up'}, b5:{x:4, y:1, d:8, key:'T', want:64 / 15}, b7:{x:10, y:2, d:24}, b9:{x:36, y:5, d:41 * 31 / 6, key:'tUp', lab:'Only the ratio 36 : 5 is given, so take 36 km/h and 5 km/h (any multiple gives the same times)'},
+  p1:{pipes:[{n:'A', d:8, s:1}, {n:'B', d:12, s:1}, {n:'Leak', d:120, s:-1}], key:'T', want:5}, p2:{pipes:[{n:'A', d:12, s:1}, {n:'B', d:15, s:1}, {n:'C', d:20, s:-1}], ph:[[5, ['A', 'B']], [Infinity, ['A', 'B', 'C']]], key:'T', unit:'min'},
+  p7:{pipes:[{n:'In', d:20, s:1}, {n:'Out', d:25, s:-1}], ph:[[10, ['In', 'Out']], [Infinity, ['In']]], key:'T'}, p8:{pipes:[{n:'A', d:24, s:1}, {n:'B', d:32, s:1}], ph:[[8, ['A', 'B']], [Infinity, ['A']]], unit:'min', key:'T', want:18},
+  p9:{pipes:[{n:'A', d:6, s:1}, {n:'B', d:30 / 7, s:1}], key:'T', unit:'min'},
+  r5:{L:1000, r:[{n:'A', v:1000, s:0}, {n:'B', v:900, s:0}, {n:'C', v:720, s:0}], key:'gBC', noclock:true}, r7:{L:900, r:[{n:'A', v:4.5, s:0}, {n:'B', v:3, s:150}], key:'vB'},
+  r8:{L:60, r:[{n:'A', v:3, s:0}, {n:'B', v:1, s:40}], key:'L'}, r9:{games:40, lost:16, key:'pct'},
+  i1:{kind:'pts', pts:[['A − B', -2], ['A × B', 8], ['A + B', 6]], note:'With A = 2, B = 4: A × B is highest — but with A = 1, B = 4 it is A + B. The order changes, so "can\'t say".'},
+  i2:{kind:'pts', pts:[['x', 0.5], ['x²', 0.25], ['1/x', 2], ['1/x²', 4]], note:'Try x = ½: 1/x² is the greatest.'}, i3:{kind:'pts', pts:[['4 + 11', 15], ['third side', 15]], note:'4 + 11 is NOT greater than 15: no triangle.'},
+  i4:{kind:'pts', pts:[['Mr Y', -0.22], ['Mr X', 1.93]]}, i5:{kind:'pts', pts:[['A', 8], ['B', 11]]}, i6:{kind:'pts', pts:[['A', 8], ['B', 11]]}, i7:{kind:'lin', a:4, b:-2, op:'<', c:8, v:'x', Z:true},
+  i10:{kind:'iv', lo:-6, hi:-4, lc:true, hc:false, v:'a'}, i11:{kind:'lin', a:2, b:0, op:'<', c:-100, v:'y', lab:'Clear the fractions first (× 15) and collect terms: 2y &lt; −100'}, i12:{kind:'pts', pts:[['√6 + √2', Math.sqrt(6) + Math.sqrt(2)], ['√5 + √3', Math.sqrt(5) + Math.sqrt(3)]]},
+  i13:{kind:'pts', pts:[['Satyarth', 2.45], ['Swarit', 2.75]]}, i14:{kind:'pts', pts:[['√6', Math.sqrt(6)], ['13√6', 13 * Math.sqrt(6)]]}, i15:{kind:'pts', pts:[['b', 5], ['a = b + 20', 25]], note:'a − b = 20 > 0 whatever b is.'},
+  i16:{kind:'pts', pts:[['qr', -2], ['pr', -6], ['q', 1], ['p', 3]], note:'Try p = 3, q = 1, r = −2: p > q but pr = −6 < qr = −2.'},
+  a7:{kind:'fn', n:12, f:'mu'}, a9:{kind:'fn', n:75, f:'mu'}, a10:{kind:'fn', n:90, f:'phi'}, a11:{kind:'fn', n:24, f:'sigma'}, a12:{kind:'fn', n:11, f:'phi'}, a13:{kind:'fn', n:26, f:'sigma'}, a14:{kind:'fn', n:24, f:'tau'},
+  s1:{kind:'share', who:['P', 'Q', 'R'], cap:[[[27000, 12]], [[21000, 12]], [[16000, 12]]]}, s4:{kind:'share', who:['A', 'B', 'C'], cap:[[[3, 12]], [[2, 12]], [[1, 12]]]},
+  s5:{kind:'share', who:['Ramesh', 'Rahul'], cap:[[[3000, 6]], [[1875, 12]]], P:9000, key:'s1', want:5000}, s7:{kind:'share', who:['A', 'B', 'C'], cap:[[[9, 2]], [[7, 3]], [[6, 4]]], P:21},
+  s9:{kind:'share', who:['Prakash', 'Sachin', 'Anil'], cap:[[[11, 36]], [[16.5, 36]], [[8.25, 36]]], P:19.5, key:'s2', want:4.5}, s11:{kind:'share', who:['Arun', 'Bakul'], cap:[[[38000, 12]], [[55000, 7]]], P:22000, key:'diff'},
+};
+
+/* ---------- scene 3: boats (there with the stream, back against it) ---------- */
+function uBoatScene(sc, t, k){
+  const {x, y} = sc, dn = x + y, up = x - y, d = sc.d != null ? sc.d : sc.T / (1 / dn + 1 / up), tD = d / dn, tU = up > 0 ? d / up : Infinity, TT = tD + tU, W = 360;
+  if (!(up > 0)){ $('#sv-' + k).innerHTML = '<p class="trap">The stream is as fast as the boat: it cannot go upstream.</p>'; $('#sp-' + k).innerHTML = ''; $('#sc-' + k).dataset.res = '{}'; return; }
+  const tau = t * TT, leg = tau <= tD ? 0 : 1, X = v => 40 + v / d * (W - 80), pos = leg === 0 ? dn * tau : d - up * (tau - tD);
+  let g = `<rect x="0" y="40" width="${W}" height="80" style="fill:color-mix(in srgb,var(--a2) 14%,var(--paper))"/>`;
+  for (let i = 0; i < 9; i++){ const ax = ((i * 46 + t * 260) % (W + 40)) - 20; g += `<path d="M${ax},${60 + (i % 3) * 22} l16,0 m-5,-4 l5,4 l-5,4" style="fill:none;stroke:var(--a2);stroke-width:1.5;opacity:.6"/>`; }
+  g += `<rect x="28" y="30" width="12" height="100" style="fill:var(--muted)"/><rect x="${W - 40}" y="30" width="12" height="100" style="fill:var(--muted)"/>${uTxt(34, 22, 'P')}${uTxt(W - 34, 22, 'Q')}`;
+  const bx = X(pos), dir = leg === 0 ? 1 : -1; g += `<path d="M${bx - 16 * dir},72 L${bx + 16 * dir},80 L${bx - 16 * dir},88 Z" style="fill:var(--a1)"/>`;
+  g += uTxt(W / 2, 145, `${fmt(d, 3)} km · stream ${y} km/h →`, 'font-size:11px;fill:var(--muted)') + uTxt(W / 2, 165, `time ${fmt(tau, 3)} h`, 'font-size:13px');
+  $('#sv-' + k).innerHTML = uSvg(W, 175, g, 'boat going downstream and back');
+  $('#sp-' + k).innerHTML = uLines([sc.lab || '', `Downstream speed = x + y = ${x} + ${y} = <b>${fmt(dn, 3)}</b> km/h ⇒ ${fmt(d, 3)} km takes ${frBoth(tD, 3)} h`, tau > tD || t >= 1 ? `Upstream speed = x − y = ${x} − ${y} = <b>${fmt(up, 3)}</b> km/h ⇒ back in ${frBoth(tU, 3)} h` : 'Going down: the stream pushes the boat along.',
+    t >= 1 ? `Round trip ${frBoth(TT, 3)} h; average speed ${fmt(2 * d / TT, 3)} km/h — less than x = ${x}` : '', t >= 1 ? `Back from the speeds: x = ½(${fmt(dn, 3)} + ${fmt(up, 3)}) = ${fmt(x, 3)}, y = ½(${fmt(dn, 3)} − ${fmt(up, 3)}) = ${fmt(y, 3)}` : '']);
+  $('#sc-' + k).dataset.res = JSON.stringify({x, y, up, down:dn, d, tUp:tU, T:TT});
+}
+function uBoatSc(it){ const p = it.p;
+  if (it.tpl === 'boatBS'){ const x = (p.dn + p.up) / 2, y = (p.dn - p.up) / 2, L = lcm(p.dn, p.up); return {x, y, d:Number.isInteger(p.dn) && Number.isInteger(p.up) && L <= 240 ? L : p.dn}; }
+  if (it.tpl === 'boatRound') return {x:p.x, y:p.y, T:p.T, key:'d'};
+  return null; }
+function uBoatSet(it, sc){ if (!sc) return; uSet('btX', sc.x); uSet('btY', sc.y); uSet('btD', +fmt(sc.d != null ? sc.d : sc.T / (1 / (sc.x + sc.y) + 1 / (sc.x - sc.y)), 3).replace(/,/g, '')); if (it.tpl === 'boatBS'){ uSet('btA', it.p.dn); uSet('btB', it.p.up); } }
+
+/* ---------- scene 4: pipes and cisterns (level over time, phase by phase) ---------- */
+function uTankSim(sc){ const ph = sc.ph || [[Infinity, sc.pipes.map(p => p.n)]]; let t0 = 0, lv = 0; const seg = [];
+  for (const [until, open] of ph){ const r = sc.pipes.filter(p => open.includes(p.n)).reduce((a, p) => a + p.s / p.d, 0);
+    if (r > 0 && lv + r * (until - t0) >= 1 - 1e-12){ const T1 = t0 + (1 - lv) / r; seg.push({t0, t1:T1, r, open, lv0:lv}); return {T:T1, seg}; }
+    if (!isFinite(until)){ seg.push({t0, t1:Infinity, r, open, lv0:lv}); return {T:null, seg}; }
+    seg.push({t0, t1:until, r, open, lv0:lv}); lv = Math.max(0, lv + r * (until - t0)); t0 = until; }
+  return {T:null, seg}; }
+function uTankScene(sc, t, k){
+  const S = uTankSim(sc), u = sc.unit || 'h', TT = S.T || 3 * Math.max(...sc.pipes.map(p => p.d)), tau = t * TT;
+  const sg = S.seg.find(s => tau <= s.t1 + 1e-12) || S.seg[S.seg.length - 1], lev = Math.max(0, Math.min(1, sg.lv0 + sg.r * (tau - sg.t0)));
+  const lvAt = z => { const s = S.seg.find(q => z <= q.t1 + 1e-12) || S.seg[S.seg.length - 1]; return Math.max(0, Math.min(1, s.lv0 + s.r * (z - s.t0))); };
+  let g = `<rect x="30" y="40" width="110" height="160" rx="6" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/><rect x="32" y="${42 + 156 * (1 - lev)}" width="106" height="${156 * lev}" style="fill:color-mix(in srgb,var(--a2) 45%,var(--paper))"/>${uTxt(85, 125, Math.round(lev * 100) + '%', 'font-size:18px')}`;
+  const ins = sc.pipes.filter(p => p.s > 0), outs = sc.pipes.filter(p => p.s < 0);
+  ins.forEach((p, i) => { const xx = 45 + i * 40, on = sg.open.includes(p.n) && lev < 1; g += `<rect x="${xx}" y="14" width="22" height="18" style="fill:${on ? 'var(--accent)' : 'var(--line)'}"/>${uTxt(xx + 11, 10, p.n, 'font-size:10px')}${on ? `<line x1="${xx + 11}" y1="32" x2="${xx + 11}" y2="${42 + 156 * (1 - lev)}" style="stroke:var(--accent);stroke-width:3;stroke-dasharray:5 4;stroke-dashoffset:${-t * 200}"/>` : ''}`; });
+  outs.forEach((p, i) => { const xx = 60 + i * 40, on = sg.open.includes(p.n); g += `<rect x="${xx}" y="200" width="22" height="16" style="fill:${on ? 'var(--neg)' : 'var(--line)'}"/>${uTxt(xx + 11, 230, p.n, 'font-size:10px')}`; });
+  const GX = v => 175 + v / TT * 165, GY = v => 200 - v * 150; g += `<line x1="175" y1="200" x2="345" y2="200" style="stroke:var(--ink)"/><line x1="175" y1="50" x2="175" y2="200" style="stroke:var(--ink)"/>${uTxt(170, 54, '100%', 'font-size:10px', 'end')}${uTxt(345, 216, fmt(TT, 2) + ' ' + u, 'font-size:10px', 'end')}`;
+  let d = ''; for (let i = 0; i <= 60; i++){ const z = tau * i / 60; d += `${i ? 'L' : 'M'}${GX(z).toFixed(1)},${GY(lvAt(z)).toFixed(1)}`; } g += `<path d="${d}" style="fill:none;stroke:var(--a2);stroke-width:2.5"/>`;
+  S.seg.filter(s => s.t0 > 0 && s.t0 < TT).forEach(s => g += `<line x1="${GX(s.t0)}" y1="50" x2="${GX(s.t0)}" y2="200" style="stroke:var(--muted);stroke-dasharray:3 3"/>`);
+  g += uTxt(260, 236, `time ${fmt(tau, 2)} ${u}`, 'font-size:12px');
+  $('#sv-' + k).innerHTML = uSvg(360, 244, g, 'tank level over time');
+  const rt = p => `${p.n}: ${p.s > 0 ? '+' : '−'}${fr(1 / p.d)} of the tank per ${u}`;
+  $('#sp-' + k).innerHTML = uLines([sc.pipes.map(rt).join('<br>'), ...S.seg.filter(s => s.t0 <= tau + 1e-9).map(s => `From ${fmt(s.t0, 3)} ${u}: ${s.open.join(' + ')} open ⇒ net ${s.r >= 0 ? '+' : '−'}${fr(Math.abs(s.r))} per ${u}`),
+    t >= 1 ? (S.T ? `Full at <b>${frBoth(S.T, 3)} ${u}</b>${sc.leakOf ? ` ⇒ leak rate = 1/${sc.leakOf} − 1/${fr(S.T)}, leak alone empties it in <b>${frBoth(1 / (1 / sc.leakOf - 1 / S.T), 3)} ${u}</b>` : ''}` : '<b>The net rate is not positive: the tank never fills.</b>') : '']);
+  $('#sc-' + k).dataset.res = JSON.stringify({T:S.T, leak:sc.leakOf && S.T ? 1 / (1 / sc.leakOf - 1 / S.T) : null});
+}
+function uTankSc(it){ const p = it.p;
+  if (it.tpl === 'pipes') return {pipes:p.w, unit:p.unit === 'minutes' ? 'min' : p.unit === 'days' ? 'days' : 'h', key:'T'};
+  if (it.tpl === 'leak') return {pipes:[{n:'Pipe', d:p.a, s:1}, {n:'Leak', d:p.a * p.b / (p.b - p.a), s:-1}], leakOf:p.a, unit:p.unit === 'minutes' ? 'min' : 'h', key:'leak'};
+  return null; }
+function uTankSet(it){ const p = it.p;
+  if (it.tpl === 'pipes'){ const ins = p.w.filter(w => w.s > 0), out = p.w.filter(w => w.s < 0); if (ins.length <= 2 && out.length <= 1 && p.w.every(w => Number.isInteger(w.d))){ uSet('tkA', ins[0] ? ins[0].d : 0); uSet('tkB', ins[1] ? ins[1].d : 0); uSet('tkC', out[0] ? out[0].d : 0); } }
+  if (it.tpl === 'leak'){ uSet('lkA', p.a); uSet('lkB', p.b); } }
+
+/* ---------- scene 5: races (runners on lanes; the gap when the winner finishes) ---------- */
+function uRaceScene(sc, t, k){
+  if (sc.games){ const won = sc.games - sc.lost, n = Math.round(t * sc.games); let g = '';
+    for (let i = 0; i < sc.games; i++){ const cx = 20 + (i % 10) * 32, cy = 20 + Math.floor(i / 10) * 32; g += `<rect x="${cx}" y="${cy}" width="26" height="26" rx="5" style="fill:${i >= n ? 'var(--paper)' : i < won ? 'color-mix(in srgb,var(--pos) 45%,var(--paper))' : 'color-mix(in srgb,var(--neg) 40%,var(--paper))'};stroke:var(--line)"/>`; }
+    $('#sv-' + k).innerHTML = uSvg(340, 160, g, 'games won and lost');
+    $('#sp-' + k).innerHTML = uLines([`${sc.games} games: green = won, red = lost`, `Won so far: ${Math.min(n, won)}; lost: ${Math.max(0, n - won)}`, t >= 1 ? `Win % = ${won}/${sc.games} × 100 = <b>${fmt(won / sc.games * 100, 2)}%</b>` : '']);
+    $('#sc-' + k).dataset.res = JSON.stringify({pct:won / sc.games * 100}); return; }
+  const {L, r} = sc, fin = r.map(q => (L - q.s) / q.v), Tw = Math.min(...fin), Tl = Math.max(...fin), tau = t <= 0.75 ? t / 0.75 * Tw : Tw + (t - 0.75) / 0.25 * (Tl - Tw);
+  const W = 360, X = v => 30 + v / L * (W - 60), posAt = (q, z) => Math.min(L, q.s + q.v * z);
+  let g = `<line x1="${X(L)}" y1="8" x2="${X(L)}" y2="${20 + r.length * 30}" style="stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3"/>${uTxt(X(L), 6 + r.length * 30 + 24, 'finish', 'font-size:10px')}${uTxt(X(0), 6 + r.length * 30 + 24, 'start', 'font-size:10px')}`;
+  r.forEach((q, i) => { const y = 22 + i * 30, px = X(posAt(q, tau)); g += `<line x1="${X(0)}" y1="${y}" x2="${X(L)}" y2="${y}" style="stroke:var(--line)"/>`;
+    if (t >= 0.75 && fin[i] > Tw + 1e-9) g += `<line x1="${X(posAt(q, Tw))}" y1="${y - 11}" x2="${X(posAt(q, Tw))}" y2="${y + 11}" style="stroke:var(--neg);stroke-width:2"/>`;
+    g += `<circle cx="${px}" cy="${y}" r="10" style="fill:var(--a${i + 1})"/>${uTxt(px, y + 4, q.n, 'fill:#fff;font-size:11px')}`; });
+  $('#sv-' + k).innerHTML = uSvg(W, 50 + r.length * 30, g, 'runners on a track');
+  const at = r.map(q => posAt(q, Tw)), lead = r.findIndex((q, i) => fin[i] === Tw), clk = sc.noclock ? '' : ` (${fmt(tau, 2)} s)`;
+  const res = {tA:fin[0], tB:fin[1], gapAB:L - at[1], vB:r[1].v, L:sc.L};
+  if (r[2]){ res.gapAC = L - at[2]; res.gBC = L * (1 - r[2].v / r[1].v); }
+  $('#sp-' + k).innerHTML = uLines([`Track ${L} m${r.some(q => q.s) ? '; head starts: ' + r.filter(q => q.s).map(q => `${q.n} ${q.s} m`).join(', ') : ''}`, `Positions now${clk}: ${r.map(q => `${q.n} ${fmt(posAt(q, tau), 2)} m`).join(', ')}`,
+    t >= 0.75 ? `When ${r[lead].n} finishes${sc.noclock ? '' : ` (${fmt(Tw, 3)} s)`}: ${r.map((q, i) => `${q.n} at ${fmt(at[i], 2)} m`).join(', ')}` : 'Compare the runners IN THE SAME TIME.',
+    t >= 0.75 && Math.abs(Tl - Tw) > 1e-9 ? `${r[1].n} is ${fmt(L - at[1], 3)} m short${sc.noclock ? '' : ` and needs ${fmt(fin[1] - Tw, 3)} s more`}${r[2] ? `; ${r[2].n} is ${fmt(L - at[2], 3)} m short` : ''}` : t >= 0.75 ? 'All finish together: a dead heat.' : '',
+    t >= 1 && r[2] ? `In B's own race B beats C by ${fmt(res.gBC, 3)} m` : '']);
+  $('#sc-' + k).dataset.res = JSON.stringify(res);
+}
+function uRaceSc(it){ const p = it.p;
+  if (it.tpl === 'raceChain') return {L:p.L, noclock:true, key:'gapAC', r:[{n:'A', v:p.L, s:0}, {n:'B', v:p.L - p.ab, s:0}, {n:'C', v:(p.L - p.ab) * (p.L - p.bc) / p.L, s:0}]};
+  if (it.tpl === 'raceTime') return {L:p.L, key:'gapAB', r:[{n:'A', v:p.L / p.ta, s:0}, {n:'B', v:p.L / p.tb, s:0}]};
+  if (it.tpl === 'raceBy'){ const vB = p.x / p.t, tA = (p.L - p.x) / vB; return {L:p.L, key:'tA', r:[{n:'A', v:p.L / tA, s:0}, {n:'B', v:vB, s:0}]}; }
+  return null; }
+function uRaceSet(it){ const p = it.p;
+  if (it.tpl === 'raceChain'){ uSet('chL', p.L); uSet('chAB', p.ab); uSet('chBC', p.bc); }
+  if (it.tpl === 'raceTime'){ uSet('rcL', p.L); uSet('rcA', p.ta); uSet('rcB', p.tb); uSet('rcC', p.tb + 10); } }
+
+/* ---------- scene 6: inequalities (sweep a number line; points in order; AM ≥ GM squares) ---------- */
+const uLhs = (a, b, v) => `${fmt(a, 4)}${v}${b ? (b < 0 ? ' − ' + fmt(-b, 4) : ' + ' + fmt(b, 4)) : ''}`;
+function uIneqScene(sc, t, k){ const W = 360; let g = '', side = [], res = {};
+  if (sc.kind === 'lin' || sc.kind === 'iv'){
+    const kk = sc.kind === 'lin' ? (sc.c - sc.b) / sc.a : null, op2 = sc.kind === 'lin' ? (sc.a < 0 ? {'<':'>', '≤':'≥', '>':'<', '≥':'≤'}[sc.op] : sc.op) : null;
+    const ctr = sc.kind === 'lin' ? kk : (sc.lo + sc.hi) / 2, half = sc.kind === 'lin' ? Math.max(6, Math.abs(kk) * 0.6) : Math.max(4, (sc.hi - sc.lo) * 1.5), lo = ctr - half, hi = ctr + half, X = v => 20 + (v - lo) / (hi - lo) * (W - 40);
+    const holds = v => sc.kind === 'lin' ? ({'<':(a, b) => a < b, '≤':(a, b) => a <= b + 1e-12, '>':(a, b) => a > b, '≥':(a, b) => a >= b - 1e-12})[sc.op](sc.a * v + sc.b, sc.c) : (sc.lc ? v >= sc.lo : v > sc.lo) && (sc.hc ? v <= sc.hi : v < sc.hi);
+    if (sc.kind === 'lin'){ const f = v => sc.a * v + sc.b, ys = [f(lo), f(hi), sc.c], y0 = Math.min(...ys), y1 = Math.max(...ys), Y = v => 110 - (v - y0) / ((y1 - y0) || 1) * 90;
+      g += `<line x1="20" y1="${Y(sc.c)}" x2="${W - 20}" y2="${Y(sc.c)}" style="stroke:var(--a3);stroke-dasharray:5 4"/>${uTxt(W - 22, Y(sc.c) - 5, `right side ${fmt(sc.c, 2)}`, 'fill:var(--a3);font-size:10px', 'end')}<line x1="${X(lo)}" y1="${Y(f(lo))}" x2="${X(hi)}" y2="${Y(f(hi))}" style="stroke:var(--a1);stroke-width:2.5"/>${uTxt(26, 16, `left side ${uLhs(sc.a, sc.b, sc.v)}`, 'fill:var(--a1);font-size:11px', 'start')}`;
+      const sx = lo + (hi - lo) * Math.min(1, t / 0.8); if (t > 0 && t < 0.8) g += `<line x1="${X(sx)}" y1="14" x2="${X(sx)}" y2="150" style="stroke:var(--accent);stroke-width:1.5"/><circle cx="${X(sx)}" cy="${Y(f(sx))}" r="5" style="fill:${holds(sx) ? 'var(--pos)' : 'var(--neg)'}"/>`; }
+    g += `<line x1="10" y1="150" x2="${W - 10}" y2="150" style="stroke:var(--ink)"/>`; niceTicks(lo, hi, 6).filter(v => v >= lo && v <= hi).forEach(v => g += `<line x1="${X(v)}" y1="146" x2="${X(v)}" y2="154" style="stroke:var(--muted)"/>${uTxt(X(v), 170, fmt(v, Math.abs(v) >= 100 ? 0 : 2), 'font-size:10px;fill:var(--muted)')}`);
+    const N = 48, lim = Math.min(1, t / 0.8); for (let i = 0; i <= N; i++){ const v = lo + (hi - lo) * i / N; if (i / N > lim + 1e-9) break; g += `<circle cx="${X(v)}" cy="150" r="3.2" style="fill:${holds(v) ? 'var(--pos)' : 'var(--neg)'}"/>`; }
+    const ends = sc.kind === 'lin' ? [[kk, op2 === '≤' || op2 === '≥']] : [[sc.lo, sc.lc], [sc.hi, sc.hc]];
+    if (t >= 0.8){ const s = useg(t, 0.8, 1); if (sc.kind === 'lin'){ const right = op2 === '>' || op2 === '≥'; g += `<line x1="${X(kk)}" y1="150" x2="${ulerp(X(kk), right ? W - 12 : 12, s)}" y2="150" style="stroke:var(--accent);stroke-width:5;opacity:.75"/>`; } else g += `<line x1="${X(sc.lo)}" y1="150" x2="${ulerp(X(sc.lo), X(sc.hi), s)}" y2="150" style="stroke:var(--accent);stroke-width:5;opacity:.75"/>`;
+      ends.forEach(([v, cl]) => g += `<circle cx="${X(v)}" cy="150" r="7" style="fill:${cl ? 'var(--accent)' : 'var(--paper)'};stroke:var(--accent);stroke-width:3"/>${uTxt(X(v), 135, fr(v), 'fill:var(--accent)')}`); }
+    if (sc.kind === 'lin' && sc.Z && t >= 1) for (let z = Math.ceil(lo); z <= hi; z++) if (holds(z)) g += `<rect x="${X(z) - 3}" y="176" width="6" height="6" style="fill:var(--a3)"/>`;
+    side = sc.kind === 'lin' ? [sc.lab || '', `Solve ${uLhs(sc.a, sc.b, sc.v)} ${sc.op} ${fmt(sc.c, 4)}: the scanner tests every ${sc.v} — green where it holds, red where it fails`,
+      sc.b ? `Move the constant: ${fmt(sc.a, 4)}${sc.v} ${sc.op} ${fmt(sc.c - sc.b, 4)}` : '', t >= 0.8 ? `Divide by ${fmt(sc.a, 4)}${sc.a < 0 ? ': NEGATIVE, so the sign turns — the line slopes DOWN, the green part is on the other side' : ' (positive: the sign stays)'}` : '',
+      t >= 1 ? `<b>${sc.v} ${op2} ${fr(kk)}</b>${sc.Z ? ` — integers: …, ${[2, 1, 0].map(j => (op2 === '<' ? Math.ceil(kk) - 1 : Math.floor(kk)) - j).join(', ')}` : ''}` : ''] : [`${sc.lo} ${sc.lc ? '≤' : '<'} ${sc.v} ${sc.hc ? '≤' : '<'} ${sc.hi}: both parts must hold`, t >= 1 ? `<b>${sc.v} ∈ ${sc.lc ? '[' : '('}${sc.lo}, ${sc.hi}${sc.hc ? ']' : ')'}</b> — filled dot = included, hollow = not included` : ''];
+    res = {k:kk};
+  } else if (sc.kind === 'pts'){ const vs = sc.pts.map(p => p[1]), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * 0.15 || 1, lo = lo0 - pad, hi = hi0 + pad, X = v => 20 + (v - lo) / (hi - lo) * (W - 40), n = sc.pts.length;
+    g += `<line x1="10" y1="80" x2="${W - 10}" y2="80" style="stroke:var(--ink)"/>`; if (lo < 0 && hi > 0) g += `<line x1="${X(0)}" y1="72" x2="${X(0)}" y2="88" style="stroke:var(--ink)"/>${uTxt(X(0), 104, '0', 'font-size:10px')}`;
+    sc.pts.forEach(([l, v], i) => { const s = useg(t, i / n * 0.85, (i + 1) / n * 0.85); if (s <= 0) return; const yy = ulerp(20, 80, s), up = i % 2 === 0; g += `<circle cx="${X(v)}" cy="${yy}" r="6" style="fill:var(--a${i % 3 + 1})"/>${s >= 1 ? uTxt(X(v), up ? 62 : 120, `${l} = ${fmt(v, 3)}`, `font-size:10px;fill:var(--a${i % 3 + 1})`) : ''}`; });
+    const ord = sc.pts.slice().sort((a, b) => a[1] - b[1]); side = [sc.pts.map(([l, v]) => `${l} = ${fmt(v, 4)}`).join(' · '), t >= 1 ? `Order on the line (left → right): <b>${ord.map(p => p[0]).join(' &lt; ')}</b>` : 'Further right = bigger.', t >= 1 && sc.note ? sc.note : ''];
+    g = uSvg(W, 130, g, 'numbers on a number line'); $('#sv-' + k).innerHTML = g; $('#sp-' + k).innerHTML = uLines(side); $('#sc-' + k).dataset.res = '{}'; return;
+  } else if (sc.kind === 'amgm'){ const {a, b} = sc, A = (a + b) / 2, G = Math.sqrt(a * b), mx = Math.max(a, b, A), S = 150 / mx, s1 = useg(t, 0, 0.5), s2 = useg(t, 0.5, 1);
+    const w = ulerp(a, A, s1) * S, h = ulerp(b, A, s1) * S; g += `<rect x="20" y="${180 - h}" width="${w}" height="${h}" style="fill:color-mix(in srgb,var(--a1) 22%,var(--paper));stroke:var(--a1);stroke-width:2"/>`;
+    if (s2 > 0) g += `<rect x="20" y="${180 - G * S * s2}" width="${G * S * s2}" height="${G * S * s2}" style="fill:color-mix(in srgb,var(--a2) 35%,var(--paper));stroke:var(--a2);stroke-width:2"/>`;
+    g += uTxt(250, 60, s1 < 1 ? `${fmt(w / S, 2)} × ${fmt(h / S, 2)}` : `square of side AM = ${fmt(A, 3)}`, 'fill:var(--a1);font-size:11px') + (s2 > 0 ? uTxt(250, 84, `square of side GM = ${fmt(G, 3)}`, 'fill:var(--a2);font-size:11px') : '');
+    side = [`Rectangle ${a} × ${b}: perimeter ${2 * (a + b)}, area ${a * b}`, `Same perimeter as a square ⇒ side = (a + b)/2 = AM = <b>${fmt(A, 3)}</b>`, s2 > 0 ? `Same area as a square ⇒ side = √(ab) = GM = <b>${fmt(G, 3)}</b>` : '', t >= 1 ? `The GM square fits inside the AM square: <b>AM ≥ GM</b> (equal only when a = b)` : ''];
+    res = {AM:A, GM:G};
+  }
+  $('#sv-' + k).innerHTML = uSvg(W, 190, g, 'inequality picture'); $('#sp-' + k).innerHTML = uLines(side); $('#sc-' + k).dataset.res = JSON.stringify(res);
+}
+function uIneqSc(it){ const p = it.p;
+  if (it.tpl === 'ineqLin') return {kind:'lin', a:p.a, b:p.b, op:p.op, c:p.c, v:p.v || 'x'};
+  if (it.tpl === 'amgm') return {kind:'amgm', a:p.a, b:p.b};
+  return null; }
+function uIneqSet(it, sc){ if (!sc) return; if (sc.kind === 'lin' && it.tpl === 'ineqLin'){ uSet('lnA', sc.a); uSet('lnB', sc.b); uSet('lnC', sc.c); uSet('lnO', sc.op); } if (sc.kind === 'amgm'){ uSet('agA', sc.a); uSet('agB', sc.b); } }
+
+/* ---------- scene 7: book extras (numbers 1…n; capital × months; the Gantt chart) ---------- */
+function uExtraScene(sc, t, k){ let g = '', side = [], res = {}, W = 360, H = 200;
+  if (sc.kind === 'fn'){ const n = sc.n, D = divisors(n), show = n <= 120, upto = Math.round(t * n), sym = {phi:'φ', tau:'τ', sigma:'σ', mu:'μ'}[sc.f];
+    const good = i => sc.f === 'phi' ? gcd(i, n) === 1 : n % i === 0, cnt = [...Array(upto)].map((_, i) => i + 1).filter(good);
+    if (show){ const cols = n <= 30 ? 10 : 15, cw = W / cols, rows = Math.ceil(n / cols); H = rows * cw + 10;
+      for (let i = 1; i <= n; i++){ const x = ((i - 1) % cols) * cw, y = Math.floor((i - 1) / cols) * cw, lit = i <= upto && good(i); g += `<rect x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${cw - 4}" rx="4" style="fill:${lit ? 'color-mix(in srgb,var(--a2) 40%,var(--paper))' : i <= upto ? 'var(--grid)' : 'var(--paper)'};stroke:var(--line)"/>${uTxt(x + cw / 2, y + cw / 2 + 4, i, `font-size:${cw > 30 ? 11 : 9}px`)}`; } }
+    const val = {phi:phi(n), tau:tau(n), sigma:sigma(n), mu:mu(n)};
+    side = [`n = ${n} = ${fStr(n)}`, sc.f === 'phi' ? `Light up every number ≤ ${n} that shares no factor with ${n}: ${cnt.length} so far` : sc.f === 'mu' ? `Look for a square among the prime factors: ${factor(n).map(([p, e]) => `${p}<sup>${e}</sup>`).join(', ')}` : `Light up the divisors: ${cnt.join(', ')}${sc.f === 'sigma' ? ` (sum so far ${cnt.reduce((a, b) => a + b, 0)})` : ''}`,
+      t >= 1 ? `<b>${sym}(${n}) = ${val[sc.f]}</b>${sc.f === 'mu' ? (val.mu === 0 ? ' — a square divides n' : ` — square-free with ${factor(n).length} prime(s)`) : ''}` : ''];
+    res = val;
+  } else if (sc.kind === 'share'){ const w = sc.cap.map(c => c.reduce((s, [a, tm]) => s + a * tm, 0)), S = w.reduce((a, b) => a + b, 0), mxw = Math.max(...w);
+    const tot = sc.cap.map(c => c.reduce((a, [, tm]) => a + tm, 0)), mon = Math.max(...tot), mm = Math.min(mon, t / 0.7 * mon);
+    const done = sc.cap.map(c => { let left = mm, s = 0; for (const [a, tm] of c){ const u = Math.min(tm, Math.max(0, left)); s += a * u; left -= tm; } return s; });
+    sc.who.forEach((n, i) => { const y = 14 + i * 40; g += uTxt(4, y + 16, n, 'font-size:11px', 'start') + `<rect x="70" y="${y}" width="${260 * done[i] / mxw}" height="24" rx="4" style="fill:color-mix(in srgb,var(--a${i % 3 + 1}) 45%,var(--paper))"/>${uTxt(74 + 260 * done[i] / mxw, y + 16, done[i].toLocaleString('en-IN'), 'font-size:10px', 'start')}`; });
+    H = 30 + sc.who.length * 40; const sh = sc.P != null ? w.map(x => sc.P * x / S) : null;
+    side = [`Each partner's bar grows by capital × 1 for every month the money is in the business (month ${fmt(mm, 1)} of ${mon})`, sc.who.map((n, i) => `${n}: ${sc.cap[i].map(([a, tm]) => `${a.toLocaleString('en-IN')} × ${tm}`).join(' + ')} = ${w[i].toLocaleString('en-IN')}`).join('<br>'),
+      t >= 0.7 ? `Ratio of the bars = ${w.map(x => fmt(x / w.reduce(gcd), 3)).join(' : ')}` : '', t >= 1 && sh ? `Profit ${sc.P.toLocaleString('en-IN')} shared: <b>${sc.who.map((n, i) => `${n} ${fmt(sh[i], 2)}`).join(', ')}</b>` : ''];
+    res = sh ? Object.fromEntries(sh.map((x, i) => ['s' + i, x]).concat([['diff', sh[0] - sh[1]]])) : {};
+  } else if (sc.kind === 'sched'){ const r = schedule(sc.P, sc.alg), end = r.end, now = t * end, X = v => 10 + v / end * (W - 20);
+    r.gantt.forEach((x, i) => { if (x.s >= now) return; const e = Math.min(x.e, now); g += `<rect x="${X(x.s)}" y="20" width="${Math.max(0, X(e) - X(x.s))}" height="34" style="fill:${x.n === 'idle' ? 'var(--grid)' : `color-mix(in srgb,var(--a${i % 3 + 1}) 35%,var(--paper))`};stroke:var(--line)"/>${X(e) - X(x.s) > 18 ? uTxt((X(x.s) + X(e)) / 2, 42, x.n, 'font-size:11px') : ''}${uTxt(X(x.s), 70, x.s, 'font-size:10px;fill:var(--muted)')}`; });
+    g += `<line x1="${X(now)}" y1="12" x2="${X(now)}" y2="60" style="stroke:var(--neg);stroke-width:2"/>${uTxt(X(now), 88, `t = ${fmt(now, 1)}`, 'font-size:11px;fill:var(--neg)', X(now) > W - 40 ? 'end' : X(now) < 40 ? 'start' : 'middle')}`; H = 100;
+    const doneRows = r.rows.filter(x => x.ct <= now + 1e-9);
+    side = [`${sc.alg}: ${sc.alg === 'SJF' ? 'when the CPU is free, the SHORTEST waiting job runs' : 'jobs run in order of arrival'}`, `<div class="atw"><table class="atab"><tr><th>job</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th></tr>${doneRows.map(x => `<tr><td>${x.n}</td><td>${x.at}</td><td>${x.bt}</td><td>${x.ct}</td><td>${x.tat}</td><td>${x.wt}</td></tr>`).join('')}</table></div>`,
+      t >= 1 ? `All done at ${end}; average WT = <b>${fmt(r.awt, 3)}</b>, average TAT = <b>${fmt(r.atat, 3)}</b>` : ''];
+    res = {awt:r.awt, atat:r.atat, end};
+  } else { side = ['This one is a reasoning question: reveal the steps below one at a time.']; }
+  $('#sv-' + k).innerHTML = g ? uSvg(W, H, g, 'book extras picture') : ''; $('#sp-' + k).innerHTML = uLines(side); $('#sc-' + k).dataset.res = JSON.stringify(res);
+}
+function uExtraSc(it){ const p = it.p;
+  if (it.tpl === 'fn') return {kind:'fn', n:p.n, f:p.f, key:p.f};
+  if (it.tpl === 'share') return {kind:'share', who:p.who, cap:p.cap, P:p.P, key:p.ask != null ? 's' + p.ask : null};
+  if (it.tpl === 'sched') return {kind:'sched', P:p.P, alg:p.alg, key:(p.ask || ['awt']).length === 1 ? (p.ask || ['awt'])[0] : null};
+  return {kind:'none'}; }
+function uExtraSet(it, sc){ if (sc.kind === 'fn') uSet('fnN', sc.n);
+  if (sc.kind === 'sched' && sc.P.length === 4){ sc.P.forEach((q, i) => { uSet('scA' + i, q.at); uSet('scB' + i, q.bt); }); uSet('scR', sc.alg); }
+  if (sc.kind === 'share' && sc.cap.length <= 3 && sc.cap.every(c => c.length === 1)){ [0, 1, 2].forEach(i => { uSet('ptC' + i, sc.cap[i] ? sc.cap[i][0][0] : 0); uSet('ptT' + i, sc.cap[i] ? sc.cap[i][0][1] : 0); }); if (sc.P != null) uSet('ptP', sc.P); } }
+
+/* ---------- commerce + exam items (same templates as the book items) ---------- */
+const UX = {
+ mod:{com:[
+  {t:'Bottles left after packing crates', q:'A warehouse has 1,000 bottles and packs them in crates of 24. How many bottles are left over?', tpl:T.mod, p:{a:1000, m:24}, biz:'Leftover stock after packing = total mod pack size. Warehouses use it to plan part-filled cartons.'},
+  {t:'Repacking pens into packets', q:'A factory has 127 boxes of 46 pens. It repacks all the pens into packets of 9. How many pens are left without a packet?', tpl:T.modProd, p:{xs:[127, 46], m:9}, biz:'No need to multiply 127 × 46 first: reduce each factor mod 9 and multiply the remainders.'},
+  {t:'When does a 100-hour job finish?', q:'A server backup starts at 10:00 am and runs for 100 hours. At what time of day does it finish?', tpl:T.hours, p:{h0:10, n:100}, biz:'Shift planners, delivery schedules and server jobs all use "hours mod 24" to find the clock time.'},
+  {t:'Delivery van visit dates', q:'A delivery van visits a shop on 3 March and then every 7 days. List all its visit dates in March (days 1 to 31): the days with remainder 3 for modulo 7.', tpl:T.cls, p:{r:3, m:7, lo:1, hi:31}, biz:'Every weekly event falls on one equivalence class mod 7 — the same weekday each week.'},
+  {t:'Invoices into 100 trays', q:'Invoices are filed in 100 trays by "invoice number mod 100". Do invoices 2347 and 1047 go into the same tray? (yes / no)', tpl:T.congr, p:{a:2347, b:1047, m:100}, biz:'Hashing records into buckets by "number mod m" is how filing systems and databases spread work evenly.'},
+  {t:'Rota day 10 days ago', q:'A shop numbers its weekly rota days 0 (Monday) to 6 (Sunday). Today is day 0. Which rota day was it 10 days ago? (find −10 mod 7)', tpl:T.mod, p:{a:-10, m:7}, biz:'Going back in time is a negative number of steps: −10 mod 7 = 4, a Friday.'},
+  {t:'A check digit for an item code', q:'A billing system multiplies item number 47 by 23 and keeps the remainder mod 11 as a check digit. Find it.', tpl:T.modOp, p:{a:47, b:23, m:11, op:'×'}, biz:'Check digits (ISBN uses mod 11, bank cards mod 10) catch typing errors before money moves.'}],
+  exam:[
+  {t:'Units digit of 7^2026', q:'Find the units digit of 7<sup>2026</sup> (that is, 7<sup>2026</sup> mod 10).', tpl:T.modPow, p:{a:7, k:2026, m:10}},
+  {t:'2^100 mod 5', q:'Find 2<sup>100</sup> mod 5.', tpl:T.modPow, p:{a:2, k:100, m:5}},
+  {t:'(−23) +₆ 9', q:'Find (−23) +<sub>6</sub> 9.', tpl:T.modOp, p:{a:-23, b:9, m:6, op:'+'}},
+  {t:'Class [−1] mod 5 below 30', q:'List the positive integers less than 30 that are congruent to −1 (mod 5).', tpl:T.cls, p:{r:-1, m:5, lo:1, hi:29}}]},
+ mix:{com:[
+  {t:'Blending two teas', q:'A tea trader blends tea costing ₹420/kg with tea costing ₹560/kg so that the blend costs ₹500/kg. In what ratio?', tpl:T.allig, p:{c:420, d:560, mn:500}, biz:'Blenders of tea, coffee, spices and fuel fix the mixing ratio from the target cost price.'},
+  {t:'Cost price of a coffee blend', q:'Coffee beans at ₹180/kg and ₹240/kg are mixed in the ratio 3 : 2. Find the cost price of the blend per kg.', tpl:T.meanP, p:{c:180, d:240, r1:3, r2:2}, biz:'This is the weighted average cost — the same idea as valuing inventory at weighted average cost in accounting.'},
+  {t:'Rice sold at two profit rates', q:'A wholesaler sells 200 kg of rice, part at 8% profit and the rest at 18% profit, making 14% overall. How much was sold at 8%?', tpl:T.gainMix, p:{tot:200, g1:8, g2:18, gm:14, ask:1}, biz:'A shop with two margin rates can work back how much was sold at each from the overall margin.'},
+  {t:'Diluted juice at a juice bar', q:'A juice bar has 60 L of pure juice. 6 L is taken out and replaced by water, twice in all. How much pure juice is left?', tpl:T.replace, p:{x:60, y:6, n:2, what:'pure juice'}, biz:'Quality inspectors use x(1 − y/x)ⁿ to detect repeated dilution of milk, oil or fuel.'}],
+  exam:[
+  {t:'Water and milk to a target price', q:'Milk costs ₹30 per litre. In what ratio should water be mixed with milk so that the mixture is worth ₹25 per litre? (water : milk)', tpl:T.allig, p:{c:0, d:30, mn:25, names:['water', 'milk']}},
+  {t:'Part sold at a loss', q:'50 kg of sugar: part sold at 10% loss and the rest at 20% profit; overall profit 8%. How much was sold at 20% profit?', tpl:T.gainMix, p:{tot:50, g1:-10, g2:20, gm:8, ask:2}}]},
+ boat:{com:[
+  {t:'A cargo barge and the current', q:'A cargo barge travels at 22 km/h downstream and 14 km/h upstream. Find its speed in still water and the speed of the current.', tpl:T.boatBS, p:{dn:22, up:14}, biz:'River freight firms quote delivery times from the down- and up-river speeds, not the still-water speed.'},
+  {t:'Distance between two jetties', q:'A ferry runs at 15 km/h in still water on a river flowing at 3 km/h. A return trip (no stops) takes 5 hours. How far apart are the jetties?', tpl:T.boatRound, p:{x:15, y:3, T:5}, biz:'A ferry timetable must allow for the slower upstream leg: the round trip takes longer than 2d ÷ x.'},
+  {t:'A delivery boat on a 6-hour shift', q:'A delivery boat goes 12 km/h in still water; the stream flows at 4 km/h. It goes to a market and back in 6 hours. How far is the market?', tpl:T.boatRound, p:{x:12, y:4, T:6}, biz:'Fuel and wages are paid by the hour, so the planner works out how far the boat can serve in one shift.'}],
+  exam:[
+  {t:'Boat and stream from 9 and 5', q:'A boat goes 9 km/h downstream and 5 km/h upstream. Find the speed of the boat and of the stream.', tpl:T.boatBS, p:{dn:9, up:5}},
+  {t:'Round trip of 3 hours', q:'A man rows at 6 km/h in still water; the stream flows at 2 km/h. He rows to a place and back in 3 hours. How far is the place?', tpl:T.boatRound, p:{x:6, y:2, T:3}}]},
+ tank:{com:[
+  {t:'Two packing machines together', q:'Two packing machines can pack a day\'s order alone in 6 hours and 10 hours. How long do they take working together? (Treat each machine as a pipe filling the "order tank".)', tpl:T.pipes, p:{w:[{n:'A', d:6, s:1}, {n:'B', d:10, s:1}]}, biz:'Capacity planning: machine rates add, so a factory quotes a lead time from its combined rate.'},
+  {t:'Stock in and stock out', q:'Deliveries alone would fill a warehouse in 4 days; sales alone would empty it in 6 days. Starting empty, with both going on, when is the warehouse full?', tpl:T.pipes, p:{w:[{n:'In', d:4, s:1}, {n:'Out', d:6, s:-1}], unit:'days'}, biz:'Inventory is a tank with an inlet (purchases) and an outlet (sales): the net rate decides when it fills or runs out.'},
+  {t:'Cost of a leaking valve', q:'A company\'s water tank fills in 5 hours, but a leaking valve makes it take 6 hours. How long would the leak alone take to waste a full tank?', tpl:T.leak, p:{a:5, b:6}, biz:'A small leak looks harmless but wastes a whole tank every 30 hours: that is the cost of not repairing it.'}],
+  exam:[
+  {t:'Two inlets and an outlet (minutes)', q:'Pipes A and B fill a tank in 12 and 15 minutes; pipe C empties it in 20 minutes. All three open: time to fill?', tpl:T.pipes, p:{w:[{n:'A', d:12, s:1}, {n:'B', d:15, s:1}, {n:'C', d:20, s:-1}], unit:'minutes'}},
+  {t:'Leak: 3 h becomes 4 h', q:'A pipe fills a tank in 3 hours; because of a leak it takes 4 hours. How long would the leak take to empty the full tank?', tpl:T.leak, p:{a:3, b:4}},
+  {t:'Two pipes: 10 h and 15 h', q:'Two pipes fill a tank in 10 hours and 15 hours. Both open: time to fill?', tpl:T.pipes, p:{w:[{n:'A', d:10, s:1}, {n:'B', d:15, s:1}]}}]},
+ race:{com:[
+  {t:'Comparing three delivery riders', q:'On a 1,000 m test track rider A beats B by 50 m and B beats C by 40 m. By how much does A beat C?', tpl:T.raceChain, p:{L:1000, ab:50, bc:40}, biz:'Benchmarking: firms compare suppliers or delivery partners in the same time, and chain the comparisons.'},
+  {t:'Warehouse picking trial', q:'In a 400 m warehouse picking route, picker A takes 50 s and picker B 64 s. When A finishes, how far behind is B?', tpl:T.raceTime, p:{L:400, ta:50, tb:64}, biz:'Time-and-motion studies turn a time gap into a distance (or output) gap to compare workers fairly.'},
+  {t:'Winning by 100 m or 20 s', q:'In a 1,000 m charity run A beats B by 100 m or 20 s. Find A\'s time.', tpl:T.raceBy, p:{L:1000, x:100, t:20}, biz:'"Ahead by 100 units or 20 days" gives the follower\'s rate: the same logic compares two firms\' sales growth.'}],
+  exam:[
+  {t:'100 m chain: 10 m and 10 m', q:'In a 100 m race A beats B by 10 m and B beats C by 10 m. By how much does A beat C?', tpl:T.raceChain, p:{L:100, ab:10, bc:10}},
+  {t:'200 m in 25 s and 40 s', q:'A runs 200 m in 25 s and B in 40 s. By how many metres does A beat B?', tpl:T.raceTime, p:{L:200, ta:25, tb:40}},
+  {t:'400 m: by 40 m or 8 s', q:'In a 400 m race A beats B by 40 m or 8 s. Find A\'s time.', tpl:T.raceBy, p:{L:400, x:40, t:8}}]},
+ ineq:{com:[
+  {t:'Break-even: how many units?', q:'A stall\'s fixed cost is ₹2,000 a day and each item sold earns a margin of ₹25. Profit is 25x − 2000. For how many items x is there a profit (25x − 2000 > 0)?', tpl:T.ineqLin, p:{a:25, b:-2000, op:'>', c:0}, biz:'Break-even analysis: sell MORE than the break-even quantity to make a profit.'},
+  {t:'Budget limit on pens', q:'A trader has ₹5,000. Pens cost ₹40 each plus a ₹200 delivery charge. How many pens x can he buy (40x + 200 ≤ 5000)?', tpl:T.ineqLin, p:{a:40, b:200, op:'≤', c:5000}, biz:'Every budget is an inequality: spending ≤ money available. Linear programming (Ch 10) is built on these.'},
+  {t:'Sales target for a bonus', q:'A salesperson earns ₹12,000 plus 5% commission on sales x. What sales give pay of at least ₹20,000 (0.05x + 12000 ≥ 20000)?', tpl:T.ineqLin, p:{a:0.05, b:12000, op:'≥', c:20000}, biz:'Targets are inequalities: "at least" is ≥, "at most" is ≤, "more than" is >.'},
+  {t:'AM vs GM of two growth figures', q:'A shop\'s two quarterly sales indices are 9 and 25. Find their AM and GM and check AM ≥ GM.', tpl:T.amgm, p:{a:9, b:25}, biz:'Average growth over several periods is a GM; the simple average (AM) always overstates it.'}],
+  exam:[
+  {t:'−3x + 7 ≥ −8', q:'Solve −3x + 7 ≥ −8 for real x.', tpl:T.ineqLin, p:{a:-3, b:7, op:'≥', c:-8}},
+  {t:'−4y − 1 > 11', q:'Solve −4y − 1 > 11 for real y.', tpl:T.ineqLin, p:{a:-4, b:-1, op:'>', c:11, v:'y'}}]},
+ extra:{com:[
+  {t:'Sharing a shop\'s profit', q:'Asha invests ₹50,000 for 12 months and Bala ₹30,000 for 8 months in a shop. Share a profit of ₹42,000.', tpl:T.share, p:{who:['Asha', 'Bala'], cap:[[[50000, 12]], [[30000, 8]]], P:42000}, biz:'Partnership deeds without a fixed ratio share profit by capital × time — Accountancy Class 12 builds on this.'},
+  {t:'Capital raised half-way', q:'P invests ₹40,000 and raises it to ₹60,000 after 6 months; Q invests ₹50,000 for the year. Share a profit of ₹44,000.', tpl:T.share, p:{who:['P', 'Q'], cap:[[[40000, 6], [60000, 6]], [[50000, 12]]], P:44000}, biz:'When capital changes, add capital × months for each period: the "product method" used for interest on drawings too.'}],
+  exam:[
+  {t:'σ(36)', q:'Find σ(36), the sum of the divisors of 36.', tpl:T.fn, p:{n:36, f:'sigma'}}]},
+};
+const UBIZ = {
+ mod:[['Stock and packing', 'Items left over after packing = total mod pack size. Reduce big products factor by factor.'], ['Calendars and shifts', 'Weekly rotas repeat mod 7, the clock mod 24, months mod 12: "how many days later" questions are mod questions.'], ['Check digits and IDs', 'ISBN (mod 11), bank cards and GSTIN check characters use remainders to catch typing errors.']],
+ mix:[['Blending to a target cost', 'Tea, coffee, grain and fuel are blended in the alligation ratio to hit a target cost price.'], ['Two profit rates', 'Treat each profit % as a "price": alligation shows how much was sold at each rate.'], ['Weighted average cost', 'Mean price = total cost ÷ total quantity — the weighted average method of valuing inventory.']],
+ boat:[['River and sea freight', 'Cargo is faster with the current and slower against it; timetables use both speeds.'], ['Fuel and time costing', 'A round trip takes longer than 2d ÷ x, so costs per trip are higher than a still-water estimate.'], ['Headwinds and tailwinds', 'Flights and delivery drones face the same x ± y effect from the wind.']],
+ tank:[['Capacity planning', 'Machine rates add; outlets (breakdowns, returns) subtract. Time = work ÷ net rate.'], ['Inventory flow', 'Purchases fill stock, sales empty it: the net rate tells when stock runs out or overflows.'], ['Cash flow', 'Income is an inlet, expenses an outlet; a business "fills" its cash target at the net rate.']],
+ race:[['Benchmarking', 'Firms compare workers, machines and suppliers in the same time, like runners.'], ['Market share races', '"Ahead by 10% or 2 months" converts between a lead in output and a lead in time.'], ['Chain comparisons', 'If A outsells B and B outsells C, chain the ratios — never add the leads.']],
+ ineq:[['Break-even', 'Profit > 0 ⇔ quantity > break-even quantity: a linear inequality.'], ['Budgets and constraints', 'Spending ≤ budget, hours ≤ capacity: the language of linear programming (Ch 10).'], ['Net worth and debts', 'A negative net worth is below zero: compare people or firms on one number line.']],
+ extra:[['Partnership profit', 'Profit shared by capital × time: the basis of Class 12 partnership accounts.'], ['Job scheduling', 'Shops and banks serve the shortest job first to cut average waiting — at the risk of starving long jobs.'], ['Counting coprimes', 'φ(n) is used in RSA encryption, which keeps online payments safe.']],
+};
+const UTAB = {
+ mod:{topics:['mod', 'cong'], title:'Watch it: walk round the remainder clock', note:'Pick an example below: the clock walks the steps (or hops through the values) and lands on the answer.', pl:'walk the steps', scene:uModScene, sc:uModSc, set:uModSet, secs:sc => sc.kind === 'walk' ? 5 : Math.min(10, 1.2 * sc.list.length + 1)},
+ mix:{topics:['mix'], title:'Watch it: the alligation cross and the replacement tank', note:'Pick an example: the prices go on a number line, the distances cross over, and the jars fill in that ratio (or the tank is emptied and topped up round by round).', pl:'mix it', scene:uMixScene, sc:it => USC[it.id] || (it.tpl === 'replace' ? {kind:'replace', x:it.p.x, y:it.p.y, n:it.p.n, what:it.p.what, key:'left'} : it.tpl === 'meanP' ? {kind:'allig', c:it.p.c, d:it.p.d, r1:it.p.r1, r2:it.p.r2, key:'mean'} : it.tpl === 'gainMix' ? {kind:'allig', c:it.p.g1, d:it.p.g2, m:it.p.gm, tot:it.p.tot, unit:'%', qu:it.p.u || 'kg', names:[`at ${it.p.g1}%`, `at ${it.p.g2}%`], key:it.p.ask === 1 ? 'qa' : it.p.ask === 2 ? 'qb' : null} : {kind:'allig', c:it.p.c, d:it.p.d, m:it.p.mn, names:it.p.names}),
+   set:(it, sc) => { if (sc.kind === 'replace'){ uSet('rpX', sc.x); uSet('rpY', sc.y); uSet('rpN', sc.n); } else if (sc.m != null){ uSet('alC', sc.c); uSet('alD', sc.d); uSet('alM', sc.m); uSet('alQ', sc.tot || 0); } }, secs:sc => sc.kind === 'replace' ? 2 + 1.2 * sc.n : 5},
+ boat:{topics:['boat'], title:'Watch it: down with the stream, back against it', note:'Pick an example: the boat goes downstream and back; the clock shows why the upstream leg takes longer.', pl:'sail', scene:uBoatScene, sc:it => USC[it.id] || uBoatSc(it), set:uBoatSet, secs:() => 6},
+ tank:{topics:['pipe'], title:'Watch it: the tank fills at the net rate', note:'Pick an example: open pipes add their rates, outlets subtract, and the graph shows the level over time.', pl:'fill the tank', scene:uTankScene, sc:it => USC[it.id] || uTankSc(it), set:uTankSet, secs:() => 6},
+ race:{topics:['race'], title:'Watch it: compare the runners in the same time', note:'Pick an example: the red marks show where the others are when the winner crosses the line.', pl:'run the race', scene:uRaceScene, sc:it => USC[it.id] || uRaceSc(it), set:uRaceSet, secs:() => 6},
+ ineq:{topics:['ineq'], title:'Watch it: test every x, then shade the answer', note:'Pick an example: a scanner checks each value — green where the inequality holds, red where it fails.', pl:'scan the line', scene:uIneqScene, sc:it => USC[it.id] || uIneqSc(it), set:uIneqSet, secs:() => 5},
+ extra:{topics:['arith', 'part', 'sched'], title:'Watch it: divisors, capital × months and the Gantt chart', note:'Pick an example: the picture builds the count, the capital bars or the schedule step by step.', pl:'build it', scene:uExtraScene, sc:it => USC[it.id] || uExtraSc(it), set:uExtraSet, secs:() => 6},
+};
+const uItems = k => EX.filter(e => UTAB[k].topics.includes(e.topic)).map(e => uIt(e, 'Book')).concat(UX[k].com.map(e => uIt(e, 'Commerce')), UX[k].exam.map(e => uIt(e, 'Exam')));
+const uGen = k => () => { const tp = pick(UTAB[k].topics), g = GEN[tp](); return uIt(Object.assign({t:'New · ' + uShort(g.q, 48)}, g), 'New'); };
+function uLoad(k, it){ const c = UTAB[k], sc = c.sc(it); it.sc = sc;
+  if (!sc){ $('#sv-' + k).innerHTML = ''; $('#sp-' + k).innerHTML = uLines(['This one is a reasoning question: reveal the steps below one at a time.']); $('#sc-' + k).dataset.res = '{}'; playLoop(k, 1, () => {}, 1); return; }
+  try { c.set(it, sc); } catch (e) { /* the widget above keeps its own values */ }
+  playLoop(k, c.secs(sc), t => c.scene(sc, t, k), 1); }
+Object.keys(UTAB).forEach(k => { const r0 = RD[k], c = UTAB[k];
+  RD[k] = () => { const h = r0(), i = h.indexOf('</section>') + 10;
+    return h.slice(0, i) + `<section class="panel"><h2>${c.title}</h2><p class="note">${c.note}</p>${player(k, c.pl)}<div class="scene" id="sc-${k}"><div id="sv-${k}"></div><div id="sp-${k}"></div></div>
+     <h3 style="margin-top:16px">Worked examples: pick one and it plays in the picture above</h3>${xbox('u' + k, {items:() => uItems(k), gen:uGen(k), load:it => uLoad(k, it), label:'Examples', preGen:3})}</section>` + h.slice(i)
+     + `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${UBIZ[k].map(([a, b]) => bizCard(a, b)).join('')}</div></section>`; };
+});
+/* ==================== end XII01 UPGRADE ==================== */
 
 LAB.examples = EX;
 

@@ -829,4 +829,380 @@ RD.sheet = () => `
   <li>Forgetting the end points for an absolute max/min; "maximum value" (f(c)) confused with "point of maximum" (c); not checking the second derivative.</li>
   <li>Book slips: Ex 5 prints "xy = 2t³" but solves y = 2t³; Ex 22 prints the point (4/3, 0) but its working uses (0, 4/3); Ex 3.1 Q1(iv) key −∛(y/x) is for x<sup>2/3</sup> + y<sup>2/3</sup> = a<sup>2/3</sup> (for x<sup>1/3</sup> + y<sup>1/3</sup> = a<sup>2/3</sup> it is −(y/x)<sup>2/3</sup>); Ex 3.1 Q5 prints (1 + x²) for (1 + x)²; Ex 3.2 Q5 prints C(x) = x³ − 5x + 5x + 8 (key needs −5x²); Ex 3.4 Q6 key R = (1/3)p³ − 2p² + 3 should end + 3p; Ex 3.5 Q1(iii) key (max at −1, value 4/e) is for (1 − x)²eˣ — for (1 − x²)eˣ the max is at −1 + √2 (value ≈ 1.2536) and the min at −1 − √2; Ex 3.5 Q7 key profit ₹83,323 should be ₹91.</li></ul></section>`;
 
+/* ==================== XII03 UPGRADE (2026-12-06): on every concept tab an animation you can play or scrub, a dropdown of
+   worked examples (book · commerce · exam · new) that loads into the animation, and "Commerce in action" cards.
+   Each scene measures its own numbers (slopes, second derivatives, optimum points, rates) from the function it draws;
+   the test compares them with the example's answer. ==================== */
+const useg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const ulerp = (a, b, s) => a + (b - a) * s;
+const uStrip = s => String(s).replace(/<[a-zA-Z\/][^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ');
+const uShort = (s, n = 58) => { s = uStrip(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const uTxt = (x, y, s, st = '', anc = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anc}" style="font:600 11px var(--f-mono);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;${st}">${s}</text>`;
+const uSvg = (w, h, g, aria) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${aria}" style="display:block;margin:0 auto;max-width:min(100%, ${Math.round(w * 1.3)}px);height:auto">${g}</svg>`;
+const uLines = arr => `<ol class="steps">${arr.filter(Boolean).map(s => `<li>${s}</li>`).join('')}</ol>`;
+function uIt(e, tag){ const b = buildEx(Object.assign({}, e));
+  return {t:e.t || `${e.src} · ${uShort(e.q, 44)}`, tag, q:e.q, steps:b.steps, ans:b.ans, ansText:b.ansText, tpl:(e.tpl || {}).name, p:e.p, id:e.id, biz:e.biz, proof:!!b.proof}; }
+
+/* ---------- numbers the scenes measure ---------- */
+const dzD = (f, x) => { const h = 1e-5 * Math.max(1, Math.abs(x)); return (f(x + h) - f(x - h)) / (2 * h); };
+const dzD2 = (f, x) => { const h = 1e-3 * Math.max(1, Math.abs(x)); return (f(x + h) - 2 * f(x) + f(x - h)) / (h * h); };
+const dzFs = F => [].concat(F || []);
+const dzImpSlope = (F, x, y) => { const h = 1e-6, Fx = (F(x + h, y) - F(x - h, y)) / (2 * h), Fy = (F(x, y + h) - F(x, y - h)) / (2 * h); return -Fx / Fy; };
+const dzParSlope = (P, t) => { const h = 1e-6; return (P[1](t + h) - P[1](t - h)) / (P[0](t + h) - P[0](t - h)); };
+// critical points: sign changes of f′, or touch-zeros of f′
+function dzCrit(f, lo, hi){ const N = 900, xs = [], d = [], out = [];
+  for (let i = 0; i <= N; i++){ const x = lo + (hi - lo) * i / N; xs.push(x); d.push(dzD(f, x)); }
+  const big = Math.max(1e-9, ...d.filter(isFinite).map(Math.abs));
+  for (let i = 1; i < N; i++){ const a = d[i], b = d[i + 1];
+    if (isFinite(a) && isFinite(b) && a * b < 0 && Math.abs(a) < big && Math.abs(b) < big){ let l = xs[i], r = xs[i + 1]; for (let k = 0; k < 60; k++){ const m = (l + r) / 2; if (dzD(f, m) * dzD(f, l) <= 0) r = m; else l = m; } out.push((l + r) / 2); }
+    else if (isFinite(a) && Math.abs(a) <= Math.abs(d[i - 1]) && Math.abs(a) < Math.abs(b) && Math.abs(a) < 1e-3 * big){ let l = xs[i - 1], r = xs[i + 1];
+      for (let k = 0; k < 80; k++){ const m1 = l + (r - l) / 3, m2 = r - (r - l) / 3; if (Math.abs(dzD(f, m1)) < Math.abs(dzD(f, m2))) r = m2; else l = m1; }
+      const m = (l + r) / 2; if (Math.abs(dzD(f, m)) < 1e-5 * big) out.push(m); } }
+  return [...new Set(out.map(x => +x.toFixed(7)))].filter(x => x > lo && x < hi); }
+function dzBest(f, lo, hi, goal){ const N = 2000, sg = goal === 'min' ? 1 : -1; let bi = 0, bv = Infinity;
+  for (let i = 0; i <= N; i++){ const v = sg * f(lo + (hi - lo) * i / N); if (isFinite(v) && v < bv){ bv = v; bi = i; } }
+  let l = lo + (hi - lo) * Math.max(0, bi - 1) / N, r = lo + (hi - lo) * Math.min(N, bi + 1) / N;
+  for (let k = 0; k < 120; k++){ const m1 = l + (r - l) / 3, m2 = r - (r - l) / 3; if (sg * f(m1) < sg * f(m2)) r = m2; else l = m1; }
+  return (l + r) / 2; }
+const dzSl = m => Math.abs(m) < 1e-3 ? '0' : dzNum(m);
+const dzNum = x => Math.abs(x - Math.round(x)) < 1e-6 ? fmt(Math.round(x), 0) : fmt(x, Math.abs(x) < 0.1 ? 5 : 3);
+
+/* ---------- drawing ---------- */
+function dzBox(sc){ if (sc.B) return sc.B;
+  if (sc.par && !sc.x){ let a = Infinity, b = -Infinity; for (let i = 0; i <= 300; i++){ const x = sc.par[0](ulerp(sc.tr[0], sc.tr[1], i / 300)); if (isFinite(x)){ a = Math.min(a, x); b = Math.max(b, x); } } const pd = (b - a) * 0.12 || 1; sc.x = [a - pd, b + pd]; }
+  const [X0, X1] = sc.x; let Y0, Y1;
+  if (sc.y){ [Y0, Y1] = sc.y; }
+  else { const ys = [], fs = sc.f ? [sc.f].concat(sc.g || []) : [];
+    fs.forEach(f => { for (let i = 0; i <= 300; i++){ const y = f(X0 + (X1 - X0) * i / 300); if (isFinite(y)) ys.push(y); } });
+    if (sc.par) for (let i = 0; i <= 300; i++){ const s = ulerp(sc.tr[0], sc.tr[1], i / 300), y = sc.par[1](s); if (isFinite(y)) ys.push(y); }
+    ys.sort((a, b) => a - b); const q = p => ys[Math.min(ys.length - 1, Math.max(0, Math.round(p * (ys.length - 1))))];
+    Y0 = q(sc.clip ? 0.06 : 0); Y1 = q(sc.clip ? 0.94 : 1); (sc.ypts || []).forEach(y => { Y0 = Math.min(Y0, y); Y1 = Math.max(Y1, y); });
+    if (Y1 - Y0 < 1e-9){ Y0 -= 1; Y1 += 1; } const pd = (Y1 - Y0) * 0.14; Y0 -= pd; Y1 += pd; }
+  return (sc.B = {X0:sc.x[0], X1:sc.x[1], Y0, Y1}); }
+function dzMap(B, W, H){ const L = 12 + 6.3 * Math.max(3, ...niceTicks(B.Y0, B.Y1, 5).filter(y => y >= B.Y0 && y <= B.Y1).map(y => fmt(y, 3).length)), R = 12, T = 12, Bt = 26, PX = x => L + (x - B.X0) / (B.X1 - B.X0) * (W - L - R), PY = y => T + (B.Y1 - y) / (B.Y1 - B.Y0) * (H - T - Bt); return {PX, PY, L, R, T, Bt}; }
+function dzAxes(B, M, W, H, k){ const xt = niceTicks(B.X0, B.X1, 5), yt = niceTicks(B.Y0, B.Y1, 5); let g = `<defs><clipPath id="dzc-${k}"><rect x="${M.L}" y="${M.T}" width="${W - M.L - M.R}" height="${H - M.T - M.Bt}"/></clipPath></defs>`;
+  g += `<rect x="${M.L}" y="${M.T}" width="${W - M.L - M.R}" height="${H - M.T - M.Bt}" style="fill:var(--paper);stroke:var(--line)"/>`;
+  xt.filter(x => x >= B.X0 && x <= B.X1).forEach(x => g += `<line x1="${M.PX(x)}" y1="${M.T}" x2="${M.PX(x)}" y2="${H - M.Bt}" style="stroke:var(--grid)"/><text x="${M.PX(x)}" y="${H - M.Bt + 14}" text-anchor="middle" style="font:10px var(--f-mono);fill:var(--muted)">${fmt(x, 3)}</text>`);
+  yt.filter(y => y >= B.Y0 && y <= B.Y1).forEach(y => g += `<line x1="${M.L}" y1="${M.PY(y)}" x2="${W - M.R}" y2="${M.PY(y)}" style="stroke:var(--grid)"/><text x="${M.L - 4}" y="${M.PY(y) + 3}" text-anchor="end" style="font:10px var(--f-mono);fill:var(--muted)">${fmt(y, 3)}</text>`);
+  if (B.X0 < 0 && B.X1 > 0) g += `<line x1="${M.PX(0)}" y1="${M.T}" x2="${M.PX(0)}" y2="${H - M.Bt}" style="stroke:var(--muted)"/>`;
+  if (B.Y0 < 0 && B.Y1 > 0) g += `<line x1="${M.L}" y1="${M.PY(0)}" x2="${W - M.R}" y2="${M.PY(0)}" style="stroke:var(--muted)"/>`;
+  return g; }
+// sampled polyline(s) of y = f(x) between x = a and x = b, broken where the curve leaves the box or jumps
+function dzPoly(f, a, b, B, M, N = 360){ const out = []; let cur = [], py = null; const span = B.Y1 - B.Y0;
+  for (let i = 0; i <= N; i++){ const x = a + (b - a) * i / N, y = f(x), ok = isFinite(y) && y > B.Y0 - span && y < B.Y1 + span && (py == null || Math.abs(y - py) < span * 0.9);
+    if (ok) cur.push(`${M.PX(x).toFixed(1)},${M.PY(y).toFixed(1)}`); else { if (cur.length > 1) out.push(cur); cur = isFinite(y) && y > B.Y0 - span && y < B.Y1 + span ? [`${M.PX(x).toFixed(1)},${M.PY(y).toFixed(1)}`] : []; }
+    py = isFinite(y) ? y : null; }
+  if (cur.length > 1) out.push(cur); return out.map(c => 'M' + c.join('L')).join(''); }
+function dzParPoly(P, a, b, M, N = 360){ const pts = []; for (let i = 0; i <= N; i++){ const s = a + (b - a) * i / N, x = P[0](s), y = P[1](s); if (isFinite(x) && isFinite(y)) pts.push(`${M.PX(x).toFixed(1)},${M.PY(y).toFixed(1)}`); } return pts.length > 1 ? 'M' + pts.join('L') : ''; }
+// marching squares for F(x, y) = 0 (cached in the scene)
+function dzImp(F, B, nx = 110, ny = 80){ const segs = [], dx = (B.X1 - B.X0) / nx, dy = (B.Y1 - B.Y0) / ny, v = [];
+  for (let j = 0; j <= ny; j++){ v.push([]); for (let i = 0; i <= nx; i++) v[j].push(F(B.X0 + i * dx, B.Y0 + j * dy)); }
+  const ip = (x1, y1, f1, x2, y2, f2) => { const s = f1 / (f1 - f2); return [x1 + (x2 - x1) * s, y1 + (y2 - y1) * s]; };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++){ const x = B.X0 + i * dx, y = B.Y0 + j * dy, c = [[x, y, v[j][i]], [x + dx, y, v[j][i + 1]], [x + dx, y + dy, v[j + 1][i + 1]], [x, y + dy, v[j + 1][i]]];
+    if (c.some(p => !isFinite(p[2]))) continue; const P = [];
+    for (let e = 0; e < 4; e++){ const p = c[e], q2 = c[(e + 1) % 4]; if ((p[2] < 0) !== (q2[2] < 0)) P.push(ip(p[0], p[1], p[2], q2[0], q2[1], q2[2])); }
+    if (P.length >= 2){ const big = Math.max(...c.map(p => Math.abs(p[2]))); if (big > 1e6) continue; segs.push([P[0], P[1]]); if (P.length === 4) segs.push([P[2], P[3]]); } }
+  return segs; }
+function dzLine(x0, y0, m, B, M, len, st){ const sx = (B.X1 - B.X0) * len, sy = (B.Y1 - B.Y0);
+  if (!isFinite(m) || Math.abs(m) > 1e6) return `<line x1="${M.PX(x0)}" y1="${M.PY(y0 - sy)}" x2="${M.PX(x0)}" y2="${M.PY(y0 + sy)}" style="${st}" clip-path="url(#dzc-cur)"/>`;
+  const ux = 1 / Math.hypot(1, m * (B.X1 - B.X0) / (B.Y1 - B.Y0)), d = sx * ux;
+  return `<line x1="${M.PX(x0 - d)}" y1="${M.PY(y0 - m * d)}" x2="${M.PX(x0 + d)}" y2="${M.PY(y0 + m * d)}" style="${st}"/>`; }
+const dzLineEq = ([A, Bc, Cc], B, M) => { const P = Math.abs(Bc) > 1e-12 ? [[B.X0, -(A * B.X0 + Cc) / Bc], [B.X1, -(A * B.X1 + Cc) / Bc]] : [[-Cc / A, B.Y0], [-Cc / A, B.Y1]];
+  return `<line x1="${M.PX(P[0][0])}" y1="${M.PY(P[0][1])}" x2="${M.PX(P[1][0])}" y2="${M.PY(P[1][1])}" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:7 5"/>`; };
+
+/* ---------- scene 1: a curve, a moving point and its tangent (also y″, MC, critical points, optimum) ---------- */
+function dzPlot(sc, t, k){ const W = 440, H = 280, B = dzBox(sc), M = dzMap(B, W, H), mode = sc.mode || 'plot', res = {};
+  const draw = mode === 'mono' || mode === 'ext' ? 1 : useg(t, 0, 0.35), mv = useg(t, 0.35, 0.85), fin = t >= 0.85;
+  let g = dzAxes(B, M, W, H, k), top = '', side = [];
+  const ink = (d, st) => d ? `<path d="${d}" style="fill:none;${st}"/>` : '';
+  const curveSt = mode === 'mono' || mode === 'ext' ? 'stroke:var(--muted);stroke-width:2;opacity:.55' : 'stroke:var(--a1);stroke-width:2.6';
+  if (sc.f) g += ink(dzPoly(sc.f, B.X0, ulerp(B.X0, B.X1, draw), B, M), curveSt);
+  (sc.g || []).forEach((f2, u) => g += ink(dzPoly(f2, B.X0, ulerp(B.X0, B.X1, draw), B, M), `stroke:var(--a${u + 2});stroke-width:2;stroke-dasharray:6 4`));
+  if (sc.par) g += ink(dzParPoly(sc.par, sc.tr[0], ulerp(sc.tr[0], sc.tr[1], draw), M), curveSt);
+  if (sc.F){ sc._imp = sc._imp || dzFs(sc.F).map(F => dzImp(F, B)); const lim = ulerp(B.X0, B.X1, draw);
+    sc._imp.forEach((segs, u) => { g += `<path d="${segs.filter(s => (s[0][0] + s[1][0]) / 2 <= lim).map(s => `M${M.PX(s[0][0]).toFixed(1)},${M.PY(s[0][1]).toFixed(1)}L${M.PX(s[1][0]).toFixed(1)},${M.PY(s[1][1]).toFixed(1)}`).join('')}" style="fill:none;stroke:var(--a${u + 1});stroke-width:2.4;${u ? 'stroke-dasharray:6 4' : ''}"/>`; }); }
+  (sc.lines || []).forEach(L => { if (t >= 0.35) g += dzLineEq(L, B, M); });
+  (sc.marks || []).forEach(([x, y, lb]) => { if (t >= 0.35) g += `<circle cx="${M.PX(x)}" cy="${M.PY(y)}" r="4.5" style="fill:var(--ink)"/>` + uTxt(M.PX(x) + 7, M.PY(y) - 7, lb, 'font-size:10px', 'start'); });
+  const dot = (x, y, c = 'var(--accent)') => `<circle cx="${M.PX(x)}" cy="${M.PY(y)}" r="5.5" style="fill:${c};stroke:var(--paper);stroke-width:2"/>`;
+  const lab = (x, y, s, c = 'var(--accent)') => uTxt(M.PX(x) > W - 150 ? M.PX(x) - 9 : M.PX(x) + 9, M.PY(y) < 40 ? M.PY(y) + 18 : M.PY(y) - 9, s, `fill:${c}`, M.PX(x) > W - 150 ? 'end' : 'start');
+  if (mode === 'tan' || mode === 'sec' || mode === 'marg' || mode === 'plot'){
+    const P = []; // points [x, y, slope]
+    if (sc.f) (sc.xs || []).forEach((x0, u) => { const xa = u ? x0 : ulerp(sc.from != null ? sc.from : ulerp(B.X0, B.X1, 0.08), x0, mv); P.push([xa, sc.f(xa), dzD(sc.f, xa), u]); });
+    if (sc.par) (sc.ts || []).forEach((t0, u) => { const ta = u ? t0 : ulerp(sc.tr[0] + (sc.tr[1] - sc.tr[0]) * 0.08, t0, mv); P.push([sc.par[0](ta), sc.par[1](ta), dzParSlope(sc.par, ta), u, ta]); });
+    if (sc.F) (sc.pts || []).forEach(([x0, y0], u) => { const m = dzImpSlope(dzFs(sc.F)[0], x0, y0); P.push([x0, y0, Math.tan(ulerp(0, Math.atan(m), mv)), u, null, m]); });
+    if (t >= 0.35) P.forEach(([x, y, m, u]) => { if (u && !fin) return;
+      if (mode !== 'plot') g += dzLine(x, y, m, B, M, 0.28, 'stroke:var(--a3);stroke-width:2.4');
+      if (sc.nrm && fin && Math.abs(m) > 1e-12) g += dzLine(x, y, -1 / m, B, M, 0.2, 'stroke:var(--a2);stroke-width:2;stroke-dasharray:5 4');
+      if (sc.chord && fin){ const xa = x - 1, ya = sc.f(xa); g += `<line x1="${M.PX(xa)}" y1="${M.PY(ya)}" x2="${M.PX(x)}" y2="${M.PY(y)}" style="stroke:var(--a2);stroke-width:3"/>${dot(xa, ya, 'var(--a2)')}`; }
+      g += dot(x, y); });
+    if (t >= 0.35 && P.length){ const [x, y, m] = P[0], m0 = P[0][5] != null ? P[0][5] : m; const live = sc.par ? `t = ${dzNum(P[0][4] != null ? P[0][4] : sc.ts[0])}: ` : '';
+      top = lab(x, y, mode === 'plot' ? `(${dzNum(x)}, ${dzNum(y)})` : `slope ${dzNum(fin ? m0 : m)}`);
+      side.push(`${live}point (${dzNum(x)}, ${dzNum(y)})${mode === 'plot' ? '' : `, tangent slope dy/dx = ${dzNum(fin ? m0 : m)}`}`);
+      if (mode === 'sec'){ const y2 = dzD2(sc.f, x); side.push(`y″ here = ${dzNum(y2)}: the slope is ${y2 > 1e-9 ? 'increasing (curve bends up)' : y2 < -1e-9 ? 'decreasing (curve bends down)' : 'not changing'}`); if (fin) res.y2 = dzD2(sc.f, sc.xs[0]); }
+      if (sc.chord && fin){ const c = sc.f(x) - sc.f(x - 1); side.push(`Chord from x = ${dzNum(x - 1)} to ${dzNum(x)}: C(${dzNum(x)}) − C(${dzNum(x - 1)}) = ${dzNum(c)} (exact cost of that unit); tangent slope = ${dzNum(m)}`); res.chord = c; }
+      if (fin) res.m = m0;
+      if (sc.rate && fin){ res.rate = m0 * sc.rate; side.push(`dC/dt = C′(x) × dx/dt = ${dzNum(m0)} × ${dzNum(sc.rate)} = ${dzNum(res.rate)}`); }
+      if (P.length > 1 && fin) side.push(`Other point${P.length > 2 ? 's' : ''}: ${P.slice(1).map(p => `(${dzNum(p[0])}, ${dzNum(p[1])}) slope ${dzNum(p[2])}`).join('; ')}`); }
+  }
+  if (mode === 'mono' || mode === 'ext' || mode === 'abs'){ const lo = mode === 'abs' ? sc.a : B.X0, hi = mode === 'abs' ? sc.b : B.X1, sw = ulerp(lo, hi, useg(t, 0.05, 0.9));
+    const cr = sc._cr || (sc._cr = sc.crit || dzCrit(sc.f, lo, hi)); res.c = cr[0]; res.crit = cr;
+    if (mode === 'abs'){ g += `<rect x="${M.PX(lo)}" y="${M.T}" width="${M.PX(hi) - M.PX(lo)}" height="${H - M.T - M.Bt}" style="fill:color-mix(in srgb,var(--a2) 12%,transparent)"/>`;
+      g += ink(dzPoly(sc.f, lo, sw, B, M), 'stroke:var(--a1);stroke-width:3'); }
+    else { const cuts = [lo, ...cr.filter(c => c < sw), sw]; for (let i = 0; i + 1 < cuts.length; i++){ const a = cuts[i], b = cuts[i + 1], s = dzD(sc.f, (a + b) / 2);
+      g += ink(dzPoly(sc.f, a, b, B, M, 120), `stroke:${s > 0 ? 'var(--pos)' : 'var(--neg)'};stroke-width:3.4`);
+      const y = H - M.Bt - 4; g += `<line x1="${M.PX(a)}" y1="${y}" x2="${M.PX(b)}" y2="${y}" style="stroke:${s > 0 ? 'var(--pos)' : 'var(--neg)'};stroke-width:6"/>` + (M.PX(b) - M.PX(a) > 22 ? uTxt((M.PX(a) + M.PX(b)) / 2, y - 6, s > 0 ? 'f′ +' : 'f′ −', `fill:${s > 0 ? 'var(--pos)' : 'var(--neg)'};font-size:10px`) : ''); } }
+    if (t > 0 && t < 1) g += `<line x1="${M.PX(sw)}" y1="${M.T}" x2="${M.PX(sw)}" y2="${H - M.Bt}" style="stroke:var(--accent);stroke-dasharray:4 3"/>` + (isFinite(sc.f(sw)) ? dot(sw, sc.f(sw)) : '');
+    cr.filter(c => c <= sw).forEach(c => { const y = sc.f(c), l = dzD(sc.f, c - 1e-3 * (hi - lo)), r = dzD(sc.f, c + 1e-3 * (hi - lo)), kind = l > 0 && r < 0 ? 'max' : l < 0 && r > 0 ? 'min' : 'neither';
+      g += dot(c, y, kind === 'max' ? 'var(--pos)' : kind === 'min' ? 'var(--neg)' : 'var(--a3)') + (mode === 'ext' ? lab(c, y, `local ${kind}`, 'var(--ink)') : ''); });
+    side.push(mode === 'mono' ? 'Green: f′ > 0, the curve rises. Red: f′ &lt; 0, it falls. The sweep marks the critical points (f′ = 0 or f′ does not exist).' : mode === 'ext' ? 'At a critical point: f′ changes + → − (local max) or − → + (local min); no change = neither.' : `Closed interval [${dzNum(lo)}, ${dzNum(hi)}]: compare f at the critical points AND at both ends.`);
+    if (cr.length) side.push(`Critical points: x = ${cr.map(dzNum).join(', ')}`);
+    if (mode === 'abs'){ const cand = [lo, ...cr, hi].filter(x => isFinite(sc.f(x))), vals = cand.map(sc.f), mxv = Math.max(...vals), mnv = Math.min(...vals); res.max = mxv; res.min = mnv;
+      if (t >= 0.9){ side.push(cand.map((x, u) => `f(${dzNum(x)}) = ${dzNum(vals[u])}`).join('; '));
+        if (sc.open) side.push('<b>Open interval: the end values are never reached — no absolute max or min.</b>');
+        else { cand.forEach((x, u) => { if (vals[u] === mxv) g += dot(x, vals[u], 'var(--pos)') + lab(x, vals[u], 'abs max', 'var(--pos)'); if (vals[u] === mnv) g += dot(x, vals[u], 'var(--neg)') + lab(x, vals[u], 'abs min', 'var(--neg)'); }); } } } }
+  if (mode === 'opt'){ const xb = sc._xb != null ? sc._xb : (sc._xb = dzBest(sc.f, sc.x[0], sc.x[1], sc.goal)), x = ulerp(sc.from != null ? sc.from : ulerp(sc.x[0], sc.x[1], 0.05), xb, mv), y = sc.f(x);
+    res.x = xb; res.v = sc.f(xb);
+    if (t >= 0.35){ g += dzLine(x, y, dzD(sc.f, x), B, M, 0.2, 'stroke:var(--a3);stroke-width:2.2') + dot(x, y); top = lab(x, y, `${sc.xn || 'x'} = ${dzNum(x)}`); }
+    side.push(`${sc.goal === 'min' ? 'Walk downhill' : 'Climb'} along the curve: the slope shrinks to 0 at the ${sc.goal === 'min' ? 'lowest' : 'highest'} point`);
+    if (t >= 0.35) side.push(`${sc.xn || 'x'} = ${dzNum(x)}: ${sc.yn || 'value'} = ${dzNum(y)}, slope = ${dzSl(dzD(sc.f, x))}`);
+    if (fin) side.push(`Slope 0 at ${sc.xn || 'x'} = ${dzNum(xb)} and the second derivative is ${dzD2(sc.f, xb) < 0 ? 'negative: a maximum' : 'positive: a minimum'}`); }
+  $('#sv-' + k).innerHTML = uSvg(W, H, `${g.replace(/dzc-cur/g, 'dzc-' + k)}${top}`, 'graph of the function');
+  $('#sp-' + k).innerHTML = uLines([sc.note || '', ...side, t >= 1 ? `<b>${uStrip(sc.end || '').replace(/^Answer:\s*/, 'Answer: ')}</b>` : '']);
+  $('#sc-' + k).dataset.res = JSON.stringify(res);
+}
+/* ---------- scene 2: related rates — the shape changes and the rate is read at the instant asked ---------- */
+function dzRate(sc, t, k){ const W = 420, H = 250, s = useg(t, 0, 0.9), P = Math.PI; let g = '', live = '', val, lines = [];
+  if (sc.pic === 'ball'){ const r = ulerp(sc.r * 0.45, sc.r, s), R = 26 + 74 * r / sc.r;
+    if (sc.core) g += `<circle cx="150" cy="125" r="${R}" style="fill:color-mix(in srgb,var(--a2) 22%,transparent);stroke:var(--a2);stroke-width:2"/><circle cx="150" cy="125" r="${74 * sc.core / sc.r}" style="fill:var(--muted)"/>`;
+    else g += `<circle cx="150" cy="125" r="${R}" style="fill:color-mix(in srgb,var(--a1) 22%,transparent);stroke:var(--a1);stroke-width:2.5"/>`;
+    g += `<line x1="150" y1="125" x2="${150 + R}" y2="125" style="stroke:var(--ink);stroke-width:2"/>${uTxt(150 + R / 2, 117, `r = ${dzNum(r)}`)}`;
+    const ask = sc.ask; val = ask === 'A' ? 2 * P * sc.r * sc.d : ask === 'V' ? 4 * P * sc.r ** 2 * sc.d : ask === 'R' ? sc.d / (4 * P * sc.r ** 2) : ask === 'Sr' ? 8 * P * sc.r : ask === 'VS' ? sc.r / 2 : 2 * P;
+    live = ask === 'A' ? `A = πr² = ${dzNum(P * r * r)}` : ask === 'Cr' ? `C = 2πr = ${dzNum(2 * P * r)}` : ask === 'Sr' ? `S = 4πr² = ${dzNum(4 * P * r * r)}` : `V = (4/3)πr³ = ${dzNum(4 / 3 * P * r ** 3)}`;
+    lines = [ask === 'A' ? 'A = πr² ⇒ dA/dt = 2πr · dr/dt' : ask === 'V' ? 'V = (4/3)πr³ ⇒ dV/dt = 4πr² · dr/dt' : ask === 'R' ? 'dV/dt = 4πr² · dr/dt ⇒ dr/dt = (dV/dt) ÷ 4πr²' : ask === 'Sr' ? 'S = 4πr² ⇒ dS/dr = 8πr' : ask === 'VS' ? 'dV/dS = (dV/dr) ÷ (dS/dr) = 4πr² ÷ 8πr = r/2' : 'C = 2πr ⇒ dC/dr = 2π (the same for every r)']; }
+  if (sc.pic === 'cube'){ const x = ulerp(sc.x * 0.45, sc.x, s), a = 40 + 90 * x / sc.x, o = a * 0.35, X = 150 - a / 2, Y = 160 - a / 2;
+    g += `<polygon points="${X},${Y} ${X + o},${Y - o} ${X + a + o},${Y - o} ${X + a},${Y}" style="fill:color-mix(in srgb,var(--a1) 35%,var(--paper));stroke:var(--a1)"/><polygon points="${X + a},${Y} ${X + a + o},${Y - o} ${X + a + o},${Y + a - o} ${X + a},${Y + a}" style="fill:color-mix(in srgb,var(--a1) 55%,var(--paper));stroke:var(--a1)"/><rect x="${X}" y="${Y}" width="${a}" height="${a}" style="fill:color-mix(in srgb,var(--a1) 20%,var(--paper));stroke:var(--a1);stroke-width:2"/>${uTxt(X + a / 2, Y + a + 16, `x = ${dzNum(x)}`)}`;
+    val = sc.ask === 'L' ? 8 * sc.x : 3 * sc.x ** 2 * sc.d; live = sc.ask === 'L' ? `lateral area 4x² = ${dzNum(4 * x * x)}` : `V = x³ = ${dzNum(x ** 3)}`;
+    lines = [sc.ask === 'L' ? 'Lateral surface (4 faces) = 4x² ⇒ d/dx = 8x' : 'V = x³ ⇒ dV/dt = 3x² · dx/dt']; }
+  if (sc.pic === 'cyl'){ const h = ulerp(0.1, 1, s), top = 40, bot = 210, lv = bot - (bot - top) * 0.8 * h;
+    g += `<rect x="90" y="${lv}" width="120" height="${bot - lv}" style="fill:color-mix(in srgb,var(--a2) 45%,transparent)"/><ellipse cx="150" cy="${lv}" rx="60" ry="10" style="fill:color-mix(in srgb,var(--a2) 60%,var(--paper));stroke:var(--a2)"/><path d="M90 ${top} L90 ${bot} A60 10 0 0 0 210 ${bot} L210 ${top}" style="fill:none;stroke:var(--ink);stroke-width:2"/><ellipse cx="150" cy="${top}" rx="60" ry="10" style="fill:none;stroke:var(--ink)"/>${uTxt(150, bot + 22, `r = ${sc.r} m`)}`;
+    val = sc.dV / (P * sc.r ** 2); live = `oil pours in at ${dzNum(sc.dV)} m³/min`; lines = ['V = πr²h with r fixed ⇒ dV/dt = πr² · dh/dt', 'dh/dt = (dV/dt) ÷ πr²']; }
+  if (sc.pic === 'cone'){ const sh = ulerp(0.5, 1, s), r = 70 * sh, h = sc.ask === 'coneS' ? 150 * ulerp(1.25, 1, s) : 140 * sh;
+    g += `<path d="M${150 - r} 200 L150 ${200 - h} L${150 + r} 200 Z" style="fill:color-mix(in srgb,var(--a3) 30%,transparent);stroke:var(--a3);stroke-width:2"/><ellipse cx="150" cy="200" rx="${r}" ry="${r * 0.2}" style="fill:none;stroke:var(--a3)"/><line x1="150" y1="200" x2="${150 + r}" y2="200" style="stroke:var(--ink);stroke-width:2"/><line x1="150" y1="200" x2="150" y2="${200 - h}" style="stroke:var(--ink);stroke-dasharray:4 3"/>${uTxt(150 + r / 2, 218, 'r')}${uTxt(158, 200 - h / 2, 'h', '', 'start')}`;
+    if (sc.ask === 'coneR'){ val = sc.dV / (2 * sc.base); lines = ['h = 2r ⇒ V = (1/3)πr²(2r) = (2/3)πr³', 'dV/dt = 2πr² · dr/dt = 2 × (base area) × dr/dt']; live = 'height = diameter all the time'; }
+    else { const l = Math.hypot(sc.r, sc.h), dl = (sc.r * sc.dr + sc.h * sc.dh) / l; val = P * (l * sc.dr + sc.r * dl); lines = [`l = √(r² + h²) = ${dzNum(l)}; dl/dt = (r·dr/dt + h·dh/dt)/l = ${dzNum(dl)}`, 'S = πrl ⇒ dS/dt = π(l·dr/dt + r·dl/dt)']; live = `r grows at ${sc.dr}, h changes at ${sc.dh}`; } }
+  if (sc.pic === 'ladder'){ const x = ulerp(sc.x * 0.4, sc.x, s), y = Math.sqrt(sc.L ** 2 - x ** 2), S = 190 / sc.L, wx = 60, gy = 220;
+    g += `<line x1="${wx}" y1="20" x2="${wx}" y2="${gy}" style="stroke:var(--ink);stroke-width:4"/><line x1="${wx}" y1="${gy}" x2="400" y2="${gy}" style="stroke:var(--ink);stroke-width:3"/><line x1="${wx + x * S}" y1="${gy}" x2="${wx}" y2="${gy - y * S}" style="stroke:var(--a1);stroke-width:6;stroke-linecap:round"/>`;
+    g += uTxt(wx + x * S / 2, gy + 16, `x = ${dzNum(x)}`) + uTxt(wx + 8, gy - y * S / 2, `y = ${dzNum(y)}`, '', 'start') + `<path d="M${wx + x * S + 6} ${gy - 8} l26 0" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#dzar-${k})"/><path d="M${wx - 10} ${gy - y * S} l0 24" style="stroke:var(--neg);stroke-width:2.5" marker-end="url(#dzar-${k})"/>`;
+    val = sc.x * sc.d / Math.sqrt(sc.L ** 2 - sc.x ** 2); live = `top falls at (x/y)·dx/dt = ${dzNum(x * sc.d / y)}`; lines = [`x² + y² = ${sc.L}² ⇒ 2x·dx/dt + 2y·dy/dt = 0`, 'dy/dt = −(x/y)·dx/dt: the top moves DOWN']; }
+  if (sc.pic === 'shadow'){ const x0 = sc.dir < 0 ? 12 : 3, x1 = sc.dir < 0 ? 4 : 11, S = 330 / (Math.max(x0, x1) * sc.H / (sc.H - sc.h)), V = Math.min(S, 165 / sc.H), gy = 205, lx = 390, x = ulerp(x0, x1, s), sl = sc.h * x / (sc.H - sc.h), px = lx - x * S;
+    g += `<line x1="10" y1="${gy}" x2="410" y2="${gy}" style="stroke:var(--ink);stroke-width:2"/><line x1="${lx}" y1="${gy}" x2="${lx}" y2="${gy - sc.H * V}" style="stroke:var(--ink);stroke-width:4"/><circle cx="${lx}" cy="${gy - sc.H * V}" r="7" style="fill:var(--a3)"/>`;
+    g += `<line x1="${lx}" y1="${gy - sc.H * V}" x2="${px - sl * S}" y2="${gy}" style="stroke:var(--a3);stroke-dasharray:5 4"/><line x1="${px}" y1="${gy}" x2="${px}" y2="${gy - sc.h * V}" style="stroke:var(--a1);stroke-width:5;stroke-linecap:round"/><line x1="${px - sl * S}" y1="${gy - 2}" x2="${px}" y2="${gy - 2}" style="stroke:var(--muted);stroke-width:6;opacity:.7"/>`;
+    g += uTxt(px - sl * S / 2, gy + 16, `shadow ${dzNum(sl)}`) + uTxt(px + (lx - px) / 2, gy + 32, `${dzNum(x)} m from the lamp`, 'font-size:10px;fill:var(--muted)') + uTxt(lx - 6, gy - sc.H * V - 12, `lamp ${sc.H} m`, 'font-size:10px', 'end');
+    val = sc.h * sc.v / (sc.H - sc.h); live = `shadow = ${sc.h}x/(${sc.H} − ${sc.h}) = ${dzNum(sl)}`; lines = [`Similar triangles: ${sc.H}/${sc.h} = (x + s)/s ⇒ s = ${sc.h}x/${sc.H - sc.h}`, `ds/dt = (${sc.h}/${sc.H - sc.h}) × dx/dt — the same at every distance`]; }
+  g = `<defs><marker id="dzar-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--accent)"/></marker></defs>` + g;
+  $('#sv-' + k).innerHTML = uSvg(W, H, g, 'the changing shape');
+  $('#sp-' + k).innerHTML = uLines([sc.note || 'Everything changes with time t: differentiate the formula that links the quantities, then put in the values at the instant asked.', ...lines, t > 0 ? `Now: ${live}` : '', t >= 1 ? `At the instant asked the rate is <b>${dzNum(val)}</b>` : '', t >= 1 ? `<b>${uStrip(sc.end || '')}</b>` : '']);
+  $('#sc-' + k).dataset.res = JSON.stringify({rate:val});
+}
+/* ---------- scene 3: the working, one step per frame (identities, "type the expression", case-study options) ---------- */
+function dzFrames(sc, t, k){ const F = sc.frames, n = F.length, i = Math.max(0, Math.min(n - 1, Math.floor(t * n - 1e-9))), live = t > 0 ? i : 0;
+  const bar = `<div style="display:flex;gap:4px;margin:6px 0">${F.map((_, u) => `<i style="flex:1;height:6px;border-radius:3px;background:${u <= live && t > 0 ? 'var(--accent)' : 'var(--line)'}"></i>`).join('')}</div>`;
+  $('#sv-' + k).innerHTML = `<div class="outw" style="font-size:16px;line-height:1.6;padding:6px 4px"><div class="lbl">${t > 0 ? `Step ${live + 1} of ${n}` : 'Press Play'}</div>${bar}<div>${t > 0 ? F[live] : uShort(sc.q, 140)}</div></div>`;
+  $('#sp-' + k).innerHTML = uLines(F.slice(0, t > 0 ? live + 1 : 0).map(f => uShort(f, 80)));
+  $('#sc-' + k).dataset.res = '{}'; }
+const dzScene = (sc, t, k) => (sc.kind === 'rate' ? dzRate : sc.kind === 'frames' ? dzFrames : dzPlot)(sc, t, k);
+
+/* ---------- scene data for the book's own examples (the curves, points and shapes in each question) ---------- */
+const cb = Math.cbrt, lg = Math.log, ex = Math.exp, rt = Math.sqrt;
+const DZSC = {
+ i0:{mode:'tan', f:x => -3 * x * x / (1 + x), x:[-0.7, 3], xs:[1], note:'Solved for y: y = −3x²/(1 + x)'},
+ e2:{mode:'tan', F:(x, y) => x ** 3 + y ** 3 - x * y, x:[-1.2, 1.4], y:[-1.2, 1.2], pts:[[0.5, 0.5]], note:'x³ + y³ = xy, tangent at (1/2, 1/2)'},
+ x1a:{mode:'tan', F:(x, y) => x ** 3 + y ** 3 - 3 * x * y, x:[-2.5, 2.5], y:[-2.5, 2.5], pts:[[1.5, 1.5]], note:'Drawn for a = 1: x³ + y³ = 3xy'},
+ x1b:{mode:'tan', F:(x, y) => x * y - 1, x:[0.2, 4], y:[0.2, 4], pts:[[1, 1]], note:'eˣʸ − axy = a forces xy = constant; drawn for xy = 1, where −y/x = −1'},
+ x1d:{mode:'tan', F:(x, y) => cb(x) + cb(y) - 1, x:[-0.15, 1.15], y:[-0.15, 1.15], pts:[[0.125, 0.125]], note:'Drawn for a = 1: x^(1/3) + y^(1/3) = 1'},
+ x5:{mode:'tan', f:x => -x / (1 + x), x:[-0.7, 3], xs:[1], note:'The relation reduces to y = −x/(1 + x); slope −1/(1 + x)²'},
+ p4:{mode:'tan', par:[s => s * s, s => 2 * s], tr:[-2, 2], ts:[1], note:'Drawn for a = 1: x = t², y = 2t'},
+ p5:{mode:'tan', par:[s => (1 - s) / (1 + s), s => 2 * s ** 3], tr:[0, 1.6], ts:[1], key:'m'},
+ x2a:{mode:'tan', par:[s => s, s => 1 / s], tr:[0.3, 3], ts:[1], note:'Drawn for a = 1'},
+ x2b:{mode:'tan', par:[s => s * lg(s), s => lg(s) / s], tr:[0.6, 4], ts:[2]},
+ x2c:{mode:'tan', par:[s => 2 * (1 - s * s) / (1 + s * s), s => 2 * s / (1 + s * s)], tr:[-6, 6], ts:[0.5], note:'Drawn for a = 2, b = 1 (an ellipse)'},
+ s8a:{mode:'sec', f:x => x, x:[-3, 3], xs:[1], key:'y2'},
+ s8b:{mode:'sec', f:x => lg(x), x:[0.2, 4], xs:[1]},
+ s8c:{mode:'sec', f:x => rt(x * x - 1), x:[1.001, 4], xs:[2]},
+ s9:{mode:'tan', par:[s => s * s / (1 + s), s => s / (1 + s)], tr:[0.2, 3], ts:[1]},
+ x4a:{mode:'sec', f:x => x * lg(x), x:[0.05, 3], xs:[1]},
+ x4b:{mode:'sec', f:x => x * x * ex(x), x:[-4, 1], xs:[0]},
+ x4c:{mode:'sec', f:x => lg(lg(x)), x:[1.3, 8], xs:[Math.E]},
+ x4d:{mode:'sec', f:x => 3 * ex(2 * x) + 2 * ex(3 * x), x:[-2, 0.6], xs:[0]},
+ x7:{mode:'sec', f:x => lg(x + rt(1 + x * x)), x:[-3, 3], xs:[1], note:'Drawn for a = 1'},
+ x8:{mode:'sec', f:x => (x + rt(x * x + 1)) ** 2, x:[-2, 1.5], xs:[0], note:'Drawn for p = 2'},
+ l6a:{mode:'tan', f:x => x ** x, x:[0.05, 2.2], xs:[1]},
+ x3a:{mode:'tan', F:(x, y) => y * lg(x) - x * lg(y), x:[0.5, 6], y:[0.5, 6], pts:[[2, 4]], note:'xʸ = yˣ: the line y = x and a second branch through (2, 4)'},
+ x3b:{mode:'tan', f:x => x / (1 + lg(x)), x:[0.45, 6], xs:[Math.E], note:'xʸ = e^(x − y) gives y = x/(1 + log x)'},
+ x3d:{mode:'tan', f:x => x ** lg(x), x:[0.3, 3], xs:[2]},
+ r11:{kind:'rate', pic:'ball', r:2, ask:'Sr', key:'rate'}, r12:{kind:'rate', pic:'ball', r:5, ask:'VS', key:'rate'}, r13:{kind:'rate', pic:'cyl', r:0.5, dV:0.25 * Math.PI, key:'rate'},
+ r14:{kind:'rate', pic:'shadow', H:5, h:1, v:0.5, dir:-1, key:'rate'}, y1:{kind:'rate', pic:'ball', r:3, ask:'Cr', key:'rate'}, y2:{kind:'rate', pic:'cube', x:4, ask:'L', key:'rate'},
+ y4:{kind:'rate', pic:'cone', ask:'coneR', dV:40, base:10000, key:'rate', note:'1 m² = 10,000 cm² of base area'}, y6:{kind:'rate', pic:'cone', ask:'coneS', r:7, h:24, dr:3, dh:-4, key:'rate'},
+ y7:{kind:'rate', pic:'ladder', L:10, x:6, d:2, key:'rate'}, y8:{kind:'rate', pic:'ball', r:15, core:10, d:50, ask:'R', key:'rate', note:'Ball radius 10 cm + ice 5 cm: outer radius 15 cm'},
+ m10a:{f:x => x * x - 2 * x + 15000, x:[0, 150], xs:[100]}, m10b:{f:x => 5 * x - x * x, x:[0, 5], xs:[2.5]}, m15a:{f:x => x * x + 30 * x + 1500, x:[0, 60], xs:[20]},
+ m15b:{mode:'marg', f:x => x * x + 30 * x + 1500, x:[0, 40], xs:[20], key:'m'}, m16a:{f:x => 30 * x - 2 * x * x, x:[0, 15], xs:[7.5]},
+ m16b:{mode:'marg', f:x => 30 * x - 2 * x * x, x:[0, 15], xs:[5], key:'m'}, y9a:{f:x => x * x + 2 * x + 5000, x:[0, 60], xs:[30]},
+ y9b:{mode:'marg', f:x => x * x + 2 * x + 5000, x:[0, 40], xs:[21], chord:true, key:'chord'}, y9c:{mode:'marg', f:x => x * x + 2 * x + 5000, x:[0, 80], xs:[50], key:'m'},
+ y10a:{f:x => 11 - x / 200, x:[0, 2200], xs:[1400], marks:[[1800, 2, '(1800, 2)']]}, y10b:{f:x => 11 * x - x * x / 200, x:[0, 2200], xs:[1100]}, y10c:{f:x => 11 - x / 100, x:[0, 1100], xs:[500], g:[x => 11 * x - x * x / 200]},
+ c2b:{f:x => 38 * x + 25000, x:[100, 300], xs:[200]}, c2c:{f:x => 5000 * x - 10 * x * x, x:[0, 500], xs:[250]}, c2d:{f:x => 5000 - 20 * x, x:[0, 250], xs:[100]}, c2e:{f:x => -10 * x * x + 4962 * x - 25000, x:[0, 500], xs:[248.1]},
+ i25:{mode:'mono', f:x => x * x, x:[-3, 3]}, il2:{mode:'mono', f:x => (x - 1) ** 2 + 2, x:[-2, 4], key:'c'}, il3:{mode:'mono', f:x => x ** 3 - 1.5 * x * x - 18 * x + 1, x:[-5, 6]},
+ i26a:{mode:'mono', f:x => 12 * cb(x) ** 4 - 6 * cb(x), x:[-1, 1], crit:[0, 0.125]}, i26b:{mode:'mono', f:x => x ** 4 / 4 - 2 * x ** 3 + 5.5 * x * x - 6 * x, x:[-0.3, 4]},
+ i27a:{mode:'mono', f:x => x * x, x:[0.001, 3]}, i27b:{mode:'mono', f:x => x * x, x:[-3, -0.001]}, i27c:{mode:'mono', f:x => x * x, x:[-3, 3]}, i27d:{mode:'mono', f:x => cb(x), x:[-3, 3], crit:[0]},
+ i28a:{mode:'mono', f:x => x ** 4 / 4 - 2 * x ** 3 + 5.5 * x * x - 6 * x, x:[-0.3, 4]}, i28b:{mode:'mono', f:x => x ** 4 / 4 - 2 * x ** 3 + 5.5 * x * x - 6 * x, x:[-0.3, 4]},
+ i29:{mode:'mono', f:x => 2 * (x * x + 4 * x + 6) / (x + 2) ** 2, x:[0, 12], note:'The curve drawn is MC = C′(x) = 2(x² + 4x + 6)/(x + 2)²: it falls all the way'},
+ q7:{mode:'mono', f:x => 2 * (x * x + 6 * x + 12) / (x + 3) ** 2, x:[0, 12], note:'The curve drawn is MC = C′(x) = 2(x² + 6x + 12)/(x + 3)²: it falls all the way'},
+ q1a:{mode:'mono', f:x => x ** 3 - 6 * x * x + 9 * x - 10, x:[-1, 5]}, q1b:{mode:'mono', f:x => lg(x) / x, x:[0.5, 9], key:'c'}, q1c:{mode:'mono', f:x => 50 * rt(x) - 0.5 * x - 1000, x:[1, 6000], key:'c'},
+ q1d:{mode:'mono', f:x => 5 * x * ex(-x / 3), x:[-1, 12], key:'c'}, q2a:{mode:'mono', f:x => x ** 4 - 8 * x ** 3 + 22 * x * x - 24 * x + 1, x:[-0.3, 4]},
+ q2b:{mode:'mono', f:x => (x + 2) ** 3 * (x - 3) ** 3, x:[-2.6, 3.6]}, q2c:{mode:'mono', f:x => x * x * ex(x), x:[-5, 1]}, q3:{mode:'mono', f:x => lg(1 + x) + 1 / (1 + x), x:[-0.8, 4]},
+ q4:{mode:'mono', f:x => x * x - x + 1, x:[-0.5, 1.5], key:'c'}, q5:{mode:'mono', f:x => 240000 - (x - 500) ** 2, x:[0, 1000]}, q6a:{f:p => p ** 3 / 3 - 2 * p * p + 3 * p, x:[0, 4.5], xs:[2]},
+ q6b:{mode:'mono', f:p => p ** 3 / 3 - 2 * p * p + 3 * p, x:[0, 4.5]}, q8:{mode:'mono', f:x => -x * x + 18 * x - 45, x:[0, 18]},
+ x30a:{mode:'ext', f:x => Math.abs(x) + 3, x:[-4, 4]}, x30b:{mode:'ext', f:x => 9 * x * x + 12 * x + 2, x:[-2, 1]}, x30c:{mode:'abs', f:x => 2 * x + 5, x:[-3, 5], a:-2, b:4, open:true},
+ x31:{mode:'ext', f:x => x ** 4 - 8 * x ** 3 + 22 * x * x - 24 * x + 1, x:[0.2, 3.8]}, x32:{mode:'ext', f:x => 4 / 3 * x ** 3 + 6 * x * x + 8 * x + 7, x:[-3.5, 0.5]},
+ x33:{mode:'ext', f:x => x ** 3 - 3 * x * x + 3 * x + 5, x:[-1, 3], key:'c'}, x34:{mode:'abs', f:x => x ** 3 - 1.5 * x * x - 18 * x + 1, x:[-5, 7], a:-4, b:6},
+ w1a:{mode:'ext', f:x => x * x - 6 * x + 16, x:[0, 6]}, w1b:{mode:'ext', f:x => lg(x) / x, x:[0.5, 9]}, w1c:{mode:'ext', f:x => (1 - x * x) * ex(x), x:[-5, 1.4]},
+ w1d:{mode:'ext', f:x => (x * x - 7 * x + 6) / (x - 10), x:[-6, 30], y:[-30, 60], crit:[4, 16]}, w1e:{mode:'ext', f:x => 2 * x + 1 / (2 * x), x:[-2, 2], y:[-6, 6], crit:[-0.5, 0.5]},
+ w4:{mode:'ext', f:x => x ** 3 - 6 * x * x + 12 * x + 50, x:[-1, 5], key:'c'},
+ o35:{mode:'opt', goal:'max', f:x => x * (16 - x), x:[0, 16], yn:'product'}, o36:{mode:'opt', goal:'min', f:x => (x + 4) * (180 / x + 5), x:[4, 40], xn:'print width', yn:'page area'},
+ o37:{mode:'opt', goal:'min', f:x => x * x + 16000 / x, x:[6, 45], yn:'surface area'}, o38:{mode:'opt', goal:'min', f:x => (x / 4) ** 2 + (40 - x) ** 2 / (4 * Math.PI), x:[0, 40], xn:'square piece', yn:'total area'},
+ o39:{mode:'opt', goal:'min', f:x => 300 - 20 * x + x * x, x:[0, 20], key:'x', yn:'MC', note:'The curve drawn is MC = C′(x) = 300 − 20x + x²'}, o40:{mode:'opt', goal:'max', f:x => x * (6000 - 75 * (x - 50)), x:[50, 100], key:'x', yn:'revenue'},
+ o41:{mode:'opt', goal:'max', f:x => -9 * x * x + 522 * x - 2500, x:[0, 58], yn:'profit'}, w2:{mode:'opt', goal:'max', f:x => x * x * (16 - x) ** 2, x:[0, 16], yn:'product of squares'},
+ w3:{mode:'opt', goal:'max', f:x => x * (10 - x), x:[0, 10], yn:'area', note:'Drawn for P = 20: area = x(P/2 − x)'}, w5:{mode:'opt', goal:'max', f:x => (400 - x) * x - 3500, x:[0, 400], yn:'profit'},
+ w6:{mode:'opt', goal:'max', f:n => n * (176 - 0.4 * n), x:[100, 440], key:'x', xn:'passengers', yn:'money'}, w7:{mode:'opt', goal:'max', f:x => -2.25 * x * x + 63 * x - 350, x:[0, 28], yn:'profit'},
+ w8:{mode:'opt', goal:'min', f:v => 3 * v / 16 + 300 / v, x:[10, 100], key:'x', xn:'speed', yn:'cost per km'}, c1a:{f:x => 600 - 15 * x, x:[0, 20], xs:[3], marks:[[1, 585, '26 trees'], [2, 570, '27 trees']]},
+ c1b:{f:x => (25 + x) * (600 - 15 * x), x:[0, 20], xs:[5]}, c1c:{f:x => 225 - 30 * x, x:[0, 15], xs:[7.5]},
+ c1d:{mode:'opt', goal:'max', f:x => (25 + x) * (600 - 15 * x), x:[0, 20], xn:'extra trees', yn:'fruit'}, c1e:{mode:'opt', goal:'max', f:x => (25 + x) * (600 - 15 * x), x:[0, 20], xn:'extra trees', yn:'fruit'},
+ t17:{mode:'tan', f:x => x ** 3 - x, x:[-2, 3], xs:[2], nrm:true}, t18:{mode:'tan', F:(x, y) => cb(x) ** 2 + cb(y) ** 2 - 2, x:[-3.2, 3.2], y:[-3.2, 3.2], pts:[[1, 1]], nrm:true},
+ t19:{mode:'tan', f:x => ex(x) + x * x + 1, x:[-2, 1.5], xs:[0], nrm:true}, t20:{mode:'tan', f:x => (3 - x * x) / 3, x:[-8, 4], xs:[-6], lines:[[4, -1, -5]], note:'Dashed: y = 4x − 5; the tangent at x = −6 has the same slope 4'},
+ t21:{mode:'tan', f:x => (x ** 3 - 1) * (x - 2), x:[-0.6, 2.6], xs:[1, 2]}, t22:{mode:'tan', F:(x, y) => 3 * x * x - y * y - 8, x:[-5, 5], y:[-5, 5], pts:[[2, 2], [2, -2]], marks:[[4 / 3, 0, '(4/3, 0)']]},
+ t23:{mode:'tan', F:(x, y) => x * x + y * y - 2, x:[-2.2, 2.6], y:[-2.2, 2.6], pts:[[1, 1]], lines:[[1, 1, -2]], note:'Drawn for n = 2, a = b = 1: the circle x² + y² = 2 touches x + y = 2'},
+ t24:{mode:'tan', f:x => 4 * x ** 3 - 2 * x ** 5, x:[-1.6, 1.6], xs:[1, -1, 0], marks:[[0, 0, 'O']]},
+ z1a:{mode:'tan', f:x => x ** 3 - x, x:[-2, 2], xs:[1], nrm:true}, z1b:{mode:'tan', f:x => 3 * x * x - 6 * x, x:[-1, 3], xs:[2], nrm:true}, z1c:{mode:'tan', f:x => (x - 1) / (x - 2), x:[3, 14], xs:[10], nrm:true},
+ z1d:{mode:'tan', F:(x, y) => cb(x) ** 2 + cb(y) ** 2 - 2, x:[-3.2, 3.2], y:[-3.2, 3.2], pts:[[1, 1]], nrm:true}, z2a:{mode:'tan', f:x => x ** 3 - 3 * x + 5, x:[-3, 3], xs:[2], nrm:true},
+ z2b:{mode:'tan', par:[s => s * s, s => 2 * s], tr:[-3, 3], ts:[2], nrm:true, note:'Drawn for a = 1'}, z3:{mode:'tan', f:x => 2 * x ** 3 - 15 * x * x + 36 * x - 21, x:[0.5, 4.5], xs:[2, 3]},
+ z4:{mode:'tan', f:x => x ** 3 + 2 * x - 4, x:[-3, 3], xs:[2, -2], lines:[[1, 14, 3]]}, z5:{mode:'tan', f:x => (x - 7) / (x * x - 5 * x + 6), x:[3.5, 12], xs:[7], nrm:true},
+ z6:{mode:'tan', f:x => x * x / 4, x:[-3, 5], xs:[2], nrm:true, marks:[[1, 2, '(1, 2)']]}, z7:{mode:'tan', f:x => x * x + 3 * x + 4, x:[-4, 3], xs:[2, -2], marks:[[0, 0, 'O']]},
+ z8:{mode:'tan', f:x => ex(-x), x:[-1, 3], xs:[0], lines:[[1, 1, -1]], note:'Drawn for a = b = 1'}, z9:{mode:'tan', F:[(x, y) => x * y - 1, (x, y) => x * x + y * y - 2], x:[-2.2, 2.2], y:[-2.2, 2.2], pts:[[1, 1]], key:'m', note:'Drawn for a = 1'},
+ z10:{mode:'tan', F:[(x, y) => x * y - 4, (x, y) => x * x + y * y - 8], x:[-3.6, 3.6], y:[-3.6, 3.6], pts:[[2, 2], [-2, -2]]},
+};
+/* ---------- the same scenes for template-built examples (commerce, exam, new) ---------- */
+function dzTpl(it){ const p = it.p || {}, tp = it.tpl, num = !isNaN(it.ans);
+  if (tp === 'implPt'){ const K = p.A * p.x0 ** p.m + p.B * p.y0 ** p.n + p.c * p.x0 * p.y0; return {mode:'tan', F:(x, y) => p.A * x ** p.m + p.B * y ** p.n + p.c * x * y - K, x:[p.x0 - 3, p.x0 + 3], y:[p.y0 - 3, p.y0 + 3], pts:[[p.x0, p.y0]], key:'m'}; }
+  if (tp === 'implEx'){ const K = p.A + p.B + p.c, ok = Math.abs(p.B * p.n + p.c) > 1e-9; return {mode:ok ? 'tan' : 'plot', F:(x, y) => p.A * x ** p.m + p.B * y ** p.n + p.c * x * y - K, x:[-2.5, 3.5], y:[-2.5, 3.5], pts:ok ? [[1, 1]] : [], note:`Drawn for the curve through (1, 1): the constant is ${K}`}; }
+  if (tp === 'parPow'){ const a = Math.max(-3, p.t0 - 1.5), b = Math.min(3.5, p.t0 + 1.5); return {mode:p.d2 ? 'tan' : 'tan', par:[s => p.a * s ** p.m, s => p.b * s ** p.n], tr:[a, b], ts:[p.t0], key:p.d2 ? null : 'm', note:p.d2 ? 'The tangent shows dy/dx; d²y/dx² is how fast that slope changes as the point moves' : ''}; }
+  if (tp === 'parRec') return {mode:'tan', par:[s => s + 1 / s, s => s - 1 / s], tr:p.t0 > 0 ? [0.35, Math.max(4, p.t0 + 1)] : [Math.min(-4, p.t0 - 1), -0.35], ts:[p.t0], key:'m'};
+  if (tp === 'sec'){ const f = p.k === 'poly' ? x => p.a * x ** 3 + p.b * x * x + p.c * x + p.d : p.k === 'exp' ? x => p.a * ex(p.c * x) + p.b * x * x : x => p.a * lg(x) + p.b * x * x;
+    return {mode:'sec', f, x:p.k === 'log' ? [0.2, p.x0 + 3] : p.k === 'exp' ? [p.x0 - 2, p.x0 + 1] : [p.x0 - 3, p.x0 + 3], xs:[p.x0], key:'y2'}; }
+  if (tp === 'secEx') return {mode:'sec', f:x => p.a * x ** 3 + p.b * x * x + p.c * x + p.d, x:[-3, 3], xs:[1], note:'Shown at x = 1'};
+  if (tp === 'rate'){ const k = p.k;
+    if (k === 'cost') return {mode:'marg', f:x => p.a * x * x + p.b * x + p.c0, x:[0, 2 * p.x0], xs:[p.x0], rate:p.d, key:'rate', note:'C′(x) is the slope of the cost curve; the output grows by dx/dt each week'};
+    if (k === 'circle') return {kind:'rate', pic:'ball', r:p.r, d:p.d, ask:'A', key:'rate'}; if (k === 'sphereV') return {kind:'rate', pic:'ball', r:p.r, d:p.d, ask:'V', key:'rate'};
+    if (k === 'sphereR') return {kind:'rate', pic:'ball', r:p.r, d:p.d, ask:'R', key:'rate'}; if (k === 'cube') return {kind:'rate', pic:'cube', x:p.x, d:p.d, ask:'V', key:'rate'};
+    if (k === 'ladder') return {kind:'rate', pic:'ladder', L:p.L, x:p.x, d:p.d, key:'rate'}; return {kind:'rate', pic:'shadow', H:p.H, h:p.h, v:p.v, dir:1, key:'rate'}; }
+  if (tp === 'marg'){ const k = p.k, f = k === 'mr' ? x => p.al * x - p.be * x * x : k === 'mc3' ? x => p.a * x ** 3 + p.b * x * x + p.c0 * x + 500 : x => p.a * x * x + p.b * x + p.c0;
+    return {mode:'marg', f, x:[0, k === 'mr' ? Math.max(2 * p.x0, p.al / p.be) : 2 * p.x0], xs:[p.x0], chord:k === 'nth', key:k === 'nth' ? 'chord' : 'm', note:k === 'mr' ? 'The curve is R(x) = px; MR is its slope' : 'The curve is C(x); MC is its slope'}; }
+  if (tp === 'mono'){ const cs = [2 * p.k, -3 * p.k * (p.r1 + p.r2), 6 * p.k * p.r1 * p.r2, p.d]; return {mode:'mono', f:x => peval(cs, x), x:[p.r1 - 2, p.r2 + 2]}; }
+  if (tp === 'mono4'){ const cs = [3, -4 * (p.a + p.b + p.c), 6 * (p.a * p.b + p.b * p.c + p.c * p.a), -12 * p.a * p.b * p.c, 0]; return {mode:'mono', f:x => peval(cs, x), x:[p.a - 1.2, p.c + 1.2]}; }
+  if (tp === 'ext' || tp === 'absx'){ const cs = [2 * p.k, -3 * p.k * (p.r1 + p.r2), 6 * p.k * p.r1 * p.r2, p.d], f = x => peval(cs, x);
+    return tp === 'ext' ? {mode:'ext', f, x:[p.r1 - 2, p.r2 + 2]} : {mode:'abs', f, x:[p.a - 1, p.b + 1], a:p.a, b:p.b}; }
+  if (tp === 'opt'){ const k = p.k;
+    if (k === 'profit'){ const xb = (p.al - p.c0) / (2 * p.be); return {mode:'opt', goal:'max', f:x => (p.al - p.be * x) * x - p.k0 - p.c0 * x, x:[0, 2 * xb], yn:'profit'}; }
+    if (k === 'sumsq') return {mode:'opt', goal:'max', f:y => (p.S - y) * y * y, x:[0, p.S], xn:'y', yn:'x·y²'};
+    if (k === 'tank'){ const V = p.s ** 3 / 2; return {mode:'opt', goal:'min', f:x => x * x + 4 * V / x, x:[p.s / 4, 2.5 * p.s], xn:'side', yn:'surface area'}; }
+    return {mode:'opt', goal:'max', f:x => (p.P0 + p.dd * p.N - p.dd * x) * x, x:[p.N, (p.P0 + p.dd * p.N) / p.dd], key:'x', xn:'order size', yn:'revenue'}; }
+  if (tp === 'logd'){ const f = p.k === 'xkx' ? x => x ** (p.a * x) : p.k === 'x1x' ? x => x ** (1 / x) : x => (x + p.a) ** x;
+    return {mode:'tan', f, x:p.k === 'axpx' ? [Math.max(-p.a + 0.2, p.x0 - 2), p.x0 + 1.5] : p.k === 'x1x' ? [0.25, 6] : [0.1, p.x0 + 1.2], xs:[p.x0], key:'m'}; }
+  if (tp === 'tang') return {mode:'tan', f:x => p.a * x * x + p.b * x + p.c, x:[p.x0 - 4, p.x0 + 4], xs:[p.x0], nrm:p.ask === 'n'};
+  return null; }
+function dzSc(it){ const sc = Object.assign({}, DZSC[it.id] || dzTpl(it) || {kind:'frames', frames:it.steps, q:it.q});
+  if (!sc.kind) sc.kind = 'plot'; if (sc.kind === 'frames' && !sc.frames) Object.assign(sc, {frames:it.steps, q:it.q});
+  sc.end = it.steps[it.steps.length - 1]; sc.B = null; sc._imp = null; sc._cr = null; sc._xb = null;
+  if (sc.key && isNaN(it.ans)) sc.key = null; return sc; }
+
+/* ---------- commerce + exam items (same templates as the generators) ---------- */
+const DZX = {
+ diff:{com:[
+  {t:'Price and output linked implicitly', q:'A firm\'s output x (thousand units) and price y (₹ hundred) satisfy x² + y² + xy = 7. At (1, 2), find dy/dx — how fast the price changes with output.', tpl:T.implPt, p:{A:1, m:2, B:1, n:2, c:1, x0:1, y0:2}, biz:'Demand relations are often given implicitly; the slope tells how price must move as output changes.'},
+  {t:'Sales and revenue over time', q:'Over t weeks, sales x = 2t² (hundred units) and revenue y = 3t³ (₹ thousand). Find dy/dx at t = 2: the extra revenue per extra unit sold.', tpl:T.parPow, p:{a:2, m:2, b:3, n:3, t0:2, d2:false}, biz:'Both quantities depend on time: divide their rates to get revenue per unit.'},
+  {t:'Is marginal cost rising?', q:'C(x) = x³ − 6x² + 20x + 50. Find C″(x) at x = 4. Is marginal cost rising there?', tpl:T.sec, p:{k:'poly', a:1, b:-6, c:20, d:50, x0:4}, biz:'C″ > 0 means the cost curve bends up: each extra unit costs more than the one before.'}],
+  exam:[
+  {t:'x³ + y³ − 2xy = 0 at (1, 1)', q:'Find dy/dx at (1, 1) for the curve x³ + y³ − 2xy = 0.', tpl:T.implPt, p:{A:1, m:3, B:1, n:3, c:-2, x0:1, y0:1}},
+  {t:'x = t + 1/t, y = t − 1/t at t = 2', q:'x = t + 1/t, y = t − 1/t. Find dy/dx at t = 2.', tpl:T.parRec, p:{t0:2}},
+  {t:'y = 2 log x + x²: y″ at x = 2', q:'y = 2 log x + x². Find d²y/dx² at x = 2.', tpl:T.sec, p:{k:'log', a:2, b:1, c:0, d:0, x0:2}}]},
+ rate:{com:[
+  {t:'Cost rising with output', q:'C(x) = 2x² + 30x + 5000. Output is 40 units and rising by 5 units a week. How fast is the cost rising?', tpl:T.rate, p:{k:'cost', a:2, b:30, c0:5000, x0:40, d:5}, biz:'dC/dt = MC × (growth in output): a weekly budget forecast.'},
+  {t:'A spreading oil patch (delivery zone)', q:'A circular delivery zone grows: its radius rises by 2 km a month. How fast does its area grow when r = 10 km?', tpl:T.rate, p:{k:'circle', r:10, d:2}, biz:'The area served grows faster as the zone gets bigger: 2πr × dr/dt.'},
+  {t:'Growing storage cube', q:'Each edge of a cubical storage unit is extended at 0.5 m per week. How fast is its volume growing when the edge is 3 m?', tpl:T.rate, p:{k:'cube', x:3, d:0.5}, biz:'Volume grows with the square of the edge: 3x² × dx/dt.'}],
+  exam:[
+  {t:'13 m ladder', q:'A 13 m ladder leans on a wall. Its foot slides away at 1 m/s. How fast does the top slide down when the foot is 5 m from the wall?', tpl:T.rate, p:{k:'ladder', x:5, y:12, L:13, d:1}},
+  {t:'Shadow of a 1.5 m person', q:'A 1.5 m tall person walks away from a 6 m lamp post at 1 m/s. How fast does the shadow lengthen?', tpl:T.rate, p:{k:'shadow', H:6, h:1.5, v:1}},
+  {t:'Balloon: dr/dt', q:'Air is pumped into a balloon at 100 cm³/s. How fast is the radius growing when r = 5 cm?', tpl:T.rate, p:{k:'sphereR', r:5, d:100}}]},
+ marg:{com:[
+  {t:'Bakery: marginal cost', q:'A bakery\'s cost is C(x) = 2x² + 40x + 2000. Find the marginal cost at x = 25 cakes.', tpl:T.marg, p:{k:'mc', a:2, b:40, c0:2000, x0:25}, biz:'MC = C′(25) ≈ the cost of the 26th cake.'},
+  {t:'Exact cost of the 31st unit', q:'C(x) = x² + 10x + 500. Find the cost of producing the 31st unit.', tpl:T.marg, p:{k:'nth', a:1, b:10, c0:500, x0:31}, biz:'The exact cost of one unit is a difference C(31) − C(30); MC only estimates it.'},
+  {t:'Marginal revenue for a phone cover', q:'Price p = 200 − 2x (₹). Find the marginal revenue at x = 30.', tpl:T.marg, p:{k:'mr', al:200, be:2, x0:30}, biz:'MR falls as more units are sold, because the price must drop.'},
+  {t:'Cubic cost: MC', q:'C(x) = x³ − 9x² + 40x + 500. Find the marginal cost at x = 5.', tpl:T.marg, p:{k:'mc3', a:1, b:-9, c0:40, x0:5}, biz:'A cubic cost curve: MC first falls then rises.'}],
+  exam:[
+  {t:'MR at x = 4', q:'Price p = 60 − 3x. Find the marginal revenue at x = 4.', tpl:T.marg, p:{k:'mr', al:60, be:3, x0:4}},
+  {t:'MC at x = 10', q:'C(x) = 3x² + 12x + 900. Find the marginal cost at x = 10.', tpl:T.marg, p:{k:'mc', a:3, b:12, c0:900, x0:10}},
+  {t:'Cost of the 10th unit', q:'C(x) = 2x² + 5x + 100. Find the cost of producing the 10th unit.', tpl:T.marg, p:{k:'nth', a:2, b:5, c0:100, x0:10}}]},
+ mono:{com:[
+  {t:'When does profit grow?', q:'Profit P(x) = −2x³ + 27x² − 84x + 100 (x hundred units). Find the interval where profit is increasing.', tpl:T.mono, p:{k:-1, r1:2, r2:7, d:100, ask:'inc'}, biz:'Between 200 and 700 units every extra batch adds profit; outside it, profit falls.'},
+  {t:'Inventory level over the months', q:'Stock level f(x) = 2x³ − 18x² + 30x + 10 in month x. Find where the stock level is decreasing.', tpl:T.mono, p:{k:1, r1:1, r2:5, d:10, ask:'dec'}, biz:'The sign chart shows when stock is being run down and when it builds up again.'}],
+  exam:[
+  {t:'Cubic: increasing', q:'Find the interval(s) where f(x) = 4x³ − 6x² − 24x + 3 is increasing.', tpl:T.mono, p:{k:2, r1:-1, r2:2, d:3, ask:'inc'}},
+  {t:'Quartic: decreasing', q:'Find the interval(s) where f(x) = 3x⁴ − 8x³ − 6x² + 24x is decreasing.', tpl:T.mono4, p:{a:-1, b:1, c:2, ask:'dec'}}]},
+ ext:{com:[
+  {t:'Best and worst output', q:'Profit index f(x) = −2x³ + 18x² − 30x + 20. Find the local maximum and local minimum. Type: max point, max value, min point, min value.', tpl:T.ext, p:{k:-1, r1:1, r2:5, d:20}, biz:'The local max is the peak of profit; beyond it extra output reduces profit.'},
+  {t:'Within capacity [0, 7]', q:'Cost index f(x) = 2x³ − 24x² + 72x on the capacity range [0, 7]. Find the absolute maximum and minimum values. (max, min)', tpl:T.absx, p:{k:1, r1:2, r2:6, d:0, a:0, b:7}, biz:'With a capacity limit, the best or worst value can sit at an end of the range.'}],
+  exam:[
+  {t:'Local max and min', q:'Find the local maximum and local minimum of f(x) = 2x³ − 6x² − 18x + 5. Type: max point, max value, min point, min value.', tpl:T.ext, p:{k:1, r1:-1, r2:3, d:5}},
+  {t:'Absolute on [−1, 3]', q:'Find the absolute maximum and minimum values of f(x) = 2x³ − 6x² + 1 on [−1, 3]. (max, min)', tpl:T.absx, p:{k:1, r1:0, r2:2, d:1, a:-1, b:3}}]},
+ opt:{com:[
+  {t:'Profit-maximising output', q:'Price p = 100 − 2x and cost C(x) = 500 + 20x. Find the output for maximum profit and that profit. (x, profit)', tpl:T.opt, p:{k:'profit', al:100, be:2, c0:20, k0:500}, biz:'P′(x) = 0 is the same as MR = MC.'},
+  {t:'Bulk discount', q:'A wholesaler charges ₹900 per unit for orders up to 50, and ₹10 less per unit for every unit above 50. Which order size gives the most revenue?', tpl:T.opt, p:{k:'disc', P0:900, N:50, dd:10}, biz:'Discounts raise volume but cut price: revenue peaks in between.'},
+  {t:'Least-material tank', q:'An open tank with a square base must hold 4000 cm³. Find the side and depth for the least surface area. (side, depth)', tpl:T.opt, p:{k:'tank', s:20}, biz:'Packaging design: hold a fixed volume with the least material.'}],
+  exam:[
+  {t:'Profit: p = 70 − x', q:'Price p = 70 − x and cost C(x) = 200 + 10x. Find the output for maximum profit and that profit. (x, profit)', tpl:T.opt, p:{k:'profit', al:70, be:1, c0:10, k0:200}},
+  {t:'Order size for most revenue', q:'A firm charges ₹1750 per unit for orders up to 40, and ₹25 less per unit for every unit above 40. Which order size gives the most revenue?', tpl:T.opt, p:{k:'disc', P0:1750, N:40, dd:25}}]},
+ extra:{com:[
+  {t:'Linear estimate of revenue', q:'Revenue R = −x² + 20x (₹ thousand). Find the tangent to the revenue curve at x = 4 — the straight-line estimate of revenue near x = 4.', tpl:T.tang, p:{a:-1, b:20, c:0, x0:4, ask:'t'}, biz:'Near a point the tangent is a quick linear forecast of the curve.'},
+  {t:'Growth index (x + 1)^x', q:'A growth index is y = (x + 1)^x. Differentiate and find dy/dx at x = 2.', tpl:T.logd, p:{k:'axpx', a:1, x0:2}, biz:'When both the base and the power change, take logs first.'}],
+  exam:[
+  {t:'y = x^(2x) at x = 1', q:'Differentiate y = x^(2x) and find dy/dx at x = 1.', tpl:T.logd, p:{k:'xkx', a:2, x0:1}},
+  {t:'Normal to y = x² − 4x + 3 at x = 3', q:'Find the equation of the normal to y = x² − 4x + 3 at x = 3.', tpl:T.tang, p:{a:1, b:-4, c:3, x0:3, ask:'n'}}]},
+};
+const DZBIZ = {
+ diff:[['Price–demand curves', 'Demand is often a relation between price and quantity: implicit differentiation gives its slope without solving for y.'], ['Two quantities over time', 'Sales and revenue both change with time t: dy/dx = (dy/dt) ÷ (dx/dt) is the revenue per extra unit sold.'], ['Is the cost curve bending up?', 'C″(x) > 0: marginal cost is rising, each extra unit costs more than the last.']],
+ rate:[['Budget forecasts', 'dC/dt = C′(x) × dx/dt turns the weekly growth in output into the weekly growth in cost.'], ['Tanks and silos', 'Fill rate ÷ cross-section area = how fast the level rises.'], ['Growing markets', 'A delivery zone of radius r grows in area at 2πr × dr/dt: faster as it gets bigger.']],
+ marg:[['One more unit', 'MC = C′(x) is close to the cost of the next unit; the exact cost of the nth unit is C(n) − C(n − 1).'], ['Revenue from price', 'R = p × x; MR = R′(x) is what one more sale adds.'], ['When to stop producing', 'Keep producing while MR > MC; stop where MR = MC.']],
+ mono:[['When is profit growing?', 'P′(x) > 0: profit rises with output; P′(x) &lt; 0: it falls.'], ['Economies of scale', 'd(MC)/dx &lt; 0 means each extra unit is cheaper than the last.'], ['Pricing range', 'Revenue as a function of price rises then falls: the sign chart shows the good range.']],
+ ext:[['Peak profit', 'A local maximum of P(x) is where profit stops rising and starts falling.'], ['Capacity limits', 'On [a, b] compare the critical points AND the end points.'], ['Break-even vs best', 'Break-even: P = 0. Best output: P′ = 0 with P″ &lt; 0.']],
+ opt:[['MR = MC', 'Maximum profit where marginal revenue equals marginal cost and P″ &lt; 0.'], ['Discount pricing', 'Price falls as order size grows: revenue = price × quantity is largest in between.'], ['Least-cost design', 'Containers and packages: least material for a fixed volume.']],
+ extra:[['Linear estimates', 'The tangent at a point is a quick estimate of revenue or cost nearby.'], ['Variable growth rates', 'Quantities like (1 + r)ˣ with both parts changing need logarithmic differentiation.'], ['Elasticity', 'Economists measure elasticity with d(log y)/d(log x): the same log idea.']],
+};
+const DZTAB = {
+ diff:{topics:['impl', 'param', 'second'], title:'Watch it: the tangent slides to the point', note:'Pick an example: the curve is drawn, then a point slides along it carrying its tangent; the slope (and y″) are read at the point asked.', pl:'slide'},
+ rate:{topics:['rate'], title:'Watch it: the shape changes with time', note:'Pick an example: the radius, edge, ladder or person moves, and the rate is read at the instant the question asks about.', pl:'grow'},
+ marg:{topics:['marg'], title:'Watch it: marginal cost is the slope of the cost curve', note:'Pick an example: the point slides to the output asked; its tangent slope is MC (or MR). For "the nth unit" the chord gives the exact cost.', pl:'slide'},
+ mono:{topics:['mono'], title:'Watch it: the sign of f′ colours the curve', note:'Pick an example: a sweep from left to right colours the curve green where it rises (f′ > 0) and red where it falls (f′ &lt; 0).', pl:'sweep'},
+ ext:{topics:['ext'], title:'Watch it: find the peaks and valleys', note:'Pick an example: the sweep stops at each critical point and decides max, min or neither; on a closed interval the end points compete too.', pl:'sweep'},
+ opt:{topics:['opt', 'optx'], title:'Watch it: climb to the best point', note:'Pick an example: the point walks along the profit, revenue or cost curve until the slope is 0.', pl:'climb'},
+ extra:{topics:['logd', 'tang'], title:'Watch it: tangents, normals and log differentiation', note:'Pick an example: the tangent (and normal) are drawn at the point asked.', pl:'slide'},
+};
+const dzItems = k => EX.filter(e => DZTAB[k].topics.includes(e.topic)).map(e => uIt(e, 'Book')).concat(DZX[k].com.map(e => uIt(e, 'Commerce')), DZX[k].exam.map(e => uIt(e, 'Exam')));
+const dzGen = k => () => { const tp = pick(DZTAB[k].topics), g = GEN[tp](); return uIt(Object.assign({t:'New · ' + uShort(g.q, 48)}, g), 'New'); };
+function dzLoad(k, it){ const sc = dzSc(it); it.sc = sc; playLoop(k, sc.kind === 'frames' ? Math.min(12, 1.3 * sc.frames.length + 1) : 6, t => dzScene(sc, t, k), 1); }
+Object.keys(DZTAB).forEach(k => { const r0 = RD[k], c = DZTAB[k];
+  RD[k] = () => { const h = r0(), i = h.indexOf('</section>') + 10;
+    return h.slice(0, i) + `<section class="panel"><h2>${c.title}</h2><p class="note">${c.note}</p>${player(k, c.pl)}<div class="scene" id="sc-${k}"><div id="sv-${k}"></div><div id="sp-${k}"></div></div>
+     <h3 style="margin-top:16px">Worked examples: pick one and it plays in the picture above</h3>${xbox('z' + k, {items:() => dzItems(k), gen:dzGen(k), load:it => dzLoad(k, it), label:'Examples', preGen:3})}</section>` + h.slice(i)
+     + `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${DZBIZ[k].map(([a, b]) => bizCard(a, b)).join('')}</div></section>`; };
+});
+/* ==================== end XII03 UPGRADE ==================== */
+
 LAB.examples = EX;

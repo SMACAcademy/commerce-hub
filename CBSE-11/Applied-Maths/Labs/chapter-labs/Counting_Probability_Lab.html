@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 11 Applied Mathematics · Chapters 8–9 · Unit IV</div><h1>Counting &amp; Probability Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -406,6 +435,70 @@ const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u =
 function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
 
 /* ================= Chapters 8–9 · Combinatorics & Probability ================= */
 const fact = n => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; };
@@ -1070,6 +1163,569 @@ R8.sheet = () => `
   <li>Book slips to know: one-way tickets for 21 towns = 420 (not 210); MCQ 14 = 45% (not 30%); Q20 = 55/221 (not 331/1326); "sum &lt; 12" is not a sure event.</li></ul></section>`;
 
 LAB.examples = EX8;
+
+/* =====================================================================================================
+   UPGRADE 2026-12-06 · every concept tab gets (1) a ▶ Play scene that builds the working, (2) an example
+   dropdown (xbox) whose items load into that scene, (3) "Commerce in action" cards.
+   Items are made by the SAME T8 templates as the Worked examples tab: X8(kind, p, {t, tag, q, s, biz}) keeps
+   kind + p on the item, so tests/test08.py recomputes every answer from p (and every fixed item by title).
+   Scenes (id = xbox id): ct count · pm arrangements · cb selections · sp sample space · vn Venn · tr tree.
+   SC8[id].draw(s, t) draws frame t ∈ [0, 1] and returns the value the picture ends on; the test checks it
+   equals the item's answer unless s.eq === false (the picture shows a step, e.g. 5!/3! = 20 for "find n").
+   ===================================================================================================== */
+const ph8 = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const svg8 = (W, H, inner, aria) => `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}" style="width:100%;height:auto;font-family:var(--f-mono);font-size:13px">${inner}</svg>`;
+const st8 = (l, v, c = '') => `<div class="stat ${c}"><span>${l}</span><b${String(v).length > 10 ? ' style="font-size:15px;overflow-wrap:anywhere"' : ''}>${v}</b></div>`;
+const strip8 = h => String(h).replace(/<[a-zA-Z\/][^>]*>/g, '');
+const num8 = v => Number.isInteger(v) ? I(v) : fmt(v, 4);
+const sup8 = n => String(n).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]), sub8 = n => String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+const Cu8 = (n, r) => `${sup8(n)}C${sub8(r)}`, Pu8 = (n, r) => `${sup8(n)}P${sub8(r)}`;
+const KIND8 = f => Object.keys(T8).find(k => T8[k] === f);
+const COL8 = ['var(--a1)', 'var(--a2)', 'var(--a3)', 'var(--accent)', 'var(--neg)', 'var(--pos)'];
+const tile8 = (x, y, w, txt, col, a = 1) => { const fs = Math.max(9, Math.min(16, w * .45)); return `<g opacity="${a.toFixed(2)}"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" rx="${Math.min(7, w / 5).toFixed(1)}" style="fill:${col};fill-opacity:.16;stroke:${col};stroke-width:1.5"/><text x="${(x + w / 2).toFixed(1)}" y="${(y + w / 2 + fs * .36).toFixed(1)}" text-anchor="middle" style="font-weight:700;fill:var(--ink);font-size:${fs.toFixed(1)}px">${txt}</text></g>`; };
+const SC8 = {}, ST8 = {};
+const scene8 = (sec, label) => `${player(sec, label)}<div class="scene"><div id="${sec}G"></div><div id="${sec}R" style="display:flex;flex-direction:column;gap:8px;min-width:0"></div></div>`;
+function mount8(sec, s){
+  if (s) ST8[sec] = JSON.parse(JSON.stringify(s)); else if (!ST8[sec]) ST8[sec] = SC8[sec].def();
+  if (!document.getElementById(sec + 'G')) return;
+  if (PLAY[sec]) PLAY[sec].on = false;
+  const st = ST8[sec]; playLoop(sec, SC8[sec].secs || 5, t => { SC8[sec].val = SC8[sec].draw(st, t); }, 1);
+}
+const load8 = sec => it => { if (it.s) mount8(sec, it.s); };
+const X8 = (kind, p, o) => { const r = T8[kind](p); return Object.assign({tag:'Book', kind, p, steps:r.steps, ans:r.ans, ansText:r.ansText}, o); };
+const XE8 = (id, o) => { const e = EX8.find(x => x.id === id); return X8(KIND8(e.tpl), e.p, Object.assign({q:e.q, ex:id}, o)); };
+const XG8 = (g, sOf) => { const kind = KIND8(g.tpl), r = g.tpl(g.p), t = strip8(g.q); return {t:t.length > 62 ? t.slice(0, 60) + '…' : t, tag:'New', q:g.q, kind, p:g.p, steps:r.steps, ans:r.ans, ansText:r.ansText, s:sOf(kind, g.p)}; };
+const biz8 = cards => `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${cards.map(([t, h]) => bizCard(t, h)).join('')}</div></section>`;
+const exh8 = '<h3 style="margin-top:14px">Examples: pick one and it loads into the picture above</h3>';
+
+/* ---------- ledger: the working of a "cases / complement / stages" solution, one line at a time ---------- */
+function ledger8(rows, t){
+  const W = 520, n = rows.length, rh = 34, H = 34 + rh * n + 40, runs = []; let run = 0;
+  rows.forEach(([, v, op], i) => { run = !i || !op ? v : op === '+' ? run + v : op === '−' ? run - v : op === '×' ? run * v : run / v; runs.push(run); });
+  const ml = Math.max(...rows.map(r => r[0].length)), mv = Math.max(...rows.map(r => num8(r[1]).length)) + 2, fs = Math.min(14, 488 / ((ml + mv + 2) * 0.62));
+  let g = `<text x="10" y="18" style="fill:var(--muted);font-size:12px">the working, one line at a time</text>`, last = -1;
+  rows.forEach(([lab, v, op], i) => { const a = ph8(t, i / n * 0.85, (i + 0.7) / n * 0.85); if (a <= 0) return; last = i; const y = 28 + rh * i;
+    g += `<g opacity="${a.toFixed(2)}"><rect x="4" y="${y}" width="${W - 8}" height="${rh - 6}" rx="7" style="fill:${COL8[i % 4]};fill-opacity:.12"/><text x="12" y="${y + rh / 2 + 2}" style="font-size:${fs.toFixed(1)}px;fill:var(--ink)">${lab}</text><text x="${W - 12}" y="${y + rh / 2 + 2}" text-anchor="end" style="font-size:${fs.toFixed(1)}px;font-weight:700;fill:var(--ink)">${i && op ? op + ' ' : ''}${num8(v)}</text></g>`; });
+  const yT = 28 + rh * n + 4, done = t >= 0.9;
+  g += `<line x1="4" x2="${W - 4}" y1="${yT}" y2="${yT}" style="stroke:var(--ink);stroke-width:1.2"/><text x="12" y="${yT + 24}" style="font-weight:700;fill:var(--ink)">${done ? 'Result' : 'Running value'}</text><text x="${W - 12}" y="${yT + 24}" text-anchor="end" style="font-weight:700;font-size:17px;fill:var(--accent)">${last < 0 ? '…' : num8(runs[last]) + (done ? '' : ' …')}</text>`;
+  return {svg:svg8(W, H, g, 'calculation building up'), val:runs[n - 1]};
+}
+
+/* =========================== COUNT tab · scene ct: boxes fill, factorials cancel, cases add =========================== */
+function ctDraw(s, t){
+  const W = 520; let svg, val, side;
+  if (s.m === 'calc'){ const L = ledger8(s.rows, t); svg = L.svg; val = L.val;
+    side = `<div class="stats-row">${st8('Result', t >= 0.9 ? num8(val) : '…', 'acc')}</div><p class="note" style="margin:0">${s.cap || '"+" joins alternatives (OR, add); "×" joins stages (AND, multiply); "−" removes cases that are not allowed.'}</p>`; }
+  else if (s.m === 'fact'){
+    const n = s.n, r = s.r, tw = Math.min(36, (W - 20) / n - 4), x0 = (W - n * (tw + 4) + 4) / 2, c = ph8(t, 0.5, 0.85); let g = '';
+    for (let i = 0; i < n; i++){ const a = ph8(t, i / n * 0.45, (i + 1) / n * 0.45), x = x0 + i * (tw + 4), cut = i >= r; if (a <= 0) continue;
+      g += tile8(x, 40, tw, n - i, cut && c > 0 ? 'var(--a2)' : 'var(--a1)', a);
+      if (cut && c > 0) g += `<line x1="${(x + 3).toFixed(1)}" y1="${(40 + tw - 3).toFixed(1)}" x2="${(x + 3 + (tw - 6) * c).toFixed(1)}" y2="${(40 + tw - 3 - (tw - 6) * c).toFixed(1)}" style="stroke:var(--neg);stroke-width:2.2"/>`; }
+    g += `<text x="${W / 2}" y="22" text-anchor="middle" style="fill:var(--muted);font-size:12px">${n}! written as a product: ${n} × ${n - 1 > 0 ? (n - 1) + ' × … × 1' : '1'}</text>`;
+    val = nPr(n, r);
+    if (t >= 0.46) g += `<text x="${W / 2}" y="${40 + tw + 30}" text-anchor="middle" style="fill:var(--ink)">${n}! = ${I(fact(n))}</text>`;
+    if (c >= 1 && r < n) g += `<text x="${W / 2}" y="${40 + tw + 56}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${n}!/${n - r}! = ${Array.from({length:r}, (_, i) => n - i).join(' × ')} = ${I(val)}</text>`;
+    svg = svg8(W, 40 + tw + 72, g, 'factorial tiles cancelling');
+    side = `<div class="stats-row">${r < n ? st8(`${n}!`, t >= 0.46 ? I(fact(n)) : '…', 'a1') : ''}${r < n ? st8(`÷ ${n - r}!`, c >= 1 ? I(fact(n - r)) : '…', 'a2') : ''}${st8(r < n ? `${n}!/${n - r}!` : `${n}!`, t >= 0.9 ? I(val) : '…', 'acc')}</div><p class="note" style="margin:0">${s.cap || (r < n ? `The green tiles are ${n - r}!: they cancel top and bottom, leaving the top ${r} factor${r > 1 ? 's' : ''}.` : `${n}! multiplies every whole number from ${n} down to 1.`)}</p>`; }
+  else { const k = s.bx.length, bw = Math.min(70, (W - 20) / k - 8), x0 = (W - k * (bw + 8) + 8) / 2, tot = s.bx.reduce((p, b) => p * b[1], 1), T = s.minus ? 0.72 : 0.88, shown = []; let g = '';
+    val = s.minus ? tot - s.minus[1] : tot;
+    s.bx.forEach(([, n], i) => { const a = ph8(t, i / k * T, (i + 0.75) / k * T), x = x0 + i * (bw + 8);
+      g += `<rect x="${x.toFixed(1)}" y="34" width="${bw.toFixed(1)}" height="${bw.toFixed(1)}" rx="8" style="fill:${a > 0 ? 'var(--accent-soft)' : 'none'};stroke:var(--accent);stroke-width:1.5"/><text x="${(x + bw / 2).toFixed(1)}" y="${(34 + bw + 16).toFixed(1)}" text-anchor="middle" style="fill:var(--muted);font-size:11px">${i + 1}</text>`;
+      if (a > 0){ shown.push(n); g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(34 + bw / 2 + 7).toFixed(1)}" text-anchor="middle" style="font-size:${(12 + 8 * a).toFixed(1)}px;font-weight:700;fill:var(--ink);opacity:${a.toFixed(2)}">${n}</text>`; }
+      if (i < k - 1) g += `<text x="${(x + bw + 4).toFixed(1)}" y="${(34 + bw / 2 + 5).toFixed(1)}" text-anchor="middle" style="fill:var(--muted);font-size:12px">×</text>`; });
+    g += `<text x="${W / 2}" y="18" text-anchor="middle" style="fill:var(--muted);font-size:12px">one box per place · most restricted box first</text>`;
+    const pl = `${shown.length ? shown.join(' × ') : '…'}${shown.length === k && t >= T ? ' = ' + I(tot) : ' …'}`;
+    g += `<text x="${W / 2}" y="${(34 + bw + 44).toFixed(1)}" text-anchor="middle" style="font-weight:700;fill:var(--ink);font-size:${pl.length > 52 ? 11 : 14}px">${pl}</text>`;
+    if (s.minus && t >= 0.8) g += `<text x="${W / 2}" y="${(34 + bw + 70).toFixed(1)}" text-anchor="middle" style="font-weight:700;fill:var(--neg)">− ${I(s.minus[1])} not allowed = ${I(val)}</text>`;
+    svg = svg8(W, 34 + bw + (s.minus ? 84 : 58), g, 'box method');
+    side = `<div style="display:flex;flex-direction:column;gap:3px">${s.bx.map(([l, n], i) => `<div class="note" style="margin:0;opacity:${ph8(t, i / k * T, (i + 0.75) / k * T) > 0 ? 1 : .35}">Box ${i + 1} · ${l}: <b>${n}</b></div>`).join('')}</div>${s.minus ? `<p class="note" style="margin:0">Then remove: ${s.minus[0]} = ${I(s.minus[1])}</p>` : ''}<div class="stats-row">${st8('Ways', t >= 0.95 ? I(val) : '…', 'acc')}</div>`; }
+  $('#ctG').innerHTML = svg; $('#ctR').innerHTML = side; return val;
+}
+SC8.ct = {secs:5, def:() => ({m:'box', bx:[['hundreds (not 0)', 4], ['tens', 4], ['units', 3]]}), draw:ctDraw};
+const sCt8 = (k, p) => k === 'boxes' ? {m:'box', bx:p.bx, minus:p.minus || null} : k === 'cases' ? {m:'calc', rows:p.cs.map((c, i) => [`${c[0]}: ${c[1]}`, c[2], i ? '+' : ''])} : {m:'box', bx:Array.from({length:p.r}, (_, i) => [`place ${i + 1}`, p.n - i])};
+const CT_ITEMS = () => [
+  XE8('b2', {t:'3-digit numbers from 0, 1, 3, 5, 8 (no repeat)', s:{m:'box', bx:[['hundreds (not 0)', 4], ['tens', 4], ['units', 3]]}}),
+  XE8('b3', {t:'3-digit numbers from 0, 1, 3, 5, 8 (repeats allowed)', s:{m:'box', bx:[['hundreds (not 0)', 4], ['tens', 5], ['units', 5]]}}),
+  XE8('b1', {t:'Licence plates D _ _ + 4 digits, not 0000', s:{m:'box', bx:EX8.find(e => e.id === 'b1').p.bx, minus:['plates ending 0000', 676]}}),
+  XE8('b6', {t:'Numbers 100–999 with 7 in the units place', s:{m:'box', bx:[['hundreds (1–9)', 9], ['tens (0–9)', 10], ['units = 7', 1]]}}),
+  XE8('b8', {t:'4-digit numbers, all digits even, no repeat', s:{m:'box', bx:[['thousands (2, 4, 6, 8)', 4], ['hundreds', 4], ['tens', 3], ['units', 2]]}}),
+  XE8('b4', {t:'Signals with at least 4 of 5 flags', s:{m:'calc', rows:[['4 flags: 5 × 4 × 3 × 2', 120, ''], ['5 flags: 5 × 4 × 3 × 2 × 1', 120, '+']]}}),
+  XE8('b5', {t:'5-digit numbers from 0, 2, 3, 4, 5 divisible by 5', s:{m:'calc', rows:[['ending in 0: the other 4 in 4! ways', 24, ''], ['ending in 5: first box 3 ways × 3!', 18, '+']]}}),
+  XE8('p13', {t:'Numbers above 20,00,000 from 1, 3, 0, 3, 2, 3, 2', s:{m:'calc', rows:[['begin with 2: 6!/3!', 120, ''], ['begin with 3: 6!/(2! 2!)', 180, '+']]}}),
+  XE8('f1', {t:'7! − 5!', s:{m:'calc', rows:[['7! = 7 × 6 × 5!', 5040, ''], ['take away 5!', 120, '−']]}}),
+  XE8('f2', {t:'13!/(2! 11!)', s:{m:'calc', rows:[['13!/11! = 13 × 12', 156, ''], ['divide by 2!', 2, '÷']]}}),
+  XE8('f3', {t:'1/9! + 1/10! = x/11!', s:{m:'calc', rows:[['11!/9! = 11 × 10', 110, ''], ['11!/10! = 11', 11, '+']]}}),
+  XE8('f4', {t:'(n + 1)! = 20 (n − 1)!', s:{m:'fact', n:5, r:2, eq:false, cap:'(n + 1)!/(n − 1)! = (n + 1) × n must be 20. The tiles show 5!/3! = 5 × 4 = 20, so n + 1 = 5 and n = 4.'}}),
+  XE8('f5', {t:'LCM of 5!, 6! and 7!', s:{m:'fact', n:7, r:7, cap:'7! = 7 × 6 × 5!: it contains 5! and 6!, so it is their LCM.'}}),
+  XE8('f6', {t:'ⁿP₄ = 20 · ⁿP₂', s:{m:'fact', n:5, r:2, eq:false, cap:'The equation becomes (n − 2)(n − 3) = 20. The tiles show 5!/3! = 5 × 4 = 20, so n − 2 = 5 and n = 7.'}}),
+  XE8('f7', {t:'⁵Pᵣ = 2 · ⁶Pᵣ₋₁', s:{m:'fact', n:4, r:2, eq:false, cap:'(7 − r)(6 − r) = 12 = 4!/2! = 4 × 3, so 7 − r = 4 and r = 3.'}}),
+  XE8('f8', {t:'n · ¹⁹C₄ = ¹⁹P₄', s:{m:'fact', n:4, r:4, cap:'ⁿPᵣ = ⁿCᵣ × r!, so n = 4! = 24.'}}),
+  XE8('b7', {t:'Invest in two entities of different types', tag:'Commerce', s:{m:'calc', rows:[['company and MF: 3 × 5', 15, ''], ['MF and bank: 5 × 2', 10, '+'], ['company and bank: 3 × 2', 6, '+']]},
+    biz:'A financial planner counts the possible two-type portfolios before comparing them: inside a pair the choices multiply, across different pairs they add.'}),
+  X8('boxes', {ctx:'Main AND drink AND dessert: stages one after another ⇒ multiply.', bx:[['main', 4], ['drink', 3], ['dessert', 2]], find:'number of combos'}, {t:'Café meal combos', tag:'Commerce',
+    q:'A café sells 4 mains, 3 drinks and 2 desserts. A "meal combo" is one of each. How many different combos can it advertise?', s:{m:'box', bx:[['main', 4], ['drink', 3], ['dessert', 2]]},
+    biz:'One extra dessert makes 4 × 3 × 3 = 36 combos: the menu looks 50% bigger for one new item. Restaurants and online stores plan variety with this multiplication.'}),
+  X8('boxes', {ctx:'Letter, letter, digit, digit, digit: 5 boxes, repeats allowed ⇒ multiply.', bx:[['letter', 26], ['letter', 26], ['digit', 10], ['digit', 10], ['digit', 10]], find:'number of codes'}, {t:'Product codes: 2 letters + 3 digits', tag:'Commerce',
+    q:'A brand gives every product a code of 2 capital letters followed by 3 digits (repeats allowed), like KT-047. How many codes are possible?', s:{m:'box', bx:[['letter', 26], ['letter', 26], ['digit', 10], ['digit', 10], ['digit', 10]]},
+    biz:'SKU codes, invoice series and PNR numbers are designed this way: the firm checks that its format gives more codes than it will ever need.'}),
+  X8('cases', {ctx:'A route either goes through the hub OR is direct ⇒ add the two cases; inside the hub case, road AND road ⇒ multiply.', cs:[['Via the hub', '3 × 4', 12], ['Direct', '2', 2]], find:'number of routes'}, {t:'Delivery routes: via the hub or direct', tag:'Commerce',
+    q:'From a warehouse to a shop a van can go through a hub (3 roads warehouse → hub, then 4 roads hub → shop) or take one of 2 direct roads. How many routes are there?', s:{m:'calc', rows:[['warehouse → hub roads', 3, ''], ['then hub → shop roads', 4, '×'], ['or a direct road', 2, '+']]},
+    biz:'Route planners combine both rules: multiply along a path, add across alternative paths.'}),
+  X8('boxes', {ctx:'Size AND colour AND sleeve ⇒ multiply.', bx:[['size', 4], ['colour', 5], ['sleeve', 2]], find:'number of variants'}, {t:'T-shirt variants to stock', tag:'Commerce',
+    q:'A T-shirt comes in 4 sizes, 5 colours and 2 sleeve types. How many different variants must a shop stock to have one of each?', s:{m:'box', bx:[['size', 4], ['colour', 5], ['sleeve', 2]]},
+    biz:'Every new option multiplies the warehouse: this is why retailers limit colours and sizes for slow-moving items.'}),
+  X8('boxes', {ctx:'A PIN may start with 0; no digit repeats ⇒ one fewer choice in each next box.', bx:[['1st digit', 10], ['2nd digit', 9], ['3rd digit', 8], ['4th digit', 7]], find:'number of PINs'}, {t:'Locker PIN: 4 different digits', tag:'Commerce',
+    q:'A shop locker PIN has 4 digits (0–9), may start with 0, and no digit may repeat. How many PINs are possible?', s:{m:'box', bx:[['1st digit', 10], ['2nd digit', 9], ['3rd digit', 8], ['4th digit', 7]]},
+    biz:'Banning repeats cuts the PINs from 10,000 to 5,040: security teams count before they choose such a rule.'}),
+  X8('boxes', {ctx:'Even ⇒ the units box is the most restricted (2, 4 or 6): fill it first. Repeats allowed.', bx:[['units (2, 4, 6)', 3], ['hundreds', 6], ['tens', 6]], find:'number of even numbers'}, {t:'3-digit even numbers from 1–6, repeats allowed', tag:'Exam',
+    q:'How many 3-digit even numbers can be formed from the digits 1, 2, 3, 4, 5, 6 if digits may repeat?', s:{m:'box', bx:[['units (2, 4, 6)', 3], ['hundreds', 6], ['tens', 6]]}}),
+  X8('boxes', {ctx:'The first digit cannot be 0 (9 ways); after that 0 is allowed but each digit is used once.', bx:[['thousands (1–9)', 9], ['hundreds', 9], ['tens', 8], ['units', 7]], find:'number of numbers'}, {t:'4-digit numbers with all digits different', tag:'Exam',
+    q:'How many 4-digit numbers have all their digits different?', s:{m:'box', bx:[['thousands (1–9)', 9], ['hundreds', 9], ['tens', 8], ['units', 7]]}}),
+  X8('boxes', {ctx:'Each of the 10 questions is answered T or F, one after another ⇒ multiply 2 ten times.', bx:Array.from({length:10}, (_, i) => [`Q${i + 1}`, 2]), find:'number of answer sheets'}, {t:'Answer sheets for 10 true/false questions', tag:'Exam',
+    q:'In how many ways can a student answer 10 true/false questions (every question answered)?', s:{m:'box', bx:Array.from({length:10}, (_, i) => [`Q${i + 1}`, 2])}})];
+
+/* =========================== PERM tab · scene pm: letters slide, glue, fill gaps, sit round a table =========================== */
+const toks8 = s => Array.isArray(s.w) ? s.w.slice() : [...s.w];
+const isSp8 = (s, x) => (s.sp || VOW).includes(x[0]);
+function rank8(w){ let rem = [...w], tot = 0; const rows = []; [...w].forEach(ch => { const sm = [...new Set(rem)].filter(c => c < ch).sort(); let sub = 0; sm.forEach(c => { const r2 = rem.slice(); r2.splice(r2.indexOf(c), 1); sub += multi(r2); }); rows.push({ch, sm, sub}); tot += sub; rem.splice(rem.indexOf(ch), 1); }); return {rows, tot}; }
+function pmCount(s){
+  if (s.m === 'npr') return nPr(s.n, s.r); if (s.m === 'paths') return nCr(s.R + s.U, s.R);
+  const a = toks8(s), sp = a.filter(x => isSp8(s, x)), co = a.filter(x => !isSp8(s, x)), tg = () => multi(co.concat(['■'])) * multi(sp);
+  if (s.m === 'word') return multi(a);
+  if (s.m === 'begin'){ const rest = a.slice(); rest.splice(rest.indexOf(s.L), 1); let v = multi(rest); if (s.notEnd){ const r2 = rest.slice(); r2.splice(r2.indexOf(s.notEnd), 1); v -= multi(r2); } return v; }
+  if (s.m === 'together') return tg();
+  if (s.m === 'never') return multi(a) - tg();
+  if (s.m === 'noTwo') return multi(co) * nCr(co.length + 1, sp.length) * multi(sp);
+  if (s.m === 'even') return nCr(Math.floor(a.length / 2), sp.length) * multi(sp) * multi(co);
+  if (s.m === 'circle') return fact(a.length - 1);
+  if (s.m === 'rank') return rank8(a.join('')).tot + 1;
+}
+const PM_NOTE = {word:'Identical letters (same colour) can swap places without making a new word: divide by their factorials.', begin:'The first place is locked; only the rest are arranged.', together:'Glue the special items into ONE block, arrange the units, then arrange inside the block.', never:'"Not all together" = all arrangements − arrangements with the block.', noTwo:'Gap method: place the others first; every gap takes at most one special item.', even:'The special items may use only the shaded even places; the rest fill what is left.', circle:'A round table has no first seat: fix one person, arrange the others ⇒ (n − 1)!.', npr:'Each slot takes one of the items still left: n, n − 1, n − 2, …', rank:'Count the words that come before it in the dictionary, place by place; rank = that count + 1.', paths:'Every shortest path is an arrangement of → and ↑ steps.'};
+function pmDraw(s, t){
+  const W = 520; let g = '', H = 170; const val = pmCount(s), a = s.w ? toks8(s) : [], n = a.length;
+  const col = x => s.m === 'word' ? 'var(--accent)' : isSp8(s, x) ? 'var(--a1)' : 'var(--accent)';
+  const rowX = (P, tw, gap) => i => (W - (P * tw + (P - 1) * gap)) / 2 + i * (tw + gap);
+  if (s.m === 'word' || s.m === 'begin'){
+    let order = a.slice(), rep = Object.entries(cnt(a)).filter(([, c]) => c > 1).map(([k]) => k);
+    if (s.m === 'begin'){ const rest = a.slice(); rest.splice(rest.indexOf(s.L), 1); if (s.notEnd && rest[rest.length - 1] === s.notEnd) rest.unshift(rest.pop()); order = [s.L].concat(rest); }
+    const tw = Math.min(42, (W - 20) / n - 4), X = rowX(n, tw, 4);
+    order.forEach((x, i) => { const aa = ph8(t, i / n * 0.75, (i + 1) / n * 0.75), c = s.m === 'begin' ? (i === 0 ? 'var(--a1)' : 'var(--accent)') : rep.includes(x) ? COL8[rep.indexOf(x) % 6] : 'var(--muted)';
+      if (aa > 0) g += tile8(X(i), 60 - 18 * (1 - aa), tw, x, c, aa); });
+    if (s.m === 'begin'){ g += `<text x="${X(0) + tw / 2}" y="46" text-anchor="middle" style="fill:var(--a1);font-size:11px">fixed</text>`; if (s.notEnd && t >= 0.85) g += `<text x="${X(n - 1) + tw / 2}" y="46" text-anchor="middle" style="fill:var(--neg);font-size:11px;font-weight:700">≠ ${s.notEnd}</text>`; }
+    if (s.m === 'word' && t >= 0.8) g += `<text x="${W / 2}" y="${60 + tw + 34}" text-anchor="middle" style="fill:var(--ink)">${rep.length ? `${n}! ÷ (${rep.map(k => cnt(a)[k] + '!').join(' ')}) = ${I(val)}` : `${n}! = ${I(val)} (all different)`}</text>`;
+    if (s.m === 'begin' && t >= 0.9) g += `<text x="${W / 2}" y="${60 + tw + 34}" text-anchor="middle" style="fill:var(--ink)">${I(val)} arrangements</text>`;
+    H = 60 + tw + 50; }
+  else if (s.m === 'together' || s.m === 'never'){
+    const fi = a.findIndex(x => isSp8(s, x)), coB = a.slice(0, fi).filter(x => !isSp8(s, x)).length, co = a.filter(x => !isSp8(s, x)), sp = a.filter(x => isSp8(s, x)), fin = co.slice(0, coB).concat(sp, co.slice(coB));
+    const used = fin.map(() => false), pos = a.map(x => { const j = fin.findIndex((y, k) => y === x && !used[k]); used[j] = true; return j; });
+    const tw = Math.min(42, (W - 20) / n - 4), X = rowX(n, tw, 4), m = ph8(t, 0.22, 0.65), ap = ph8(t, 0, 0.18);
+    a.forEach((x, i) => { const xx = X(i) + (X(pos[i]) - X(i)) * m; g += tile8(xx, 60, tw, x, col(x), ap); });
+    if (t >= 0.68){ const bx = X(coB) - 4, bw = sp.length * (tw + 4) + 4; g += `<rect x="${bx}" y="54" width="${bw}" height="${tw + 12}" rx="9" style="fill:none;stroke:var(--a1);stroke-width:2;stroke-dasharray:5 4"/><text x="${bx + bw / 2}" y="46" text-anchor="middle" style="fill:var(--a1);font-size:11px;font-weight:700">1 block</text>`; }
+    if (t >= 0.85){ const tot = multi(a), tg = multi(co.concat(['■'])) * multi(sp); g += `<text x="${W / 2}" y="${60 + tw + 36}" text-anchor="middle" style="fill:var(--ink)">${co.length + 1} units: ${I(multi(co.concat(['■'])))} × inside ${I(multi(sp))} = ${I(tg)}</text>`;
+      if (s.m === 'never') g += `<text x="${W / 2}" y="${60 + tw + 60}" text-anchor="middle" style="fill:var(--neg);font-weight:700">not all together = ${I(tot)} − ${I(tg)} = ${I(val)}</text>`; }
+    H = 60 + tw + (s.m === 'never' ? 74 : 50); }
+  else if (s.m === 'noTwo'){
+    const co = a.filter(x => !isSp8(s, x)), sp = a.filter(x => isSp8(s, x)), c = co.length, v = sp.length, gaps = c + 1, P = 2 * c + 1, tw = Math.min(40, (W - 20) / P - 3), X = rowX(P, tw, 3), Y = 74;
+    const pick = Array.from({length:v}, (_, i) => v === 1 ? 0 : Math.round(i * (gaps - 1) / (v - 1)));
+    co.forEach((x, j) => { const aa = ph8(t, j / c * 0.35, (j + 1) / c * 0.35); if (aa > 0) g += tile8(X(2 * j + 1), Y, tw, x, 'var(--accent)', aa); });
+    if (t >= 0.38) for (let k = 0; k < gaps; k++) g += `<line x1="${X(2 * k) + 3}" x2="${X(2 * k) + tw - 3}" y1="${Y + tw + 4}" y2="${Y + tw + 4}" style="stroke:var(--a1);stroke-width:2"/><text x="${X(2 * k) + tw / 2}" y="${Y + tw + 18}" text-anchor="middle" style="fill:var(--muted);font-size:10px">${k + 1}</text>`;
+    sp.forEach((x, i) => { const d = ph8(t, 0.45 + i / v * 0.4, 0.45 + (i + 0.8) / v * 0.4); if (d > 0) g += tile8(X(2 * pick[i]), 8 + (Y - 8) * d, tw, x, 'var(--a1)', Math.min(1, d * 2)); });
+    if (t >= 0.9) g += `<text x="${W / 2}" y="${Y + tw + 44}" text-anchor="middle" style="fill:var(--ink)">${I(multi(co))} × ${Cu8(gaps, v)} (${I(nCr(gaps, v))}) × ${I(multi(sp))} = ${I(val)}</text>`;
+    H = Y + tw + 58; }
+  else if (s.m === 'even'){
+    const sp = a.filter(x => isSp8(s, x)), co = a.filter(x => !isSp8(s, x)), tw = Math.min(42, (W - 20) / n - 4), X = rowX(n, tw, 4), Y = 70;
+    const ev = []; for (let i = 1; i < n; i += 2) ev.push(i); const spPos = ev.slice(0, sp.length), coPos = [...Array(n).keys()].filter(i => !spPos.includes(i));
+    for (let i = 0; i < n; i++) g += `<rect x="${X(i)}" y="${Y}" width="${tw}" height="${tw}" rx="6" style="fill:${i % 2 ? 'var(--hl)' : 'none'};stroke:var(--line)"/><text x="${X(i) + tw / 2}" y="${Y - 8}" text-anchor="middle" style="fill:var(--muted);font-size:11px">${i + 1}</text>`;
+    sp.concat(co).forEach((x, k) => { const p = k < sp.length ? spPos[k] : coPos[k - sp.length], d = ph8(t, 0.05 + k / n * 0.8, 0.05 + (k + 0.8) / n * 0.8); if (d > 0) g += tile8(X(p), 6 + (Y - 6) * d, tw, x, col(x), Math.min(1, d * 2)); });
+    if (t >= 0.9) g += `<text x="${W / 2}" y="${Y + tw + 30}" text-anchor="middle" style="fill:var(--ink)">${sp.length}! × ${co.length}! = ${I(val)}</text>`;
+    H = Y + tw + 44; }
+  else if (s.m === 'circle'){
+    const cx = 260, cy = 160, R = 112, tw = Math.min(34, 2 * Math.PI * R / n - 6); g += `<circle cx="${cx}" cy="${cy}" r="${R - tw / 2 - 8}" style="fill:var(--accent-soft);stroke:var(--line)"/>`;
+    a.forEach((x, i) => { const an = -Math.PI / 2 + 2 * Math.PI * i / n, aa = i === 0 ? ph8(t, 0, 0.1) : ph8(t, 0.12 + (i - 1) / (n - 1) * 0.75, 0.12 + i / (n - 1) * 0.75); if (aa > 0) g += tile8(cx + R * Math.cos(an) - tw / 2, cy + R * Math.sin(an) - tw / 2, tw, x, i === 0 ? 'var(--a1)' : 'var(--accent)', aa); });
+    g += `<text x="${cx}" y="${cy - R - tw / 2 - 6}" text-anchor="middle" style="fill:var(--a1);font-size:11px">fixed</text>`;
+    if (t >= 0.9) g += `<text x="${cx}" y="${cy + R + tw / 2 + 26}" text-anchor="middle" style="fill:var(--ink);font-weight:700">(${n} − 1)! = ${I(val)}</text>`;
+    H = cy + R + tw / 2 + 40; }
+  else if (s.m === 'npr'){
+    const nn = s.n, r = s.r, tw = Math.min(40, (W - 20) / nn - 4), X = rowX(nn, tw, 4), sw = Math.min(48, (W - 20) / r - 12), XS = rowX(r, sw, 12), lab = i => (s.lab && s.lab[i]) || String(i + 1);
+    g += `<text x="10" y="18" style="fill:var(--muted);font-size:12px">${nn} items</text><text x="10" y="112" style="fill:var(--muted);font-size:12px">${r} places (order matters)</text>`;
+    for (let j = 0; j < r; j++) g += `<rect x="${XS(j)}" y="122" width="${sw}" height="${sw}" rx="8" style="fill:none;stroke:var(--accent);stroke-dasharray:4 3"/>`;
+    for (let i = 0; i < nn; i++){ const m = i < r ? ph8(t, i / r * 0.85, (i + 0.8) / r * 0.85) : 0, x = X(i) + (XS(i) + (sw - tw) / 2 - X(i)) * m, y = 28 + (122 + (sw - tw) / 2 - 28) * m; g += tile8(x, y, tw, lab(i), i < r && m > 0 ? 'var(--a1)' : 'var(--accent)'); }
+    for (let j = 0; j < r; j++) if (ph8(t, j / r * 0.85, (j + 0.8) / r * 0.85) >= 1) g += `<text x="${XS(j) + sw / 2}" y="${122 + sw + 16}" text-anchor="middle" style="fill:var(--muted);font-size:11px">${nn - j} ways</text>`;
+    if (t >= 0.9) g += `<text x="${W / 2}" y="${122 + sw + 42}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${Array.from({length:r}, (_, j) => nn - j).join(' × ')} = ${I(val)}</text>`;
+    H = 122 + sw + 56; }
+  else if (s.m === 'rank'){
+    const R8k = rank8(a.join('')), mx = Math.max(1, ...R8k.rows.map(r => r.sub)), Y0 = 36, rh = 30;
+    g += `<text x="10" y="18" style="fill:var(--muted);font-size:12px">words that come before ${a.join('')}, place by place</text>`;
+    let run = 0; R8k.rows.forEach((r, i) => { const aa = ph8(t, i / n * 0.85, (i + 0.8) / n * 0.85), y = Y0 + i * rh; g += tile8(10, y, 24, r.ch, 'var(--accent)', 1);
+      if (aa > 0){ run += r.sub * (aa >= 1 ? 1 : 0); const bw = 280 * r.sub / mx * aa; g += `<rect x="46" y="${y + 4}" width="${bw.toFixed(1)}" height="16" rx="4" style="fill:var(--a2);fill-opacity:.6"/><text x="${(52 + bw).toFixed(1)}" y="${y + 17}" style="fill:var(--ink);font-size:12px">${r.sm.length ? `${r.sm.join('/')} first: ${I(r.sub)}` : '0 (no smaller letter left)'}</text>`; } });
+    if (t >= 0.9) g += `<text x="10" y="${Y0 + n * rh + 20}" style="fill:var(--ink);font-weight:700">before: ${I(R8k.tot)} ⇒ rank = ${I(R8k.tot)} + 1 = ${I(val)}</text>`;
+    H = Y0 + n * rh + 34; }
+  else if (s.m === 'paths'){
+    const R = s.R, U = s.U, c = Math.min(44, 440 / R, 200 / U), x0 = 40, y0 = 20 + U * c; let d = `M${x0},${y0}`, x = x0, y = y0, rc = 0, uc = 0; const st = [];
+    for (let i = 0; i < R; i++) g += ''; for (let i = 0; i <= R; i++) g += `<line x1="${x0 + i * c}" y1="20" x2="${x0 + i * c}" y2="${y0}" style="stroke:var(--grid)"/>`; for (let j = 0; j <= U; j++) g += `<line x1="${x0}" y1="${20 + j * c}" x2="${x0 + R * c}" y2="${20 + j * c}" style="stroke:var(--grid)"/>`;
+    for (let k = 0; k < R + U; k++){ if (rc < R && (uc >= U || rc * U <= uc * R)){ rc++; st.push('→'); } else { uc++; st.push('↑'); } }
+    const L = st.length, sh = t * L; st.forEach((m, k) => { if (k >= sh) return; const f = Math.min(1, sh - k); if (m === '→') x += c * f; else y -= c * f; d += ` L${x.toFixed(1)},${y.toFixed(1)}`; });
+    g += `<path d="${d}" fill="none" style="stroke:var(--a1);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/><circle cx="${x0}" cy="${y0}" r="5" style="fill:var(--ink)"/><circle cx="${x0 + R * c}" cy="20" r="5" style="fill:var(--ink)"/><text x="${x0 - 14}" y="${y0 + 4}" style="fill:var(--ink)">P</text><text x="${x0 + R * c + 8}" y="24" style="fill:var(--ink)">Q</text>`;
+    g += `<text x="${x0}" y="${y0 + 22}" style="fill:var(--muted);font-size:12px">${st.slice(0, Math.ceil(sh)).join('')}</text>`;
+    if (t >= 0.95) g += `<text x="${x0}" y="${y0 + 44}" style="fill:var(--ink);font-weight:700">${R + U}!/(${R}! ${U}!) = ${I(val)} paths</text>`;
+    H = y0 + 56; }
+  $('#pmG').innerHTML = svg8(W, H, g, 'arrangement animation');
+  $('#pmR').innerHTML = `<div class="stats-row">${st8(s.m === 'npr' ? 'items · places' : s.m === 'paths' ? 'steps → · ↑' : 'items', s.m === 'npr' ? `${s.n} · ${s.r}` : s.m === 'paths' ? `${s.R} · ${s.U}` : n)}${st8(s.m === 'rank' ? 'Rank' : 'Arrangements', t >= 0.9 ? I(val) : '…', 'acc')}</div><p class="note" style="margin:0">${PM_NOTE[s.m]}</p>`;
+  return val;
+}
+SC8.pm = {secs:6, def:() => ({m:'together', w:'FRAGILE'}), draw:pmDraw};
+const sPm8 = (k, p) => k === 'npr' ? {m:'npr', n:p.n, r:p.r} : k === 'paths' ? {m:'paths', R:p.R, U:p.U} : k === 'begin' ? {m:'begin', w:p.w, L:p.L, notEnd:p.notEnd} : {m:k, w:p.w};
+const subs8 = (L, k) => Array.from({length:k}, (_, i) => L + sub8(i + 1));
+const PM_ITEMS = () => [
+  XE8('p1', {t:'4-digit numbers from 1–9, no repeat', s:{m:'npr', n:9, r:4}}),
+  XE8('p2', {t:'Words from all letters of EQUATION', s:{m:'word', w:'EQUATION'}}),
+  XE8('p3', {t:'SUNDAY: begin with S, not end with Y', s:{m:'begin', w:'SUNDAY', L:'S', notEnd:'Y'}}),
+  XE8('p4', {t:'FRAGILE: vowels together', s:{m:'together', w:'FRAGILE'}}),
+  XE8('p5', {t:'FRAGILE: vowels never all together', s:{m:'never', w:'FRAGILE'}}),
+  XE8('p6', {t:'FRAGILE: vowels only in even places', s:{m:'even', w:'FRAGILE'}}),
+  XE8('p7', {t:'6 brothers, 4 sisters: no two sisters together', s:{m:'noTwo', w:subs8('B', 6).concat(subs8('S', 4)), sp:'S'}}),
+  XE8('p8', {t:'LAUGHTER: no two vowels together', s:{m:'noTwo', w:'LAUGHTER'}}),
+  XE8('p9', {t:'Arrangements of MATHEMATICS', s:{m:'word', w:'MATHEMATICS'}}),
+  XE8('p10', {t:'Arrangements of ASSASSINATION', s:{m:'word', w:'ASSASSINATION'}}),
+  XE8('p11', {t:'ASSASSINATION: four S together', s:{m:'together', w:'ASSASSINATION', sp:'S'}}),
+  XE8('p12', {t:'Grid paths: 6 right, 5 up', s:{m:'paths', R:6, U:5}}),
+  XE8('p14', {t:'Dictionary rank of GANIT', s:{m:'rank', w:'GANIT'}}),
+  XE8('p15', {t:'15 children on a merry-go-round', s:{m:'circle', w:Array.from({length:15}, (_, i) => String(i + 1))}}),
+  XE8('p16', {t:'President, VP, secretary, treasurer from 10', s:{m:'npr', n:10, r:4}}),
+  XE8('k16', {t:'7 plus and 5 minus signs, no two minus together', s:{m:'noTwo', w:'+++++++−−−−−', sp:'−'}}),
+  X8('npr', {n:8, r:5, what:'displays', ctx:'The 5 spots are different (left to right), so order matters ⇒ permutation.'}, {t:'Window display: 5 of 8 products', tag:'Commerce',
+    q:'A shop has 8 different new products and 5 spots in its window, from left to right. In how many ways can it fill the window?', s:{m:'npr', n:8, r:5},
+    biz:'Which product sits where changes what a passer-by sees first; merchandisers test a few of these 6,720 layouts rather than all of them.'}),
+  X8('custom', {given:['8 directors', 'round table: only relative positions matter'], find:'seatings', ans:5040, ansText:'5,040', steps:['A round table has no first seat: fix one director and arrange the other 7 around.', 'Circular arrangements of n people = (n − 1)!', '(8 − 1)! = 7! = 5,040', 'Answer: <b>5,040</b>']},
+    {t:'Board meeting at a round table', tag:'Commerce', q:'8 directors sit around a round table for a board meeting. Only their positions relative to one another matter. In how many ways can they sit?', s:{m:'circle', w:subs8('D', 8)},
+     biz:'Seating plans at meetings and conferences are circular permutations: rotating everyone one seat gives the same meeting.'}),
+  X8('custom', {given:['7 talks, 2 by CEOs', 'CEOs back to back'], find:'orders', ans:1440, ansText:'1,440', steps:['Glue the 2 CEOs into ONE block: units = 5 other speakers + 1 block = 6.', 'Arrange the 6 units: 6! = 720.', 'Inside the block the two CEOs can swap: 2! = 2.', '720 × 2 = 1,440', 'Answer: <b>1,440</b>']},
+    {t:'Conference: 2 CEOs speak back to back', tag:'Commerce', q:'A conference has 7 speakers, 2 of whom are CEOs. In how many orders can the 7 talks be scheduled if the two CEOs must speak one after the other?', s:{m:'together', w:['S₁', 'C₁', 'S₂', 'S₃', 'C₂', 'S₄', 'S₅'], sp:'C'},
+     biz:'Event planners keep related sessions together; the glue-and-arrange count shows how many agendas are still possible.'}),
+  X8('custom', {given:['5 biscuit brands, 3 soap brands', 'no two soaps next to each other'], find:'arrangements', ans:14400, ansText:'14,400', steps:['Gap method: place the 5 biscuit brands first: 5! = 120.', 'They make 6 gaps: _ B _ B _ B _ B _ B _', 'Put the 3 soaps in 3 different gaps (order matters): ⁶P₃ = 6 × 5 × 4 = 120.', '120 × 120 = 14,400', 'Answer: <b>14,400</b>']},
+    {t:'Shelf: no two soap brands side by side', tag:'Commerce', q:'A shelf has 8 places in a row. 5 different biscuit brands and 3 different soap brands are placed so that no two soap brands are next to each other. How many arrangements?', s:{m:'noTwo', w:subs8('B', 5).concat(subs8('S', 3)), sp:'S'},
+     biz:'Retailers spread look-alike products apart so each gets attention; the gap method counts the layouts that obey such a rule.'}),
+  X8('custom', {given:['5 different ads', "sponsor's ad first"], find:'orders', ans:24, ansText:'24', steps:["Fix the sponsor's ad in slot 1.", 'Arrange the other 4 ads in slots 2 to 5: 4! = 24.', 'Answer: <b>24</b>']},
+    {t:"Ad break: sponsor's ad first", tag:'Commerce', q:"A TV ad break has 5 different ads. The sponsor's ad must be shown first. In how many orders can the break run?", s:{m:'begin', w:['S', 'A₁', 'A₂', 'A₃', 'A₄'], L:'S', sp:'S'},
+     biz:'Sponsors pay for the first slot; fixing it leaves 4! orders for the rest of the break.'}),
+  X8('word', {w:'INDEPENDENCE'}, {t:'Arrangements of INDEPENDENCE', tag:'Exam', q:'In how many ways can the letters of the word INDEPENDENCE be arranged?', s:{m:'word', w:'INDEPENDENCE'}}),
+  X8('rank', {w:'SCHOOL'}, {t:'Dictionary rank of SCHOOL', tag:'Exam', q:'If all the arrangements of the letters of SCHOOL are listed as in a dictionary, what is the rank of SCHOOL?', s:{m:'rank', w:'SCHOOL'}})];
+
+/* =========================== COMB tab · scene cb: pick a group, draw lines/triangles/diagonals, stars and bars =========================== */
+function cbDraw(s, t){
+  const W = 520; let g = '', H = 260, val, note = '';
+  if (s.m === 'calc'){ const L = ledger8(s.rows, t); $('#cbG').innerHTML = L.svg; $('#cbR').innerHTML = `<div class="stats-row">${st8('Result', t >= 0.9 ? num8(L.val) : '…', 'acc')}</div><p class="note" style="margin:0">${s.cap || 'Split into cases (add) or use total − unwanted (complement); inside a case, select from each group and multiply.'}</p>`; return L.val; }
+  if (s.m === 'ncr'){
+    const n = s.n, r = s.r, per = Math.min(13, n), rows = Math.ceil(n / per), d = Math.min(34, (W - 20) / per - 4), lab = i => String.fromCharCode(65 + i), sel = Array.from({length:r}, (_, i) => Math.floor(i * n / r));
+    val = nCr(n, r);
+    for (let i = 0; i < n; i++){ const k = sel.indexOf(i), on = k >= 0 && ph8(t, k / r * 0.5, (k + 0.8) / r * 0.5) > 0, x = (W - per * (d + 4)) / 2 + (i % per) * (d + 4), y = 20 + Math.floor(i / per) * (d + 8);
+      g += `<circle cx="${x + d / 2}" cy="${y + d / 2}" r="${d / 2}" style="fill:${on ? 'var(--a1)' : 'var(--accent-soft)'};stroke:var(--accent)"/><text x="${x + d / 2}" y="${y + d / 2 + 5}" text-anchor="middle" style="fill:${on ? '#fff' : 'var(--ink)'};font-weight:700;font-size:${Math.min(14, d * .45)}px">${lab(i)}</text>`; }
+    const y2 = 20 + rows * (d + 8) + 20, grp = sel.map(lab), perms = r <= 4 ? (function pp(a){ return a.length <= 1 ? [a] : a.flatMap((x, i) => pp(a.filter((_, j) => j !== i)).map(q => [x].concat(q))); })(grp).map(q => q.join('')) : [];
+    if (t >= 0.55) g += `<text x="10" y="${y2}" style="fill:var(--ink)">the group {${grp.join(', ')}} is ONE selection</text>`;
+    if (t >= 0.7) g += `<text x="10" y="${y2 + 24}" style="fill:var(--muted);font-size:12px">as ordered lists it appears ${r}! = ${I(fact(r))} times${perms.length ? ': ' + perms.slice(0, 6).join(' ') + (perms.length > 6 ? ' …' : '') : ''}</text>`;
+    if (t >= 0.88) g += `<text x="10" y="${y2 + 50}" style="fill:var(--ink);font-weight:700">${Cu8(n, r)} = ${Pu8(n, r)} ÷ ${r}! = ${I(nPr(n, r))} ÷ ${I(fact(r))} = ${I(val)}</text>`;
+    H = y2 + 64; note = 'An arrangement cares about order, a selection does not: each selection of r things is counted r! times among the arrangements.'; }
+  else if (s.m === 'groups'){
+    const parts = s.parts, K = parts.reduce((a, p) => a + p[1], 0); let y = 24, k = 0; val = parts.reduce((p, [n, r]) => p * nCr(n, r), 1) * (s.arrange ? fact(K) : 1);
+    const chosen = [];
+    parts.forEach(([n, r, l], pi) => { const d = Math.min(28, (W - 20) / n - 5), sel = Array.from({length:r}, (_, i) => Math.floor(i * n / r));
+      g += `<text x="10" y="${y}" style="fill:${COL8[pi]};font-weight:700;font-size:12px">choose ${r} of ${n} ${l}</text>`;
+      for (let i = 0; i < n; i++){ const j = sel.indexOf(i), on = j >= 0 && ph8(t, (k + j) / K * 0.55, (k + j + 0.8) / K * 0.55) > 0, x = 10 + i * (d + 5);
+        g += `<circle cx="${x + d / 2}" cy="${y + 10 + d / 2}" r="${d / 2}" style="fill:${COL8[pi]};fill-opacity:${on ? .85 : .12};stroke:${COL8[pi]}"/><text x="${x + d / 2}" y="${y + 14 + d / 2}" text-anchor="middle" style="fill:${on ? '#fff' : 'var(--ink)'};font-size:11px">${i + 1}</text>`;
+        if (j >= 0) chosen.push([pi, i + 1]); }
+      k += r; y += d + 34; });
+    if (s.arrange){ const sw = Math.min(40, (W - 20) / K - 6), m = ph8(t, 0.62, 0.85); g += `<text x="10" y="${y + 4}" style="fill:var(--muted);font-size:12px">then arrange the ${K} chosen in a row: ${K}! = ${I(fact(K))}</text>`;
+      chosen.forEach(([pi, lab], i) => { g += `<rect x="${10 + i * (sw + 6)}" y="${y + 14}" width="${sw}" height="${sw}" rx="7" style="fill:none;stroke:var(--line)"/>`; if (m > 0) g += tile8(10 + i * (sw + 6), y + 14, sw, lab, COL8[pi], m); }); y += sw + 30; }
+    if (t >= 0.88) g += `<text x="10" y="${y + 8}" style="fill:var(--ink);font-weight:700">${parts.map(([n, r]) => Cu8(n, r)).join(' × ')}${s.arrange ? ` × ${K}!` : ''} = ${parts.map(([n, r]) => I(nCr(n, r))).join(' × ')}${s.arrange ? ' × ' + I(fact(K)) : ''} = ${I(val)}</text>`;
+    H = y + 22; note = 'Select from each group (AND ⇒ multiply). Only if the chosen people or letters are then put in order do you multiply by k!.'; }
+  else if (s.m === 'geo' || s.m === 'diag'){
+    const n = s.n, mm = s.m === 'geo' ? (s.mm || 0) : 0, pts = []; H = 270;
+    if (s.m === 'diag' || !mm) for (let i = 0; i < n; i++){ const an = -Math.PI / 2 + 2 * Math.PI * i / n; pts.push([260 + 110 * Math.cos(an), 135 + 110 * Math.sin(an)]); }
+    else { for (let i = 0; i < mm; i++) pts.push([70 + i * 380 / (mm - 1), 240]); const o = n - mm; for (let i = 0; i < o; i++){ const an = Math.PI * (1.12 + 0.76 * (o === 1 ? 0.5 : i / (o - 1))); pts.push([260 + 220 * Math.cos(an), 225 + 200 * Math.sin(an)]); } }
+    const segs = []; let colLine = null;
+    if (s.m === 'diag'){ for (let i = 0; i < n; i++) segs.push([i, (i + 1) % n, 1]); for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) if (!(i === 0 && j === n - 1)) segs.push([i, j, 0]); val = n * (n - 3) / 2; }
+    else if (s.ask === 'lines'){ if (mm >= 2) colLine = [0, mm - 1]; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (!(i < mm && j < mm)) segs.push([i, j, 0]); val = segs.length + (colLine ? 1 : 0); }
+    if (s.m === 'diag' || s.ask === 'lines'){
+      const tot = segs.length, sh = ph8(t, 0.05, 0.9) * tot; let drawn = 0, dg = 0;
+      if (colLine && t > 0.02) g += `<line x1="${pts[0][0] - 30}" y1="${pts[0][1]}" x2="${pts[mm - 1][0] + 30}" y2="${pts[mm - 1][1]}" style="stroke:var(--a2);stroke-width:3"/>`;
+      segs.forEach(([i, j, side], k) => { if (k >= sh) return; drawn++; if (!side) dg++; g += `<line x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${pts[j][0].toFixed(1)}" y2="${pts[j][1].toFixed(1)}" style="stroke:${side ? 'var(--a2)' : 'var(--a1)'};stroke-width:${side ? 2.2 : 1.1};opacity:${side ? 1 : .6}"/>`; });
+      g += `<text x="10" y="18" style="fill:var(--ink);font-weight:700">${s.m === 'diag' ? `diagonals drawn: ${dg}` : `lines drawn: ${drawn + (colLine && t > 0.02 ? 1 : 0)}`}</text>`; }
+    else { const tri = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) if (!(k < mm)) tri.push([i, j, k]); val = tri.length; const sh = ph8(t, 0.05, 0.9) * tri.length; let c = 0;
+      tri.forEach(([i, j, k], q) => { if (q >= sh) return; c++; g += `<polygon points="${[i, j, k].map(v => pts[v].map(z => z.toFixed(1)).join(',')).join(' ')}" style="fill:var(--a1);fill-opacity:.04;stroke:var(--a1);stroke-opacity:.35;stroke-width:.8"/>`; });
+      if (mm >= 3) g += `<line x1="${pts[0][0] - 30}" y1="${pts[0][1]}" x2="${pts[mm - 1][0] + 30}" y2="${pts[mm - 1][1]}" style="stroke:var(--a2);stroke-width:2;stroke-dasharray:6 4"/>`;
+      g += `<text x="10" y="18" style="fill:var(--ink);font-weight:700">triangles drawn: ${c}</text>`; }
+    pts.forEach((p, i) => g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" style="fill:${i < mm ? 'var(--a2)' : 'var(--ink)'}"/>`);
+    note = s.m === 'diag' ? `Any 2 of the ${n} corners give a segment: ${Cu8(n, 2)} = ${nCr(n, 2)}; ${n} of them are sides, the other ${I(val)} are diagonals.` : mm ? `The ${mm} green points are collinear: ${s.ask === 'lines' ? `they give ONE line, not ${Cu8(mm, 2)} = ${nCr(mm, 2)}` : `3 of them make no triangle, so ${Cu8(mm, 3)} = ${nCr(mm, 3)} are removed`}.` : `Every ${s.ask === 'lines' ? 'pair' : 'three'} of the ${n} points ${s.ask === 'lines' ? 'gives one line' : 'gives one triangle'}.`; }
+  else if (s.m === 'crep'){
+    const n = s.n, r = s.r, L = n + r - 1, sw = Math.min(40, (W - 20) / L), x0 = (W - L * sw) / 2, cts = Array.from({length:n}, (_, i) => Math.floor(r / n) + (i < r % n ? 1 : 0)), seq = []; cts.forEach((c, i) => { for (let k = 0; k < c; k++) seq.push(['★', i]); if (i < n - 1) seq.push(['|', i]); });
+    val = nCr(L, r); let si = 0, bi = 0;
+    seq.forEach(([c, ty], k) => { const x = x0 + k * sw + sw / 2; if (c === '★'){ const a = ph8(t, si / r * 0.4, (si + 0.8) / r * 0.4); si++; if (a > 0) g += `<text x="${x}" y="80" text-anchor="middle" style="font-size:${Math.min(26, sw * .8)}px;fill:${COL8[ty % 6]};opacity:${a.toFixed(2)}">★</text>`; }
+      else { const a = ph8(t, 0.45 + bi / Math.max(1, n - 1) * 0.3, 0.45 + (bi + 0.8) / Math.max(1, n - 1) * 0.3); bi++; if (a > 0) g += `<line x1="${x}" x2="${x}" y1="${20 + 34 * a}" y2="${60 + 34 * a}" style="stroke:var(--ink);stroke-width:3"/>`; } });
+    if (t >= 0.8){ let k0 = 0; cts.forEach((c, i) => { const mid = x0 + (k0 + c / 2) * sw; g += `<text x="${mid.toFixed(1)}" y="120" text-anchor="middle" style="fill:${COL8[i % 6]};font-weight:700;font-size:12px">${c}</text>`; k0 += c + 1; }); }
+    g += `<text x="10" y="18" style="fill:var(--muted);font-size:12px">${r} stars (items) and ${n - 1} bars (dividers between ${n} types)</text>`;
+    if (t >= 0.9) g += `<text x="10" y="152" style="fill:var(--ink);font-weight:700">${L} symbols, choose where the ${r} stars go: ${Cu8(L, r)} = ${I(val)}</text>`;
+    H = 166; note = `This picture is one selection: ${cts.map((c, i) => `type ${i + 1} × ${c}`).join(', ')}. Moving the bars gives every other selection.`; }
+  $('#cbG').innerHTML = svg8(W, H, g, 'selection animation');
+  $('#cbR').innerHTML = `<div class="stats-row">${st8('Count', t >= 0.9 ? I(val) : '…', 'acc')}</div><p class="note" style="margin:0">${note}</p>`;
+  return val;
+}
+SC8.cb = {secs:6, def:() => ({m:'ncr', n:8, r:3}), draw:cbDraw};
+const sCb8 = (k, p) => k === 'ncr' ? {m:'ncr', n:p.n, r:p.r} : k === 'groups' ? {m:'groups', parts:p.parts, arrange:!!p.arrange} : k === 'geo' ? {m:'geo', n:p.n, mm:p.m || 0, ask:p.ask} : k === 'diag' ? {m:'diag', n:p.n} : {m:'crep', n:p.n, r:p.r};
+const CB_ITEMS = () => [
+  XE8('k14', {t:'Sub-committee of 3 from 8', s:{m:'ncr', n:8, r:3}}),
+  XE8('k1', {t:'Team of 11 with exactly 5 bowlers', s:{m:'groups', parts:[[7, 5, 'bowlers'], [10, 6, 'others']]}}),
+  XE8('k13', {t:'DAUGHTER: words with 2 vowels, 3 consonants', s:{m:'groups', parts:[[3, 2, 'vowels (A, U, E)'], [5, 3, 'consonants (D, G, H, T, R)']], arrange:true}}),
+  XE8('k2', {t:'Committee of 5 with at least 1 man and 1 woman', s:{m:'calc', rows:[['all committees ¹¹C₅', 462, ''], ['all gentlemen ⁶C₅', 6, '−'], ['all ladies ⁵C₅', 1, '−']]}}),
+  XE8('k3', {t:'Tour: 3 friends all go or none goes', s:{m:'calc', rows:[['none of the 3: ¹⁷C₉', 24310, ''], ['all 3 go, choose 6 more: ¹⁷C₆', 12376, '+']]}}),
+  XE8('k4', {t:'4 cards all from the same suit', s:{m:'calc', rows:[['choose the suit', 4, ''], ['4 cards of that suit ¹³C₄', 715, '×']]}}),
+  XE8('k5', {t:'Attempt 8 of 12 with Q1 compulsory', s:{m:'calc', rows:[['(3, 5): ⁶C₂ × ⁵C₅', 15, ''], ['(4, 4): ⁶C₃ × ⁵C₄', 100, '+'], ['(5, 3): ⁶C₄ × ⁵C₃', 150, '+']]}}),
+  XE8('k6', {t:'Lines through 9 points, 5 collinear', s:{m:'geo', n:9, mm:5, ask:'lines'}}),
+  XE8('k7', {t:'Triangles from 9 points, 5 collinear', s:{m:'geo', n:9, mm:5, ask:'tri'}}),
+  XE8('k8', {t:'Diagonals of a hexagon', s:{m:'diag', n:6}}),
+  XE8('k9', {t:'Polygon with twice as many diagonals as sides', s:{m:'diag', n:7, eq:false}}),
+  XE8('k10', {t:'Parallelograms from 4 × 5 parallel lines', s:{m:'calc', rows:[['pairs of vertical lines ⁴C₂', 6, ''], ['pairs of horizontal lines ⁵C₂', 10, '×']]}}),
+  XE8('k11', {t:'5 friends, 3 dishes: only counts matter', s:{m:'crep', n:3, r:5}}),
+  XE8('k12', {t:'3 vouchers from 4 types', s:{m:'crep', n:4, r:3}}),
+  XE8('k15', {t:'ACCOUNTANCY: 4-letter permutations', s:{m:'calc', rows:[['3 alike + 1 other: 6 × 4', 24, ''], ['2 alike + 2 alike: 3 × 6', 18, '+'], ['2 alike + 2 different: 45 × 12', 540, '+'], ['all 4 different: 35 × 24', 840, '+']]}}),
+  XE8('k17', {t:'Divisors of 1,00,00,000', s:{m:'calc', rows:[['powers of 2: a = 0 … 7', 8, ''], ['powers of 5: b = 0 … 7', 8, '×']]}}),
+  XE8('k18', {t:'8-character passwords with at least one digit', s:{m:'calc', rows:[['all passwords: 36⁸', Math.pow(36, 8), ''], ['with no digit: 26⁸', Math.pow(26, 8), '−']]}}),
+  XE8('k19', {t:'XI: 5 batsmen, ≥ 3 bowlers, ≥ 2 all-rounders', s:{m:'calc', rows:[['batsmen ⁸C₅', 56, ''], ['bowlers/AR: 80 + 90', 170, '×']]}}),
+  XE8('f9', {t:'ⁿC₄ = ⁿC₇', s:{m:'calc', rows:[['lower index 4', 4, ''], ['lower index 7', 7, '+']], cap:'ⁿCₐ = ⁿC_b with a ≠ b means a + b = n.'}}),
+  X8('ncr', {n:12, r:3, what:'samples', ctx:'Only WHICH bulbs are tested matters, not the order ⇒ combination.'}, {t:'Quality check: test 3 of 12 bulbs', tag:'Commerce',
+    q:'A quality inspector picks 3 bulbs out of a box of 12 for testing. How many different samples can she pick?', s:{m:'ncr', n:12, r:3},
+    biz:'Every sample is equally likely to be picked; counting the samples is the first step of acceptance sampling in quality control.'}),
+  X8('groups', {parts:[[8, 3, 'IT stocks'], [6, 2, 'pharma stocks']], ctx:'IT choice AND pharma choice ⇒ multiply the two selections.'}, {t:'Portfolio: 3 IT and 2 pharma stocks', tag:'Commerce',
+    q:'An investor wants 3 of 8 shortlisted IT stocks and 2 of 6 shortlisted pharma stocks. How many different portfolios can she form?', s:{m:'groups', parts:[[8, 3, 'IT stocks'], [6, 2, 'pharma stocks']]},
+    biz:'Fund managers count candidate portfolios before testing them; 840 is small enough to compare on a spreadsheet.'}),
+  X8('groups', {parts:[[4, 2, 'auditors'], [7, 3, 'directors']], ctx:'Exactly 2 auditors AND 3 directors ⇒ multiply.'}, {t:'Audit committee: 2 auditors, 3 directors', tag:'Commerce',
+    q:'An audit committee of 5 must have exactly 2 of the 4 available auditors and 3 of the 7 independent directors. How many committees are possible?', s:{m:'groups', parts:[[4, 2, 'auditors'], [7, 3, 'directors']]},
+    biz:'Company law asks for a mix of members on committees; combinations count the valid boards.'}),
+  X8('crep', {n:4, r:6, ctx:'Only how many of each kind matters, and kinds can repeat ⇒ combination with repetition.'}, {t:'Gift hampers: 6 sweets from 4 kinds', tag:'Commerce',
+    q:'A sweet shop packs hampers of 6 sweets chosen from 4 kinds (any number of each kind). How many different hampers are possible?', s:{m:'crep', n:4, r:6},
+    biz:'Build-your-own boxes and bundle offers are selections with repetition: 84 hampers from only 4 kinds.'}),
+  X8('geo', {n:10, m:0, ask:'lines'}, {t:'Branch network: a link for every pair', tag:'Commerce',
+    q:'A bank has 10 branches and wants a direct data link between every pair of branches. How many links are needed?', s:{m:'geo', n:10, mm:0, ask:'lines'},
+    biz:'Direct links grow like ⁿC₂: 10 branches need 45 links but 50 would need 1,225. That is why networks use a central hub.'}),
+  X8('diag', {n:12}, {t:'Diagonals of a 12-sided polygon', tag:'Exam', q:'How many diagonals does a polygon with 12 sides have?', s:{m:'diag', n:12}}),
+  X8('geo', {n:10, m:4, ask:'tri'}, {t:'Triangles from 10 points, 4 collinear', tag:'Exam', q:'10 points lie in a plane and exactly 4 of them are collinear. How many triangles can be formed?', s:{m:'geo', n:10, mm:4, ask:'tri'}})];
+
+/* =========================== SPACE tab · scene sp: scan the sample space cell by cell =========================== */
+const DICE3 = []; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) for (let c = 1; c <= 6; c++) DICE3.push([a, b, c]);
+const SP8 = {
+  die:{d:'one die, S = {1, 2, 3, 4, 5, 6}', q:'A die is thrown', S:DIE1, cols:6, lab:o => String(o)},
+  dice:{d:'two dice, 6 × 6 = 36 ordered pairs', q:'Two dice are thrown', S:DICE, cols:6, lab:o => o.join(',')},
+  dice3:{d:'three dice, 6 × 6 × 6 = 216 ordered triples', q:'Three dice are thrown', S:DICE3, cols:18, lab:o => o.join('')},
+  coins:{d:'three coins, 2 × 2 × 2 = 8 sequences', q:'Three coins are tossed', S:COINS, cols:4, lab:o => o},
+  kids:{d:'two children, elder first: S = {bb, bg, gb, gg}', q:'A family has two children', S:KIDS, cols:4, lab:o => o},
+  cards:{d:'a pack of 52 cards', q:'A card is drawn from a well-shuffled pack of 52 cards', S:CARDS, cols:13, lab:c => c.r + c.s},
+  num10:{d:'S = {1, 2, …, 10}', q:'A card is drawn from ten cards numbered 1 to 10', S:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], cols:10, lab:String},
+  num30:{d:'S = {1, 2, …, 30}', q:'A number is chosen at random from 1 to 30', S:Array.from({length:30}, (_, i) => i + 1), cols:10, lab:String}};
+const nH8 = o => o.split('H').length - 1;
+const EV8 = {
+  even:{l:'an even number', f:o => o % 2 === 0}, odd:{l:'an odd number', f:o => o % 2 === 1}, prime:{l:'a prime number', f:o => isPrime(o)}, gt4:{l:'a number greater than 4', f:o => o > 4}, m3:{l:'a multiple of 3', f:o => o % 3 === 0}, six:{l:'a 6', f:o => o === 6}, ev8:{l:'an even number below 10', f:o => o % 2 === 0 && o < 10},
+  s7:{l:'the sum is 7', f:o => o[0] + o[1] === 7}, dbl:{l:'a doublet', f:o => o[0] === o[1]}, s10p:{l:'the sum is at least 10', f:o => o[0] + o[1] >= 10}, s8:{l:'the sum is 8', f:o => o[0] + o[1] === 8}, sprime:{l:'the sum is prime', f:o => isPrime(o[0] + o[1])},
+  s4m:{l:'the sum is a multiple of 4', f:o => (o[0] + o[1]) % 4 === 0}, s9:{l:'the sum is 9', f:o => o[0] + o[1] === 9}, sev:{l:'the sum is even', f:o => (o[0] + o[1]) % 2 === 0}, p12:{l:'the product is 12', f:o => o[0] * o[1] === 12}, six1:{l:'at least one die shows 6', f:o => o[0] === 6 || o[1] === 6}, f6:{l:'the first die shows 6', f:o => o[0] === 6},
+  t6p:{l:'the total is at least 6', f:o => o[0] + o[1] + o[2] >= 6},
+  h2p:{l:'at least two heads', f:o => nH8(o) >= 2}, t1:{l:'the first coin shows a tail', f:o => o[0] === 'T'}, h1:{l:'exactly one head', f:o => nH8(o) === 1}, h1p:{l:'at least one head', f:o => nH8(o) >= 1}, same:{l:'all three coins show the same face', f:o => o === 'HHH' || o === 'TTT'}, l3h:{l:'the last coin shows a head', f:o => o[2] === 'H'},
+  bb:{l:'both are boys', f:o => o === 'bb'}, b1p:{l:'at least one is a boy', f:o => o.includes('b')}, eb:{l:'the elder child is a boy', f:o => o[0] === 'b'}, mix:{l:'one boy and one girl', f:o => o === 'bg' || o === 'gb'},
+  K:{l:'a king', f:c => c.r === 'K'}, H:{l:'a heart', f:c => c.suit === 'hearts'}, face:{l:'a face card (J, Q, K)', f:c => ['J', 'Q', 'K'].includes(c.r)}, red:{l:'a red card', f:c => c.col === 'red'}, black:{l:'a black card', f:c => c.col === 'black'}, sp:{l:'a spade', f:c => c.suit === 'spades'}, ace:{l:'an ace', f:c => c.r === 'A'}, Q:{l:'a queen', f:c => c.r === 'Q'}};
+const EVS8 = {die:['even', 'odd', 'prime', 'gt4', 'm3', 'six'], dice:['s7', 'dbl', 's10p', 's8', 'sprime', 's4m', 's9', 'sev', 'p12', 'six1', 'f6'], coins:['h2p', 't1', 'h1', 'h1p', 'same', 'l3h'], kids:['bb', 'b1p', 'eb', 'mix'], cards:['K', 'H', 'face', 'red', 'black', 'sp', 'ace', 'Q']};
+function spCount8(ex, a, b, m){
+  const S = SP8[ex].S, A = EV8[a].f, B = b ? EV8[b].f : () => false;
+  const inA = S.filter(A), inB = S.filter(B), AB = S.filter(o => A(o) && B(o)), tg = o => m === 'p' ? A(o) : m === 'not' ? !A(o) : m === 'or' ? A(o) || B(o) : m === 'and' || m === 'given' ? A(o) && B(o) : !A(o) && !B(o);
+  return {N:S.length, na:inA.length, nb:inB.length, nab:AB.length, inA, inB, AB, fav:S.filter(tg).length, den:m === 'given' ? inB.length : S.length, tg};
+}
+T8.space = function({ex, a, b, m = 'p'}){
+  const X = SP8[ex], c = spCount8(ex, a, b, m), A = EV8[a], B = b ? EV8[b] : null, ls = arr => arr.length && arr.length <= 12 ? ` = {${arr.map(X.lab).join(', ')}}` : '';
+  const st = [`Sample space: ${X.d} ⇒ n(S) = ${c.N}`];
+  if (m === 'p') st.push(`A: ${A.l}${ls(c.inA)} ⇒ n(A) = ${c.na}`, `P(A) = ${F('n(A)', 'n(S)')} = ${F(c.na, c.N)} = ${frac(c.na, c.N)}`);
+  if (m === 'not') st.push(`A: ${A.l}${ls(c.inA)} ⇒ n(A) = ${c.na}, P(A) = ${frac(c.na, c.N)}`, `Complement rule: P(A′) = 1 − P(A) = 1 − ${frac(c.na, c.N)} = ${frac(c.N - c.na, c.N)}`);
+  if (m === 'or' || m === 'nor') st.push(`n(A) = ${c.na} (${A.l}), n(B) = ${c.nb} (${B.l})`, `Both: A ∩ B${ls(c.AB)} ⇒ n(A ∩ B) = ${c.nab}`, `n(A ∪ B) = ${c.na} + ${c.nb} − ${c.nab} = ${c.na + c.nb - c.nab}`);
+  if (m === 'or') st.push(`P(A ∪ B) = ${F(c.na + c.nb - c.nab, c.N)} = ${frac(c.fav, c.N)}`);
+  if (m === 'nor') st.push(`Neither = ${c.N} − ${c.na + c.nb - c.nab} = ${c.fav} ⇒ P = ${F(c.fav, c.N)} = ${frac(c.fav, c.N)}`);
+  if (m === 'and') st.push(`A: ${A.l}; B: ${B.l}`, `Both happen: A ∩ B${ls(c.AB)} ⇒ n(A ∩ B) = ${c.nab}`, `P(A ∩ B) = ${F(c.nab, c.N)} = ${frac(c.nab, c.N)}`);
+  if (m === 'given') st.push(`"Given B" (${B.l}): B becomes the new sample space${ls(c.inB)} ⇒ n(B) = ${c.nb}`, `Inside B, A (${A.l}) happens in A ∩ B${ls(c.AB)} ⇒ ${c.nab} outcome${c.nab === 1 ? '' : 's'}`, `P(A | B) = ${F('n(A ∩ B)', 'n(B)')} = ${F(c.nab, c.nb)} = ${frac(c.nab, c.nb)}`);
+  st.push(`Answer: <b>${frac(c.fav, c.den)}</b>`);
+  return {given:[X.d, `A: ${A.l}`].concat(B ? [`B: ${B.l}`] : []), find:{p:'P(A)', not:'P(A′)', or:'P(A ∪ B)', and:'P(A ∩ B)', nor:'P(neither)', given:'P(A | B)'}[m], steps:st, ans:c.fav / c.den, ansText:frac(c.fav, c.den), ph:'a/b'};
+};
+function spDraw(s, t){
+  const X = SP8[s.ex], S = X.S, N = S.length, c = spCount8(s.ex, s.a, s.b, s.m), A = EV8[s.a].f, B = s.b ? EV8[s.b].f : null;
+  const cols = X.cols, W = 520, cs = Math.min(38, (W - 10) / cols), rows = Math.ceil(N / cols), gx = (W - cols * cs) / 2, gy = 34, H = gy + rows * cs + 46;
+  const order = s.m === 'given' ? S.map((o, i) => i).filter(i => B(S[i])) : S.map((o, i) => i), t0 = s.m === 'given' ? 0.3 : 0, fade = s.m === 'given' ? ph8(t, 0, 0.25) : 0, L = order.length, rank = {};
+  order.forEach((i, k) => rank[i] = k);
+  let g = '', seen = 0, got = 0;
+  S.forEach((o, i) => { const x = gx + (i % cols) * cs, y = gy + Math.floor(i / cols) * cs, inB = B ? B(o) : false, out = s.m === 'given' && !inB, k = rank[i], scanned = k != null && t >= t0 + (k + 1) / L * (0.85 - t0), hit = scanned && c.tg(o);
+    if (scanned){ seen++; if (hit) got++; }
+    const op = out ? 1 - 0.8 * fade : 1;
+    g += `<g opacity="${op.toFixed(2)}"><rect x="${(x + 1).toFixed(1)}" y="${(y + 1).toFixed(1)}" width="${(cs - 2).toFixed(1)}" height="${(cs - 2).toFixed(1)}" rx="4" style="fill:${hit ? 'var(--accent)' : scanned ? 'var(--grid)' : 'var(--paper)'};fill-opacity:${hit ? .45 : 1};stroke:${A(o) && s.m !== 'p' && s.m !== 'not' ? 'var(--a1)' : 'var(--line)'};stroke-width:${A(o) && s.m !== 'p' && s.m !== 'not' ? 2 : 1}"/>`;
+    if (inB && s.m !== 'given') g += `<rect x="${(x + 4).toFixed(1)}" y="${(y + 4).toFixed(1)}" width="${(cs - 8).toFixed(1)}" height="${(cs - 8).toFixed(1)}" rx="3" style="fill:none;stroke:var(--a2);stroke-width:1.6;stroke-dasharray:3 2"/>`;
+    const lb = X.lab(o); if (cs >= 30 && lb.length * 6.6 <= cs - 2) g += `<text x="${(x + cs / 2).toFixed(1)}" y="${(y + cs / 2 + 4).toFixed(1)}" text-anchor="middle" style="font-size:11px;fill:${s.ex === 'cards' && o.col === 'red' ? 'var(--neg)' : 'var(--ink)'}">${lb}</text>`;
+    g += '</g>'; });
+  g += `<text x="${gx}" y="20" style="fill:var(--muted);font-size:12px">${s.m === 'given' ? (t < 0.28 ? 'outcomes outside B fade away…' : `inside B: checked ${seen} of ${L}`) : `checked ${seen} of ${N} outcomes`} · favourable ${got}</text>`;
+  if (t >= 0.9) g += `<text x="${gx}" y="${gy + rows * cs + 30}" style="fill:var(--ink);font-weight:700;font-size:15px">P = ${c.fav}/${c.den} = ${frac(c.fav, c.den)}</text>`;
+  $('#spG').innerHTML = svg8(W, H, g, 'sample space scan');
+  const mt = {p:'A', not:'not A (A′)', or:'A or B (A ∪ B)', and:'A and B (A ∩ B)', nor:'neither A nor B', given:'A given B'}[s.m];
+  $('#spR').innerHTML = `<div class="stats-row">${st8(s.m === 'given' ? 'n(B), new total' : 'n(S)', c.den)}${st8('favourable', t >= 0.88 ? c.fav : '…')}${st8('P', t >= 0.9 ? frac(c.fav, c.den) : '…', 'acc')}</div>
+   <p class="note" style="margin:0"><b>A:</b> ${EV8[s.a].l}${s.b ? ` · <b>B:</b> ${EV8[s.b].l}` : ''} · asked: <b>${mt}</b>.${s.m !== 'p' && s.m !== 'not' ? ' Orange border = in A; green dashed = in B.' : ''} Filled cells are favourable.</p>`;
+  return c.fav / c.den;
+}
+SC8.sp = {secs:6, def:() => ({ex:'dice', a:'s7', m:'p'}), draw:spDraw};
+const XS8 = (t, tag, q, s, o = {}) => X8('space', s, Object.assign({t, tag, q, s}, o));
+const SP_ITEMS = () => [
+  XS8('Ten cards 1–10: P(A′) for A = {2, 4, 6, 8}', 'Book', EX8.find(e => e.id === 'r1').q, {ex:'num10', a:'ev8', m:'not'}, {ex:'r1'}),
+  XS8('Two dice: sum prime or a multiple of 4', 'Book', EX8.find(e => e.id === 'r2').q, {ex:'dice', a:'sprime', b:'s4m', m:'or'}, {ex:'r2'}),
+  XS8('Three dice: total at least 6', 'Book', EX8.find(e => e.id === 'r3').q, {ex:'dice3', a:'t6p', m:'p'}, {ex:'r3'}),
+  XS8('A number 1–30 is prime', 'Book', EX8.find(e => e.id === 'r4').q, {ex:'num30', a:'prime', m:'p'}, {ex:'r4'}),
+  XS8('A card: neither a king nor a heart', 'Book', EX8.find(e => e.id === 'r5').q, {ex:'cards', a:'K', b:'H', m:'nor'}, {ex:'r5'}),
+  XS8('Three coins: at least one head', 'Book', EX8.find(e => e.id === 'r9').q, {ex:'coins', a:'h1p', m:'p'}, {ex:'r9'}),
+  XS8('Two children: both boys, given at least one boy', 'Book', EX8.find(e => e.id === 'c1').q, {ex:'kids', a:'bb', b:'b1p', m:'given'}, {ex:'c1'}),
+  XS8('Three coins: two heads given first is a tail', 'Book', EX8.find(e => e.id === 'c2').q, {ex:'coins', a:'h2p', b:'t1', m:'given'}, {ex:'c2'}),
+  XS8('A die: even AND prime', 'Book', 'A die is thrown. A: an even number, B: a prime number. Find P(A ∩ B).', {ex:'die', a:'even', b:'prime', m:'and'}, {ex:'i3'}),
+  XS8('A black card is drawn: P(spade)', 'Exam', 'A card drawn from a pack of 52 is black. Find the probability that it is a spade.', {ex:'cards', a:'sp', b:'black', m:'given'}),
+  XS8('A die: even, given a multiple of 3', 'Exam', 'A die is thrown. Given that the number is a multiple of 3, find the probability that it is even.', {ex:'die', a:'even', b:'m3', m:'given'}),
+  XS8('Two dice: the product is 12', 'Exam', 'Two dice are thrown. Find the probability that the product of the numbers is 12.', {ex:'dice', a:'p12', m:'p'}),
+  XS8('Two dice: sum 8, given a doublet', 'Exam', 'Two dice are thrown and show a doublet. Find the probability that the sum is 8.', {ex:'dice', a:'s8', b:'dbl', m:'given'}),
+  XS8('Fair-stall game: win on a sum of 10 or more', 'Commerce', 'At a school fair a stall charges ₹10 a game: you throw two dice and win a prize if the sum is at least 10. Find the probability of winning.', {ex:'dice', a:'s10p', m:'p'},
+    {biz:'Only 1 player in 6 wins, so a prize worth up to ₹60 still leaves the stall without a loss on average (6 games bring ₹60). Prices of games, lotteries and insurance start from such a count.'}),
+  XS8('Promotion: a face card wins a coupon', 'Commerce', 'A shop lets each customer draw one card from a full pack; a face card (J, Q or K) wins a discount coupon. Find the probability of winning.', {ex:'cards', a:'face', m:'p'},
+    {biz:'12 of 52 cards win, about 23%. If 500 customers play, the shop should print about 115 coupons: probability turns into a stock plan.'}),
+  XS8('Three customers: at least two buy', 'Commerce', 'Three customers walk in; each buys (H) or does not buy (T), all 8 patterns equally likely. Find the probability that at least two of them buy.', {ex:'coins', a:'h2p', m:'p'},
+    {biz:'Listing the 8 patterns (HHT, HTH, …) is how a small shop can estimate how often a busy hour gives at least 2 sales.'}),
+  XS8('Dice discount: a doublet gives a free item', 'Commerce', 'A café offers a free dessert if a customer rolls a doublet with two dice. Find the probability of a free dessert.', {ex:'dice', a:'dbl', m:'p'},
+    {biz:'6 doublets in 36 rolls: about 1 customer in 6 gets the dessert, so the café can price the offer into the bill.'})];
+function genSp8(){
+  for (let k = 0; k < 50; k++){
+    const ex = pick(['die', 'dice', 'dice', 'coins', 'kids', 'cards']), m = pick(['p', 'not', 'or', 'and', 'given', 'nor']), ids = shuffle(EVS8[ex]), a = ids[0], b = ['p', 'not'].includes(m) ? undefined : ids[1];
+    const c = spCount8(ex, a, b, m); if (!c.den || c.fav === 0 || c.fav === c.den || (b && (c.nb === 0 || c.nb === c.N))) continue;
+    const ask = {p:'P(A)', not:'P(A′), the probability that A does not happen', or:'P(A ∪ B)', and:'P(A ∩ B)', nor:'P(neither A nor B)', given:'P(A | B)'}[m];
+    const q = `${SP8[ex].q}. A: ${EV8[a].l}${b ? `; B: ${EV8[b].l}` : ''}. Find ${ask}.`, s = {ex, a, b, m}, r = T8.space(s);
+    return {t:`${SP8[ex].q.split(' ').slice(0, 3).join(' ')}…: ${({p:'P(A)', not:'P(A′)', or:'P(A ∪ B)', and:'P(A ∩ B)', nor:'neither', given:'P(A|B)'})[m]}, ${EV8[a].l}`.slice(0, 62), tag:'New', q, kind:'space', p:s, steps:r.steps, ans:r.ans, ansText:r.ansText, s};
+  }
+  return XG8(GEN8.prob(), () => ({ex:'dice', a:'s7', m:'p'}));
+}
+
+/* =========================== VENN tab · scenes vn (Venn regions fill in) and tr (tree branches grow) =========================== */
+function vnVals(s){ const cnts = s.N != null, N = cnts ? s.N : 1, ab = s.ab != null ? s.ab : s.a + s.b - s.un, un = s.a + s.b - ab, oA = s.a - ab, oB = s.b - ab, ne = N - un;
+  const v = {union:un / N, both:ab / N, onlyA:oA / N, exactly:(oA + oB) / N, neither:ne / N, AgB:ab / s.b, BgA:ab / s.a}[s.ask]; return {cnts, N, ab, un, oA, oB, ne, v}; }
+function vnDraw(s, t){
+  const V = vnVals(s), sh = x => V.cnts ? I(x) : fmt(x, 4), W = 440, H = 250, A = s.A || 'A', B = s.B || 'B', ca = [165, 125], cb = [275, 125], R = 88, hi = ph8(t, 0.85, 1);
+  const cir = (c, st) => `<circle cx="${c[0]}" cy="${c[1]}" r="${R}" style="${st}"/>`;
+  let g = `<defs><clipPath id="vnClA">${cir(ca, '')}</clipPath><clipPath id="vnClB">${cir(cb, '')}</clipPath><mask id="vnNoB"><rect x="0" y="0" width="${W}" height="${H}" fill="white"/>${cir(cb, 'fill:black')}</mask><mask id="vnNoA"><rect x="0" y="0" width="${W}" height="${H}" fill="white"/>${cir(ca, 'fill:black')}</mask><mask id="vnNone"><rect x="0" y="0" width="${W}" height="${H}" fill="white"/>${cir(ca, 'fill:black')}${cir(cb, 'fill:black')}</mask></defs>`;
+  g += `<rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="10" style="fill:none;stroke:var(--line)"/>`;
+  const HF = `fill:var(--accent);fill-opacity:${(0.4 * hi).toFixed(2)}`;
+  if (hi > 0){
+    if (s.ask === 'union') g += cir(ca, HF) + `<g mask="url(#vnNoA)">${cir(cb, HF)}</g>`;
+    if (s.ask === 'both' || s.ask === 'AgB' || s.ask === 'BgA') g += `<g clip-path="url(#vnClB)">${cir(ca, HF)}</g>`;
+    if (s.ask === 'onlyA') g += `<g mask="url(#vnNoB)">${cir(ca, HF)}</g>`;
+    if (s.ask === 'exactly') g += `<g mask="url(#vnNoB)">${cir(ca, HF)}</g><g mask="url(#vnNoA)">${cir(cb, HF)}</g>`;
+    if (s.ask === 'neither') g += `<rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="9" mask="url(#vnNone)" style="${HF}"/>`; }
+  g += cir(ca, 'fill:var(--a1);fill-opacity:.12;stroke:var(--a1);stroke-width:' + (s.ask === 'BgA' && hi > 0 ? 4 : 1.6)) + cir(cb, 'fill:var(--a2);fill-opacity:.12;stroke:var(--a2);stroke-width:' + (s.ask === 'AgB' && hi > 0 ? 4 : 1.6));
+  const txt = (x, y, v, a) => a > 0 ? `<text x="${x}" y="${y}" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--ink);opacity:${a.toFixed(2)}">${sh(v)}</text>` : '';
+  g += txt(220, 131, V.ab, ph8(t, 0.08, 0.25)) + txt(122, 131, V.oA, ph8(t, 0.3, 0.47)) + txt(318, 131, V.oB, ph8(t, 0.52, 0.68));
+  if (ph8(t, 0.7, 0.82) > 0) g += `<text x="${W - 14}" y="${H - 14}" text-anchor="end" style="fill:var(--ink);opacity:${ph8(t, 0.7, 0.82).toFixed(2)}">neither: <tspan style="font-weight:700">${sh(V.ne)}</tspan></text>`;
+  g += `<text x="96" y="30" style="fill:var(--a1);font-weight:700">${A}</text><text x="${W - 96}" y="30" text-anchor="end" style="fill:var(--a2);font-weight:700">${B}</text>`;
+  $('#vnG').innerHTML = svg8(W, H, g, 'Venn diagram filling in');
+  const fin = {union:`${A} ∪ ${B} = ${sh(s.a)} + ${sh(s.b)} − ${sh(V.ab)} = ${sh(V.un)}`, both:`${A} ∩ ${B} = ${sh(V.ab)}`, onlyA:`only ${A} = ${sh(s.a)} − ${sh(V.ab)} = ${sh(V.oA)}`, exactly:`exactly one = ${sh(V.oA)} + ${sh(V.oB)} = ${sh(V.oA + V.oB)}`, neither:`neither = ${V.cnts ? V.N : 1} − ${sh(V.un)} = ${sh(V.ne)}`, AgB:`P(${A}|${B}) = ${sh(V.ab)} ÷ ${sh(s.b)}`, BgA:`P(${B}|${A}) = ${sh(V.ab)} ÷ ${sh(s.a)}`}[s.ask];
+  $('#vnR').innerHTML = `<p class="note" style="margin:0">Order: middle first (both) → only ${A} → only ${B} → neither. ${V.cnts ? `Total = ${V.N}.` : 'Probabilities: the box is 1.'}</p><div class="calc" style="margin:0">${t >= 0.85 ? fin : '…'}</div><div class="stats-row">${st8('Answer', t >= 0.9 ? fmt(V.v, 4) : '…', 'acc')}</div>`;
+  return V.v;
+}
+SC8.vn = {secs:5, def:() => ({N:100, a:55, b:40, ab:25, ask:'neither', A:'M', B:'D'}), draw:vnDraw};
+const abbr8 = (x, y) => { const X = x[0].toUpperCase(); let Y = y[0].toUpperCase(); if (X === Y) Y = y.slice(0, 2).replace(/^./, c => c.toUpperCase()); return [X, Y]; };
+function treeSpec8(s){
+  if (s.k === 'draw2'){ const n = s.r + s.b, n2 = s.rep ? n : n - 1, rl = s.rl || 'red', bl = s.bl || 'blue', ab = abbr8(rl, bl);
+    return {l1:[[ab[0], s.r, n], [ab[1], s.b, n]], l2:[[[ab[0], s.rep ? s.r : s.r - 1, n2], [ab[1], s.b, n2]], [[ab[0], s.r, n2], [ab[1], s.rep ? s.b : s.b - 1, n2]]], hi:s.ask === 'rr' ? [[0, 0]] : s.ask === 'rb' ? [[0, 1], [1, 0]] : [[1, 1]], comp:s.ask === 'atleast', leg:`${ab[0]} = ${rl}, ${ab[1]} = ${bl}; ${s.rep ? 'with replacement: 2nd-draw fractions stay the same' : 'without replacement: the 2nd draw has one ball fewer'}`, fr:true}; }
+  if (s.k === 'indep'){ const A = s.A || 'A', B = s.B || 'B'; return {l1:[[A, s.pa, 1], [A + '′', 1 - s.pa, 1]], l2:[[[B, s.pb, 1], [B + '′', 1 - s.pb, 1]], [[B, s.pb, 1], [B + '′', 1 - s.pb, 1]]], hi:s.ask === 'both' ? [[0, 0]] : [[1, 1]], comp:s.ask === 'atleast', leg:'′ means "not". Independent: the second-level branches are the same on both sides.', fr:false}; }
+  return s; }
+function trDraw(s, t){
+  const T = treeSpec8(s), W = 520, H = 272, root = [24, 136], n1 = [[190, 74], [190, 198]], lv = [[372, 38], [372, 108], [372, 164], [372, 234]];
+  const bd = ([l, n, d]) => n == null ? '?' : T.fr ? `${n}/${d}` : fmt(n, 4), pv = ([, n, d]) => n == null ? null : n / d;
+  const isHi = (i, j) => T.hi.some(h => h[0] === i && h[1] === j);
+  let g = '';
+  const seg = (p, q, a, hiL) => a > 0 ? `<line x1="${p[0]}" y1="${p[1]}" x2="${(p[0] + (q[0] - p[0]) * a).toFixed(1)}" y2="${(p[1] + (q[1] - p[1]) * a).toFixed(1)}" style="stroke:${hiL ? 'var(--accent)' : 'var(--muted)'};stroke-width:${hiL ? 3.4 : 1.6}"/>` : '';
+  const a1 = ph8(t, 0, 0.32), a2 = ph8(t, 0.38, 0.7), a3 = ph8(t, 0.74, 0.86);
+  T.l1.forEach((b, i) => { const hl = t >= 0.88 && T.hi.some(h => h[0] === i); g += seg(root, n1[i], a1, hl);
+    if (a1 >= 1){ g += `<text x="${n1[i][0]}" y="${n1[i][1] + (i ? 24 : -12)}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${b[0]}</text><text x="${(root[0] + n1[i][0]) / 2}" y="${(root[1] + n1[i][1]) / 2 + (i ? 20 : -10)}" text-anchor="middle" style="fill:var(--a3);font-size:12px">${bd(b)}</text>`; }
+    T.l2[i].forEach((c, j) => { const L = lv[2 * i + j], hl2 = t >= 0.88 && isHi(i, j); g += seg([n1[i][0] + 18, n1[i][1]], L, a2, hl2);
+      if (a2 >= 1) g += `<text x="${(n1[i][0] + 18 + L[0]) / 2}" y="${(n1[i][1] + L[1]) / 2 + (j ? 18 : -8)}" text-anchor="middle" style="fill:var(--a3);font-size:12px">${bd(c)}</text>`;
+      if (a3 > 0){ const p1 = pv(b), p2 = pv(c), prod = p1 == null || p2 == null ? '?' : T.fr ? frac(b[1] * c[1], b[2] * c[2]) : fmt(p1 * p2, 4);
+        g += `<text x="${L[0] + 8}" y="${L[1] + 5}" style="opacity:${a3.toFixed(2)};fill:${hl2 ? 'var(--accent)' : 'var(--ink)'};font-weight:${hl2 ? 700 : 400}">${b[0]}${c[0]}: ${prod}</text>`; } }); });
+  g += `<circle cx="${root[0]}" cy="${root[1]}" r="5" style="fill:var(--ink)"/>` + (a1 >= 1 ? n1.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="4" style="fill:var(--ink)"/>`).join('') : '');
+  let num = 0, den = 1, v = 0; T.hi.forEach(([i, j]) => { const b = T.l1[i], c = T.l2[i][j]; v += pv(b) * pv(c); if (T.fr){ den = b[2] * c[2]; num += b[1] * c[1]; } });
+  const val = T.comp ? 1 - v : v, disp = T.fr ? frac(T.comp ? den - num : num, den) : fmt(val, 4);
+  $('#trG').innerHTML = svg8(W, H, g, 'probability tree growing');
+  $('#trR').innerHTML = `<p class="note" style="margin:0">${T.leg}</p><div class="calc" style="margin:0">${t >= 0.88 ? `${T.comp ? '1 − ' : ''}${T.hi.map(([i, j]) => `P(${T.l1[i][0]}${T.l2[i][j][0]})`).join(' + ')} = ${disp}` : 'Multiply along a branch, add across branches…'}</div><div class="stats-row">${st8('Answer', t >= 0.9 ? disp : '…', 'acc')}</div>`;
+  return val;
+}
+SC8.tr = {secs:5, def:() => ({k:'draw2', r:5, b:4, rl:'red', bl:'yellow', rep:false, ask:'rr'}), draw:trDraw};
+const VN_ITEMS = () => [
+  XE8('v1', {t:'40 students: cricket or football', s:EX8.find(e => e.id === 'v1').p}),
+  XE8('v2', {t:'Dentist: cleaning and filling (both)', s:EX8.find(e => e.id === 'v2').p}),
+  XE8('v3', {t:'Likes only Maths (70%, 40%, 25%)', s:EX8.find(e => e.id === 'v3').p}),
+  XE8('v4', {t:'Clubs: neither Music nor Dance', s:EX8.find(e => e.id === 'v4').p}),
+  XE8('v5', {t:'Clubs: P(Music | Dance)', s:EX8.find(e => e.id === 'v5').p}),
+  XE8('v6', {t:'Hospital: neither diabetes nor high BP', s:EX8.find(e => e.id === 'v6').p}),
+  XE8('v7', {t:'Sports: exactly one sport', s:EX8.find(e => e.id === 'v7').p}),
+  XE8('c3', {t:'Car buyers: bucket seats given alarm', s:EX8.find(e => e.id === 'c3').p}),
+  X8('custom', EX8.find(e => e.id === 'i4').p, {t:'Are C and F independent? P(C | F)', q:EX8.find(e => e.id === 'i4').q, ex:'i4', s:{a:0.6, b:0.5, ab:0.3, dec:true, ask:'AgB', A:'C', B:'F'}}),
+  X8('venn', {N:500, a:220, b:180, ab:70, dec:true, ask:'neither', A:'T', B:'C'}, {t:'Market basket: neither tea nor coffee', tag:'Commerce', q:'Of 500 shoppers at a supermarket, 220 bought tea, 180 bought coffee and 70 bought both. A shopper is picked at random. Find P(bought neither).', s:{N:500, a:220, b:180, ab:70, dec:true, ask:'neither', A:'T', B:'C'},
+    biz:'Market-basket analysis: 34% of shoppers bought neither, so a combined tea-coffee offer near the billing counter could reach them.'}),
+  X8('venn', {a:0.6, b:0.35, ab:0.2, dec:true, ask:'BgA', A:'S', B:'C'}, {t:'Bank: credit card, given a savings account', tag:'Commerce', q:'In a bank, 60% of customers have a savings account (S), 35% have a credit card (C) and 20% have both. A customer has a savings account. Find P(she also has a credit card).', s:{a:0.6, b:0.35, ab:0.2, dec:true, ask:'BgA', A:'S', B:'C'},
+    biz:'Banks cross-sell: one saver in three already has a card. Conditional probability tells the bank how big the untapped group is.'}),
+  X8('venn', {a:0.45, b:0.5, ab:0.2, dec:true, ask:'union', A:'TV', B:'D'}, {t:'Ad campaign: reached by TV or digital', tag:'Commerce', q:'An ad campaign reaches 45% of a city by TV, 50% by digital ads and 20% by both. Find the probability that a person is reached by at least one of them.', s:{a:0.45, b:0.5, ab:0.2, dec:true, ask:'union', A:'TV', B:'D'},
+    biz:'Reach is not 45% + 50% = 95%: the 20% who saw both are counted once. Media planners subtract the overlap before quoting reach.'}),
+  X8('venn', {a:0.5, b:0.4, un:0.7, dec:true, ask:'exactly'}, {t:'P(A ∪ B) = 0.7: exactly one', tag:'Exam', q:'P(A) = 0.5, P(B) = 0.4 and P(A ∪ B) = 0.7. Find the probability that exactly one of A and B happens.', s:{a:0.5, b:0.4, un:0.7, dec:true, ask:'exactly'}}),
+  X8('venn', {N:60, a:25, b:30, ab:10, ask:'onlyA', A:'X', B:'Y'}, {t:'Survey of 60: reads only magazine X', tag:'Exam', q:'In a survey of 60 people, 25 read magazine X, 30 read magazine Y and 10 read both. Find the probability that a person picked at random reads only X.', s:{N:60, a:25, b:30, ab:10, ask:'onlyA', A:'X', B:'Y'}})];
+const TR_ITEMS = () => [
+  XE8('c6', {t:'5 red, 4 yellow: both red (no replacement)', s:Object.assign({k:'draw2'}, EX8.find(e => e.id === 'c6').p)}),
+  XE8('c7', {t:'5 red, 4 blue, 3 green: both blue', s:Object.assign({k:'draw2'}, EX8.find(e => e.id === 'c7').p)}),
+  XE8('c8', {t:'Two cards: both aces', s:Object.assign({k:'draw2'}, EX8.find(e => e.id === 'c8').p)}),
+  XE8('c9', {t:'Two cards: at least one spade', s:Object.assign({k:'draw2'}, EX8.find(e => e.id === 'c9').p)}),
+  X8('draw2', {r:2, b:5, rl:'boy', bl:'girl', rep:false, ask:'atleast'}, {t:'2 of 2 boys and 5 girls: at least one boy', q:EX8.find(e => e.id === 'r7').q, ex:'r7', s:{k:'draw2', r:2, b:5, rl:'boy', bl:'girl', rep:false, ask:'atleast'}}),
+  XE8('i1', {t:'Two radars: at least one detects', s:Object.assign({k:'indep'}, EX8.find(e => e.id === 'i1').p)}),
+  XE8('i2', {t:'No success in two trials (p = 0.35)', s:Object.assign({k:'indep'}, EX8.find(e => e.id === 'i2').p)}),
+  XE8('c5', {t:'Young drivers: accident and young', s:{l1:[['Y', 0.3, 1], ['Y′', 0.7, 1]], l2:[[['A', 0.4, 1], ['A′', 0.6, 1]], [['A', null, 1], ['A′', null, 1]]], hi:[[0, 0]], comp:false, leg:'Y = young, A = accident; ? = not given (not needed).', fr:false}}),
+  X8('draw2', {r:3, b:7, rl:'defective', bl:'good', rep:false, ask:'rr'}, {t:'Quality sampling: both items defective', tag:'Commerce', q:'A lot of 10 items has 3 defective ones. An inspector picks 2 items without replacement. Find the probability that both are defective.', s:{k:'draw2', r:3, b:7, rl:'defective', bl:'good', rep:false, ask:'rr'},
+    biz:'Acceptance sampling: if the lot is rejected only when both tested items are bad, a lot with 30% defects still passes most of the time (14 in 15).'}),
+  X8('draw2', {r:6, b:4, rl:'regular', bl:'new', rep:false, ask:'rb'}, {t:'Feedback call: one regular and one new customer', tag:'Commerce', q:'A shop picks 2 of its 10 customers of the day for a feedback call: 6 are regular and 4 are new. Find the probability that it picks one regular and one new customer.', s:{k:'draw2', r:6, b:4, rl:'regular', bl:'new', rep:false, ask:'rb'},
+    biz:'Survey teams use such trees to check that a small sample is likely to hear from both kinds of customers.'}),
+  X8('indep', {pa:0.1, pb:0.05, ask:'atleast', A:'M₁', B:'M₂'}, {t:'Two machines: at least one breaks down', tag:'Commerce', q:'Two machines work independently. On a given day machine 1 breaks down with probability 0.1 and machine 2 with probability 0.05. Find P(at least one breaks down).', s:{k:'indep', pa:0.1, pb:0.05, ask:'atleast', A:'M₁', B:'M₂'},
+    biz:'1 − P(neither) = 0.145: a factory with two machines should expect some breakdown on about 1 day in 7 and plan spare capacity.'}),
+  X8('indep', {pa:0.7, pb:0.6, ask:'both', A:'X', B:'Y'}, {t:'Loans: both banks approve', tag:'Commerce', q:'A business applies to two banks, X and Y, which decide independently. X approves with probability 0.7 and Y with 0.6. Find P(both approve).', s:{k:'indep', pa:0.7, pb:0.6, ask:'both', A:'X', B:'Y'},
+    biz:'For independent decisions the chances multiply: 0.42. A firm that needs both loans should have a backup plan.'}),
+  X8('draw2', {r:4, b:6, rl:'red', bl:'black', rep:true, ask:'atleast'}, {t:'With replacement: at least one red (4 red, 6 black)', tag:'Exam', q:'A bag has 4 red and 6 black balls. Two balls are drawn one by one WITH replacement. Find P(at least one red).', s:{k:'draw2', r:4, b:6, rl:'red', bl:'black', rep:true, ask:'atleast'}}),
+  X8('indep', {pa:0.4, pb:0.3, ask:'none'}, {t:'Independent A, B: P(neither)', tag:'Exam', q:'A and B are independent with P(A) = 0.4 and P(B) = 0.3. Find P(neither A nor B).', s:{k:'indep', pa:0.4, pb:0.3, ask:'none'}})];
+function genVn8(){ if (Math.random() < 0.5) return XG8(GEN8.venn(), (k, p) => Object.assign({}, p));
+  const N = pick([40, 60, 100]), a = rnd(15, 30), b = rnd(12, 25), ab = rnd(4, Math.min(a, b) - 2);
+  return XG8({q:`In a class of ${N}, ${a} take Maths, ${b} take Economics and ${ab} take both. A student takes Economics. Find P(Maths | Economics).`, tpl:T8.venn, p:{N, a, b, ab, ask:'AgB', A:'M', B:'E'}}, (k, p) => Object.assign({}, p)); }
+function genTr8(){ if (Math.random() < 0.55){ const r = rnd(3, 7), b = rnd(3, 7), rep = Math.random() < 0.4, ask = pick(['rr', 'rb', 'atleast']);
+    return XG8({q:`A bag has ${r} red and ${b} black balls. Two are drawn ${rep ? 'with' : 'without'} replacement. Find P(${({rr:'both red', rb:'one red and one black', atleast:'at least one red'})[ask]}).`, tpl:T8.draw2, p:{r, b, bl:'black', rep, ask}}, (k, p) => Object.assign({k}, p)); }
+  return XG8(GEN8.indep(), (k, p) => Object.assign({k}, p)); }
+
+/* =========================== wire the scenes + dropdowns + commerce cards into the tabs =========================== */
+const R8old = Object.assign({}, R8), A8old = Object.assign({}, A8);
+R8.start = () => R8old.start().replace('</ol>', '<li><b>New:</b> every topic tab opens with a picture you can <b>▶ Play</b> or scrub, an <b>Examples</b> dropdown (book, commerce and exam questions, plus "+ 5 new") that loads into the picture, and <b>Commerce in action</b> cards.</li></ol>');
+R8.count = () => `<section class="panel"><h2>Watch the count build</h2><p class="big-idea"><b>Big idea:</b> one box per place, most restricted box first, then multiply (AND). Separate cases are added (OR). Factorials cancel before you multiply.</p>
+  ${scene8('ct', 'boxes fill one at a time')}${exh8}${xbox('ct', {items:CT_ITEMS, gen:() => XG8(GEN8.fpc(), sCt8), load:load8('ct'), label:'Examples', preGen:3})}</section>${R8old.count()}
+ ${biz8([['Menus, sizes and SKUs', 'A T-shirt in 4 sizes, 5 colours and 2 sleeve types is 40 products to stock. Every new option multiplies the warehouse, so retailers count before they add one.'], ['Codes, PINs and OTPs', 'A 6-digit OTP has 10⁶ = 10,00,000 values, a 4-digit PIN only 10,000. Banks choose the code length from this count.'], ['Alternatives add', 'A customer buying ONE phone from 8 Samsung or 5 Apple models has 8 + 5 = 13 choices. Add only when the groups do not overlap.']])}`;
+A8.count = () => { A8old.count(); mount8('ct'); };
+R8.perm = () => `<section class="panel"><h2>Watch the letters move</h2><p class="big-idea"><b>Big idea:</b> arrange first, then fix the rules: lock a place, glue a block, or drop items into gaps. Identical items divide by their factorials.</p>
+  ${scene8('pm', 'letters slide into place')}${exh8}${xbox('pm', {items:PM_ITEMS, gen:() => XG8(GEN8.perm(), sPm8), load:load8('pm'), label:'Examples', preGen:3})}</section>${R8old.perm()}
+ ${biz8([['Schedules and rosters', 'The order of 6 client visits, 5 delivery stops or 7 conference talks is a permutation: 6! = 720 plans before any rule is added.'], ['Shelves and seating', '"Keep these together" (glue) and "keep these apart" (gap method) are everyday rules in shop displays, board meetings and exam halls.'], ['Names and codes', 'Product names, coupon codes and passwords are arrangements of letters; repeated letters reduce the count, which matters when a firm needs many unique codes.']])}`;
+A8.perm = () => { A8old.perm(); mount8('pm'); };
+R8.comb = () => `<section class="panel"><h2>Watch a selection being made</h2><p class="big-idea"><b>Big idea:</b> a selection is a group, so order does not matter: ⁿCᵣ = ⁿPᵣ ÷ r!. From several groups, select from each and multiply; "at least" problems split into cases or use the complement.</p>
+  ${scene8('cb', 'the group is picked, then counted')}${exh8}${xbox('cb', {items:CB_ITEMS, gen:() => XG8(GEN8.comb(), sCb8), load:load8('cb'), label:'Examples', preGen:3})}</section>${R8old.comb()}
+ ${biz8([['Committees and teams', 'Audit committees, project teams and interview panels are selections with rules ("exactly 2 auditors", "at least one woman"): combinations count the valid ones.'], ['Portfolios and bundles', 'Choosing 3 of 8 stocks or 4 of 12 products for a combo pack is ⁿCᵣ; build-your-own boxes with repeats use ⁿ⁺ʳ⁻¹Cᵣ.'], ['Quality sampling', 'An inspector testing 3 bulbs out of 12 can pick ¹²C₃ = 220 samples. Probability in Chapter 9 compares the "bad" samples with all of them.']])}`;
+A8.comb = () => { A8old.comb(); mount8('cb'); };
+R8.space = () => `<section class="panel"><h2>Watch the favourable outcomes light up</h2><p class="big-idea"><b>Big idea:</b> list the sample space, scan it, count the favourable outcomes: P = favourable ÷ total. For "given B", B becomes the new total.</p>
+  ${scene8('sp', 'scan the sample space')}${exh8}${xbox('sp', {items:SP_ITEMS, gen:genSp8, load:load8('sp'), label:'Examples', preGen:3})}</section>${R8old.space()}
+ ${biz8([['Games, lotteries and fair prices', 'A game that pays when the sum of two dice is at least 10 wins 1 time in 6. Organisers set the prize below 6 × the ticket price so they do not lose on average.'], ['Promotions and coupons', 'If 12 of 52 cards win a coupon, about 23% of players win: the shop prints coupons for that share of customers, not for everyone.'], ['Risk = favourable ÷ total', 'Insurers and banks start from the same idea: out of all policies or loans, how many lead to a claim or a default? The relative frequency becomes the probability.']])}`;
+A8.space = () => { A8old.space(); mount8('sp'); };
+R8.venn = () => `<section class="panel"><h2>Watch the Venn diagram fill in</h2><p class="big-idea"><b>Big idea:</b> fill the middle first, then "only A", "only B" and "neither". Every two-event question is one region, or a region divided by the given event.</p>
+  ${scene8('vn', 'regions fill in, middle first')}${exh8}${xbox('vn', {items:VN_ITEMS, gen:genVn8, load:load8('vn'), label:'Examples', preGen:3})}</section>
+ <section class="panel"><h2>Watch the tree grow</h2><p class="big-idea"><b>Big idea:</b> multiply along a branch (AND), add across branches (OR). "At least one" = 1 − P(none).</p>
+  ${scene8('tr', 'branches grow, then multiply')}${exh8}${xbox('tr', {items:TR_ITEMS, gen:genTr8, load:load8('tr'), label:'Examples', preGen:3})}</section>${R8old.venn()}
+ ${biz8([['Market-basket analysis', 'Supermarkets count shoppers who bought tea, coffee, both or neither. The Venn regions tell them which combo offers to run.'], ['Cross-selling with P(B | A)', 'If 60% of customers save and 20% both save and hold a card, P(card | saver) = 1/3. Banks target the other two-thirds.'], ['Reliability and sampling', 'Independent machines: P(at least one fails) = 1 − P(none fails). Without replacement (quality checks) the second branch changes: that is why the tree matters.']])}`;
+A8.venn = () => { A8old.venn(); mount8('vn'); mount8('tr'); };
 
 setupLab({id:'lab0809', tabs:[['start','Start'],['count','Counting principle'],['perm','Word lab'],['comb','Selections & Pascal'],['which','Which formula?'],['space','Sample spaces'],['venn','Venn & trees'],['ex','Worked examples'],['quiz','Quiz'],['sheet','Formula sheet']]});
 </script><script src="../../../../site/labnav.js"></script></body></html>

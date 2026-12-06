@@ -19,12 +19,12 @@ with sync_playwright() as p:
         L['tabcount'] = pg.evaluate('LAB.tabs.length')
     b.close()
 
-css = open(K + 'kit.css', encoding='utf-8').read()
+css = open(K + 'kit.css', encoding='utf-8').read() + chr(10) + open(K + 'xb.css', encoding='utf-8').read()  # kit + example browser/player (xb), as build.py
 def entry(L):
     if L.get('std'):  # whole HTML document, shown as-is in the viewer iframe
         return {k: L.get(k) for k in ('id', 'title', 'sub', 'unit', 'ch', 'blurb', 'n', 'nq', 'meta', 'keys', 'prog')} | {'std': True, 'html': re.sub(r'<script src="[^"]*labnav\.js"></script>', '', open(D + L['html'], encoding='utf-8').read())}  # no Study Hub bar inside the viewer
     return {k: L[k] for k in ('id', 'title', 'sub', 'unit', 'ch', 'tabs', 'blurb', 'n', 'nq')} | {'body': open(D + L['js'], encoding='utf-8').read()}
-data = {'kitJs': open(K + 'kit.js', encoding='utf-8').read(), 'kitCss': css, 'units': {k: list(v) for k, v in UNITS.items()}, 'labs': [entry(L) for L in labs]}
+data = {'kitJs': open(K + 'kit.js', encoding='utf-8').read() + chr(10) + open(K + 'xb.js', encoding='utf-8').read(), 'kitCss': css, 'units': {k: list(v) for k, v in UNITS.items()}, 'labs': [entry(L) for L in labs]}
 # neither '</' nor '<!--' may reach the HTML parser inside the JSON <script> block
 blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/').replace('<!--', '\\u003c!--')
 

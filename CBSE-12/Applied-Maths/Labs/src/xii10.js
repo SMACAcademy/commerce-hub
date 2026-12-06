@@ -599,7 +599,7 @@ RD.start = () => `
    <button class="mapcard" data-go="ex"><span class="q">Worked examples</span><span class="t">${EX.length} questions: every book example and exercise (and their solutions) + random practice for every topic.</span><span class="go">Open →</span></button>
   </div></section>
  <section class="panel"><h3>How to practise</h3>
-  <ol class="steps"><li>Build an LPP in <b>Formulate</b>, press <b>Solve it on the graph</b>, and read the corner table in <b>Optimise</b>.</li><li>In Worked examples, try first; reveal one step at a time only when stuck. Then press <b>+ random problem</b> until five in a row are right.</li><li>Answer formats: optimum <code>8 at (2, 1)</code> or <code>Max Z = 235/19 at x = 20/19, y = 45/19</code>; no optimum <code>no maximum</code> / <code>no feasible region</code>; corner points <code>(0, 0), (2, 0), (2, 1)</code>; an LPP <code>Max Z = 2x + 10y; 2x + 5y &lt;= 16; x &lt;= 5</code> (any equivalent form is accepted).</li><li>Take the quiz; read every reason.</li></ol>
+  <ol class="steps"><li>Build an LPP in <b>Formulate</b>, press <b>Solve it on the graph</b>, and read the corner table in <b>Optimise</b>.</li><li>Every topic tab has a <b>Watch it</b> animation (▶ Play or drag the slider), an <b>Examples</b> dropdown that loads book, commerce and exam-style questions into the picture (and into the tab's own tool) with a step-by-step solution, and <b>Commerce in action</b> cards.</li><li>In Worked examples, try first; reveal one step at a time only when stuck. Then press <b>+ random problem</b> until five in a row are right.</li><li>Answer formats: optimum <code>8 at (2, 1)</code> or <code>Max Z = 235/19 at x = 20/19, y = 45/19</code>; no optimum <code>no maximum</code> / <code>no feasible region</code>; corner points <code>(0, 0), (2, 0), (2, 1)</code>; an LPP <code>Max Z = 2x + 10y; 2x + 5y &lt;= 16; x &lt;= 5</code> (any equivalent form is accepted).</li><li>Take the quiz; read every reason.</li></ol>
   <p class="note">2026-27 syllabus, Unit VIII: terms, formulation (up to 3 non-trivial constraints; manufacturing, diet, transport-type), graphical solution by the corner-point method, feasible / infeasible, bounded / unbounded regions, optimal feasible solution. The iso-profit / iso-cost line method is in the book only ${NOT}.</p></section>`;
 
 /* ----- formulate ----- */
@@ -807,5 +807,193 @@ RD.sheet = () => `
   <li>Shading the wrong side — always test a point; for a line through O use (1, 0) or (0, 1).</li><li>Reading a corner such as (20/19, 45/19) off the graph instead of solving the two equations; keeping a crossing point that breaks another constraint.</li>
   <li>Giving the largest corner value of an UNBOUNDED region as the maximum without the half-plane check.</li><li>Calling an empty region "unbounded"; writing "no solution" when two corners tie (that means infinitely many solutions).</li><li>Using a point that is not a corner as the answer.</li>
   <li>Book slips: Rajat's money is printed both as ₹57,600 and ₹5,760; Ex 4 prints 10(x − 5) and x − 5 ≥ 0 (Q sends 5 − x to A; the final Z = x − 7y + 190 is right); Ex 5 prints 4x + 3y ≥ 120 and y ≤ 10 (correct 4x + 3y ≥ 36, y ≤ 8 — as printed the region is empty); §8.5 Case (ii) claims an unbounded region has both a max and a min; Ex 6 names the optimum "P" (it is B); Ex 8 says AB "minimises and maximises" Z (there is no maximum); Ex 10's graph shades a region that does not exist; Q2 key prints 2x + 4y ≥ 0 (≥ 40); Q6(ii) key gives min −2/3 (no minimum — (0, 1) gives −2); Q6(v) key says "unbounded" (the region is empty); Q7 key gives (8, 6), Z = 20 (not a corner; the minimum is −28 at (0, 14)).</li></ul></section>`;
+
+/* ================= XII10 UPGRADE (2026-12-06): an animation, an example dropdown and commerce cards on every concept tab =================
+   Every dropdown item is built by the SAME templates (T.lpp, T.lp, T.side …) as the Worked examples tab, and its scene is drawn with the
+   same LP engine (lpSolve, lpPlot). The scene's last line (.zfin) is rebuilt from the engine and must equal the bold answer.
+   Scene ids = xbox ids: lzfm Formulate · lzgr Graph · lzrg Region · lzop Optimise · lzis Book extras (iso-profit line). */
+const lzSeg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const lzW = id => Math.max(280, Math.min(520, (document.getElementById(id) || {}).clientWidth || 480));
+const lzPut = (id, svg, side) => { const g = document.getElementById(id + 'G'), r = document.getElementById(id + 'R'); if (g) g.innerHTML = svg; if (r) r.innerHTML = side; };
+const lzFin = (l, v, done) => `<p class="${done ? 'tip' : 'note'}" style="margin:8px 0 0">${l} <b class="zfin">${done ? v : '… press ▶ Play or drag the slider to the end'}</b></p>`;
+const lzLP = (cons, obj, goal) => `${goal === 'max' ? 'Maximise' : 'Minimise'} Z = ${objS(obj)} subject to ${cons.map(c => ineqS(simp(c))).join(', ')}, x ≥ 0, y ≥ 0`;
+const lzOl = (arr, k) => `<ol class="steps">${arr.map((s, i) => `<li ${i < k ? '' : 'style="opacity:.25"'}>${s}</li>`).join('')}</ol>`;
+const RZ = R => R.empty ? 'empty' : R.kind;
+
+/* ----- 1. formulate: the data table turns into constraints one row at a time; each one cuts the region ----- */
+function lzLpp(p){
+  if (p.tr){ const t = trLPP(p.tr), [P, Q] = p.tr.src, [A, B, Cc] = p.tr.dst;
+    return {cons:t.cons, obj:t.obj, vars:[`x = units ${P} → ${A}`, `y = units ${P} → ${B}`], names:[`${P} cannot send more than it has`, `${Q} → ${A} = ${p.tr.D[0]} − x ≥ 0`, `${Q} → ${B} = ${p.tr.D[1]} − y ≥ 0`, `${Q} → ${Cc} ≥ 0`]}; }
+  if (p.rows) return {cons:p.rows.map(r => c_(r.u[0], r.u[1], r.kind === 'need' ? '>=' : '<=', r.amt)), obj:{a:p.obj.u[0], b:p.obj.u[1], k:0}, vars:p.vars, names:p.rows.map(r => r.n)};
+  return {cons:p.cons, obj:p.obj, vars:[p.st[0].replace(/^Decision variables: /, '').replace(/\.$/, '')], names:p.cons.map(() => '')}; }
+function lzForm(d, t){
+  const n = d.cons.length, k = Math.min(n, Math.floor(lzSeg(t, 0.12, 0.86) * n + 1e-9)), shown = d.cons.slice(0, k), R = lpSolve(shown, null), w = lzW('lzfmG');
+  const svg = lpPlot(shown, R, {w, view:d.view, noCorners:t < 0.92, aria:'the constraints cut the feasible region one at a time'}) + lpLegend(shown.map(simp));
+  const lines = [`Decision variables: ${d.vars.join(', ')}; x ≥ 0, y ≥ 0`, `${d.goal === 'max' ? 'Maximise' : 'Minimise'} Z = ${objS(d.obj)}`].concat(d.cons.map((c, i) => `<b style="color:${LCOL[i % 4]}">${ineqS(simp(c))}</b>${d.names[i] ? ` — ${d.names[i]}` : ''}`));
+  lzPut('lzfm', svg, `${lzOl(lines, t >= 0.12 ? 2 + k : t > 0.02 ? 1 : 0)}<p class="note">${k < n ? `Constraint ${k + 1} of ${n} comes next: each one cuts away the plans that break it.` : 'Every constraint is in: the shaded part is the set of plans the business can actually carry out. Next step: the corner-point method.'}</p>${lzFin('The LPP:', lzLP(d.cons, d.obj, d.goal), t >= 1)}`);
+}
+
+/* ----- 2. graph one inequality: intercepts → line → test point → shade (or two lines → the corner) ----- */
+function lzGraph(d, t){
+  const w = lzW('lzgrG'), R0 = {pts:[], empty:false, bounded:true, kind:'x'};
+  if (d.kind === 'meet'){ const L1 = c_(d.l1.a, d.l1.b, '=', d.l1.c), L2 = c_(d.l2.a, d.l2.b, '=', d.l2.c), D = d.l1.a * d.l2.b - d.l2.a * d.l1.b, x = r9((d.l1.c * d.l2.b - d.l2.c * d.l1.b) / D), y = r9((d.l1.a * d.l2.c - d.l2.a * d.l1.c) / D);
+    const ext = Math.max(2, ...[d.l1, d.l2].flatMap(l => [l.a ? l.c / l.a : 0, l.b ? l.c / l.b : 0]).filter(v => v > 0), x, y) * 1.15, X1 = niceUp(ext), shown = [L1, L2].slice(0, t < 0.3 ? 0 : t < 0.6 ? 1 : 2);
+    const svg = lpPlot(shown, R0, {w, view:[X1, X1], noRegion:true, noCorners:true, marks:t >= 0.8 ? [{x, y, lab:`(${fq(x)}, ${fq(y)})`, col:'var(--pos)'}] : [], aria:'two boundary lines and the corner where they meet'}) + lpLegend(shown).replace(/<span><i style="border-top:10px[^]*?<\/span>/, '');
+    return lzPut('lzgr', svg, `${lzOl([`Draw ${lin(d.l1.a, d.l1.b)} = ${cs(d.l1.c)} ${twoPts(L1)}`, `Draw ${lin(d.l2.a, d.l2.b)} = ${cs(d.l2.c)} ${twoPts(L2)}`, `Solve them together: ${solve2(L1, L2)}`], t < 0.3 ? 0 : t < 0.6 ? 1 : t < 0.8 ? 2 : 3)}${lzFin('Corner:', `(${fq(x)}, ${fq(y)})`, t >= 1)}`); }
+  const c = d.c, X1 = niceUp(Math.max(2, ...[Math.abs(c.a) > EPS ? Math.abs(c.c / c.a) : 0, Math.abs(c.b) > EPS ? Math.abs(c.c / c.b) : 0]) * 1.3), quad = d.quad, x0 = quad ? 0 : -X1, [tx, ty] = d.test || testPt(c), ok = satisfies(c, tx, ty);
+  const icp = [].concat(Math.abs(c.a) > EPS && Math.abs(c.c) > EPS ? [{x:c.c / c.a, y:0, lab:`(${fq(c.c / c.a)}, 0)`, col:'var(--a2)'}] : [], Math.abs(c.b) > EPS && Math.abs(c.c) > EPS ? [{x:0, y:c.c / c.b, lab:`(0, ${fq(c.c / c.b)})`, col:'var(--a2)'}] : []);
+  const marks = (t >= 0.08 ? icp : []).concat(t >= 0.55 ? [{x:tx, y:ty, lab:`${tx || ty ? `test (${tx}, ${ty})` : 'O'} ${ok ? '✓' : '✗'}`, col:ok ? 'var(--pos)' : 'var(--neg)'}] : [], (d.pts || []).filter((_, i) => t >= 0.55 + 0.1 * i).map(q => ({x:q[0], y:q[1], lab:`(${q[0]}, ${q[1]}) ${satisfies(c, q[0], q[1]) ? '✓' : '✗'}`, col:satisfies(c, q[0], q[1]) ? 'var(--pos)' : 'var(--neg)'})));
+  const svg = lpPlot(t >= 0.3 ? [c] : [], R0, {w, view:[X1, X1], x0, y0:x0, quad, noRegion:t < 0.78, noCorners:true, marks, aria:'graphing a linear inequality'});
+  const st = [`Intercepts: ${twoPts(c)}`, `Draw the boundary ${lin(c.a, c.b)} = ${cs(c.c)} (solid: the sign includes "=")`, `Test (${tx}, ${ty}): ${cs(r9(c.a * tx + c.b * ty))} ${OPS[c.op]} ${cs(c.c)} is ${ok ? 'true' : 'false'}`, `Shade the side ${ok ? 'containing' : 'NOT containing'} (${tx}, ${ty})`];
+  lzPut('lzgr', svg, `${lzOl(st, t < 0.08 ? 0 : t < 0.3 ? 1 : t < 0.55 ? 2 : t < 0.78 ? 3 : 4)}${lzFin(d.finL || 'Answer:', d.fin, t >= 1)}`);
+}
+
+/* ----- 3. feasible region: constraints one by one, then the corners appear ----- */
+function lzRegion(d, t){
+  const w = lzW('lzrgG'), n = d.cons.length, k = Math.min(n, Math.floor(lzSeg(t, 0.04, 0.55) * n + 1e-9)), R = lpSolve(d.cons, null), view = lpView(d.cons, R), s = lzSeg(t, 0.6, 1), m = Math.floor(s * R.pts.length + 1e-9);
+  const pm = d.pt ? [{x:d.pt[0], y:d.pt[1], lab:`P(${d.pt[0]}, ${d.pt[1]})`, col:feasible(d.cons, d.pt[0], d.pt[1]) ? 'var(--pos)' : 'var(--neg)'}] : [];
+  const svg = t < 0.6 ? lpPlot(d.cons.slice(0, k), lpSolve(d.cons.slice(0, k), null), {w, view, noCorners:true, marks:t >= 0.3 ? pm : [], aria:'feasible region built one constraint at a time'})
+    : s >= 1 ? lpPlot(d.cons, R, {w, view, marks:pm, noCorners:!!d.pt, aria:'feasible region and its corner points'}) : lpPlot(d.cons, R, {w, view, noCorners:true, marks:pm.concat(R.pts.slice(0, m).map(p => ({x:p.x, y:p.y, lab:p.name + ptS(p), col:'var(--ink)'}))), aria:'corner points appearing'});
+  const fin = d.pt ? (feasible(d.cons, d.pt[0], d.pt[1]) ? 'Yes' : 'No') : R.pts.map(q => q.name + ptS(q)).join(', ');
+  const rows = d.pt ? d.cons.map(c => `${ineqS(c)} at (${d.pt[0]}, ${d.pt[1]}): ${cs(r9(c.a * d.pt[0] + c.b * d.pt[1]))} ${satisfies(c, d.pt[0], d.pt[1]) ? '✓' : '✗'}`) : R.pts.map(p => `${p.name}${ptS(p)}${cornerWork(p, d.cons) ? ' — ' + cornerWork(p, d.cons).replace(/^[A-Z]: /, '') : ' — on an axis'}`);
+  lzPut('lzrg', svg + lpLegend(d.cons), `<p class="note">${k < n ? `Adding constraint ${k + 1} of ${n}: the region keeps only the points that obey it.` : `Region: <b>${R.empty ? 'empty' : R.bounded ? 'bounded' : 'unbounded'}</b>.`}</p>${lzOl(rows, d.pt ? (t >= 0.3 ? n : 0) : m)}${lzFin(d.pt ? 'Feasible?' : 'Corner points:', fin, t >= 1)}`);
+}
+
+/* ----- 4. optimise: Z at every corner, then the best one (and the half-plane check on an open region) ----- */
+function lzOpt(d, t){
+  const w = lzW('lzopG');
+  if (d.cz){ const Z = d.cz.map(([x, y]) => r9(d.obj.a * x + d.obj.b * y)), v = d.sense === 'max' ? Math.max(...Z) : Math.min(...Z), m = Math.ceil(lzSeg(t, 0.1, 0.75) * d.cz.length - 1e-9), X1 = niceUp(Math.max(...d.cz.map(p => p[0])) * 1.3 + 1), Y1 = niceUp(Math.max(...d.cz.map(p => p[1])) * 1.3 + 1);
+    const marks = d.cz.map(([x, y], i) => ({x, y, lab:i < m ? `(${fq(x)}, ${fq(y)}): ${fz(Z[i])}` : '', col:t >= 0.8 && Z[i] === v ? 'var(--pos)' : 'var(--ink)'}));
+    return lzPut('lzop', lpPlot([], {pts:[], empty:false, bounded:true, kind:'x'}, {w, view:[X1, Y1], noRegion:true, noCorners:true, marks, aria:'corner points and the value of Z at each'}),
+      `${table(['corner', `Z = ${objS(d.obj)}`], d.cz.map(([x, y], i) => [`(${fq(x)}, ${fq(y)})`, i < m ? fz(Z[i]) : '…']), {firstTxt:true, rowCls:i => t >= 0.8 && Z[i] === v ? 'hl' : ''})}${lzFin(d.finL || 'Answer:', d.fin || `${d.sense === 'max' ? 'Max' : 'Min'} Z = ${fz(v)}`, t >= 1)}`); }
+  const R = lpSolve(d.cons, d.obj, d.sense), view = lpView(d.cons, R), mx = d.sense === 'max', w_ = mx ? 'maximum' : 'minimum';
+  if (R.empty) return lzPut('lzop', lpPlot(d.cons.slice(0, Math.min(d.cons.length, Math.floor(lzSeg(t, 0, 0.8) * d.cons.length + 1e-9))), R, {w, view, aria:'no feasible region'}) + lpLegend(d.cons),
+    `<p class="trap">${t >= 0.8 ? 'No point obeys every constraint: the feasible region is <b>empty</b>, so there is nothing to optimise.' : 'Drawing the constraints…'}</p>${lzFin('Answer:', 'No feasible solution', t >= 1)}`);
+  const m = Math.ceil(lzSeg(t, 0.12, 0.72) * R.pts.length - 1e-9), done = t >= 0.8;
+  const marks = done ? (R.kind === 'none' ? [{x:R.wit.x, y:R.wit.y, lab:`(${fq(R.wit.x)}, ${fq(R.wit.y)}): Z = ${fz(R.wit.Z)}`, col:'var(--a1)'}] : []) : R.pts.slice(0, m).map(p => ({x:p.x, y:p.y, lab:`${p.name}: Z = ${fz(p.Z)}`, col:'var(--ink)'}));
+  const svg = lpPlot(d.cons, R, {w, view, noCorners:!done, opt:done, iso:done ? {a:d.obj.a, b:d.obj.b, k:r9(R.val - (d.obj.k || 0))} : null, marks, aria:'corner-point method'}) + lpLegend(d.cons, LCOL, done ? `<span><i class="d" style="border-color:var(--ink)"></i>Z = ${fz(R.val)}</span>` : '');
+  const fin = R.kind === 'none' ? `Z has no ${w_}` : d.ask === 'point' ? R.opt.map(ptS).join(' or ') : valText(R);
+  lzPut('lzop', svg, `${table(['corner', '(x, y)', `Z = ${objS(d.obj)}`], R.pts.map((p, i) => [p.name, ptS(p), i < m ? fz(p.Z) + (done && R.kind !== 'none' && R.opt.includes(p) ? (mx ? ' ← max' : ' ← min') : '') : '…']), {firstTxt:true, rowCls:i => done && R.kind !== 'none' && R.opt.includes(R.pts[i]) ? 'hl' : ''})}
+    <p class="note">${done ? decide(R).join(' ') : `Work out Z at each corner (${m} of ${R.pts.length} done).`}</p>${lzFin('Answer:', fin, t >= 1)}`);
+}
+
+/* ----- 5. book extra: the iso-profit / iso-cost line slides to the last corner it touches ----- */
+function lzIso(d, t){
+  const w = lzW('lzisG'), R = lpSolve(d.cons, d.obj, d.sense), view = lpView(d.cons, R), mx = d.sense === 'max', K0 = d.obj.k || 0, Zs = R.pts.map(p => p.Z), lo = Math.min(...Zs), hi = Math.max(...Zs);
+  const ia = isInt(d.obj.a) && isInt(d.obj.b) && d.obj.a && d.obj.b, k0 = ia ? lcm(Math.abs(d.obj.a), Math.abs(d.obj.b)) + K0 : NaN, useL = d.k0 == null && ia && (mx ? k0 < R.val : k0 > R.val), ks = d.k0 != null ? d.k0 + K0 : useL ? k0 : mx ? lo : hi, s = lzSeg(t, 0, 0.85), kk = ks + (R.val - ks) * s, kr = Math.abs(R.val - ks) > 20 ? Math.round(kk) : Math.round(kk * 10) / 10, k = s >= 1 ? R.val : mx ? Math.min(kr, R.val) : Math.max(kr, R.val);   // rounded while sliding, never past the optimum
+  const touch = R.pts.filter(p => Math.abs(p.Z - k) < 1e-9 * (1 + Math.abs(k)));
+  const svg = lpPlot(d.cons, R, {w, view, iso:{a:d.obj.a, b:d.obj.b, k:r9(k - K0)}, opt:s >= 1, aria:'iso-profit line sliding across the region'}) + lpLegend(d.cons, LCOL, `<span><i class="d" style="border-color:var(--ink)"></i>Z = ${fz(r9(k))}</span>`);
+  lzPut('lzis', svg, `<div class="stats-row"><div class="stat acc"><span>k (value of Z on the line)</span><b>${fz(r9(k))}</b></div><div class="stat a2"><span>touching</span><b>${touch.length ? touch.map(p => p.name).join(', ') : s >= 1 ? '—' : 'cuts through'}</b></div></div>
+    <p class="note">Start with ${lin(d.obj.a, d.obj.b)} = ${fz(r9(ks - K0))}${d.k0 != null ? ' (the starting line given in the book)' : useL ? ' (k from the LCM of the coefficients)' : ' (through the corner with the ' + (mx ? 'smallest' : 'largest') + ' Z)'} and slide it parallel to itself ${mx ? 'AWAY from' : 'TOWARDS'} O. ${s >= 1 ? `The last point of the region it touches is ${R.opt.map(p => p.name + ptS(p)).join(' and ')}: Z = ${fz(R.val)}.` : ''}</p>${lzFin('Last touch:', R.opt.map(ptS).join(' or '), t >= 1)}`);
+}
+
+/* ----- scene data from an item (same p as the template) ----- */
+function lzData(it){
+  const p = it.p;
+  switch (it.tpl){
+    case 'lpp': { const L = lzLpp(p), R = lpSolve(L.cons, L.obj, p.goal); return Object.assign({k:'lzfm', goal:p.goal, view:lpView(L.cons, R)}, L); }
+    case 'side': { const c = c_(p.a, p.b, p.op, p.c); return {k:'lzgr', c, quad:false, fin:`shade ${satisfies(c, 0, 0) ? 'towards O' : 'away from O'}`}; }
+    case 'icpt': return {k:'lzgr', c:c_(p.a, p.b, '<=', p.c), quad:true, fin:`(${fq(p.c / p.a)}, 0) and (0, ${fq(p.c / p.b)})`};
+    case 'meet': return {k:'lzgr', kind:'meet', l1:p.l1, l2:p.l2};
+    case 'feas': return {k:'lzrg', cons:p.cons, pt:[p.x, p.y]};
+    case 'lp': return p.ask === 'corners' ? {k:'lzrg', cons:p.cons} : it.xb === 'lzis' ? {k:'lzis', cons:p.cons, obj:p.obj, sense:p.sense, k0:it.k0} : {k:'lzop', cons:p.cons, obj:p.obj, sense:p.sense, ask:p.ask};
+    case 'cz': return {k:'lzop', cz:p.pts, obj:p.obj, sense:p.sense};
+  }
+  return null;
+}
+const LZS = {lzfm:lzForm, lzgr:lzGraph, lzrg:lzRegion, lzop:lzOpt, lzis:lzIso};
+
+/* ----- load an example into the tab's own widget too (only when the student picks one, not when the tab opens) ----- */
+let lzMounting = false;
+function lzEd(cons, obj, sense, name){
+  loadLP(cons, obj || o_(1, 1), sense || 'max', name);
+  LPS.cons.forEach((c, i) => { const on = $(`[data-on="${i}"]`); if (on) on.checked = c.on; ['a', 'b', 'c', 'op'].forEach(k => { const e = $(`.lprow [data-k="${k}"][data-i="${i}"]`); if (e) e.value = c[k]; }); }); }
+function lzWidget(it){
+  const p = it.p, nm = lzShort(it.tag === 'New' ? 'New example' : it.t.split(' · ')[0], 24);   // short: the Optimise tool shows it in a one-line badge
+  if (it.xb === 'lzfm'){ const k = {f2:0, f3:1, f4:2, q1:3, q2:4, q4:5, f1:6}[it.id]; if (k != null && $('#fmS')){ $('#fmS').value = k; $('#fmS').onchange(); } return; }
+  if (it.xb === 'lzgr'){ if ((it.tpl === 'side' || it.tpl === 'icpt') && $('#gA')){ $('#gA').value = p.a; $('#gB').value = p.b; $('#gOp').value = p.op || '<='; $('#gC').value = p.c; $('#gA').oninput(); } return; }
+  if (it.xb === 'lzrg' && p.cons && p.cons.length <= 4){ lzEd(p.cons, p.obj, p.sense, nm); if (it.tpl === 'feas'){ $('#ptX').value = p.x; $('#ptY').value = p.y; } drawRegion(); return; }
+  if (it.xb === 'lzop' && p.cons && p.cons.length <= 4){ lzEd(p.cons, p.obj, p.sense, nm); $('#opA').value = p.obj.a; $('#opB').value = p.obj.b; $('#opK').value = p.obj.k || 0; $('#opS').value = p.sense; drawOpt(); return; }
+  if (it.xb === 'lzis' && p.cons.length <= 4){ loadLP(p.cons, p.obj, p.sense, nm); AD.extra(); }
+}
+const lzLoad = k => it => { it.xb = k; if (lzMounting) lzMounting = false; else lzWidget(it); const d = it.z || (it.z = lzData(it)); if (d) playLoop(k, 5, t => LZS[k](d, t), 1); };
+
+/* ----- dropdown items ----- */
+const lzClean = s => String(s).replace(/<[a-zA-Z\/][^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<');
+const lzShort = (s, n = 58) => { const x = lzClean(s); return x.length > n ? x.slice(0, n - 1) + '…' : x; };
+function lzItem(e, tag, biz, extra = {}){ const b = buildEx(Object.assign({topicLabel:''}, e)); return Object.assign({id:e.id, t:e.t || ((e.src ? e.src + ' · ' : '') + lzShort(e.q)), tag, q:e.q, steps:b.steps, biz, tpl:e.tpl.name, p:e.p, ans:b.ans, ansText:b.ansText, chk:b.check}, extra); }
+const lzBook = (ids, tags = {}) => EX.filter(e => ids(e)).map(e => { const o = tags[e.id] || []; return lzItem(e, o[0] || (/Notes|self-check/i.test(e.src) ? 'Exam' : 'Book'), o[1] || '', o[2] || {}); });
+const lzNew = (e, tag, biz, t) => lzItem(Object.assign({src:''}, e, {t}), tag, biz);
+const PLANT = [c_(1, 1, '<=', 40), c_(2, 1, '<=', 60)], FEED = [c_(2, 1, '>=', 10), c_(1, 2, '>=', 8)];
+const PLANTQ = 'A workshop makes x units of product A and y units of product B a week. Storage holds at most 40 units (x + y ≤ 40) and there are 60 labour hours (A needs 2 h, B 1 h: 2x + y ≤ 60).';
+const FEEDQ = 'A poultry farm mixes feed X (x kg) and feed Y (y kg). It needs at least 10 units of protein (2 per kg of X, 1 per kg of Y) and at least 8 units of minerals (1 per kg of X, 2 per kg of Y).';
+const LZI = {
+ lzfm:() => lzBook(e => e.topic === 'form', {f5:['Book', 'Transport planning is a daily job for dairies, cement and FMCG firms: the cheapest way to send goods from plants to depots.']}).concat([
+  lzNew({id:'fc1', topic:'form', q:'A furniture workshop makes chairs (x) and tables (y). A chair needs 3 h of carpentry and 1 h of polishing; a table needs 2 h and 2 h. Each week at most 120 carpentry hours and 80 polishing hours are available. Profit ₹500 per chair and ₹400 per table. Formulate the LPP for maximum profit.', tpl:T.lpp,
+    p:{rows:[{n:'Carpentry (h)', u:[3, 2], amt:120, kind:'cap'}, {n:'Polishing (h)', u:[1, 2], amt:80, kind:'cap'}], obj:{n:'Profit (₹)', u:[500, 400]}, goal:'max', vars:['x = number of chairs', 'y = number of tables']}}, 'Commerce', 'Every product competes for the same scarce hours; the LPP finds the product mix that earns most from them.', 'Furniture workshop: carpentry and polishing hours'),
+  lzNew({id:'fc2', topic:'form', q:'A canteen plans a meal from dish A (x servings) and dish B (y servings). A serving of A gives 10 g protein and 300 kcal and costs ₹40; a serving of B gives 5 g protein and 400 kcal and costs ₹30. The meal plan needs at least 100 g of protein and 4,800 kcal. Formulate the least-cost LPP.', tpl:T.lpp,
+    p:{rows:[{n:'Protein (g)', u:[10, 5], amt:100, kind:'need'}, {n:'Energy (kcal)', u:[300, 400], amt:4800, kind:'need'}], obj:{n:'Cost (₹)', u:[40, 30]}, goal:'min', vars:['x = servings of dish A', 'y = servings of dish B']}}, 'Commerce', 'Canteens, hostels and animal-feed makers meet nutrition rules at the lowest food cost: a diet problem.', 'Canteen meal: protein and energy at least cost'),
+  lzNew({id:'fc3', topic:'form', q:'Milk plants P and Q produce 60 and 40 thousand litres a day; towns A, B and C need 30, 40 and 30 thousand litres. Cost per thousand litres (₹ hundreds): P→A 5, P→B 7, P→C 4; Q→A 6, Q→B 3, Q→C 8. Let P send x to A and y to B. Formulate the least-cost LPP.', tpl:T.lpp,
+    p:{tr:{S:[60, 40], D:[30, 40, 30], C:[[5, 7, 4], [6, 3, 8]], src:['P', 'Q'], dst:['A', 'B', 'C'], unit:'thousand litres'}, goal:'min'}}, 'Commerce', 'A dairy co-operative decides every day which plant supplies which town; every cell of the shipment table must be ≥ 0.', 'Dairy: two plants, three towns'),
+  lzNew({id:'fx1', topic:'form', q:'A dealer has ₹50,000 and room for at most 60 items. A fan costs ₹1,000 (profit ₹150) and a cooler ₹2,500 (profit ₹400). Formulate the LPP for maximum profit.', tpl:T.lpp,
+    p:{rows:[{n:'Space (items)', u:[1, 1], amt:60, kind:'cap'}, {n:'Money (₹)', u:[1000, 2500], amt:50000, kind:'cap'}], obj:{n:'Profit (₹)', u:[150, 400]}, goal:'max', vars:['x = number of fans', 'y = number of coolers']}}, 'Exam', '', 'Dealer: fans and coolers, space and money')]),
+ lzgr:() => lzBook(e => e.topic === 'graph', {g9:['Exam', '', {z:{k:'lzgr', c:c_(2, 3, '<=', 12), quad:false, pts:[[1, 2], [2, 1], [2, 3], [-3, 2]], finL:'Answer:', fin:'(c) (2, 3)'}}], g10:['Book', '', {z:{k:'lzgr', c:c_(-1, 1, '>=', 0), quad:false, test:[0, 1], fin:'Yes', finL:'Is (0, 1) in it?'}}]}).concat([
+  lzNew({id:'gc1', topic:'graph', q:'A shop has ₹1,000 to spend on boxes of pens at ₹40 (x) and files at ₹25 (y). Where does the budget line 40x + 25y = 1000 meet the axes?', tpl:T.icpt, p:{a:40, b:25, c:1000}}, 'Commerce', 'The budget line shows every mix that uses the whole budget; points under it leave money unspent.', 'Budget line 40x + 25y = 1000'),
+  lzNew({id:'gc2', topic:'graph', q:'A supply contract needs at least 60 units of value: 3 per crate of A (x) and 2 per crate of B (y), i.e. 3x + 2y ≥ 60. Do you shade towards O or away from O?', tpl:T.side, p:{a:3, b:2, op:'>=', c:60}}, 'Commerce', 'A minimum order or target is a "≥" constraint: the acceptable plans lie on the far side of the line, away from doing nothing.', 'Minimum order 3x + 2y ≥ 60'),
+  lzNew({id:'gc3', topic:'graph', q:'Machine hours: 2x + y = 100; labour hours: x + 3y = 150. At which plan are both resources fully used?', tpl:T.meet, p:{l1:{a:2, b:1, c:100}, l2:{a:1, b:3, c:150}}}, 'Commerce', 'Where two capacity lines cross, both resources are used to the full: such corners are the usual best plans.', 'Both resources used: 2x + y = 100, x + 3y = 150'),
+  lzNew({id:'gx1', topic:'graph', q:'To graph −x + 2y ≤ 4, do you shade towards O or away from O?', tpl:T.side, p:{a:-1, b:2, op:'<=', c:4}}, 'Exam', '', 'Shade −x + 2y ≤ 4')]),
+ lzrg:() => lzBook(e => e.topic === 'corner').concat(lzBook(e => e.tpl === T.feas), [
+  lzNew(LP('rc1', 'corner', '', PLANTQ, PLANT, o_(30, 20), 'max', 'corners'), 'Commerce', 'Each corner is an extreme plan: make only A, only B, or the mix that uses both storage and labour fully.', 'Workshop: storage and labour'),
+  lzNew(LP('rc2', 'corner', '', FEEDQ, FEED, o_(6, 5), 'min', 'corners'), 'Commerce', 'With "at least" constraints the region is open (unbounded): more feed always meets the need, it just costs more.', 'Poultry feed: protein and minerals (≥)'),
+  lzNew({id:'rc3', topic:'region', q:`${PLANTQ} Is the plan x = 15, y = 20 feasible? (yes / no)`, tpl:T.feas, p:{cons:PLANT, x:15, y:20}}, 'Commerce', 'A manager checks a proposed plan against every limit before approving it.', 'Is 15 A + 20 B feasible?'),
+  lzNew({id:'rx1', topic:'region', q:`${PLANTQ} Is the plan x = 25, y = 12 feasible? (yes / no)`, tpl:T.feas, p:{cons:PLANT, x:25, y:12}}, 'Exam', '', 'Is 25 A + 12 B feasible?')]),
+ lzop:() => lzBook(e => ['e6', 'e11', 'e12', 'e13', 'q7', 'k1', 'k8', 'f1s', 'e7', 'e8', 'e9', 'e10', 'k11', 'k12', 'k13'].includes(e.id), {f1s:['Commerce', 'A trader with limited money and shop space chooses the stock mix that earns the most.'], k8:['Commerce', 'A bakery with limited flour and fat chooses how many cakes of each kind to bake for the largest profit.'], k11:['Commerce', 'When one product\'s profit changes, the best corner can move: managers re-run the LPP when prices change.'],
+   k12:['Book', '', {z:{k:'lzop', cz:[[1, 5], [3, 5], [5, 8], [0, 2]], obj:o_(1, 2), sense:'max', fin:'No', finL:'Is 21 surely the maximum?'}}], k13:['Exam', '', {z:{k:'lzop', cz:[[3, 4], [0, 5]], obj:o_(1, 3), sense:'max', fin:'(c) q = 3p', finL:'With p = 1, q = 3 both corners give 15:'}}]}).concat([
+  lzNew(LP('oc1', 'solve', '', `${PLANTQ} Profit ₹30 per unit of A and ₹20 per unit of B.`, PLANT, o_(30, 20), 'max', 'value'), 'Commerce', 'The best product mix uses both storage and labour fully: 20 of each earns ₹1,000 a week.', 'Workshop: best product mix'),
+  lzNew(LP('oc2', 'solve', '', `${FEEDQ} Feed X costs ₹6 and feed Y ₹5 a kg.`, FEED, o_(6, 5), 'min', 'value'), 'Commerce', 'Least-cost feed mix; the region is unbounded, so the half-plane check confirms the minimum.', 'Poultry feed: least cost'),
+  lzNew(LP('oc3', 'special', '', `${PLANTQ} The profit on A rises to ₹40 (B stays ₹20).`, PLANT, o_(40, 20), 'max', 'value'), 'Exam', '', 'Workshop: profit on A rises to ₹40 (a tie)')]),
+ lzis:() => lzBook(e => e.topic === 'iso', {i12:['Book', '', {k0:300}], i13:['Book', '', {k0:180}]}).concat([
+  lzNew(LP('ie6', 'iso', 'Book Ex 6', '', E6, o_(5, 3), 'max', 'point', {iso:true, q2:'Slide the iso-profit line 5x + 3y = k away from O: which corner does it touch last?'}), 'Book', '', 'Book Ex 6 · iso-profit 5x + 3y'),
+  lzNew(LP('ie11', 'iso', 'Book Ex 11', '', E11, o_(3, 5), 'min', 'point', {iso:true, q2:'Slide the iso-cost line 3x + 5y = k towards O: which point does it touch last?'}), 'Book', '', 'Book Ex 11 · iso-cost 3x + 5y'),
+  lzNew(LP('iq6', 'iso', 'Check your progress Q6(i)', '', Q6[0], o_(3, 2), 'max', 'point', {iso:true, q2:'Slide 3x + 2y = k away from O: which corner does it touch last?'}), 'Book', '', 'Q6(i) · iso-profit 3x + 2y'),
+  lzNew(LP('ic1', 'iso', '', `${PLANTQ} Profit ₹30 per A and ₹20 per B.`, PLANT, o_(30, 20), 'max', 'point', {iso:true, q2:'Slide the iso-profit line 30x + 20y = k away from O: which plan does it touch last?'}), 'Commerce', 'An iso-profit line is every plan with the same profit; pushing it outwards is asking "can we earn more and still fit the limits?"', 'Workshop · iso-profit 30x + 20y'),
+  lzNew(LP('ic2', 'iso', '', `${FEEDQ} Feed X costs ₹6 and feed Y ₹5 a kg.`, FEED, o_(6, 5), 'min', 'point', {iso:true, q2:'Slide the iso-cost line 6x + 5y = k towards O: which mix does it touch last?'}), 'Commerce', 'An iso-cost line is every mix with the same bill; pulling it in until it just touches the region gives the cheapest mix.', 'Poultry feed · iso-cost 6x + 5y'),
+  lzNew(LP('ic3', 'iso', '', 'Bakery: cake A needs 200 g flour and 25 g fat, cake B 100 g flour and 50 g fat; 5 kg flour and 1 kg fat; profit ₹40 and ₹30.', BAK, o_(40, 30), 'max', 'point', {iso:true, q2:'Slide 40x + 30y = k away from O: which plan does it touch last?'}), 'Commerce', 'The bakery\'s best plan is where the profit line leaves the region.', 'Bakery · iso-profit 40x + 30y')])};
+const LZG = {lzfm:['form'], lzgr:['graph'], lzrg:['corner', 'terms'], lzop:['solve', 'special'], lzis:['iso']};
+const lzGen = k => () => { const tp = pick(LZG[k]), g = GEN[tp](), b = buildEx(Object.assign({id:'n' + Math.random().toString(36).slice(2, 8), topic:tp}, g));
+  return {id:b.id, t:'New · ' + lzShort(g.q, 54), tag:'New', q:g.q, steps:b.steps, tpl:g.tpl.name, p:g.p, ans:b.ans, ansText:b.ansText, chk:b.check}; };
+
+/* ----- commerce cards ----- */
+const LZB = {
+ lzfm:[['Product mix', 'Factories decide how much of each product to make when machine hours, labour and material are limited: maximise profit with ≤ constraints.'],
+       ['Diet and feed mix', 'Hospitals, canteens and cattle-feed makers meet minimum nutrients at the least cost: minimise cost with ≥ constraints.'],
+       ['Transport and distribution', 'Cement, milk and FMCG companies ship from plants to depots at the least freight cost; supply = demand, every route ≥ 0.']],
+ lzgr:[['Budget line', 'px + qy = budget shows every affordable mix; the shaded side (≤) is all you can buy without borrowing.'],
+       ['Targets and minimum orders', '"At least" targets (sales, nutrients, contract volumes) shade away from O: doing nothing never meets a target.'],
+       ['Capacity lines', 'Each machine or worker gives one line. Where two lines cross, both are fully used: the plans worth checking first.']],
+ lzrg:[['What the business can actually do', 'The feasible region is every plan that respects all limits at once. A plan outside it needs more money, time or space.'],
+       ['Bottlenecks', 'The lines that form the edges of the region are the binding limits. A constraint that never touches the region (redundant) does not matter.'],
+       ['Extreme plans', 'Corners are the "pure" plans: only one product, or the mix that exhausts two resources. The best plan is always one of them.']],
+ lzop:[['Profit maximisation', 'Evaluate profit at each corner; the largest is the best production plan (if the region is bounded).'],
+       ['Cost minimisation', 'For diet and transport problems the region is often open; the half-plane check makes sure the cheapest corner really is the minimum.'],
+       ['When prices change', 'A new profit rate tilts the objective line. If it becomes parallel to an edge, two plans tie and every mix between them is equally good.']],
+ lzis:[['Same-profit plans', 'Every point on an iso-profit line earns the same. Sliding it shows how far profit can be pushed before the limits stop you.'],
+       ['Reading the slope', 'The slope of the iso-profit line is the trade-off between products: how much of B is worth one unit of A.'],
+       ['Software does the same', 'Spreadsheet Solver and LP software search the corners just like this; with two variables you can see it on the graph.']]};
+
+const LZT = {lzfm:['form', 'Watch it: from the data table to the feasible region', 'Each constraint of the LPP is drawn as soon as it is written; it cuts away the plans that break it. What is left is the feasible region.', 'constraint by constraint'],
+ lzgr:['graph', 'Watch it: graphing an inequality step by step', 'Intercepts → the boundary line → the test point → the shaded half-plane. For two lines, the corner where they cross.', 'step by step'],
+ lzrg:['region', 'Watch it: the feasible region and its corners', 'The constraints are added one at a time; then the corner points appear, each where two boundary lines cross.', 'constraints, then corners'],
+ lzop:['opt', 'Watch it: the corner-point method', 'Z is worked out at every corner; then the best value is ringed and the line Z = best is drawn. On an open region the half-plane check decides.', 'corner by corner'],
+ lzis:['extra', `Watch it: the iso-profit / iso-cost line slides ${NOT}`, 'The dashed line joins plans with the same Z. It slides parallel to itself until it last touches the region.', 'the line slides']};
+Object.entries(LZT).forEach(([k, [tab, title, lead, plab]]) => {
+  const r0 = RD[tab];
+  RD[tab] = () => { const h = r0(), i = h.indexOf('</section>') + '</section>'.length; lzMounting = true;
+    return h.slice(0, i) + `
+ <section class="panel"><h2>${title}</h2><p class="note">${lead}</p>${player(k, plab)}<div class="scene"><div id="${k}G"></div><div id="${k}R"></div></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture and the tool above</h3>${xbox(k, {items:LZI[k], gen:lzGen(k), load:lzLoad(k), label:'Examples', preGen:3})}</section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${LZB[k].map(([a, b]) => bizCard(a, b)).join('')}</div></section>` + h.slice(i); };
+});
+/* ==== end XII10 UPGRADE ==== */
 
 LAB.examples = EX;

@@ -8,10 +8,18 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width':1280, 'height':900}); errs = []
     pg.on('pageerror', lambda e: errs.append('hub: ' + str(e))); pg.on('console', lambda m: m.type == 'error' and 'TUNNEL' not in m.text and 'fonts.g' not in m.text and errs.append(m.text))
     pg.goto(URL); pg.wait_for_timeout(600); pg.screenshot(path=f'{SH}/hub.png', full_page=True)
-    ids = pg.evaluate('DATA.labs.map(l => l.id)')
+    ids = pg.evaluate('DATA.labs.map(l => l.id)'); std_ids = pg.evaluate('DATA.labs.filter(l => l.std).map(l => l.id)')
     for i in ids:
         pg.click(f'.card[data-open="{i}"]'); pg.wait_for_timeout(700)
-        fr = pg.frame_locator('#frame'); n = fr.locator('#tabs [data-tab]').count()
+        fr = pg.frame_locator('#frame')
+        if i in std_ids:  # foundation / standalone lab: click every nav button, check it renders without overflow
+            f = [x for x in pg.frames if x != pg.main_frame][0]; n = fr.locator('nav button').count()
+            for k in range(n): fr.locator('nav button').nth(k).click(); pg.wait_for_timeout(150)
+            sw = f.evaluate('document.documentElement.scrollWidth')
+            print(i, 'STANDALONE nav buttons', n, '| h1:', fr.locator('h1').first.inner_text(), '| frame sw', sw, '| bar:', pg.inner_text('#vprog'), '| hub bar inside frame:', fr.locator('.hubnav').count())
+            if sw > 1280: errs.append(f'{i}: horizontal overflow {sw}')
+            pg.screenshot(path=f'{SH}/{i}.png'); pg.click('#back'); pg.wait_for_timeout(200); continue
+        n = fr.locator('#tabs [data-tab]').count()
         names = [fr.locator('#tabs [data-tab]').nth(k).get_attribute('data-tab') for k in range(n)]
         for t in names: fr.locator(f'#tabs [data-tab="{t}"]').click(); pg.wait_for_timeout(120)
         f = [x for x in pg.frames if x != pg.main_frame][0]
@@ -23,4 +31,10 @@ with sync_playwright() as p:
     m = b.new_page(viewport={'width':390, 'height':800}); m.goto(URL); m.wait_for_timeout(500)
     sw = m.evaluate('document.documentElement.scrollWidth'); print('mobile hub sw', sw); m.screenshot(path=f'{SH}/m_hub.png', full_page=True)
     if sw > 392: errs.append(f'mobile overflow {sw}')
+    for i in std_ids:
+        m.click(f'.card[data-open="{i}"]'); m.wait_for_timeout(800)
+        mf = [x for x in m.frames if x != m.main_frame][0]; fsw = mf.evaluate('document.documentElement.scrollWidth')
+        print('mobile', i, 'frame sw', fsw); m.screenshot(path=f'{SH}/m_{i}.png')
+        if fsw > 390: errs.append(f'mobile {i}: horizontal overflow {fsw}')
+        m.click('#back'); m.wait_for_timeout(200)
     print('ERRORS', errs)

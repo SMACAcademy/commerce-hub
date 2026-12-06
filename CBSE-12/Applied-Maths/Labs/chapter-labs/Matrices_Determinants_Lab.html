@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 12 Applied Mathematics · Chapter 2 · Unit II</div><h1>Matrices & Determinants Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -406,6 +435,70 @@ const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u =
 function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
 
 /* ================= Class XII · Chapter 2 · Matrices and Determinants ================= */
 const NOT = '<span class="badge warn">Not in 2026-27 exam</span>';
@@ -1200,6 +1293,253 @@ RD.sheet = () => `
   <li>Cofactor signs (− at positions 12, 21, 23, 32); forgetting to transpose the cofactor matrix to get adj A; |kA| written as k|A|.</li><li>Not checking |A| ≠ 0 before writing A⁻¹; X = BA⁻¹ instead of A⁻¹B; missing variables not entered as 0.</li>
   <li>Calling every Δ = 0 system "no solution" without looking at Δ<sub>x</sub>, Δ<sub>y</sub>, Δ<sub>z</sub>; skipping the final check A·A⁻¹ = I or substituting back.</li>
   <li>Book slips: Ex 11 prints 0 for entry (3, 3) (it is 1); the cofactor text cites "Example 17, A₁₂ = (−1)(−4)" for Example 18's M₁₂ = −1; the text matrix B = [2 −1 −3; −3 0 5; 1 −1 −2] has det 2, not 0 ("singular" is wrong); the condition for a unique solution should read a₁b₂ − a₂b₁ ≠ 0; Ex 15 is headed P′P but multiplies P·P′ (both = I); property (iv) example is 48 (book 42); property (vi) and Ex 28 name C₁/C₂ and C₂/C₃ where the proportional columns are C₁ and C₃; Ex 32 divides columns but writes R₁ → R₁/a; Ex 34/36 print 1/120 for 11/120 in A⁻¹ and Ex 34 ends "I = AB" (should be I = BA); Ex 38 heading says x, y and z for two unknowns; Ex 45 labels R₃ → R₃ + 3R₂ as "R₂ → R₃ + 3R₂"; Leontief text gives 31950/135 (output is 2130/7); Ex 48 multiplies by 1/10 instead of 10 (outputs 875 and 680, not 70/8 and 34/5); Exercise B Q7 key: 2A − 3B column 1 is −4, 16, −6 (key −5, −8) and its labels i–v do not match the four parts; Exercise C Q5 (ii) and (iii) are the same; Exercise C Q7(iii) key has −2 for −4; Exercise D Q3(e)/Q4(vii) key (1, 2, 3) fits only if the first equation equals 11 — as printed, x = 1, y = 22, z = 13; Exercise E Q1 key |I − A| = 109/200 (it is 113/200); Exercise E Q2 key calls a viable system not viable (|I − A| = 5/24, X = (352, 576)); Exercise E Q4 key's adj(I − A) is wrong (X = (600/19, 1044/19)).</li></ul></section>`;
+
+/* ==================== XII02 UPGRADE (2026-12-06): on every concept tab an animation you can play or scrub, a dropdown of
+   worked examples (book · commerce · exam · new) that loads into the animation and the widget above, and "Commerce in action" cards.
+   Items are built by the SAME templates as the Worked examples tab (T.*), so every number is computed once. ==================== */
+const useg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const ulerp = (a, b, s) => a + (b - a) * s;
+const uMxTxt = s => String(s).replace(/<span class="mxw"><span class="mx( dt)?" style="grid-template-columns:repeat\((\d+),auto\)">((?:<span[^>]*>[^<]*<\/span>)*)<\/span><\/span>/g, (_, d, n, body) => {
+  const c = [...body.matchAll(/<span[^>]*>([^<]*)<\/span>/g)].map(m => m[1]), r = []; for (let i = 0; i < c.length; i += +n) r.push(c.slice(i, i + +n).join(' ')); return (d ? '|' : '[') + r.join('; ') + (d ? '|' : ']'); });
+const uStrip = s => uMxTxt(s).replace(/<[a-zA-Z\/][^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const uShort = (s, n = 58) => { s = uStrip(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const uTxt = (x, y, s, st = '', anc = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anc}" style="font:600 12px var(--f-mono);fill:var(--ink);${st}">${s}</text>`;
+const uSvg = (w, h, g, aria) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${aria}" style="display:block;margin:0 auto;max-width:min(100%, ${Math.round(w * 1.3)}px);height:auto">${g}</svg>`;
+const uLines = arr => `<ol class="steps">${arr.filter(Boolean).map(s => `<li>${s}</li>`).join('')}</ol>`;
+function uIt(e, tag){ const b = buildEx(Object.assign({}, e));
+  return {t:e.t || `${e.src} · ${uShort(e.q, 44)}`, tag, q:e.q, steps:b.steps, ans:b.ans, tgt:b.tgt, ansText:b.ansText, tpl:(e.tpl || {}).name, p:e.p, id:e.id, biz:e.biz, proof:!!b.proof}; }
+const vOut = (k, left, side, res) => { $('#sv-' + k).innerHTML = `<div class="outw">${left}</div>`; $('#sp-' + k).innerHTML = side; $('#sc-' + k).dataset.res = JSON.stringify(res || {}); };
+const vRow = (...h) => `<div class="actions" style="align-items:center;flex-wrap:wrap">${h.join(' ')}</div>`;
+
+/* ---------- scene A: fill the answer matrix cell by cell (sum, scalar, product, power, transpose, split, adjoint, inverse, build) ---------- */
+function vCells(sc, t, k){ const R = sc.R, m = R.length, n = R[0].length, N = m * n, cur = Math.max(0, Math.min(N - 1, Math.floor(t * N - 1e-9))), s = t <= 0 ? 0 : t * N - cur;
+  const shown = x => t >= 1 || x < cur || (x === cur && s >= 0.45), ci = Math.floor(cur / n), cj = cur % n, live = t > 0 && t < 1;
+  const Rd = R.map((r, i) => r.map((x, j) => shown(i * n + j) ? x : '·'));
+  const left = vRow(sc.parts ? sc.parts(live ? ci : -1, live ? cj : -1) : '', sc.parts ? (sc.arrow ? `→ <b>${sc.lab}</b> =` : '=') : `<b>${sc.lab}</b> =`, mx(Rd, {hl:(i, j) => live && i === ci && j === cj ? 2 : 0}));
+  vOut(k, left, uLines([sc.head, live ? `Entry (${ci + 1}, ${cj + 1}): ${sc.txt(ci, cj)}` : t <= 0 ? 'Press Play: the answer is filled in one entry at a time.' : '',
+    t >= 1 ? `All ${N} entries done: <b>${sc.lab} = </b>${mx(R)}` : '', t >= 1 && sc.end ? sc.end : '']), {R});
+}
+/* ---------- scene B: a determinant, expanded term by term (or a minor) ---------- */
+function vDet(sc, t, k){ const A = sc.A, n = A.length, v = mdet(A);
+  if (n === 1){ vOut(k, vRow(mx(A, {det:true})), uLines(['A 1 × 1 determinant is the element itself', t >= 1 ? `<b>|A| = ${q(v)}</b>` : '']), {v}); return; }
+  if (sc.kind === 'minor'){ const {i, j} = sc, Mi = mminor(A, i, j), mv = mdet(Mi), sg = (i + j) % 2 ? -1 : 1, s1 = t >= 0.35, s2 = t >= 0.7, val2 = sc.cof ? cl(sg * mv) : mv;
+    vOut(k, vRow(mx(A, {det:true, hl:(r, c) => r === i && c === j ? 2 : s1 && (r === i || c === j) ? 1 : 0}), s1 ? `→ ${dt(Mi)}` : ''),
+      uLines([`Element a<sub>${i + 1}${j + 1}</sub> = ${q(A[i][j])}`, s1 ? `Delete row ${i + 1} and column ${j + 1}: what is left is the minor` : '', s2 ? `M<sub>${i + 1}${j + 1}</sub> = ${Mi.length === 1 ? q(mv) : m2(Mi) + ' = ' + q(mv)}` : '',
+        t >= 1 ? `<b>${sc.cof ? `A<sub>${i + 1}${j + 1}</sub> = (−1)<sup>${i + j + 2}</sup> × ${pr(mv)} = ${q(val2)}` : `M<sub>${i + 1}${j + 1}</sub> = ${q(mv)}`}</b>` : '']), {v:val2}); return; }
+  if (n === 2){ const s1 = t > 0, s2 = t >= 0.45, a = cl(A[0][0] * A[1][1]), b = cl(A[0][1] * A[1][0]);
+    vOut(k, vRow(mx(A, {det:true, hl:(i, j) => (s2 && t < 1 && i !== j) ? 1 : (s1 && t < 0.45 && i === j) ? 2 : 0})),
+      uLines([`|A| = ad − bc for ${dt(A)}`, s1 ? `Down the main diagonal: (${q(A[0][0])})(${q(A[1][1])}) = ${q(a)}` : '', s2 ? `Up the other diagonal: (${q(A[0][1])})(${q(A[1][0])}) = ${q(b)}` : '', t >= 1 ? `<b>|A| = ${q(a)} − ${pr(b)} = ${q(v)}</b>${v === 0 ? ' — singular' : ''}` : '']), {v}); return; }
+  let line = sc.line, z = -1; const auto = !line; if (!line) for (let r = 0; r < 3; r++){ const zr = A[r].filter(x => x === 0).length, zc = A.filter(w => w[r] === 0).length; if (zr > z){ z = zr; line = ['R', r]; } if (zc > z){ z = zc; line = ['C', r]; } }
+  const cells = [0, 1, 2].map(x => line[0] === 'R' ? [line[1], x] : [x, line[1]]), cur = Math.max(0, Math.min(2, Math.floor(t * 3 - 1e-9))), live = t > 0 && t < 1;
+  const terms = cells.map(([i, j]) => { const sg = (i + j) % 2 ? -1 : 1, Mi = mminor(A, i, j), mv = mdet(Mi); return {i, j, sg, Mi, mv, val:cl(sg * A[i][j] * mv)}; });
+  const done = terms.filter((_, x) => t >= 1 || x < cur || (x === cur && t * 3 - cur >= 0.5)), tm = terms[cur], run = done.reduce((s, x) => s + x.val, 0);
+  vOut(k, vRow(mx(A, {det:true, hl:(i, j) => live && i === tm.i && j === tm.j ? 2 : live && (i === tm.i || j === tm.j) ? 1 : 0}), live ? `${tm.sg > 0 ? '+' : '−'} ${pr(A[tm.i][tm.j])} × ${dt(tm.Mi)}` : ''),
+    uLines([`Expand along ${line[0]}${line[1] + 1} ${auto ? '(it has the most zeros)' : '(as the question asks)'}: place signs ${terms.map(x => x.sg > 0 ? '+' : '−').join(' ')}`,
+      ...done.map(x => `${x.sg > 0 ? '+' : '−'}${pr(A[x.i][x.j])} × [${m2(x.Mi)}] = ${x.sg > 0 ? '+' : '−'}${pr(A[x.i][x.j])} × ${pr(x.mv)} = ${q(x.val)}`),
+      done.length ? `Running total: ${q(cl(run))}` : '', t >= 1 ? `<b>|${sc.nm || 'A'}| = ${terms.map((x, u) => sgn(x.val, !u)).join('')} = ${q(v)}</b>${v === 0 ? ' — singular, no inverse' : ''}` : '']), {v});
+}
+/* ---------- scene C: two lines meeting (2 × 2 systems), a triangle (area / collinear) ---------- */
+function vPlane(sc, t, k){ const W = 340, H = 260;
+  let pts = [], lines = [];
+  if (sc.kind === 'sys'){ const [[a1, b1], [a2, b2]] = sc.A, [c1, c2] = sc.b, D = a1 * b2 - a2 * b1, X = D ? [(c1 * b2 - c2 * b1) / D, (a1 * c2 - a2 * c1) / D] : null;
+    lines = [[a1, b1, c1], [a2, b2, c2]]; const ctr = X || [0, 0], sp = Math.max(4, Math.abs(ctr[0]), Math.abs(ctr[1])) * 1.3;
+    const x0 = ctr[0] - sp, x1 = ctr[0] + sp, y0 = ctr[1] - sp * H / W, y1 = ctr[1] + sp * H / W, PX = x => 20 + (x - x0) / (x1 - x0) * (W - 40), PY = y => H - 20 - (y - y0) / (y1 - y0) * (H - 40);
+    let g = `<rect x="20" y="20" width="${W - 40}" height="${H - 40}" style="fill:var(--paper);stroke:var(--line)"/>`;
+    if (x0 < 0 && x1 > 0) g += `<line x1="${PX(0)}" y1="20" x2="${PX(0)}" y2="${H - 20}" style="stroke:var(--muted)"/>`; if (y0 < 0 && y1 > 0) g += `<line x1="20" y1="${PY(0)}" x2="${W - 20}" y2="${PY(0)}" style="stroke:var(--muted)"/>`;
+    lines.forEach(([a, b, c], u) => { const s = useg(t, u * 0.4, u * 0.4 + 0.4); if (s <= 0) return; let p, r;
+      if (Math.abs(b) > 1e-12){ p = [x0, (c - a * x0) / b]; r = [x1, (c - a * x1) / b]; } else { p = [c / a, y0]; r = [c / a, y1]; }
+      const e = [ulerp(p[0], r[0], s), ulerp(p[1], r[1], s)]; g += `<line x1="${PX(p[0])}" y1="${PY(p[1])}" x2="${PX(e[0])}" y2="${PY(e[1])}" style="stroke:var(--a${u + 1});stroke-width:${u ? 2.5 : 4};${u ? 'stroke-dasharray:7 4' : 'opacity:.75'}"/>`; });
+    if (X && t >= 0.85) g += `<circle cx="${PX(X[0])}" cy="${PY(X[1])}" r="6" style="fill:var(--accent)"/>${uTxt(PX(X[0]) + 8, PY(X[1]) - 8, `(${q(X[0])}, ${q(X[1])})`, 'fill:var(--accent);paint-order:stroke;stroke:var(--paper);stroke-width:4px', PX(X[0]) > W - 110 ? 'end' : 'start')}`;
+    const v = sc.vars || ['x', 'y'], cons = !X && rank(sc.A) === rank(sc.A.map((r, i) => r.concat([sc.b[i]])));
+    $('#sv-' + k).innerHTML = uSvg(W, H, g, 'two lines and where they meet');
+    $('#sp-' + k).innerHTML = uLines([`Each equation is a straight line; a solution is a point on BOTH lines`, `Line 1 (solid): ${eqStr([a1, b1], c1, v)}`, t >= 0.4 ? `Line 2 (dashed): ${eqStr([a2, b2], c2, v)}` : '', t >= 0.85 ? `Δ = ${q(D)}` : '',
+      t >= 1 ? (X ? `<b>They cross once: ${v[0]} = ${q(X[0])}, ${v[1]} = ${q(X[1])}</b> (Δ ≠ 0, unique solution)` : cons ? '<b>The lines are the same line: infinitely many solutions</b> (Δ = 0)' : '<b>The lines are parallel: no solution</b> (Δ = 0, inconsistent)') : '']);
+    $('#sc-' + k).dataset.res = JSON.stringify(X ? {X} : {}); return; }
+  // triangle: area or collinear k
+  let P = sc.P.map(p => p.slice()), kk = null, kv = null;
+  if (sc.kind === 'colk'){ const f = x => mdet(P.map(p => [p[0] === 'k' ? x : p[0], p[1] === 'k' ? x : p[1], 1])), c0 = f(0), c1 = f(1) - c0; kk = -c0 / c1;
+    const start = kk + (Math.abs(kk) > 3 ? kk * 0.6 : 4); kv = ulerp(start, kk, useg(t, 0.2, 1)); P = P.map(p => [p[0] === 'k' ? kv : p[0], p[1] === 'k' ? kv : p[1]]); }
+  const xs = P.map(p => p[0]).concat(sc.kind === 'colk' ? sc.P.map(p => p[0] === 'k' ? kk : p[0]) : []), ys = P.map(p => p[1]).concat(sc.kind === 'colk' ? sc.P.map(p => p[1] === 'k' ? kk : p[1]) : []);
+  const x0 = Math.min(0, ...xs) - 1, x1 = Math.max(0, ...xs) + 1, y0 = Math.min(0, ...ys) - 1, y1 = Math.max(0, ...ys) + 1, S = Math.min((W - 40) / (x1 - x0), (H - 40) / (y1 - y0)), PX = x => 20 + (x - x0) * S, PY = y => H - 20 - (y - y0) * S;
+  let g = `<line x1="${PX(x0)}" y1="${PY(0)}" x2="${PX(x1)}" y2="${PY(0)}" style="stroke:var(--muted)"/><line x1="${PX(0)}" y1="${PY(y0)}" x2="${PX(0)}" y2="${PY(y1)}" style="stroke:var(--muted)"/>`;
+  const Dv = mdet(P.map(p => [p[0], p[1], 1])), ar = Math.abs(Dv) / 2, s = sc.kind === 'area' ? useg(t, 0, 0.6) : 1;
+  if (sc.kind === 'area' && t >= 0.6) g += `<polygon points="${P.map(p => `${PX(p[0])},${PY(p[1])}`).join(' ')}" style="fill:color-mix(in srgb,var(--a2) 30%,transparent)"/>`;
+  [[0, 1], [1, 2], [2, 0]].forEach(([a, b], u) => { const ss = useg(s, u / 3, (u + 1) / 3); if (ss <= 0) return; g += `<line x1="${PX(P[a][0])}" y1="${PY(P[a][1])}" x2="${PX(ulerp(P[a][0], P[b][0], ss))}" y2="${PY(ulerp(P[a][1], P[b][1], ss))}" style="stroke:var(--a1);stroke-width:2.5"/>`; });
+  if (sc.kind === 'colk'){ const fx = sc.P.filter(p => !p.includes('k')); if (fx.length === 2){ const [a0, b0] = fx, ex = (s0, u) => [a0[0] + (b0[0] - a0[0]) * u, a0[1] + (b0[1] - a0[1]) * u], e1 = ex(0, -3), e2 = ex(0, 4);
+    g += `<line x1="${PX(e1[0])}" y1="${PY(e1[1])}" x2="${PX(e2[0])}" y2="${PY(e2[1])}" style="stroke:var(--muted);stroke-dasharray:5 4"/>`; } }
+  P.forEach((p, u) => g += `<circle cx="${PX(p[0])}" cy="${PY(p[1])}" r="5" style="fill:var(--accent)"/>${uTxt(PX(p[0]) + (PX(p[0]) > W - 90 ? -8 : 8), PY(p[1]) - 8, `${'ABC'[u]}(${fmt(p[0], 2)}, ${fmt(p[1], 2)})`, 'font-size:10px;paint-order:stroke;stroke:var(--paper);stroke-width:4px', PX(p[0]) > W - 90 ? 'end' : 'start')}`);
+  $('#sv-' + k).innerHTML = uSvg(W, H, g, 'triangle on the plane');
+  $('#sp-' + k).innerHTML = uLines(sc.kind === 'area' ? [`Δ = |x₁ y₁ 1; x₂ y₂ 1; x₃ y₃ 1| = ${q(Dv)}`, t >= 0.6 ? `Area = ½|Δ| = ½ × ${q(Math.abs(Dv))}` : '', t >= 1 ? `<b>Area = ${q(ar)} sq units</b>` : '']
+    : [`Slide the point with k until the "triangle" is flat: Δ = 0`, `Now k = ${fmt(kv, 3)}: Δ = ${fmt(Dv, 3)}, area ${fmt(ar, 3)}`, t >= 1 ? `<b>k = ${q(kk)}: the three points are collinear</b>` : '']);
+  $('#sc-' + k).dataset.res = JSON.stringify(sc.kind === 'area' ? {area:ar} : {k:kk});
+}
+/* ---------- scene D: frames (row operations, Cramer's determinants, the matrix method, Leontief, short rules) ---------- */
+function vFrames(sc, t, k){ const F = sc.frames, n = F.length, i = Math.max(0, Math.min(n - 1, Math.floor(t * n - 1e-9))), live = t > 0 ? i : 0;
+  const bar = `<div style="display:flex;gap:4px;margin:6px 0">${F.map((_, u) => `<i style="flex:1;height:6px;border-radius:3px;background:${u <= live && t > 0 ? 'var(--accent)' : 'var(--line)'}"></i>`).join('')}</div>`;
+  $('#sv-' + k).innerHTML = `<div class="outw" style="font-size:15px;line-height:1.6;padding:6px 4px"><div class="lbl">${t > 0 ? `Step ${live + 1} of ${n}` : 'Press Play'} · ${F[live][0]}</div>${bar}<div>${t > 0 ? F[live][1] : F[0][1]}</div></div>`;
+  $('#sp-' + k).innerHTML = uLines(F.slice(0, t > 0 ? live + 1 : 0).map(f => sc.brief ? uShort(f[1], 70) : f[0]).concat([t >= 1 && sc.end ? `<b>${sc.end}</b>` : '']));
+  $('#sc-' + k).dataset.res = JSON.stringify(sc.res || {});
+}
+/* ---------- scene E: the Leontief model — flows between two sectors, then the new outputs ---------- */
+function vLeo(sc, t, k){ const {t:tb, D} = sc, nm = (sc.names || ['Sector 1', 'Sector 2']).map(s => s.length > 13 ? s.slice(0, 12) + '…' : s), X0 = [tb[0][2], tb[1][2]];
+  const A = [[tb[0][0] / X0[0], tb[0][1] / X0[1]], [tb[1][0] / X0[0], tb[1][1] / X0[1]]], IA = [[1 - A[0][0], -A[0][1]], [-A[1][0], 1 - A[1][1]]], d = cl(IA[0][0] * IA[1][1] - IA[0][1] * IA[1][0]);
+  const ok = d > 1e-12 && IA[0][0] > 0 && IA[1][1] > 0, Xn = ok ? [cl((IA[1][1] * D[0] - IA[0][1] * D[1]) / d), cl((-IA[1][0] * D[0] + IA[0][0] * D[1]) / d)] : null;
+  const W = 380, H = 280, bx = [40, 230], by = 40, bw = 110, bh = 54, s1 = t >= 0.05, s2 = t >= 0.35, s3 = t >= 0.65, g3 = useg(t, 0.65, 1);
+  const lab = (x, y, s, c, anc = 'middle') => uTxt(x, y, s, `fill:${c};font-size:11px;paint-order:stroke;stroke:var(--paper);stroke-width:4px`, anc);
+  let g = `<defs><marker id="vla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker></defs>`;
+  [0, 1].forEach(i => { g += `<rect x="${bx[i]}" y="${by}" width="${bw}" height="${bh}" rx="8" style="fill:color-mix(in srgb,var(--a${i + 1}) 18%,var(--paper));stroke:var(--a${i + 1});stroke-width:2"/>${uTxt(bx[i] + bw / 2, by + 22, nm[i], 'font-size:11px')}${uTxt(bx[i] + bw / 2, by + 40, `output ${q(X0[i])}`, 'font-size:10px;fill:var(--muted)')}`; });
+  if (s1){ const own = [tb[0][0], tb[1][1]];
+    g += `<path d="M${bx[0] + bw} ${by + 16} L${bx[1]} ${by + 16}" style="stroke:var(--muted);stroke-width:2" marker-end="url(#vla)"/>${lab(190, by + 10, s2 ? `${tb[0][1]} (a₁₂ = ${q(A[0][1])})` : tb[0][1], 'var(--a1)')}`;
+    g += `<path d="M${bx[1]} ${by + 40} L${bx[0] + bw} ${by + 40}" style="stroke:var(--muted);stroke-width:2" marker-end="url(#vla)"/>${lab(190, by + 56, s2 ? `${tb[1][0]} (a₂₁ = ${q(A[1][0])})` : tb[1][0], 'var(--a2)')}`;
+    [0, 1].forEach(i => g += lab(bx[i] + bw / 2, by - 8, `uses own ${own[i]}${s2 ? ` (a${i ? '₂₂' : '₁₁'} = ${q(A[i][i])})` : ''}`, 'var(--ink)')); }
+  [0, 1].forEach(i => { g += `<path d="M${bx[i] + bw / 2} ${by + bh} L${bx[i] + bw / 2} ${by + bh + 26}" style="stroke:var(--accent);stroke-width:2" marker-end="url(#vla)"/>${lab(bx[i] + bw / 2, by + bh + 40, `final demand ${q(D[i])}`, 'var(--accent)')}`; });
+  if (s3){ const top = Math.max(...X0, ...(Xn || [0])), base = H - 14, hmax = 100;
+    [0, 1].forEach(i => { const hv = ok ? ulerp(X0[i], Xn[i], g3) : X0[i], h = hv / top * hmax, x = bx[i] + 25;
+      g += `<rect x="${x}" y="${base - h}" width="60" height="${h}" style="fill:var(--a${i + 1});opacity:.75"/>${lab(x + 30, base - h - 5, ok ? `X${i ? '₂' : '₁'} = ${fmt(hv, 2)}` : 'not viable', ok ? 'var(--ink)' : 'var(--neg)')}`; });
+    g += `<line x1="20" y1="${base}" x2="${W - 20}" y2="${base}" style="stroke:var(--line)"/>`; }
+  $('#sv-' + k).innerHTML = uSvg(W, H, g, 'two-sector input-output model');
+  $('#sp-' + k).innerHTML = uLines(['Arrows: what each sector supplies to the other; each sector also uses some of its own output', s2 ? `Technology matrix: a<sub>ij</sub> = flow ÷ output of the BUYING sector j: A = ${mx(A)}` : '',
+    s3 ? `I − A = ${mx(IA)}, |I − A| = ${q(d)} ${ok ? '> 0 and the diagonal is positive: viable (Hawkins–Simon)' : '— a Hawkins–Simon condition fails: not viable'}` : '',
+    t >= 1 ? (ok ? `<b>X = (I − A)⁻¹D = (${q(Xn[0])}, ${q(Xn[1])})</b>` : '<b>Not viable</b>') : '']);
+  $('#sc-' + k).dataset.res = JSON.stringify(ok ? {X:Xn} : {});
+}
+const vScene = (sc, t, k) => (sc.kind === 'leo' ? vLeo : sc.kind === 'cells' ? vCells : sc.kind === 'det' || sc.kind === 'minor' ? vDet : sc.kind === 'sys' || sc.kind === 'area' || sc.kind === 'colk' ? vPlane : vFrames)(sc, t, k);
+
+/* ---------- which scene for which example ---------- */
+function vSc(it){ const p = it.p || {}, tp = it.tpl;
+  const hl1 = (A, f) => mx(A, {hl:f});
+  if (tp === 'mul'){ const {A, B} = p, nA = p.nA || 'A', nB = p.nB || 'B'; if (A[0].length !== B.length) return {kind:'frames', frames:[['Check the orders', `${nA} is ${A.length} × ${A[0].length}, ${nB} is ${B.length} × ${B[0].length}`], ['Columns ≠ rows', `${A[0].length} ≠ ${B.length}: ${nA}${nB} is <b>not defined</b>`]]};
+    return {kind:'cells', R:mmul(A, B), lab:nA + nB, key:'R', head:`(${A.length} × ${A[0].length})(${B.length} × ${B[0].length}) = ${A.length} × ${B[0].length}: each entry is a ROW of ${nA} times a COLUMN of ${nB}`,
+      parts:(i, j) => hl1(A, r => r === i ? 1 : 0) + hl1(B, (r, c) => c === j ? 2 : 0), txt:(i, j) => `row ${i + 1} × column ${j + 1} = ${A[i].map((a, s) => `(${q(a)})(${q(B[s][j])})`).join(' + ')} = <b>${q(mmul(A, B)[i][j])}</b>`}; }
+  if (tp === 'lin'){ const tm = p.terms, R = mlin(tm.map(([c,, A]) => [c, A]));
+    return {kind:'cells', R, lab:linLab(tm), key:'R', head:'Same order, so combine the entries in the same position', parts:(i, j) => tm.map(([c, nm, A]) => `${linLab([[c, nm]])}: ${hl1(A, (r, s) => r === i && s === j ? 1 : 0)}`).join(' '),
+      txt:(i, j) => `${tm.map(([c,, A], u) => `${u ? (c < 0 ? ' − ' : ' + ') : c < 0 ? M : ''}${Math.abs(c) === 1 ? '' : q(Math.abs(c)) + '×'}${pr(A[i][j])}`).join('')} = <b>${q(R[i][j])}</b>`}; }
+  if (tp === 'poly'){ const A = p.A, Pw = [idm(A.length), A]; for (let s = 2; s <= 3; s++) Pw.push(mmul(Pw[s - 1], A)); const R = mlin(p.terms.map(([s, c]) => [c, Pw[s]])), nm = s => s === 0 ? 'I' : s === 1 ? 'A' : 'A' + ['', '', '²', '³'][s];
+    return {kind:'cells', R, lab:p.lab, key:'R', head:`First A² = A·A${p.terms.some(([s]) => s === 3) ? ', A³ = A²·A' : ''} (row × column); then combine entry by entry`, parts:(i, j) => [...new Set(p.terms.map(([s]) => s))].filter(s => s > 0).map(s => `${nm(s)} = ${hl1(Pw[s], (r, c) => r === i && c === j ? 1 : 0)}`).join(' '),
+      txt:(i, j) => `${p.terms.map(([s, c], u) => `${u ? (c < 0 ? ' − ' : ' + ') : c < 0 ? M : ''}${Math.abs(c) === 1 ? '' : q(Math.abs(c))}${nm(s)}<sub>${i + 1}${j + 1}</sub>`).join('')} = <b>${q(R[i][j])}</b>`, end:isZero(R) ? 'Every entry is 0: the zero matrix O.' : ''}; }
+  if (tp === 'tr'){ const A = p.A, R = mT(A); return {kind:'cells', arrow:true, R, lab:(p.nm || 'A') + '′', key:'R', head:`Row i of ${p.nm || 'A'} becomes column i: an ${A.length} × ${A[0].length} matrix turns into ${A[0].length} × ${A.length}`, parts:(i, j) => hl1(A, (r, c) => r === j && c === i ? 2 : 0), txt:(i, j) => `(A′)<sub>${i + 1}${j + 1}</sub> = a<sub>${j + 1}${i + 1}</sub> = <b>${q(R[i][j])}</b>`}; }
+  if (tp === 'split'){ const A = p.A, At = mT(A), sg = p.part === 'P' ? 1 : -1, R = mmap(mlin([[1, A], [sg, At]]), x => cl(x / 2));
+    return {kind:'cells', arrow:true, R, lab:p.part, key:'R', head:p.part === 'P' ? 'P = ½(A + A′): average each entry with its mirror image' : 'Q = ½(A − A′): half the difference between each entry and its mirror image', parts:(i, j) => `A = ${hl1(A, (r, c) => r === i && c === j ? 1 : r === j && c === i ? 2 : 0)}`,
+      txt:(i, j) => `½(a<sub>${i + 1}${j + 1}</sub> ${sg > 0 ? '+' : '−'} a<sub>${j + 1}${i + 1}</sub>) = ½(${q(A[i][j])} ${sg > 0 ? '+' : '−'} ${pr(A[j][i])}) = <b>${q(R[i][j])}</b>`, end:p.part === 'P' ? 'P′ = P: symmetric.' : 'Q′ = −Q and the diagonal is 0: skew-symmetric.'}; }
+  if (tp === 'build'){ const R = T.build(p).tgt, f = (i, j) => p.rule === 'lin' ? `(${p.a * (i + 1)} + ${p.b * (j + 1)})` : p.rule === 'sq' ? `(${p.a * (i + 1)} + ${p.b * (j + 1)})²` : `|${p.a * (i + 1)} − ${p.b * (j + 1)}|`;
+    return {kind:'cells', R, lab:'A', key:'R', head:`Put i = row number and j = column number into a<sub>ij</sub> = ${buildLab(p.rule, p.a, p.b, p.d)}`, txt:(i, j) => `a<sub>${i + 1}${j + 1}</sub> = ${f(i, j)}${p.d === 1 ? '' : '/' + p.d} = <b>${q(R[i][j])}</b>`}; }
+  if (tp === 'adj' || tp === 'inv'){ const A = p.A, d = mdet(A), Cf = mcof(A);
+    if (tp === 'inv' && Math.abs(d) < 1e-12) return {kind:'det', A, end:'singular'};
+    const R = tp === 'adj' && p.cofOnly ? Cf : tp === 'adj' ? mT(Cf) : mmap(mT(Cf), x => cl(x / d)), tw = tp === 'adj' && p.cofOnly;
+    return {kind:'cells', arrow:true, R, lab:tw ? 'cofactor matrix' : tp === 'adj' ? 'adj A' : 'A⁻¹', key:'R', head:tw ? 'Each entry is a cofactor: delete its row and column, take the determinant, apply the place sign' : `adj A = TRANSPOSE of the cofactor matrix, so entry (i, j) is the cofactor of a<sub>ji</sub>${tp === 'inv' ? `; then divide by |A| = ${q(d)}` : ''}`,
+      parts:(i, j) => { const [r, c] = tw ? [i, j] : [j, i]; return mx(A, {det:false, hl:(x, y) => x === r && y === c ? 2 : (x === r || y === c) ? 1 : 0}); },
+      txt:(i, j) => { const [r, c] = tw ? [i, j] : [j, i], Mi = mminor(A, r, c); return `cofactor of a<sub>${r + 1}${c + 1}</sub> = (−1)<sup>${r + c + 2}</sup> × ${A.length === 2 ? q(Mi[0][0]) : `[${m2(Mi)}]`} = ${q(Cf[r][c])}${tp === 'inv' ? ` ⇒ ÷ ${pr(d)} = <b>${q(R[i][j])}</b>` : ''}`; }}; }
+  if (tp === 'det' || tp === 'pzero') return {kind:'det', A:p.A, nm:p.nm, line:p.line, key:'v'};
+  if (tp === 'minor') return {kind:'minor', A:p.A, i:p.i, j:p.j, cof:p.cof, key:'v'};
+  if ((tp === 'sinv' || tp === 'cramer' || tp === 'rowred') && p.A.length === 2 && tp !== 'rowred') return {kind:'sys', A:p.A, b:p.b, vars:p.vars, key:Math.abs(mdet(p.A)) > 1e-12 ? 'X' : null};
+  if (tp === 'cramer' || (tp === 'sinv' && Math.abs(mdet(p.A)) < 1e-12)){ const A = p.A, b = p.b, v = p.vars || VARS.slice(0, A.length), D = mdet(A), Ds = v.map((_, j) => mdet(withCol(A, j, b)));
+    return {kind:'frames', frames:[['Δ = |A|', `Δ = ${dt(A)} = <b>${q(D)}</b>`], ...v.map((nm, j) => [`Δ<sub>${nm}</sub>: column ${j + 1} replaced by the constants`, `Δ<sub>${nm}</sub> = ${mx(withCol(A, j, b), {det:true, hl:(r, c) => c === j ? 2 : 0})} = <b>${q(Ds[j])}</b>`]),
+      ['Divide', D ? v.map((nm, j) => `${nm} = Δ<sub>${nm}</sub>/Δ = ${q(Ds[j])}/${pr(D)} = <b>${q(cl(Ds[j] / D))}</b>`).join('<br>') : 'Δ = 0: no unique solution — look at the other Δ\'s (see the steps)']],
+      res:D ? {X:Ds.map(x => cl(x / D))} : {}, key:D ? 'X' : null, end:D ? 'Unique solution' : ''}; }
+  if (tp === 'sinv'){ const A = p.A, b = p.b, d = mdet(A), J = madj(A), Jb = mmul(J, col(b)), X = Jb.map(r => cl(r[0] / d)), v = p.vars || VARS.slice(0, A.length);
+    return {kind:'frames', frames:[['Write AX = B', `${mx(A)}${mx(col(v))} = ${mx(col(b))}`], ['|A| ≠ 0, so A⁻¹ exists', `|A| = ${q(d)}`], ['adj A (transposed cofactors)', `adj A = ${mx(J)}`], ['X = A⁻¹B = (1/|A|) (adj A) B', `(1/${q(d)}) ${mx(J)}${mx(col(b))} = (1/${q(d)}) ${mx(Jb)}`], ['Read off the answer', `${mx(col(v))} = ${mx(col(X))}`]],
+      res:{X}, key:'X', end:v.map((nm, i) => `${nm} = ${q(X[i])}`).join(', ')}; }
+  if (tp === 'area') return {kind:'area', P:p.P, key:'area'};
+  if (tp === 'colk') return {kind:'colk', P:p.P, key:'k'};
+  if (tp === 'leo') return {kind:'leo', t:p.t, D:p.D, names:p.names, key:it.tgt === 'nv' ? null : 'X'};
+  // everything else (row operations, Leontief, short rules, orders, hand-solved questions): the template's own working, one step per frame
+  const st = it.steps; return {kind:'frames', brief:true, frames:st.map((s, u) => [u === st.length - 1 ? 'Answer' : `Step ${u + 1}`, s])};
+}
+function vLoadWidget(k, it, sc){ const p = it.p || {}, fire = id => { const e = document.getElementById(id); if (e) e.dispatchEvent(new Event('input', {bubbles:true})); }, sv = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
+  if (k === 'ops' && it.tpl === 'mul'){ edSet('oA', p.A); edSet('oB', p.B); sv('oOp', 'AB'); fire('opsP'); }
+  if (k === 'ops' && it.tpl === 'lin' && p.terms.length === 2){ edSet('oA', p.terms[0][2]); edSet('oB', p.terms[1][2]); sv('oK', p.terms[0][0]); sv('oL', p.terms[1][0]); sv('oOp', 'lin'); fire('opsP'); }
+  if (k === 'ops' && it.tpl === 'poly'){ edSet('oA', p.A); edSet('oB', p.A); sv('oOp', 'A2'); fire('opsP'); }
+  if (k === 'trans' && (it.tpl === 'tr' || it.tpl === 'split')){ edSet('tA', p.A); fire('trP'); }
+  if (k === 'det' && (it.tpl === 'det' || it.tpl === 'minor') && p.A.length <= 3){ edSet('dA', p.A); fire('dtP'); }
+  if (k === 'inv' && /^(adj|inv|rinv)$/.test(it.tpl)){ edSet('iA', p.A); sv('iM', it.tpl === 'rinv' ? 'row' : 'adj'); fire('ivP'); }
+  if (k === 'solve' && /^(sinv|cramer|rowred)$/.test(it.tpl)){ sv('sN', String(p.A.length)); edSet('sA', p.A); edSet('sB', col(p.b)); sv('sM', it.tpl === 'cramer' ? 'cr' : it.tpl === 'rowred' ? 'row' : 'inv'); fire('svP'); }
+  if (k === 'extra' && it.tpl === 'area'){ p.P.forEach((pt, u) => { sv('ax' + u, pt[0]); sv('ay' + u, pt[1]); }); fire('arP'); }
+  if (k === 'extra' && it.tpl === 'leo'){ [p.t[0][0], p.t[0][1], p.t[0][2], p.t[1][0], p.t[1][1], p.t[1][2], p.D[0], p.D[1]].forEach((x, u) => sv(['l11', 'l12', 'lX1', 'l21', 'l22', 'lX2', 'lD1', 'lD2'][u], x)); fire('leP'); }
+}
+
+/* ---------- commerce + exam items (same templates as the book items) ---------- */
+const VX = {
+ ops:{com:[
+  {t:'Daily revenue = sales × prices', q:'A stationery shop sells pens at ₹12, notebooks at ₹27 and files at ₹40. On Monday it sold 10 pens, 6 notebooks and 4 files; on Tuesday 8, 9 and 2. Write the sales as a 2 × 3 matrix S and the prices as a column P; find SP, the revenue of each day.', tpl:T.mul, p:{A:[[10, 6, 4], [8, 9, 2]], B:[[12], [27], [40]], nA:'S', nB:'P'}, biz:'Quantity matrix × price column = revenue column: the way a billing system totals many bills at once.'},
+  {t:'Cost of materials for two products', q:'A chair needs 5 kg of wood and 3 hours of labour; a table needs 12 kg and 8 hours. Wood costs ₹300 per kg and labour ₹150 per hour. Find the cost of one chair and one table as a matrix product.', tpl:T.mul, p:{A:[[5, 3], [12, 8]], B:[[300], [150]], nA:'U', nB:'C'}, biz:'Bill of materials (inputs per unit) × input prices = cost per unit: the first step of costing in a factory.'},
+  {t:'Two branches: total sales', q:'Sales (in units) of two products in two months — Branch A: [120 80; 95 60], Branch B: [140 70; 100 75]. Find the combined sales A + B.', tpl:T.lin, p:{terms:[[1, 'A', [[120, 80], [95, 60]]], [1, 'B', [[140, 70], [100, 75]]]]}, biz:'Adding matrices of the same shape adds every position at once: consolidating branch reports.'},
+  {t:'A 10% price rise', q:'Price matrix of two items in two cities: P = [200 350; 120 90] (₹). Every price rises by 10%. Find the new price matrix 1.1P.', tpl:T.lin, p:{terms:[[1.1, 'P', [[200, 350], [120, 90]]]]}, biz:'A scalar multiple changes every entry by the same factor: price revisions, tax and currency conversion.'},
+  {t:'Profit = revenue − cost', q:'Revenue R = [5000 6200; 4100 3900] and cost C = [3500 4000; 3600 4200] (₹) for two products in two months. Find the profit matrix R − C. Which entry is a loss?', tpl:T.lin, p:{terms:[[1, 'R', [[5000, 6200], [4100, 3900]]], [-1, 'C', [[3500, 4000], [3600, 4200]]]]}, biz:'Subtracting a cost matrix from a revenue matrix gives profit for every product and month; a negative entry is a loss.'}],
+  exam:[
+  {t:'AB for two 2 × 2 matrices', q:'A = [2 −1; 3 4], B = [1 2; −3 0]. Find AB.', tpl:T.mul, p:{A:[[2, -1], [3, 4]], B:[[1, 2], [-3, 0]]}},
+  {t:'Show A² − 7I = O', q:'A = [1 2; 3 −1]. Find A² − 7I.', tpl:T.poly, p:{A:[[1, 2], [3, -1]], terms:[[2, 1], [0, -7]], lab:'A² − 7I'}},
+  {t:'Build a 2 × 3 matrix from a rule', q:'Construct the 2 × 3 matrix with a<sub>ij</sub> = |2i − j|.', tpl:T.build, p:{rule:'abs', a:2, b:1, d:1, m:2, n:3}},
+  {t:'Is AB defined? (2 × 3)(2 × 2)', q:'A = [1 0 2; −1 3 1], B = [2 1; 0 4]. Find AB if it is defined.', tpl:T.mul, p:{A:[[1, 0, 2], [-1, 3, 1]], B:[[2, 1], [0, 4]]}},
+  {t:'All orders for 18 elements', q:'A matrix has 18 elements. Write all its possible orders.', tpl:T.orders, p:{N:18, count:false}}]},
+ trans:{com:[
+  {t:'Shop × product table turned round', q:'Sales of three products in two shops: S = [12 7 9; 4 15 6] (rows = shops). Write the product-by-shop table S′.', tpl:T.tr, p:{A:[[12, 7, 9], [4, 15, 6]], nm:'S'}, biz:'Transposing a report swaps its rows and columns — the same data seen product-first instead of shop-first.'},
+  {t:'Two-way trade: the symmetric part', q:'Goods sent between three branches (row → column, in lakh ₹): A = [0 5 8; 3 0 2; 6 4 0]. Find the symmetric part P = ½(A + A′), the average flow each way.', tpl:T.split, p:{A:[[0, 5, 8], [3, 0, 2], [6, 4, 0]], part:'P'}, biz:'P shows the typical two-way trade between each pair of branches.'},
+  {t:'Two-way trade: the net imbalance', q:'Same trade matrix A = [0 5 8; 3 0 2; 6 4 0]. Find the skew-symmetric part Q = ½(A − A′): the net imbalance between each pair.', tpl:T.split, p:{A:[[0, 5, 8], [3, 0, 2], [6, 4, 0]], part:'Q'}, biz:'Q is skew-symmetric: what one branch is owed, the other owes — like a net settlement between branches.'}],
+  exam:[
+  {t:'Skew part of a 3 × 3', q:'A = [2 4 −6; 7 3 5; 1 −2 4]. Find the skew-symmetric part Q = ½(A − A′).', tpl:T.split, p:{A:[[2, 4, -6], [7, 3, 5], [1, -2, 4]], part:'Q'}},
+  {t:'Transpose of a 3 × 2', q:'Find the transpose of A = [1 −2; 0 5; 3 4].', tpl:T.tr, p:{A:[[1, -2], [0, 5], [3, 4]]}},
+  {t:'Symmetric part of a 2 × 2', q:'A = [3 5; 1 −1]. Find P = ½(A + A′).', tpl:T.split, p:{A:[[3, 5], [1, -1]], part:'P'}}]},
+ det:{com:[
+  {t:'Can the two prices be found?', q:'Two cost equations have coefficient matrix A = [2 3; 4 6]. Find |A|. Can the two unit prices be found uniquely?', tpl:T.det, p:{A:[[2, 3], [4, 6]]}, biz:'|A| = 0 means the two equations carry the same information (one is a multiple of the other): the prices cannot be pinned down.'},
+  {t:'A 3-product production plan', q:'The machine-hours matrix of a plan for three products is A = [2 1 3; 1 4 2; 3 2 1]. Find |A| to check whether the plan has a unique solution.', tpl:T.det, p:{A:[[2, 1, 3], [1, 4, 2], [3, 2, 1]]}, biz:'A non-zero determinant guarantees one production plan meets the machine hours exactly.'},
+  {t:'Find k that breaks the system', q:'For what k is the matrix [4 6; k 9] singular (so the pricing equations fail)?', tpl:T.singk, p:{a:4, b:6, d:9}, biz:'A planner checks which parameter value makes a model collapse (determinant 0) before relying on it.'}],
+  exam:[
+  {t:'A triangular determinant', q:'Find |A| for A = [1 2 3; 0 4 5; 0 0 6].', tpl:T.det, p:{A:[[1, 2, 3], [0, 4, 5], [0, 0, 6]]}},
+  {t:'Cofactor A₂₃', q:'For A = [2 −1 4; 0 3 1; 5 2 −2], find the cofactor A<sub>23</sub>.', tpl:T.minor, p:{A:[[2, -1, 4], [0, 3, 1], [5, 2, -2]], i:1, j:2, cof:true}},
+  {t:'Minor M₃₁', q:'For A = [1 3 −2; 4 0 5; 2 −1 6], find the minor M<sub>31</sub>.', tpl:T.minor, p:{A:[[1, 3, -2], [4, 0, 5], [2, -1, 6]], i:2, j:0}}]},
+ inv:{com:[
+  {t:'Decoding matrix for order codes', q:'A shop encodes order codes with E = [3 1; 5 2]. Find the decoding matrix E⁻¹.', tpl:T.inv, p:{A:[[3, 1], [5, 2]]}, biz:'Hill-cipher style coding: multiply by E to encode, by E⁻¹ to decode. It only works if |E| ≠ 0.'},
+  {t:'Inverse of a 3 × 3 mixing matrix', q:'A blending matrix is A = [1 0 1; 0 2 1; 1 1 1]. Find A⁻¹ (it undoes the blend).', tpl:T.inv, p:{A:[[1, 0, 1], [0, 2, 1], [1, 1, 1]]}, biz:'If outputs = A × inputs, then inputs = A⁻¹ × outputs: work back from the targets to what must go in.'},
+  {t:'adj of a 2 × 2 cost matrix', q:'Find adj A for A = [4 −3; 2 1].', tpl:T.adj, p:{A:[[4, -3], [2, 1]]}, biz:'For 2 × 2: swap the diagonal, change the signs of the other two — the fastest route to an inverse.'}],
+  exam:[
+  {t:'A singular matrix', q:'Find A⁻¹ for A = [6 4; 3 2], if it exists.', tpl:T.inv, p:{A:[[6, 4], [3, 2]]}},
+  {t:'Inverse of [2 5; 1 3]', q:'Find A⁻¹ for A = [2 5; 1 3].', tpl:T.inv, p:{A:[[2, 5], [1, 3]]}},
+  {t:'adj of a 3 × 3', q:'Find adj A for A = [1 2 0; 0 1 3; 2 0 1].', tpl:T.adj, p:{A:[[1, 2, 0], [0, 1, 3], [2, 0, 1]]}}]},
+ solve:{com:[
+  {t:'Price of a pen and a notebook', q:'3 pens and 2 notebooks cost ₹110; 5 pens and 4 notebooks cost ₹200. Find the price of each (x = pen, y = notebook) by the matrix method.', tpl:T.sinv, p:{A:[[3, 2], [5, 4]], b:[110, 200], vars:['x', 'y']}, biz:'Two bills with the same items fix both prices: the matrix method does it for any number of items.'},
+  {t:'Investing ₹50,000 in three funds', q:'₹50,000 is split among funds paying 6%, 8% and 10% (amounts x, y, z). The yearly interest is ₹4,100 and y is ₹10,000 more than z. Solve x + y + z = 50000, 6x + 8y + 10z = 410000, y − z = 10000 by the matrix method.', tpl:T.sinv, p:{A:[[1, 1, 1], [6, 8, 10], [0, 1, -1]], b:[50000, 410000, 10000]}, biz:'Portfolio splits, budget allocations and award amounts are all "three unknowns, three facts" problems.'},
+  {t:'Output of two products', q:'Two products use machine hours 2x + y = 1400 and labour hours x + 3y = 1700. Find the outputs x and y by Cramer\'s rule.', tpl:T.cramer, p:{A:[[2, 1], [1, 3]], b:[1400, 1700], vars:['x', 'y']}, biz:'Using every machine hour and labour hour fully: the plan where both lines meet.'},
+  {t:'Units of three items sold', q:'A trader sold x, y, z hundred units of three items: x + y + z = 9, 2x − y + z = 5, x + 2y − z = 4. Solve by Cramer\'s rule.', tpl:T.cramer, p:{A:[[1, 1, 1], [2, -1, 1], [1, 2, -1]], b:[9, 5, 4]}, biz:'Cramer\'s rule gives each unknown directly as a ratio of two determinants.'}],
+  exam:[
+  {t:'Parallel lines: no solution', q:'Solve 2x + 3y = 5, 4x + 6y = 9 by Cramer\'s rule.', tpl:T.cramer, p:{A:[[2, 3], [4, 6]], b:[5, 9], vars:['x', 'y']}},
+  {t:'2x − y = 3, x + 2y = 4', q:'Solve 2x − y = 3, x + 2y = 4 by the matrix method.', tpl:T.sinv, p:{A:[[2, -1], [1, 2]], b:[3, 4], vars:['x', 'y']}},
+  {t:'Same line: infinitely many', q:'Solve x + 2y = 3, 2x + 4y = 6 by Cramer\'s rule.', tpl:T.cramer, p:{A:[[1, 2], [2, 4]], b:[3, 6], vars:['x', 'y']}}]},
+ extra:{com:[
+  {t:'Farm plot area', q:'A farm plot has corners (0, 0), (40, 0) and (25, 30) (metres). Find its area with a determinant.', tpl:T.area, p:{P:[[0, 0], [40, 0], [25, 30]]}, biz:'Surveyors and land records find plot areas from corner coordinates exactly this way.'},
+  {t:'Agriculture and manufacturing (Leontief)', q:'Agriculture: 50 units used by itself, 25 by manufacturing, total output 100. Manufacturing: 25 used by agriculture, 50 by itself, total output 100. Is the economy viable? Find the output for a new final demand of 30 and 60.', tpl:T.leo, p:{t:[[50, 25, 100], [25, 50, 100]], D:[30, 60], names:['Agriculture', 'Manufacturing']}, biz:'Planners use input–output tables to see how much each sector must produce to meet final demand.'}],
+  exam:[
+  {t:'Row reduction: x + 2y = 5, 3x − y = 1', q:'Solve x + 2y = 5, 3x − y = 1 by row reduction.', tpl:T.rowred, p:{A:[[1, 2], [3, -1]], b:[5, 1]}},
+  {t:'|2A| for a 3 × 3 with |A| = 4', q:'A is 3 × 3 and |A| = 4. Find |2A|.', tpl:T.pk, p:{n:3, d:4, k:2}}]},
+};
+const VBIZ = {
+ ops:[['Billing in one step', 'Quantities × prices as a matrix product gives every customer\'s bill (or every day\'s revenue) at once.'], ['Consolidating reports', 'Branch sales tables of the same shape are added entry by entry; a price rise is a scalar multiple.'], ['Costing', 'Inputs per unit × input prices = cost per unit: the bill-of-materials calculation.']],
+ trans:[['Turning a report round', 'A′ shows the same data the other way: shops × products becomes products × shops.'], ['Two-way flows', 'Trade or transfers between branches split into a symmetric part (average flow) and a skew part (net imbalance).'], ['Correlation and distance tables', 'Tables where (i, j) = (j, i), like distances between cities, are symmetric matrices.']],
+ det:[['Is the model solvable?', '|A| ≠ 0 ⇔ the system of equations has exactly one solution: check before you solve.'], ['Redundant information', '|A| = 0 means one equation repeats the others — two bills that are multiples of each other fix nothing new.'], ['Scaling', '|kA| = kⁿ|A|: scaling every row of a 3 × 3 model by 2 multiplies the determinant by 8.']],
+ inv:[['Working backwards', 'If outputs = A × inputs, then inputs = A⁻¹ × outputs: from targets to what is needed.'], ['Codes and ciphers', 'Encoding with a matrix and decoding with its inverse (Hill cipher) — only possible when |A| ≠ 0.'], ['Leontief planning', 'X = (I − A)⁻¹D: the inverse turns final demand into the output each sector must produce.']],
+ solve:[['Prices from bills', 'Several bills with the same items give a system AX = B for the unknown prices.'], ['Allocation problems', 'Splitting a budget, investment or award among options with conditions: three equations, three unknowns.'], ['Break-even and capacity', 'Using every machine hour and labour hour: the point where the lines meet.']],
+ extra:[['Land and plot areas', 'Area = ½|Δ| from corner coordinates: used in surveying and land records.'], ['Input–output economics', 'The Leontief model links sectors of an economy; Hawkins–Simon says whether the plan is viable.'], ['Row operations in software', 'Spreadsheets and accounting software solve large systems by row reduction, not by cofactors.']],
+};
+const VTAB = {
+ ops:{topics:['mat', 'alg'], title:'Watch it: the answer matrix fills in, one entry at a time', note:'Pick an example: each entry lights up with the row and column (or the positions) it comes from.', pl:'build the answer'},
+ trans:{topics:['tr'], title:'Watch it: rows become columns', note:'Pick an example: each entry of the answer is taken from its mirror position.', pl:'transpose'},
+ det:{topics:['det'], title:'Watch it: expand the determinant term by term', note:'Pick an example: the element, its deleted row and column and its minor light up, and the running total builds the answer.', pl:'expand'},
+ inv:{topics:['inv'], title:'Watch it: cofactors → adj A → A⁻¹', note:'Pick an example: each entry of adj A (or A⁻¹) is a cofactor from the TRANSPOSED position.', pl:'build the inverse'},
+ solve:{topics:['sys', 'cram'], title:'Watch it: where the lines meet (or Cramer\'s determinants)', note:'Pick an example: two equations are two lines; three equations go through Δ, Δx, Δy, Δz or X = A⁻¹B step by step.', pl:'solve'},
+ extra:{topics:['area', 'prop', 'elem', 'leo'], title:'Watch it: triangles, row operations and the Leontief model', note:'Pick an example: the picture draws the triangle or plays the working one step at a time.', pl:'play'},
+};
+const vItems = k => EX.filter(e => VTAB[k].topics.includes(e.topic)).map(e => uIt(e, 'Book')).concat(VX[k].com.map(e => uIt(e, 'Commerce')), VX[k].exam.map(e => uIt(e, 'Exam')));
+const vGen = k => () => { const tp = pick(VTAB[k].topics), g = GEN[tp](); return uIt(Object.assign({t:'New · ' + uShort(g.q, 48)}, g), 'New'); };
+function vLoad(k, it){ const sc = vSc(it); it.sc = sc;
+  try { vLoadWidget(k, it, sc); } catch (e) { /* the widget above keeps its own values */ }
+  const secs = sc.kind === 'cells' ? Math.min(10, 2 + 0.6 * sc.R.length * sc.R[0].length) : sc.kind === 'frames' ? Math.min(12, 1.3 * sc.frames.length + 1) : 5;
+  playLoop(k, secs, t => vScene(sc, t, k), 1); }
+Object.keys(VTAB).forEach(k => { const r0 = RD[k], c = VTAB[k];
+  RD[k] = () => { const h = r0(), i = h.indexOf('</section>') + 10;
+    return h.slice(0, i) + `<section class="panel"><h2>${c.title}</h2><p class="note">${c.note}</p>${player(k, c.pl)}<div class="scene" id="sc-${k}"><div id="sv-${k}"></div><div id="sp-${k}"></div></div>
+     <h3 style="margin-top:16px">Worked examples: pick one and it plays in the picture above</h3>${xbox('v' + k, {items:() => vItems(k), gen:vGen(k), load:it => vLoad(k, it), label:'Examples', preGen:3})}</section>` + h.slice(i)
+     + `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${VBIZ[k].map(([a, b]) => bizCard(a, b)).join('')}</div></section>`; };
+});
+/* ==================== end XII02 UPGRADE ==================== */
 
 LAB.examples = EX;
 

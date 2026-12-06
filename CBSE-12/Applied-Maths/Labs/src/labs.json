@@ -1,5 +1,25 @@
 [
  {
+  "id": "fnd02",
+  "std": true,
+  "html": "../../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Ratio_Proportion_Percentage_Lab.html",
+  "title": "Ratio, Proportion &amp; Percentage",
+  "sub": "Foundation lab · CBSE Applied Mathematics (241) · Classes 11 and 12",
+  "unit": "I",
+  "ch": "Foundation for Ch 1, 9",
+  "meta": "14 sections · 139 worked examples (+ new on demand) · 40 exam questions · 47-question quiz · 10 endless drills",
+  "blurb": "Ratios &amp; shares, proportion &amp; the unitary method, percentages, % change, profit, discount &amp; GST, speed, work &amp; pipes, alligation, SI/CI, CAGR &amp; depreciation",
+  "keys": [
+   "fnd02:"
+  ],
+  "prog": {
+   "visited": "fnd02:visited",
+   "best": "fnd02:quizbest",
+   "total": 14
+  },
+  "pill": "Ratio & % basics"
+ },
+ {
   "id": "xii01",
   "js": "xii01.js",
   "out": "Numbers_Numerical_Applications_Lab.html",
@@ -12,6 +32,26 @@
   "blurb": "Modulo & congruence, alligation & mixture, boats, pipes, races, numerical inequalities"
  },
  {
+  "id": "fnd01",
+  "std": true,
+  "html": "../../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+  "title": "Algebra &amp; Exponents Toolkit",
+  "sub": "Foundation lab · CBSE Applied Mathematics (241) · Classes 11 and 12",
+  "unit": "II",
+  "ch": "Foundation for Ch 2–5",
+  "meta": "14 sections · 154 worked examples (+ new on demand) · 40 exam questions · 47-question quiz · 10 endless drills",
+  "blurb": "Index laws, surds, exponential equations &amp; logs, expanding, factorising, rearranging, linear, simultaneous &amp; quadratic equations, completing the square",
+  "keys": [
+   "fnd01:"
+  ],
+  "prog": {
+   "visited": "fnd01:visited",
+   "best": "fnd01:quizbest",
+   "total": 14
+  },
+  "pill": "Algebra basics"
+ },
+ {
   "id": "xii02",
   "js": "xii02.js",
   "out": "Matrices_Determinants_Lab.html",
@@ -22,6 +62,46 @@
   "test": "test02.py",
   "tabs": "[['start','Start'],['ops','Matrix algebra'],['trans','Transpose'],['det','Determinants'],['inv','Inverse'],['solve','Solve systems'],['extra','Book extras'],['which','Which method?'],['ex','Examples'],['quiz','Quiz'],['sheet','Formula sheet']]",
   "blurb": "Types, algebra, transpose & symmetric split, determinants, adjoint & inverse, matrix method & Cramer's rule; extras: area, properties, row reduction, Leontief"
+ },
+ {
+  "id": "fnd07",
+  "std": true,
+  "html": "../../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Functions_Domain_Range_Lab.html",
+  "title": "Functions, Domain &amp; Range",
+  "sub": "Foundation lab · CBSE Applied Mathematics (241) · Classes 11 and 12",
+  "unit": "III",
+  "ch": "Foundation for Ch 3–5",
+  "meta": "19 sections · 53 exam questions · 48-question quiz · 13 endless drills · 218 worked examples (+ new on demand)",
+  "blurb": "Intervals and inequalities, relations vs functions, the function machine, domain finder, formula vs business domain, four ways to find a range (horizontal line, tracking the interval, solving for x, the vertex), standard graphs, shifts and even/odd, combining and composing (GST and discount chains), inverses, a preview of calculus; commerce uses in every section",
+  "keys": [
+   "fnd07:"
+  ],
+  "prog": {
+   "visited": "fnd07:visited",
+   "best": "fnd07:quizbest",
+   "total": 18
+  },
+  "pill": "Functions basics"
+ },
+ {
+  "id": "fnd06",
+  "std": true,
+  "html": "../../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Limits_Continuity_Lab.html",
+  "title": "Limits &amp; Continuity",
+  "sub": "Foundation lab · CBSE Applied Mathematics (241) · Classes 11 and 12",
+  "unit": "III",
+  "ch": "Foundation for Ch 3–5",
+  "meta": "15 sections · 42 exam questions · 45-question quiz · 11 endless drills · 112 worked examples",
+  "blurb": "Approaching a value, one-sided limits, the algebra of limits, 0/0 by factorising and rationalising, xⁿ−aⁿ, eˣ and log limits, limits at infinity, continuity and its three checks, finding k, breaks in tax slabs and tariffs, the derivative as a limit; commerce uses in every section",
+  "keys": [
+   "fnd06:"
+  ],
+  "prog": {
+   "visited": "fnd06:visited",
+   "best": "fnd06:quizbest",
+   "total": 15
+  },
+  "pill": "Limits basics"
  },
  {
   "id": "xii03",
@@ -58,6 +138,61 @@
   "test": "test05.py",
   "tabs": "[['start','Start'],['od','Order & degree'],['gp','General & particular'],['ver','Verify'],['form','Forming'],['sep','Separable'],['model','Book extras'],['which','Which method?'],['ex','Examples'],['quiz','Quiz'],['sheet','Formula sheet']]",
   "blurb": "Order & degree, general vs particular solutions, verifying a solution, forming an equation, variable separable method on slope fields"
+ },
+ {
+  "id": "fnd05",
+  "std": true,
+  "html": "../../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Sets_Venn_Logic_Lab.html",
+  "title": "Sets, Venn &amp; Logic Language",
+  "sub": "Foundation lab · CBSE Applied Mathematics (241) · Classes 11 and 12",
+  "unit": "IV",
+  "ch": "Foundation for Ch 6",
+  "meta": "16 sections · 43 exam questions · 46-question quiz · 12 endless drills · 160 worked examples (+ new on demand)",
+  "blurb": "Roster and set-builder, subsets and the power set, operations on a live Venn shader, laws and De Morgan, two- and three-set survey counting, ordered pairs and A × B, relations as arrow diagrams, and/or/not, if–then and the contrapositive, all/some/no, syllogisms by Venn pictures; commerce uses in every section",
+  "keys": [
+   "fnd05:"
+  ],
+  "prog": {
+   "visited": "fnd05:visited",
+   "best": "fnd05:quizbest",
+   "total": 16
+  },
+  "pill": "Sets & logic basics"
+ },
+ {
+  "id": "dslab",
+  "std": true,
+  "html": "../../../../CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
+  "title": "Descriptive Statistics Lab",
+  "sub": "Foundation lab · Descriptive statistics (for Class 12 Ch 6–8)",
+  "unit": "IV",
+  "ch": "Foundation for Ch 6–8",
+  "meta": "8 tabs · live datasets · formula sheet",
+  "blurb": "Mean, median, mode, grouped data, dispersion, skewness, percentiles, correlation — with live charts",
+  "keys": [
+   "dsl-"
+  ],
+  "pill": "Stats basics"
+ },
+ {
+  "id": "fnd04",
+  "std": true,
+  "html": "../../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Counting_Chance_Lab.html",
+  "title": "Counting &amp; Chance Basics",
+  "sub": "Foundation lab · CBSE Applied Mathematics (241) · Classes 11 and 12",
+  "unit": "IV",
+  "ch": "Foundation for Ch 6–7",
+  "meta": "17 sections · 44 exam questions · 45-question quiz · 13 endless drills · 183 worked examples (+ new on demand)",
+  "blurb": "The counting principle (AND ×, OR +), factorials, permutations, identical letters and restrictions (together, apart, fixed places, circles), combinations and Pascal's triangle, P or C? case tables, sample spaces with coins, dice and cards, relative frequency, probability by counting, complement, addition rule and odds, independent events and trees, conditional probability, expected value; commerce uses in every section",
+  "keys": [
+   "fnd04:"
+  ],
+  "prog": {
+   "visited": "fnd04:visited",
+   "best": "fnd04:quizbest",
+   "total": 17
+  },
+  "pill": "Counting basics"
  },
  {
   "id": "xii06",
@@ -106,6 +241,26 @@
   "test": "test09.py",
   "tabs": "[['start','Start'],['perp','Perpetuity'],['sink','Sinking fund'],['bond','Bonds & YTM'],['emi','EMI'],['cagr','CAGR'],['dep','Depreciation'],['extra','Book extras'],['which','Which formula?'],['ex','Examples'],['quiz','Quiz'],['sheet','Formula sheet']]",
   "blurb": "Perpetuity, sinking fund, bonds & YTM, EMI (flat & reducing, amortization), CAGR, linear depreciation"
+ },
+ {
+  "id": "fnd03",
+  "std": true,
+  "html": "../../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Coordinate_Lines_Inequalities_Lab.html",
+  "title": "Coordinate Plane, Lines &amp; Inequalities",
+  "sub": "Foundation lab · CBSE Applied Mathematics (241) · Classes 11 and 12",
+  "unit": "VIII",
+  "ch": "Foundation for Ch 1, 10",
+  "meta": "16 sections · 41 exam questions · 47-question quiz · 12 endless drills · 172 worked examples (+ new on demand)",
+  "blurb": "Points and quadrants, distance, section formula, mid-point and centroid, area and collinearity, slope and inclination, parallel and perpendicular lines, every form of a line, general form and distances, where lines meet (break-even, equilibrium), linear inequalities in one variable, half-planes, feasible regions and the corner-point method; commerce uses in every section",
+  "keys": [
+   "fnd03:"
+  ],
+  "prog": {
+   "visited": "fnd03:visited",
+   "best": "fnd03:quizbest",
+   "total": 16
+  },
+  "pill": "Lines basics"
  },
  {
   "id": "xii10",

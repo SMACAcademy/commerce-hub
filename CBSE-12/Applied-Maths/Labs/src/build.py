@@ -5,7 +5,7 @@ lab, title, sub, tabs, out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4],
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'CBSE-11', 'Applied-Maths', 'Labs', 'src'))  # the Class 11 kit: one source, never copied
-css = open(os.path.join(KIT, 'kit.css'), encoding='utf-8').read(); kit = open(os.path.join(KIT, 'kit.js'), encoding='utf-8').read(); body = open(lab, encoding='utf-8').read()
+css = open(os.path.join(KIT, 'kit.css'), encoding='utf-8').read() + open(os.path.join(KIT, 'xb.css'), encoding='utf-8').read(); kit = open(os.path.join(KIT, 'kit.js'), encoding='utf-8').read() + chr(10) + open(os.path.join(KIT, 'xb.js'), encoding='utf-8').read(); body = open(lab, encoding='utf-8').read()
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))  # repo root (Study Hub index.html)
 hubnav = '<script src="' + os.path.relpath(os.path.join(ROOT, 'site', 'labnav.js'), os.path.dirname(os.path.abspath(out))).replace(os.sep, '/') + '"></script>'  # Study Hub links (site/labnav.js)
 html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

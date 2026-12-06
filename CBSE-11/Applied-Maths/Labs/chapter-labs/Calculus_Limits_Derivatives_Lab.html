@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 11 Applied Mathematics · Chapter 7 · Unit III</div><h1>Limits, Continuity &amp; Derivatives Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -406,6 +435,70 @@ const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u =
 function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
 
 /* ================= Chapter 7 · Calculus: limits, continuity, derivatives ================= */
 const LN = Math.log;
@@ -924,6 +1017,366 @@ R7.sheet = () => `
   <li>Book slips to know: Ex 15(iii) is x → −2; Ex 26 limit does NOT exist; CYP 7.5 1(ii) = 5x⁴ − 3x² + 10x − 2; CYP 7.5 Q4 k = 20/3; range of aˣ is (0, ∞).</li></ul></section>`;
 
 LAB.examples = EX7;
+
+/* =====================================================================================
+   UPGRADE 2026-12-06 · every concept animated (▶ Play / scrub), a dropdown of worked examples on
+   every concept tab (Book · Commerce · Exam · New) and "Commerce in action" cards.
+   Item = {t, tag, q, d (data; d.tp = a T7 template or one of MK7 below), steps, a (answer text), biz}.
+   tests/test07.py recomputes every answer in Python (numerical limits/derivatives, Fractions elsewhere).
+   ===================================================================================== */
+const sg7 = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const fin7 = (txt, done) => `<p class="note" style="margin-top:8px">${done ? `Answer: <b data-final>${txt}</b>` : 'Answer: <b>…</b> (press ▶ Play or drag the slider)'}</p>`;
+const fire7 = (sel, v) => { const el = $(sel); if (!el) return; el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); };
+const biz7 = cards => `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${cards.map(c => bizCard(c[0], c[1])).join('')}</div></section>`;
+const watch7 = (id, title, idea, label, items, gen, load) => `<section class="panel"><h2>${title}</h2><p class="big-idea">${idea}</p>${player(id, label)}
+  <div class="scene" style="margin-top:10px"><div id="${id}G"></div><div id="${id}R"></div></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>${xbox(id, {items, gen, load, label:'Examples', preGen:3})}</section>`;
+const kv7 = rows => `<div class="atw"><table class="atab">${rows.map((r, i) => `<tr${r[2] ? ' class="hot"' : ''}><td style="text-align:left;white-space:normal;font-family:var(--f-body)">${r[0]}</td><td style="text-align:left;white-space:normal">${r[1]}</td></tr>`).join('')}</table></div>`;
+const st7 = s => String(s).replace(/<[a-zA-Z\/][^>]*>/g, '');
+/* polynomials: coefficient arrays, highest power first */
+const pv7 = (cs, x) => cs.reduce((s, c) => s * x + c, 0);
+const pd7 = cs => cs.slice(0, -1).map((c, i) => c * (cs.length - 1 - i));
+const ps7 = cs => { const d = cs.length - 1; let s = ''; cs.forEach((c, i) => { if (!c) return; const p = d - i, ab = Math.abs(c); s += (s ? ` ${c < 0 ? '−' : '+'} ` : c < 0 ? '−' : '') + (ab === 1 && p ? '' : Number.isInteger(ab) ? fr(ab) : fmt(ab, 4)) + (p ? 'x' + (p > 1 ? sup(p) : '') : ''); }); return s || '0'; };
+const ev7 = (p, x) => p.length === 3 ? p[0] * x * x + p[1] * x + p[2] : p[0] * x + p[1];
+const pc7 = p => p.length === 3 ? quad(...p) : lin(...p);
+const pr7 = v => v < 0 ? `(${fr(v)})` : fr(v);
+const ru7 = v => (v < 0 ? '−₹' : '₹') + fr(Math.abs(v));
+/* y-range of f on [x0, x1] that ignores spikes near asymptotes */
+function yr7(f, x0, x1, extra = []){
+  const ys = []; for (let i = 0; i <= 240; i++){ const v = f(x0 + (x1 - x0) * i / 240); if (isFinite(v)) ys.push(v); }
+  ys.sort((a, b) => a - b); const lo = ys.length ? ys[Math.floor(ys.length * 0.04)] : -1, hi = ys.length ? ys[Math.ceil(ys.length * 0.96) - 1] : 1;
+  let y0 = Math.min(lo, ...extra.filter(isFinite)), y1 = Math.max(hi, ...extra.filter(isFinite)); if (!(y1 - y0 > 1e-9)){ y0 -= 1; y1 += 1; }
+  const pad = (y1 - y0) * 0.14; return [y0 - pad, y1 + pad];
+}
+
+/* ---------- extra step builders (the T7 templates cover the rest) ---------- */
+const FN7 = {sq:['x²', x => x * x], cube:['x³', x => x * x * x], abs:['|x|', Math.abs], floor:['[x]', Math.floor], sgn:['sgn x', x => Math.sign(x)], recip:['1/x', x => 1 / x], sqrt:['√x', x => x >= 0 ? Math.sqrt(x) : NaN], exp2:['2ˣ', x => Math.pow(2, x)]};
+const sf7 = s => FN7[s[0]] ? FN7[s[0]][1] : s[0] === 'lin' ? (x => s[1] * x + s[2]) : s[0] === 'const' ? (() => s[1]) : s[0] === 'floorlin' ? (x => s[1] * Math.floor(x) + s[2]) : s[0] === 'absk' ? (x => s[1] * Math.abs(x - s[2])) : null;
+const sn7 = (s, v = 'x') => (FN7[s[0]] ? FN7[s[0]][0] : s[0] === 'lin' ? lin(s[1], s[2]) : s[0] === 'const' ? fr(s[1]) : s[0] === 'floorlin' ? `${fr(s[1])}[x] + ${fr(s[2])}` : `${fr(s[1])}|${xm(s[2])}|`).replace(/x/g, v);
+const MK7 = {
+  val(D){ const f = sf7(D.f), v = f(D.x0), s = sn7(D.f);
+    const st = [`f(x) = ${s}${D.f[0] === 'floor' || D.f[0] === 'floorlin' ? ' ([x] = the greatest integer ≤ x)' : D.f[0] === 'sgn' ? ' (sgn x = −1, 0 or 1 for x < 0, x = 0, x > 0)' : ''}`, `Put x = ${fr(D.x0)}: f(${fr(D.x0)}) = ${sn7(D.f, '(' + fr(D.x0) + ')')}`];
+    if (D.f[0] === 'floor' || D.f[0] === 'floorlin') st.push(`[${fr(D.x0)}] = ${fr(Math.floor(D.x0))}${D.x0 < 0 ? ' (go DOWN to the next integer, not towards 0)' : ''}`);
+    st.push(`= ${fr(v)}`); return {steps:st, ansText:D.money ? ru7(v) : fr(v)}; },
+  fog(D){ const f = sf7(D.f), g = sf7(D.g), inner = D.tp === 'fog' ? g : f, outer = D.tp === 'fog' ? f : g, IN = D.tp === 'fog' ? D.g : D.f, OUT = D.tp === 'fog' ? D.f : D.g, u = inner(D.x0), v = outer(u);
+    return {steps:[`${D.tp === 'fog' ? 'fog(x) = f(g(x))' : 'gof(x) = g(f(x))'}: work from the inside out (the function written on the right acts first)`, `Inside: ${D.tp === 'fog' ? 'g' : 'f'}(${fr(D.x0)}) = ${sn7(IN, '(' + fr(D.x0) + ')')} = ${fr(u)}`, `Outside: ${D.tp === 'fog' ? 'f' : 'g'}(${fr(u)}) = ${sn7(OUT, '(' + fr(u) + ')')} = ${fr(v)}`], ansText:D.money ? ru7(v) : fr(v)}; },
+  gof(D){ return MK7.fog(D); },
+  contQ(D){ const lh = ev7(D.L, D.a), rh = ev7(D.R, D.a), fa = D.fa === 'L' ? lh : D.fa === 'R' ? rh : D.fa === 'U' ? NaN : D.fa, ok = Math.abs(lh - rh) < 1e-9 && isFinite(fa) && Math.abs(fa - lh) < 1e-9, A = fr(D.a);
+    return {steps:[`LHL = lim x→${A}⁻ (${pc7(D.L)}) = ${fr(lh)}`, `RHL = lim x→${A}⁺ (${pc7(D.R)}) = ${fr(rh)}`, `f(${A}) = ${D.fa === 'L' ? `${fr(lh)} (the "≤" piece)` : D.fa === 'R' ? `${fr(rh)} (the "≥" piece)` : D.fa === 'U' ? 'not defined' : `${fr(fa)} (given)`}`,
+      ok ? `LHL = RHL = f(${A}) ⇒ continuous at x = ${A}` : Math.abs(lh - rh) > 1e-9 ? `${fr(lh)} ≠ ${fr(rh)}: the graph jumps by ${fr(Math.abs(rh - lh))} ⇒ not continuous` : !isFinite(fa) ? `The limit ${fr(lh)} exists but f(${A}) is not defined ⇒ not continuous` : `The limit is ${fr(lh)} but f(${A}) = ${fr(fa)} ⇒ not continuous (removable)`], ansText:ok ? 'Continuous' : 'Not continuous'}; },
+  fk(D){ const kSide = D.side === 'L' ? D.L : D.R, other = D.side === 'L' ? ev7(D.R, D.a) : ev7(D.L, D.a), base = ev7(kSide, D.a), k = other - base, A = fr(D.a);
+    return {steps:[`For continuity at ${A}: LHL = RHL = f(${A}).`, `${D.side === 'L' ? 'LHL' : 'RHL'} = ${pc7(kSide)} + k at x = ${A} ⇒ ${fr(base)} + k`, `${D.side === 'L' ? 'RHL' : 'LHL'} = ${pc7(D.side === 'L' ? D.R : D.L)} at x = ${A} ⇒ ${fr(other)}`, `Equate: ${fr(base)} + k = ${fr(other)} ⇒ k = ${fr(k)}`], ansText:'k = ' + fr(k), k}; },
+  fpx(D){ const P = {x3:[DF[1], x => 3 * x * x], recip:[DF[3], x => -1 / (x * x)], sqrt:[DF[4], x => 1 / (2 * Math.sqrt(x))]}[D.fn], v = P[1](D.x0);
+    return {steps:[`f(x) = ${P[0].s}. Definition: f′(x) = lim h→0 ${F('f(x + h) − f(x)', 'h')}`].concat(P[0].fp, [`f′(${fr(D.x0)}) = ${P[0].ds.replace(/x/g, '(' + fr(D.x0) + ')')} = ${fr(v)}`]), ansText:fr(v)}; },
+  prod(D){ const u = pv7(D.u, D.x0), up = pv7(pd7(D.u), D.x0), v = pv7(D.v, D.x0), vp = pv7(pd7(D.v), D.x0), r = up * v + u * vp, X = fr(D.x0);
+    return {steps:[`Product rule: (uv)′ = u′v + uv′ with u = ${ps7(D.u)}, v = ${ps7(D.v)}`, `u′ = ${ps7(pd7(D.u))}, v′ = ${ps7(pd7(D.v))}`, `At x = ${X}: u = ${fr(u)}, u′ = ${fr(up)}, v = ${fr(v)}, v′ = ${fr(vp)}`, `dy/dx = ${pr7(up)} × ${pr7(v)} + ${pr7(u)} × ${pr7(vp)} = ${fr(r)}`], ansText:fr(r)}; },
+  quotP(D){ const u = pv7(D.u, D.x0), up = pv7(pd7(D.u), D.x0), v = pv7(D.v, D.x0), vp = pv7(pd7(D.v), D.x0), r = (up * v - u * vp) / (v * v), X = fr(D.x0);
+    return {steps:[`Quotient rule: (u/v)′ = ${F("u′v − uv′", 'v²')} with u = ${ps7(D.u)}, v = ${ps7(D.v)}`, `u′ = ${ps7(pd7(D.u))}, v′ = ${ps7(pd7(D.v))}`, `At x = ${X}: u = ${fr(u)}, u′ = ${fr(up)}, v = ${fr(v)}, v′ = ${fr(vp)}`, `dy/dx = ${F(`${pr7(up)} × ${pr7(v)} − ${pr7(u)} × ${pr7(vp)}`, `${pr7(v)}²`)} = ${F(fr(up * v - u * vp), fr(v * v))} = ${fr(r)}`], ansText:fr(r)}; },
+  chainP(D){ const u = pv7(D.u, D.x0), up = pv7(pd7(D.u), D.x0), r = D.n * Math.pow(u, D.n - 1) * up, N = Number.isInteger(D.n) ? sup(D.n) : `^(${fr(D.n)})`, N1 = Number.isInteger(D.n) ? sup(D.n - 1) : `^(${fr(D.n - 1)})`;
+    return {steps:[`Chain rule: y = (u)${N} with inner u = ${ps7(D.u)}, so dy/dx = ${fr(D.n)}(u)${N1} × u′`, `u′ = ${ps7(pd7(D.u))}`, `At x = ${fr(D.x0)}: u = ${fr(u)}, u′ = ${fr(up)}`, `dy/dx = ${fr(D.n)} × (${fr(u)})${N1} × ${pr7(up)} = ${fr(D.n)} × ${fr(Math.pow(u, D.n - 1))} × ${pr7(up)} = ${fr(r)}`], ansText:fr(r)}; },
+  mc(D){ return marg7(D, 'C', 'MC', 'marginal cost'); }, mr(D){ return marg7(D, 'R', 'MR', 'marginal revenue'); },
+  mp(D){ const mr = pv7(pd7(D.R), D.x0), mc = pv7(pd7(D.C), D.x0), v = mr - mc;
+    return {steps:[`Profit P(x) = R(x) − C(x), so marginal profit = MR − MC`, `MR = R′(x) = ${ps7(pd7(D.R))} ⇒ at x = ${fr(D.x0)}: ${fr(mr)}`, `MC = C′(x) = ${ps7(pd7(D.C))} ⇒ at x = ${fr(D.x0)}: ${fr(mc)}`, `MP = ${fr(mr)} − ${pr7(mc)} = ${fr(v)} ⇒ ${v > 0 ? 'one more unit still adds profit' : v < 0 ? 'one more unit reduces profit' : 'profit is at its peak'}`], ansText:ru7(v) + ' per unit'}; },
+  ac(D){ const c = pv7(D.C, D.x0), v = c / D.x0;
+    return {steps:['Average cost AC = C(x)/x (total cost shared over the units)', `C(${fr(D.x0)}) = ${ps7(D.C).replace(/x/g, '(' + fr(D.x0) + ')')} = ${fr(c)}`, `AC = ${fr(c)} ÷ ${fr(D.x0)} = ${fr(v)}`, 'On the graph: AC is the slope of the line from the origin to the point on C(x); MC is the slope of the tangent.'], ansText:ru7(v) + ' per unit'}; },
+  opt(D){ const R1 = pd7(D.R), C1 = pd7(D.C), x = (C1[1] - R1[1]) / (R1[0] - C1[0]);
+    return {steps:['Profit is highest where MR = MC (the slope of profit is 0)', `MR = ${ps7(R1)}, MC = ${ps7(C1)}`, `${ps7(R1)} = ${ps7(C1)} ⇒ ${fr(R1[0] - C1[0])}x = ${fr(C1[1] - R1[1])}`, `x = ${fr(x)}${Number.isInteger(x) ? '' : ` ≈ ${fmt(x, 2)}`} units`], ansText:'x = ' + fr(x)}; },
+  expg(D){ const k = D.P * D.r, m = D.r * D.t, v = k * Math.exp(m), E = m === 1 ? 'e' : `e^${fr(m)}`;
+    return {steps:[`Chain rule: d/dt [${fr(D.P)}e^(${fr(D.r)}t)] = ${fr(D.P)} × ${fr(D.r)} × e^(${fr(D.r)}t) = ${fr(k)}e^(${fr(D.r)}t)`, `At t = ${fr(D.t)}: ${fr(k)}e^(${fr(D.r)} × ${fr(D.t)}) = ${fr(k)}${E}`, `≈ ${fr(k)} × ${fmt(Math.exp(m), 4)} = ${fmt(v, 2)}`, 'The growth rate is always r × (current value): the bigger it is, the faster it grows.'], ansText:`${fr(k)}${E} ≈ ${fmt(v, 2)}`}; },
+};
+function marg7(D, K, ab, name){ const cs = D[K], d = pd7(cs), v = pv7(d, D.x0);
+  return {steps:[`${ab} = d${K}/dx (${name}: about the extra ${K === 'C' ? 'cost' : 'revenue'} of one more unit)`, `${K}(x) = ${ps7(cs)} ⇒ ${ab} = ${ps7(d)}`, `At x = ${fr(D.x0)}: ${ps7(d).replace(/x/g, '(' + fr(D.x0) + ')')} = ${fr(v)}`], ansText:ru7(v) + ' per unit'}; }
+const tpOf7 = f => Object.keys(T7).find(k => T7[k] === f);
+function mk7(D){
+  const r = (MK7[D.tp] || T7[D.tp])(D), st = r.steps.slice(), a = D.tp === 'findK' ? 'k = ' + r.ansText : D.tp === 'limExp' && D.base ? `${D.k} log ${D.base} ≈ ${fmt(r.ans, 4)}` : r.ansText;
+  if (/^Answer:/.test(st7(st[st.length - 1]))) st.pop(); if (D.slip) st.push(`Book slip: ${D.slip}`); st.push(`Answer: <b>${a}</b>`); return {steps:st, a};
+}
+const it7 = (t, tag, q, d, biz) => Object.assign({t, tag, q, d, biz}, mk7(d));
+const ex7 = id => EX7.find(e => e.id === id), bk7 = (id, t, extra = {}) => { const e = ex7(id); return it7(t, 'Book', e.q, Object.assign({tp:tpOf7(e.tpl), src:e.src}, e.p, extra)); };
+const fromGen7 = g => it7(st7(g.q).slice(0, 60), 'New', g.q, Object.assign({tp:tpOf7(g.tpl)}, g.p));
+
+/* =============== 1 · Graph gallery: read a value off the curve =============== */
+function grScene(it, t){
+  const D = it.d, end = t >= 1 - 1e-9, isC = D.tp !== 'val', f = sf7(D.f), g = isC ? sf7(D.g) : null;
+  const H = isC ? (D.tp === 'fog' ? (x => f(g(x))) : (x => g(f(x)))) : f, w = D.win || [-3, 3], x0 = w[0], x1 = w[1], v = H(D.x0), u = isC ? (D.tp === 'fog' ? g(D.x0) : f(D.x0)) : null;
+  const drawTo = x0 + (x1 - x0) * sg7(t, 0, .55), [y0, y1] = yr7(H, x0, x1, [v, 0]), stp = ['floor', 'floorlin', 'sgn'].includes(D.f[0]) || (isC && D.g[0] === 'floor');
+  const fns = [{f:x => x <= drawTo ? H(x) : NaN, color:'var(--accent)', skip:stp ? (x, dx) => Math.abs(x - Math.round(x)) < dx : null}];
+  if (isC && t > .2) fns.unshift({f:x => x <= drawTo ? (D.tp === 'fog' ? g(x) : f(x)) : NaN, color:'var(--muted)', wd:1.4, dash:'5 4'});
+  const show = sg7(t, .55, .9), dots = show > 0 ? [{x:D.x0, y:y0 + (v - y0) * show, color:'var(--a1)', r:6, t:'reading'}] : [];
+  const svg = plotFn({id:'xgr', w:520, h:280, x0, x1, y0, y1, vlines:show > 0 ? [D.x0] : [], fns, dots, labels:end ? [{x:D.x0 + (x1 - x0) * 0.03, y:v, t:`(${fr(D.x0)}, ${fr(v)})`, color:'var(--a1)'}] : [], aria:'graph with a reading'});
+  $('#l7grG').innerHTML = svg;
+  const rows = isC ? [['x', fr(D.x0)], [`${D.tp === 'fog' ? 'g' : 'f'}(x) first (dashed curve)`, show > .3 ? fr(u) : '…'], [`then ${D.tp === 'fog' ? 'f' : 'g'} of that`, end ? fr(v) : '…', end]] : [['function', sn7(D.f)], ['x', fr(D.x0)], ['value', end ? fr(v) : '…', end]];
+  $('#l7grR').innerHTML = kv7(rows) + `<p class="note">${isC ? `Solid curve = ${D.tp}(x); dashed = the inner function.` : 'The curve is drawn left to right; then we read the height at x.'}</p>` + fin7(it.a, end);
+}
+const OPF7 = {sq:'0', sqrt:'1', abs:'2'}, OPG7 = {'1,1':'0', '3,1':'1', '1,-2':'2'};
+const grLoad = it => { const D = it.d; if (D.tp === 'fog' && OPF7[D.f[0]] && D.g[0] === 'lin' && OPG7[D.g.slice(1).join(',')]){ fire7('#opf', OPF7[D.f[0]]); fire7('#opg', OPG7[D.g.slice(1).join(',')]); }
+  playLoop('l7gr', 3.5, t => grScene(it, t), 1); };
+const GV = (t, tag, q, f, x0, extra = {}, biz) => it7(t, tag, q, Object.assign({tp:'val', f, x0}, extra), biz);
+const GC = (t, tag, q, tp, f, g, x0, extra = {}, biz) => it7(t, tag, q, Object.assign({tp, f, g, x0}, extra), biz);
+const GR_ITEMS = () => [
+  GV('[−2.3] (greatest integer)', 'Exam', 'Find [−2.3], where [x] is the greatest integer function.', ['floor'], -2.3),
+  GV('[3.7]', 'Exam', 'Find [3.7].', ['floor'], 3.7),
+  GV('sgn(−5)', 'Exam', 'Find sgn(−5), where sgn is the signum function.', ['sgn'], -5),
+  GV('2ˣ at x = −1', 'Exam', 'f(x) = 2ˣ. Find f(−1). (aˣ is always positive: its range is (0, ∞).)', ['exp2'], -1, {slip:'the book prints the range of aˣ as R; it is (0, ∞), as this positive value shows.'}),
+  GV('1/x at x = −1/2', 'Exam', 'f(x) = 1/x. Find f(−1/2).', ['recip'], -0.5),
+  GV('x³ at x = −2', 'Exam', 'f(x) = x³. Find f(−2).', ['cube'], -2),
+  GV('√x at x = 2.25', 'Exam', 'f(x) = √x. Find f(2.25).', ['sqrt'], 2.25, {win:[-1, 4]}),
+  GC('fog(2) for f = x², g = x + 1', 'Exam', 'f(x) = x², g(x) = x + 1. Find fog(2).', 'fog', ['sq'], ['lin', 1, 1], 2),
+  GC('gof(2) for f = x², g = x + 1', 'Exam', 'f(x) = x², g(x) = x + 1. Find gof(2) (compare with fog(2)).', 'gof', ['sq'], ['lin', 1, 1], 2),
+  GC('fog(5) for f = √x, g = 3x + 1', 'Exam', 'f(x) = √x, g(x) = 3x + 1. Find fog(5).', 'fog', ['sqrt'], ['lin', 3, 1], 5, {win:[-1, 6]}),
+  GC('fog(−1) for f = |x|, g = x − 2', 'Exam', 'f(x) = |x|, g(x) = x − 2. Find fog(−1).', 'fog', ['abs'], ['lin', 1, -2], -1),
+  GC('gof(−1) for f = |x|, g = x − 2', 'Exam', 'f(x) = |x|, g(x) = x − 2. Find gof(−1).', 'gof', ['abs'], ['lin', 1, -2], -1),
+  GV('Courier charge by weight slab', 'Commerce', 'A courier charges ₹40 plus ₹25 for every full kg: C(w) = 25[w] + 40. Find the charge for a 3.6 kg parcel.', ['floorlin', 25, 40], 3.6, {win:[0, 6], money:true}, 'Slab pricing (courier, parking, phone data) is a step function: the price jumps at each slab, so it is discontinuous at those points.'),
+  GV('Cost of 30 units', 'Commerce', 'A workshop has a fixed cost of ₹500 and spends ₹20 per unit: C(x) = 20x + 500. Find C(30).', ['lin', 20, 500], 30, {win:[0, 50], money:true}, 'A linear cost function: the intercept is the fixed cost, the slope is the cost per unit.'),
+  GV('Penalty for missing a target', 'Commerce', 'A plant pays a penalty of ₹5 for each unit it misses its target of 100 by (either way): P(x) = 5|x − 100|. Find the penalty at x = 92.', ['absk', 5, 100], 92, {win:[80, 120], money:true}, 'The modulus measures distance from a target. The V-shaped graph is continuous but has a corner at the target.'),
+  GC('Shipping, then GST', 'Commerce', 'A shop adds ₹50 shipping, g(x) = x + 50, and then 18% GST, f(x) = 1.18x. Find the bill fog(200) for a ₹200 item.', 'fog', ['lin', 1.18, 0], ['lin', 1, 50], 200, {win:[0, 300], money:true}, 'The order of composition matters: gof(200) = 1.18 × 200 + 50 = ₹286, but fog(200) = ₹295 because GST is charged on shipping too.'),
+];
+function grGen(){
+  if (Math.random() < .5){ const f = pick([['floor'], ['sgn'], ['recip'], ['cube'], ['sq'], ['abs'], ['exp2']]), x0 = f[0] === 'floor' ? pick([-2.5, -1.2, -0.4, 0.7, 1.5, 2.9]) : f[0] === 'exp2' ? pick([-2, -1, 0, 1, 2]) : f[0] === 'recip' ? pick([-2, -0.5, 0.25, 2, 4]) : pick([-2, -1.5, -1, 0.5, 2, 3]);
+    return it7(`${FN7[f[0]][0]} at x = ${fr(x0)}`, 'New', `f(x) = ${FN7[f[0]][0]}. Find f(${fr(x0)}).`, {tp:'val', f, x0}); }
+  const f = pick([['sq'], ['abs'], ['lin', 2, -1], ['lin', 3, 0]]), g = pick([['lin', 1, 1], ['lin', 2, 3], ['lin', 1, -2], ['sq'], ['abs']].filter(x => x.join() !== f.join())), tp = pick(['fog', 'gof']), x0 = pick([-2, -1, 1, 2, 3]);
+  return it7(`${tp}(${x0}) for f = ${sn7(f)}, g = ${sn7(g)}`, 'New', `f(x) = ${sn7(f)}, g(x) = ${sn7(g)}. Find ${tp}(${x0}).`, {tp, f, g, x0});
+}
+
+/* =============== 2 · Limit microscope: walk in from both sides =============== */
+const CF7 = {l1:x => (6 * x * x - 7 * x) / x, l4:x => (2 * x - 3) * (Math.sqrt(x) - 1) / (2 * x * x + x - 3), l14:x => 2 / (1 - x * x) + 1 / (x - 1), l15:x => (Math.sqrt(3 + x) - Math.sqrt(5 - x)) / (x * x - 1), rev:x => (100 * x - x * x - 1600) / (x - 20)};
+function lf7(D){
+  switch (D.tp){
+    case 'limFact': return {f:x => (x - D.p) * (x - D.q) / (x - D.p), a:D.p};
+    case 'limStd': return {f:x => (Math.pow(x, D.n) - Math.pow(D.a, D.n)) / (x - D.a), a:D.a};
+    case 'limRatio': return {f:x => (Math.pow(x, D.m) - Math.pow(D.a, D.m)) / (Math.pow(x, D.n) - Math.pow(D.a, D.n)), a:D.a};
+    case 'limExp': return {f:x => (Math.pow(D.base || Math.E, D.k * x) - 1) / x, a:0};
+    case 'lr': return {f:x => x < D.a ? ev7(D.L, x) : ev7(D.R, x), a:D.a, lh:ev7(D.L, D.a), rh:ev7(D.R, D.a)};
+    default: return {f:CF7[D.fid], a:D.at};
+  }
+}
+function lmScene(it, t){
+  const D = it.d, S = lf7(D), a = S.a, w = D.w || (D.tp === 'limStd' || D.tp === 'limRatio' ? 1 : D.tp === 'limExp' ? 0.6 : 1.5), end = t >= 1 - 1e-9;
+  const lh = S.lh != null ? S.lh : S.f(a - 1e-6), rh = S.rh != null ? S.rh : S.f(a + 1e-6), same = Math.abs(lh - rh) < 1e-4 * Math.max(1, Math.abs(lh));
+  const dx = w * 0.9 * Math.pow(1 - sg7(t, .1, .9), 1.6), xl = a - Math.max(dx, w * 1e-3), xr = a + Math.max(dx, w * 1e-3), fl = S.f(xl), frr = S.f(xr);
+  const [y0, y1] = yr7(x => Math.abs(x - a) < 1e-9 ? NaN : S.f(x), a - w, a + w, [lh, rh]);
+  const dots = [{x:xl, y:fl, color:'var(--a1)', r:5, t:'from the left'}, {x:xr, y:frr, color:'var(--a2)', r:5, t:'from the right'}];
+  if (t > .9) dots.push({x:a, y:lh, open:true, color:'var(--a1)', r:7, t:'LHL'}), same || dots.push({x:a, y:rh, open:true, color:'var(--a2)', r:7, t:'RHL'});
+  $('#l7lmG').innerHTML = plotFn({id:'xlm', w:520, h:280, x0:a - w, x1:a + w, y0, y1, vlines:[a], fns:[{f:x => Math.abs(x - a) < 1e-9 ? NaN : S.f(x), color:'var(--ink)', wd:1.8, skip:D.tp === 'lr' ? (x, d) => Math.abs(x - a) < d : null}], dots, aria:'limit microscope'});
+  const sh = v => isFinite(v) ? fmt(v, 5) : '—';
+  $('#l7lmR').innerHTML = kv7([[`<span style="color:var(--a1)">left: x = ${fmt(xl, 5)}</span>`, sh(fl)], [`<span style="color:var(--a2)">right: x = ${fmt(xr, 5)}</span>`, sh(frr)], ['LHL', t > .9 ? sh(lh) : '…'], ['RHL', t > .9 ? sh(rh) : '…'], ['verdict', end ? (same ? 'LHL = RHL: the limit exists' : 'LHL ≠ RHL: no limit') : '…', end]])
+    + `<p class="note">The open circle is the limit: the value the curve heads for, whatever happens exactly at x = ${fr(a)}.</p>` + fin7(it.a, end);
+}
+const lmLoad = it => { if (it.d.lmp != null) fire7('#lmS', it.d.lmp); playLoop('l7lm', 4, t => lmScene(it, t), 1); };
+const LM_ITEMS = () => [
+  bk7('l2', '(x² + 2x − 3)/(x − 1), x → 1'), bk7('l3', '(x² − 9)/(x − 3), x → 3'),
+  it7('(6x² − 7x)/x, x → 0', 'Book', ex7('l1').q, {tp:'custom', fid:'l1', at:0, py:'(6*x**2-7*x)/x', given:ex7('l1').p.given, steps:ex7('l1').p.steps, ansText:'−7'}),
+  it7('(2x − 3)(√x − 1)/(2x² + x − 3), x → 1', 'Book', ex7('l4').q, {tp:'custom', fid:'l4', at:1, py:'(2*x-3)*(sqrt(x)-1)/(2*x**2+x-3)', steps:ex7('l4').p.steps, ansText:'−1/10'}),
+  bk7('l5', '(x⁴ − 16)/(x − 2), x → 2'), bk7('l6', '(x³ − 8)/(x − 2), x → 2'), bk7('l7', '(x⁷ − 1)/(x − 1), x → 1'), bk7('l8', '(x¹² − 1)/(x⁹ − 1), x → 1'),
+  bk7('l9', '(x³ + 8)/(x⁵ + 32), x → −2 (book misprints −3)', {slip:'the book prints x → −3; but (x³ + 8)/(x⁵ + 32) = (x³ − (−2)³)/(x⁵ − (−2)⁵) is 0/0 only at x = −2 (at −3 it is just −19/−211), so the intended limit is x → −2.'}), bk7('l10', '(x¹⁰ − 1024)/(x⁵ − 32), x → 2'),
+  it7('2/(1 − x²) + 1/(x − 1), x → 1', 'Book', ex7('l14').q, {tp:'custom', fid:'l14', at:1, py:'2/(1-x**2)+1/(x-1)', steps:ex7('l14').p.steps, ansText:'1/2'}),
+  it7('[√(3 + x) − √(5 − x)]/(x² − 1), x → 1', 'Book', ex7('l15').q, {tp:'custom', fid:'l15', at:1, py:'(sqrt(3+x)-sqrt(5-x))/(x**2-1)', steps:ex7('l15').p.steps, ansText:'1/4'}),
+  bk7('e1', '(e⁵ˣ − 1)/x, x → 0'), bk7('h1', 'Ex 17: x + 2 | 3x − 1 at 1', {lmp:4}), bk7('h2', 'Ex 18: 2x + 1 | x + 3 at 2', {lmp:5}), bk7('h3', 'Ex 24: x² + 2x | 3x − 1 at 1'), bk7('h4', 'Ex 26: the book says the limit exists', {slip:'the book concludes that the limit exists; in fact LHL = 0 and RHL = −2, so it does not.'}),
+  it7('Average cost of extra units → marginal cost', 'Commerce', 'C(x) = x² + 20x (₹). The average cost of the extra units from 10 to x is [C(x) − C(10)]/(x − 10) = (x² + 20x − 300)/(x − 10). Find its limit as x → 10.', {tp:'limFact', p:10, q:-30, show:'(x² + 20x − 300)/(x − 10)', w:6}, 'This limit IS the marginal cost at x = 10 (₹40 per unit): the derivative is a limit of average rates.'),
+  it7('Revenue: average rate → instant rate', 'Commerce', 'R(x) = 100x − x² (₹). Find lim x→20 [R(x) − R(20)]/(x − 20), i.e. lim (100x − x² − 1600)/(x − 20).', {tp:'custom', fid:'rev', at:20, w:6, py:'(100*x-x**2-1600)/(x-20)', steps:['R(20) = 2000 − 400 = 1600, and substitution gives 0/0', '100x − x² − 1600 = −(x² − 100x + 1600) = −(x − 20)(x − 80)', 'Cancel (x − 20): the expression becomes −(x − 80) = 80 − x', 'x → 20: 80 − 20 = 60'], ansText:'60'}, 'Marginal revenue at 20 units: about ₹60 more revenue from the 21st unit.'),
+  it7('Electricity bill with a slab jump', 'Commerce', 'Bill B(x) = 5x for x < 100 units and 6x − 50 for x ≥ 100. Find lim x→100 B(x).', {tp:'lr', L:[5, 0], R:[6, -50], a:100, w:30}, 'At 100 units the bill jumps from ₹500 to ₹550: no limit, so one extra unit can cost ₹50. Regulators avoid such jumps.'),
+  it7('Electricity bill without a jump', 'Commerce', 'Bill B(x) = 5x for x < 100 units and 6x − 100 for x ≥ 100. Find lim x→100 B(x).', {tp:'lr', L:[5, 0], R:[6, -100], a:100, w:30}, 'Both sides reach ₹500: the slabs are joined, only the rate per unit changes.'),
+  it7('(2³ˣ − 1)/x, x → 0', 'Exam', 'Evaluate lim x→0 (2³ˣ − 1)/x.', {tp:'limExp', k:3, base:2}),
+  it7('(x² − x − 2)/(x + 1), x → −1', 'Exam', 'Evaluate lim x→−1 (x² − x − 2)/(x + 1).', {tp:'limFact', p:-1, q:2, show:'(x² − x − 2)/(x + 1)'}),
+];
+const lmGen = () => fromGen7(GEN7[pick(['lim', 'std', 'exp', 'lr'])]());
+
+/* =============== 3 · Continuity: two pieces race to the join =============== */
+function ctPieces(D){
+  if (D.tp === 'contQ') return {L:D.L, R:D.R, a:D.a, fa:D.fa};
+  if (D.tp === 'fk'){ const k = MK7.fk(D).k, add = p => p.slice(0, -1).concat([p[p.length - 1] + k]); return {L:D.side === 'L' ? add(D.L) : D.L, R:D.side === 'R' ? add(D.R) : D.R, a:D.a, fa:'L'}; }
+  const k = T7.findK(D).ans, Lm = D.kIn === 'Lm' ? k : D.Lm, Lc = D.kIn === 'Lc' ? k : D.Lc, Rm = D.kIn === 'Rm' ? k : D.Rm, Rc = D.kIn === 'Rc' ? k : D.Rc;
+  return {L:[Lm, Lc], R:[Rm, Rc], a:D.a, fa:D.eqSide === 'R' ? 'R' : 'L'};
+}
+function ctScene(it, t){
+  const P = ctPieces(it.d), a = P.a, w = it.d.w || 3, end = t >= 1 - 1e-9, lh = ev7(P.L, a), rh = ev7(P.R, a), fa = P.fa === 'L' ? lh : P.fa === 'R' ? rh : P.fa === 'U' ? NaN : P.fa;
+  const p = sg7(t, 0, .6), xl = a - w + w * p, xr = a + w - w * p;
+  const [y0, y1] = yr7(x => x < a ? ev7(P.L, x) : ev7(P.R, x), a - w, a + w, [lh, rh, fa]);
+  const dots = [{x:xl, y:ev7(P.L, xl), color:'var(--a1)', r:5}, {x:xr, y:ev7(P.R, xr), color:'var(--a2)', r:5}];
+  if (t > .6){ dots.push({x:a, y:lh, open:!(isFinite(fa) && Math.abs(fa - lh) < 1e-9), color:'var(--a1)', r:7, t:'LHL'}); if (Math.abs(lh - rh) > 1e-9) dots.push({x:a, y:rh, open:!(isFinite(fa) && Math.abs(fa - rh) < 1e-9), color:'var(--a2)', r:7, t:'RHL'}); }
+  if (t > .85 && isFinite(fa)) dots.push({x:a, y:fa, color:'var(--ink)', r:5, t:'f(a)'});
+  $('#l7ctG').innerHTML = plotFn({id:'xct', w:520, h:280, x0:a - w, x1:a + w, y0, y1, vlines:[a], fns:[{f:x => x < a && x <= xl ? ev7(P.L, x) : NaN, color:'var(--a1)'}, {f:x => x > a && x >= xr ? ev7(P.R, x) : NaN, color:'var(--a2)'}], dots, aria:'piecewise function'});
+  $('#l7ctR').innerHTML = kv7([['left piece', pc7(P.L)], ['right piece', pc7(P.R)], ['LHL', t > .6 ? fr(lh) : '…'], ['RHL', t > .6 ? fr(rh) : '…'], [`f(${fr(a)})`, t > .85 ? (isFinite(fa) ? fr(fa) : 'not defined') : '…'], ['verdict', end ? (Math.abs(lh - rh) < 1e-9 && isFinite(fa) && Math.abs(fa - lh) < 1e-9 ? 'continuous' : 'a break') : '…', end]])
+    + `<p class="note">${it.d.tp === 'contQ' ? 'Three checks: LHL, RHL, f(a).' : 'Drawn with the value of k that closes the gap.'}</p>` + fin7(it.a, end);
+}
+const ctLoad = it => { const P = ctPieces(it.d), q = p => p.length === 3 ? p : [0, p[0], p[1]], L = q(P.L), R = q(P.R), mode = typeof P.fa === 'number' ? 'V' : P.fa;
+  [['#ca', P.a], ['#cl2', L[0]], ['#cl1', L[1]], ['#cl0', L[2]], ['#cr2', R[0]], ['#cr1', R[1]], ['#cr0', R[2]], ['#cfv', typeof P.fa === 'number' ? P.fa : 0]].forEach(([s, v]) => { const el = $(s); if (el) el.value = v; }); fire7('#cfa', mode);
+  playLoop('l7ct', 4, t => ctScene(it, t), 1); };
+const CQ = (t, tag, q, L, R, a, fa, extra = {}, biz) => it7(t, tag, q, Object.assign({tp:'contQ', L, R, a, fa}, extra), biz);
+const CT_ITEMS = () => [
+  CQ('Ex 32: three pieces at x = 1', 'Book', ex7('k1').q, [1, 2], [2, 1], 1, 3),
+  CQ('Ex 34: x² with f(2) = 5', 'Book', ex7('k2').q, [1, 0, 0], [1, 0, 0], 2, 5),
+  CQ('Ex 33: x + 1 | x + 3 at 2', 'Book', 'f(x) = x + 1 (x < 2), x + 3 (x ≥ 2). Is f continuous at x = 2?', [1, 1], [1, 3], 2, 'R'),
+  CQ('Ex 26: x² − 1 | −x² − 1 at 1', 'Book', 'f(x) = x² − 1 (x ≤ 1), −x² − 1 (x > 1). Is f continuous at x = 1? (The book wrongly concludes the limit exists.)', [1, 0, -1], [-1, 0, -1], 1, 'L', {slip:'the book concludes that the limit exists; LHL = 0 ≠ RHL = −2, so f is not even close to continuous here.'}),
+  CQ('Case 23: courier fee 10|w − 5|', 'Book', ex7('k10').q, [-10, 50], [10, -50], 5, 'L'),
+  CQ('Practice 20: −2x | 6x + 2 at 3', 'Book', 'f(x) = −2x (−3 < x < 3), 6x + 2 (x > 3); f(3) is not defined by the formula. Is f continuous at x = 3?', [-2, 0], [6, 2], 3, 'U'),
+  it7('Ex 35: x² + k | 2x + 1 at 1', 'Book', ex7('k3').q, {tp:'fk', L:[1, 0, 0], R:[2, 1], a:1, side:'L'}),
+  bk7('k4', 'Practice 19: kx + 1 | 3x − 5 at 5'), bk7('k5', 'kx + 1 | 3x − 1 at 2'),
+  it7('Tax slabs joined at ₹10 lakh', 'Commerce', 'Tax (₹ thousand) on income x (₹ lakh): T(x) = 5x for x ≤ 10 and 10x + k for x > 10. Find k so that T is continuous at 10.', {tp:'findK', Lm:5, Lc:0, Rm:10, Rc:null, a:10, kIn:'Rc', eqSide:'L'}, 'A continuous tax schedule means earning one more rupee never makes you poorer after tax: there is no jump at the slab boundary.'),
+  it7('Electricity tariff without a jump', 'Commerce', 'Bill B(x) = 5x for x ≤ 100 units and 6x + k for x > 100. Find k so that the bill has no jump at 100 units.', {tp:'findK', Lm:5, Lc:0, Rm:6, Rc:null, a:100, kIn:'Rc', eqSide:'L', w:40}, 'k = −100 joins the slabs: the 101st unit costs ₹6, but the bill does not leap.'),
+  CQ('Shipping: flat then per kg', 'Commerce', 'Shipping S(w) = ₹50 for w ≤ 2 kg and 20w + 10 for w > 2. Is S continuous at 2 kg?', [0, 50], [20, 10], 2, 'L', {}, 'The per-kg part starts exactly where the flat fee ends, so customers see no jump at 2 kg.'),
+  CQ('Commission rate change', 'Commerce', 'Commission C(x) = 2x for sales x ≤ 100 (₹ thousand) and 3x for x > 100. Is C continuous at x = 100?', [2, 0], [3, 0], 100, 'L', {w:40}, 'At 100 the commission jumps from 200 to 300: a salesperson just below 100 has a big incentive to push one more sale (or to shift sales between months).'),
+  CQ('x² | 2x − 1 at 1', 'Exam', 'f(x) = x² (x < 1), 2x − 1 (x ≥ 1). Is f continuous at x = 1?', [1, 0, 0], [2, -1], 1, 'R'),
+  it7('kx + 3 | 2x + 5 at 2', 'Exam', 'f(x) = kx + 3 (x ≤ 2), 2x + 5 (x > 2) is continuous at x = 2. Find k.', {tp:'findK', Lm:null, Lc:3, Rm:2, Rc:5, a:2, kIn:'Lm', eqSide:'L'}),
+];
+function ctGen(){ if (Math.random() < .5) return fromGen7(GEN7.cont());
+  const a = rnd(1, 3), m1 = rnd(1, 4), c1 = rnd(-3, 4), m2 = rnd(1, 4), same = Math.random() < .5, c2 = same ? m1 * a + c1 - m2 * a : m1 * a + c1 - m2 * a + pick([-3, -2, -1, 1, 2, 4]), fa = pick(['L', 'R', 'V']);
+  const fv = fa === 'V' ? m1 * a + c1 + (Math.random() < .5 ? 0 : pick([-2, 1, 3])) : fa;
+  return it7(`${lin(m1, c1)} | ${lin(m2, c2)} at ${a}`, 'New', `f(x) = ${lin(m1, c1)} (x ${fa === 'L' ? '≤' : '<'} ${a}), ${lin(m2, c2)} (x ${fa === 'R' ? '≥' : '>'} ${a})${fa === 'V' ? `, f(${a}) = ${fv}` : ''}. Is f continuous at x = ${a}?`, {tp:'contQ', L:[m1, c1], R:[m2, c2], a, fa:fv}); }
+
+/* =============== 4 · Secant → tangent: h shrinks to 0 =============== */
+function dfFn(D){
+  if (D.tp === 'fp') return {f:x => D.a * x * x + D.b * x + D.c, d:x => 2 * D.a * x + D.b, s:quad(D.a, D.b, D.c)};
+  if (D.tp === 'fpx') return {x3:{f:x => x * x * x, d:x => 3 * x * x, s:'x³'}, recip:{f:x => 1 / x, d:x => -1 / (x * x), s:'1/x'}, sqrt:{f:x => x >= 0 ? Math.sqrt(x) : NaN, d:x => 1 / (2 * Math.sqrt(x)), s:'√x'}}[D.fn];
+}
+function dfScene(it, t){
+  const D = it.d, Fn = dfFn(D), x = D.x0, end = t >= 1 - 1e-9, hmax = D.tp === 'fpx' && D.fn !== 'x3' ? Math.min(1.5, Math.abs(x) * 0.7) : (D.hmax || 1.5), h = hmax * Math.pow(1 - t, 2);
+  const span = D.span || 2.6, x0 = x - span, x1 = x + span, fx = Fn.f(x), m = h > 1e-9 ? (Fn.f(x + h) - fx) / h : Fn.d(x), tg = Fn.d(x);
+  const [y0, y1] = yr7(Fn.f, x0, x1, [fx]);
+  const fns = [{f:Fn.f, color:'var(--ink)', wd:1.8, skip:D.fn === 'recip' ? (X, d) => Math.abs(X) < d : null}, {f:X => fx + m * (X - x), color:'var(--a1)', wd:1.6}];
+  if (end) fns.push({f:X => fx + tg * (X - x), color:'var(--accent)', wd:2, dash:'6 4'});
+  $('#l7dfG').innerHTML = plotFn({id:'xdf', w:520, h:280, x0, x1, y0, y1, fns, dots:[{x, y:fx, color:'var(--accent)', t:'P'}, {x:x + h, y:Fn.f(x + h), color:'var(--a1)', t:'Q'}], aria:'secant turning into the tangent'});
+  $('#l7dfR').innerHTML = kv7([['f(x)', Fn.s], ['point P', `x = ${fr(x)}, f = ${fmt(fx, 4)}`], ['gap h', end ? '→ 0' : fmt(h, 4)], ['secant slope [f(x + h) − f(x)]/h', fmt(m, 5)], [`tangent slope f′(${fr(x)})`, end ? fr(tg) : '…', end]])
+    + '<p class="note">Q slides towards P as h shrinks; the secant (solid line through P and Q) turns into the tangent (dashed).</p>' + fin7(it.a, end);
+}
+const DFI7 = (D => D.tp === 'fpx' ? {x3:1, recip:3, sqrt:4}[D.fn] : D.a === 1 && D.b === 0 && D.c === 0 ? 0 : D.a === 2 && D.b === 3 && D.c === 0 ? 2 : null);
+const dfLoad = it => { const D = it.d, k = DFI7(D); if (k != null && D.x0 >= -2 && D.x0 <= 3 && Number.isInteger(D.x0 * 2) && !(DF[k].pos && D.x0 <= 0)){ fire7('#dfS', k); fire7('#dfX', D.x0); }
+  playLoop('l7df', 4, t => dfScene(it, t), 1); };
+const FPX = (t, tag, q, fn, x0) => it7(t, tag, q, {tp:'fpx', fn, x0});
+const DF_ITEMS = () => [
+  bk7('d1', 'Ex 40: 2x² + 3x at x = 1'), bk7('d2', 'x² at x = 3'), bk7('d3', 'x² − 3x at x = 2'),
+  FPX('1/x at x = 2', 'Book', ex7('d4').q, 'recip', 2), FPX('√x at x = 4', 'Book', ex7('d5').q, 'sqrt', 4),
+  it7('Marginal cost by first principle', 'Commerce', 'C(x) = x² + 20x + 100 (₹). Using first principle, find C′(x) and the marginal cost at x = 10.', {tp:'fp', a:1, b:20, c:100, x0:10, span:8, hmax:5}, 'C′(10) = ₹40: making the 11th unit costs about ₹40 extra. First principle shows MC is the limit of (extra cost) ÷ (extra units).'),
+  it7('Marginal revenue by first principle', 'Commerce', 'R(x) = 60x − x² (₹). Using first principle, find R′(x) and its value at x = 20.', {tp:'fp', a:-1, b:60, c:0, x0:20, span:12, hmax:6}, 'MR = ₹20 at 20 units, and it falls as x grows: each extra sale needs a lower price.'),
+  it7('Marginal profit by first principle', 'Commerce', 'P(x) = −2x² + 80x − 300 (₹). Using first principle, find P′(x) and its value at x = 15.', {tp:'fp', a:-2, b:80, c:-300, x0:15, span:10, hmax:5}, 'P′(15) = ₹20 > 0, so profit is still rising; it peaks where P′(x) = 0, at x = 20.'),
+  it7('Rate of sales growth', 'Commerce', 'Sales S(t) = 3t² + 10t (thousand units) after t months. Using first principle, find the rate of growth at t = 4.', {tp:'fp', a:3, b:10, c:0, x0:4, span:4, hmax:2}, 'S′(4) = 34 thousand units per month: the instantaneous rate, not the average over the 4 months (which is 22).'),
+  it7('3x² − 2x + 1 at x = −1', 'Exam', 'Using first principle, find f′(−1) for f(x) = 3x² − 2x + 1.', {tp:'fp', a:3, b:-2, c:1, x0:-1}),
+  FPX('x³ at x = 2', 'Exam', 'Using first principle, find the derivative of x³ at x = 2.', 'x3', 2),
+  FPX('1/x at x = −1', 'Exam', 'Using first principle, find the derivative of 1/x at x = −1.', 'recip', -1),
+  FPX('√x at x = 9', 'Exam', 'Using first principle, find the derivative of √x at x = 9.', 'sqrt', 9),
+];
+const dfGen = () => Math.random() < .7 ? fromGen7(GEN7.fp()) : (() => { const fn = pick(['x3', 'recip', 'sqrt']), x0 = fn === 'sqrt' ? pick([1, 4, 9, 16, 25]) : fn === 'recip' ? pick([-2, -1, 1, 2, 3, 4]) : pick([-2, -1, 1, 2, 3]);
+  return FPX(`${dfFn({tp:'fpx', fn}).s} at x = ${x0}`, 'New', `Using first principle, find the derivative of ${dfFn({tp:'fpx', fn}).s} at x = ${x0}.`, fn, x0); })();
+
+/* =============== 5 · Rule builder: the pieces light up, then the tangent =============== */
+function ruFn(D){
+  switch (D.tp){
+    case 'poly': return x => pv7(D.cs, x);
+    case 'quot': return x => (D.p * x + D.q) / (D.r * x + D.s);
+    case 'chainLin': return x => Math.pow(D.a * x + D.b, D.n);
+    case 'prod': return x => pv7(D.u, x) * pv7(D.v, x);
+    case 'quotP': return x => pv7(D.u, x) / pv7(D.v, x);
+    case 'chainP': return x => Math.pow(pv7(D.u, x), D.n);
+  }
+}
+function ruScene(it, t, gid = 'l7rl'){
+  const D = it.d, f = ruFn(D), x = D.x0, end = t >= 1 - 1e-9, st = it.steps.slice(0, -1), n = Math.min(st.length, Math.floor(sg7(t, 0, .75) * st.length + 1e-9)), y = f(x);
+  const dy = (f(x + 1e-6) - f(x - 1e-6)) / 2e-6, span = D.span || 2.5, [y0, y1] = yr7(f, x - span, x + span, [y]), g = sg7(t, .75, 1);
+  const fns = [{f, color:'var(--ink)', wd:1.8, skip:D.tp === 'quot' || D.tp === 'quotP' ? (X, d) => Math.abs(D.tp === 'quot' ? D.r * X + D.s : pv7(D.v, X)) < d * 3 : null}];
+  if (g > 0) fns.push({f:X => Math.abs(X - x) <= span * g ? y + dy * (X - x) : NaN, color:'var(--accent)', wd:2, dash:'6 4'});
+  $('#' + gid + 'G').innerHTML = plotFn({id:'x' + gid, w:520, h:280, x0:x - span, x1:x + span, y0, y1, fns, dots:[{x, y, color:'var(--accent)'}], aria:'curve and tangent'});
+  $('#' + gid + 'R').innerHTML = `<ol class="steps" style="font-size:.92em">${st.slice(0, n).map(s => `<li>${s}</li>`).join('')}</ol><p class="note">The dashed line is the tangent at x = ${fr(x)}; its slope is the answer.</p>` + fin7(it.a, end);
+}
+const rlLoad = it => { fire7('#rx', it.d.x0); playLoop('l7rl', 5, t => ruScene(it, t), 1); };
+const RL_ITEMS = () => [
+  bk7('d6', 'Ex 42(xi): x³ + 4x² + 3x + 2 at 1'), bk7('d7', 'Ex 42(vi): (x + 1)/(x + 2) at 0'), bk7('d8', 'Ex 42(xiv): (2x + 3)/(x − 2) at 3'), bk7('d9', 'MCQ 10: slope of (x + 1)/(x − 2) at 3'),
+  it7('CYP 7.5 1(ii): (x² + 1)(x³ − 2x + 5) at 1', 'Book', ex7('d10').q, {tp:'prod', u:[1, 0, 1], v:[1, 0, -2, 5], x0:1, slip:'the book key misses a coefficient; the correct derivative is 5x⁴ − 3x² + 10x − 2, which gives 10 at x = 1.'}),
+  it7('CYP 7.5 Q2: (x² − x + 1)/(x² + x + 1) at 2', 'Book', ex7('d11').q, {tp:'quotP', u:[1, -1, 1], v:[1, 1, 1], x0:2}),
+  it7('Ex 45(ii): (3x² − 5x + 1)⁷ at 1', 'Book', ex7('d12').q, {tp:'chainP', u:[3, -5, 1], n:7, x0:1, span:0.6}),
+  it7('Ex 42(xiii): √(2x² + 1) at 2', 'Book', ex7('d13').q, {tp:'chainP', u:[2, 0, 1], n:0.5, x0:2}),
+  bk7('d14', '(2x + 1)⁴ at 1', {span:1}),
+  it7('Revenue = price × quantity', 'Commerce', 'At a price of ₹(100 − 2x), a firm sells x units, so R(x) = x(100 − 2x). Use the product rule to find R′(10).', {tp:'prod', u:[1, 0], v:[-2, 100], x0:10, span:10}, 'Revenue is always price × quantity, so the product rule gives marginal revenue: selling more brings units but lowers the price.'),
+  it7('Is average cost falling?', 'Commerce', 'Average cost AC(x) = (x² + 400)/x. Use the quotient rule to find AC′(10).', {tp:'quotP', u:[1, 0, 400], v:[1, 0], x0:10, span:8}, 'AC′(10) = −3 < 0: average cost is still falling at 10 units; it bottoms out where AC′ = 0 (x = 20).'),
+  it7('Sales growing like (2t + 3)³', 'Commerce', 'Sales S(t) = (2t + 3)³ hundred units after t years. Use the chain rule to find S′(1).', {tp:'chainLin', a:2, b:3, n:3, x0:1, span:1.5}, 'The chain rule handles "a function of a function": here the outer cube times the inner rate 2.'),
+  it7('Marginal cost of a cubic cost', 'Commerce', 'C(x) = x³ − 6x² + 15x + 100 (₹). Find the marginal cost at x = 5.', {tp:'poly', cs:[1, -6, 15, 100], x0:5, span:3}, 'Cubic cost curves are common: MC first falls (efficiency) and then rises (overtime, crowding).'),
+  it7('2x³ − 3x² + 5 at 2', 'Exam', 'y = 2x³ − 3x² + 5. Find dy/dx at x = 2.', {tp:'poly', cs:[2, -3, 0, 5], x0:2}),
+  it7('x(x² + 1) by the product rule at 1', 'Exam', 'y = x(x² + 1). Using the product rule, find dy/dx at x = 1.', {tp:'prod', u:[1, 0], v:[1, 0, 1], x0:1}),
+];
+function rlGen(){ const k = Math.random();
+  if (k < .3) return fromGen7(GEN7.chain());
+  if (k < .6){ let g; do { g = GEN7.rules(); } while (g.tpl === T7.quot && g.p.p * g.p.s - g.p.q * g.p.r === 0); return fromGen7(g); }
+  const u = [rnd(1, 3), rnd(-4, 4)], v = [rnd(1, 2), rnd(-3, 3), rnd(-5, 5)], x0 = rnd(-2, 2);
+  return it7(`(${ps7(u)})(${ps7(v)}) at ${x0}`, 'New', `y = (${ps7(u)})(${ps7(v)}). Using the product rule, find dy/dx at x = ${x0}.`, {tp:'prod', u, v, x0}); }
+
+/* =============== 6 · Marginal analysis: the tangent on a cost / revenue curve =============== */
+function apScene(it, t){
+  const D = it.d, end = t >= 1 - 1e-9;
+  if (['poly', 'chainLin', 'quot', 'prod', 'quotP', 'chainP'].includes(D.tp)) return ruScene(it, t, 'l7ap');
+  const X = D.X || Math.max(10, D.tp === 'opt' ? 2 * MK7.opt(D).ansText.replace('x = ', '').split('/').reduce((a, b) => a / b) : 2 * D.x0), draw = X * sg7(t, 0, .5);
+  let fns = [], dots = [], vl = [], rows;
+  if (D.tp === 'opt'){ const x = (pd7(D.C)[1] - pd7(D.R)[1]) / (pd7(D.R)[0] - pd7(D.C)[0]), P = z => pv7(D.R, z) - pv7(D.C, z);
+    fns = [{f:z => z <= draw ? pv7(D.C, z) : NaN, color:'var(--neg)'}, {f:z => z <= draw ? pv7(D.R, z) : NaN, color:'var(--a2)'}, {f:z => z <= draw ? P(z) : NaN, color:'var(--accent)', dash:'6 4'}];
+    if (t > .5){ const xs = X * 0.05 + (x - X * 0.05) * sg7(t, .5, .95); dots = [{x:xs, y:P(xs), color:'var(--accent)'}]; vl = [xs]; }
+    rows = [['R(x)', ps7(D.R)], ['C(x)', ps7(D.C)], ['MR − MC at the dot', t > .5 ? fmt(pv7(pd7(D.R), vl[0]) - pv7(pd7(D.C), vl[0]), 2) : '…'], ['profit peak', end ? 'MR = MC here' : '…', end]];
+    const ys = [0, ...[0, .25, .5, .75, 1].map(s => [pv7(D.C, s * X), pv7(D.R, s * X), P(s * X)]).flat(), P(x)];
+    const y0 = Math.min(...ys), y1 = Math.max(...ys), pad = (y1 - y0) * .12;
+    $('#l7apG').innerHTML = plotFn({id:'xap', w:520, h:280, x0:0, x1:X, y0:y0 - pad, y1:y1 + pad, vlines:vl, fns, dots, aria:'cost, revenue and profit'});
+  } else if (D.tp === 'expg'){ const V = z => D.P * Math.exp(D.r * z), V1 = D.r * V(D.t), T = D.X || 2 * D.t, g = sg7(t, .5, 1);
+    fns = [{f:z => z <= T * sg7(t, 0, .5) ? V(z) : NaN, color:'var(--accent)'}]; if (g > 0) fns.push({f:z => Math.abs(z - D.t) <= T * .3 * g ? V(D.t) + V1 * (z - D.t) : NaN, color:'var(--a1)', dash:'6 4'});
+    $('#l7apG').innerHTML = plotFn({id:'xap', w:520, h:280, x0:0, x1:T, y0:0, y1:V(T) * 1.1, fns, dots:t > .5 ? [{x:D.t, y:V(D.t), color:'var(--a1)'}] : [], aria:'exponential growth and its tangent'});
+    rows = [['V(t)', `${fr(D.P)}e^(${fr(D.r)}t)`], [`V(${fr(D.t)})`, fmt(V(D.t), 2)], ['slope of the tangent', end ? fmt(V1, 2) : '…', end]];
+  } else { const K = D.tp === 'mr' ? 'R' : 'C', cs = D[K], f = z => pv7(cs, z), sl = D.tp === 'ac' ? f(D.x0) / D.x0 : D.tp === 'mp' ? pv7(pd7(D.R), D.x0) - pv7(pd7(D.C), D.x0) : pv7(pd7(cs), D.x0), g = sg7(t, .5, 1);
+    const F = D.tp === 'mp' ? (z => pv7(D.R, z) - pv7(D.C, z)) : f, yx = F(D.x0);
+    fns = [{f:z => z <= draw ? F(z) : NaN, color:D.tp === 'mr' ? 'var(--a2)' : D.tp === 'mp' ? 'var(--accent)' : 'var(--neg)'}];
+    if (g > 0) fns.push(D.tp === 'ac' ? {f:z => z <= D.x0 * g * 1.15 ? sl * z : NaN, color:'var(--a1)', dash:'6 4'} : {f:z => Math.abs(z - D.x0) <= X * .3 * g ? yx + sl * (z - D.x0) : NaN, color:'var(--a1)', dash:'6 4'});
+    const ys = [0, yx, ...[0, .25, .5, .75, 1].map(s => F(s * X))], y0 = Math.min(...ys), y1 = Math.max(...ys), pad = (y1 - y0) * .12;
+    $('#l7apG').innerHTML = plotFn({id:'xap', w:520, h:280, x0:0, x1:X, y0:y0 - pad, y1:y1 + pad, fns, dots:t > .5 ? [{x:D.x0, y:yx, color:'var(--a1)'}] : [], aria:'curve with tangent'});
+    rows = [[D.tp === 'mp' ? 'P(x) = R − C' : K + '(x)', D.tp === 'mp' ? `${ps7(D.R)} − (${ps7(D.C)})` : ps7(cs)], ['x', fr(D.x0)], [D.tp === 'ac' ? 'slope of the line from O (= AC)' : 'slope of the tangent', end ? fr(sl) : '…', end]]; }
+  $('#l7apR').innerHTML = kv7(rows) + '<p class="note">Marginal = slope of the tangent: the extra cost / revenue / profit from one more unit.</p>' + fin7(it.a, end);
+}
+const BOOKC = [0.5, 10, 500], BOOKR = [-1, 200, 0];
+const apLoad = it => { const D = it.d; if (D.x0 != null && D.x0 >= 0 && D.x0 <= 120 && ((D.C || []).join() === BOOKC.join() || (D.R || []).join() === BOOKR.join())) fire7('#mx', D.x0);
+  if (D.tp === 'expg' && D.P === 100 && D.r === 0.1 && D.t <= 20) fire7('#vt', D.t);
+  playLoop('l7ap', 4, t => apScene(it, t), 1); };
+const AP_ITEMS = () => [
+  it7('Marginal cost at x = 50', 'Book', ex7('a3').q, {tp:'mc', C:BOOKC, x0:50, X:120}),
+  it7('Marginal revenue at x = 50', 'Book', 'R(x) = 200x − x². Find the marginal revenue at x = 50.', {tp:'mr', R:BOOKR, x0:50, X:120}),
+  it7('Marginal profit at x = 50', 'Book', 'With C(x) = 0.5x² + 10x + 500 and R(x) = 200x − x², find the marginal profit at x = 50.', {tp:'mp', C:BOOKC, R:BOOKR, x0:50, X:120}),
+  it7('Output with the highest profit', 'Book', 'With C(x) = 0.5x² + 10x + 500 and R(x) = 200x − x², find the output where MR = MC.', {tp:'opt', C:BOOKC, R:BOOKR, X:120}),
+  it7('Average cost at x = 50', 'Book', 'C(x) = 0.5x² + 10x + 500. Find the average cost per unit at x = 50.', {tp:'ac', C:BOOKC, x0:50, X:120}),
+  bk7('a1', 'Case 24: C(A) = A², A = 3x + 2, rate at x = 10', {span:4}),
+  it7('Case 25: V(t) = 100e^(0.1t), rate at t = 10', 'Book', ex7('a2').q.replace(' Type it like 10e.', ''), {tp:'expg', P:100, r:0.1, t:10, X:20}),
+  it7('Bakery: marginal cost', 'Commerce', 'A bakery\'s daily cost is C(x) = 0.1x² + 5x + 200 (₹) for x cakes. Find the marginal cost at x = 40.', {tp:'mc', C:[0.1, 5, 200], x0:40}, 'MC = ₹13: the 41st cake costs about ₹13 extra. If a cake sells for more than that, baking it adds profit.'),
+  it7('Marginal revenue at 50 units', 'Commerce', 'R(x) = 300x − 2x² (₹). Find the marginal revenue at x = 50.', {tp:'mr', R:[-2, 300, 0], x0:50}, 'MR = ₹100 and falling by ₹4 per unit: price cuts needed to sell more eat into extra revenue.'),
+  it7('Best output: MR = MC', 'Commerce', 'R(x) = 300x − 2x² and C(x) = x² + 30x + 1000 (₹). Find the output that maximises profit.', {tp:'opt', R:[-2, 300, 0], C:[1, 30, 1000], X:90}, 'Every firm\'s output rule: keep producing while MR > MC, stop where MR = MC (here 45 units).'),
+  it7('Marginal profit at 30 units', 'Commerce', 'R(x) = 300x − 2x² and C(x) = x² + 30x + 1000 (₹). Find the marginal profit at x = 30.', {tp:'mp', R:[-2, 300, 0], C:[1, 30, 1000], x0:30, X:90}, 'Marginal profit ₹90 > 0: producing more still pays at 30 units.'),
+  it7('Average cost of a print run', 'Commerce', 'Printing x hundred books costs C(x) = x² + 20x + 400 (₹ hundred). Find the average cost at x = 20.', {tp:'ac', C:[1, 20, 400], x0:20, X:40}, 'Fixed costs (₹400 hundred here) are shared over more units as output grows, so average cost falls at first.'),
+  it7('Sales growing continuously', 'Commerce', 'Sales S(t) = 200e^(0.05t) (₹ thousand) after t years. Find the rate of growth at t = 20.', {tp:'expg', P:200, r:0.05, t:20, X:40}, 'Continuous 5% growth: the rate is always 5% of current sales, so it rises as sales rise.'),
+  it7('MC for C = 2x² + 5x + 7', 'Exam', 'C(x) = 2x² + 5x + 7. Find the marginal cost at x = 3.', {tp:'mc', C:[2, 5, 7], x0:3}),
+  it7('MR for R = 40x − x²', 'Exam', 'R(x) = 40x − x². Find the marginal revenue at x = 10.', {tp:'mr', R:[-1, 40, 0], x0:10}),
+];
+function apGen(){
+  const a = pick([0.5, 1, 2]), b = rnd(2, 20), c = pick([100, 200, 500]), ra = -pick([1, 2]), rb = pick([100, 150, 200, 240]), x0 = pick([10, 20, 25]), C = [a, b, c], R = [ra, rb, 0], kind = pick(['mc', 'mr', 'mp', 'opt', 'ac']);
+  const q = {mc:`C(x) = ${ps7(C)} (₹). Find the marginal cost at x = ${x0}.`, mr:`R(x) = ${ps7(R)} (₹). Find the marginal revenue at x = ${x0}.`, mp:`R(x) = ${ps7(R)}, C(x) = ${ps7(C)} (₹). Find the marginal profit at x = ${x0}.`, opt:`R(x) = ${ps7(R)}, C(x) = ${ps7(C)} (₹). Find the output where MR = MC.`, ac:`C(x) = ${ps7(C)} (₹). Find the average cost at x = ${x0}.`}[kind];
+  return it7(st7(q).slice(0, 60), 'New', q, {tp:kind, C, R, x0});
+}
+
+/* =============== wire the new panels into the existing tabs (add, never remove) =============== */
+function up7(tab, nth, html){ const r0 = R7[tab]; R7[tab] = () => { const h = r0(); let i = -1; for (let k = 0; k <= nth; k++){ i = h.indexOf('</section>', i + 1); if (i < 0) return h + html(); } i += 10; return h.slice(0, i) + html() + h.slice(i); }; }
+up7('graphs', 0, () => watch7('l7gr', 'Watch it: draw the curve, then read a value', 'The curve is drawn from left to right; then a dot climbs from the x-axis to the curve at the chosen x. For fog, the dashed curve is the inner function g: it acts first.', 'curve, then the reading', GR_ITEMS, grGen, grLoad) + biz7([
+  ['Cost and revenue functions', 'C(x) = fixed cost + cost per unit × x is a straight line; revenue R(x) = price × x. Reading the graph at a point gives the cost or revenue of that output.'],
+  ['Step functions in pricing', 'Courier slabs, parking by the hour and tax slabs are greatest-integer type functions: flat within a slab, a jump at each boundary.'],
+  ['Composite functions', 'Price → discount → GST is a chain of functions; changing the order changes the bill. That is fog ≠ gof in a shop.']]));
+up7('limit', 0, () => watch7('l7lm', 'Watch it: walk in from both sides', 'One dot walks in from the left and another from the right. Their heights settle on the LHL and RHL (open circles). Equal ⇒ the limit exists, whatever f does exactly at a.', 'approaching x = a', LM_ITEMS, lmGen, lmLoad) + biz7([
+  ['Marginal cost is a limit', '[C(x) − C(a)]/(x − a) is the average cost of the extra units; its limit as x → a is the marginal cost.'],
+  ['Slab jumps', 'Electricity and tax slabs can make the bill jump at a boundary: the left and right limits differ there.'],
+  ['Continuous compounding', 'Interest added every instant leads to e: (1 + r/n)ⁿ → eʳ. Standard limits like (eˣ − 1)/x → 1 sit behind it.']]));
+up7('cont', 0, () => watch7('l7ct', 'Watch it: two pieces race to the join', 'The left piece is drawn towards x = a from the left, the right piece from the right. Then the LHL, RHL and f(a) dots appear. One single dot ⇒ continuous; two dots or a hollow one ⇒ a break.', 'pieces meet (or not)', CT_ITEMS, ctGen, ctLoad) + biz7([
+  ['Tax and tariff design', 'Choosing k so that the slabs join means one more unit of income or usage never causes a sudden jump in the bill.'],
+  ['Pricing without cliffs', 'A flat fee that turns into a per-kg charge exactly where it ends feels fair: customers see no jump.'],
+  ['Incentive cliffs', 'A commission or bonus that jumps at a target (discontinuous) pushes people to bunch just above it.']]));
+up7('deriv', 0, () => watch7('l7df', 'Watch it: the secant becomes the tangent', 'Q starts h away from P on the curve. As h shrinks to 0, Q slides onto P and the secant slope [f(x + h) − f(x)]/h settles on f′(x), the slope of the tangent.', 'h shrinks to 0', DF_ITEMS, dfGen, dfLoad) + biz7([
+  ['Marginal = derivative', 'Marginal cost, revenue and profit are derivatives: the first principle shows they are limits of extra amount ÷ extra units.'],
+  ['Average vs instant rate', 'Sales growth over a year is an average rate (secant); the growth rate today is the instant rate (tangent).'],
+  ['Break-even of growth', 'Where the derivative of profit is 0, profit stops rising: the top of the curve.']]));
+up7('rules', 0, () => watch7('l7rl', 'Watch it: the rule is assembled, then the tangent appears', 'Each step of the rule appears in turn: the pieces u, u′, v, v′ (or the inner and outer functions), then the value at the point. Finally the tangent is drawn: its slope is the answer.', 'rule pieces, then the tangent', RL_ITEMS, rlGen, rlLoad) + biz7([
+  ['Revenue = price × quantity', 'R = p(x)·x, so marginal revenue needs the product rule: more units, but each at a lower price.'],
+  ['Average cost', 'AC = C(x)/x is a quotient; AC′ < 0 means bigger batches are getting cheaper per unit.'],
+  ['Growth inside growth', 'Compound growth of a growing base is a chain: outer rate × inner rate.']]));
+up7('apps', 0, () => watch7('l7ap', 'Watch it: marginal = slope of the tangent', 'The curve is drawn, then the tangent at the chosen output grows out of the point. Its slope is the marginal cost / revenue / profit. For "best output", the dot rides the profit curve to its peak where MR = MC.', 'curve, then the tangent', AP_ITEMS, apGen, apLoad) + biz7([
+  ['Produce more or less?', 'If MR > MC, one more unit adds profit; if MR < MC, cut back. Profit peaks where MR = MC.'],
+  ['Pricing decisions', 'Knowing the marginal cost tells a seller the lowest price at which an extra order is still worth taking.'],
+  ['Growth rates', 'For V = P e^(rt), the rate V′ = rV: a fund growing at 10% adds 10% of its current value each year.']]));
 
 setupLab({id:'lab07', tabs:[['start','Start'],['graphs','Graph gallery'],['limit','Limit microscope'],['cont','Continuity'],['deriv','Secant → tangent'],['rules','Rule builder'],['apps','Marginal cost'],['which','Which method?'],['ex','Worked examples'],['quiz','Quiz'],['sheet','Formula sheet']]});
 </script><script src="../../../../site/labnav.js"></script></body></html>

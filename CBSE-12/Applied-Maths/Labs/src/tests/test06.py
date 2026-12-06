@@ -184,10 +184,133 @@ with sync_playwright() as pw:
     jt = pg.evaluate('Array.from({length:699}, (_, i) => PHI((i - 349) / 100))')
     print('Z-table cells differing from Python', [((i - 349) / 100, v) for i, v in enumerate(jt) if abs(v - phi4((i - 349) / 100)) > 1e-9][:5])
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
+    # ===== upgrade (2026-12): example dropdowns, animations and commerce cards on every concept tab =====
+    def numtxt(s):
+        s = re.sub(r'<[^>]+>', ' ', s).replace('−', '-').replace(',', '')
+        out = []
+        for m_ in re.finditer(r'-?\d+(?:\.\d+)?(?:/\d+)?', s):
+            try: out.append(float(Fr(m_.group(0))))
+            except Exception: pass
+        return out
+    def has_num(s, v, rel=1e-3): return any(abs(u - v) <= rel * max(1, abs(v)) for u in numtxt(s))
+    XTABS = ['rv', 'binom', 'pois', 'norm', 'ztab', 'extra']
+    exsAns = pg.evaluate('Object.fromEntries(Object.values(EXS).map(e => [e.id, e.ansText]))')
+    zt_ = lambda mu, sd, n, xb: (xb - mu) / (sd / sqrt(n))
+    # new items, recomputed here: binomial terms as exact fractions, Poisson by its formula, normal areas from the book's 4-decimal table
+    NEWNUM = {'nrv1': -2000 * 0.2 + 1000 * 0.5 + 5000 * 0.3, 'nrv2': float(Fr(3 + 3 + 1, 10)), 'nrv3': 990 * 0.001 + 90 * 0.02 - 10 * 0.979,
+              'nbinom1': float(Fr(9, 10) ** 6 + 6 * Fr(1, 10) * Fr(9, 10) ** 5), 'nbinom2': float(comb(6, 2) * Fr(3, 10) ** 2 * Fr(7, 10) ** 4), 'nbinom4': float(Fr(comb(4, 3) + comb(4, 4), 16)),
+              'npois1': exp(-3), 'npois2': exp(-3) * (1 + 3 + 9 / 2), 'npois3': 1 - exp(-4) * (1 + 4), 'npois4': 1 - exp(-2) * (1 + 2), 'npois5': 0.5 * exp(-0.5),
+              'nnorm1': 100 * round(1 - phi4(1.6), 4), 'nnorm2': 2000 * round(phi4(2) - phi4(-1), 4), 'nnorm3': (58 - 50) / 4, 'nnorm4': 60 - 1.5 * 8, 'nnorm5': phi4((32 - 40) / 5),
+              'nztab1': phi4(1.23), 'nztab2': round(1 - phi4(-0.85), 4), 'nztab3': round(phi4(2.05) - phi4(-1.2), 4), 'nztab4': round(1 - phi4((37 - 30) / 5), 4), 'nztab5': 1200 + nearest_z(0.9) * 150,
+              'nextra1': zt_(48, 6, 36, 50), 'nextra2': zt_(200, 5, 100, 199.2), 'nextra3': zt_(1500, 240, 64, 1560), 'nextra4': zt_(4, 1.2, 144, 4.15),
+              'nextra5': zt_(100, 15, 225, 102.5), 'nextra6': zt_(50, 8, 64, 47), 'nextra7': zt_(80, 10, 49, 82), 'nextra8': zt_(250, 20, 400, 251.5)}
+    # hand checks of the same numbers (so a slip in a formula above shows up)
+    hand = {'nrv1': 1600, 'nrv2': 0.7, 'nrv3': -7, 'nbinom1': 0.885735, 'nbinom2': 0.324135, 'nbinom4': 0.3125, 'nnorm1': 5.48, 'nnorm2': 1637, 'nnorm3': 2, 'nnorm4': 48, 'nnorm5': 0.0548,
+            'nztab1': 0.8907, 'nztab2': 0.8023, 'nztab3': 0.8647, 'nztab4': 0.0808, 'nztab5': 1392, 'nextra1': 2, 'nextra2': -1.6, 'nextra3': 2, 'nextra4': 1.5, 'nextra5': 2.5, 'nextra6': -3, 'nextra7': 1.4, 'nextra8': 1.5}
+    hand_bad = [k_ for k_, v_ in hand.items() if abs(NEWNUM[k_] - v_) > 1e-9 * max(1, abs(v_))]
+    NEWTXT = {'nrv4': [0.5, sqrt(0.5)], 'nbinom3': [6.4, 6.4 * 0.2, sqrt(1.28)], 'nbinom5': [10, 0.4]}   # nbinom5: q = 2.4/4 = 0.6, p = 0.4, n = 4/0.4
+    NEWYN = {'nrv5': abs(0.3 + 0.2 + 0.4 + 0.2 - 1) < 1e-9}
+    assert NEWYN == {'nrv5': False}
+    def v6(it):
+        """True/False = the dropdown item agrees with Python; second value = the number its last step must show (or None)"""
+        i, last = it['id'], it['last']
+        if i in NEWNUM: return it['ans'] is not None and abs(it['ans'] - NEWNUM[i]) <= 1e-6 * max(1, abs(NEWNUM[i])), NEWNUM[i]
+        if i in NEWTXT: u = numtxt(it['txt']); return len(u) == len(NEWTXT[i]) and all(abs(a_ - b_) < 6e-5 for a_, b_ in zip(u, NEWTXT[i])), None
+        if i in NEWYN: return it['txt'] == ('Yes' if NEWYN[i] else 'No'), None
+        if i in exp_: return it['ans'] is not None and abs(it['ans'] - exp_[i]) <= 1e-6 * max(1, abs(exp_[i])), exp_[i]
+        if i in typed: return it['txt'] == exsAns.get(i), None   # the same card as the verified Worked-examples card
+        return None, None
+    GETX = '''k => xbItems('u6' + k).map(x => ({id:x.id, tag:x.tag, tpl:x.tpl, title:x.t, p:JSON.parse(JSON.stringify(x.p || {}, (key, v) => typeof v === 'number' && !isFinite(v) ? String(v) : v)), ans:x.ans, txt:x.ansText, last:x.steps[x.steps.length - 1], biz:!!x.biz}))'''
+    LOADX = '''k => { const id = 'u6' + k, el = document.querySelector(`[data-xb="${id}"]`), sel = el.querySelector('select'), n = xbItems(id).length, bad = [];
+      for (let i = 0; i < n; i++){ sel.value = String(i); sel.dispatchEvent(new Event('change', {bubbles:true}));
+        const G = document.getElementById('u6G-' + k), R = document.getElementById('u6R-' + k);
+        try { for (const t of [0, 0.1, 0.25, 0.4, 0.5, 0.65, 0.8, 0.9, 1]){ PLAY[id].frame(t); if (/NaN|undefined|Infinity/.test(G.innerHTML + R.innerText)) bad.push([i, 'NaN at t = ' + t]); } } catch(e){ bad.push([i, String(e)]); continue; }
+        if (!/Answer/.test(R.innerText)) bad.push([i, 'no answer at t = 1']);
+        if (!/<svg/.test(G.innerHTML) || /No picture/.test(G.innerText)) bad.push([i, 'no picture']); }
+      return {n, bad}; }'''
+    # the Z-table scene must look up the right z: template items from their own numbers, the written ones by hand
+    ZLOOK = {'n19a': [zr(100 / 180)], 'n19b': [zr(-280 / 180)], 'q20': [zr(12 / 11)], 'q20b': [zr(12 / 11)], 'q24': [nearest_z(0.31), 1.40], 's26': [1.64, 1.65]}
+    def zlook(it):
+        p = it['p']; t = it['tpl']
+        if it['id'] in ZLOOK: return ZLOOK[it['id']]
+        if t == 'nP':
+            f = (lambda x: x) if p.get('std') else (lambda x: zr((x - p['mu']) / p['sd']))
+            return [f(p['a']), f(p['b'])] if p['kind'] == 'btw' else [f(p['a'])]
+        if t == 'nInv': return [nearest_z(p['area'] if p.get('side', 'below') == 'below' else round(1 - p['area'], 4))]
+        if t == 'twoPct': return [nearest_z(p['pb'] / 100), nearest_z(1 - p['pa'] / 100)]
+        return None
+    xp = {'count':[], 'unverified':[], 'answer':[], 'laststep':[], 'gen':[], 'load':[], 'steps':[], 'play':[], 'biz':[], 'zlook':[], 'tags':{}, 'hand':hand_bad}
+    for k in XTABS:
+        pg.click(f'#tabs [data-tab="{k}"]'); pg.wait_for_timeout(200)
+        nb = pg.evaluate('$$(".bizcard").length')
+        if nb < 2: xp['biz'].append((k, nb))
+        items = pg.evaluate(GETX, k); fixed = [x for x in items if x['tag'] != 'New']
+        xp['tags'][k] = {t_: sum(1 for x in fixed if x['tag'] == t_) for t_ in ('Book', 'Commerce', 'Exam')}
+        if len(fixed) < 10: xp['count'].append((k, len(fixed)))
+        for it in fixed:
+            ok, num = v6(it)
+            if ok is None: xp['unverified'].append((k, it['id']))
+            elif not ok: xp['answer'].append((k, it['id'], it['title']))
+            if num is not None and not has_num(it["last"], num, 5e-3): xp['laststep'].append((k, it['id'], it['last'][:80]))
+            if not it['last'].startswith('Answer: <b>') and not it['last'].startswith('Answer: <b'): xp['laststep'].append((k, it['id'], 'last step is not "Answer: <b>…"'))
+            if it['tag'] == 'Commerce' and not it['biz']: xp['biz'].append((k, it['id'], 'no biz text'))
+        if k == 'ztab':
+            looks = pg.evaluate("() => xbItems('u6ztab').map(x => u6ZtData(x).looks.map(l => l.z))")
+            for it, lz in zip(items, looks):
+                want = zlook(it)
+                if want is None or len(want) != len(lz) or any(abs(a_ - b_) > 1e-9 for a_, b_ in zip(lz, want)): xp['zlook'].append((it['id'], lz, want))
+        r = pg.evaluate(LOADX, k)
+        if r['bad']: xp['load'].append((k, r['bad'][:4]))
+        sel = f'[data-xb="u6{k}"]'
+        pg.evaluate(f'''() => {{ const s = document.querySelector('{sel} select'); s.value = '0'; s.dispatchEvent(new Event('change', {{bubbles:true}})); }}''')
+        pg.click(f'{sel} [data-xb-step]'); n1 = pg.evaluate(f"$$('{sel} .xb-st li').filter(x => !x.hidden).length")
+        pg.click(f'{sel} [data-xb-all]'); n2 = pg.evaluate(f"[$$('{sel} .xb-st li').filter(x => !x.hidden).length, $$('{sel} .xb-st li').length]")
+        if n1 != 1 or n2[0] != n2[1]: xp['steps'].append((k, n1, n2))
+        pg.click(f'[data-play="u6{k}"]')
+        try: pg.wait_for_function(f'document.querySelector(\'[data-play="u6{k}"]\').textContent.includes("Replay")', timeout=12000)
+        except Exception: xp['play'].append((k, 'did not reach t = 1'))
+        for v_ in (0, 500, 1000):
+            pg.evaluate(f'''() => {{ const s = document.querySelector('[data-scrub="u6{k}"]'); s.value = {v_}; s.dispatchEvent(new Event('input')); }}''')
+            if abs(pg.evaluate(f'PLAY["u6{k}"].t') - v_ / 1000) > 1e-9: xp['play'].append((k, 'scrub', v_))
+        pg.screenshot(path=f'{SH}/x_{k}.png', full_page=True)
+        for _ in range(10): pg.click(f'{sel} [data-xb-gen]')
+        gen_items = [x for x in pg.evaluate(GETX, k) if x['tag'] == 'New']   # (an expected number of items N·area is shown rounded to a whole number)
+        for g in gen_items:
+            if py_gen(g) is not True: xp['gen'].append((k, g['title'], 'Python disagrees or unchecked'))
+            if any(s_ in (g['last'] + g['title']) for s_ in ('NaN', 'undefined', 'Infinity', 'null')): xp['gen'].append((k, g['title'], 'bad text'))
+            if g['ans'] is not None and not has_num(g['last'], round(g['ans']) if g['p'].get('N') else g['ans'], 5e-3): xp['gen'].append((k, g['title'], 'last step', g['last'][:60]))
+            if k == 'ztab' and g['tpl'] not in ('nP', 'nInv', 'twoPct'): xp['gen'].append((k, g['title'], 'not a table problem'))
+        if len(gen_items) < 50: xp['gen'].append((k, 'only', len(gen_items)))
+        if k == 'ztab':
+            looks = pg.evaluate("() => xbItems('u6ztab').map(x => u6ZtData(x).looks.map(l => l.z))")
+            for it, lz in zip(pg.evaluate(GETX, k), looks):
+                if it['tag'] != 'New': continue
+                want = zlook(it)
+                if want is None or len(want) != len(lz) or any(abs(a_ - b_) > 1e-9 for a_, b_ in zip(lz, want)): xp['zlook'].append(('generated', it['title'][:40], lz, want))
+        r = pg.evaluate(LOADX, k)
+        if r['bad']: xp['load'].append((k, 'generated', r['bad'][:4]))
+    print('xbox items by tag', xp.pop('tags'))
+    for k_, v_ in xp.items(): print('xbox', k_, v_)
     m = b.new_page(viewport={'width':390, 'height':800}); m.goto(URL)
     for t in tabs:
         m.click(f'#tabs [data-tab="{t}"]'); m.wait_for_timeout(150)
         sw = m.evaluate('document.documentElement.scrollWidth')
         if sw > 392: print('mobile overflow', t, sw)
         m.screenshot(path=f'{SH}/m_{t}.png', full_page=True)
+    # 390 px: the Z-table window scrolls itself (not the page) so the glowing cell is visible at t = 1, for look-ups in column .06 or later
+    m.click('#tabs [data-tab="ztab"]'); m.wait_for_timeout(200)
+    ZVIS = '''() => { const id = 'u6ztab', sel = document.querySelector('[data-xb="u6ztab"] select'), out = [], late = [];
+      xbItems(id).forEach((x, i) => { const L = u6ZtData(x).looks, z = Math.abs(L[L.length - 1].z), c = Math.round((z - Math.floor(z * 10 + 1e-9) / 10) * 100); if (c >= 6) late.push(i); });
+      for (const i of late){ sel.value = String(i); sel.dispatchEvent(new Event('change', {bubbles:true}));
+        for (const t of [1, 0, 0.5, 1]){ PLAY[id].frame(t); }
+        const wr = document.querySelector('#u6G-ztab .atw'), g = wr && wr.querySelector('[data-zglow]');
+        if (!g){ out.push([i, 'no glowing cell']); continue; }
+        const a = wr.getBoundingClientRect(), b = g.getBoundingClientRect();
+        if (b.left < a.left - 0.5 || b.right > a.right + 0.5) out.push([i, xbItems(id)[i].id, Math.round(b.left - a.left), Math.round(b.right - a.right)]);
+        if (window.scrollX !== 0) out.push([i, 'page scrolled sideways', window.scrollX]); }
+      return {late:late.length, scrolled:Math.round(document.querySelector('#u6G-ztab .atw').scrollLeft), bad:out}; }'''
+    zv = m.evaluate(ZVIS)
+    print('ztab 390 px: look-ups in column >= .06', zv['late'], '| glowing cell hidden', zv['bad'])
+    if zv['late'] < 1: print('ztab 390 px: no late-column look-up to test')
+    m.screenshot(path=f'{SH}/m_ztab_glow.png', full_page=True)
     print('ERRORS', errs)

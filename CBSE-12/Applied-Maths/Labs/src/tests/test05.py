@@ -444,6 +444,101 @@ with sync_playwright() as pw:
         print('  cooling', k, ':', [l for l in t.split('\n') if 't = log' in l][-1][-40:], '| Python', round(want, 4))
     print('widget check fails', wf)
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
+
+    # ===== upgrade (2026-12): example dropdowns, animations and commerce cards on every concept tab =====
+    def numtxt(s):
+        s = re.sub(r'<[^>]+>', ' ', s).replace('−', '-').replace(',', '')
+        out = []
+        for m_ in re.finditer(r'-?\d+(?:\.\d+)?(?:/\d+)?', s):
+            try: out.append(float(Fr(m_.group(0))))
+            except Exception: pass
+        return out
+    def has_num(s, v, rel=1e-3): return any(abs(u - v) <= rel * max(1, abs(v)) for u in numtxt(s))
+    XTABS = ['od', 'gp', 'ver', 'form', 'sep', 'model']
+    exsAns = pg.evaluate('Object.fromEntries(Object.values(EXS).map(e => [e.id, e.ansText]))')
+    # new items: order/degree by hand; numbers by closed forms, each cross-checked with an independent Runge–Kutta solve of its differential equation
+    NEWOD = {'nod1':(1, 1), 'nod2':(2, 2), 'nod3':(3, 2), 'nod4':(2, 2), 'nod5':(2, None)}
+    def bis(g, a, b_):
+        for _ in range(200):
+            m_ = (a + b_) / 2
+            if (g(m_) > 0) == (g(a) > 0): a = m_
+            else: b_ = m_
+        return (a + b_) / 2
+    NEWNUM = {'ngp1':500 * E, 'ngp2':4 * 20 + 0.1 * 20 ** 2 + 300, 'ngp3':100 * 30 - 30 ** 2, 'ngp4':(4 - 1) + 2 ** 3, 'ngp5':6 / 2, 'nver1':1000 * ex(0.5),
+              'nsep1':2000 * E, 'nsep2':20 - 10 * ex(-1), 'nsep3':1000 + 20 * 50 + 0.3 * 50 ** 2, 'nsep4':2 * E, 'nsep5':R(17),
+              'nmodel1':50000 * ex(0.3), 'nmodel2':200000 * ex(-0.3), 'nmodel3':bis(lambda t: ex(0.05 * t) - 1.5, 0, 50), 'nmodel4':100 * bis(lambda r: ex(10 * r) - 2, 0, 1)}
+    RKX = {'ngp1':(lambda x, y: 0.2 * y, 0, 500, 5), 'ngp2':(lambda x, y: 4 + 0.2 * x, 0, 300, 20), 'ngp3':(lambda x, y: 100 - 2 * x, 0, 0, 30), 'ngp4':(lambda x, y: 3 * x * x, 1, 4, 2),
+           'nver1':(lambda x, y: 0.05 * y, 0, 1000, 10), 'nsep1':(lambda x, y: 0.1 * y, 0, 2000, 10), 'nsep2':(lambda x, y: 0.5 * (20 - y), 0, 10, 2), 'nsep3':(lambda x, y: 20 + 0.6 * x, 0, 1000, 50),
+           'nsep4':(lambda x, y: 3 * x * x * y, 0, 2, 1), 'nsep5':(lambda x, y: 2 * x / y, 0, 3, 2), 'nmodel1':(lambda x, y: 0.06 * y, 0, 50000, 5), 'nmodel2':(lambda x, y: -0.1 * y, 0, 200000, 3)}
+    rk_bad = [k_ for k_, (F_, x0_, y0_, x1_) in RKX.items() if abs(rk4(F_, x0_, y0_, x1_, 4000)[-1][1] - NEWNUM[k_]) > 1e-7 * max(1, abs(NEWNUM[k_]))]
+    rk_bad += [] if abs(NEWNUM['ngp5'] * 2 - 6) < 1e-12 and abs(ex(0.05 * NEWNUM['nmodel3']) - 1.5) < 1e-9 and abs(ex(NEWNUM['nmodel4'] / 10) - 2) < 1e-9 else ['ngp5/nmodel3/nmodel4']
+    NEWYN = {'nver2':residual(lambda x: 100 / x, lambda x, y, P, Q: x * P + y) < 1e-6, 'nver3':residual(lambda x: x * ex(x), lambda x, y, P, Q: Q - 2 * P + y) < 1e-6,
+             'nver4':residual(lambda x: x * x + 2 * x, lambda x, y, P, Q: x * P - y - x * x) < 1e-6, 'nver5':residual(lambda x: ex(x) + 1, lambda x, y, P, Q: P - y) < 1e-6}
+    assert NEWYN == {'nver2':True, 'nver3':True, 'nver4':True, 'nver5':False}
+    NEWFORM = {'nform1':(lambda x, K: K[0] * ex(0.08 * x), 1, (0, 10), "y' = 0.08*y"), 'nform2':(lambda x, K: K[0] * ex(0.1 * x) + K[1], 2, (0, 20), "y'' = 0.1*y'"),
+               'nform3':(lambda x, K: K[0] * x ** 3, 1, (0.4, 2), "x*y' = 3*y"), 'nform4':(lambda x, K: K[0] * ex(x) + K[1] * ex(-2 * x), 2, (-0.7, 0.7), "y'' + y' - 2*y = 0")}
+    def v5(it):
+        """True/False = the dropdown item agrees with Python; second value = the number its last step must show (or None)"""
+        i, last = it['id'], it['last']
+        if i in NEWNUM: return it['ans'] is not None and abs(it['ans'] - NEWNUM[i]) <= 1e-6 * max(1, abs(NEWNUM[i])), NEWNUM[i]
+        if i in NEWOD: return it['od'] == list(NEWOD[i]), None
+        if i in NEWYN: return f"<b>{'yes' if NEWYN[i] else 'no'}</b>" in last and it['txt'] == ('yes' if NEWYN[i] else 'no'), None
+        if i in NEWFORM: fam_, o_, xr_, s_ = NEWFORM[i]; return holds_on(fam_, s_, o_, xr_) and holds_on(fam_, imul(it['txt']), o_, xr_), None
+        if i in exp: return it['ans'] is not None and abs(it['ans'] - exp[i]) <= 1e-6 * max(1, abs(exp[i])), exp[i]
+        if i in OD: return it['od'] == list(OD[i]), None
+        if i in OPT: return f'({OPT[i]})' in last, None
+        if i in YN: return f"<b>{'yes' if YN[i] else 'no'}</b>" in last, None
+        if i in exsAns and (i in typed or i in proof): return it['txt'] == exsAns[i], None   # same card as the verified Worked-examples card
+        return None, None
+    GETX = '''k => xbItems('u5' + k).map(x => ({id:x.id, tag:x.tag, t:x.topic, title:x.t, p:JSON.parse(JSON.stringify(x.p || {}, (key, v) => key === 'fam' ? undefined : v)), ans:x.ans, txt:x.ansText, od:x.od, last:x.steps[x.steps.length - 1], biz:!!x.biz}))'''
+    LOADX = '''k => { const id = 'u5' + k, el = document.querySelector(`[data-xb="${id}"]`), sel = el.querySelector('select'), n = xbItems(id).length, bad = [];
+      for (let i = 0; i < n; i++){ sel.value = String(i); sel.dispatchEvent(new Event('change', {bubbles:true}));
+        const G = document.getElementById('u5G-' + k), R = document.getElementById('u5R-' + k);
+        try { for (const t of [0, 0.1, 0.25, 0.4, 0.5, 0.65, 0.8, 0.9, 1]){ PLAY[id].frame(t); if (/NaN|undefined|Infinity/.test(G.innerHTML + R.innerText)) bad.push([i, 'NaN at t = ' + t]); } } catch(e){ bad.push([i, String(e)]); continue; }
+        if (!/Answer/.test(R.innerText)) bad.push([i, 'no answer at t = 1']);
+        if (/No picture/.test(G.innerText)) bad.push([i, 'no picture']);
+        if (k === 'ver' && /<b>(yes|no)<\\/b>/.test(xbItems(id)[i].steps.slice(-1)[0]) && /LHS (=|≠) RHS/.test(R.innerText) && (/<b>yes<\\/b>/.test(xbItems(id)[i].steps.slice(-1)[0]) !== /LHS = RHS/.test(R.innerText))) bad.push([i, 'verdict disagrees with the answer']); }
+      return {n, bad}; }'''
+    xp = {'count':[], 'unverified':[], 'answer':[], 'laststep':[], 'gen':[], 'load':[], 'steps':[], 'play':[], 'biz':[], 'tags':{}, 'rk4':rk_bad}
+    for k in XTABS:
+        pg.click(f'#tabs [data-tab="{k}"]'); pg.wait_for_timeout(200)
+        nb = pg.evaluate('$$(".bizcard").length')
+        if nb < 2: xp['biz'].append((k, nb))
+        items = pg.evaluate(GETX, k); fixed = [x for x in items if x['tag'] != 'New']
+        xp['tags'][k] = {t_: sum(1 for x in fixed if x['tag'] == t_) for t_ in ('Book', 'Commerce', 'Exam')}
+        if len(fixed) < 10: xp['count'].append((k, len(fixed)))
+        for it in fixed:
+            ok, num = v5(it)
+            if ok is None: xp['unverified'].append((k, it['id']))
+            elif not ok: xp['answer'].append((k, it['id'], it['title']))
+            if num is not None and not has_num(it['last'], num): xp['laststep'].append((k, it['id'], it['last'][:80]))
+            if not it['last'].startswith('Answer: <b>'): xp['laststep'].append((k, it['id'], 'last step is not "Answer: <b>…"'))
+            if it['tag'] == 'Commerce' and not it['biz']: xp['biz'].append((k, it['id'], 'no biz text'))
+        r = pg.evaluate(LOADX, k)
+        if r['bad']: xp['load'].append((k, r['bad'][:4]))
+        sel = f'[data-xb="u5{k}"]'
+        pg.evaluate(f'''() => {{ const s = document.querySelector('{sel} select'); s.value = '0'; s.dispatchEvent(new Event('change', {{bubbles:true}})); }}''')
+        pg.click(f'{sel} [data-xb-step]'); n1 = pg.evaluate(f"$$('{sel} .xb-st li').filter(x => !x.hidden).length")
+        pg.click(f'{sel} [data-xb-all]'); n2 = pg.evaluate(f"[$$('{sel} .xb-st li').filter(x => !x.hidden).length, $$('{sel} .xb-st li').length]")
+        if n1 != 1 or n2[0] != n2[1]: xp['steps'].append((k, n1, n2))
+        pg.click(f'[data-play="u5{k}"]')
+        try: pg.wait_for_function(f'document.querySelector(\'[data-play="u5{k}"]\').textContent.includes("Replay")', timeout=9000)
+        except Exception: xp['play'].append((k, 'did not reach t = 1'))
+        for v_ in (0, 500, 1000):
+            pg.evaluate(f'''() => {{ const s = document.querySelector('[data-scrub="u5{k}"]'); s.value = {v_}; s.dispatchEvent(new Event('input')); }}''')
+            if abs(pg.evaluate(f'PLAY["u5{k}"].t') - v_ / 1000) > 1e-9: xp['play'].append((k, 'scrub', v_))
+        pg.screenshot(path=f'{SH}/x_{k}.png', full_page=True)
+        for _ in range(10): pg.click(f'{sel} [data-xb-gen]')
+        gen_items = [x for x in pg.evaluate(GETX, k) if x['tag'] == 'New']
+        for g in gen_items:
+            if py_gen(g) is not True: xp['gen'].append((k, g['title'], 'Python disagrees or unchecked'))
+            if any(s_ in (g['last'] + g['title']) for s_ in ('NaN', 'undefined', 'Infinity', 'null')): xp['gen'].append((k, g['title'], 'bad text'))
+            if g['ans'] is not None and not has_num(g['last'], g['ans'], 5e-3): xp['gen'].append((k, g['title'], 'last step', g['last'][:60]))
+        if len(gen_items) < 50: xp['gen'].append((k, 'only', len(gen_items)))
+        r = pg.evaluate(LOADX, k)
+        if r['bad']: xp['load'].append((k, 'generated', r['bad'][:4]))
+    print('xbox items by tag', xp.pop('tags'))
+    for k_, v_ in xp.items(): print('xbox', k_, v_)
     m = b.new_page(viewport={'width':390, 'height':800}); m.goto(URL)
     for t in tabs:
         m.click(f'#tabs [data-tab="{t}"]'); m.wait_for_timeout(150)

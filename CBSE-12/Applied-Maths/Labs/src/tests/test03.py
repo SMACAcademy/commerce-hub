@@ -116,6 +116,51 @@ def py_gen(name, p):
         return f'y - ({y0}) = ({m})*(x - ({x0}))' if p['ask'] == 't' else f'({m})*(y - ({y0})) + (x - ({x0})) = 0'
     return None
 
+
+# ---------- upgrade checks (2026-12-06): example dropdowns, animations, commerce cards ----------
+import re, json
+def bold_of(step):
+    m = re.findall(r'<b>(.*?)</b>', step, re.S); t = ' '.join(m) if m else step
+    t = re.sub(r'<[a-zA-Z/][^>]*>', ' ', t).replace('−', '-').replace('&lt;', '<').replace('&gt;', '>')
+    return re.sub(r'(?<=\d),(?=\d)', '', t)
+def toks(t):
+    out = []
+    for m in re.finditer(r'(-?\d+)\s+(\d+)/(\d+)|-?\d*\.?\d+(?:/\d+)?', t):
+        if m.group(1): out.append(int(m.group(1)) + int(m.group(2)) / int(m.group(3)))
+        else:
+            x = m.group(0); a, _, b = x.partition('/'); out.append(float(a) / float(b) if b else float(a))
+    return out
+def close(u, v): return abs(u - v) <= max(0.006, 0.002 * abs(v)) + 1e-9
+SCENE_JS = '''(() => { const p = PLAY["%s"]; if (!p) return "no player"; p.frame(0); p.frame(0.5); p.frame(1); const it = xbItems("%s")[%d], key = it.sc && it.sc.key;
+  const res = JSON.parse(document.getElementById("sc-%s").dataset.res || "{}"); return key ? [key, res[key], it.sc.want != null ? it.sc.want : (it.tgt != null && typeof it.tgt !== "string") ? it.tgt : (isNaN(it.ans) ? null : it.ans)] : null; })()'''
+GEN_JS = '''Array.from({length:60}, () => { const i = XB["%s"].gen(); return {tpl:i.tpl, p:i.p, ans:isNaN(i.ans) ? null : i.ans, tgt:i.tgt === undefined ? null : i.tgt, last:i.steps[i.steps.length - 1], all:i.q + i.steps.join(" ")}; })'''
+SHOWN_JS = '''(() => { const l = [...document.querySelectorAll('[data-xb="%s"] .xb-st li')]; return [l.filter(x => !x.hidden).length, l.length]; })()'''
+def vclose(u, v):
+    if isinstance(v, list): return isinstance(u, list) and len(u) == len(v) and all(vclose(a, b) for a, b in zip(u, v))
+    if isinstance(u, str) or isinstance(v, str): return u == v
+    return u is not None and v is not None and close(float(u), float(v))
+def py_check(tpl, p, ans, last, tgt=None):
+    """Recompute a template item in Python; numeric answers are compared with ans and the bold answer,
+    text answers (intervals, lists, lines, expressions) are typed into the lab's own checker. None = fine."""
+    if not last.startswith('Answer:'): return 'no Answer line'
+    want = py_gen(tpl, p)
+    if want is None: return f'no Python check for {tpl}'
+    if isinstance(want, str):
+        r = pg.evaluate('([n, p, w]) => { const b = buildEx({tpl:T[n], p}); return b.check ? b.check(w) : "no check"; }', [tpl, p, want])
+        return None if r == 'ok' else f'{tpl} typed {want!r} -> {r}'
+    if ans is None or not close(ans, want): return f'ans {ans} vs python {want}'
+    tk = toks(bold_of(last))
+    return None if any(close(u, want) for u in tk[:1] + tk[-1:]) else f'bold {bold_of(last)!r} vs {want}'
+def item_check(i):
+    if i['proof']: return None
+    if i['id'] in exp:
+        w = float(exp[i['id']]); b = bold_of(i['last']); tk = toks(b)
+        ok = any(close(u, w) for u in tk) or (re.search(r'(?<![a-z])e(?![a-z])', b) and close(w, math.e))
+        return None if i['ans'] is not None and close(i['ans'], w) and ok else ('book', w, b[:60])
+    if i['id'] in typed: return None   # non-numeric book answer: typed in and accepted in the Examples tab above
+    return py_check(i['tpl'], i['p'], i['ans'], i['last']) if i['tpl'] != 'custom' else 'unchecked custom item'
+CONCEPT = ['diff', 'rate', 'marg', 'mono', 'ext', 'opt', 'extra']
+
 URL = 'file:///' + _LABS.replace('\\', '/') + '/chapter-labs/Differentiation_Applications_Lab.html'
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={'width':1280, 'height':900}); errs = []
@@ -188,6 +233,43 @@ with sync_playwright() as pw:
     pg.click('#tabs [data-tab="opt"]')
     for i in range(5): pg.select_option('#opS', str(i)); print('  opt', i, last('#opOut'))
     pg.click('#tabs [data-tab="extra"]'); print('  logd:', last('#lgOut')); print('  tangent:', last('#tnOut'))
+    # ===== upgrade: every concept tab: animation, example dropdown, commerce cards =====
+    xb_bad, xb_count, scene_bad, gen_bad, ui_bad, play_bad = [], {}, [], [], [], []
+    for t in CONCEPT:
+        pg.click(f'#tabs [data-tab="{t}"]'); pg.wait_for_timeout(150)
+        nb = pg.evaluate('document.querySelectorAll("#main .bizcard").length')
+        if nb < 2: ui_bad.append((t, 'bizcards', nb))
+        for x in pg.eval_on_selector_all('#main [data-xb]', 'e => e.map(x => x.dataset.xb)'):
+            its = pg.evaluate(f'xbItems("{x}").map(i => ({{t:i.t, tag:i.tag, id:i.id || null, tpl:i.tpl, p:i.p, ans:isNaN(i.ans) ? null : i.ans, tgt:i.tgt === undefined ? null : i.tgt, proof:!!i.proof, last:i.steps[i.steps.length - 1]}}))')
+            fixed = [i for i in its if i['tag'] != 'New']; xb_count[x] = {g: sum(1 for i in fixed if i['tag'] == g) for g in ('Book', 'Commerce', 'Exam')}
+            if len(fixed) < 10: xb_bad.append((x, 'only', len(fixed)))
+            for n, i in enumerate(its):
+                e = item_check(i)
+                if e: xb_bad.append((x, i['t'], e))
+                pg.select_option(f'[data-xb="{x}"] select', str(n))
+                r = pg.evaluate(SCENE_JS % (t, x, n, t))
+                if r == 'no player': scene_bad.append((t, i['t'], r))
+                elif r and (r[1] is None or r[2] is None or not vclose(r[1], r[2])): scene_bad.append((t, i['t'], r))
+            # generated examples: 60 per dropdown, each recomputed in Python
+            for g in pg.evaluate(GEN_JS % x):
+                e = py_check(g['tpl'], g['p'], g['ans'], g['last'], g['tgt'])
+                if e or any(z in g['all'] for z in ('NaN', 'undefined', 'Infinity')): gen_bad.append((g['tpl'], g['p'], e))
+            # UI: + 5 new, reveal one step, show all
+            n0 = pg.evaluate(f'xbItems("{x}").length'); pg.click(f'[data-xb="{x}"] [data-xb-gen]'); n1 = pg.evaluate(f'xbItems("{x}").length')
+            if n1 != n0 + 5: ui_bad.append((x, 'gen', n0, n1))
+            pg.click(f'[data-xb="{x}"] [data-xb-step]'); a1 = pg.evaluate(SHOWN_JS % x)
+            pg.click(f'[data-xb="{x}"] [data-xb-all]'); a2 = pg.evaluate(SHOWN_JS % x)
+            if a1[0] != 1 or a2[0] != a2[1]: ui_bad.append((x, 'steps', a1, a2))
+        # the player: play to the end, then scrub to 0, 0.5, 1
+        pg.select_option('#main [data-xb] select', '0'); pg.evaluate(f'PLAY["{t}"].secs = 0.4'); pg.click(f'#pl-{t} [data-play]'); pg.wait_for_timeout(900)
+        if pg.evaluate(f'PLAY["{t}"].t') < 1: play_bad.append((t, 'did not reach t = 1'))
+        for v in ('0', '500', '1000'): pg.fill(f'#pl-{t} [data-scrub]', v); pg.dispatch_event(f'#pl-{t} [data-scrub]', 'input')
+        pg.screenshot(path=f'{SH}/up_{t}.png', full_page=True)
+    print('dropdown items (fixed, by tag)', xb_count)
+    print('dropdown problems', xb_bad)
+    print('scene vs answer mismatches', scene_bad)
+    print('generated dropdown items checked', 60 * len(xb_count), 'problems', gen_bad[:5])
+    print('dropdown/biz UI problems', ui_bad, '| player problems', play_bad)
     print('progress:', pg.inner_text('#prog').replace('\n', ' '))
     m = b.new_page(viewport={'width':390, 'height':800}); m.on('pageerror', lambda e: errs.append('mobile ' + str(e))); m.goto(URL)
     for t in tabs:
@@ -195,4 +277,11 @@ with sync_playwright() as pw:
         sw = m.evaluate('document.documentElement.scrollWidth')
         if sw > 392: print('mobile overflow', t, sw)
         m.screenshot(path=f'{SH}/m_{t}.png', full_page=True)
+        if t in CONCEPT:
+            x = m.eval_on_selector('#main [data-xb]', 'e => e.dataset.xb'); over = []
+            for n in range(m.evaluate(f'xbItems("{x}").length')):
+                m.select_option(f'[data-xb="{x}"] select', str(n)); m.evaluate(f'PLAY["{t}"].frame(0.5); PLAY["{t}"].frame(1)')
+                if m.evaluate('document.documentElement.scrollWidth') > 392: over.append(n)
+            if over: print('mobile overflow in examples', t, over[:10])
+            m.screenshot(path=f'{SH}/m_up_{t}.png', full_page=True)
     print('ERRORS', errs)

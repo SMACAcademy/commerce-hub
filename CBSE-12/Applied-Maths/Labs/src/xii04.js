@@ -883,3 +883,206 @@ RD.sheet = () => `
 
 LAB.examples = EX;
 
+
+/* ==================== UPGRADE (2026-12): an animation, a dropdown of worked examples and "Commerce in action" on every concept tab ====================
+   Items are built by the same templates as the Worked examples tab (buildEx), so the dropdown, the animation and the tests read one source.
+   Scenes: u4Acc = the area under f piling up into F (antiderivative tabs and marginal → total), u4Riem = Riemann rectangles closing in on ∫,
+   u4Surp = demand/supply with the surplus filling in. */
+const u4Plain = h => String(h).replace(/<sub>(.*?)<\/sub><sup>(.*?)<\/sup>/g, '[$1→$2] ').replace(/<sup>/g, '^').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const u4Cut = (s, n = 62) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+const u4Tidy = s => String(s).replace(/^(Book |Exercise )/, '').replace(/^Misc\. Ex /, 'Misc ');
+const plain4 = q => u4Plain(q).replace(/^(Evaluate|Integrate|Find)\s+/, '');
+function u4From(b, tag, x = {}){
+  const ans = typeof b.ans === 'number' && isFinite(b.ans) ? b.ans : null;
+  return Object.assign({id:b.id, t:x.t || u4Cut((tag === 'New' ? '' : u4Tidy(b.src) + ': ') + plain4(b.q)), tag, q:b.q, steps:b.steps, ans, ansText:b.ansText, tpl:b.tpl.name, p:b.p, sc:x.sc || null, topic:b.topic}, x.biz ? {biz:x.biz} : {});
+}
+const u4Book = (topics, ex = []) => { ex.forEach((x, i) => x.id = 'n' + topics[0] + (i + 1));   // stable ids for the new items: nbasic1, nsub2, …
+  return EX.filter(e => topics.includes(e.topic)).map(e => u4From(buildEx(Object.assign({topicLabel:TOPICS[e.topic]}, e)), 'Book')).concat(ex); };
+const u4New = (tag, topic, src, q, tp, x = {}) => u4From(buildEx(Object.assign({id:'new', topic, topicLabel:TOPICS[topic], src, q}, tp)), tag, x);
+const u4Gen = topics => () => u4From(genEx(pick(topics)), 'New');
+
+/* ---- compile an ASCII formula into a function of one variable (NaN where undefined) ---- */
+function u4fn(s, v = 'x', par = {}){
+  if (typeof s === 'function') return s;
+  if (s === 'floor(x)' || s === '[x]') return x => Math.floor(x);
+  const g = fxParse(s, [v, ...Object.keys(par || {})]); if (!g) return null;
+  return x => { const y = g(Object.assign({}, par, {[v]:x})); return isFinite(y) ? y : NaN; };
+}
+const u4num = v => typeof v === 'number' ? v : parseAns(String(v).replace(/²/g, '^2').replace(/−/g, '-'));
+function u4Range(fs, a, b, inc0 = true){
+  const ys = []; fs.forEach(f => { for (let i = 1; i < 240; i++){ const y = f(a + (b - a) * i / 240); if (isFinite(y)) ys.push(y); } });
+  ys.sort((p, q) => p - q); if (!ys.length) return [-1, 1];
+  let lo = ys[Math.floor(ys.length * 0.02)], hi = ys[Math.ceil(ys.length * 0.98) - 1];
+  if (inc0){ lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  const pad = (hi - lo || 1) * 0.12; return [lo - pad, hi + pad];
+}
+const u4W = id => Math.max(280, Math.min(720, ($('#' + id) || {}).clientWidth || 560));
+const u4Row = (k, v, hot) => `<tr class="${hot ? 'hot' : ''}"><td style="text-align:left">${k}</td><td>${v}</td></tr>`;
+const u4Tab = rows => `<div class="atw"><table class="atab">${rows.join('')}</table></div>`;
+
+/* ---- scene data per item (book items that are not plain f → F get their picture here) ---- */
+const U4SC = {
+  e2:{f:'80+20*x+3*x^2', w:[0, 8]}, e6:{f:'17+200/(x+1)', w:[0, 20]}, q4:{f:'40-10*x^2', w:[0, 3]}, q5:{f:'x/sqrt(2500+x^2)', w:[0, 100]},
+  q5b:{f:'x/sqrt(2500+x^2)', F:'sqrt(x^2+2500) + 950', w:[0, 100], note:'Total cost C(x) builds up from MC; then AC = C(x)/x.'}, q6:{f:'x*sqrt(x+1)', w:[0, 6]},
+  p2:{f:'(5*x^2+30*x+51)/(x+3)^2', w:[0, 10]}, p3:{f:'a*b/(x+b)^2 - c', w:[0, 4]}, p3b:{f:'a*b/(x+b)^2 - c', F:'a*x/(x+b) - c*x', w:[0, 4], note:'Revenue R(x) builds up from MR; then p = R(x)/x.'},
+  e7a:{f:'1/(-3*x^2+4*x-5)', F:null}, e7b:{f:'sqrt(x)/((x+1)*(2*x+3))', F:null}, e7c:{f:'(x+1)*(x+2)/((x+3)*(x+4))', F:null}, e7d:{f:'(x+1)*(x+2)/((x+3)*(x+4))', F:null},
+  f1:{fx:x => x < 1 ? x + 1 : 2 * x}, f13:{fx:x => Math.floor(x)},
+  f9:{fx:x => x * (1 - x) ** 2, lo:0, hi:1, val:1 / 12, note:'Drawn for n = 2: 1/[(n + 1)(n + 2)] = 1/12.'},
+  f5:{fx:x => 1 / (1 + ((2 - x) / x) ** 2020), lo:0, hi:2, val:1, note:'Drawn for a = 2: I = a/2 = 1.'}};
+/* demand D(x) and supply S(x) as functions of quantity x; x0, p0 at the market point; ask = what the question wants */
+const D2 = (a, b, c = 0) => x => a - b * x - c * x * x, S2 = (a, b, c = 0) => x => a + b * x + c * x * x;
+const FISH = {D:D2(30, 1 / 40), S:S2(-15, 1 / 20), x0:600, p0:15};
+const U4ECO = {
+  e17:{D:D2(25, 1, 1), x0:2, p0:19, ask:'CS'}, e18:{D:x => 10 / (x + 1), x0:1, p0:5, ask:'CS'}, e19:{S:S2(5, 4, 1), x0:1, p0:10, ask:'PS'},
+  e20:{D:D2(10, 1 / 50), S:S2(-2, 1 / 25), x0:200, p0:6, ask:'eq'}, s1:{D:D2(35, 2, 1), x0:3, p0:20, ask:'CS'}, s2:{D:D2(25, 0, 1), x0:4, p0:9, ask:'CS'},
+  s3a:{D:D2(10, 2), x0:4, p0:2, ask:'CS'}, s3b:{D:D2(10, 2), x0:2, p0:6, ask:'CS'}, s4:{D:D2(80, 3, 1), x0:5, p0:40, ask:'CS'}, s5:{S:S2(10, 0, 3), x0:4, p0:58, ask:'PS'},
+  s6:{S:S2(4, -5, 1), x0:7, p0:18, ask:'PS'}, s7:{D:x => (100 - x) / 6, S:x => (x - 28) / 3, x0:52, p0:8, ask:'eq'},
+  cs1:Object.assign({ask:'eq'}, FISH), cs2:Object.assign({ask:'eq'}, FISH), cs3:Object.assign({ask:'eq'}, FISH), cs4:Object.assign({ask:'eq'}, FISH), cs5:Object.assign({ask:'CS'}, FISH),
+  m4a:{D:D2(12, 2 / 15), S:S2(5, 1 / 10), x0:30, p0:8, ask:'eq'}, m4b:{D:D2(12, 2 / 15), S:S2(5, 1 / 10), x0:30, p0:8, ask:'eq'},
+  m4c:{D:D2(12, 2 / 15), x0:30, p0:8, ask:'CS'}, m4d:{S:S2(5, 1 / 10), x0:30, p0:8, ask:'PS'}};
+function u4Eco(it){
+  if (U4ECO[it.id]) return U4ECO[it.id]; if (it.sc && it.sc.eco) return it.sc.eco;
+  const p = it.p || {};
+  if (p.kind === 'cs') return {D:D2(p.dd[0], p.dd[1], p.dd[2]), x0:p.x0, p0:p.p0, ask:'CS'};
+  if (p.kind === 'ps') return {D:null, S:S2(p.ss[0], p.ss[1], p.ss[2]), x0:p.x0, p0:p.p0, ask:'PS'};
+  if (p.kind === 'eq'){ const x0 = (p.a - p.c) / (p.b + p.d); return {D:D2(p.a, p.b), S:S2(p.c, p.d), x0, p0:p.a - p.b * x0, ask:p.ask}; }
+  return null;
+}
+
+/* ---- scene 1: accumulation. Top: f with the area from a to x shaded. Bottom: F traced; F(x) − F(a) = that area ---- */
+function u4AccData(it){
+  if (it._acc) return it._acc;
+  const p = it.p || {}, o = Object.assign({}, U4SC[it.id] || {}, it.sc || {}), v = o.v || p.v || 'x', par = o.par || p.par || {};
+  if (!o.w && it.topic === 'econ') o.w = [0, 10];
+  const fs = o.f || (it.tpl === 'anti' ? p.f : it.tpl === 'fn' ? p.mf : null), Fs = 'F' in o ? o.F : (it.tpl === 'anti' || it.tpl === 'fn') ? p.F : null;
+  const f = fs ? u4fn(fs, v, par) : null, F = Fs ? u4fn(Fs, v, par) : null;
+  let a = 0, b = 0;
+  if (o.w){ [a, b] = o.w; }
+  else if (f){ const N = 500, lo = -4, hi = 6, ok = []; for (let i = 0; i <= N; i++){ const x = lo + (hi - lo) * i / N, y = f(x), Y = F ? F(x) : 0; ok.push(isFinite(y) && Math.abs(y) < 200 && isFinite(Y) && Math.abs(Y) < 1e4); }
+    let best = [0, -1], s = -1; for (let i = 0; i <= N + 1; i++){ if (i <= N && ok[i]){ if (s < 0) s = i; } else if (s >= 0){ if (i - 1 - s > best[1] - best[0]) best = [s, i - 1]; s = -1; } }
+    a = lo + (hi - lo) * best[0] / N; b = lo + (hi - lo) * best[1] / N; const m = (b - a) * 0.03; a += m; b -= m;
+    if (b - a > 6){ const s0 = Math.max(a, Math.min(-1, b - 6)); a = s0; b = s0 + 6; } }
+  const d = it._acc = {f, F, a, b, v, note:o.note, ok:!!(f && b > a)};
+  if (d.ok){ d.yf = u4Range([f], a, b); d.yF = F ? u4Range([F], a, b, false) : null; }
+  return d;
+}
+function u4Acc(pid, it, t){
+  const d = u4AccData(it), G = $('#u4G-' + pid), R = $('#u4R-' + pid); if (!G) return;
+  if (!d.ok){ G.innerHTML = '<p class="note">No graph for this one: it is a written answer.</p>'; R.innerHTML = t > 0.999 ? `<p class="tip"><b>Answer:</b> ${it.ansText || ''}</p>` : ''; return; }
+  const {f, F, a, b, v} = d, xc = a + (b - a) * t, w = u4W('u4G-' + pid), area = t > 0 ? simpson(f, a, xc, 240) : 0;
+  const top = plotSVG({x0:a, x1:b, y0:d.yf[0], y1:d.yf[1], w, h:210, fns:[{f, color:'var(--accent)', w:2.4, label:`f(${v})`}], fills:t > 0 ? [{f, a, b:xc, color:area >= 0 ? 'var(--pos)' : 'var(--neg)', op:.28}] : [], vlines:[{x:xc, color:'var(--muted)'}], aria:'integrand with the area so far'});
+  let bot;
+  if (F){ const yl = d.yF; bot = plotSVG({x0:a, x1:b, y0:yl[0], y1:yl[1], w, h:190, fns:[{f:F, color:'var(--muted)', w:1.2, dash:'4 4', op:.6}, {f:x => x <= xc + 1e-12 ? F(x) : NaN, color:'var(--a3)', w:2.6, label:t >= 0.16 ? `F(${v})` : '', lx:a + (b - a) * 0.15}], points:[{x:xc, y:F(xc), color:'var(--a3)'}], aria:'antiderivative traced'}); }
+  else bot = plotSVG({x0:a, x1:b, w, h:190, fns:[{f:x => x <= xc + 1e-12 ? simpson(f, a, x, 120) : NaN, color:'var(--a3)', w:2.6, label:t >= 0.16 ? 'area so far' : '', lx:a + (b - a) * 0.15, n:160}], aria:'accumulated area'});
+  G.innerHTML = top + bot;
+  const Fd = F ? F(xc) - F(a) : null, match = F && isFinite(Fd) && Math.abs(Fd - area) <= 1e-4 * (1 + Math.abs(area));
+  R.innerHTML = u4Tab([u4Row(`${v} runs from ${fmt(a, 2)} to`, fmt(xc, 3), true), u4Row(`slope f(${v})`, fmt(f(xc), 4)), u4Row('area so far (shaded)', fmt(area, 4), true),
+      F ? u4Row(`F(${v}) − F(${fmt(a, 2)})`, fmt(Fd, 4), true) : u4Row('formula', 'not needed'), F ? u4Row('equal?', t > 0 ? (match ? '✓ yes' : '…') : '—') : ''])
+    + `<p class="note">${F ? `The area under f piles up into F: F′ = f at every point, so F(${v}) − F(a) = the shaded area.` : 'This question is about the function itself; the lower graph just shows the area piling up.'}${d.note ? ' ' + d.note : ''}</p>`
+    + (t > 0.999 ? `<p class="tip"><b>Answer:</b> ${it.ansText || ''}</p>` : '');
+}
+/* ---- scene 2: Riemann rectangles (n = 1, 2, 4 … 64), then the exact area fills in ---- */
+function u4RiemData(it){
+  if (it._riem) return it._riem;
+  const p = it.p || {}, o = U4SC[it.id] || {}, v = p.v || 'x';
+  const f = o.fx || u4fn(p.f, v, p.par), a = o.lo != null ? o.lo : u4num(p.lo), b = o.hi != null ? o.hi : u4num(p.hi);
+  const ok = !!f && isFinite(a) && isFinite(b) && b > a, d = it._riem = {f, a, b, v, ok, note:o.note, mirror:it.topic === 'prop' && !o.fx};
+  if (ok){ const e = 1e-9 * (b - a); d.I = simpson(f, a + e, b - e, 4000); d.ex = o.val != null ? o.val : (it.ans != null && Math.abs(it.ans - d.I) < 1e-4 * (1 + Math.abs(d.I)) ? it.ans : d.I);
+    d.abs = simpson(x => Math.abs(f(x)), a + e, b - e, 4000); d.y = u4Range([f], a, b); }
+  return d;
+}
+const u4Sum = (f, a, b, n) => { let s = 0; const h = (b - a) / n; for (let i = 0; i < n; i++){ const y = f(a + (i + 0.5) * h); s += isFinite(y) ? y * h : 0; } return s; };
+function u4Riem(pid, it, t){
+  const d = u4RiemData(it), G = $('#u4G-' + pid), R = $('#u4R-' + pid); if (!G) return;
+  if (!d.ok){ G.innerHTML = '<p class="note">This one has no single curve to draw.</p>'; R.innerHTML = t > 0.999 ? `<p class="tip"><b>Answer:</b> ${it.ansText || ''}</p>` : ''; return; }
+  const {f, a, b, v} = d, k = Math.min(6, Math.floor(t / 0.8 * 7)), n = 2 ** k, fill = t >= 0.8, u = fill ? Math.min(1, (t - 0.8) / 0.2) : 0, pad = (b - a) * 0.12, w = u4W('u4G-' + pid);
+  const rects = []; if (!fill) for (let i = 0; i < n; i++){ const h = (b - a) / n, y = f(a + (i + 0.5) * h); rects.push({x:a + i * h, w:h, h:isFinite(y) ? y : 0, color:'var(--a2)'}); }
+  const xe = a + (b - a) * u, fns = [{f, color:'var(--accent)', w:2.6, label:`y = f(${v})`}];
+  if (d.mirror) fns.push({f:x => f(a + b - x), color:'var(--a3)', w:1.6, dash:'5 4', label:`f(a + b − ${v})`, lx:a + (b - a) * 0.2});
+  G.innerHTML = plotSVG({x0:a - pad, x1:b + pad, y0:d.y[0], y1:d.y[1], w, h:300, fns, rects, fills:fill && u > 0 ? [{f:x => Math.max(f(x), 0), a, b:xe, color:'var(--pos)'}, {f:x => Math.min(f(x), 0), a, b:xe, color:'var(--neg)'}] : [],
+    vlines:[{x:a, color:'var(--muted)', label:'a'}, {x:b, color:'var(--muted)', label:'b'}], aria:'Riemann sum and the definite integral'});
+  const rows = [u4Row('rectangles n', fill ? '→ ∞' : n, true)];
+  [1, 4, 16, 64].forEach(m => rows.push(u4Row(`midpoint sum, n = ${m}`, m <= n || fill ? fmt(u4Sum(f, a, b, m), 5) : '…', m === n && !fill)));
+  rows.push(u4Row(`exact ∫ from ${fr(a)} to ${fr(b)}`, fill ? `<b>${frBoth(d.ex)}</b>` : '…', fill));
+  if (Math.abs(d.abs - Math.abs(d.I)) > 1e-6 * (1 + d.abs)) rows.push(u4Row('area (sizes added)', fill ? fmt(d.abs, 4) : '…'));
+  R.innerHTML = u4Tab(rows) + `<p class="note">Midpoint rectangles: their total gets closer to the exact value each time n doubles. Green counts +, red (below the axis) counts −.${d.mirror ? ' Dashed: the mirror image f(a + b − x) has the same area (P4).' : ''}${d.note ? ' ' + d.note : ''}</p>` + (t > 0.999 ? `<p class="tip"><b>Answer:</b> ${it.ansText || ''}</p>` : '');
+}
+/* ---- scene 3: demand, supply, the price line and the surplus filling in ---- */
+function u4Surp(pid, it, t){
+  const e = u4Eco(it), G = $('#u4G-' + pid), R = $('#u4R-' + pid); if (!G) return;
+  const {D, S, x0, p0, ask} = e, xm = x0 * 1.55, s1 = Math.min(1, t / 0.3), s3 = Math.max(0, Math.min(1, (t - 0.5) / 0.45)), xf = x0 * s3, w = u4W('u4G-' + pid);
+  const showCS = !!D && (ask === 'CS' || ask === 'both'), showPS = !!S && (ask === 'PS' || ask === 'both');
+  const ymax = Math.max(p0 * 1.5, D ? D(0) * 1.08 : 0, S ? S(xm) : 0), ymin = Math.min(0, S ? S(0) : 0, S ? S(x0 * 0.4) : 0);
+  const fns = []; if (D) fns.push({f:x => x <= xm * s1 ? D(x) : NaN, color:'var(--accent)', label:xm * s1 >= x0 * 0.3 ? 'demand' : '', lx:x0 * 0.3}); if (S) fns.push({f:x => x <= xm * s1 ? S(x) : NaN, color:'var(--a3)', label:xm * s1 >= x0 * 1.35 ? 'supply' : '', lx:x0 * 1.35});
+  const fills = []; if (s3 > 0 && showCS) fills.push({f:D, g:() => p0, a:0, b:xf, color:'var(--pos)', op:.32}); if (s3 > 0 && showPS) fills.push({f:() => p0, g:S, a:0, b:xf, color:'var(--a2)', op:.32});
+  if (s3 > 0 && !showCS && !showPS) fills.push({f:() => p0, a:0, b:xf, color:'var(--muted)', op:.15});
+  const texts = t > 0.999 ? [].concat(showCS ? [{x:x0 * 0.25, y:(p0 + D(x0 * 0.25)) / 2, t:'CS'}] : [], showPS ? [{x:x0 * 0.25, y:(p0 + S(x0 * 0.25)) / 2, t:'PS'}] : []) : [];
+  G.innerHTML = plotSVG({x0:0, x1:xm, y0:ymin, y1:ymax, w, h:300, fns, fills, texts, hlines:t >= 0.3 ? [{y:p0, color:'var(--neg)', label:`p₀ = ${fmt(p0, 3)}`, b:xm}] : [], vlines:t >= 0.4 ? [{x:x0, color:'var(--muted)', label:`x₀ = ${fmt(x0, 3)}`}] : [], points:t >= 0.4 ? [{x:x0, y:p0, color:'var(--neg)'}] : [], aria:'demand, supply and surplus'});
+  const R0 = p0 * x0, cs = D ? simpson(D, 0, x0, 2000) - R0 : null, ps = S ? R0 - simpson(S, 0, x0, 2000) : null;
+  const rows = [u4Row('market price p₀', t >= 0.3 ? frBoth(p0) : '…'), u4Row('quantity x₀', t >= 0.4 ? frBoth(x0) : '…'), u4Row('p₀x₀ (money spent)', t >= 0.5 ? frBoth(R0) : '…')];
+  if (showCS) rows.push(u4Row('∫₀<sup>x</sup> D dx so far', s3 > 0 ? fmt(simpson(D, 0, xf, 400), 4) : '…'), u4Row('CS = ∫D − p₀x₀', t > 0.999 ? `<b>${frBoth(cs)}</b>` : '…', true));
+  if (showPS) rows.push(u4Row('∫₀<sup>x</sup> S dx so far', s3 > 0 ? fmt(simpson(S, 0, xf, 400), 4) : '…'), u4Row('PS = p₀x₀ − ∫S', t > 0.999 ? `<b>${frBoth(ps)}</b>` : '…', true));
+  R.innerHTML = u4Tab(rows) + `<p class="note">${ask === 'eq' ? 'Equilibrium: the price where demand and supply cross; the grey rectangle is p₀x₀, the money that changes hands.' : showCS && showPS ? 'Green: consumers\' surplus (buyers who would have paid more). Teal: producers\' surplus (sellers who would have accepted less).' : showCS ? 'Consumers\' surplus: buyers who would have paid more than p₀ keep the green area between the demand curve and the price line.' : 'Producers\' surplus: sellers who would have accepted less than p₀ gain the area between the price line and the supply curve.'}</p>` + (t > 0.999 ? `<p class="tip"><b>Answer:</b> ${it.ansText || ''}</p>` : '');
+}
+function u4Draw(pid, it, t){ if (pid === 'area' || pid === 'extra') return u4Riem(pid, it, t); if (pid === 'econ' && u4Eco(it)) return u4Surp(pid, it, t); return u4Acc(pid, it, t); }
+const u4Load = pid => it => playLoop('u4' + pid, pid === 'area' || pid === 'extra' ? 5 : 4.5, t => u4Draw(pid, it, t), 1);
+
+/* ---- new commerce and exam items (answers recomputed in tests/test04.py) ---- */
+const SC = (f, w, x = {}) => Object.assign({f, w}, x);
+const U4X = {
+ anti:() => u4Book(['basic'], [
+  u4New('Commerce', 'basic', 'Commerce', 'The marginal cost of making x units is MC = 3x² − 8x + 20 (₹ per unit). Find the variable cost ∫MC dx.', A('3*x^2-8*x+20', 'x^3 - 4*x^2 + 20*x', ['Integrate term by term: ∫3x² dx = x³, ∫8x dx = 4x², ∫20 dx = 20x', 'The constant C is the fixed cost: it does not change with x']), {biz:'Cost accountants rebuild the cost function from marginal cost; the "+ C" is the fixed cost (rent, salaries) paid even at zero output.'}),
+  u4New('Commerce', 'basic', 'Commerce', 'A start-up\'s monthly profit grows at the rate P′(t) = 1200√t rupees per month (t in months). Find P(t) up to a constant.', A('1200*sqrt(t)', '800*t^(3/2)', ['√t = t<sup>1/2</sup>: ∫t<sup>1/2</sup> dt = t<sup>3/2</sup>/(3/2) = ⅔t<sup>3/2</sup>', '1200 × ⅔ = 800'], {v:'t'}), {biz:'Managers track growth rates month by month; integrating the rate gives the total built up.'}),
+  u4New('Commerce', 'basic', 'Commerce', 'Downloads of a new app grow at S′(t) = 50e<sup>0.1t</sup> a day. Find S(t) up to a constant.', A('50*e^(0.1*t)', '500*e^(0.1*t)', ['∫e<sup>kt</sup> dt = e<sup>kt</sup>/k with k = 0.1', '50 ÷ 0.1 = 500'], {v:'t'}), {biz:'Exponential growth in sales or users: the total is the rate divided by the growth constant.'}),
+  u4New('Exam', 'basic', 'Exam style', `Evaluate ${I('(x-2/x)^2')}.`, A('(x-2/x)^2', 'x^3/3 - 4*x - 4/x', ['Square first: x² − 2·x·(2/x) + 4/x² = x² − 4 + 4x<sup>−2</sup>', '∫x² dx = x³/3, ∫4 dx = 4x, ∫4x<sup>−2</sup> dx = 4x<sup>−1</sup>/(−1) = −4/x'])),
+  u4New('Exam', 'basic', 'Exam style', 'Find f(x) if f′(x) = 4x³ − 6 and f(2) = 1.', Fn('f(x)', 'x^4 - 6*x - 3', ['f′(x) = 4x³ − 6', 'f(2) = 1'], ['f(x) = ∫(4x³ − 6) dx = x⁴ − 6x + C', 'f(2) = 16 − 12 + C = 1 ⇒ C = −3']), {sc:{f:'4*x^3-6'}}),
+  u4New('Exam', 'basic', 'Exam style', 'A curve has slope 2x + 3 at every point (x, y) and passes through (1, 6). Find its equation.', Fn('y', 'x^2 + 3*x + 2', ['dy/dx = 2x + 3', 'through (1, 6)'], ['y = ∫(2x + 3) dx = x² + 3x + C (one curve of the family for each C)', 'At (1, 6): 6 = 1 + 3 + C ⇒ C = 2']), {sc:{f:'2*x+3'}})]),
+ sub:() => u4Book(['sub'], [
+  u4New('Commerce', 'sub', 'Commerce', 'Marginal cost MC = 300/(2x + 1) and the fixed cost is ₹5,000. Find the total cost C(x).', Fn('C(x)', '150*log(2*x+1) + 5000', ['MC = 300/(2x + 1)', 'C(0) = 5000'], ['Linear rule: ∫300/(2x + 1) dx = 300 × ½ log|2x + 1| = 150 log(2x + 1) (x ≥ 0)', 'C(x) = 150 log(2x + 1) + K; C(0) = 150 log 1 + K = K = 5000']), {sc:SC('300/(2*x+1)', [0, 10]), biz:'A falling marginal cost (economies of scale): the log-shaped cost curve rises more and more slowly.'}),
+  u4New('Commerce', 'sub', 'Commerce', 'After an advertising campaign, sales grow at S′(t) = 40t/(t² + 9) thousand units a week. Find S(t) if S(0) = 0.', Fn('S(t)', '20*log((t^2+9)/9)', ['S′(t) = 40t/(t² + 9)', 'S(0) = 0'], ['Put u = t² + 9 ⇒ du = 2t dt: ∫40t/(t² + 9) dt = 20∫du/u = 20 log(t² + 9)', 'S(0) = 20 log 9 + K = 0 ⇒ K = −20 log 9', 'S(t) = 20 log(t² + 9) − 20 log 9 = 20 log[(t² + 9)/9]'], {v:'t'}), {sc:SC('40*t/(t^2+9)', [0, 10], {v:'t'}), biz:'The campaign\'s effect fades: weekly sales growth rises then falls, and total extra sales keep growing ever more slowly.'}),
+  u4New('Exam', 'sub', 'Exam style', `Evaluate ${I('x^2/(x^3+5)')}.`, A('x^2/(x^3+5)', '1/3*log(abs(x^3+5))', ['Put t = x³ + 5 ⇒ dt = 3x² dx ⇒ x² dx = dt/3', '(1/3)∫dt/t = (1/3) log|t|; put t = x³ + 5 back'])),
+  u4New('Exam', 'sub', 'Exam style', `Evaluate ${I('(2*x+1)/sqrt(x^2+x+3)')}.`, A('(2*x+1)/sqrt(x^2+x+3)', '2*sqrt(x^2+x+3)', ['Put t = x² + x + 3 ⇒ dt = (2x + 1) dx', '∫dt/√t = ∫t<sup>−1/2</sup> dt = 2√t'])),
+  u4New('Exam', 'sub', 'Exam style', `Evaluate ${I('x*e^(x^2)')}.`, A('x*e^(x^2)', '1/2*e^(x^2)', ['Put t = x² ⇒ dt = 2x dx ⇒ x dx = dt/2', '½∫e<sup>t</sup> dt = ½e<sup>t</sup>']))]),
+ pf:() => u4Book(['pf'], [
+  u4New('Commerce', 'pf', 'Commerce', 'Marginal cost (₹ thousand) is MC = 10/[(x + 1)(x + 2)] and the fixed cost is 50. Find C(x).', Fn('C(x)', '10*log(2*(x+1)/(x+2)) + 50', ['MC = 10/[(x + 1)(x + 2)]', 'C(0) = 50'], ['10/[(x + 1)(x + 2)] = A/(x + 1) + B/(x + 2): x = −1 ⇒ A = 10; x = −2 ⇒ B = −10', '∫MC dx = 10 log(x + 1) − 10 log(x + 2) + K = 10 log[(x + 1)/(x + 2)] + K', 'C(0) = 10 log ½ + K = 50 ⇒ K = 50 + 10 log 2', 'C(x) = 10 log[2(x + 1)/(x + 2)] + 50']), {sc:SC('10/((x+1)*(x+2))', [0, 10]), biz:'Here MC shrinks quickly, so total cost levels off near 50 + 10 log 2 ≈ 56.93 (₹ thousand): extra output costs almost nothing more.'}),
+  u4New('Commerce', 'pf', 'Commerce', 'Marginal revenue (₹ lakh) is MR = 12/[(x + 1)(x + 4)] with R(0) = 0. Find R(x).', Fn('R(x)', '4*log(4*(x+1)/(x+4))', ['MR = 12/[(x + 1)(x + 4)]', 'R(0) = 0'], ['12/[(x + 1)(x + 4)] = A/(x + 1) + B/(x + 4): x = −1 ⇒ A = 12/3 = 4; x = −4 ⇒ B = 12/(−3) = −4', 'R(x) = 4 log(x + 1) − 4 log(x + 4) + K', 'R(0) = −4 log 4 + K = 0 ⇒ K = 4 log 4', 'R(x) = 4 log[4(x + 1)/(x + 4)]']), {sc:SC('12/((x+1)*(x+4))', [0, 12]), biz:'A saturating market: each extra unit brings less revenue, and R(x) approaches 4 log 4 ≈ 5.55 lakh.'}),
+  u4New('Exam', 'pf', 'Exam style', 'Integrate (x + 5)/(x² + x − 6).', A('(x+5)/(x^2+x-6)', '7/5*log(abs(x-2)) - 2/5*log(abs(x+3))', ['x² + x − 6 = (x − 2)(x + 3): x + 5 = A(x + 3) + B(x − 2)', 'x = 2: 7 = 5A ⇒ A = 7/5; x = −3: 2 = −5B ⇒ B = −2/5', '∫[A/(x − 2) + B/(x + 3)] dx'])),
+  u4New('Exam', 'pf', 'Exam style', 'Integrate x²/(x² − 1).', A('x^2/(x^2-1)', 'x + 1/2*log(abs((x-1)/(x+1)))', ['Improper (degree 2 over 2): divide. x²/(x² − 1) = 1 + 1/(x² − 1)', '1/[(x − 1)(x + 1)] = ½/(x − 1) − ½/(x + 1)', '∫ = x + ½ log|x − 1| − ½ log|x + 1| = x + ½ log|(x − 1)/(x + 1)|']))]),
+ parts:() => u4Book(['parts'], [
+  u4New('Commerce', 'parts', 'Commerce', 'A new product earns revenue at R′(t) = 100te<sup>−0.5t</sup> (₹ thousand per month, t in months). Find the total revenue R(t) with R(0) = 0.', Fn('R(t)', '400 - 200*(t+2)*e^(-0.5*t)', ['R′(t) = 100te<sup>−0.5t</sup>', 'R(0) = 0'], ['ILATE: t first, e<sup>−0.5t</sup> second; ∫e<sup>−0.5t</sup> dt = −2e<sup>−0.5t</sup>', '∫100te<sup>−0.5t</sup> dt = 100[−2te<sup>−0.5t</sup> − ∫(−2e<sup>−0.5t</sup>) dt] = 100[−2te<sup>−0.5t</sup> − 4e<sup>−0.5t</sup>]', '= −200(t + 2)e<sup>−0.5t</sup> + K; R(0) = −400 + K = 0 ⇒ K = 400'], {v:'t'}), {sc:SC('100*t*e^(-0.5*t)', [0, 14], {v:'t'}), biz:'A product life cycle: monthly revenue rises, peaks at t = 2 and fades; total revenue levels off at ₹400 thousand.'}),
+  u4New('Commerce', 'parts', 'Commerce', 'Marginal cost (₹ thousand) is MC = log(x + 1) and the fixed cost is 100. Find C(x).', Fn('C(x)', '(x+1)*log(x+1) - x + 100', ['MC = log(x + 1)', 'C(0) = 100'], ['By parts with log(x + 1) first and 1 second: x log(x + 1) − ∫x/(x + 1) dx', 'x/(x + 1) = 1 − 1/(x + 1) ⇒ ∫ = x − log(x + 1)', 'So ∫MC dx = (x + 1) log(x + 1) − x + K; C(0) = 0 + K = 100']), {sc:SC('log(x+1)', [0, 10]), biz:'A rising marginal cost (overtime, scarce inputs) makes the total cost curve bend upwards.'}),
+  u4New('Exam', 'parts', 'Exam style', 'Integrate x³ log x.', A('x^3*log(x)', 'x^4/4*log(x) - x^4/16', ['ILATE: log x first, x³ second (∫ = x⁴/4)', 'log x·x⁴/4 − ∫(1/x)(x⁴/4) dx = (x⁴/4) log x − ∫x³/4 dx', '∫x³/4 dx = x⁴/16'])),
+  u4New('Exam', 'parts', 'Exam style', `Evaluate ${I('e^x*(1/x - 1/x^2)')}.`, A('e^x*(1/x - 1/x^2)', 'e^x/x', ['f(x) = 1/x ⇒ f′(x) = −1/x²: the bracket is f + f′', '∫e<sup>x</sup>[f + f′] dx = e<sup>x</sup>f(x)'])),
+  u4New('Exam', 'parts', 'Exam style', 'Integrate xe<sup>−x</sup>.', A('x*e^(-x)', '-(x+1)*e^(-x)', ['ILATE: x first, e<sup>−x</sup> second (∫ = −e<sup>−x</sup>)', 'x(−e<sup>−x</sup>) − ∫1·(−e<sup>−x</sup>) dx = −xe<sup>−x</sup> − e<sup>−x</sup>']))]),
+ area:() => u4Book(['area', 'defn'], [
+  u4New('Commerce', 'area', 'Commerce', 'MR = 50 − 2x (₹ per unit). Find the extra revenue when sales rise from 10 to 20 units.', D('50-2*x', 10, 20, '200', ['Extra revenue = ∫ MR dx over the extra units', 'F(x) = 50x − x²', 'F(20) − F(10) = (1000 − 400) − (500 − 100) = 600 − 400'], {find:'extra revenue (₹)'}), {biz:'Total revenue between two sales levels is the area under the MR curve: a pricing team uses it to judge whether a bigger order is worth it.'}),
+  u4New('Commerce', 'area', 'Commerce', 'MC = 3x² + 2x + 5 (₹ thousand). Find the extra cost of raising output from 2 to 4 units.', D('3*x^2+2*x+5', 2, 4, '78', ['Extra cost = ∫<sub>2</sub><sup>4</sup> MC dx (the fixed cost cancels)', 'F(x) = x³ + x² + 5x', 'F(4) − F(2) = (64 + 16 + 20) − (8 + 4 + 10) = 100 − 22'], {find:'extra cost (₹ thousand)'}), {biz:'Before taking a larger order, a firm compares this extra cost with the extra revenue.'}),
+  u4New('Commerce', 'area', 'Commerce', 'A shop sells at the rate s(t) = 100 + 20t units a month. How many units does it sell in the first 3 months?', D('100+20*t', 0, 3, '390', ['Total = ∫<sub>0</sub><sup>3</sup>(100 + 20t) dt', 'F(t) = 100t + 10t²', 'F(3) − F(0) = 300 + 90'], {v:'t', find:'units sold'}), {biz:'Integrating a sales rate over time gives the units to stock: the basis of inventory planning.'}),
+  u4New('Exam', 'area', 'Exam style', 'Find the area bounded by y = x² − 4x and the x-axis.', D('x^2-4*x', 0, 4, '32/3', ['x² − 4x = x(x − 4): roots 0 and 4, and the curve is below the axis between them', '∫<sub>0</sub><sup>4</sup>(x² − 4x) dx = [x³/3 − 2x²]<sub>0</sub><sup>4</sup> = 64/3 − 32 = −32/3', 'Area = the size of the integral'], {find:'the area (square units)'})),
+  u4New('Exam', 'defn', 'Exam style', `Evaluate ${I('log(x)/x', 1, 'e')}.`, D('log(x)/x', 1, 'e', '1/2', ['Put t = log x ⇒ dt = dx/x; x = 1 → t = 0, x = e → t = 1', '∫<sub>0</sub><sup>1</sup>t dt = [t²/2]<sub>0</sub><sup>1</sup>']))]),
+ econ:() => u4Book(['econ'], [
+  u4New('Commerce', 'econ', 'Commerce', 'Demand for cinema tickets: p = 50 − 2x (x in hundreds). The ticket price is ₹30. Find the consumers\' surplus.', Cv('CS', '100', ['30 = 50 − 2x ⇒ x₀ = 10; p₀x₀ = 300', '∫<sub>0</sub><sup>10</sup>(50 − 2x) dx = 500 − 100 = 400', 'CS = 400 − 300 (a triangle: ½ × 10 × 20)'], {given:['p = 50 − 2x', 'p₀ = 30']}), {sc:{eco:{D:D2(50, 2), x0:10, p0:30, ask:'CS'}}, biz:'Cinemas, airlines and apps price in tiers to capture part of this surplus from the buyers who would pay more.'}),
+  u4New('Commerce', 'econ', 'Commerce', 'Supply of mangoes: p = 10 + x² (x in tonnes). The market price is ₹26 a kg. Find the producers\' surplus.', Cv('PS', '128/3', ['26 = 10 + x² ⇒ x₀ = 4; p₀x₀ = 104', '∫<sub>0</sub><sup>4</sup>(10 + x²) dx = 40 + 64/3 = 184/3', 'PS = 104 − 184/3'], {given:['p = 10 + x²', 'p₀ = 26']}), {sc:{eco:{S:S2(10, 0, 1), x0:4, p0:26, ask:'PS'}}, biz:'Growers who could have sold for less earn this extra; a fall in the market price shrinks it.'}),
+  u4New('Commerce', 'econ', 'Commerce', 'Demand p = 40 − x and supply p = 10 + 2x. Find the consumers\' and producers\' surplus at equilibrium.', C('CS, PS', NaN, ['Equilibrium: 40 − x = 10 + 2x ⇒ x₀ = 10, p₀ = 30; p₀x₀ = 300', 'CS = ∫<sub>0</sub><sup>10</sup>(40 − x) dx − 300 = 350 − 300 = 50', 'PS = 300 − ∫<sub>0</sub><sup>10</sup>(10 + 2x) dx = 300 − 200 = 100', 'Answer: <b>CS = 50, PS = 100</b>'], {check:chkNums([50, 100]), ph:'CS, PS', ansText:'CS = 50, PS = 100', given:['D: p = 40 − x', 'S: p = 10 + 2x']}), {sc:{eco:{D:D2(40, 1), S:S2(10, 2), x0:10, p0:30, ask:'both'}}, biz:'Total surplus CS + PS = 150 measures what the market is worth to both sides; a tax or a price cap reduces it.'}),
+  u4New('Commerce', 'econ', 'Commerce', 'MR = 100 − 4x with R(0) = 0. Find the revenue function R(x).', Fn('R(x)', '100*x - 2*x^2', ['MR = 100 − 4x', 'R(0) = 0'], ['R(x) = ∫(100 − 4x) dx = 100x − 2x² + K', 'R(0) = 0 ⇒ K = 0. (Demand p = R/x = 100 − 2x; revenue is largest where MR = 0, at x = 25.)']), {sc:SC('100-4*x', [0, 30]), biz:'Revenue stops rising when MR = 0: selling beyond 25 units at this demand lowers total revenue.'})]),
+ extra:() => u4Book(['prop'])};
+const U4GEN = {anti:['basic'], sub:['sub'], pf:['pf'], parts:['parts'], area:['defn', 'area'], econ:['econ'], extra:['prop']};
+const U4HEAD = {anti:['Watch F build up from f', 'the area under f piles up into F'], sub:['Watch the answer build up', 'area under the integrand = rise of the answer'],
+  pf:['Watch the log answer build up', 'area under the rational function = rise of the answer'], parts:['Watch the by-parts answer build up', 'area under the product = rise of the answer'],
+  area:['Watch the rectangles close in', 'n doubles, then the exact area fills in'], econ:['Watch the market (or the total) build up', 'curves, price line, then the surplus fills in'], extra:['Watch the property at work', 'rectangles, then the exact area']};
+const U4BIZ = {
+  anti:[['Cost from marginal cost', 'Accountants know the cost of one more unit (MC). Integrating gives total cost; the constant is the fixed cost paid even at zero output.'], ['Totals from rates', 'Sales per day, profit per month, users per week: integrate the rate to get the running total.'], ['Choosing C', 'One condition (a fixed cost, a known total) picks the one curve of the family that fits the business.']],
+  sub:[['Linear rule in pricing models', 'Cost or demand formulas in ax + b (a rate after a fixed fee) integrate with the 1/a rule.'], ['Advertising and diffusion', 'Sales growth like 2t/(t² + c) integrates to a log: the effect keeps growing, but more and more slowly.'], ['Change of units', 'Substitution is a change of variable — like switching from units to batches, or from months to quarters.']],
+  pf:[['Saturating markets', 'MR or MC shaped like k/[(x + a)(x + b)] splits into simple pieces; the total levels off — a market close to saturation.'], ['Learning-curve costs', 'Costs that fall with experience are often rational functions of output; partial fractions turn them into logs.'], ['Operations research', 'Stock-out and waiting-line models use the same rational-function integrals.']],
+  parts:[['Product life cycle', 'Revenue rates like te<sup>−kt</sup> (rise, peak, fade) are integrated by parts to get lifetime revenue.'], ['Value of a growing stream', 'Discounting a cash flow that grows with time, ∫t e<sup>−rt</sup> dt, is a by-parts integral (Ch 9 ideas).'], ['Log-shaped costs', '∫log(x + 1) dx appears when marginal cost grows slowly with output.']],
+  area:[['Revenue between two sales levels', '∫ of MR from a to b = the extra revenue; ∫ of MC = the extra cost. Compare them before taking an order.'], ['Totals over time', 'Units sold, energy used, interest earned: the area under a rate curve over a period.'], ['Riemann sums in practice', 'Spreadsheets add rate × time-step in small pieces — exactly the rectangles above.']],
+  econ:[['Total cost and revenue', 'C(x) = ∫MC dx + fixed cost; R(x) = ∫MR dx with R(0) = 0; then AC = C/x and price p = R/x.'], ['Consumers\' surplus', 'The value buyers get above what they pay. Discounts, tiered pricing and sales are ways firms try to capture it.'], ['Producers\' surplus and policy', 'Taxes, subsidies and price controls shift p₀ and change both surpluses — governments measure the loss this way.']],
+  extra:[['Symmetry saves work', 'P4/P5 swap a hard integral for an easy one; analysts use the same trick for symmetric demand or seasonal patterns.'], ['Piecewise rates', 'Tax slabs, electricity tariffs and bulk discounts are piecewise: split the integral at each corner (P3).'], ['Even and odd parts', 'Gains and losses that cancel over a symmetric period (an odd pattern) add to zero — that is P8.']]};
+Object.keys(U4X).forEach(k => { const r0 = RD[k];
+  RD[k] = () => r0() + `<section class="panel"><h2>${U4HEAD[k][0]}</h2>
+   <p class="note">Pick an example below: it loads into this picture. Press Play or drag the slider to watch the working build up.</p>
+   ${player('u4' + k, U4HEAD[k][1])}
+   <div class="scene"><div id="u4G-${k}"></div><div id="u4R-${k}"></div></div>
+   <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>
+   ${xbox('u4' + k, {items:U4X[k], gen:u4Gen(U4GEN[k]), load:u4Load(k), label:'Examples', preGen:3})}</section>
+  <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${U4BIZ[k].map(([t, x]) => bizCard(t, x)).join('')}</div></section>`; });

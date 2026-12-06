@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 11 Applied Mathematics · Chapter 6 · Unit II</div><h1>Sequences &amp; Series Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -407,6 +436,70 @@ function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
 
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
+
 /* ================= Chapter 6 · Sequences and Series ================= */
 const n2 = x => fmt(x, 4);
 const sgn = x => x < 0 ? `(${fr(x)})` : fr(x);
@@ -450,7 +543,7 @@ const T6 = {
       ans:v, ansText:fr(v)};
   },
   gpPos({a, r, t}){
-    const n = Math.round(Math.log(t / a) / Math.log(Math.abs(r))) + 1;
+    const n = Math.round(Math.log(Math.abs(t / a)) / Math.log(Math.abs(r))) + 1;
     return {given:[`a = ${fr(a)}`, `r = ${fr(r)}`, `Term = ${fr(t)}`], find:'Its position n',
       steps:[`a r<sup>n−1</sup> = ${fr(t)} ⇒ ${fr(a)} × ${fr(r)}<sup>n−1</sup> = ${fr(t)}`, `${fr(r)}<sup>n−1</sup> = ${F(fr(t), fr(a))} = ${fr(t / a)}`, `Write ${fr(t / a)} as a power of ${fr(r)}: ${fr(t / a)} = ${fr(r)}<sup>${n - 1}</sup>`, `So n − 1 = ${n - 1} ⇒ n = ${n}`, `Answer: ${fr(t)} is the <b>${ord(n)}</b> term`],
       ans:n, ansText:String(n), ph:'n'};
@@ -848,6 +941,290 @@ R6.sheet = () => `
   <li>For "insert means", list the final numbers clearly as your answer.</li></ul></section>`;
 
 LAB.examples = EX6;
+
+/* =====================================================================================
+   UPGRADE 2026-12-06 · every concept animated (▶ Play / scrub), a dropdown of worked examples on
+   every concept tab (Book · Commerce · Exam · New) and "Commerce in action" cards.
+   Item = {t, tag, q, d (data: tp = template name in T6, or 'detect'), steps, a (answer text), biz}.
+   The steps come from the SAME T6 templates as the Worked examples tab (same verified numbers);
+   tests/test06.py recomputes every answer in Python from d.
+   ===================================================================================== */
+const sg6 = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const fin6 = (txt, done) => `<p class="note" style="margin-top:8px">${done ? `Answer: <b data-final>${txt}</b>` : 'Answer: <b>…</b> (press ▶ Play or drag the slider)'}</p>`;
+const tbl6 = (head, rows, hot) => `<div class="atw"><table class="atab"><tr>${head.map(h => `<th style="text-align:left">${h}</th>`).join('')}</tr>${rows.map((r, i) => `<tr class="${i === hot ? 'hot' : ''}">${r.map(c => `<td style="text-align:left;white-space:normal;font-family:var(--f-body)">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const fire6 = (sel, v) => { const el = $(sel); if (!el) return; el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); };
+const biz6 = cards => `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${cards.map(c => bizCard(c[0], c[1])).join('')}</div></section>`;
+const watch6 = (id, title, idea, label, items, gen, load) => `<section class="panel"><h2>${title}</h2><p class="big-idea">${idea}</p>${player(id, label)}
+  <div class="scene" style="margin-top:10px"><div id="${id}G"></div><div id="${id}R"></div></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>${xbox(id, {items, gen, load, label:'Examples', preGen:3})}</section>`;
+const svg6 = (W, H, g, aria) => `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:min(100%,${Math.round(W * 1.15)}px);height:auto" role="img" aria-label="${aria}">${g}</svg>`;
+const money6 = v => '₹' + fmt(v, 2);
+
+/* ---------- answers: one text per template (the test parses the numbers back out) ---------- */
+function ans6(D, r){
+  switch (D.tp){
+    case 'apTerm': { const v = apT(D.a, D.d, D.n); return D.money ? money6(v) : fr(v); }
+    case 'apSum': { const v = apS(D.a, D.d, D.n); return D.money ? money6(v) : fr(v) + (D.unit || ''); }
+    case 'apInsert': { const d = (D.b - D.a) / (D.k + 1), m = Array.from({length:D.k}, (_, j) => D.a + (j + 1) * d); return D.ask ? fr(m[D.ask - 1]) : `d = ${fr(d)}; means ${listSeq(m)}`; }
+    case 'apThree': { const a = D.S / 3, d = Math.sqrt((D.Q - 3 * a * a) / 2); return listSeq([a - d, a, a + d]); }
+    case 'gpInsert': { const q = Math.pow(D.b / D.a, 1 / (D.k + 1)); return `r = ${fr(q)}; means ${listSeq(Array.from({length:D.k}, (_, j) => D.a * Math.pow(q, j + 1)))}`; }
+    case 'amgm': { const s = Math.sqrt(D.A * D.A - D.G * D.G); return `${fr(D.A + s)} and ${fr(D.A - s)}`; }
+    case 'threeGP': { const a = Math.cbrt(D.P), e = D.S / a - 1, q = (e + Math.sqrt(e * e - 4)) / 2; return `r = ${fr(q)}; terms ${listSeq([a / q, a, a * q])}`; }
+    case 'sinf': return Math.abs(D.r) < 1 ? fr(D.a / (1 - D.r)) : 'no finite sum';
+    case 'recur': case 'growth': return r.ansText;
+    case 'gpPos': case 'gpSumN': return String(r.ans);
+    case 'repDigit': return fmt(r.ans, 0);
+    default: return fr(r.ans);
+  }
+}
+/* ---------- the detector (subtract and divide neighbours) ---------- */
+function dtInfo(D){ const v = D.seq, dif = v.slice(1).map((x, i) => x - v[i]), rat = v.every(x => x !== 0) ? v.slice(1).map((x, i) => x / v[i]) : null;
+  const same = a => a.every(x => Math.abs(x - a[0]) < 1e-9 * Math.max(1, Math.abs(a[0]))), isAP = same(dif), isGP = !!rat && same(rat);
+  return {v, dif, rat, isAP, isGP, verdict:isAP && isGP ? 'Both' : isAP ? 'A.P.' : isGP ? 'G.P.' : 'Neither'}; }
+function dtMk(D){
+  const I = dtInfo(D), v = I.v, last = v[v.length - 1], nf = x => D.dec ? fmt(x, 6) : fr(x), st = [`Subtract neighbours (a₂ − a₁, …): ${I.dif.map(fr).join(', ')} → ${I.isAP ? `constant, so d = ${fr(I.dif[0])}` : 'not constant'}`,
+    `Divide neighbours (a₂ ÷ a₁, …): ${I.rat ? I.rat.map(x => fr(x)).join(', ') : 'a term is 0, so there is no ratio'} → ${I.isGP ? `constant, so r = ${fr(I.rat[0])}` : 'not constant'}`,
+    `Verdict: ${({Both:'both an A.P. (d = 0) and a G.P. (r = 1): a constant sequence', 'A.P.':'an A.P.', 'G.P.':'a G.P.', Neither:'neither an A.P. nor a G.P.'})[I.verdict]}${I.verdict === 'Neither' && D.why ? ` (${D.why})` : ''}`];
+  let a = I.verdict;
+  if (D.ask === 'next'){ const nx = I.isAP ? last + I.dif[0] : last * I.rat[0]; st.push(`Next term = ${nf(last)} ${I.isAP ? '+ ' + sgn(I.dif[0]) : '× ' + sgn(I.rat[0])} = ${nf(nx)}`); a = D.money ? money6(nx) : nf(nx); }
+  if (D.ask === 'nth'){ const val = I.isAP ? apT(v[0], I.dif[0], D.n) : gpT(v[0], I.rat[0], D.n);
+    st.push(I.isAP ? `a<sub>${D.n}</sub> = a + (n − 1)d = ${fr(v[0])} + ${D.n - 1} × ${sgn(I.dif[0])} = ${fr(val)}` : `a<sub>${D.n}</sub> = a r<sup>n−1</sup> = ${fr(v[0])} × ${pw(fr(I.rat[0]), D.n - 1)} = ${fr(val)}`); a = D.money ? money6(val) : fr(val); }
+  st.push(`Answer: <b>${a}</b>`); return {steps:st, a};
+}
+function mk6(D){ if (D.tp === 'detect') return dtMk(D); const r = T6[D.tp](D), a = ans6(D, r); return {steps:r.steps.slice(0, -1).concat([`Answer: <b>${a}</b>`]), a}; }
+const it6 = (t, tag, q, d, biz) => Object.assign({t, tag, q, d, biz}, mk6(d));
+const tpOf6 = f => Object.keys(T6).find(k => T6[k] === f);
+const fromGen6 = g => it6(strip6(g.q).slice(0, 60), 'New', g.q, Object.assign({tp:tpOf6(g.tpl)}, g.p));
+const strip6 = s => String(s).replace(/<[a-zA-Z\/][^>]*>/g, '');
+
+/* =============== 1 · Pattern detector animation =============== */
+function dtScene(it, t){
+  const D = it.d, I = dtInfo(D), v = I.v, n = v.length, lab = x => D.money ? fmt(x, 0) : D.dec ? fmt(x, 6) : fr(x), wd = x => Math.max(44, lab(x).length * 8.4 + 18), gap = 40;
+  const xs = []; let x = 16; v.forEach(y => { xs.push(x); x += wd(y) + gap; });
+  const extra = D.ask === 'next' || D.ask === 'nth', exV = D.ask === 'next' ? (I.isAP ? v[n - 1] + I.dif[0] : v[n - 1] * I.rat[0]) : D.ask === 'nth' ? (I.isAP ? apT(v[0], I.dif[0], D.n) : gpT(v[0], I.rat[0], D.n)) : null;
+  const W = x + (extra ? wd(exV) + 70 : 0), H = 150, cy = 75, shown = Math.ceil(sg6(t, 0, .3) * n), nd = Math.floor(sg6(t, .3, .6) * (n - 1) + 1e-9), nr = Math.floor(sg6(t, .6, .85) * (n - 1) + 1e-9), end = t >= 1 - 1e-9;
+  let g = '';
+  v.forEach((y, i) => { if (i >= shown) return; g += `<rect x="${xs[i]}" y="${cy - 16}" width="${wd(y)}" height="32" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="${xs[i] + wd(y) / 2}" y="${cy + 5}" text-anchor="middle" style="font-family:var(--f-mono);font-size:14px;fill:var(--ink)">${lab(y)}</text>`; });
+  for (let i = 0; i < n - 1; i++){ const x1 = xs[i] + wd(v[i]) / 2, x2 = xs[i + 1] + wd(v[i + 1]) / 2, mx = (x1 + x2) / 2;
+    if (i < nd) g += `<path d="M${x1},${cy - 18} Q${mx},${cy - 52} ${x2},${cy - 18}" fill="none" style="stroke:${I.isAP ? 'var(--a2)' : 'var(--muted)'};stroke-width:1.6"/><text x="${mx}" y="${cy - 44}" text-anchor="middle" style="font-size:12px;fill:${I.isAP ? 'var(--a2)' : 'var(--muted)'}">${I.dif[i] >= 0 ? '+' : ''}${fr(I.dif[i])}</text>`;
+    if (i < nr && I.rat) g += `<path d="M${x1},${cy + 18} Q${mx},${cy + 52} ${x2},${cy + 18}" fill="none" style="stroke:${I.isGP ? 'var(--a1)' : 'var(--muted)'};stroke-width:1.6"/><text x="${mx}" y="${cy + 52}" text-anchor="middle" style="font-size:12px;fill:${I.isGP ? 'var(--a1)' : 'var(--muted)'}">×${fr(I.rat[i])}</text>`; }
+  if (extra && end){ const xe = x + 40; g += `<text x="${x + 6}" y="${cy + 5}" style="font-size:16px;fill:var(--muted)">${D.ask === 'nth' ? '…' : '→'}</text><rect x="${xe}" y="${cy - 16}" width="${wd(exV)}" height="32" rx="8" style="fill:var(--accent);stroke:var(--accent)"/><text x="${xe + wd(exV) / 2}" y="${cy + 5}" text-anchor="middle" style="font-family:var(--f-mono);font-size:14px;fill:var(--paper)">${lab(exV)}</text>${D.ask === 'nth' ? `<text x="${xe + wd(exV) / 2}" y="${cy - 24}" text-anchor="middle" style="font-size:12px;fill:var(--accent)">a${D.n}</text>` : ''}`; }
+  $('#l6dtG').innerHTML = svg6(W, H, g, 'differences above, ratios below');
+  $('#l6dtR').innerHTML = `<ul class="clean"><li><span style="color:var(--a2)">arcs above</span>: differences (subtract)</li><li><span style="color:var(--a1)">arcs below</span>: ratios (divide)</li><li>${end ? `<b>Verdict: ${I.verdict}</b>` : 'Verdict: …'}</li></ul>` + fin6(it.a, end);
+}
+const dtLoad = it => { fire6('#dIn', it.d.seq.map(x => fr(x).replace(/−/g, '-').replace(/,/g, '')).join(', ')); playLoop('l6dt', 4, t => dtScene(it, t), 1); };
+const DT = (t, tag, q, seq, ask, extra = {}, biz) => it6(t, tag, q, Object.assign({tp:'detect', seq, ask}, extra), biz);
+const DT_ITEMS = () => [
+  DT('2, 6, 18, 54, … next term', 'Book', 'Is 2, 6, 18, 54, … an A.P. or a G.P.? Find the next term.', [2, 6, 18, 54], 'next'),
+  DT('1, 4, 9, 16, …', 'Book', 'Is 1, 4, 9, 16, … an A.P., a G.P. or neither?', [1, 4, 9, 16], 'verdict', {why:'these are the squares 1², 2², 3², 4²'}),
+  DT('5, 5, 5, 5, …', 'Book', 'Is 5, 5, 5, 5, … an A.P., a G.P., both or neither?', [5, 5, 5, 5], 'verdict'),
+  DT('64, 32, 16, 8, … next term', 'Book', 'Find the next term of 64, 32, 16, 8, …', [64, 32, 16, 8], 'next'),
+  DT('3, −6, 12, −24, … next term', 'Book', 'Find the next term of 3, −6, 12, −24, …', [3, -6, 12, -24], 'next'),
+  DT('10, 7, 4, 1, … next term', 'Book', 'Find the next term of 10, 7, 4, 1, …', [10, 7, 4, 1], 'next'),
+  DT('1, 1, 2, 3, 5, 8, …', 'Book', 'Is the Fibonacci sequence 1, 1, 2, 3, 5, 8, … an A.P. or a G.P.?', [1, 1, 2, 3, 5, 8], 'verdict', {why:'each term is the sum of the two before it'}),
+  DT('0.3, 0.03, 0.003, … next term', 'Book', 'Find the next term of 0.3, 0.03, 0.003, …', [0.3, 0.03, 0.003], 'next', {dec:true}),
+  DT('TV production in year 5', 'Book', 'A TV maker produces 1200, 1400, 1600, … TVs in years 1, 2, 3, … Find the production in year 5.', [1200, 1400, 1600], 'nth', {n:5}),
+  DT('Simple-interest amounts', 'Commerce', '₹1,000 is invested at 10% simple interest. The amounts after 1, 2, 3 years are ₹1,100, ₹1,200, ₹1,300. With ₹1,000 at the start, is 1000, 1100, 1200, 1300 an A.P. or a G.P.?', [1000, 1100, 1200, 1300], 'verdict', {}, 'Simple interest adds the same ₹100 every year (an A.P.): the interest is always on the original ₹1,000.'),
+  DT('Compound-interest amounts', 'Commerce', 'At 10% compound interest the amounts are ₹1,000, ₹1,100, ₹1,210, ₹1,331. A.P. or G.P.?', [1000, 1100, 1210, 1331], 'verdict', {}, 'Compound interest multiplies by 1.1 every year (a G.P.): interest is also earned on past interest.'),
+  DT('Salary with fixed increments', 'Commerce', 'A salary is ₹30,000, ₹32,500, ₹35,000, … a month in years 1, 2, 3, … What is it in year 10?', [30000, 32500, 35000], 'nth', {n:10, money:true}, 'A fixed yearly increment makes salaries an A.P.; HR uses a + (n − 1)d to budget future pay.'),
+  DT('Machine value at 20% depreciation', 'Commerce', 'A machine is worth ₹80,000, ₹64,000, ₹51,200 at the start of years 1, 2, 3. What will it be worth at the start of year 4?', [80000, 64000, 51200], 'next', {money:true}, 'Written-down-value depreciation removes the same percentage each year, so book values form a G.P. with r = 0.8.'),
+  DT('2, 4, 8, 14, …', 'Exam', 'Is 2, 4, 8, 14, … an A.P., a G.P. or neither?', [2, 4, 8, 14], 'verdict', {why:'the differences 2, 4, 6 grow by 2 each time'}),
+  DT('1/2, 1/4, 1/6, 1/8, …', 'Exam', 'Is 1/2, 1/4, 1/6, 1/8, … an A.P., a G.P. or neither?', [1 / 2, 1 / 4, 1 / 6, 1 / 8], 'verdict', {why:'the reciprocals 2, 4, 6, 8 form an A.P., not the terms'}),
+];
+function dtGen(){
+  const kind = pick(['ap', 'gp', 'no']), ask = kind === 'no' ? 'verdict' : pick(['next', 'nth', 'verdict']), a = rnd(1, 12);
+  let seq;
+  if (kind === 'ap'){ const d = pick([-5, -3, -2, 2, 3, 4, 6, 7]); seq = [0, 1, 2, 3].map(k => a + k * d); }
+  else if (kind === 'gp'){ const r = pick([2, 3, -2, 1 / 2, -3]), a0 = r === 0.5 ? pick([16, 32, 48, 64]) : a; seq = [0, 1, 2, 3].map(k => a0 * Math.pow(r, k)); }
+  else { const s = pick([[1, 4, 9, 16], [1, 3, 6, 10], [2, 3, 5, 8], [1, 2, 4, 7], [2, 6, 12, 20], [1, 8, 27, 64]]); seq = s.map(x => x * pick([1, 2])); }
+  const n = rnd(7, 12), q = ask === 'verdict' ? `Is ${listSeq(seq)}, … an A.P., a G.P. or neither?` : ask === 'next' ? `Find the next term of ${listSeq(seq)}, …` : `Find the ${ord(n)} term of ${listSeq(seq)}, …`;
+  return it6(`${listSeq(seq)}, …`, 'New', q, {tp:'detect', seq, ask, n});
+}
+
+/* =============== 2 · A.P.: terms build up, then Gauss's pairing =============== */
+function apTerms6(D){ if (D.tp === 'apThree'){ const a = D.S / 3, d = Math.sqrt((D.Q - 3 * a * a) / 2); return [a - d, a, a + d]; } return Array.from({length:D.n}, (_, k) => D.a + k * D.d); }
+function apScene(it, t){
+  const D = it.d, end = t >= 1 - 1e-9, W = 560;
+  if (D.tp === 'apInsert'){ const d = (D.b - D.a) / (D.k + 1), pts = Array.from({length:D.k + 2}, (_, j) => D.a + j * d), lo = Math.min(D.a, D.b), hi = Math.max(D.a, D.b), X = v => 30 + (v - lo) / ((hi - lo) || 1) * (W - 60);
+    const shown = Math.floor(sg6(t, .2, 1) * D.k + 1e-9); let g = `<line class="axis" x1="20" x2="${W - 20}" y1="90" y2="90"/>`;
+    pts.forEach((v, j) => { const isEnd = j === 0 || j === pts.length - 1; if (!isEnd && j > shown) return; g += `<circle cx="${X(v)}" cy="90" r="${isEnd ? 7 : 5}" style="fill:${isEnd ? 'var(--ink)' : D.ask === j ? 'var(--accent)' : 'var(--a2)'}"/><text x="${X(v)}" y="${j % 2 ? 118 : 112}" text-anchor="middle" style="font-size:11px">${fr(v)}</text>`;
+      if (j > 0 && j <= shown + 1 && (j <= shown || j === pts.length - 1) && t > .2) g += `<path d="M${X(pts[j - 1])},84 Q${(X(pts[j - 1]) + X(v)) / 2},${60} ${X(v)},84" fill="none" style="stroke:var(--a2)"/><text x="${(X(pts[j - 1]) + X(v)) / 2}" y="62" text-anchor="middle" style="font-size:10px;fill:var(--a2)">+${fr(d)}</text>`; });
+    $('#l6apG').innerHTML = svg6(W, 135, g, 'arithmetic means on a number line');
+    $('#l6apR').innerHTML = `<p>${D.k} means ⇒ ${D.k + 2} terms ⇒ ${D.k + 1} equal steps.</p><p>d = (${fr(D.b)} − ${sgn(D.a)}) ÷ ${D.k + 1} = <b>${fr(d)}</b></p>` + fin6(it.a, end); return; }
+  const T = apTerms6(D), n = T.length, sum = D.tp === 'apSum', l = T[n - 1], pos = T.every(x => x >= 0), top = sum && pos ? T[0] + l : Math.max(...T.map(Math.abs)), neg = !pos;
+  const H = 230, base = neg ? H / 2 + 10 : H - 30, u = (neg ? H / 2 - 30 : H - 60) / (top || 1), cw = Math.min(70, (W - 110) / n);
+  const shown = Math.ceil(sg6(t, 0, sum ? .5 : .85) * n), rev = sum ? Math.ceil(sg6(t, .5, .85) * n) : 0;
+  let g = `<line class="axis" x1="20" x2="${30 + n * cw + 10}" y1="${base}" y2="${base}"/>`;
+  T.forEach((v, k) => { if (k >= shown) return; const x = 30 + k * cw, h = v * u, last = !sum && k === n - 1 && end;
+    g += `<rect x="${x}" y="${h >= 0 ? base - h : base}" width="${cw - 3}" height="${Math.max(1, Math.abs(h))}" style="fill:${last ? 'var(--accent)' : 'var(--a2)'};opacity:.8"><title>a${k + 1} = ${fr(v)}</title></rect>`;
+    if (n <= 14) g += `<text x="${x + cw / 2 - 1}" y="${h >= 0 ? base - h - 4 : base - h + 12}" text-anchor="middle" style="font-size:10px">${fmt(v, 2)}</text>`;
+    if (k < rev && pos){ const b = T[n - 1 - k]; g += `<rect x="${x}" y="${base - (v + b) * u}" width="${cw - 3}" height="${b * u}" style="fill:var(--a1);opacity:.45"/>`; } });
+  if (sum && end && pos) g += `<line x1="26" x2="${30 + n * cw}" y1="${base - (T[0] + l) * u}" y2="${base - (T[0] + l) * u}" style="stroke:var(--ink);stroke-dasharray:4 3"/><text x="${32 + n * cw}" y="${base - (T[0] + l) * u + 4}" style="font-size:11px">a + l = ${fmt(T[0] + l, 2)}</text>`;
+  $('#l6apG').innerHTML = svg6(W, H, g, 'A.P. terms as bars');
+  const S = apS(T[0], n > 1 ? T[1] - T[0] : 0, n);
+  $('#l6apR').innerHTML = `<div class="stats-row"><div class="stat a2"><span>first a</span><b>${fmt(T[0], 2)}</b></div><div class="stat"><span>d</span><b>${n > 1 ? fmt(T[1] - T[0], 2) : '—'}</b></div><div class="stat acc"><span>${sum ? 'Sₙ' : 'last term'}</span><b>${end ? fmt(sum ? S : l, 2) : '…'}</b></div></div>
+    <p class="note">${sum ? (pos ? 'Darker bars = the terms; lighter bars on top = the same terms reversed. Every column reaches a + l, so 2S = n(a + l).' : 'Pair the first with the last, the second with the second-last…: each pair adds to a + l.') : D.tp === 'apThree' ? 'Taking a − d, a, a + d makes the d\'s cancel in the sum.' : 'Each bar is d more than the one before; the last bar is aₙ = a + (n − 1)d.'}</p>` + fin6(it.a, end);
+}
+const apLoad = it => { const D = it.d; if (D.tp !== 'apInsert' && D.tp !== 'apThree' && Number.isInteger(D.a) && D.a >= 1 && D.a <= 12 && Number.isInteger(D.d) && D.d >= 0 && D.d <= 6 && D.n >= 2 && D.n <= 14){ fire6('#aa', D.a); fire6('#ad', D.d); fire6('#an', D.n); }
+  playLoop('l6ap', 4, t => apScene(it, t), 1); };
+const AP_ITEMS = () => [
+  it6('TV production in year 5', 'Book', EX6[0].q, Object.assign({tp:'apTerm'}, EX6[0].p)),
+  it6('Case study: the 12th terrace', 'Book', EX6[1].q, Object.assign({tp:'apTerm'}, EX6[1].p)),
+  it6('Case study: total edge length', 'Book', EX6[2].q, Object.assign({tp:'apSum'}, EX6[2].p)),
+  it6('Insert 6 A.M.s between 3 and 24', 'Book', EX6[3].q, Object.assign({tp:'apInsert'}, EX6[3].p)),
+  it6('7 A.M.s between 2 and 34: the 4th', 'Book', EX6[4].q, Object.assign({tp:'apInsert'}, EX6[4].p)),
+  it6('Three numbers: sum 27, squares 293', 'Book', EX6[5].q, Object.assign({tp:'apThree'}, EX6[5].p)),
+  it6('Salary in year 8', 'Commerce', 'A clerk starts at ₹30,000 a month with a fixed increment of ₹2,500 every year. What is the monthly salary in year 8?', {tp:'apTerm', a:30000, d:2500, n:8, money:true}, 'Pay scales with fixed increments are A.P.s. The 8th term tells the firm its salary cost for that post in year 8.'),
+  it6('Total of 8 years\' monthly salaries', 'Commerce', 'Same clerk: add the monthly salaries of years 1 to 8 (₹30,000 + ₹32,500 + … ).', {tp:'apSum', a:30000, d:2500, n:8, money:true}, 'Multiplying by 12 gives the 8-year salary bill: S = n/2 (first + last) saves adding 8 numbers.'),
+  it6('Rising instalments', 'Commerce', 'A loan is repaid in 12 monthly instalments: ₹500, ₹600, ₹700, … Find the total repaid.', {tp:'apSum', a:500, d:100, n:12, money:true}, 'Step-up repayment plans start small (for a new business) and rise by a fixed amount: an A.P. sum gives the total repaid.'),
+  it6('Simple-interest amount after 5 years', 'Commerce', '₹10,000 at 8% simple interest grows to ₹10,800, ₹11,600, … at the ends of years 1, 2, … Find the amount at the end of year 5.', {tp:'apTerm', a:10800, d:800, n:5, money:true}, 'Simple interest adds P × R/100 = ₹800 every year, so the amounts are an A.P. with d = 800.'),
+  it6('Straight-line depreciation', 'Commerce', 'A machine bought for ₹1,00,000 loses ₹8,000 of value every year (straight-line method). Its values at the ends of years 1, 2, … are ₹92,000, ₹84,000, … Find the value at the end of year 6.', {tp:'apTerm', a:92000, d:-8000, n:6, money:true}, 'Straight-line depreciation (Accountancy Ch 15) takes the same amount each year: book values form an A.P. with negative d.'),
+  it6('Interest on a reducing loan', 'Commerce', 'A ₹12,000 loan is repaid at ₹1,000 a month plus 1% interest on the balance. The interest payments are ₹120, ₹110, ₹100, … for 12 months. Find the total interest.', {tp:'apSum', a:120, d:-10, n:12, money:true}, 'Interest on a reducing balance falls by a fixed amount each month here, so the total interest is an A.P. sum.'),
+  it6('Seats in 25 rows', 'Exam', 'A hall has 20 seats in the first row and 2 more in each row after it. How many seats are there in 25 rows?', {tp:'apSum', a:20, d:2, n:25}),
+  it6('Insert 4 A.M.s between 5 and 30', 'Exam', 'Insert 4 arithmetic means between 5 and 30.', {tp:'apInsert', a:5, b:30, k:4}),
+];
+
+/* =============== 3 · G.P.: multiply, multiply, multiply (and the running total) =============== */
+function gpTerms6(D){
+  switch (D.tp){
+    case 'gpTerm': case 'gpSum': return Array.from({length:D.n}, (_, k) => gpT(D.a, D.r, k + 1));
+    case 'gpPos': { const n = Math.round(Math.log(Math.abs(D.t / D.a)) / Math.log(Math.abs(D.r))) + 1; return Array.from({length:n}, (_, k) => gpT(D.a, D.r, k + 1)); }
+    case 'gpSumN': { const n = Math.round(Math.log(1 - D.S * (1 - D.r) / D.a) / Math.log(D.r)); return Array.from({length:n}, (_, k) => gpT(D.a, D.r, k + 1)); }
+    case 'growth': { const r = D.dep ? 1 - D.R / 100 : 1 + D.R / 100; return Array.from({length:D.n + 1}, (_, k) => D.P * Math.pow(r, k)); }
+    case 'repDigit': return Array.from({length:D.n}, (_, k) => D.dg * (Math.pow(10, k + 1) - 1) / 9);
+    case 'threeGP': { const a = Math.cbrt(D.P), e = D.S / a - 1, q = (e + Math.sqrt(e * e - 4)) / 2; return [a / q, a, a * q]; }
+  }
+}
+function gpScene(it, t){
+  const D = it.d, T = gpTerms6(D), n = T.length, run = ['gpSum', 'gpSumN', 'repDigit'].includes(D.tp), S = T.map((_, k) => T.slice(0, k + 1).reduce((s, x) => s + x, 0)), end = t >= 1 - 1e-9;
+  const vals = T.concat(run ? S : []), mx = Math.max(...vals.map(Math.abs)) || 1, neg = vals.some(x => x < 0), W = 560, H = 240, base = neg ? H / 2 + 8 : H - 34, u = (neg ? H / 2 - 30 : H - 64) / mx, cw = Math.min(80, (W - 80) / n);
+  const shown = Math.ceil(sg6(t, 0, 1) * n);
+  let g = `<line class="axis" x1="20" x2="${34 + n * cw}" y1="${base}" y2="${base}"/>`;
+  T.forEach((v, k) => { if (k >= shown) return; const x = 30 + k * cw, h = v * u, hot = end && (k === n - 1) && D.tp !== 'growth' || (end && D.tp === 'growth' && k === n - 1);
+    g += `<rect x="${x}" y="${h >= 0 ? base - h : base}" width="${cw - 4}" height="${Math.max(1, Math.abs(h))}" style="fill:${hot ? 'var(--accent)' : 'var(--a1)'};opacity:.8"><title>${D.tp === 'growth' ? 'year ' + k : 'a' + (k + 1)} = ${fmt(v, 2)}</title></rect>`;
+    g += `<text x="${x + cw / 2 - 2}" y="${base + (neg && h < 0 ? -6 : 14)}" text-anchor="middle" style="font-size:10px;fill:var(--muted)">${D.tp === 'growth' ? k : k + 1}</text>`;
+    if (k > 0 && n <= 12) g += `<text x="${x + cw / 2 - 2}" y="${h >= 0 ? base - h - 5 : base - h + 13}" text-anchor="middle" style="font-size:10px;fill:var(--a1)">${D.tp === 'repDigit' ? '' : '×' + fr(T[1] / T[0])}</text>`; });
+  if (run){ const p = S.slice(0, shown).map((s, k) => `${k ? 'L' : 'M'}${30 + k * cw + cw / 2 - 2},${base - s * u}`).join(''); if (p) g += `<path d="${p}" fill="none" style="stroke:var(--accent);stroke-width:2.2"/>` + S.slice(0, shown).map((s, k) => `<circle cx="${30 + k * cw + cw / 2 - 2}" cy="${base - s * u}" r="3.5" style="fill:var(--accent)"/>`).join(''); }
+  $('#l6gpG').innerHTML = svg6(W, H, g, 'G.P. terms as bars' + (run ? ' and running total' : ''));
+  const rows = T.slice(0, Math.max(1, shown)).map((v, k) => [D.tp === 'growth' ? `year ${k}` : `a${k + 1}`, fmt(v, 2)].concat(run ? [fmt(S[k], 2)] : []));
+  $('#l6gpR').innerHTML = tbl6([D.tp === 'growth' ? 'year' : 'term', 'value'].concat(run ? ['running total'] : []), rows.slice(-8), Math.min(rows.length, 8) - 1) + `<p class="note">${D.tp === 'repDigit' ? 'Not a G.P. itself: each term is a G.P. term minus a constant, which is how the formula is found.' : run ? 'Bars = terms; the line with dots = running total Sₙ.' : D.tp === 'growth' ? 'Each year the value is multiplied by the same factor.' : 'Each bar is r times the one before.'}</p>` + fin6(it.a, end);
+}
+const GRS = ['3', '2', '1.5', '1', '0.5', '1/3', '0.9', '-0.5', '-2', '-1/3'];
+const gpLoad = it => { const D = it.d; if (['gpTerm', 'gpSum'].includes(D.tp)){ const rr = GRS.find(s => Math.abs(parseAns(s) - D.r) < 1e-12); if (rr && D.n >= 3 && D.n <= 15){ fire6('#ga', D.a); fire6('#gr', rr); fire6('#gn', D.n); } }
+  playLoop('l6gp', 1.5 + 0.35 * gpTerms6(D).length, t => gpScene(it, t), 1); };
+const ex6 = id => EX6.find(e => e.id === id), bk6 = (id, t) => { const e = ex6(id); return it6(t, 'Book', e.q, Object.assign({tp:tpOf6(e.tpl)}, e.p)); };
+const GP_ITEMS = () => [
+  bk6('q9', '10th term of 2, 4, 8, …'), bk6('q10', '5th term of 4, 12, 36, …'), bk6('q11', '4th term of 3, −1, 1/3, …'), bk6('q12', 'Which term of 5, 10, 20, … is 5120?'),
+  bk6('q13', 'Which term of 2, 1, 1/2, … is 1/128?'), bk6('q14', 'Which term of 2, 8, 32, … is 131072?'), bk6('q19', 'Sum of 10 terms of 3, 6, 12, …'), bk6('q20', 'Sum of 8 terms of 1, −3, 9, …'),
+  bk6('q21', 'How many terms of 32, 16, 8, … give 63¾?'), bk6('q22', '1 + 1/3 + 1/9 + … (6 terms)'), bk6('q24', '4 + 44 + 444 + … (5 terms)'), bk6('q37', 'Insects: generation 5'), bk6('q17', 'Three terms: sum 26, product 216'),
+  bk6('q38', 'Machine at 20% depreciation, 3 years'),
+  it6('Compound interest for 3 years', 'Commerce', '₹50,000 is deposited at 10% p.a. compound interest. Find the amount after 3 years.', {tp:'growth', P:50000, R:10, n:3}, 'Compound interest multiplies by (1 + R/100) each year: the amounts form a G.P. This is the formula banks use (Ch 13).'),
+  it6('Written-down value of a van', 'Commerce', 'A delivery van costs ₹2,00,000 and is depreciated at 15% p.a. on the reduced balance. Find its book value after 3 years.', {tp:'growth', P:200000, R:15, n:3, dep:true}, 'The written-down-value method (Accountancy Ch 15) is a G.P. with r = 1 − 15/100 = 0.85.'),
+  it6('Referral scheme: new customers on day 6', 'Commerce', '5 customers join on day 1 and each new customer brings 3 more the next day. How many new customers join on day 6?', {tp:'gpTerm', a:5, r:3, n:6}, 'Referral and viral marketing grow like a G.P. until the market runs out; the daily number is a rⁿ⁻¹.'),
+  it6('Referral scheme: total by day 6', 'Commerce', 'Same scheme: how many customers have joined in total by day 6?', {tp:'gpSum', a:5, r:3, n:6}, 'The total is the G.P. sum; companies use it to plan stock and server capacity for a campaign.'),
+  bk6('q41', 'App downloads: total by day 6'),
+  it6('7th term of 81, 27, 9, …', 'Exam', 'Find the 7th term of the G.P. 81, 27, 9, …', {tp:'gpTerm', a:81, r:1 / 3, n:7}),
+  it6('Which term of 6, −12, 24, … is −768?', 'Exam', 'Which term of the G.P. 6, −12, 24, … is −768?', {tp:'gpPos', a:6, r:-2, t:-768}),
+  it6('Sum of 6 terms of 1, 2, 4, …', 'Exam', 'Find the sum of the first 6 terms of 1, 2, 4, …', {tp:'gpSum', a:1, r:2, n:6}),
+];
+function gpGen(){ return fromGen6(Math.random() < .75 ? GEN6.gp() : (() => { const P = pick([50000, 80000, 120000, 200000]), R = pick([5, 10, 15, 20]), n = rnd(2, 5), dep = Math.random() < .5; return {q:`${dep ? `A machine worth ${rs(P, 0)} depreciates ${R}% a year on its reduced value` : `${rs(P, 0)} is invested at ${R}% p.a. compound interest`}. Find its ${dep ? 'value' : 'amount'} after ${n} years.`, tpl:T6.growth, p:{P, R, n, dep}}; })()); }
+
+/* =============== 4 · Means: equal steps vs equal ratios; A.M. ≥ G.M. =============== */
+function mnScene(it, t){
+  const D = it.d, end = t >= 1 - 1e-9, W = 560;
+  if (D.tp === 'amgm'){ const s = Math.sqrt(D.A * D.A - D.G * D.G), x = D.A + s, y = D.A - s, sc = (W - 80) / (x + y), base = (x + y) * sc / 2 + 30, R = (x + y) * sc / 2, cx = 40 + R, px = 40 + x * sc, gh = Math.sqrt(x * y) * sc;
+    const u1 = sg6(t, 0, .3), u2 = sg6(t, .3, .6), u3 = sg6(t, .6, .9);
+    let g = `<path d="M40,${base} A${R},${R} 0 0 1 ${40 + 2 * R},${base}" fill="none" style="stroke:var(--muted)"/><line class="axis" x1="40" x2="${40 + 2 * R}" y1="${base}" y2="${base}"/>`;
+    if (u1 > 0) g += `<line x1="40" x2="${40 + (px - 40) * u1}" y1="${base + 8}" y2="${base + 8}" style="stroke:var(--a3);stroke-width:4"/>` + (u1 >= 1 ? `<text x="${(40 + px) / 2}" y="${base + 24}" text-anchor="middle" style="font-size:12px">${end ? fr(x) : 'x'}</text><text x="${(px + 40 + 2 * R) / 2}" y="${base + 24}" text-anchor="middle" style="font-size:12px">${end ? fr(y) : 'y'}</text>` : '');
+    if (u2 > 0) g += `<line x1="${cx}" x2="${cx}" y1="${base}" y2="${base - R * u2}" style="stroke:var(--a2);stroke-width:3"/>` + (u2 >= 1 ? `<text x="${cx + 6}" y="${base - R + 16}" style="font-size:12px;fill:var(--a2);font-weight:700">A = ${fr(D.A)}</text>` : '');
+    if (u3 > 0) g += `<line x1="${px}" x2="${px}" y1="${base}" y2="${base - gh * u3}" style="stroke:var(--a1);stroke-width:3"/>` + (u3 >= 1 ? `<text x="${px + 6}" y="${base - gh / 2}" style="font-size:12px;fill:var(--a1);font-weight:700">G = ${fr(D.G)}</text>` : '');
+    $('#l6mnG').innerHTML = svg6(W, base + 34, g, 'semicircle: radius is the A.M., the half-chord is the G.M.');
+    $('#l6mnR').innerHTML = `<p>Radius = (x + y)/2 = A.M. = ${fr(D.A)}; half-chord = √(xy) = G.M. = ${fr(D.G)}.</p><p>x, y = A ± √(A² − G²) = ${fr(D.A)} ± ${fr(s)}</p>` + fin6(it.a, end); return; }
+  const isAP = D.tp === 'apInsert', k = D.tp === 'gm' ? 1 : D.k, a = D.a, b = D.b, q = isAP ? (b - a) / (k + 1) : Math.pow(b / a, 1 / (k + 1)), pts = Array.from({length:k + 2}, (_, j) => isAP ? a + j * q : a * Math.pow(q, j));
+  const lo = Math.min(a, b), hi = Math.max(a, b), X = v => 30 + (v - lo) / ((hi - lo) || 1) * (W - 60), shown = Math.floor(sg6(t, .15, 1) * k + 1e-9);
+  let g = `<line class="axis" x1="20" x2="${W - 20}" y1="90" y2="90"/>`;
+  pts.forEach((v, j) => { const isEnd = j === 0 || j === k + 1; if (!isEnd && j > shown) return;
+    g += `<circle cx="${X(v)}" cy="90" r="${isEnd ? 7 : 5}" style="fill:${isEnd ? 'var(--ink)' : isAP ? 'var(--a2)' : 'var(--a1)'}"/><text x="${X(v)}" y="${j % 2 ? 122 : 110}" text-anchor="middle" style="font-size:11px">${fr(v)}</text>`;
+    if (j > 0 && (j <= shown || (j === k + 1 && shown === k)) && t > .15) g += `<path d="M${X(pts[j - 1])},84 Q${(X(pts[j - 1]) + X(v)) / 2},${58} ${X(v)},84" fill="none" style="stroke:${isAP ? 'var(--a2)' : 'var(--a1)'}"/><text x="${(X(pts[j - 1]) + X(v)) / 2}" y="${j % 2 ? 56 : 46}" text-anchor="middle" style="font-size:10px;fill:${isAP ? 'var(--a2)' : 'var(--a1)'}">${isAP ? '+' : '×'}${fr(q)}</text>`; });
+  $('#l6mnG').innerHTML = svg6(W, 135, g, isAP ? 'arithmetic means: equal steps' : 'geometric means: equal ratios');
+  $('#l6mnR').innerHTML = `<p>${k} mean${k > 1 ? 's' : ''} ⇒ ${k + 2} terms ⇒ ${k + 1} ${isAP ? 'equal steps' : 'equal ratios'}.</p><p>${isAP ? `d = (b − a)/(n + 1) = ${fr(q)}` : `r = (b/a)<sup>1/(n+1)</sup> = (${fr(b / a)})<sup>1/${k + 1}</sup> = ${fr(q)}`}</p><p class="note">${isAP ? 'Equal gaps on the line.' : 'Equal ratios: on an ordinary number line the gaps grow (or shrink).'}</p>` + fin6(it.a, end);
+}
+const mnLoad = it => { const D = it.d;
+  if (D.tp === 'amgm'){ const s = Math.sqrt(D.A * D.A - D.G * D.G), x = D.A + s, y = D.A - s; if (x <= 20 && y >= 1 && Number.isInteger(x) && Number.isInteger(y)){ fire6('#sa', y); fire6('#sb', x); } }
+  else { const k = D.tp === 'gm' ? 1 : D.k; if (k <= 6){ fire6('#ma', D.a); fire6('#mb', D.b); fire6('#mn', k); } }
+  playLoop('l6mn', 3.5, t => mnScene(it, t), 1); };
+const MN_ITEMS = () => [
+  bk6('q26', 'G.M. between 3 and 12'), bk6('q27', 'Insert 3 G.M.s between 1 and 256'), bk6('q28', 'Insert 6 G.M.s between 27 and 1/81'), bk6('q29', 'A.M. 13, G.M. 12: the numbers'), bk6('q30', 'Case study: A.M. 25, G.M. 20'),
+  it6('Insert 3 A.M.s between 2 and 162', 'Book', 'Insert 3 arithmetic means between 2 and 162 (compare with 3 G.M.s in the next example).', {tp:'apInsert', a:2, b:162, k:3}),
+  it6('Insert 3 G.M.s between 2 and 162', 'Book', 'Insert 3 geometric means between 2 and 162.', {tp:'gpInsert', a:2, b:162, k:3}),
+  it6('Sales in the middle year', 'Commerce', 'A shop\'s sales were ₹16 lakh in 2022 and ₹25 lakh in 2024, growing at the same rate each year. What were the sales (₹ lakh) in 2023?', {tp:'gm', a:16, b:25}, 'Steady percentage growth makes a G.P., so the middle year is the G.M. (20), not the A.M. (20.5). Analysts use the G.M. for average growth.'),
+  it6('Price in the middle year', 'Commerce', 'A product\'s price rose from ₹100 to ₹144 over two years by the same percentage each year. What was the price after one year?', {tp:'gm', a:100, b:144}, '₹120 means a 20% rise each year. The A.M. ₹122 would wrongly assume equal rupee steps.'),
+  it6('Rent in equal steps', 'Commerce', 'A shop\'s rent rises from ₹12,000 to ₹15,000 in 4 equal yearly steps. Find the rents in between (insert 3 A.M.s).', {tp:'apInsert', a:12000, b:15000, k:3}, 'Lease agreements often fix equal rupee increases: the in-between rents are arithmetic means.'),
+  it6('Customers growing 4 times a year', 'Commerce', 'A start-up grew from 1,000 to 64,000 customers in 3 years, multiplying by the same factor each year. Find the customer counts at the ends of years 1 and 2 (insert 2 G.M.s).', {tp:'gpInsert', a:1000, b:64000, k:2}, 'A constant growth factor (here ×4) is the G.P. picture investors use; the CAGR is r − 1 = 300%.'),
+  it6('Two returns from their A.M. and G.M.', 'Commerce', 'Two projects return amounts (₹ thousand) whose A.M. is 15 and G.M. is 12. Find the two amounts.', {tp:'amgm', A:15, G:12}, 'A.M. ≥ G.M. always; the bigger the gap, the more unequal the two figures. Portfolio analysts watch this gap.'),
+  it6('G.M. of 4 and 9', 'Exam', 'Find the geometric mean of 4 and 9.', {tp:'gm', a:4, b:9}),
+  it6('A.M. 5, G.M. 4: the numbers', 'Exam', 'The A.M. of two positive numbers is 5 and their G.M. is 4. Find the numbers.', {tp:'amgm', A:5, G:4}),
+  it6('Insert 4 G.M.s between 3 and 96', 'Exam', 'Insert 4 geometric means between 3 and 96.', {tp:'gpInsert', a:3, b:96, k:4}),
+];
+function mnGen(){ if (Math.random() < .25){ const a = rnd(1, 20), k = rnd(2, 5), d = rnd(2, 9); return it6(`Insert ${k} A.M.s between ${a} and ${a + (k + 1) * d}`, 'New', `Insert ${k} arithmetic means between ${a} and ${a + (k + 1) * d}.`, {tp:'apInsert', a, b:a + (k + 1) * d, k}); } return fromGen6(GEN6.mean()); }
+
+/* =============== 5 · Infinite G.P.: running totals climb to a ceiling =============== */
+function inSeries(D){ // partial sums and the limit
+  if (D.tp === 'recur'){ const L = D.lead.length, K = D.rep.length, base = L ? +('0.' + D.lead) : 0, a = +D.rep / Math.pow(10, L + K), r = 1 / Math.pow(10, K); return {base, a, r, lim:base + a / (1 - r), k:6}; }
+  if (D.tp === 'bounce') return {base:D.h, a:2 * D.h * D.f, r:D.f, lim:D.h * (1 + D.f) / (1 - D.f), k:D.ask === 'hit3' ? 3 : 10, hit3:D.ask === 'hit3'};
+  return {base:0, a:D.a, r:D.r, lim:Math.abs(D.r) < 1 ? D.a / (1 - D.r) : null, k:10};
+}
+function inScene(it, t){
+  const D = it.d, Q = inSeries(D), end = t >= 1 - 1e-9, N = Q.k, S = [];
+  let s = Q.base; for (let j = 0; j < N; j++){ s += Q.a * Math.pow(Q.r, j); S.push(D.tp === 'bounce' && j === 0 ? Q.base : s); }
+  if (D.tp === 'bounce'){ S.length = 0; let tot = D.h; S.push(tot); for (let j = 1; j < N; j++){ tot += 2 * D.h * Math.pow(D.f, j); S.push(tot); } }
+  const shown = Math.ceil(sg6(t, 0, 1) * N), W = 560, H = 240, top = Math.max(...S.map(Math.abs), Q.lim != null && !Q.hit3 ? Math.abs(Q.lim) : 0) * 1.12, lo = Math.min(0, ...S), Y = v => H - 30 - (v - lo) / ((top - lo) || 1) * (H - 50), X = j => 40 + j * (W - 70) / Math.max(1, N - 1);
+  let g = `<line class="axis" x1="34" x2="${W - 20}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  if (Q.lim != null && !Q.hit3) g += `<line x1="34" x2="${W - 20}" y1="${Y(Q.lim)}" y2="${Y(Q.lim)}" style="stroke:var(--a3);stroke-dasharray:6 4;stroke-width:1.6"/><text x="${W - 22}" y="${Y(Q.lim) - 6}" text-anchor="end" style="font-size:12px;fill:var(--a3);font-weight:700">ceiling ${fr(Q.lim)}</text>`;
+  const P = S.slice(0, shown).map((v, j) => `${j ? 'L' : 'M'}${X(j)},${Y(v)}`).join(''); if (P) g += `<path d="${P}" fill="none" style="stroke:var(--accent);stroke-width:2.2"/>`;
+  S.slice(0, shown).forEach((v, j) => g += `<circle cx="${X(j)}" cy="${Y(v)}" r="4" style="fill:var(--accent)"><title>S${j + 1} = ${fmt(v, 4)}</title></circle><text x="${X(j)}" y="${H - 12}" text-anchor="middle" style="font-size:10px;fill:var(--muted)">${j + 1}</text>`);
+  $('#l6inG').innerHTML = svg6(W, H, g, 'running totals approaching the sum to infinity');
+  $('#l6inR').innerHTML = tbl6([D.tp === 'bounce' ? 'landing' : 'terms added', 'running total'], S.slice(0, Math.max(1, shown)).map((v, j) => [String(j + 1), fmt(v, 5)]).slice(-6), Math.min(6, Math.max(1, shown)) - 1) +
+    `<p class="note">${Q.lim == null ? '|r| ≥ 1: the totals never settle, so there is no sum to infinity.' : Q.hit3 ? 'Distance travelled up to the 3rd landing.' : `|r| = ${fr(Math.abs(Q.r))} < 1: each new term is smaller, so the totals settle at the ceiling.`}</p>` + fin6(it.a, end);
+}
+const BFS = ['1/3', '0.5', '0.75', '0.8'];
+const inLoad = it => { const D = it.d;
+  if (D.tp === 'recur'){ fire6('#rl', D.lead); fire6('#rr', D.rep); }
+  if (D.tp === 'bounce'){ const f = BFS.find(s => Math.abs(parseAns(s) - D.f) < 1e-12); if (f){ fire6('#bh', D.h); fire6('#bf', f); } }
+  playLoop('l6in', 4, t => inScene(it, t), 1); };
+const IN_ITEMS = () => [
+  bk6('q32', 'Sum to infinity of 10, −8, 6.4, …'), bk6('q33', '1 + 1/3 + 1/9 + … to infinity'), bk6('q34', '0.3444… as a fraction'), bk6('q35', '0.47373… as a fraction'),
+  bk6('q42', 'Ball from 90 ft: total distance'), bk6('q43', 'Ball from 90 ft: up to the 3rd landing'), bk6('q44', 'Superball from 80 m'), bk6('q45', 'Pendulum: total distance'), bk6('q47', 'Multiplier effect (Book Q30)'),
+  it6('Bank deposits multiplier', 'Commerce', 'A bank keeps 20% of each deposit and lends out 80%, which comes back as new deposits again and again. Starting with a ₹10,000 deposit, find the total deposits created.', {tp:'sinf', a:10000, r:0.8}, 'This is the money multiplier (Economics): total deposits = first deposit ÷ reserve ratio = 10,000 ÷ 0.2.'),
+  it6('Government spending multiplier', 'Commerce', 'The government spends ₹1,000 crore; people spend 75% of every extra rupee they receive. Find the total spending generated (₹ crore), counting the first ₹1,000 crore.', {tp:'sinf', a:1000, r:0.75}, 'Income multiplier = 1/(1 − MPC) = 4: every rupee of new spending creates ₹4 of total spending.'),
+  it6('A film\'s total box-office', 'Commerce', 'A film earns ₹40 crore in week 1, and each week it earns 60% of the week before. If it ran forever, what would it earn in total (₹ crore)?', {tp:'sinf', a:40, r:0.6}, 'Distributors use the infinite-G.P. ceiling (₹100 crore here) to judge whether to keep screens running.'),
+  it6('0.2727… as a price fraction', 'Commerce', 'A unit price works out to ₹0.2727… per gram (27 repeating). Write it as a fraction.', {tp:'recur', lead:'', rep:'27'}, 'Exact fractions avoid rounding errors when the price is multiplied by large quantities.'),
+  it6('1 + 3/2 + 9/4 + … to infinity?', 'Exam', 'Find the sum to infinity of 1 + 3/2 + 9/4 + …, if it exists.', {tp:'sinf', a:1, r:1.5}),
+];
+function inGen(){ return fromGen6(Math.random() < .75 ? GEN6.inf() : (() => { const h = pick([60, 100, 120, 160, 240]), f = pick([0.5, 0.25, 0.6, 0.75, 0.8]); return {q:`A ball is dropped from ${h} m and rebounds ${fr(f)} of its height each time. Find the total distance before it rests.`, tpl:T6.bounce, p:{h, f}}; })()); }
+
+/* =============== wire the new panels into the existing tabs (add, never remove) =============== */
+function up6(tab, nth, html){ const r0 = R6[tab]; R6[tab] = () => { const h = r0(); let i = -1; for (let k = 0; k <= nth; k++){ i = h.indexOf('</section>', i + 1); if (i < 0) return h + html(); } i += 10; return h.slice(0, i) + html() + h.slice(i); }; }
+up6('detect', 0, () => watch6('l6dt', 'Watch it: subtract above, divide below', 'The terms appear, then the differences (arcs above) and the ratios (arcs below). Whichever row is constant names the sequence; then the next term follows.', 'differences, then ratios', DT_ITEMS, dtGen, dtLoad) + biz6([
+  ['Simple vs compound interest', 'SI amounts go up by the same rupees (A.P.); CI amounts go up by the same percentage (G.P.). Spotting which one a bank uses tells you how fast money grows.'],
+  ['Reading business data', 'Sales up by ₹5,000 every month is linear (A.P.); sales up 5% every month is exponential (G.P.). The two forecasts split apart fast.'],
+  ['Depreciation methods', 'Straight-line depreciation gives an A.P. of book values; written-down value gives a G.P. (Accountancy Ch 15).']]));
+up6('ap', 0, () => watch6('l6ap', 'Watch it: the A.P. builds up, then pairs up', 'Each bar is d more than the last. For a sum, the reversed copy is stacked on top: every column reaches a + l, so two copies make a rectangle n × (a + l).', 'terms, then Gauss\'s pairing', AP_ITEMS, () => fromGen6(GEN6.ap()), apLoad) + biz6([
+  ['Salary scales', 'A fixed annual increment makes pay an A.P.: aₙ gives the salary in year n and Sₙ the total pay bill.'],
+  ['Instalments and EMIs', 'Step-up instalments and the interest part of a loan with equal principal repayments change by a fixed amount: their totals are A.P. sums.'],
+  ['Straight-line depreciation', 'Book value falls by the same amount every year: an A.P. with negative d.']]));
+up6('gp', 0, () => watch6('l6gp', 'Watch it: multiply, multiply, multiply', 'Each bar is r times the previous one. For sums the orange line is the running total. r > 1 explodes, 0 < r < 1 fades, negative r flips the sign each time.', 'terms grow by ×r', GP_ITEMS, gpGen, gpLoad) + biz6([
+  ['Compound interest', 'P(1 + R/100)ⁿ is the nth step of a G.P.; every bank deposit, loan and SIP projection uses it (Ch 13).'],
+  ['Depreciation (WDV)', 'A fixed percentage written off each year gives book values in G.P. with r = 1 − R/100.'],
+  ['Viral growth', 'Referrals, app downloads and chain marketing grow geometrically; the G.P. sum is the total reach.']]));
+up6('means', 0, () => watch6('l6mn', 'Watch it: equal steps or equal ratios', 'A.M.s split the gap into equal steps (+d). G.M.s split it into equal ratios (×r). For two numbers, the semicircle shows why the A.M. (radius) is never less than the G.M. (half-chord).', 'means appear one by one', MN_ITEMS, mnGen, mnLoad) + biz6([
+  ['Average growth rate', 'Sales up 10% one year and 40% the next: the average growth factor is the G.M. √(1.1 × 1.4), not the A.M. This is how CAGR works.'],
+  ['Equal-step plans', 'Rent, fees or targets that rise by equal rupee steps between two values are arithmetic means.'],
+  ['A.M. ≥ G.M. in finance', 'The average of returns (A.M.) always overstates the steady growth rate (G.M.) when returns vary. Fund reports show both.']]));
+up6('inf', 0, () => watch6('l6in', 'Watch it: running totals climb to a ceiling', 'Each point is the total so far. When |r| < 1 the points rise (or zig-zag) and settle at the dashed ceiling a/(1 − r). When |r| ≥ 1 they never settle.', 'running totals', IN_ITEMS, inGen, inLoad) + biz6([
+  ['The multiplier effect', 'New spending is re-spent again and again (MPC each round): total = first amount ÷ (1 − MPC). Used in Economics and budget speeches.'],
+  ['Money creation by banks', 'Deposits re-lent at 80% create total deposits of 1/0.2 = 5 times the first deposit.'],
+  ['Perpetual income', 'A payment that shrinks by a fixed fraction each period (or is discounted each year) has a finite total value: the infinite G.P. sum.']]));
 
 setupLab({id:'lab06', tabs:[['start','Start'],['detect','Pattern detector'],['ap','A.P.'],['gp','G.P.'],['means','Means & A.M. ≥ G.M.'],['inf','Infinite G.P.'],['which','A.P. or G.P.?'],['ex','Worked examples'],['quiz','Quiz'],['sheet','Formula sheet']]});
 </script><script src="../../../../site/labnav.js"></script></body></html>

@@ -374,3 +374,269 @@ RL.sheet = () => `
   <li>Book slips: Practice Q12 (pen/marker/eraser) key says (d), the correct answer is (c) either; in BLEPIN/MATPIN, I and M are both coded 1 in the book's data.</li></ul></section>`;
 
 LAB.examples = EX3;
+
+/* ================= LAB03 UPGRADE (2026-12-06): an animation + example dropdown + commerce cards on every concept tab =================
+   xbox ids: od (Odd man out) · sg (Syllogism) · br (Blood relations) · cc (Coding–decoding). Item = {id, t, tag, q, steps, k, d, biz};
+   k/d drive the scene and tests/test03.py re-solves k/d in Python. Book items reuse the verified EX3 steps; new items get their
+   steps from the same engines the tabs use (oddAnalyse, T3.syl/sylSolve, T3.rel/relCompose, T3.code/CRULES). */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.u3tiles{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.u3tile{padding:6px 10px;border:2px solid var(--line);border-radius:8px;font-family:var(--f-mono);font-size:14px;background:var(--paper);text-align:center}
+.u3tile small{display:block;font-size:12px;color:var(--muted)}
+.u3tile.ok{border-color:var(--pos)}.u3tile.no{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--paper))}
+.u3tile.odd{border-color:var(--neg);border-width:3px;font-weight:700;background:color-mix(in srgb,var(--neg) 16%,var(--paper))}
+.u3cells{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.u3c{min-width:32px;text-align:center;border:1.5px solid var(--line);border-radius:6px;padding:3px 5px;font-family:var(--f-mono);font-size:14px;background:var(--paper)}
+.u3c small{display:block;font-size:10.5px;color:var(--muted)}
+.u3c.hot{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--paper))}
+.u3c.out{border-color:var(--pos)}.u3c.dim{opacity:.28}.u3c.cut{text-decoration:line-through;opacity:.45}
+.u3fig{max-width:300px;margin:0 auto}.u3fig.sm{max-width:210px}
+.u3ln{font-size:14.5px;margin:4px 0;padding:3px 6px;border-radius:6px}.u3ln.hot{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.u3lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+</style>`);
+const u3seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const u3Lbl = s => { s = String(s).replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return s.length > 58 ? s.slice(0, 56) + '…' : s; };
+const u3Set = (sel, v) => { const e = $(sel); if (!e) return; e.value = v; e.dispatchEvent(new Event('input')); };
+function u3FromEx(id, k, d, extra){ const e = EX3.find(x => x.id === id), r = buildEx(Object.assign({topicLabel:TOPICS3[e.topic]}, e)), steps = r.steps.slice();
+  if (!/Answer:/.test(steps[steps.length - 1])) steps.push(`Answer: <b>${r.ansText}</b>`);
+  return Object.assign({id, t:u3Lbl(e.q), tag:'Book', q:`${e.q} <span class="note">(${e.src})</span>`, steps, k, d}, extra || {}); }
+const u3Sec = (id, lbl, items, gen, load, intro) => `
+ <section class="panel"><h3>Watch it build up</h3><p class="note">${intro}</p>
+  ${player(id, lbl)}<div class="scene"><div id="${id}G" style="min-width:0"></div><div id="${id}R" style="min-width:0"></div></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>
+  ${xbox(id, {items, gen, load, label:'Examples', preGen:3})}</section>`;
+const u3Biz = cards => `<section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${cards.map(c => bizCard(c[0], c[1])).join('')}</div></section>`;
+
+/* ---------- generators made safe: no ambiguous odd-man-out sets, no code with two possible rules ---------- */
+const U3G = {odd:GEN3.odd, code:GEN3.code};
+const u3OddClear = (items, i) => oddAnalyse(items.map(String), 'num').every(r => r.odd < 0 || r.rank > 1 || r.odd === i);
+GEN3.odd = () => { for (let k = 0; k < 2000; k++){ const g = U3G.odd(), items = g.p.given[0].split(', '), i = items.indexOf(String(g.p.ans)); if (i >= 0 && u3OddClear(items, i)) return g; } return U3G.odd(); };
+GEN3.code = () => { for (let k = 0; k < 200; k++){ const g = U3G.code(), p = g.p; if (new Set(CRULES.filter(R => R.f(p.w1) === p.c1).map(R => R.f(p.w2))).size === 1) return g; } return U3G.code(); };
+
+/* ---------- Odd man out: the property tester, one row at a time ---------- */
+const u3Cell = v => v === true ? '✓' : v === false ? '✗' : String(v);
+const u3Split = cells => { const c = {}; cells.forEach(x => c[x] = (c[x] || 0) + 1); return `splits ${Object.values(c).sort((a, b) => b - a).join('–')}`; };
+function u3OddRows(items, kind, odd, prefer){ // rows from the lab's own property engine: up to 2 that fail, then the one that works
+  const res = oddAnalyse(items, kind), wrong = res.filter(r => r.odd < 0 && new Set(r.vals.map(String)).size > 1).slice(0, 2);
+  let hits = res.filter(r => r.odd === odd).sort((a, b) => a.rank - b.rank); if (prefer && hits.some(h => h.name === prefer)) hits = hits.filter(h => h.name === prefer);
+  return wrong.concat(hits.slice(0, 1)).map(r => ({name:r.name, cells:r.vals.map(u3Cell), odd:r.odd})); }
+function u3OddSteps(items, rows, odd, why, ans){ const s = ['Test one property at a time on EVERY item. The right property is shared by all but one.'];
+  rows.forEach(r => s.push(`${r.name}: ${items.map((x, i) => `${x} ${r.cells[i]}`).join(', ')} ⇒ ${r.odd < 0 ? `${u3Split(r.cells)}, wrong property` : `only <b>${items[r.odd]}</b> differs, right property`}`));
+  if (why) s.push(why); s.push(`Answer: <b>${ans != null ? ans : items[odd]}</b>`); return s; }
+const u3Odd = (items, kind, odd, o = {}) => { const rows = o.rows || u3OddRows(items, kind, odd, o.prefer);
+  return {id:o.id, t:o.t || u3Lbl(o.q), tag:o.tag || 'New', q:o.q, steps:o.steps || u3OddSteps(items, rows, odd, o.why, o.ans), k:'odd', d:{items, kind, odd, rows, prop:o.prop || null}, biz:o.biz}; };
+const u3Row = (name, cells, odd) => ({name, cells, odd});
+const u3Tk = s => s.split('').map(c => c === '1' ? '✓' : '✗');
+function odScene(it, t){
+  const G = $('#odG'), R = $('#odR'); if (!G || !R) return; const d = it.d, n = d.rows.length, fin = t >= 0.92;
+  const cur = d.rows.filter((r, i) => t >= 0.06 + 0.8 * i / n).length, row = cur ? d.rows[cur - 1] : null;
+  const cls = i => fin ? (i === d.odd ? 'odd' : 'ok') : !row ? '' : row.odd >= 0 ? (i === row.odd ? 'no' : 'ok') : row.cells[i] === '✓' ? 'ok' : row.cells[i] === '✗' ? 'no' : '';
+  G.innerHTML = `<div class="u3lbl">${row && !fin ? `testing: ${row.name}` : fin ? 'the odd one out' : 'the items'}</div>
+   <div class="u3tiles">${d.items.map((x, i) => `<div class="u3tile ${cls(i)}">${x}${row && !fin ? `<small>${row.cells[i]}</small>` : ''}</div>`).join('')}</div>
+   <p class="note">${fin ? `All the others share "${d.rows[d.rows.length - 1].name}". <b>${d.items[d.odd]}</b> does not.` : row ? (row.odd < 0 ? `This property ${u3Split(row.cells)}: more than one item is different, so it is the wrong property.` : `Exactly one item is different: this is the right property.`) : 'Press Play: each property is tested on every item.'}</p>`;
+  R.innerHTML = `<div class="u3lbl">properties tested</div>${d.rows.map((r, i) => `<div class="u3ln ${i === cur - 1 && !fin ? 'hot' : ''}" style="${i < cur ? '' : 'opacity:.3'}">${i < cur ? (r.odd < 0 ? '✗' : '✓') : '·'} ${r.name}${i < cur ? ` <span class="note">${r.odd < 0 ? u3Split(r.cells) : `isolates ${d.items[r.odd]}`}</span>` : ''}</div>`).join('')}
+   ${fin ? `<div class="stat acc" style="margin-top:8px"><span>Answer</span><b>${d.items[d.odd]}</b></div>` : ''}`;
+}
+const odLoad = it => { const d = it.d; if (['num', 'pair', 'let'].includes(d.kind) && $('#oIn')){ $('#oK').value = d.kind; u3Set('#oIn', d.items.map(x => x.replace(/–/g, '-')).join(', ')); }
+  playLoop('od', 1.6 + 1.1 * d.rows.length, t => odScene(it, t), 1); };
+const u3OddBook = (id, items, kind, odd, rows, prefer) => u3FromEx(id, 'odd', u3Odd(items, kind, odd, {rows, prefer, q:''}).d);
+const OD_ITEMS = [
+  u3OddBook('o1', ['Mango', 'Apple', 'Potato', 'Cherry', 'Blackberry'], 'word', 2, [u3Row('is a fruit', u3Tk('11011'), 2)]),
+  u3OddBook('o2', ['Cow–Buffalo', 'Cock–Hen', 'Horse–Mare', 'Dog–Bitch', 'Peacock–Peahen'], 'word', 0, [u3Row('male → female of the same animal', u3Tk('01111'), 0)]),
+  u3OddBook('o3', ['3', '5', '11', '14', '17', '21'], 'num', 3),
+  u3OddBook('o4', ['Insurance', 'Provident Fund', 'Salary', 'Shares'], 'word', 2, [u3Row('a saving or investment', u3Tk('1101'), 2)]),
+  u3OddBook('o5', ['5720', '6710', '2640', '4270'], 'num', 3, null, '÷ 11'),
+  u3OddBook('o6', ['16–18', '56–63', '96–108', '86–99'], 'pair', 3),
+  u3OddBook('o7', ['ABYZ', 'CDWX', 'EFUV', 'GHTV'], 'let', 3, null, 'ends are opposite letters (sum 27)'),
+  u3OddBook('o8', ['PQXZ', 'CQBN', 'ABDF', 'PRMN'], 'let', 2),
+  u3OddBook('o9', ['Bird', 'Kite', 'Crow', 'Sparrow'], 'word', 0, [u3Row('names one kind of bird', u3Tk('0111'), 0)]),
+  u3OddBook('o10', ['Bangalore', 'Nagpur', 'Bhopal', 'Ranchi'], 'word', 1, [u3Row('a state capital', u3Tk('1011'), 1)]),
+  u3OddBook('o11', ['9', '25', '49', '63', '81'], 'num', 3, null, 'perfect square'),
+  u3Odd(['Cash', 'Debtors', 'Stock', 'Machinery', 'Bills receivable'], 'word', 3, {id:'odc1', tag:'Commerce', t:'Which is not a current asset?', q:'Which one is not a current asset? Cash, Debtors, Stock, Machinery, Bills receivable.',
+    rows:[u3Row('turns into cash within a year', u3Tk('11101'), 3)], why:'Machinery is kept for years to produce goods: a fixed (non-current) asset.', biz:'In a balance sheet the current assets are listed together. Putting machinery among them would overstate how quickly the firm can pay its bills.'}),
+  u3Odd(['GST', 'Customs duty', 'Income tax', 'Excise duty'], 'word', 2, {id:'odc2', tag:'Commerce', t:'Which is not an indirect tax?', q:'Which one is not an indirect tax? GST, Customs duty, Income tax, Excise duty.',
+    rows:[u3Row('collected through the price of goods (indirect)', u3Tk('1101'), 2)], why:'Income tax is paid directly by the person who earns the income.', biz:'A trader collects GST, customs and excise inside the price and passes them to the government; income tax is charged on the trader\'s own profit.'}),
+  u3Odd(['1100', '1342', '1782', '2021', '2530'], 'num', 3, {id:'odc3', tag:'Commerce', t:'Invoice numbers: the one not made by the rule', prefer:'÷ 11', q:'A billing program makes every invoice number a multiple of 11. One of these was typed by hand and breaks the rule. Which? 1100, 1342, 1782, 2021, 2530.',
+    why:'2021 = 11 × 183 + 8, so it leaves a remainder.', biz:'Check rules like this (check digits in GSTIN, barcodes and bank account numbers) catch typing mistakes before an entry is posted.'}),
+  u3Odd(['8', '27', '64', '100', '125'], 'num', 3, {id:'ode1', tag:'Exam', t:'Odd one out: 8, 27, 64, 100, 125', prefer:'perfect cube', q:'Odd one out: 8, 27, 64, 100, 125.', why:'8 = 2³, 27 = 3³, 64 = 4³, 125 = 5³; 100 is not a cube.'}),
+  u3Odd(['BDF', 'HJL', 'NPR', 'TVY'], 'let', 3, {id:'ode2', tag:'Exam', t:'Odd one out: BDF, HJL, NPR, TVY', prefer:'gaps between letters', q:'Odd one out: BDF, HJL, NPR, TVY.', why:'The gaps should be 2, 2; in TVY the second gap is 3 (V → Y).'}),
+  u3Odd(['3–27', '4–64', '5–125', '6–200'], 'pair', 3, {id:'ode3', tag:'Exam', t:'Odd pair: 3–27, 4–64, 5–125, 6–200', q:'Choose the odd pair: 3–27, 4–64, 5–125, 6–200.',
+    rows:[u3Row('2nd − 1st', ['24', '60', '120', '194'], -1), u3Row('2nd = (1st)³', u3Tk('1110'), 3)], why:'6³ = 216, not 200.'}),
+];
+const U3ODN = {'perfect squares':'perfect square', 'multiples of 7':'÷ 7', primes:'prime', 'multiples of 11':'÷ 11', 'perfect cubes':'perfect cube'};
+const odGen = () => { const g = GEN3.odd(), items = g.p.given[0].split(', '), i = items.indexOf(String(g.p.ans)), prop = g.p.steps[1].match(/all (.*?):/)[1];
+  return u3Odd(items, 'num', i, {q:g.q, prefer:U3ODN[prop], prop}); };
+
+/* ---------- Syllogism: statements drawn one at a time, then each conclusion tested ---------- */
+function u3Syl(T, prem, concl, o = {}){ let steps;
+  if (concl.length === 2) steps = T3.syl({T, prem, concl}).steps;
+  else { const r = sylSolve(prem, concl.concat(concl)), x = r.res[0];
+    steps = [`Draw both statements on one Venn diagram:<div style="display:flex;justify-content:center">${sylSVG(T, summaryMark(r.ms), 'every diagram allowed by the statements')}</div>`,
+      `${stTxt(concl[0], T)}: ${x.always ? 'true in every diagram' : 'true in some diagrams, false in others'}`, `Answer: <b>${x.follows ? 'Yes' : 'No'}</b>`]; }
+  return {id:o.id, t:o.t || u3Lbl(o.q), tag:o.tag || 'New', q:o.q, steps, k:concl.length === 2 ? 'syl' : 'syl1', d:{T, prem, concl}, biz:o.biz}; }
+function sgScene(it, t){
+  const G = $('#sgG'), R = $('#sgR'); if (!G || !R) return; const {T, prem, concl} = it.d, two = concl.length === 2;
+  const m1 = MODELS.filter(m => truth(m, prem[0])), r = sylSolve(prem, two ? concl : concl.concat(concl)), ph = t < 0.2 ? 0 : t < 0.46 ? 1 : t < 0.7 ? 2 : 3;
+  const mark = ph === 0 ? () => '' : ph === 1 ? summaryMark(m1) : summaryMark(r.ms), seen = concl.map((c, i) => t >= 0.74 + 0.11 * i), fin = t >= 0.95;
+  const bad = r.res.findIndex((x, i) => i < concl.length && !isPoss(concl[i]) && !x.always && !x.never && x.counter != null);
+  G.innerHTML = `<div class="u3fig">${sylSVG(T, mark, ph === 0 ? 'three terms, nothing drawn yet' : ph === 1 ? 'after statement 1' : 'after both statements')}</div>
+   <p class="note">Shaded = must be empty · × = must have members · ? = may or may not.</p>`;
+  const verdict = (c, x) => isPoss(c) ? (x.follows ? '✓ possible in some diagram ⇒ follows' : '✗ impossible ⇒ does not follow') : x.always ? '✓ true in every diagram ⇒ follows' : x.never ? '✗ false in every diagram' : '✗ true in some diagrams only ⇒ does not follow';
+  R.innerHTML = `<div class="u3lbl">statements</div>${prem.map((p, i) => `<div class="u3ln ${ph === i + 1 ? 'hot' : ''}" style="${ph > i ? '' : 'opacity:.35'}">${i + 1}. ${stTxt(p, T)}</div>`).join('')}
+   <div class="u3lbl">conclusions</div>${concl.map((c, i) => `<div class="u3ln ${seen[i] && !seen[i + 1] && !fin ? 'hot' : ''}">${two ? ['I', 'II'][i] : '?'}. ${stTxt(c, T)}${seen[i] ? `<br><b style="color:${r.res[i].follows ? 'var(--pos)' : 'var(--neg)'}">${verdict(c, r.res[i])}</b>` : ''}</div>`).join('')}
+   ${fin ? `<div class="stat acc" style="margin-top:8px"><span>Answer</span><b>${two ? `${SYLL[r.ans]}: ${SYLT[r.ans]}` : r.res[0].follows ? 'Yes, it follows' : 'No, it does not follow'}</b></div>` : ''}
+   ${fin && bad >= 0 ? `<div class="u3fig sm" style="margin-top:8px">${sylSVG(T, modelMark(r.res[bad].counter), `a diagram where ${two ? ['I', 'II'][bad] : 'it'} is false`)}</div>` : ''}`;
+}
+const sgLoad = it => { const d = it.d; if (d.concl.length === 2 && $('.sT')){ SY = JSON.parse(JSON.stringify(d)); u3Set('.sT', SY.T[0]); } playLoop('sg', 6, t => sgScene(it, t), 1); };
+const u3SylBook = id => { const e = EX3.find(x => x.id === id); return u3FromEx(id, 'syl', JSON.parse(JSON.stringify({T:e.p.T, prem:e.p.prem, concl:e.p.concl}))); };
+const SG_ITEMS = ['y1', 'y2', 'y3', 'y4', 'y6', 'y7', 'y8', 'y9', 'y10', 'y13', 'y14'].map(u3SylBook).concat([
+  u3FromEx('y11', 'syl1', {T:['roses', 'flowers', 'red things'], prem:[S('all', 0, 1), S('some', 1, 2)], concl:[S('some', 0, 2)]}),
+  u3Syl(['invoices', 'documents', 'contracts'], [S('all', 0, 1), S('some', 1, 2)], [S('some', 0, 2), S('canSome', 2, 0)], {id:'sgc1', tag:'Commerce', t:'Invoices, documents, contracts',
+    q:'All invoices are documents. Some documents are contracts.<br>I. Some invoices are contracts. II. Some contracts can be invoices.', biz:'A clerk cannot assume an invoice is a contract just because both are documents. A "can be" statement only says it is possible.'}),
+  u3Syl(['partners', 'investors', 'employees'], [S('all', 0, 1), S('no', 1, 2)], [S('no', 0, 2), S('some', 2, 0)], {id:'sgc2', tag:'Commerce', t:'Partners, investors, employees',
+    q:'All partners are investors. No investor is an employee.<br>I. No partner is an employee. II. Some employees are partners.', biz:'Firm rules are often "All / No" statements. If the rules hold, a partner can never also be on the payroll as an employee.'}),
+  u3Syl(['bills', 'overdue items', 'flagged items'], [S('some', 0, 1), S('all', 1, 2)], [S('some', 0, 2), S('some', 2, 1)], {id:'sgc3', tag:'Commerce', t:'Bills, overdue items, flagged items',
+    q:'Some bills are overdue items. All overdue items are flagged items.<br>I. Some bills are flagged items. II. Some flagged items are overdue items.', biz:'A collections team flags every overdue item; so the flagged list is sure to contain some bills. Both conclusions are safe.'}),
+  u3Syl(['shops', 'factories', 'warehouses'], [S('no', 0, 1), S('some', 1, 2)], [S('somenot', 2, 0), S('some', 0, 2)], {id:'sge1', tag:'Exam', t:'Shops, factories, warehouses',
+    q:'No shop is a factory. Some factories are warehouses.<br>I. Some warehouses are not shops. II. Some shops are warehouses.'}),
+  u3Syl(['cheques', 'papers', 'receipts'], [S('all', 0, 1), S('some', 1, 2)], [S('some', 0, 2), S('no', 0, 2)], {id:'sge2', tag:'Exam', t:'Cheques, papers, receipts (either–or)',
+    q:'All cheques are papers. Some papers are receipts.<br>I. Some cheques are receipts. II. No cheque is a receipt.'}),
+]);
+const sgGen = () => { const g = GEN3.syl(); return u3Syl(g.p.T, g.p.prem, g.p.concl, {q:g.q}); };
+
+/* ---------- Blood relations: walk the chain one relation at a time on a generation chart ---------- */
+function u3Rel(who, words, other, o = {}){ const ex = T3.rel({who, words, other}), r = relCompose(words);
+  return {id:o.id, t:o.t || u3Lbl(o.q), tag:o.tag || 'New', q:o.q, steps:ex.steps, k:'rel', d:{who, words, other, name:r.name, ans:r.name, note:o.note || ''}, biz:o.biz}; }
+function u3Tree(words, who, k){ const r = relCompose(words), lv = [0].concat(words.map((w, i) => r ? r.trail[i][1] : 0)), n = lv.length,
+    W = 100 + 95 * (n - 1), top = Math.max(...lv), bot = Math.min(...lv), Y = l => 30 + (top - l) * 64, H = 78 + (top - bot) * 64, X = i => 50 + i * 95;
+  let ln = '', g = '';
+  for (let i = 0; i < n; i++){ const x = X(i), y = Y(lv[i]), on = i <= k, hot = i === k && k > 0, f = i && RSTEP[words[i - 1]][1] === 'F', op = on ? 1 : 0.25;
+    if (i){ const sp = RSTEP[words[i - 1]][0] === 'spouse'; ln += `<line x1="${X(i - 1)}" y1="${Y(lv[i - 1])}" x2="${x}" y2="${y}" style="stroke:var(--muted);stroke-width:1.6;opacity:${i <= k ? 1 : 0.2};${sp ? 'stroke-dasharray:4 3' : ''}"/>`; }
+    const st = `fill:var(--paper);stroke:${hot ? 'var(--accent)' : !i ? 'var(--ink)' : f ? 'var(--a1)' : 'var(--a2)'};stroke-width:${hot ? 3.4 : 2};opacity:${op}`;
+    g += f ? `<circle cx="${x}" cy="${y}" r="17" style="${st}"/>` : `<rect x="${x - 17}" y="${y - 17}" width="34" height="34" rx="4" style="${st}"/>`;
+    g += `<text x="${x}" y="${y + 5}" text-anchor="middle" style="font-size:12.5px;font-weight:700;fill:var(--ink);opacity:${op}">${!i ? '0' : on ? (lv[i] > 0 ? '+' + lv[i] : lv[i]) : '?'}</text>`;
+    g += `<text x="${x}" y="${y + 34}" text-anchor="middle" style="font-size:12.5px;fill:var(--ink);opacity:${op}">${i ? words[i - 1] : who}</text>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px;display:block;margin:auto" role="img" aria-label="relation chain">${ln}${g}</svg>`; }
+function brScene(it, t){
+  const G = $('#brG'), R = $('#brR'); if (!G || !R) return; const d = it.d, n = d.words.length, k = Math.min(n, Math.floor(u3seg(t, 0.05, 0.82) * n + 1e-9)), fin = t >= 0.9;
+  const full = relCompose(d.words), part = k ? relCompose(d.words.slice(0, k)) : null;
+  G.innerHTML = `<div class="atw">${u3Tree(d.words, d.who, k)}</div><p class="note">□ male · ○ female · number = generation (+1 = one above ${d.who}) · dashed line = marriage</p>`;
+  R.innerHTML = `<div class="u3lbl">one relation at a time</div>${d.words.map((w, i) => `<div class="u3ln ${i === k - 1 && !fin ? 'hot' : ''}" style="${i < k ? '' : 'opacity:.3'}">${i < k ? '→' : '·'} ${i ? 'their' : d.who + '\'s'} ${w}${i < k && full ? ` <span class="note">(generation ${full.trail[i][1] > 0 ? '+' : ''}${full.trail[i][1]})</span>` : ''}</div>`).join('')}
+   <p>${k ? `So far: ${d.who}'s ${d.words.slice(0, k).join('\'s ')} = <b>${part ? part.name : '(no single name)'}</b>${part && part.maybeSelf ? ' <span class="note">(or the speaker)</span>' : ''}` : `Start at ${d.who}: generation 0.`}</p>
+   ${fin ? `${d.note ? `<p class="note">${d.note}</p>` : ''}<div class="stat acc"><span>Answer</span><b>${d.ans}</b></div>` : ''}`;
+}
+const brLoad = it => { const b = $('[data-rc]'); if (b && it.d.words.length <= 5){ const keep = b.dataset.rc; b.dataset.rc = it.d.words.join(','); b.click(); b.dataset.rc = keep; }
+  playLoop('br', 2 + 1.1 * it.d.words.length, t => brScene(it, t), 1); };
+const u3RelBook = (id, who, words, ans, note) => u3FromEx(id, 'rel', {who, words, other:'', name:relCompose(words).name, ans:ans || relCompose(words).name, note:note || ''});
+const BR_ITEMS = [
+  u3RelBook('r1', 'Arun', ['mother', 'daughter', 'daughter'], 'maternal uncle', 'Ishika is the daughter of Arun\'s sister, so she is his niece. Turn it round: Arun is Ishika\'s maternal uncle.'),
+  u3RelBook('r2', 'Akshay', ['brother', 'father'], 'father', 'Akshay\'s son\'s uncle is Akshay\'s brother, the man\'s son. That brother\'s father is Akshay\'s own father.'),
+  u3RelBook('r3', 'Sister', ['son', 'mother', 'mother'], 'mother', 'The nephew is the sister\'s son. His mother is the sister herself, and her mother is the lady.'),
+  u3RelBook('r4', 'Dipesh', ['daughter', 'daughter'], 'granddaughter', 'Dipesh\'s daughter is Kaavya; Kaavya\'s daughters are Kirti and Meenakshi.'),
+  u3RelBook('r5', 'N', ['mother', 'sister', 'brother'], '(d)', 'Option (d), M + L / O × N: O is N\'s mother, L is O\'s sister and M is their brother.'),
+  u3RelBook('r6', 'The man', ['wife'], 'wife', 'The only son of the man\'s father is the man himself, so her husband is the man.'),
+  u3RelBook('r7', 'The man', ['son', 'son'], 'grandfather', 'The man\'s mother\'s only son is the man. The person\'s father is the man\'s son, so the person is his grandson.'),
+  u3RelBook('r8', 'B', ['father', 'mother'], 'grandmother', 'B\'s father is M; M\'s mother is K (she is S\'s mother and M is S\'s brother).'),
+  u3RelBook('r9', 'E', ['daughter'], 'E\'s daughter', 'E is married to A; their two children are F and C. F and G are the only boys, so C is a girl.'),
+  ...['r10', 'r11', 'r12'].map(id => { const p = EX3.find(x => x.id === id).p; return u3FromEx(id, 'rel', {who:p.who, words:p.words.slice(), other:p.other, name:relCompose(p.words).name, ans:relCompose(p.words).name, note:''}); }),
+  u3Rel('Kiran', ['mother', 'brother'], 'He', {id:'brc1', tag:'Commerce', t:'Kiran\'s new manager: her mother\'s brother', q:'Kiran runs a shop and hires a manager. She says, "He is my mother\'s brother." How is the manager related to Kiran?',
+    biz:'Hiring a relative is a related-party arrangement. An honest firm records it openly and pays the same salary it would pay an outsider.'}),
+  u3Rel('Lata', ['son', 'wife'], 'She', {id:'brc2', tag:'Commerce', t:'Lata\'s nominee: her son\'s wife', q:'Opening a fixed deposit, Lata names her nominee and writes, "She is my son\'s wife." How is the nominee related to Lata?',
+    biz:'Bank and insurance forms ask for the nominee\'s relation. Writing it correctly saves the family trouble when the money is claimed.'}),
+  u3Rel('The Karta', ['son', 'son'], 'He', {id:'brc3', tag:'Commerce', t:'HUF member: the Karta\'s son\'s son', q:'In a Hindu Undivided Family (HUF) business, the Karta (head) says of a member, "He is my son\'s son." How is the member related to the Karta?',
+    biz:'An HUF is taxed as one unit. Its members are counted generation by generation from the common ancestor, so each person\'s exact relation matters.'}),
+  u3Rel('Manoj', ['brother', 'son', 'daughter'], 'She', {id:'bre1', tag:'Exam', t:'Manoj: daughter of my brother\'s son', q:'Pointing to a girl, Manoj says, "She is the daughter of my brother\'s son." How is the girl related to Manoj?'}),
+  u3Rel('Nisha', ['mother', 'sister', 'husband'], 'He', {id:'bre2', tag:'Exam', t:'Nisha: husband of my mother\'s sister', q:'Nisha says, "He is the husband of my mother\'s sister." How is he related to Nisha?'}),
+];
+const brGen = () => { const g = GEN3.blood(); return u3Rel(g.p.who, g.p.words, g.p.other, {q:g.q}); };
+
+/* ---------- Coding–decoding: find the rule on the example, then apply it letter by letter ---------- */
+const U3SUMS = ['sum', 'rsum', 'half', 'len'], U3MOVE = ['rev', 'sort', 'revshift1'];
+function u3CodeRow(w, rule, f){ const R = CRULES.find(x => x.id === rule), n = w.length, k = Math.min(n, Math.floor(f * n + 1e-9));
+  const inC = w.split('').map((c, i) => `<div class="u3c ${i === k - 1 && f < 1 ? 'hot' : i < k ? '' : 'dim'}">${c}<small>${pos(c)}</small></div>`).join('');
+  let out, res = '';
+  if (U3SUMS.includes(rule)){ const v = w.split('').map(c => rule === 'rsum' ? 27 - pos(c) : pos(c)), s = v.slice(0, k).reduce((a, b) => a + b, 0);
+    out = v.map((x, i) => `<div class="u3c ${i < k ? 'out' : 'dim'}">${i ? '+' : ''}${i < k ? x : '?'}</div>`).join('') + `<div class="u3c ${k === n ? 'hot' : ''}">= ${s}</div>`;
+    if (k === n) res = rule === 'half' ? `${s} ÷ 2 = ${R.f(w)}` : rule === 'len' ? `${s} × ${n} = ${R.f(w)}` : R.f(w); }
+  else { const parts = rule === 'posn' || rule === 'rposn' ? w.split('').map(c => String(rule === 'posn' ? pos(c) : 27 - pos(c))) : R.f(w).split('');
+    out = parts.map((c, i) => `<div class="u3c ${i < k ? 'out' : 'dim'}">${i < k ? c : '?'}<small>${i < k && /[A-Z]/.test(c) ? pos(c) : '&nbsp;'}</small></div>`).join(''); if (k === n) res = R.f(w); }
+  return `<div class="u3cells">${inC}</div><div class="u3cells">${out}</div>${res !== '' ? `<p class="u3ln"><b>${w} → ${res}</b></p>` : ''}`; }
+function u3MapRow(d, f){ const M = Object.fromEntries(d.pairs), n = d.word.length, k = Math.min(n, Math.floor(f * n + 1e-9));
+  return `<div class="u3cells">${d.word.split('').map((c, i) => `<div class="u3c ${i === k - 1 && f < 1 ? 'hot' : i < k ? '' : 'dim'}">${c}</div>`).join('')}</div>
+   <div class="u3cells">${d.word.split('').map((c, i) => `<div class="u3c ${i < k ? (c in M ? 'out' : 'hot') : 'dim'}">${i < k ? (c in M ? M[c] : d.out[i]) : '?'}<small>${i < k && !(c in M) ? 'new' : '&nbsp;'}</small></div>`).join('')}</div>`; }
+const u3L = a => a.map(([c, w]) => ({codes:c.split(' '), words:w.toLowerCase().split(' ')}));
+function u3SentSolve(lines, target){ const inn = lines.map((l, i) => l.words.includes(target) ? i : -1).filter(i => i >= 0), common = inn.map(i => lines[i].codes).reduce((a, c) => a.filter(x => c.includes(x))),
+    other = [...new Set(lines.filter(l => !l.words.includes(target)).flatMap(l => l.codes))], left = common.filter(c => !other.includes(c));
+  return {inn, common, other, left:left.length === 1 ? left : sentenceSolve(lines).cand[target]}; }
+function ccScene(it, t){
+  const G = $('#ccG'), R = $('#ccR'); if (!G || !R) return; const d = it.d, fin = t >= 0.94;
+  if (it.k === 'rule'){ const R0 = CRULES.find(x => x.id === d.rule);
+    G.innerHTML = `<div class="u3lbl">1 · find the rule on the example: ${d.w1} → ${d.c1}</div>${u3CodeRow(d.w1, d.rule, u3seg(t, 0.04, 0.42))}
+     <div class="u3lbl">2 · apply it to ${d.w2}</div>${t >= 0.46 ? u3CodeRow(d.w2, d.rule, u3seg(t, 0.5, 0.9)) : '<p class="note">waiting for the rule…</p>'}`;
+    R.innerHTML = `<div class="u3lbl">rule</div><p>${t >= 0.42 ? `<b>${R0.name}</b>: checked on every letter of ${d.w1} ✓` : `Compare ${d.w1} with ${d.c1} letter by letter (small numbers = alphabet positions).`}</p>${fin ? `<div class="stat acc"><span>Answer</span><b>${d.out}</b></div>` : ''}`; }
+  else if (it.k === 'map'){ const kk = Math.ceil(u3seg(t, 0.04, 0.4) * d.pairs.length - 1e-9);
+    G.innerHTML = `<div class="u3lbl">1 · the key</div><div class="u3cells">${d.pairs.map(([a, b], i) => `<div class="u3c ${i < kk ? 'out' : 'dim'}">${a}<small>${i < kk ? b : '&nbsp;'}</small></div>`).join('')}</div>
+     <div class="u3lbl">2 · code ${d.word} letter by letter</div>${t >= 0.44 ? u3MapRow(d, u3seg(t, 0.48, 0.9)) : '<p class="note">building the key…</p>'}`;
+    R.innerHTML = `<p class="note">Each letter keeps the same symbol every time it appears. A letter not in the key needs a symbol not used so far.</p>${fin ? `<div class="stat acc"><span>Answer</span><b>${d.out}</b></div>` : ''}`; }
+  else { const s = u3SentSolve(d.lines, d.target), ph = t < 0.3 ? 1 : t < 0.58 ? 2 : 3;
+    G.innerHTML = `<div class="u3lbl">sentences</div>${d.lines.map((l, i) => `<div class="u3ln ${s.inn.includes(i) && t >= 0.06 ? 'hot' : ''}"><span style="font-family:var(--f-mono)">${l.codes.join(' ')}</span> = ${l.words.map(w => w === d.target && t >= 0.06 ? `<b>${w}</b>` : w).join(' ')}</div>`).join('')}`;
+    R.innerHTML = `<div class="u3lbl">codes common to the sentences with "${d.target}"</div>${ph >= 2 ? `<div class="u3cells">${s.common.map(c => `<div class="u3c ${ph >= 3 && s.other.includes(c) ? 'cut' : ph >= 3 ? 'out' : ''}">${c}</div>`).join('')}</div>` : '<p class="note">first find every sentence that contains the word…</p>'}
+     ${ph >= 3 ? `<p class="note">Struck out: they also appear in sentences without "${d.target}".</p>` : ''}${fin ? `<div class="stat acc"><span>Answer</span><b>${s.left[0]}</b></div>` : ''}`; }
+}
+const ccLoad = it => { const d = it.d;
+  if (it.k === 'rule' && $('#cW')){ $('#cW').value = d.w1; $('#cC').value = d.c1; u3Set('#cN', d.w2); }
+  else if (it.k === 'sent' && $('#sIn')) u3Set('#sIn', d.lines.map(l => `${l.codes.join(' ')} = ${l.words.join(' ')}`).join('\n'));
+  playLoop('cc', it.k === 'sent' ? 5 : 2 + 0.35 * ((d.w1 || '').length + (d.w2 || d.word || '').length + (d.pairs ? d.pairs.length : 0)), t => ccScene(it, t), 1); };
+function u3CodeRule(rule, w1, c1, w2, o = {}){ return {id:o.id, t:o.t || u3Lbl(o.q), tag:o.tag || 'New', q:o.q, steps:T3.code({rule, w1, c1, w2}).steps, k:'rule', d:{rule, w1, c1, w2, out:CRULES.find(x => x.id === rule).f(w2)}, biz:o.biz}; }
+function u3CodeMap(pairs, word, out, o){ const M = Object.fromEntries(pairs);
+  const steps = [`Build the key from what is given: ${pairs.map(([a, b]) => `${a} = ${b}`).join(', ')}`, `Code ${word} letter by letter: ${word.split('').map((c, i) => `${c} → ${c in M ? M[c] : out[i] + ' (new)'}`).join(', ')}`, `Answer: <b>${o.ansText || out}</b>`];
+  return {id:o.id, t:o.t || u3Lbl(o.q), tag:o.tag || 'New', q:o.q, steps, k:'map', d:{pairs, word, out}, biz:o.biz}; }
+function u3CodeSent(lines, target, o){ const s = u3SentSolve(lines, target);
+  const steps = [`"${target}" is in sentence${s.inn.length > 1 ? 's' : ''} ${s.inn.map(i => i + 1).join(' and ')}: ${s.inn.map(i => lines[i].codes.join(' ')).join(' | ')}`, `Codes common to ${s.inn.length > 1 ? 'all of them' : 'it'}: ${s.common.join(', ')}`,
+    `Strike out codes that also appear in sentences without "${target}" (${s.other.join(', ')}): ${s.left.join(', ')} is left`, `Answer: <b>${s.left[0]}</b>`];
+  return {id:o.id, t:o.t || u3Lbl(o.q), tag:o.tag || 'New', q:o.q, steps, k:'sent', d:{lines, target, code:s.left[0]}, biz:o.biz}; }
+const u3RuleBook = id => { const p = EX3.find(x => x.id === id).p; return u3FromEx(id, 'rule', {rule:p.rule, w1:p.w1, c1:p.c1, w2:p.w2, out:CRULES.find(x => x.id === p.rule).f(p.w2)}); };
+const u3SentBook = (id, rows, target) => { const lines = u3L(rows); return u3FromEx(id, 'sent', {lines, target, code:u3SentSolve(lines, target).left[0]}); };
+const U3CAPS = 'DFHJLNPRTVXZ', U3DAY = 'THURSDAY', U3PRO = 'PROFITABLE';
+const CC_ITEMS = [
+  u3RuleBook('c1'), u3RuleBook('c2'), u3RuleBook('c3'),
+  u3FromEx('c4', 'map', {pairs:[['M', '*'], ['A', '?'], ['D', '#'], ['O', '%']], word:'LAD', out:'&?#'}),
+  u3RuleBook('c5'),
+  u3FromEx('c6', 'map', {pairs:[['B', '9'], ['L', '8'], ['E', '7'], ['P', '4'], ['I', '1'], ['N', '6'], ['A', '2'], ['T', '3']], word:'TABLE', out:'32987'}),
+  u3SentBook('c7', [['hi mi si', 'Air is life'], ['si ni zi', 'Balloon of Air'], ['ci zi mi', 'Life of Pl']], 'pl'),
+  u3SentBook('c8', [['3 2 1', 'Glass of Tea'], ['4 2 6', 'Tea is Brown'], ['7 9 6', 'Trunks are Brown']], 'is'),
+  u3RuleBook('c9'),
+  u3FromEx('c10', 'map', {pairs:[...new Set(U3DAY)].map(c => [c, U3CAPS.includes(c) ? c : c.toLowerCase()]), word:U3DAY, out:U3DAY.split('').map(c => U3CAPS.includes(c) ? c : c.toLowerCase()).join('')}),
+  u3RuleBook('c11'),
+  u3SentBook('c12', [['5 6 4', 'all the best'], ['7 3 6', 'best of luck'], ['4 2 3', 'all is luck']], 'all'),
+  u3FromEx('c13', 'map', {pairs:[['R', String(27 - pos('R'))]], word:'R', out:String(27 - pos('R'))}),
+  u3CodeMap(U3PRO.split('').map((c, i) => [c, String((i + 1) % 10)]), 'RFE', 'RFE'.split('').map(c => String((U3PRO.indexOf(c) + 1) % 10)).join(''), {id:'ccc1', tag:'Commerce', t:'Cost code PROFITABLE: tag RFE',
+    q:'A shop writes cost prices on its tags in a code: the letters of PROFITABLE stand for 1, 2, 3, …, 9, 0 in order. A tag reads RFE. What is the cost price (₹)?', ansText:'₹' + 'RFE'.split('').map(c => String((U3PRO.indexOf(c) + 1) % 10)).join(''),
+    biz:'Staff can read the cost while bargaining, so they never sell below cost; customers only see letters. Any ten-letter word with no repeated letter works as a key.'}),
+  u3CodeRule('shift2', 'BOX', 'DQZ', 'TEA', {id:'ccc2', tag:'Commerce', t:'Warehouse bin labels: BOX → DQZ', q:'A warehouse labels its bins by moving every letter 2 places forward: BOX is labelled DQZ. What is the label for the TEA bin?',
+    biz:'Simple codes keep labels short and uniform. Real stock systems use SKU and barcode numbers, but they too are rules that turn a name into symbols.'}),
+  u3CodeSent(u3L([['ka lo mi', 'sell old stock'], ['mi ra pu', 'stock arrives today'], ['lo ze pu', 'sell today only']]), 'today', {id:'ccc3', tag:'Commerce', t:'Coded shop messages: the code for "today"',
+    q:'A shop owner texts coded orders: "ka lo mi" = sell old stock; "mi ra pu" = stock arrives today; "lo ze pu" = sell today only. What is the code for "today"?', biz:'Comparing messages that share a word is how codes are cracked. That is why businesses use proper encryption, not word-for-word codes.'}),
+  u3CodeRule('shift1', 'MONEY', 'NPOFZ', 'BANK', {id:'cce1', tag:'Exam', t:'MONEY = NPOFZ: code BANK', q:'If MONEY is coded NPOFZ, how is BANK coded?'}),
+  u3CodeRule('sum', 'BANK', '28', 'CASH', {id:'cce2', tag:'Exam', t:'BANK = 28: what is CASH?', q:'If BANK = 28, what is CASH?'}),
+];
+const ccGen = () => { const g = GEN3.code(), p = g.p; return u3CodeRule(p.rule, p.w1, p.c1, p.w2, {q:g.q}); };
+
+/* ---------- wire the sections into the tabs ---------- */
+const U3RN = {odd:RL.odd, syl:RL.syl, blood:RL.blood, code:RL.code};
+RL.odd = () => U3RN.odd() + u3Sec('od', 'each property is tested on every item', OD_ITEMS, odGen, odLoad, 'Press Play: each property is tested on every item. A property that two or more items fail is the wrong one; the right one leaves exactly one item out.') + u3Biz([
+  ['Spot the entry that breaks the pattern', 'An auditor scanning a ledger looks for the one figure that does not fit: a repeated invoice number, a tax rate that is not 5 % or 18 %, a round amount among exact ones. It is odd man out with real money.'],
+  ['Classify accounts correctly', 'Assets, liabilities, incomes and expenses are groups. Machinery shown as stock, or drawings shown as an expense, is the odd item in its group, and it changes the profit.'],
+  ['Check digits', 'A GSTIN, a barcode or a bank account number carries a check digit worked out from the other digits. Software tests the rule on every number; the one that fails was typed wrongly.']]);
+RL.syl = () => U3RN.syl() + u3Sec('sg', 'statement 1, statement 2, then the conclusions', SG_ITEMS, sgGen, sgLoad, 'Press Play: the empty diagram gets statement 1, then statement 2. Then each conclusion is tested: it follows only if it is true in every diagram the statements allow.') + u3Biz([
+  ['Reading contract terms', '"All goods in transit are insured. Some insured goods are perishable." Can the firm say some goods in transit are perishable? No: the perishable goods may all be in the warehouse. Draw it before deciding.'],
+  ['Checking a decision against policy', 'Company policies are All / No / Some statements ("No trainee may approve a payment"). A manager checks whether a decision follows from the rules, exactly like a syllogism.'],
+  ['Survey claims', '"Some customers are students; all students use UPI" ⇒ some customers use UPI: valid. "Some customers use UPI; some UPI users are students" proves nothing about customers who are students.']]);
+RL.blood = () => U3RN.blood() + u3Sec('br', 'walk the chain, one relation at a time', BR_ITEMS, brGen, brLoad, 'Press Play: start at the speaker (generation 0) and move one relation at a time: a parent is one generation up, a child one down, a brother, sister or spouse stays level.') + u3Biz([
+  ['Family businesses and HUFs', 'Many Indian businesses are family firms or Hindu Undivided Families. Whether someone is a son, grandson or daughter-in-law decides who is a member, who signs and how property is shared.'],
+  ['Nominees and legal heirs', 'Bank accounts, insurance policies and shares ask for a nominee and the relation ("son\'s wife", "father\'s brother"). The relation must be named correctly on the form.'],
+  ['Related-party deals', 'Companies must disclose business done with relatives of their directors. Auditors trace these links (spouse, parent, child, brother, sister) exactly like a family chain.']]);
+RL.code = () => U3RN.code() + u3Sec('cc', 'find the rule, then apply it letter by letter', CC_ITEMS, ccGen, ccLoad, 'Press Play: the rule is found on the example word first (small numbers are alphabet positions), then applied to the new word one letter at a time.') + u3Biz([
+  ['Cost codes on price tags', 'Shopkeepers write the cost price on tags in a letter code, for example a ten-letter word standing for 1 2 3 … 9 0. Staff can see the margin while bargaining; customers cannot.'],
+  ['Product and HSN codes', 'Every item on a GST invoice carries an HSN or SAC code, and every stock item an SKU. A code is a rule that turns a description into symbols and back again.'],
+  ['Ciphers and OTPs', 'A letter shift (+1, +2) is the oldest secret code and is easy to crack, as this tab shows. Banks protect payments with far stronger mathematics, but the idea of a rule plus a key is the same.']]);

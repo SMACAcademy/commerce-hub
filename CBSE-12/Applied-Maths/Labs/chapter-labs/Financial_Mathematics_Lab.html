@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 12 Applied Mathematics · Chapter 9 · Unit VII</div><h1>Financial Mathematics Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -406,6 +435,70 @@ const chkSet = target => v => { if (!String(v).trim()) return 'blank'; const u =
 function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '').match(/^([\[\(\]])([^,]+),([^,\]\)\[]+)([\]\)\[])$/); if (!m) return null; const end = t => /^-?(∞|inf)/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : parseAns(t.replace('+', ''));
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
+
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
 
 /* ================= Class XII · Chapter 9 · Financial Mathematics ================= */
 const NOT = '<span class="badge warn">Not in 2026-27 exam</span>';
@@ -814,7 +907,7 @@ RD.start = () => `
    <button class="mapcard" data-go="ex"><span class="q">Worked examples</span><span class="t">${EX.length} questions: every book example and exercise + random practice for every topic.</span><span class="go">Open →</span></button>
   </div></section>
  <section class="panel"><h3>How to practise</h3>
-  <ol class="steps"><li>Draw a time-line for every question: where do the payments sit (end, beginning, for ever, plus a lump sum)? That decides the formula.</li><li>Play with one interactive tab, then do that topic's examples: try first, reveal one step at a time only when stuck.</li><li>Press <b>+ random problem</b> until you get five in a row right; then take the quiz and read every reason.</li><li>Answer formats: money <code>368.54</code>, <code>₹1,21,969.29</code> or <code>Rs 745</code> (paise, or the nearest rupee); rates <code>4.5</code> or <code>4.5%</code>; years <code>6</code>; lists <code>4000, 3000, 2000, 1000</code>; options <code>a</code>.</li><li>Rounding: keep powers and factors to 6 decimals and round money to paise only at the end. Where the book's table rounding gives a slightly different figure, that figure is accepted too.</li></ol>
+  <ol class="steps"><li>Draw a time-line for every question: where do the payments sit (end, beginning, for ever, plus a lump sum)? That decides the formula.</li><li>Play with one interactive tab, then do that topic's examples: try first, reveal one step at a time only when stuck.</li><li>Every topic tab has a <b>Watch it</b> animation (▶ Play or drag the slider), an <b>Examples</b> dropdown that loads book, commerce and exam-style questions into the picture with a step-by-step solution, and <b>Commerce in action</b> cards.</li><li>Press <b>+ random problem</b> until you get five in a row right; then take the quiz and read every reason.</li><li>Answer formats: money <code>368.54</code>, <code>₹1,21,969.29</code> or <code>Rs 745</code> (paise, or the nearest rupee); rates <code>4.5</code> or <code>4.5%</code>; years <code>6</code>; lists <code>4000, 3000, 2000, 1000</code>; options <code>a</code>.</li><li>Rounding: keep powers and factors to 6 decimals and round money to paise only at the end. Where the book's table rounding gives a slightly different figure, that figure is accepted too.</li></ol>
   <p class="note">2026-27 syllabus, Unit VII: perpetuity, sinking fund, valuation of bonds, EMI (flat-rate and reducing-balance), CAGR, linear method of depreciation. Nominal and effective rates, stocks and shares, and the sum-of-years-digits and reducing-balance methods are in the book only ${NOT}.</p></section>`;
 
 /* ----- perpetuity ----- */
@@ -1061,6 +1154,318 @@ RD.sheet = () => `
   <li>Bond coupon worked on the redemption price; forgetting C(1 + i)<sup>−n</sup>; not halving both rates for half-yearly coupons.</li><li>Including the down payment in the loan; cutting i = 0.07/12 to 0.0058; flat interest for one year only.</li>
   <li>CAGR with n = number of years listed instead of gaps; using middle values; missing "− 1" or "× 100".</li><li>Leaving freight or installation out of the cost; ignoring the scrap value; "value after the whole life" given as the cost.</li>
   <li>Book slips (recomputed): Ex 6 ₹19,173.87 (book ₹19,173.25, rounded s); Ex 10 ₹1,792.77 (book ₹1,792, a(10, 0.1) cut to 6.14, and (1.01)<sup>−10</sup> printed for (1.1)<sup>−10</sup>); Ex 11 ₹1,926.08 (last line says ₹1,927); Ex 14 a(108, 0.0075) = 73.83938, not 73.83916; Ex 19, 20: 56.51%, 18.64% (book cuts to 56.50%, 18.63%); the bond formula box writes R = C × i<sub>d</sub> with C the redemption price — the coupon is on the face value. Keys: 7.1 Q6 ₹368.54 (key ₹373.60), Q7 ₹2,401.20 (key ₹2,408.19), Q8 ₹5,968.41 (key ₹5,968.8, rounding); 7.2 Q3 ₹1,21,969.29 (key ₹94,671 uses 6.75% per half-year), Q5 ₹1,201.30 (key ₹1,201.20), Q6 ₹963.04 (printed on line 5); 7.3 Q2 ₹7,183.87 (key ₹7,179, i cut to 0.0058), Q4 ₹2,152.06 and ₹1,08,247.20 (key ₹2,152.42 and ₹1,08,290.4), Q5 ₹8,547.40 (key ₹8,547.20); 7.7 Q8 value after four years ₹30,000 (key prints the cost ₹3,30,000). Extras: 7.4 Q4 ₹21,550.28 (key ₹21,560); 7.6 Q2 ₹2,336.30 (key ₹2,298 uses ₹2,400 of stock); 7.7 Q4 ₹8,235.65 (key ₹8,224), Q5 ₹203.63 (key ₹203.50); Ex 28 table prints 3,000 for year 3 (it is 2,000); Ex 15, 17, 18(ii) 23.46%, 9.97%, 6.14% (book cuts the decimals).</li></ul></section>`;
+
+/* ================= XII09 UPGRADE (2026-12-06): an animation, an example dropdown and commerce cards on every concept tab =================
+   Every dropdown item is built by the SAME templates (T.*) as the Worked examples tab; its scene data comes from the same p.
+   Scene ids = xbox ids: zpp perpetuity · zsf sinking fund · zbd bonds · zem EMI · zcg CAGR · zdp depreciation · zxt extras. */
+const zSeg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const zW = id => { const el = document.getElementById(id); return Math.max(280, Math.min(720, el && el.clientWidth ? el.clientWidth : 560)); };
+const zSvg = (w, h, g, aria) => `<svg class="chart" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${aria}">${g}</svg>`;
+const zSt = (l, v, c = '') => `<div class="stat ${c}"><span>${l}</span><b>${v}</b></div>`;
+const zFin = (l, v, done) => `<p class="${done ? 'tip' : 'note'}" style="margin:8px 0 0">${l} <b class="zfin">${done ? v : '… press ▶ Play or drag the slider to the end'}</b></p>`;
+const zPut = (id, svg, side) => { const g = document.getElementById(id + 'G'), r = document.getElementById(id + 'R'); if (g) g.innerHTML = svg; if (r) r.innerHTML = side; };
+const zTick = (x, y, s, st = '') => `<text x="${x}" y="${y}" text-anchor="middle" ${st}>${s}</text>`;
+const zYax = (L, w, h, B, top, Y) => niceTicks(0, top, 4).filter(v => v <= top).map(v => `<line class="gridl" x1="${L}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${yR(v)}</text>`).join('');
+
+/* ----- perpetuity: each payment shrinks to its value today; the pot fills up to R/i ----- */
+function zPerp(d, t){
+  const w = zW('zppG'), h = 250, L = 12, PW = 64, B = 30, T0 = 24, K = 16, {R, i} = d, P = R / i + (d.due ? R : 0);
+  const x1 = w - PW - 30, bw = (x1 - L) / K, Yb = v => h - B - v / R * (h - B - T0), shown = zSeg(t, 0, 0.72) * K, s2 = zSeg(t, 0.78, 1);
+  let g = `<line class="axis" x1="${L}" x2="${x1}" y1="${h - B}" y2="${h - B}"/>`, sum = 0, sumK = 0, cnt = 0;
+  for (let j = 0; j < K; j++){ const tt = d.due ? j : j + 1, v = R * Math.pow(1 + i, -tt), f = Math.max(0, Math.min(1, shown - j)), x = L + j * bw + bw * 0.14, ww = bw * 0.72; sumK += v;
+    if (j % (bw < 26 ? 3 : 1) === 0) g += zTick(x + ww / 2, h - B + 15, 't=' + tt);
+    if (f <= 0) continue; sum += v * f; if (f >= 1) cnt++;
+    const hv = R + (v - R) * f;
+    g += `<rect x="${x}" y="${Yb(R)}" width="${ww}" height="${h - B - Yb(R)}" style="fill:var(--a2);opacity:.22"/><rect x="${x}" y="${Yb(hv)}" width="${ww}" height="${h - B - Yb(hv)}" style="fill:var(--a1);opacity:.85"/>`; }
+  const pot = sum + s2 * (P - sumK), px = w - PW - 8, Yp = v => h - B - v / P * (h - B - T0);
+  g += `<rect x="${px}" y="${T0}" width="${PW}" height="${h - B - T0}" style="fill:none;stroke:var(--line);stroke-width:1.5"/><rect x="${px}" y="${Yp(pot)}" width="${PW}" height="${h - B - Yp(pot)}" style="fill:var(--accent);opacity:.75"/>
+    <line x1="${px - 6}" x2="${px + PW + 6}" y1="${T0}" y2="${T0}" style="stroke:var(--accent);stroke-width:2" stroke-dasharray="5 3"/>${zTick(px + PW / 2, T0 - 7, 'P = R/i' + (d.due ? ' + R' : ''), 'style="fill:var(--accent);font-weight:600"')}${zTick(px + PW / 2, h - B + 15, 'today')}
+    <text x="${L + 2}" y="${T0 - 8}" style="fill:var(--ink)">R = ${Rs(R)} a ${per(d.m)}</text>`;
+  const fin = d.ask === 'r' ? `${fmt(i * d.m * 100, 4)}% p.a.` : d.ask === 'R' ? Rs(R) : Rs(r2(P)), lab = d.ask === 'r' ? `i = R ÷ P = ${d6(i)} per ${per(d.m)}; yearly rate =` : d.ask === 'R' ? `R = P × i =` : 'Present value P =';
+  zPut('zpp', zSvg(w, h, g, 'present values of perpetuity payments filling up to R over i'),
+    `<div class="stats-row">${zSt('payments counted', t >= 1 ? 'all (∞)' : cnt, 'a1')}${zSt('their value today', Rs(r2(pot)), 'acc')}${zSt('share of P', fmt(pot / P * 100, 1) + '%', 'a2')}</div>
+     <p class="note">${t < 0.78 ? `Payment t is worth R(1 + i)<sup>−t</sup> today, i = ${d6(i)} per ${per(d.m)}. Far-off payments shrink, so the pot fills more and more slowly.` : `All the payments after the first ${K} add the last ${Rs(r2(P - sumK))}: an infinite G.P. with a finite sum.`}</p>
+     <p class="note">Check: interest on ${Rs(r2(R / i))} for one ${per(d.m)} = ${Rs(r2(R))}, exactly one payment${d.due ? ' (plus the payment made today)' : ''}.</p>${zFin(lab, fin, t >= 1)}`);
+}
+
+/* ----- sinking fund: deposits stack up, interest grows on top, the fund reaches the target ----- */
+function zSink(d, t){
+  const w = zW('zsfG'), h = 250, L = 58, Rg = 10, B = 34, T0 = 22, {R, i, n, due, m} = d; let f = 0; const cl = [];
+  for (let k = 1; k <= n; k++){ const base = due ? f + R : f; f = base * (1 + i) + (due ? 0 : R); cl.push(f); }
+  const A = d.A != null ? d.A : f, top = Math.max(A, f) * 1.08, Y = v => h - B - v / top * (h - B - T0), bw = (w - L - Rg) / n, kk = Math.round(t * n), step = Math.max(1, Math.ceil(n / Math.floor((w - L) / 34)));
+  let g = zYax(L, w - Rg, h, B, top, Y) + `<line class="axis" x1="${L}" x2="${w - Rg}" y1="${h - B}" y2="${h - B}"/>`;
+  for (let k = 1; k <= kk; k++){ const x = L + (k - 1) * bw + bw * 0.12, ww = Math.max(1, bw * 0.76), dep = R * k;
+    g += `<rect x="${x}" y="${Y(dep)}" width="${ww}" height="${h - B - Y(dep)}" style="fill:var(--a2);opacity:.8"/><rect x="${x}" y="${Y(cl[k - 1])}" width="${ww}" height="${Math.max(0, Y(dep) - Y(cl[k - 1]))}" style="fill:var(--a1);opacity:.85"/>`; }
+  for (let k = step; k <= n; k += step) g += zTick(L + (k - 0.5) * bw, h - B + 15, m > 1 ? fmt(k / m, 2) : k);
+  g += `<line x1="${L}" x2="${w - Rg}" y1="${Y(A)}" y2="${Y(A)}" style="stroke:var(--accent);stroke-width:2" stroke-dasharray="6 4"/><text x="${L + 4}" y="${Y(A) - 6}" style="fill:var(--accent);font-weight:600">target A = ${Rs(r2(A))}</text>
+    <text class="axlbl" x="${(L + w) / 2}" y="${h - 4}" text-anchor="middle">years (green = deposits so far, orange = interest earned)</text>`;
+  const now = kk ? cl[kk - 1] : 0;
+  zPut('zsf', zSvg(w, h, g, 'sinking fund deposits and interest building up to the target'),
+    `<div class="stats-row">${zSt('deposits made', `${kk} of ${n}`)}${zSt('you put in', Rs(r2(R * kk)), 'a2')}${zSt('interest earned', Rs(r2(now - R * kk)), 'a1')}${zSt('fund now', Rs(r2(now)), 'acc')}</div>
+     <p class="note">Each ${per(m)}: ${due ? 'deposit first, then the whole fund earns' : 'the fund earns'} ${fmt(i * 100, 4)}%${due ? '' : ', then the deposit is added'}. The interest bar grows faster and faster: interest earns interest.</p>
+     ${zFin(d.ask === 'A' ? 'Fund at the end =' : `Each deposit R = A ÷ ${due ? 's(n, i)(1 + i)' : 's(n, i)'} =`, d.ask === 'A' ? Rs(r2(f)) : Rs(r2(R)), t >= 1)}`);
+}
+
+/* ----- bonds: every coupon and the redemption price discounted back to today; the pot is the price ----- */
+function zBond(d, t){
+  const w = zW('zbdG'), h = 250;
+  if (d.mode === 'cy'){ const cp = d.F * d.c / 100, y = cp / d.P * 100, s = zSeg(t, 0, 0.5), s2 = zSeg(t, 0.5, 1), L = 150, X = v => L + v / d.P * (w - L - 20);
+    const g = `<text x="8" y="70">market price</text><rect x="${L}" y="54" width="${(w - L - 20) * s}" height="26" style="fill:var(--a2);opacity:.8"/><text x="8" y="140">yearly coupon (${d.c}% of F)</text><rect x="${L}" y="124" width="${(X(cp) - L) * s2}" height="26" style="fill:var(--a1);opacity:.85"/>
+      ${s >= 1 ? `<text x="${L + 6}" y="72" style="fill:var(--paper);font-weight:600">${Rs(d.P)}</text>` : ''}${s2 >= 1 ? `<text x="${X(cp) + 6}" y="142" style="fill:var(--a1);font-weight:600">${Rs(cp)}</text>` : ''}
+      <text x="8" y="200" style="fill:var(--ink)">current yield = coupon ÷ price = ${fmt(s2 * y, 2)}%</text>`;
+    return zPut('zbd', zSvg(w, h, g, 'current yield: coupon as a share of the price'), `<div class="stats-row">${zSt('face value', Rs(d.F))}${zSt('price', Rs(d.P), 'a2')}${zSt('coupon a year', Rs(cp), 'a1')}</div><p class="note">The current yield ignores the gain or loss at maturity; the YTM includes it.</p>${zFin('Current yield =', fmt(y, 2) + '%', t >= 1)}`); }
+  const L = 12, PW = 64, B = 30, T0 = 24, {Rc, C, i, n, F, m} = d, x1 = w - PW - 30, bw = (x1 - L) / n, mx = Rc + C, Yb = v => h - B - Math.max(2, v / mx * (h - B - T0));
+  const shown = zSeg(t, 0, 0.8) * n, aV = Rc * aF(n, i), cV = C * Math.pow(1 + i, -n), V = r2(r2(aV) + r2(cV));
+  let g = `<line class="axis" x1="${L}" x2="${x1}" y1="${h - B}" y2="${h - B}"/>`, sum = 0, cs = 0, cr = 0;
+  for (let k = 1; k <= n; k++){ const cash = Rc + (k === n ? C : 0), pv = cash * Math.pow(1 + i, -k), f = Math.max(0, Math.min(1, shown - k + 1)), x = L + (k - 1) * bw + bw * 0.14, ww = Math.max(1.5, bw * 0.72);
+    if (n <= 12 || k % Math.ceil(n / 10) === 0 || k === n) g += zTick(x + ww / 2, h - B + 15, k);
+    if (f <= 0) continue; sum += pv * f; cs += Rc * Math.pow(1 + i, -k) * f; if (k === n) cr = cV * f;
+    const hv = cash + (pv - cash) * f;
+    g += `<rect x="${x}" y="${Yb(cash)}" width="${ww}" height="${h - B - Yb(cash)}" style="fill:var(--a2);opacity:.22"/><rect x="${x}" y="${Yb(hv)}" width="${ww}" height="${h - B - Yb(hv)}" style="fill:${k === n ? 'var(--a3)' : 'var(--a1)'};opacity:.85"/>`; }
+  const top = Math.max(V, F, C) * 1.05, px = w - PW - 8, Yp = v => h - B - v / top * (h - B - T0);
+  g += `<rect x="${px}" y="${Yp(top)}" width="${PW}" height="${h - B - Yp(top)}" style="fill:none;stroke:var(--line);stroke-width:1.5"/><rect x="${px}" y="${Yp(sum)}" width="${PW}" height="${h - B - Yp(sum)}" style="fill:var(--accent);opacity:.75"/>
+    <line x1="${px - 6}" x2="${px + PW + 6}" y1="${Yp(F)}" y2="${Yp(F)}" style="stroke:var(--ink);stroke-width:1.5" stroke-dasharray="4 3"/><text x="${px - 8}" y="${Yp(F) + 4}" text-anchor="end" style="fill:var(--ink)">F</text>${zTick(px + PW / 2, h - B + 15, 'today')}`;
+  const kind = Math.abs(V - F) < 0.005 ? 'at par' : V > F ? 'at a premium (V > F)' : 'at a discount (V < F)';
+  zPut('zbd', zSvg(w, h, g, 'bond cash flows discounted to today and added up'),
+    `<div class="stats-row">${zSt('coupons valued', Rs(r2(cs)), 'a1')}${zSt('redemption valued', Rs(r2(cr)), 'a3')}${zSt('price so far', Rs(r2(sum)), 'acc')}</div>
+     <p class="note">${d.mode === 'ytm' ? `Discounted at the YTM (${fmt(d.Y, 3)}% p.a., i = ${d6(i)} per ${per(m)}) the pieces add up to the market price ${Rs(d.P)}.` : `R = ${Rs(Rc)} per ${per(m)}, C = ${Rs(C)}, i = ${d6(i)}. V = R·a(n, i) + C(1 + i)<sup>−n</sup> = ${fix(aV, 2)} + ${fix(cV, 2)}.`} ${t >= 1 ? `The bond sells ${kind}.` : ''}</p>
+     ${d.mode === 'ytm' ? zFin('YTM ≈', fmt(d.Y, 2) + '% p.a.', t >= 1) : zFin('Value V =', Rs(V), t >= 1)}`);
+}
+
+/* ----- EMI: each instalment split into interest and principal; the loan still owed drains away ----- */
+function zEmi(d, t){
+  const w = zW('zemG'), h = 250, L = 58, PW = 54, B = 34, T0 = 22, {Ln, i, n, flat} = d, R = d.R, stop = d.stop || n; let b = Ln; const S = [];
+  for (let k = 1; k <= n; k++){ const it = flat ? d.If / n : b * i, pr = flat ? Ln / n : R - it; b -= pr; S.push([it, pr, Math.max(0, b)]); }
+  const per1 = n <= 36 ? 1 : 12, G = Math.ceil(n / per1), kk = Math.round(t * stop), x1 = w - PW - 34, bw = (x1 - L) / G, emiM = S[0][0] + S[0][1], top = emiM * per1 * 1.12, Y = v => h - B - v / top * (h - B - T0);
+  let g = zYax(L, x1, h, B, top, Y) + `<line class="axis" x1="${L}" x2="${x1}" y1="${h - B}" y2="${h - B}"/>`, Is = 0, Ps = 0;
+  for (let q = 0; q < G; q++){ let a = 0, c = 0; for (let k = q * per1 + 1; k <= Math.min(n, (q + 1) * per1); k++) if (k <= kk){ a += S[k - 1][0]; c += S[k - 1][1]; }
+    Is += a; Ps += c; const x = L + q * bw + bw * 0.12, ww = Math.max(1, bw * 0.76);
+    if (G <= 12 || (q + 1) % Math.ceil(G / 10) === 0) g += zTick(x + ww / 2, h - B + 15, q + 1);
+    if (a + c <= 0) continue;
+    g += `<rect x="${x}" y="${Y(a)}" width="${ww}" height="${h - B - Y(a)}" style="fill:var(--a1);opacity:.85"/><rect x="${x}" y="${Y(a + c)}" width="${ww}" height="${Y(a) - Y(a + c)}" style="fill:var(--a2);opacity:.8"/>`;
+    if (d.hi && per1 === 1 && q + 1 === d.hi) g += `<rect x="${x - 2}" y="${Y(a + c) - 2}" width="${ww + 4}" height="${h - B - Y(a + c) + 2}" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>`; }
+  const owed = kk ? S[kk - 1][2] : Ln, px = w - PW - 8, Yp = v => h - B - v / Ln * (h - B - T0);
+  g += `<rect x="${px}" y="${T0}" width="${PW}" height="${h - B - T0}" style="fill:none;stroke:var(--line);stroke-width:1.5"/><rect x="${px}" y="${Yp(owed)}" width="${PW}" height="${h - B - Yp(owed)}" style="fill:var(--accent);opacity:.7"/>${zTick(px + PW / 2, T0 - 7, 'owed', 'style="fill:var(--accent);font-weight:600"')}
+    <text class="axlbl" x="${(L + x1) / 2}" y="${h - 4}" text-anchor="middle">${per1 === 1 ? 'month' : 'year'} (orange = interest, green = principal)</text>`;
+  const ask = d.ask, fin = ask === 'flat' ? ['Flat EMI = (P + I) ÷ n =', Rs(r2((Ln + d.If) / n))] : ask === 'int' ? ['Total interest = nR − P =', Rs(r2(n * r2(R) - Ln))] : ask === 'bal' ? [`Still owed after ${d.k} EMIs = R·a(${n - d.k}, i) =`, Rs(r2(r2(R) * aF(n - d.k, i)))]
+    : ask === 'intk' ? [`Interest part of EMI ${d.k} = i × loan before it =`, Rs(r2(i * R * aF(n - d.k + 1, i)))] : ask === 'prin' ? [`Principal repaid in ${d.k} EMIs = P − R·a(${n - d.k}, i) =`, Rs(r2(Ln - R * aF(n - d.k, i)))]
+    : ask === 'yint' ? [`Interest paid in ${d.k} EMIs = kR − principal =`, Rs(r2(d.k * R - (Ln - R * aF(n - d.k, i))))] : ['EMI R = P·i ÷ [1 − (1 + i)<sup>−n</sup>] =', Rs(r2(R))];
+  zPut('zem', zSvg(w, h, g, 'EMIs split into interest and principal while the loan is paid off'),
+    `<div class="stats-row">${zSt('EMIs paid', `${kk} of ${n}`)}${zSt('interest so far', Rs(r2(Is)), 'a1')}${zSt('principal so far', Rs(r2(Ps)), 'a2')}${zSt('still owed', Rs(r2(owed)), 'acc')}</div>
+     <p class="note">${flat ? `Flat rate: interest is charged on the whole ${Rs(Ln)} for the whole term, so the orange part never shrinks.` : `Reducing balance: interest = ${d6(i)} × the loan still owed, so the orange part shrinks and the green part grows every month.`}</p>${zFin(fin[0], fin[1], t >= 1)}`);
+}
+
+/* ----- CAGR: the smooth compound path from SV to EV against the actual values ----- */
+function zCagr(d, t){
+  const w = zW('zcgG'), {SV, g, n} = d, xs = t * n, smooth = [], N = 60;
+  for (let q = 0; q <= N; q++){ const x = xs * q / N; smooth.push([x, SV * Math.pow(1 + g, x)]); }
+  const act = (d.pts || []).filter(p => p[0] <= xs + 1e-9), cur = SV * Math.pow(1 + g, xs), y1 = Math.max(SV * Math.pow(1 + g, n), ...(d.pts || []).map(p => p[1]), SV) * 1.12;
+  const ch = lineChart([{pts:smooth, color:'var(--a2)'}].concat(act.length > 2 ? [{pts:act, color:'var(--a1)', dots:true}] : act.map(q => ({pts:[q], color:'var(--a1)', dots:true})), [{pts:[[xs, cur]], color:'var(--accent)', dots:true}]), {w, h:250, x0:0, x1:n, y0:0, y1, xl:d.y0 != null ? `years after ${d.y0}` : 'years', yfmt:yR, aria:'smooth compound growth path from the starting to the ending value'});
+  const fin = d.ask === 'EV' ? ['Ending value EV = SV(1 + CAGR)<sup>n</sup> =', Rs(r2(SV * Math.pow(1 + g, n)))] : d.ask === 'n' ? ['Number of years n =', `${Math.round(n)} years`] : ['CAGR = [(EV/SV)<sup>1/n</sup> − 1] × 100 =', fmt(g * 100, 2) + '%'];
+  zPut('zcg', ch, `<div class="stats-row">${zSt('years gone', fmt(xs, 2))}${zSt('growth factor', '× ' + fmt(Math.pow(1 + g, xs), 4), 'a2')}${zSt('value on the smooth path', yR(cur), 'acc')}</div>
+    <p class="note">Green: the same rate ${fmt(g * 100, 2)}% every year, compounding. ${(d.pts || []).length > 2 ? 'Orange: the actual values — they wander, but only the first and last decide the CAGR.' : ''} After ${fmt(n, 2)} years the path reaches ${yR(SV * Math.pow(1 + g, n))}.</p>${zFin(fin[0], fin[1], t >= 1)}`);
+}
+
+/* ----- depreciation: book value falls year by year; book value + accumulated depreciation = cost ----- */
+function zDep(d, t){
+  const id = d.el || 'zdp', w = zW(id + 'G'), h = 250, L = 58, Rg = 24, B = 34, T0 = 22, {cost, S, ch} = d, N = ch.length, stop = d.stop || N, kk = t * stop;
+  const top = cost * 1.08, Y = v => h - B - v / top * (h - B - T0), bw = (w - L - Rg) / (N + 1);
+  let g = zYax(L, w - Rg, h, B, top, Y) + `<line class="axis" x1="${L}" x2="${w - Rg}" y1="${h - B}" y2="${h - B}"/>`, acc = 0, lastC = 0, yr = 0;
+  g += `<rect x="${L + bw * 0.14}" y="${Y(cost)}" width="${bw * 0.72}" height="${h - B - Y(cost)}" style="fill:var(--a1);opacity:.85"/>` + zTick(L + bw / 2, h - B + 15, 0);
+  for (let k = 1; k <= N; k++){ const f = Math.max(0, Math.min(1, kk - k + 1)), x = L + k * bw + bw * 0.14, ww = bw * 0.72;
+    if (N <= 14 || k % Math.ceil(N / 12) === 0) g += zTick(x + ww / 2, h - B + 15, k);
+    if (f <= 0) continue; acc += ch[k - 1] * f; if (f >= 1){ yr = k; lastC = ch[k - 1]; }
+    g += `<rect x="${x}" y="${Y(cost - acc)}" width="${ww}" height="${h - B - Y(cost - acc)}" style="fill:var(--a1);opacity:.85"/><rect x="${x}" y="${Y(cost)}" width="${ww}" height="${Y(cost - acc) - Y(cost)}" style="fill:var(--a2);opacity:.3"/>`; }
+  if (S > 0) g += `<line x1="${L}" x2="${w - Rg}" y1="${Y(S)}" y2="${Y(S)}" style="stroke:var(--muted);stroke-width:1.5" stroke-dasharray="4 4"/><text x="${w - Rg + 3}" y="${Y(S) + 4}">S</text>`;
+  g += `<text class="axlbl" x="${(L + w) / 2}" y="${h - 4}" text-anchor="middle">${d.unit || 'end of year'}</text>`;
+  zPut(id, zSvg(w, h, g, 'book value falling year by year'),
+    `<div class="stats-row">${zSt('year', yr)}${zSt('charge that year', Rs(r2(lastC)), 'a2')}${zSt('accumulated', Rs(r2(acc)), 'a2')}${zSt('book value', Rs(r2(cost - acc)), 'a1')}</div>
+     <p class="note">Cost C = ${Rs(cost)}${S > 0 ? `, scrap S = ${Rs(S)} (dashed line)` : ''}. ${d.note || ''}</p>${zFin(d.fin[0], d.fin[1], t >= 1)}`);
+}
+
+/* ----- extras: compounding ladder (effective rate) and growing bars (stocks) ----- */
+function zLad(d, t){
+  const w = zW('zxtG'), yrs = d.years || 1, xs = t * yrs, cols = ['var(--a1)', 'var(--a2)'], ser = [];
+  const val = (o, x) => o.m === 0 ? d.base * Math.exp(o.r * x) : d.base * Math.pow(1 + o.r / o.m, Math.floor(o.m * x + 1e-9));
+  d.offers.forEach((o, j) => { const pts = []; if (o.m === 0) for (let q = 0; q <= 60; q++) pts.push([xs * q / 60, val(o, xs * q / 60)]);
+    else { let v = d.base; pts.push([0, v]); for (let k = 1; k <= Math.floor(o.m * xs + 1e-9); k++){ pts.push([k / o.m, v]); v = val(o, k / o.m); pts.push([k / o.m, v]); } pts.push([xs, val(o, xs)]); }
+    ser.push({pts, color:cols[j]}); });
+  ser.push({pts:[[0, d.base], [xs, d.base * (1 + d.offers[0].r * xs)]], color:'var(--muted)', dash:'5 4'});
+  const ymax = Math.max(...d.offers.map(o => val(o, yrs))) * 1.04, ch = lineChart(ser, {w, h:250, x0:0, x1:yrs, y0:d.base * 0.96, y1:ymax, xl:yrs === 1 ? 'part of the year' : 'years', yfmt:v => fmt(v, v < 1000 ? 2 : 0), aria:'compounding ladder'});
+  zPut('zxt', ch, `<div class="stats-row">${d.offers.map((o, j) => zSt(o.lab, fmt(val(o, xs), 2), j ? 'a2' : 'a1')).join('')}</div>
+    <p class="note">Each step is one conversion: the money is multiplied by (1 + r/m). The dashed line is simple interest at the first nominal rate — compounding ends above it.</p>${zFin(d.fin[0], d.fin[1], t >= 1)}`);
+}
+function zBars(d, t){
+  const w = zW('zxtG'), rows = d.bars.length, h = 60 + rows * 52, L = 12, mx = Math.max(...d.bars.map(b => b[1])) * 1.05, X = v => v / mx * (w - L - 90);
+  let g = ''; d.bars.forEach(([lab, v], j) => { const f = zSeg(t, j / rows * 0.9, (j + 1) / rows * 0.9), y = 30 + j * 52;
+    g += `<text x="${L}" y="${y}" style="fill:var(--ink)">${lab}</text><rect x="${L}" y="${y + 6}" width="${Math.max(0, X(v) * f)}" height="22" style="fill:${['var(--a2)', 'var(--a1)', 'var(--a3)', 'var(--accent)'][j % 4]};opacity:.8"/>${f >= 1 ? `<text x="${L + X(v) + 6}" y="${y + 22}" style="fill:var(--ink);font-weight:600">${d.f ? d.f(v) : Rs(r2(v))}</text>` : ''}`; });
+  zPut('zxt', zSvg(w, h, g, 'bars growing to each amount'), `<p class="note">${d.note || ''}</p>${zFin(d.fin[0], d.fin[1], t >= 1)}`);
+}
+
+/* ----- scene data from an item (same p as the template) ----- */
+const slmCost = p => p.C + (p.add || []).reduce((s, x) => s + x[1], 0);
+function zSlm(p, el){ const cost = slmCost(p), D = (cost - p.S) / p.n, mo = p.ask === 'part' ? p.months : 12, ch = []; let left = cost - p.S, y = 0;
+  while (left > 1e-6 && y < 60){ const c = Math.min(y === 0 ? D * mo / 12 : D, left); ch.push(c); left -= c; y++; }
+  const ask = p.ask || 'D', fin = ask === 'rate' ? ['Rate = D ÷ C × 100 =', `${fmt(D / cost * 100, 2)}% p.a.`] : ask === 'bv' ? [`Book value after ${p.k} years = C − kD =`, Rs(cost - p.k * D)] : ask === 'part' ? [`First year (${mo} months) = D × ${mo}/12 =`, Rs(r2(D * mo / 12))] : ['D = (C − S) ÷ n =', Rs(r2(D))];
+  return {el, cost, S:p.S, ch, stop:ask === 'bv' ? p.k : ask === 'part' ? 1 : ch.length, fin, note:`D = (${mny(cost)} − ${mny(p.S)}) ÷ ${p.n} = ${mny(D)} a year: the same bite every year, so the book value falls in a straight line to S.`}; }
+function zData(it){
+  const p = it.p;
+  switch (it.tpl){
+    case 'perp': { const ask = p.ask || 'P', m = p.m || 1; let R = p.R, i; if (ask === 'r') i = p.R / p.P; else { i = p.r / 100 / m; if (ask === 'R') R = p.P * i; } return {k:'zpp', R, i, m, due:!!p.due, ask}; }
+    case 'sink': { const m = p.m || 1, i = p.r / 100 / m, n = m * p.t, A = p.A != null ? p.A : p.newCost - (p.scrap || 0), R = A / (sF(n, i) * (p.due ? 1 + i : 1)); return {k:'zsf', R, i, n, m, due:!!p.due, A, ask:'R'}; }
+    case 'sinkA': { const m = p.m || 1; return {k:'zsf', R:p.R, i:p.r / 100 / m, n:m * p.t, m, due:!!p.due, ask:'A'}; }
+    case 'bond': { const m = p.m || 1; return {k:'zbd', Rc:p.F * p.c / 100 / m, C:p.F * (p.red || 100) / 100, i:p.y / 100 / m, n:m * p.t, F:p.F, m, mode:'bond'}; }
+    case 'ytm': { const m = p.m || 1, Y = T.ytm(p).ans; return {k:'zbd', Rc:p.F * p.c / 100 / m, C:p.F, i:Y / 100 / m, n:m * p.t, F:p.F, m, mode:'ytm', Y, P:p.P}; }
+    case 'cy': return {k:'zbd', mode:'cy', F:p.F, c:p.c, P:p.P};
+    case 'flat': { const Ln = p.P - (p.down || 0); return {k:'zem', Ln, n:12 * p.t, flat:true, If:Ln * p.r * p.t / 100, ask:'flat'}; }
+    case 'emi': { const Ln = p.P - (p.down || 0), i = p.r / 1200, n = Math.round(12 * p.t), R = Ln * i / (1 - Math.pow(1 + i, -n)), ask = p.ask || 'emi';
+      return {k:'zem', Ln, i, n, R, ask, k:p.k, stop:ask === 'bal' ? p.k : ask === 'intk' ? p.k : n, hi:ask === 'intk' ? p.k : 0}; }
+    case 'emiYear': return {k:'zem', Ln:p.L, R:p.R, i:p.r / 1200, n:p.n, k:p.k, stop:p.k, ask:p.ask === 'prin' ? 'prin' : 'yint'};
+    case 'cagr': { const n = p.n != null ? p.n : p.y1 - p.y0; return {k:'zcg', SV:p.SV, n, g:Math.pow(p.EV / p.SV, 1 / n) - 1, y0:p.y0, pts:it.pts || [[0, p.SV], [n, p.EV]], ask:'g'}; }
+    case 'cagrEV': return {k:'zcg', SV:p.SV, n:p.n, g:p.g / 100, pts:[[0, p.SV]], ask:'EV'};
+    case 'cagrN': { const g = p.g / 100; return {k:'zcg', SV:p.SV, n:Math.log(p.EV / p.SV) / Math.log(1 + g), g, pts:[[0, p.SV]], ask:'n'}; }
+    case 'slm': return Object.assign({k:'zdp'}, zSlm(p, 'zdp'));
+    case 'slmInv': { const nn = (p.cost - p.S) / p.D, ch = []; let left = p.cost - p.S; while (left > 1e-6 && ch.length < 60){ const c = Math.min(p.D, left); ch.push(c); left -= c; }
+      return {k:'zdp', el:'zdp', cost:p.cost, S:p.S, ch, fin:['Useful life n = (C − S) ÷ D =', `${fmt(nn, 2)} years`], note:`Each year takes ${Rs(p.D)} off; ${Rs(p.cost - p.S)} has to go, so it takes ${fmt(nn, 2)} years.`}; }
+    case 'eff': return {k:'zxt', sc:'lad', base:100, offers:[{lab:p.cont ? `${p.r}% continuously` : `${p.r}% ${freq(p.m)}`, r:p.r / 100, m:p.cont ? 0 : p.m}], fin:['Effective rate =', `${fmt((p.cont ? Math.exp(p.r / 100) - 1 : Math.pow(1 + p.r / 100 / p.m, p.m) - 1) * 100, 2)}%`]};
+    case 'stock': { const u = p.sell ? p.q - (p.brk || 0) : p.q + (p.brk || 0), v = u / 100 * p.F;
+      return {k:'zxt', sc:'bars', bars:[['face value of the stock', p.F], [`market value at ${p.q}`, p.q / 100 * p.F], [p.sell ? 'cash after brokerage is taken off' : 'cash with brokerage added', v]], fin:[p.sell ? 'Cash realised =' : 'Cash needed =', Rs(r2(v))], note:'Price and brokerage are per ₹100 of stock; scale by face value ÷ 100.'}; }
+    case 'syd': { const sum = p.n * (p.n + 1) / 2, W = p.C - (p.S || 0), ch = Array.from({length:p.n}, (_, k) => W * (p.n - k) / sum);
+      return {k:'zxt', el:'zxt', cost:p.C, S:p.S || 0, ch, fin:['Charges:', ch.map(Rs).join(', ')], note:`Sum of the digits = ${sum}: year 1 takes ${p.n}/${sum}, the last year 1/${sum} of ${Rs(W)}.`}; }
+    case 'wdv': { const f = 1 - p.r / 100, ch = Array.from({length:p.k}, (_, k) => p.C * Math.pow(f, k) * p.r / 100), b = p.C * Math.pow(f, p.k), b1 = p.C * Math.pow(f, p.k - 1);
+      return {k:'zxt', el:'zxt', cost:p.C, S:0, ch, fin:p.ask === 'dep' ? [`Depreciation for year ${p.k} =`, Rs(r2(b1 - b))] : [`Book value after ${p.k} years =`, Rs(r2(b))], note:`Each year takes ${p.r}% of what is left, so the bites get smaller.`}; }
+  }
+  return null;
+}
+const ZS = {zpp:zPerp, zsf:zSink, zbd:zBond, zem:zEmi, zcg:zCagr, zdp:zDep, zxt:(d, t) => d.sc === 'lad' ? zLad(d, t) : d.sc === 'bars' ? zBars(d, t) : zDep(d, t)};
+
+/* ----- load an example into the tab's widget (same controls as the "Book:" buttons) ----- */
+function zCtl(it){
+  const p = it.p, s = {};
+  switch (it.tpl){
+    case 'perp': if ((p.ask || 'P') === 'P') Object.assign(s, {ppT:p.due ? 1 : 0, ppm:p.m || 1, ppR:p.R, ppr:p.r}); else Object.assign(s, {pmU:p.ask, pmm:p.m || 1, pmP:p.P != null ? p.P : 20000, pmR:p.R != null ? p.R : 450, pmr:p.r != null ? p.r : 6}); break;
+    case 'sink': Object.assign(s, {sfT:p.due ? 1 : 0, sfm:p.m || 1, sfA:p.A != null ? p.A : p.newCost, sfS:p.A != null ? 0 : p.scrap || 0, sfr:p.r, sft:p.t}); break;
+    case 'bond': Object.assign(s, {bdm:p.m || 1, bdF:p.F, bdc:p.c, bdt:p.t, bdC:p.red || 100, bdy:p.y}); break;
+    case 'ytm': Object.assign(s, {ytm:p.m || 1, ytF:p.F, ytc:p.c, ytt:p.t, ytP:p.P}); break;
+    case 'flat': case 'emi': if (p.t >= 1 && Number.isInteger(p.t)) Object.assign(s, {emP:p.P, emD:p.down || 0, emr:p.r, emt:p.t, emK:p.k != null ? p.k : 12}); break;
+    case 'emiYear': Object.assign(s, {emP:p.L, emD:0, emr:p.r, emt:p.n / 12, emK:p.k}); break;
+    case 'cagr': Object.assign(s, {cgD:it.pts ? it.pts.map(q => `${(p.y0 || 0) + q[0]}: ${q[1]}`).join('; ') : p.y0 != null ? `${p.y0}: ${p.SV}; ${p.y1}: ${p.EV}` : `0: ${p.SV}; ${p.n}: ${p.EV}`, csU:'g', csS:p.SV, csE:p.EV, csn:p.n != null ? p.n : p.y1 - p.y0}); break;
+    case 'cagrEV': Object.assign(s, {csU:'EV', csS:p.SV, csg:p.g, csn:p.n}); break;
+    case 'cagrN': Object.assign(s, {csU:'n', csS:p.SV, csE:p.EV, csg:p.g}); break;
+    case 'slm': { const fr_ = (p.add || []).filter(x => /freight|carriage/.test(x[0])).reduce((a, x) => a + x[1], 0), ins = (p.add || []).filter(x => !/freight|carriage/.test(x[0])).reduce((a, x) => a + x[1], 0);
+      Object.assign(s, {dpC:p.C, dpF:fr_, dpI:ins, dpS:p.S, dpn:p.n, dpM:p.ask === 'part' ? p.months : 12}); break; }
+    case 'eff': Object.assign(s, {erAm:p.cont ? 0 : p.m, erA:p.r}); break;
+    case 'stock': Object.assign(s, {skT:p.sell ? 1 : 0, skF:p.F, skq:p.q, skb:p.brk || 0}); break;
+    case 'syd': Object.assign(s, {omC:p.C, omS:p.S || 0, omn:p.n}); break;
+    case 'wdv': Object.assign(s, {omC:p.C, omS:0, omn:Math.min(20, p.k), omr:p.r}); break;
+  }
+  Object.entries(s).forEach(([id, v]) => { const e = document.getElementById(id); if (!e) return; e.value = v; e.dispatchEvent(new Event('input')); });
+}
+const zLoad = k => it => { zCtl(it); const d = it.z || (it.z = zData(it)); if (d) playLoop(k, k === 'zcg' || k === 'zdp' ? 4 : 5, t => ZS[k](d, t), 1); };
+
+/* ----- dropdown items ----- */
+const zClean = s => String(s).replace(/<[a-zA-Z\/][^>]*>/g, '').replace(/&amp;/g, '&');
+const zShort = (s, n = 56) => { const x = zClean(s); return x.length > n ? x.slice(0, n - 1) + '…' : x; };
+function zItem(e, tag, biz, extra = {}){ const b = buildEx(Object.assign({topicLabel:''}, e)); return Object.assign({id:e.id, t:e.t || ((e.src && e.src !== NP ? e.src + ' · ' : '') + zShort(e.q)), tag, q:e.q, steps:b.steps, biz, tpl:e.tpl.name, p:e.p, ans:b.ans}, extra); }
+const zN = (id, t, tag, q, tpl, p, biz, extra) => zItem({id, t, q, tpl, p}, tag, biz, extra);
+const zBook = (topic, tags = {}) => EX.filter(e => e.topic === topic).map(e => { const o = tags[e.id] || []; return zItem(e, o[0] || (e.src === NP ? 'Exam' : 'Book'), o[1] || '', o[2] || {}); });
+const ZI = {
+ zpp:() => zBook('perp', {pe11:['Commerce', 'Endowments, scholarships and prize funds are perpetuities: the trust spends only the interest, so the capital stays intact for ever.'], pe12:['Exam']}).concat([
+  zN('pc1', 'Preference share paying ₹8 a year for ever, 10% return', 'Commerce', 'A company\'s preference share pays a fixed dividend of ₹8 at the end of every year for ever. An investor wants a 10% p.a. return. What is the most the share is worth to her?', T.perp, {R:8, r:10, m:1}, 'A fixed dividend for ever is valued like a perpetuity: price = dividend ÷ required return. If the market\'s required return rises, the price falls.'),
+  zN('pc2', 'Perpetual lease: ₹25,000 a quarter at 10% quarterly', 'Commerce', 'A shop is let on a perpetual lease for ₹25,000 at the end of every quarter. Money is worth 10% p.a. compounded quarterly. What is the lease worth today?', T.perp, {R:25000, r:10, m:4}, 'Landlords and valuers price a never-ending rent as a perpetuity; this is the "capitalised value" of the rent.'),
+  zN('pc3', 'Trust of ₹5,00,000: what prize every half-year?', 'Commerce', 'A trust has ₹5,00,000 invested at 6% p.a. compounded half-yearly. What prize can it pay at the end of every half-year for ever?', T.perp, {P:500000, r:6, m:2, ask:'R'}, 'The sustainable payout of any endowment is its interest: P × i. Paying more would eat the capital.'),
+  zN('pc4', 'Temple upkeep ₹6,000 at the start of each month, 9% monthly', 'Commerce', 'A temple trust must pay ₹6,000 for upkeep at the BEGINNING of every month for ever. Money is worth 9% p.a. compounded monthly. How much must it set aside now?', T.perp, {R:6000, r:9, m:12, due:true}, 'When the first payment is due today, the fund must also cover that payment: R + R/i.'),
+  zN('px1', 'Rate: ₹1,200 a quarter costs ₹80,000', 'Exam', 'A perpetuity of ₹1,200 at the end of every quarter costs ₹80,000. Find the rate of interest p.a. compounded quarterly.', T.perp, {R:1200, P:80000, m:4, ask:'r'}),
+  zN('px2', '₹2,000 at the start of each half-year, 8% half-yearly', 'Exam', 'Find the present value of ₹2,000 paid at the beginning of every half-year for ever, money worth 8% p.a. compounded half-yearly.', T.perp, {R:2000, r:8, m:2, due:true})]),
+ zsf:() => zBook('sink', {sf8:['Commerce', 'Companies set up a debenture redemption fund so that the cash to repay debenture holders is ready on the due date without a sudden strain on working capital.'], sf9:['Exam']}).concat([
+  zN('sc1', 'Bus replacement: ₹12,00,000 new, ₹2,00,000 scrap, 6 years', 'Commerce', 'A transport company must replace a bus in 6 years. A new bus will cost ₹12,00,000 and the old one will sell for ₹2,00,000. Deposits at the end of every half-year earn 8% p.a. compounded half-yearly. Find each deposit.', T.sink, {newCost:1200000, scrap:200000, r:8, m:2, t:6}, 'An asset replacement fund turns one big future purchase into small planned amounts set aside from profits.'),
+  zN('sc2', 'Computer lab ₹5,00,000 in 4 years, start of each quarter', 'Commerce', 'A school needs ₹5,00,000 in 4 years to upgrade its computer lab. It deposits at the BEGINNING of every quarter at 6% p.a. compounded quarterly. Find each deposit.', T.sink, {A:500000, r:6, m:4, t:4, due:true}, 'Depositing at the start of each period earns one extra period of interest, so each deposit can be a little smaller.'),
+  zN('sc3', 'Redemption fund: ₹50,000 a year for 5 years at 7%', 'Commerce', 'A firm transfers ₹50,000 at the end of every year to a debenture redemption fund earning 7% p.a. How much will the fund hold after 5 years?', T.sinkA, {R:50000, r:7, m:1, t:5}, 'Auditors and lenders check that the fund will be large enough by the redemption date.'),
+  zN('sx1', '₹2,50,000 in 5 years at 10% p.a.', 'Exam', 'How much must be deposited at the end of every year to accumulate ₹2,50,000 in 5 years at 10% p.a. compounded annually?', T.sink, {A:250000, r:10, m:1, t:5}),
+  zN('sx2', 'Machine ₹80,000 new, scrap ₹8,000, 8 years at 6%', 'Exam', 'A machine will need replacing in 8 years by one costing ₹80,000; the old machine will fetch ₹8,000. Find the yearly deposit (end of year) at 6% p.a.', T.sink, {newCost:80000, scrap:8000, r:6, m:1, t:8})]),
+ zbd:() => zBook('bond', {bo10:['Exam'], bo11:['Exam'], bo12:['Exam']}).concat([
+  zN('bc1', 'Debenture issue: ₹1,000, 9% half-yearly, redeemed at 105', 'Commerce', 'A company issues ₹1,000 debentures with a 9% p.a. coupon paid half-yearly, redeemable at 105 after 6 years. Investors want 10% p.a. compounded half-yearly. At what price can it issue them?', T.bond, {F:1000, c:9, m:2, t:6, red:105, y:10}, 'If the coupon is below what investors want, the company must issue at a discount; the gap is a cost of borrowing.'),
+  zN('bc2', 'Government bond ₹100, 7.5% half-yearly, yield falls to 6.5%', 'Commerce', 'A government bond has face value ₹100, a 7.5% p.a. coupon paid half-yearly and 10 years to maturity. Market yields have fallen to 6.5% p.a. compounded half-yearly. Find its value.', T.bond, {F:100, c:7.5, m:2, t:10, y:6.5}, 'When the RBI cuts rates and yields fall, existing bonds with higher coupons rise in price: banks holding them book a gain.'),
+  zN('bc3', 'Current yield: ₹1,000, 6% coupon, price ₹960', 'Commerce', 'A ₹1,000 bond with a 6% coupon trades at ₹960. Find its current yield.', T.cy, {F:1000, c:6, P:960}, 'Brokers quote the current yield as the cash return on the price paid; it ignores the ₹40 gain at maturity.'),
+  zN('bx1', '₹5,000, 10% annual, 3 years, yield 12%', 'Exam', 'Find the value of a ₹5,000 bond with a 10% annual coupon, redeemable at par in 3 years, to yield 12% p.a. effective.', T.bond, {F:5000, c:10, m:1, t:3, y:12}),
+  zN('bx2', 'YTM: ₹1,000, 10% annual, 4 years, price ₹1,040', 'Exam', 'A ₹1,000 bond with a 10% annual coupon matures in 4 years and is priced at ₹1,040. Find its YTM.', T.ytm, {F:1000, c:10, m:1, t:4, P:1040})]),
+ zem:() => zBook('emi', {em13:['Exam'], em14:['Exam']}).concat([
+  zN('ec1', 'Car loan ₹6,00,000 at 8% flat, 3 years', 'Commerce', 'A car dealer offers a ₹6,00,000 loan at "only 8% flat" for 3 years. Find the EMI.', T.flat, {P:600000, r:8, t:3}, 'Dealers advertise flat rates because the number looks small; the real (reducing-balance) cost is almost double.'),
+  zN('ec2', 'Same ₹6,00,000 at 8% reducing balance, 3 years', 'Commerce', 'A bank lends the same ₹6,00,000 at 8% p.a. compounded monthly (reducing balance) for 3 years. Find the EMI.', T.emi, {P:600000, r:8, t:3}, 'Compare with the flat-rate EMI: the bank\'s EMI is lower because interest is charged only on what is still owed.'),
+  zN('ec3', 'Business loan ₹2,00,000 at 12%, 2 years: total interest', 'Commerce', 'A shopkeeper takes a ₹2,00,000 working-capital loan at 12% p.a. compounded monthly for 2 years. Find the total interest paid.', T.emi, {P:200000, r:12, t:2, ask:'int'}, 'The interest part of each EMI is a business expense in the profit and loss account; the principal part only reduces the loan.'),
+  zN('ec4', 'Home loan ₹20,00,000 at 8.5%, 20 years: owed after 5 years', 'Commerce', 'A ₹20,00,000 home loan at 8.5% p.a. compounded monthly runs for 20 years. How much is still owed after 5 years (60 EMIs)?', T.emi, {P:2000000, r:8.5, t:20, ask:'bal', k:60}, 'Banks quote this "outstanding principal" when you prepay or move the loan to another bank.'),
+  zN('ex1', 'Interest in EMI 1: ₹1,00,000 at 12% for 1 year', 'Exam', 'A loan of ₹1,00,000 at 12% p.a. compounded monthly is repaid in 12 EMIs. How much of the first EMI is interest?', T.emi, {P:100000, r:12, t:1, ask:'intk', k:1})]),
+ zcg:() => zBook('cagr', {cg9:['Exam', '', {z:{k:'zcg', SV:10000, n:2, g:Math.sqrt(0.75) - 1, pts:[[0, 10000], [1, 15000], [2, 7500]], ask:'g'}}], cg10:['Commerce', 'Sales plans and budgets are built by compounding this year\'s figure at a target CAGR.']}).map(x => x.id === 'cg2' ? Object.assign(x, {pts:[[0, 53000], [1, 60786], [2, 73450], [3, 86000], [4, 105000]]}) : x.id === 'cg6' ? Object.assign(x, {pts:[[0, 300000], [1, 350000], [2, 400000], [3, 450000]]}) : x).concat([
+  zN('gc1', 'Start-up revenue ₹40 lakh (2021) to ₹1.2 crore (2025)', 'Commerce', 'A start-up\'s revenue was ₹40,00,000 in 2021 and ₹1,20,00,000 in 2025. Find its CAGR.', T.cagr, {SV:4000000, EV:12000000, y0:2021, y1:2025}, 'Investors read revenue CAGR in pitch decks and annual reports to compare businesses of different sizes.'),
+  zN('gc2', 'Mutual fund NAV ₹25 → ₹50 in 6 years', 'Commerce', 'A mutual fund\'s NAV rose from ₹25 to ₹50 in 6 years. Find its CAGR.', T.cagr, {SV:25, EV:50, n:6}, 'Fund fact sheets show returns as CAGR, so a 6-year doubling becomes one comparable yearly rate.'),
+  zN('gc3', 'Sales ₹80 lakh growing at 15% CAGR: in 4 years?', 'Commerce', 'A firm\'s sales are ₹80,00,000 and the plan is to grow at a CAGR of 15%. What should sales be after 4 years?', T.cagrEV, {SV:8000000, g:15, n:4}, 'Management sets yearly targets by compounding: each year must deliver 15% on the previous year.'),
+  zN('gx1', '₹50,000 doubled at 14.87%: how many years?', 'Exam', '₹50,000 grew to ₹1,00,000 at a CAGR of 14.87%. For how many years was it invested?', T.cagrN, {SV:50000, EV:100000, g:14.87})]),
+ zdp:() => zBook('dep', {dp11:['Commerce', 'Accounts close on 31 March; an asset bought in October is used for only 6 months of that year, so only half a year\'s depreciation is charged.'], dp12:['Exam']}).concat([
+  zN('dc1', 'Delivery van ₹9,00,000 + ₹50,000 registration, 5 years', 'Commerce', 'A delivery van costs ₹9,00,000 plus ₹50,000 registration (needed before it can be used). Life 5 years, scrap ₹1,50,000. Find the annual depreciation (straight-line).', T.slm, {C:900000, add:[['registration', 50000]], S:150000, n:5}, 'Every cost needed to bring the asset into use is capitalised; the yearly depreciation is an expense that spreads that cost over the years it earns.'),
+  zN('dc2', 'Espresso machine bought 1 July, accounts close 31 March', 'Commerce', 'A café buys an espresso machine for ₹2,40,000 on 1 July; life 6 years, scrap ₹24,000; accounts close on 31 March. Find the depreciation for the first year.', T.slm, {C:240000, S:24000, n:6, ask:'part', months:9}, 'Depreciation is charged only for the months the asset was used in that accounting year.'),
+  zN('dc3', 'Office furniture ₹1,20,000: book value after 6 years', 'Commerce', 'Office furniture costs ₹1,20,000, life 10 years, scrap ₹10,000. Find its book value after 6 years (straight-line).', T.slm, {C:120000, S:10000, n:10, ask:'bv', k:6}, 'The balance sheet shows fixed assets at book value: cost less accumulated depreciation.'),
+  zN('dx1', 'Rate: ₹5,00,000 machine, scrap ₹50,000, 9 years', 'Exam', 'A machine costs ₹5,00,000, its scrap value is ₹50,000 and its life 9 years. Find the rate of depreciation on cost (straight-line).', T.slm, {C:500000, S:50000, n:9, ask:'rate'})]),
+ zxt:() => {
+  const s25 = (670 - 7800 * 9 / 108) / (8 / 90 - 9 / 108), lad = (base, offers, fin, years) => ({k:'zxt', sc:'lad', base, offers, fin, years});
+  const Z = {ef1:lad(1800, [{lab:'₹1,800 at 1/9 per half-year', r:2 / 9, m:2}], ['Effective rate =', `${fmt((Math.pow(10 / 9, 2) - 1) * 100, 2)}%`]),
+    ef3:lad(100, [{lab:'(a) 10% half-yearly', r:0.1, m:2}, {lab:'(b) 9.5% continuously', r:0.095, m:0}], ['Better:', '(a)']),
+    ef8:lad(100, [{lab:'(a) 3% monthly', r:0.03, m:12}, {lab:'(b) 3.1% quarterly', r:0.031, m:4}], ['Better:', '(b)']),
+    ef10:lad(12000, [{lab:'₹12,000 at 5% effective', r:0.05, m:1}], ['Amount =', Rs(r2(12000 * Math.pow(1.05, 12)))], 12),
+    ef11:lad(100, [{lab:'(a) 8% effective', r:0.08, m:1}, {lab:'(b) 7.8% half-yearly', r:0.078, m:2}], ['Better:', '(a)']),
+    st4:{k:'zxt', sc:'bars', bars:[['(a) 7.5% stock at 105: income on ₹9,870', 7.5 / 105 * 9870], ['(b) 6.5% stock at 94: income on ₹9,870', 6.5 / 94 * 9870]], fin:['Better:', '(a)'], note:'Invest the same sum (105 × 94 = ₹9,870) in each and compare the incomes.'},
+    st5:{k:'zxt', sc:'bars', bars:[['face value 96 × ₹10', 960], ['at ¾ discount: 96 × ₹9.25', 96 * 9.25], ['+ ¼ brokerage: 96 × ₹9.50', 96 * 9.5]], fin:['Cost =', Rs(96 * 9.5)], note:'Brokerage is added when buying.'},
+    st6:{k:'zxt', sc:'bars', bars:[['into 8% stock at 90', s25], ['into 9% stock at 108', 7800 - s25]], fin:['Split:', `${Rs(r2(s25))} and ${Rs(r2(7800 - s25))}`], note:'The two parts add up to the ₹7,800 from the sale, and the new income is ₹670.'},
+    st9:{k:'zxt', sc:'bars', bars:[['(a) 11% stock at 143: return %', 11 / 143 * 100], ['(b) 9¾% stock at 117: return %', 9.75 / 117 * 100]], f:v => fmt(v, 2) + '%', fin:['Better:', '(b)'], note:'Return on money invested = dividend rate ÷ price × 100.'},
+    st10:{k:'zxt', sc:'bars', bars:[['money invested: 88 × ₹30.25', 88 * 30.25], ['yearly income: 88 × ₹25 × 7.5%', 88 * 25 * 0.075]], fin:['Income and return:', `${Rs(165)}, ${fmt(165 / 2662 * 100, 2)}%`], note:'Dividend is on the face value; the return is on the money actually paid.'},
+    st11:{k:'zxt', sc:'bars', bars:[['dividend per share: 9% of ₹25', 2.25], ['price paid = 2.25 ÷ 10%', 22.5]], f:v => Rs(v), fin:['Price per share =', Rs(22.5)], note:'The dividend is 10% of the price paid.'}};
+  return zBook('eff').concat(zBook('stock'), zBook('dep2')).map(x => Z[x.id] ? Object.assign(x, {z:Z[x.id]}) : x).concat([
+  zN('xc1', 'Credit card: 3% a month → effective yearly rate', 'Commerce', 'A credit card charges 3% a month on unpaid balances, i.e. 36% p.a. compounded monthly. Find the effective annual rate.', T.eff, {r:36, m:12}, 'Card issuers quote monthly rates; compounding makes the true yearly cost far higher than 12 × 3%.'),
+  zN('xc2', 'Laptop ₹90,000 at 40% WDV: value after 3 years', 'Commerce', 'Under the income-tax rules a laptop costing ₹90,000 is depreciated at 40% a year on the written-down value. Find its value after 3 years.', T.wdv, {C:90000, r:40, k:3}, 'Tax law uses the written-down value method with fixed block rates; computers lose value fast, so the rate is high.')]); }};
+
+const ZG = {zpp:'perp', zsf:'sink', zbd:'bond', zem:'emi', zcg:'cagr', zdp:'dep', zxt:['eff', 'stock', 'dep2']};
+const zGen = k => () => { const tp = Array.isArray(ZG[k]) ? pick(ZG[k]) : ZG[k], g = GEN[tp](), b = buildEx(Object.assign({id:'n' + Math.random().toString(36).slice(2, 8), topic:tp}, g));
+  return {id:b.id, t:'New · ' + zShort(g.q, 52), tag:'New', q:g.q, steps:b.steps, tpl:g.tpl.name, p:g.p, ans:b.ans}; };
+
+/* ----- commerce cards ----- */
+const ZB = {
+ zpp:[['Preference shares and consols', 'A fixed dividend that never stops is a perpetuity: price = dividend ÷ required return. A ₹9 dividend at 12% is worth ₹75.'],
+      ['Endowments and trusts', 'Scholarships, prizes and temple or school trusts spend only the interest. The capital needed is payment ÷ rate per period.'],
+      ['Valuing steady rent or profit', 'Property valuers "capitalise" a steady rent: ₹3 lakh a year at 8% ⇒ ₹37.5 lakh. The same idea values a business with steady profits.']],
+ zsf:[['Debenture redemption fund', 'Companies set aside equal amounts from profits so the money to repay debentures is ready on the due date.'],
+      ['Replacing machines and vehicles', 'Fund needed = new cost − scrap value. Planning it as a sinking fund avoids a sudden loan when the machine wears out.'],
+      ['Planned expansion', 'A shop saving for a new branch in 3 years works out the monthly transfer with R = A·i/[(1 + i)<sup>n</sup> − 1].']],
+ zbd:[['Raising money with bonds', 'Companies and governments borrow by issuing bonds and debentures. The coupon is fixed; the price adjusts to what investors want to earn.'],
+      ['Interest rates and bond prices', 'When market rates rise, existing bond prices fall (and vice versa). Banks and mutual funds track this every day.'],
+      ['Choosing between bonds', 'Investors compare YTMs, not coupons: a 6% bond bought at a discount can earn more than an 8% bond bought at a premium.']],
+ zem:[['Home, car and education loans', 'Banks use the reducing-balance EMI. Early EMIs are mostly interest, so prepaying early saves the most.'],
+      ['Flat-rate offers', 'A "9% flat" dealer loan costs roughly as much as 16–17% on a reducing balance. Always convert before you sign.'],
+      ['Loans in the accounts', 'Each EMI is split: the interest part is an expense in the profit and loss account; the principal part reduces the loan in the balance sheet.']],
+ zcg:[['Comparing investments', 'Fund houses and brokers report CAGR so that a 3-year and a 7-year investment can be compared on one yearly rate.'],
+      ['Company growth', 'Annual reports and analysts quote 5-year CAGRs of sales and profits; middle years with a dip do not change it.'],
+      ['Setting targets', 'A target of doubling sales in 5 years needs a CAGR of 2<sup>1/5</sup> − 1 ≈ 14.87% a year.']],
+ zdp:[['Matching cost with use', 'Depreciation spreads an asset\'s cost over the years it earns income, so each year\'s profit carries a fair share of it.'],
+      ['Book value in the balance sheet', 'Fixed assets appear at cost less accumulated depreciation; at the end of the life this equals the scrap value.'],
+      ['Planning replacement', 'The straight-line schedule shows when an asset will be fully written down, so a replacement (and a sinking fund) can be planned.']],
+ zxt:[['Comparing loan and deposit offers', 'Banks must state an annual rate, but monthly or quarterly compounding changes the true cost; compare effective rates.'],
+      ['Buying and selling shares', 'A broker\'s commission is added to the cost when you buy and taken off the proceeds when you sell; returns are on the money actually paid.'],
+      ['Tax depreciation', 'The Income-tax Act uses the written-down value method with block rates (for example 15% for plant, 40% for computers).']]};
+
+const ZT = {zpp:['perp', 'Watch it: payments for ever fill a finite pot', 'Each light bar is one payment; it shrinks to its value today (dark). The pot on the right adds them up and settles at P.', 'payments shrink to today\'s value'],
+ zsf:['sink', 'Watch it: the fund grows to the target', 'Each bar is the fund after one more deposit: green = what you deposited, orange = interest earned. The last bar touches the target.', 'deposit after deposit'],
+ zbd:['bond', 'Watch it: a bond\'s price is its cash flows brought to today', 'Light bars are the coupons and the redemption price; dark bars are their values today. The pot on the right is the fair price, with the face value F marked.', 'coupons discounted one by one'],
+ zem:['emi', 'Watch it: where each EMI goes', 'Every EMI = interest (orange) + principal (green). The bar on the right is the loan still owed.', 'EMIs paid one by one'],
+ zcg:['cagr', 'Watch it: one smooth compound path', 'The green path grows at the CAGR every year and joins the first and last values; the orange points are the actual values.', 'year by year'],
+ zdp:['dep', 'Watch it: the book value falls in equal steps', 'Each bar is the cost: book value (orange) + depreciation so far (light green). The orange part falls by D every year down to the scrap value.', 'year by year'],
+ zxt:['extra', `Watch it: book extras ${NOT}`, 'Effective-rate examples show the compounding ladder; stock examples build up the cash; depreciation examples show the book value falling.', 'step by step']};
+Object.entries(ZT).forEach(([k, [tab, title, lead, plab]]) => {
+  const r0 = RD[tab];
+  RD[tab] = () => { const h = r0(), i = h.indexOf('</section>') + '</section>'.length;
+    return h.slice(0, i) + `
+ <section class="panel"><h2>${title}</h2><p class="note">${lead}</p>${player(k, plab)}<div class="scene"><div id="${k}G"></div><div id="${k}R"></div></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture${k === 'zxt' ? ' and the widgets' : ' and the widget'}</h3>${xbox(k, {items:ZI[k], gen:zGen(k), load:zLoad(k), label:'Examples', preGen:3})}</section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">${ZB[k].map(([a, b]) => bizCard(a, b)).join('')}</div></section>` + h.slice(i); };
+});
+/* ==== end XII09 UPGRADE ==== */
 
 LAB.examples = EX;
 

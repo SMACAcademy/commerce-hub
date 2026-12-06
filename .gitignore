@@ -18,3 +18,7 @@ site/users.local.json
 *.local.json
 # Class 12 lab test screenshots (one folder per lab id)
 CBSE-12/Applied-Maths/Labs/src/tests/xii*/
+# Lab test screenshots written next to the sources
+CBSE-11/Applied-Maths/Labs/src/shots*/
+CBSE-12/Applied-Maths/Labs/src/shots*/
+CBSE-12/Applied-Maths/Labs/src/xii*/

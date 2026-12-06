@@ -161,6 +161,35 @@ table.tt th .btn{margin-top:4px;font-size:11px;padding:2px 6px}
 .bit small{font-size:11px;color:var(--muted)}
 .bit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
 .bit.on b{color:var(--accent)}
+/* example browser + commerce cards + animation player (shared) */
+.xb{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:10px;min-width:0}
+.xb-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.xb-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;flex:1 1 300px;justify-content:flex-end}
+.xb-ctl select{flex:1 1 220px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.xb-b{display:flex;flex-direction:column;gap:8px}
+.xb-q{font-size:15.5px;line-height:1.55}
+.xb-biz,.bizcard{border-left:4px solid var(--a3);background:color-mix(in srgb,var(--a3) 9%,var(--paper));border-radius:0 10px 10px 0;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.bizcard h4{margin:2px 0 4px;font-size:15.5px}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.badge.biz{background:color-mix(in srgb,var(--a3) 18%,var(--paper));color:var(--ink)}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 160px;min-width:0}
+.pw{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.pw .br{font-size:2.1em;line-height:1;font-weight:300}
+.pw table{border-collapse:collapse;font-size:.95em}.pw td{padding:1px 8px;text-align:left;white-space:nowrap;border:0}
+.scene{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.scene svg{width:100%;height:auto}
+.scene>*{min-width:0}
+.atw{overflow-x:auto;max-width:100%}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+@media (max-width:520px){.atab{font-size:12px}.atab td,.atab th{padding:3px 4px}}
+.lights{display:flex;flex-direction:column;gap:6px}
+.lights div{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.lights i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line);font-style:normal}
+.lights i.on{background:var(--a3)}.lights i.off{background:#d9534f}
+.atab{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px}
+.atab td,.atab th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.atab tr.hot td{background:color-mix(in srgb,var(--a1) 10%,transparent)}
 </style></head><body>
 <header class="top"><div><div class="sub">CBSE Class 11 Applied Mathematics · Chapter 13 · Unit VI</div><h1>Interest &amp; Annuities Lab</h1></div><div class="prog" id="prog"></div></header>
 <nav class="tabs" aria-label="Topics"><div class="in" id="tabs" role="tablist"></div></nav>
@@ -407,6 +436,70 @@ function parseInt_(s){ const m = String(s).replace(/−/g, '-').replace(/\s/g, '
   return {lc:m[1] === '[', lo:end(m[2]), hi:end(m[3]), hc:m[4] === ']'}; }
 const chkInt = (lo, hi, lc, hc) => v => { if (!String(v).trim()) return 'blank'; const u = parseInt_(v); return u && u.lo === lo && u.hi === hi && u.lc === lc && u.hc === hc ? 'ok' : 'no'; };
 
+/* ================= Example browser + animation player (shared; loaded after kit.js, before the lab) =================
+   xbox(id, {items, gen, load, label})  → a dropdown of worked examples grouped by tag (Book · Commerce · Exam · New).
+     items: array or () => array of {t (dropdown label), tag, q (question html), steps[], biz (what it means for a business), …}
+     gen:   () => one more item (adds 5 per click, tag 'New')      load(item, rootEl): drives the section's animation
+   Picking an example shows its question and "Commerce in action" box, loads it into the animation, and reveals the
+   solution one step at a time (Reveal next step / Show full solution).
+   bizCard(title, html, tag) → a commerce-application card.   player(id) + playLoop(id, secs, frame) → Play/Pause + scrub. */
+const XB = {};
+function xbox(id, cfg){ XB[id] = Object.assign(XB[id] || {}, cfg); return `<div class="xb" data-xb="${id}"></div>`; }
+const xbItems = id => { const c = XB[id], base = typeof c.items === 'function' ? (c._base || (c._base = c.items())) : c.items; return base.concat(c._gen || []); };
+function xbMount(el){
+  const id = el.dataset.xb, c = XB[id]; if (!c) return;
+  if (c.gen && !c._gen){ c._gen = []; for (let i = 0; i < (c.preGen ?? 4); i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); }
+  const items = xbItems(id); if (c._i == null || c._i >= items.length) c._i = 0;
+  const tags = [...new Set(items.map(x => x.tag || 'Book'))];
+  el.innerHTML = `<div class="xb-h"><span class="lbl">${c.label || 'Examples'} · ${items.length} to choose from</span>
+    <div class="xb-ctl"><button class="btn small" data-xb-mv="-1" aria-label="Previous example">◀</button>
+    <select aria-label="Choose an example">${tags.map(g => `<optgroup label="${XBTAG[g] || g}">${items.map((x, i) => (x.tag || 'Book') === g ? `<option value="${i}" ${i === c._i ? 'selected' : ''}>${x.t}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="btn small" data-xb-mv="1" aria-label="Next example">▶</button>${c.gen ? '<button class="btn small" data-xb-gen>+ 5 new examples</button>' : ''}</div></div>
+   <div class="xb-b"></div>`;
+  xbShow(el);
+}
+const XBTAG = {Book:'From the book', Commerce:'Commerce in action', Exam:'Exam style', New:'New (generated)'};
+function xbShow(el){
+  const id = el.dataset.xb, c = XB[id], it = xbItems(id)[c._i]; if (!it) return;
+  $('select', el).value = String(c._i);
+  $('.xb-b', el).innerHTML = `<div class="xb-q"><span class="badge ${it.tag === 'Commerce' ? 'biz' : 'ghost'}">${XBTAG[it.tag || 'Book'] || it.tag}</span> ${it.q}</div>
+   ${it.biz ? `<div class="xb-biz"><b>Commerce in action.</b> ${it.biz}</div>` : ''}
+   <ol class="steps xb-st">${(it.steps || []).map((s, i) => `<li ${i === it.steps.length - 1 ? 'class="final"' : ''} hidden>${s}</li>`).join('')}</ol>
+   <div class="actions"><button class="btn small primary" data-xb-step>Reveal next step</button><button class="btn small" data-xb-all>Show full solution</button><button class="btn small" data-xb-hide>Hide steps</button><span class="note xb-n"></span></div>`;
+  xbCount(el);
+  if (c.load) c.load(it, el.closest('section') || el);
+}
+function xbCount(el){ const li = $$('.xb-st li', el), n = li.filter(x => !x.hidden).length; $('.xb-n', el).textContent = `${n} / ${li.length} steps shown`; }
+document.addEventListener('change', e => { const s = e.target.closest('.xb select'); if (!s) return; const el = s.closest('[data-xb]'); XB[el.dataset.xb]._i = +s.value; xbShow(el); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-xb]'); if (!el) return; const c = XB[el.dataset.xb], n = xbItems(el.dataset.xb).length;
+  const mv = e.target.closest('[data-xb-mv]');
+  if (mv){ c._i = (c._i + +mv.dataset.xbMv + n) % n; xbShow(el); return; }
+  if (e.target.closest('[data-xb-gen]')){ const k = c._gen.length; for (let i = 0; i < 5; i++) c._gen.push(Object.assign({tag:'New'}, c.gen())); c._i = xbItems(el.dataset.xb).length - c._gen.length + k; xbMount(el); return; }
+  if (e.target.closest('[data-xb-step]')){ const h = $$('.xb-st li', el).find(x => x.hidden); if (h) h.hidden = false; xbCount(el); return; }
+  if (e.target.closest('[data-xb-all]')){ $$('.xb-st li', el).forEach(x => x.hidden = false); xbCount(el); return; }
+  if (e.target.closest('[data-xb-hide]')){ $$('.xb-st li', el).forEach(x => x.hidden = true); xbCount(el); }
+});
+const bizCard = (title, html, tag = 'Commerce') => `<div class="bizcard"><span class="lbl">${tag}</span><h4>${title}</h4><div>${html}</div></div>`;
+
+/* ---------- animation: Play/Pause + scrub slider; frame(t) gets t in [0, 1] ---------- */
+const PLAY = {};
+const player = (id, label = 'Watch it') => `<div class="player" id="pl-${id}"><button class="btn small primary" data-play="${id}">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="${label} position" data-scrub="${id}"><span class="lbl">${label}</span></div>`;
+function playLoop(id, secs, frame, t0 = 0){
+  const P = PLAY[id] = {t:t0, on:false, secs, frame};
+  const box = document.getElementById('pl-' + id); if (!box) return P;
+  const btn = $('[data-play]', box), sc = $('[data-scrub]', box);
+  const draw = () => { sc.value = Math.round(P.t * 1000); frame(P.t); };
+  btn.onclick = () => { if (P.on){ P.on = false; btn.textContent = '▶ Play'; return; } if (P.t >= 1) P.t = 0; P.on = true; btn.textContent = '❚❚ Pause'; let last = performance.now();
+    const tick = now => { if (!P.on || !box.isConnected) return; const dt = Math.min(0.5, (now - last) / 1000); last = now; P.t = Math.min(1, P.t + dt / P.secs); draw();
+      if (P.t >= 1){ P.on = false; btn.textContent = '↺ Replay'; return; } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  sc.oninput = () => { P.on = false; btn.textContent = '▶ Play'; P.t = sc.value / 1000; frame(P.t); };
+  draw(); return P;
+}
+const _xbGo = go;
+go = function(id, first){ _xbGo(id, first); $$('[data-xb]', $('#main')).forEach(xbMount); };
+
 /* ================= Chapter 13 · Interests and Annuities ================= */
 const d5 = x => (+x.toFixed(6)).toString();          // show powers to ≤6 dp
 const ann = (i, n) => (Math.pow(1 + i, n) - 1) / i;   // FV factor s(n,i)
@@ -500,9 +593,9 @@ const T13 = {
   },
   compare({A, B, purpose, names = ['A', 'B']}){
     const ea = Math.pow(1 + A.r / 100 / A.m, A.m) - 1, eb = Math.pow(1 + B.r / 100 / B.m, B.m) - 1;
-    const pickA = purpose === 'invest' ? ea >= eb : ea <= eb, best = pickA ? ea : eb;
+    const pickA = purpose === 'invest' ? ea >= eb : ea <= eb, best = pickA ? ea : eb, tie = Math.abs(ea - eb) < 1e-9;
     return {given:[`${names[0]}: ${A.r}% p.a. compounded ${freqName(A.m)}`, `${names[1]}: ${B.r}% p.a. compounded ${freqName(B.m)}`, `Purpose: ${purpose === 'invest' ? 'investing (want the HIGHER effective rate)' : 'borrowing (want the LOWER effective rate)'}`], find:'The better option (enter its effective rate)',
-      steps:[`Different compounding ⇒ compare <b>effective</b> rates, never the stated ones.`, `${names[0]}: ${pw(`1 + ${F(d5(A.r / 100), A.m)}`, A.m)} − 1 = ${pw(d5(1 + A.r / 100 / A.m), A.m)} − 1 = ${fmt(ea * 100, 2)}%`, `${names[1]}: ${pw(`1 + ${F(d5(B.r / 100), B.m)}`, B.m)} − 1 = ${pw(d5(1 + B.r / 100 / B.m), B.m)} − 1 = ${fmt(eb * 100, 2)}%`, `Answer: choose <b>${pickA ? names[0] : names[1]}</b> (effective ${fmt(best * 100, 2)}%) — ${purpose === 'invest' ? 'it earns more' : 'it costs less'}.`],
+      steps:[`Different compounding ⇒ compare <b>effective</b> rates, never the stated ones.`, `${names[0]}: ${pw(`1 + ${F(d5(A.r / 100), A.m)}`, A.m)} − 1 = ${pw(d5(1 + A.r / 100 / A.m), A.m)} − 1 = ${fmt(ea * 100, 2)}%`, `${names[1]}: ${pw(`1 + ${F(d5(B.r / 100), B.m)}`, B.m)} − 1 = ${pw(d5(1 + B.r / 100 / B.m), B.m)} − 1 = ${fmt(eb * 100, 2)}%`, tie ? `Answer: <b>no difference</b>: both have the same effective rate, ${fmt(best * 100, 2)}%.` : `Answer: choose <b>${pickA ? names[0] : names[1]}</b> (effective ${fmt(best * 100, 2)}%) — ${purpose === 'invest' ? 'it earns more' : 'it costs less'}.`],
       ans:best * 100, unit:'%', ansText: pc(best * 100)};
   },
   fv({R, r, m = 1, n, due = false, ask = 'FV'}){
@@ -560,6 +653,51 @@ const T13 = {
     return {given:[`Cash price = ${rs(cash, 0)}`, `Or ${n} instalments of ${rs(R, 0)} at the end of each year`, `Money is worth ${r}% p.a.`], find:'Which is cheaper (enter the PV of the instalments)',
       steps:[`Compare like with like: bring the instalments to <b>today's value</b> (PV of an ordinary annuity).`, `PV = ${fmt(R)} × ${F(`1 − ${pw(d5(1 + i), M + n)}`, d5(i))} = ${fmt(R)} × ${d5(a)}`, `PV of instalments = <b>${rs(V)}</b>`, `Answer: ${V < cash ? `instalments are cheaper by about <b>${rs(cash - V, 0)}</b>` : `cash is cheaper by about <b>${rs(V - cash, 0)}</b>`}`],
       ans:V, unit:'₹', ansText: rs(V)};
+  },
+  /* added with the example dropdowns (2026-12) */
+  siTime({P, R, SI}){
+    const T = 100 * SI / (P * R);
+    return {given:[`P = ${rs(P, 0)}`, `R = ${fmt(R)}% p.a. (simple)`, `SI = ${rs(SI)}`], find:'Time T',
+      steps:[`Rearrange SI = ${F('P × R × T', '100')} to get T = ${F('100 × SI', 'P × R')}.`, `T = ${F(`100 × ${fmt(SI)}`, `${fmt(P)} × ${fmt(R)}`)} = ${F(fmt(100 * SI), fmt(P * R))}`, `Answer: time = <b>${fmt(T, 2)} years</b>`],
+      ans:T, unit:'years', ansText: fmt(T, 2) + ' years'};
+  },
+  siP({SI, R, T}){
+    const P = 100 * SI / (R * T);
+    return {given:[`SI = ${rs(SI)}`, `R = ${fmt(R)}% p.a. (simple)`, `T = ${fmt(T)} years`], find:'Principal P',
+      steps:[`Rearrange SI = ${F('P × R × T', '100')} to get P = ${F('100 × SI', 'R × T')}.`, `P = ${F(`100 × ${fmt(SI)}`, `${fmt(R)} × ${fmt(T)}`)} = ${F(fmt(100 * SI), fmt(R * T))}`, `Check: ${F(`${fmt(P)} × ${fmt(R)} × ${fmt(T)}`, '100')} = ${rs(P * R * T / 100)} ✓`, `Answer: principal = <b>${rs(P)}</b>`],
+      ans:P, unit:'₹', ansText: rs(P)};
+  },
+  ciDiff({P, r}){
+    const C = P * (Math.pow(1 + r / 100, 2) - 1), S = P * r * 2 / 100, D = C - S;
+    return {given:[`P = ${rs(P, 0)}`, `r = ${fmt(r)}% p.a. (annual compounding)`, 't = 2 years'], find:'CI − SI',
+      steps:[`CI = P[(1 + i)<sup>2</sup> − 1] = ${fmt(P)} × (${d5(Math.pow(1 + r / 100, 2))} − 1) = ${rs(C)}`, `SI = ${F(`${fmt(P)} × ${fmt(r)} × 2`, '100')} = ${rs(S)}`, `CI − SI = ${rs(C)} − ${rs(S)} = ${rs(D)}`, `Shortcut check: P${pw(F('R', '100'), 2)} = ${fmt(P)} × ${d5(Math.pow(r / 100, 2))} = ${rs(D)} ✓ (interest on the first year's interest)`, `Answer: CI − SI = <b>${rs(D)}</b>`],
+      ans:D, unit:'₹', ansText: rs(D)};
+  },
+  twoCI({P, t, A, B, names}){
+    const fa = Math.pow(1 + A.r / 100 / A.m, A.m * t), fb = Math.pow(1 + B.r / 100 / B.m, B.m * t), VA = P * fa, VB = P * fb, d = VA - VB;
+    return {given:[`P = ${rs(P, 0)} for ${t} years`, `${names[0]}: ${A.r}% p.a. compounded ${freqName(A.m)}`, `${names[1]}: ${B.r}% p.a. compounded ${freqName(B.m)}`], find:'Which gives more, and by how much',
+      steps:[`${names[0]}: i = ${d5(A.r / 100 / A.m)}, n = ${A.m * t}; A = ${fmt(P)} × ${pw(d5(1 + A.r / 100 / A.m), A.m * t)} = ${fmt(P)} × ${d5(fa)} = ${rs(VA)}`,
+        `${names[1]}: i = ${d5(B.r / 100 / B.m)}, n = ${B.m * t}; A = ${fmt(P)} × ${pw(d5(1 + B.r / 100 / B.m), B.m * t)} = ${fmt(P)} × ${d5(fb)} = ${rs(VB)}`,
+        `Difference = ${rs(Math.abs(d))}`, `Answer: <b>${d > 0 ? names[0] : names[1]}</b> gives more, by <b>${rs(Math.abs(d))}</b>`],
+      ans:Math.abs(d), unit:'₹', ansText: rs(Math.abs(d))};
+  },
+  emiInt({L, r, months}){
+    const i = r / 1200, E = L / anp(i, months), tot = E * months;
+    return {given:[`Loan L = ${rs(L, 0)}`, `r = ${r}% p.a., compounded monthly`, `${months} monthly EMIs`], find:'Total interest paid',
+      steps:[`First find the EMI: the loan is the PV of the EMIs. i = ${F(r, 1200)} = ${d5(i)}, n = ${months}.`, `EMI = ${F(`${fmt(L)} × ${d5(i)}`, `1 − ${pw(d5(1 + i), M + months)}`)} = ${F(fmt(L * i, 4), d5(1 - Math.pow(1 + i, -months)))} = ${rs(E)}`, `Total paid = EMI × n = ${rs(E)} × ${months} = ${rs(tot)}`, `Interest = total paid − loan = ${rs(tot)} − ${rs(L, 0)}`, `Answer: total interest = <b>${rs(tot - L)}</b>`],
+      ans:tot - L, unit:'₹', ansText: rs(tot - L)};
+  },
+  emiBal({L, r, months, k}){
+    const i = r / 1200, E = L / anp(i, months), B = E * anp(i, months - k);
+    return {given:[`Loan L = ${rs(L, 0)}`, `r = ${r}% p.a., compounded monthly`, `${months} monthly EMIs; ${k} already paid`], find:`Outstanding balance after ${k} EMIs`,
+      steps:[`EMI = ${F('L × i', '1 − (1 + i)<sup>−n</sup>')} with i = ${d5(i)}, n = ${months}: EMI = ${rs(E)}`, `What is still owed = the PV of the EMIs still to come: n − k = ${months} − ${k} = ${months - k} EMIs.`, `Balance = EMI × ${F('1 − (1 + i)<sup>−(n − k)</sup>', 'i')} = ${fmt(E, 2)} × ${F(`1 − ${pw(d5(1 + i), M + (months - k))}`, d5(i))} = ${fmt(E, 2)} × ${d5(anp(i, months - k))}`, `Answer: balance after ${k} EMIs = <b>${rs(B)}</b>`],
+      ans:B, unit:'₹', ansText: rs(B)};
+  },
+  emiFirst({L, r, months}){
+    const i = r / 1200, E = L / anp(i, months), I1 = L * i;
+    return {given:[`Loan L = ${rs(L, 0)}`, `r = ${r}% p.a., compounded monthly`, `${months} monthly EMIs`], find:'Interest and principal in the first EMI',
+      steps:[`EMI = ${F('L × i', '1 − (1 + i)<sup>−n</sup>')} with i = ${d5(i)}, n = ${months}: EMI = ${rs(E)}`, `Month 1 interest is charged on the whole loan: L × i = ${fmt(L)} × ${d5(i)} = ${rs(I1)}`, `The rest of the EMI repays principal: ${rs(E)} − ${rs(I1)} = ${rs(E - I1)}`, `Answer: interest <b>${rs(I1)}</b>, principal <b>${rs(E - I1)}</b>`],
+      ans:I1, unit:'₹', ansText: rs(I1)};
   },
 };
 
@@ -724,40 +862,34 @@ R13.start = () => `
   <ol class="steps"><li><b>Try first.</b> Read the question and solve it on paper. Don't peek.</li>
    <li><b>Check.</b> Type your answer. The lab tells you if it is right, nearly right (rounding) or not yet.</li>
    <li><b>Stuck?</b> Reveal <i>one</i> step at a time. Each step is a hint. Stop as soon as you can finish yourself.</li>
-   <li><b>Compare.</b> Open the full solution and compare it with your written method. In the exam, the formula and the substitution earn marks even if the arithmetic slips.</li></ol>
+   <li><b>Compare.</b> Open the full solution and compare it with your written method. In the exam, the formula and the substitution earn marks even if the arithmetic slips.</li>
+   <li><b>Watch and pick.</b> Every topic tab has a ▶ Play animation and a dropdown of worked examples (from the book, from business and in exam style, plus "+ 5 new"). Picking one loads its numbers into the picture.</li></ol>
   <p class="tip"><b>What the board expects:</b> distinguish SI and CI; compute amount, interest, P, R, T; nominal vs effective vs real rate; effective rate for any compounding; ordinary annuity, annuity due, deferred annuity; FV and PV of annuities; uses in loans, RD, SIP, EMI, sinking funds.</p></section>`;
 
 /* --- Simple interest --- */
 R13.si = () => `
  <section class="panel"><h2>Simple interest: the same slice every year</h2>
   <p class="big-idea"><b>Big idea:</b> with SI the bank pays interest only on your original money, so every year adds exactly the same amount. The balance grows in a straight line (an A.P.!).</p>
-  <div class="ctrl"><label>P ₹ <input type="range" id="siP" min="1000" max="100000" step="1000" value="10000"><span class="val" id="siPv"></span></label>
-   <label>R % <input type="range" id="siR" min="1" max="20" step="0.5" value="5"><span class="val" id="siRv"></span></label>
-   <label>T years <input type="range" id="siT" min="1" max="15" step="1" value="6"><span class="val" id="siTv"></span></label></div>
-  <div id="siOut"></div></section>
+  <div class="ctrl"><label>P ₹ <input type="range" id="siP" min="1000" max="500000" step="1000" value="10000"><span class="val" id="siPv"></span></label>
+   <label>R % <input type="range" id="siR" min="1" max="25" step="0.5" value="5"><span class="val" id="siRv"></span></label>
+   <label>T years <input type="range" id="siT" min="1" max="25" step="1" value="6"><span class="val" id="siTv"></span></label></div>
+  ${player('si', 'year by year: one equal block of interest each year')}
+  <div id="siOut"></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the picture above</h3>
+  ${xbox('si', {items:() => X13.si, gen:G13X.si, load:siLoad, label:'Examples', preGen:3})}</section>
  <section class="panel"><h2>Find the missing quantity</h2>
   <p class="lede">Questions hide one of P, R, T, SI (or A). Choose what's missing, fill the rest, and see the rearranged formula with every step.</p>
   <div class="ctrl"><label>Missing <select id="mfFind"><option value="SI">SI</option><option value="A">Amount A</option><option value="P">Principal P</option><option value="R">Rate R</option><option value="T">Time T</option></select></label></div>
   <div class="ctrl" id="mfIn"></div><div id="mfOut"></div>
   <div class="formula"><span class="f">SI = ${F('P × R × T', '100')}</span><span class="f">P = ${F('100 × SI', 'R × T')}</span><span class="f">R = ${F('100 × SI', 'P × T')}</span><span class="f">T = ${F('100 × SI', 'P × R')}</span><span class="f">A = P + SI</span></div>
-  <p class="trap"><b>Trap:</b> if the question gives the <i>amount</i>, first find SI = A − P. And if T is in months, convert: 9 months = 9/12 year.</p></section>`;
+  <p class="trap"><b>Trap:</b> if the question gives the <i>amount</i>, first find SI = A − P. And if T is in months, convert: 9 months = 9/12 year.</p></section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">
+  ${bizCard('Bonds and debentures', 'A ₹1,000 debenture with a 9% coupon pays ₹90 every year on the face value. The yearly interest never changes: that is simple interest, and it is how a company budgets its interest cost.')}
+  ${bizCard('Overdue bills and trade credit', 'Suppliers often charge interest on overdue invoices at a flat yearly rate for the days late. SI = P × R × T/100 with T = days/365 gives the charge.')}
+  ${bizCard('"Flat-rate" loans', 'Some consumer and microfinance loans quote a flat rate on the original amount for the whole term. It looks cheap, but you keep paying interest on money you have already repaid, so the true (effective) cost is much higher.')}</div></section>`;
 A13.si = () => {
-  const draw = () => {
-    const P = +$('#siP').value, R = +$('#siR').value, Tt = +$('#siT').value; $('#siPv').textContent = rs(P, 0); $('#siRv').textContent = R + '%'; $('#siTv').textContent = Tt;
-    const I = P * R / 100, W = Math.max(300, Math.min(1080, $('#main').clientWidth - 44)), H = 230, L = 60, B = 34, top = 14, maxV = P + I * Tt, bw = (W - L - 20) / (Tt + 1);
-    const Y = v => H - B - v / maxV * (H - B - top);
-    let g = `<line class="axis" x1="${L}" x2="${W - 10}" y1="${H - B}" y2="${H - B}"/>`;
-    niceTicks(0, maxV, 4).forEach(t => g += `<line class="gridl" x1="${L}" x2="${W - 10}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${fmt(t, 0)}</text>`);
-    for (let y = 0; y <= Tt; y++){ const x = L + 6 + y * bw, w = bw - 8;
-      g += `<rect x="${x}" y="${Y(P)}" width="${w}" height="${H - B - Y(P)}" rx="2" style="fill:var(--grid);stroke:var(--line)"/>`;
-      for (let k = 0; k < y; k++) g += `<rect x="${x}" y="${Y(P + I * (k + 1))}" width="${w}" height="${Y(P + I * k) - Y(P + I * (k + 1)) - 1}" rx="2" style="fill:var(--a2);opacity:${0.45 + 0.5 * (k + 1) / Tt}"><title>Year ${k + 1} interest: ${rs(I)}</title></rect>`;
-      g += `<text x="${x + w / 2}" y="${H - B + 16}" text-anchor="middle">${y}</text>`; }
-    g += `<text class="axlbl" x="${(L + W) / 2}" y="${H - 2}" text-anchor="middle">Year (grey = principal, green blocks = one year's interest each)</text>`;
-    $('#siOut').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>
-     <div class="stats-row"><div class="stat"><span>Interest each year</span><b>${rs(I)}</b></div><div class="stat a2"><span>Total SI = P×R×T/100</span><b>${rs(I * Tt)}</b></div><div class="stat acc"><span>Amount A = P + SI</span><b>${rs(P + I * Tt)}</b></div><div class="stat"><span>Doubles in (SI)</span><b>${fmt(100 / R, 2)} yr</b></div></div>
-     <p class="note">Every green block is the same size because interest is always ${R}% of the <b>original</b> ₹${fmt(P)}. A sum doubles when SI = P, i.e. T = 100/R.</p>`;
-  };
-  ['#siP', '#siR', '#siT'].forEach(s => $(s).oninput = draw); draw();
+  const fromSliders = () => { SIS = {P:+$('#siP').value, R:+$('#siR').value, T:+$('#siT').value, cap:''}; siShow(); };
+  ['#siP', '#siR', '#siT'].forEach(s => $(s).oninput = fromSliders); fromSliders();
   const fields = {P:['Principal P (₹)', 10000], R:['Rate R (%)', 5], T:['Time T (years)', 6], SI:['SI (₹)', 3000], A:['Amount A (₹)', 13000]};
   const need = {SI:['P', 'R', 'T'], A:['P', 'R', 'T'], P:['SI', 'R', 'T'], R:['P', 'SI', 'T'], T:['P', 'SI', 'R']};
   const solve = () => {
@@ -781,24 +913,21 @@ R13.ci = () => `
    <label>Rate % p.a. <input type="range" id="cR" min="1" max="25" step="0.5" value="10"><span class="val" id="cRv"></span></label>
    <label>Years <input type="range" id="cT" min="1" max="30" step="1" value="10"><span class="val" id="cTv"></span></label>
    <label>Compounded <select id="cM"><option value="1">annually</option><option value="2">half-yearly</option><option value="4">quarterly</option><option value="12">monthly</option></select></label></div>
-  <div id="cOut"></div></section>
+  ${player('ci', 'the race: both balances grow side by side')}
+  <div id="cOut"></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the race above</h3>
+  ${xbox('ci', {items:() => X13.ci, gen:G13X.ci, load:ciLoad, label:'Examples', preGen:3})}</section>
  <section class="panel"><h3>Shortcut you must know: CI − SI (annual compounding)</h3>
   <div class="formula"><span class="f">2 years: CI − SI = P${pw(F('R', '100'), 2)}</span><span class="f">3 years: CI − SI = P${pw(F('R', '100'), 2)}${pw(`3 + ${F('R', '100')}`, '')}</span></div>
   <p class="note">Why? In year 2, CI also pays interest on year 1's interest (P × R/100), and that extra interest is P × (R/100) × (R/100). Book Ex 11 uses this: CI − SI = 500 at 10% ⇒ P/100 = 500 ⇒ P = ₹50,000.</p>
-  <p class="trap"><b>Trap:</b> with half-yearly or quarterly compounding, convert first: i = r/(100 × m) and n = m × t. Writing (1 + 12)² instead of (1.06)⁴ is the most common lost mark.</p></section>`;
+  <p class="trap"><b>Trap:</b> with half-yearly or quarterly compounding, convert first: i = r/(100 × m) and n = m × t. Writing (1 + 12)² instead of (1.06)⁴ is the most common lost mark.</p></section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">
+  ${bizCard('Fixed deposits and PPF', 'Bank FDs usually compound quarterly and PPF compounds yearly. A business parking surplus cash compares the maturity amounts, not the headline rates.')}
+  ${bizCard('Growth targets', 'Sales, prices and population grow like compound interest: each year\'s growth is on the bigger base. "10% growth for 3 years" means × 1.1³ = 1.331, not 30%.')}
+  ${bizCard('Unpaid card dues snowball', 'A credit card charging 3% a month adds interest to the unpaid interest every month. In a year ₹20,000 becomes about ₹28,515, which is why card debt is the costliest borrowing for a small trader.')}</div></section>`;
 A13.ci = () => {
-  const draw = () => {
-    const P = +$('#cP').value, r = +$('#cR').value, Tt = +$('#cT').value, m = +$('#cM').value; $('#cPv').textContent = rs(P, 0); $('#cRv').textContent = r + '%'; $('#cTv').textContent = Tt;
-    const i = r / 100 / m, S = [], C = [];
-    for (let y = 0; y <= Tt; y++){ S.push([y, P * (1 + r * y / 100)]); C.push([y, P * Math.pow(1 + i, m * y)]); }
-    const rows = []; for (let y = 1; y <= Tt; y++){ const ci = C[y][1] - C[y - 1][1], si = P * r / 100; rows.push([y, rs(S[y][1]), rs(C[y][1]), rs(si), rs(ci), `<b>${rs(ci - si)}</b>`]); }
-    const dbl = Math.log(2) / Math.log(1 + i) / m;
-    $('#cOut').innerHTML = lineChart([{pts:S, color:'var(--a2)', label:'SI', dots:Tt <= 15}, {pts:C, color:'var(--a1)', label:'CI', dots:Tt <= 15}], {areas:[{top:C, bot:S, color:'var(--a1)'}], xl:'Years', yfmt:v => fmt(v, 0), aria:'SI versus CI growth'}) +
-     `<div class="stats-row"><div class="stat a2"><span>SI amount after ${Tt} yr</span><b>${rs(S[Tt][1], 0)}</b></div><div class="stat a1"><span>CI amount after ${Tt} yr</span><b>${rs(C[Tt][1], 0)}</b></div><div class="stat"><span>Extra earned by CI</span><b>${rs(C[Tt][1] - S[Tt][1], 0)}</b></div><div class="stat acc"><span>Doubling time (CI)</span><b>${fmt(dbl, 2)} yr</b></div></div>
-     <p class="note">Rule of 72 check: 72 ÷ ${r} ≈ ${fmt(72 / r, 1)} years to double, close to the exact ${fmt(dbl, 2)} years (compounded ${freqName(m)}).</p>
-     <details><summary>Year-by-year table (see the "interest on interest" grow)</summary>${table(['Year', 'SI amount', 'CI amount', 'SI that year', 'CI that year', 'Interest on interest'], rows)}</details>`;
-  };
-  ['#cP', '#cR', '#cT'].forEach(s => $(s).oninput = draw); $('#cM').onchange = draw; draw();
+  const fromSliders = () => { const r = +$('#cR').value; CIS = {P:+$('#cP').value, A:[{r, m:+$('#cM').value, t:+$('#cT').value}], B:{si:r}, cap:''}; ciShow(); };
+  ['#cP', '#cR', '#cT'].forEach(s => $(s).oninput = fromSliders); $('#cM').onchange = fromSliders; fromSliders();
 };
 
 /* --- Effective rate --- */
@@ -812,10 +941,18 @@ R13.eff = () => `
   <div class="ctrl"><label>Purpose <select id="cpP"><option value="invest">Investing / saving (higher is better)</option><option value="loan">Borrowing / loan (lower is better)</option></select></label></div>
   <div class="grid2"><div class="ctrl"><b>Offer A</b><label>rate % <input type="number" id="cpAr" value="10" step="0.1"></label><label><select id="cpAm"><option value="1">annually</option><option value="2">half-yearly</option><option value="4">quarterly</option><option value="12" selected>monthly</option><option value="365">daily</option></select></label></div>
   <div class="ctrl"><b>Offer B</b><label>rate % <input type="number" id="cpBr" value="10.1" step="0.1"></label><label><select id="cpBm"><option value="1">annually</option><option value="2" selected>half-yearly</option><option value="4">quarterly</option><option value="12">monthly</option><option value="365">daily</option></select></label></div></div>
+  ${player('ef', '₹100 through one year: each step is one compounding')}
+  <div id="efA"></div>
   <div id="cpOut"></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the two offers above</h3>
+  ${xbox('eff', {items:() => X13.eff, gen:G13X.eff, load:effLoad, label:'Examples', preGen:3})}
   <p class="trap"><b>Trap:</b> never compare the stated rates when the compounding differs. And remember the purpose: an investor wants the higher effective rate, a borrower the lower one.</p></section>
  <section class="panel"><h3>Three kinds of rate</h3>
-  ${table(['Rate', 'What it means', 'Example'], [['Nominal', 'The stated (advertised) annual rate', '"8% p.a. compounded quarterly"'], ['Effective', 'True annual rate including compounding (Annual Equivalent Rate)', '(1.02)⁴ − 1 = 8.24%'], ['Real', 'Adjusted for inflation: real ≈ nominal − inflation', '8% FD, 6% inflation ⇒ about 2% real']], {txt:true})}</section>`;
+  ${table(['Rate', 'What it means', 'Example'], [['Nominal', 'The stated (advertised) annual rate', '"8% p.a. compounded quarterly"'], ['Effective', 'True annual rate including compounding (Annual Equivalent Rate)', '(1.02)⁴ − 1 = 8.24%'], ['Real', 'Adjusted for inflation: real ≈ nominal − inflation', '8% FD, 6% inflation ⇒ about 2% real']], {txt:true})}</section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">
+  ${bizCard('Choosing between loan offers', 'Two lenders quote 15% monthly and 15.5% yearly. The effective rates (16.08% and 15.5%) show the second is cheaper, even though its headline rate is higher.')}
+  ${bizCard('Card and app lenders', '"Only 2.5% a month" sounds small. As a yearly cost it is (1.025)¹² − 1 = 34.49%. Finance managers always convert to the effective annual rate before signing.')}
+  ${bizCard('Real return after inflation', 'An FD with an effective 7.19% while prices rise 5% gives a real return of only about 2%. Businesses judge investments by the real rate, not the printed one.')}</div></section>`;
 A13.eff = () => {
   const draw = () => {
     const r = +$('#eR').value; $('#eRv').textContent = r + '%';
@@ -830,10 +967,15 @@ A13.eff = () => {
      <p class="note">Bars start at ${fmt(lo, 2)}% so the differences are visible. Going from annual to monthly adds ${fmt(vals[3][2] - r, 3)} points; going from daily to continuous adds only ${fmt(cont - vals[5][2], 4)}. That is the ceiling: e<sup>${r / 100}</sup> − 1 = ${fmt(cont, 3)}%.</p>`;
   };
   $('#eR').oninput = draw; draw();
-  const cmp = () => { const ex = buildEx({id:'cmpLive', topic:'eff', tpl:T13.compare, p:{A:{r:+$('#cpAr').value, m:+$('#cpAm').value}, B:{r:+$('#cpBr').value, m:+$('#cpBm').value}, purpose:$('#cpP').value}});
-    $('#cpOut').innerHTML = `<ol class="steps">${ex.steps.map((s, i) => `<li class="${i === ex.steps.length - 1 ? 'final' : ''}">${s}</li>`).join('')}</ol>`; };
-  ['#cpAr', '#cpBr'].forEach(s => $(s).oninput = cmp); ['#cpAm', '#cpBm', '#cpP'].forEach(s => $(s).onchange = cmp); cmp();
+  ['#cpAr', '#cpBr'].forEach(s => $(s).oninput = () => effCmp()); ['#cpAm', '#cpBm', '#cpP'].forEach(s => $(s).onchange = () => effCmp()); effCmp();
 };
+function effCmp(labs){   // compare widget → steps + the two-offer animation
+  const A = {r:+$('#cpAr').value || 0, m:+$('#cpAm').value}, B = {r:+$('#cpBr').value || 0, m:+$('#cpBm').value}, names = labs || ['Offer A', 'Offer B'];
+  if (A.r <= 0 || B.r <= 0){ $('#cpOut').innerHTML = '<p class="note">Enter two positive rates.</p>'; return; }
+  const ex = buildEx({id:'cmpLive', topic:'eff', tpl:T13.compare, p:{A, B, purpose:$('#cpP').value, names}});
+  $('#cpOut').innerHTML = `<ol class="steps">${ex.steps.map((s, i) => `<li class="${i === ex.steps.length - 1 ? 'final' : ''}">${s}</li>`).join('')}</ol>`;
+  EFS = {offers:[Object.assign({lab:names[0]}, A), Object.assign({lab:names[1]}, B)]}; pl13('ef', 4, effDraw);
+}
 
 /* --- Annuity time machine --- */
 R13.ann = () => `
@@ -842,45 +984,61 @@ R13.ann = () => `
   <div class="ctrl"><label>Payment R ₹ <input type="number" id="anR" value="1000" step="100"></label>
    <label>Rate % p.a. <input type="number" id="anr" value="5" step="0.5"></label>
    <label>Payments/yr <select id="anm"><option value="1">1 (yearly)</option><option value="2">2 (half-yearly)</option><option value="4">4 (quarterly)</option><option value="12">12 (monthly)</option></select></label>
-   <label>Number of payments n <input type="range" id="ann" min="2" max="12" value="5"><span class="val" id="annv"></span></label></div>
+   <label>Number of payments n <input type="range" id="ann" min="2" max="24" value="5"><span class="val" id="annv"></span></label></div>
   <div class="ctrl"><label>Type <select id="anT"><option value="ord">Ordinary (end of each period)</option><option value="due">Due (beginning of each period)</option><option value="def">Deferred (ordinary, starts later)</option></select></label>
    <label id="andL">Deferred by <input type="number" id="and" value="2" min="1" max="6" style="width:60px"> periods</label>
    <label>Find <select id="anF"><option value="FV">Future value (at the end)</option><option value="PV">Present value (today)</option></select></label></div>
-  <div id="anOut"></div></section>
+  ${player('an', 'each payment travels to the valuation date')}
+  <div id="anOut"></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the time machine above</h3>
+  ${xbox('ann', {items:() => X13.ann, gen:G13X.ann, load:annLoad, label:'Examples', preGen:3})}</section>
  <section class="panel"><h3>Spot the type from the words</h3>
-  ${table(['The question says…', 'Type', 'Formula'], [['"at the end of every…", EMI, loan, RD, SIP, sinking fund', 'Ordinary annuity', 'FV = R[(1+i)ⁿ − 1]/i · PV = R[1 − (1+i)⁻ⁿ]/i'], ['"at the beginning of every…", "in advance", rent, insurance premium', 'Annuity due', 'Ordinary value × (1 + i)'], ['"first payment after m periods", pension, education-loan repayment', 'Deferred annuity', 'PV = R·a(n,i) × (1+i)⁻ᵐ'], ['"amount / accumulated / corpus / will have"', 'Future value', '(1 + i)ⁿ − 1 on top'], ['"worth today / invest now / loan amount / cash price"', 'Present value', '1 − (1 + i)⁻ⁿ on top']], {txt:true})}</section>`;
-A13.ann = () => {
-  const draw = () => {
-    const R = +$('#anR').value || 0, r = +$('#anr').value || 0, m = +$('#anm').value, n = +$('#ann').value, type = $('#anT').value, mode = $('#anF').value, dfr = type === 'def' ? Math.max(1, +$('#and').value || 1) : 0;
-    $('#annv').textContent = n; $('#andL').style.display = type === 'def' ? '' : 'none';
-    const i = r / 100 / m, due = type === 'due';
-    const times = Array.from({length:n}, (_, k) => (due ? k : k + 1) + dfr);
-    const end = n + dfr, W = Math.max(320, Math.min(1080, $('#main').clientWidth - 44)), L = 40, Rr = 40, H = 250, base = 150;
-    const X = t => L + t / end * (W - L - Rr);
-    const vals = times.map(t => mode === 'FV' ? R * Math.pow(1 + i, end - t) : R * Math.pow(1 + i, -t));
-    const total = vals.reduce((a, b) => a + b, 0);
-    let g = `<line class="axis" x1="${L}" x2="${W - Rr}" y1="${base}" y2="${base}"/>`;
-    for (let t = 0; t <= end; t++) g += `<line class="axis" x1="${X(t)}" x2="${X(t)}" y1="${base - 5}" y2="${base + 5}"/><text x="${X(t)}" y="${base + 20}" text-anchor="middle">${t}</text>`;
-    if (dfr) g += `<rect x="${X(0)}" y="${base - 8}" width="${X(dfr) - X(0)}" height="16" style="fill:var(--a3);opacity:.15"/><text x="${(X(0) + X(dfr)) / 2}" y="${base + 36}" text-anchor="middle" style="fill:var(--a3)">deferment</text>`;
-    const target = mode === 'FV' ? end : 0;
-    times.forEach((t, k) => { const x = X(t), h = 46;
-      g += `<line x1="${x}" x2="${x}" y1="${base}" y2="${base - h}" style="stroke:var(--a2);stroke-width:3"/><circle cx="${x}" cy="${base - h}" r="4" style="fill:var(--a2)"/><text x="${x}" y="${base - h - 8}" text-anchor="middle" style="fill:var(--a2)">${fmt(R, 0)}</text>`;
-      const tx = X(target), mid = (x + tx) / 2, lift = 60 + (Math.abs(t - target) / end) * 40;
-      if (t !== target) g += `<path d="M${x},${base + 8} Q${mid},${base + lift} ${tx},${base + 8}" fill="none" style="stroke:var(--a1);stroke-width:1;opacity:.55"/>`; });
-    g += `<text x="${X(target)}" y="${H - 6}" text-anchor="middle" style="fill:var(--a1);font-weight:600">${mode} = ${rs(total)}</text>`;
-    g += `<text x="${X(0)}" y="18" style="fill:var(--ink)">today</text><text x="${X(end)}" y="18" text-anchor="end" style="fill:var(--ink)">end of period ${end}</text>`;
-    const rows = times.map((t, k) => { const p = mode === 'FV' ? end - t : -t; return [k + 1, `${t}`, `${p >= 0 ? '' : ''}${p}`, `${fmt(R, 0)} × (${d5(1 + i)})<sup>${String(p).replace('-', M)}</sup>`, rs(vals[k])]; });
-    const fac = mode === 'FV' ? ann(i, n) : anp(i, n), formula = R * fac * (due ? 1 + i : 1) * (dfr && mode === 'PV' ? Math.pow(1 + i, -dfr) : 1);
-    const ftxt = mode === 'FV' ? `R × ${F('(1+i)<sup>n</sup> − 1', 'i')}${due ? ' × (1+i)' : ''}` : `R × ${F('1 − (1+i)<sup>−n</sup>', 'i')}${due ? ' × (1+i)' : ''}${dfr ? ` × (1+i)<sup>−${dfr}</sup>` : ''}`;
-    $('#anOut').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Annuity timeline">${g}</svg>
-     <div class="grid2"><div>${table(['#', 'Paid at', mode === 'FV' ? 'Periods it grows' : 'Periods discounted', 'Value at ' + (mode === 'FV' ? 'end' : 'today'), '₹'], rows, {total:['', '', '', 'Sum of all', rs(total)]})}</div>
-     <div class="calc" style="display:flex;flex-direction:column;gap:8px"><div class="lbl">Formula gives the same answer</div><div class="formula"><span class="f">${mode} = ${ftxt}</span></div>
-     <p>i = ${d5(i)} per ${perName(m)}, n = ${n}${dfr ? `, deferred ${dfr}` : ''}</p><p style="font-size:20px;font-family:var(--f-mono);color:var(--a1)">${rs(formula)}</p>
-     <p class="note">${mode === 'FV' && dfr ? 'For FV, a deferment does not matter: the payments end at the same place, so FV = ordinary FV.' : due ? 'Due: every payment moves one period earlier, so it gets one extra (1 + i). That is why we multiply by (1 + i).' : 'The column of values is a G.P. with ratio (1 + i). Its sum is exactly the formula.'}</p>
-     <p class="note">Money actually paid: ${fmt(R, 0)} × ${n} = ${rs(R * n, 0)}. ${mode === 'FV' ? `Interest earned = ${rs(total - R * n)}.` : `PV is less than the payments because future money is worth less today.`}</p></div></div>`;
-  };
-  ['#anR', '#anr', '#ann', '#and'].forEach(s => $(s).oninput = draw); ['#anm', '#anT', '#anF'].forEach(s => $(s).onchange = draw); draw();
-};
+  ${table(['The question says…', 'Type', 'Formula'], [['"at the end of every…", EMI, loan, RD, SIP, sinking fund', 'Ordinary annuity', 'FV = R[(1+i)ⁿ − 1]/i · PV = R[1 − (1+i)⁻ⁿ]/i'], ['"at the beginning of every…", "in advance", rent, insurance premium', 'Annuity due', 'Ordinary value × (1 + i)'], ['"first payment after m periods", pension, education-loan repayment', 'Deferred annuity', 'PV = R·a(n,i) × (1+i)⁻ᵐ'], ['"amount / accumulated / corpus / will have"', 'Future value', '(1 + i)ⁿ − 1 on top'], ['"worth today / invest now / loan amount / cash price"', 'Present value', '1 − (1 + i)⁻ⁿ on top']], {txt:true})}</section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">
+  ${bizCard('Sinking fund for a machine', 'A firm that must replace a ₹10 lakh machine in 5 years sets aside equal sums every quarter. The deposit is found from the FV of an ordinary annuity, and the fund appears as an investment on the balance sheet.')}
+  ${bizCard('Leases and rent in today\'s money', 'Rent paid at the start of each year is an annuity due. Under the lease accounting standard (Ind AS 116) a company records the present value of its future lease payments as a liability.')}
+  ${bizCard('SIPs and recurring deposits', 'An SIP or RD is an ordinary annuity: equal deposits at the end of each month. Fund houses quote the "corpus", which is just the FV of the annuity.')}</div></section>`;
+function anDraw(t){
+  const R = +$('#anR').value || 0, r = +$('#anr').value || 0, m = +$('#anm').value, n = Math.max(1, +$('#ann').value || 1), type = $('#anT').value, mode = $('#anF').value, dfr = type === 'def' ? Math.max(1, +$('#and').value || 1) : 0;
+  $('#annv').textContent = n; $('#andL').style.display = type === 'def' ? '' : 'none';
+  const i = r / 100 / m, due = type === 'due';
+  if (!(i > 0)){ $('#anOut').innerHTML = '<p class="note">Enter a rate above 0%.</p>'; return; }
+  const times = Array.from({length:n}, (_, k) => (due ? k : k + 1) + dfr);
+  const end = n + dfr, W = Math.max(320, Math.min(1080, $('#main').clientWidth - 44)), L = 40, Rr = 40, H = 250, base = 150;
+  const X = tt => L + tt / end * (W - L - Rr), sp = X(1) - X(0), every = sp < 14 ? 4 : sp < 26 ? 2 : 1;
+  const vals = times.map(tt => mode === 'FV' ? R * Math.pow(1 + i, end - tt) : R * Math.pow(1 + i, -tt));
+  const total = vals.reduce((a, b) => a + b, 0), target = mode === 'FV' ? end : 0, tx = X(target);
+  let g = `<line class="axis" x1="${L}" x2="${W - Rr}" y1="${base}" y2="${base}"/>`;
+  for (let tt = 0; tt <= end; tt++) g += `<line class="axis" x1="${X(tt)}" x2="${X(tt)}" y1="${base - 5}" y2="${base + 5}"/>${tt % every === 0 || tt === end ? `<text x="${X(tt)}" y="${base + 20}" text-anchor="middle">${tt}</text>` : ''}`;
+  if (dfr) g += `<rect x="${X(0)}" y="${base - 8}" width="${X(dfr) - X(0)}" height="16" style="fill:var(--a3);opacity:.15"/><text x="${(X(0) + X(dfr)) / 2}" y="${base + 36}" text-anchor="middle" style="fill:var(--a3)">deferment</text>`;
+  g += `<rect x="${tx - 5}" y="${base - 10}" width="10" height="20" rx="3" style="fill:var(--a1);opacity:.25"/>`;
+  let run = 0, got = 0;
+  times.forEach((tt, k) => {
+    const s = Math.max(0, Math.min(1, t * n - k)); if (s <= 0) return;
+    const x = X(tt), h = 46 * Math.min(1, s / 0.3), q = Math.max(0, Math.min(1, (s - 0.3) / 0.7));
+    g += `<line x1="${x}" x2="${x}" y1="${base}" y2="${base - h}" style="stroke:var(--a2);stroke-width:3"/>`;
+    if (s >= 0.3){ g += `<circle cx="${x}" cy="${base - 46}" r="4" style="fill:var(--a2)"/>`; if (sp >= 44 || k === 0 || k === n - 1) g += `<text x="${x}" y="${base - 54}" text-anchor="middle" style="fill:var(--a2)">${fmt(R, 0)}</text>`; }
+    if (tt !== target && q > 0){
+      const mid = (x + tx) / 2, lift = 60 + (Math.abs(tt - target) / end) * 40, y0 = base + 8, y1 = base + lift;
+      g += `<path d="M${x},${y0} Q${mid},${y1} ${tx},${y0}" fill="none" style="stroke:var(--a1);stroke-width:${q >= 1 ? 1.2 : 2};opacity:${q >= 1 ? 0.55 : 0.9}"/>`;
+      if (q < 1){ const u = 1 - q, bx = u * u * x + 2 * u * q * mid + q * q * tx, by = u * u * y0 + 2 * u * q * y1 + q * q * y0; g += `<circle cx="${bx}" cy="${by}" r="5" style="fill:var(--a1)"/>`; }
+    }
+    if (s >= 1){ run += vals[k]; got++; }
+  });
+  g += `<text x="${Math.min(W - 70, Math.max(70, tx))}" y="${H - 6}" text-anchor="middle" style="fill:var(--a1);font-weight:600">${t >= 1 ? `${mode} = ${rs(total)}` : `${got} of ${n} arrived: ${rs(run)}`}</text>`;
+  g += `<text x="${X(0)}" y="18" style="fill:var(--ink)">today</text><text x="${X(end)}" y="18" text-anchor="end" style="fill:var(--ink)">end of period ${end}</text>`;
+  const rows = times.map((tt, k) => { const p = mode === 'FV' ? end - tt : -tt; return [k + 1, `${tt}`, `${p}`.replace('-', M), `${fmt(R, 0)} × (${d5(1 + i)})<sup>${String(p).replace('-', M)}</sup>`, rs(vals[k])]; });
+  const fac = mode === 'FV' ? ann(i, n) : anp(i, n), formula = R * fac * (due ? 1 + i : 1) * (dfr && mode === 'PV' ? Math.pow(1 + i, -dfr) : 1);
+  const ftxt = mode === 'FV' ? `R × ${F('(1+i)<sup>n</sup> − 1', 'i')}${due ? ' × (1+i)' : ''}` : `R × ${F('1 − (1+i)<sup>−n</sup>', 'i')}${due ? ' × (1+i)' : ''}${dfr ? ` × (1+i)<sup>−${dfr}</sup>` : ''}`;
+  $('#anOut').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Annuity timeline">${g}</svg>
+   <div class="grid2"><div>${table(['#', 'Paid at', mode === 'FV' ? 'Periods it grows' : 'Periods discounted', 'Value at ' + (mode === 'FV' ? 'end' : 'today'), '₹'], rows, {total:['', '', '', 'Sum of all', rs(total)]})}</div>
+   <div class="calc" style="display:flex;flex-direction:column;gap:8px"><div class="lbl">Formula gives the same answer</div><div class="formula"><span class="f">${mode} = ${ftxt}</span></div>
+   <p>i = ${d5(i)} per ${perName(m)}, n = ${n}${dfr ? `, deferred ${dfr}` : ''}</p><p style="font-size:20px;font-family:var(--f-mono);color:var(--a1)">${rs(formula)}</p>
+   <p class="note">${mode === 'FV' && dfr ? 'For FV, a deferment does not matter: the payments end at the same place, so FV = ordinary FV.' : due ? 'Due: every payment moves one period earlier, so it gets one extra (1 + i). That is why we multiply by (1 + i).' : 'The column of values is a G.P. with ratio (1 + i). Its sum is exactly the formula.'}</p>
+   <p class="note">Money actually paid: ${fmt(R, 0)} × ${n} = ${rs(R * n, 0)}. ${mode === 'FV' ? `Interest earned = ${rs(total - R * n)}.` : `PV is less than the payments because future money is worth less today.`}</p></div></div>`;
+}
+const annShow = () => pl13('an', 1.2 + 0.45 * Math.max(1, +$('#ann').value || 1), anDraw);
+A13.ann = () => { ['#anR', '#anr', '#ann', '#and'].forEach(s => $(s).oninput = annShow); ['#anm', '#anT', '#anF'].forEach(s => $(s).onchange = annShow); annShow(); };
 
 /* --- Loans & EMI --- */
 R13.emi = () => `
@@ -890,22 +1048,38 @@ R13.emi = () => `
   <div class="ctrl"><label>Loan ₹ <input type="number" id="eL" value="500000" step="10000"></label>
    <label>Rate % p.a. <input type="range" id="er" min="5" max="20" step="0.25" value="9"><span class="val" id="erv"></span></label>
    <label>Years <input type="range" id="ey" min="1" max="30" step="1" value="5"><span class="val" id="eyv"></span></label></div>
-  <div id="emiOut"></div></section>`;
+  ${player('emi', 'month by month: interest first, then principal')}
+  <div id="emiOut"></div>
+  <h3 style="margin-top:16px">Worked examples: pick one and it loads into the loan above</h3>
+  ${xbox('emi', {items:() => X13.emi, gen:G13X.emi, load:emiLoad, label:'Examples', preGen:3})}</section>
+ <section class="panel"><h3>Commerce in action</h3><div class="bizgrid">
+  ${bizCard('Only the interest is an expense', 'In the books, the interest part of each EMI goes to the Profit &amp; Loss Account as an expense. The principal part only reduces the loan liability on the balance sheet. The amortisation table gives the split.')}
+  ${bizCard('Term loans for a business', 'Banks lend for vans, machines and shops as EMI loans. The firm checks that its monthly cash inflow comfortably covers the EMI before it borrows.')}
+  ${bizCard('Tenure trade-off', 'A longer tenure lowers the EMI but raises the total interest sharply. On ₹5 lakh at 9%, 5 years costs about ₹1.23 lakh of interest and 20 years about ₹5.80 lakh.')}</div></section>`;
+function emiDraw(t){
+  const {L, r, n, k:mark} = EMS, i = r / 1200;
+  if (!(L > 0) || !(i > 0) || !(n > 0)){ $('#emiOut').innerHTML = '<p class="note">Enter a loan amount and a rate above 0%.</p>'; return; }
+  const E = L * i / (1 - Math.pow(1 + i, -n)), kk = Math.round(t * n);
+  let bal = L; const rows = [], bals = [[0, L]], ints = [];
+  for (let k = 1; k <= n; k++){ const it = bal * i, pr = E - it; bal -= pr; ints.push(it); bals.push([k, Math.max(0, bal)]); if (k <= 6 || k > n - 3) rows.push([k, rs(E), rs(it), rs(pr), rs(Math.max(0, bal))]); else if (k === 7) rows.push(['…', '', '', '', '']); }
+  const tot = E * n, ti = tot - L, intSo = ints.slice(0, kk).reduce((a, b) => a + b, 0), balK = bals[kk][1];
+  const ser = [{pts:bals.slice(0, kk + 1), color:'var(--accent)', }];
+  if (mark && kk >= mark) ser.push({pts:[[mark, bals[mark][1]]], color:'var(--a3)', dots:true});
+  const w = 600 / n;
+  $('#emiOut').innerHTML = `<div class="stats-row"><div class="stat acc"><span>Monthly EMI</span><b>${rs(E)}</b></div><div class="stat"><span>Total paid (${n} EMIs)</span><b>${rs(tot, 0)}</b></div><div class="stat a1"><span>Total interest</span><b>${rs(ti, 0)}</b></div><div class="stat a2"><span>Interest share of 1st EMI</span><b>${fmt(ints[0] / E * 100, 1)}%</b></div></div>
+   <div class="stats-row"><div class="stat"><span>EMIs paid so far</span><b>${kk} of ${n}</b></div><div class="stat a1"><span>Interest paid so far</span><b>${rs(intSo, 0)}</b></div><div class="stat a2"><span>Principal repaid so far</span><b>${rs(L - balK, 0)}</b></div><div class="stat acc"><span>Still owed</span><b>${rs(balK, 0)}</b></div></div>
+   ${lineChart(ser, {x0:0, x1:n, y0:0, y1:L * 1.06, xl:'Month', yfmt:v => fmt(v / 1000, 0) + 'k', aria:'Outstanding loan balance'})}
+   <p class="note">The line shows the outstanding balance after each EMI.</p>
+   ${mark ? `<p class="note">Purple dot: the balance after ${mark} EMIs = ${rs(bals[mark][1])}.</p>` : ''}
+   <div class="lbl">Each EMI split (interest = orange, principal = green)</div>
+   <svg class="chart" viewBox="0 0 600 60" width="600" height="60" preserveAspectRatio="none"><rect x="0" y="5" width="600" height="50" style="fill:var(--grid);opacity:.5"/>${ints.slice(0, kk).map((it, k) => `<rect x="${k * w}" y="5" width="${w}" height="${50 * it / E}" style="fill:var(--a1);opacity:.7"/><rect x="${k * w}" y="${5 + 50 * it / E}" width="${w}" height="${50 * (1 - it / E)}" style="fill:var(--a2);opacity:.7"/>`).join('')}</svg>
+   <details><summary>Amortisation table (first 6 and last 3 months)</summary>${table(['Month', 'EMI', 'Interest', 'Principal', 'Balance'], rows)}</details>
+   <p class="tip"><b>Exam link:</b> "EMI" and "loan amount" questions always use the PV of an ordinary annuity. A longer tenure means a smaller EMI but much more total interest. Try 5 vs 20 years!</p>`;
+}
+const emiShow = () => { $('#erv').textContent = fmt(EMS.r) + '%'; $('#eyv').textContent = fmt(EMS.n / 12, 2); pl13('emi', Math.min(6, 2 + EMS.n / 30), emiDraw); };
 A13.emi = () => {
-  const draw = () => {
-    const L = +$('#eL').value || 0, r = +$('#er').value, y = +$('#ey').value; $('#erv').textContent = r + '%'; $('#eyv').textContent = y;
-    const n = y * 12, i = r / 1200, E = L * i / (1 - Math.pow(1 + i, -n));
-    let bal = L; const rows = [], bals = [[0, L]], ints = [], prins = [];
-    for (let k = 1; k <= n; k++){ const it = bal * i, pr = E - it; bal -= pr; ints.push(it); prins.push(pr); bals.push([k, Math.max(0, bal)]); if (k <= 6 || k > n - 3) rows.push([k, rs(E), rs(it), rs(pr), rs(Math.max(0, bal))]); else if (k === 7) rows.push(['…', '', '', '', '']); }
-    const tot = E * n, ti = tot - L;
-    $('#emiOut').innerHTML = `<div class="stats-row"><div class="stat acc"><span>Monthly EMI</span><b>${rs(E)}</b></div><div class="stat"><span>Total paid (${n} EMIs)</span><b>${rs(tot, 0)}</b></div><div class="stat a1"><span>Total interest</span><b>${rs(ti, 0)}</b></div><div class="stat a2"><span>Interest share of 1st EMI</span><b>${fmt(ints[0] / E * 100, 1)}%</b></div></div>
-     ${lineChart([{pts:bals, color:'var(--accent)', label:'Outstanding'}], {xl:'Month', yfmt:v => fmt(v / 1000, 0) + 'k', aria:'Outstanding loan balance'})}
-     <div class="lbl">Each EMI split (interest = orange, principal = green)</div>
-     <svg class="chart" viewBox="0 0 600 60" width="600" height="60" preserveAspectRatio="none">${ints.map((it, k) => { const w = 600 / n, h = 50; return `<rect x="${k * w}" y="5" width="${w}" height="${h * it / E}" style="fill:var(--a1);opacity:.7"/><rect x="${k * w}" y="${5 + h * it / E}" width="${w}" height="${h * (1 - it / E)}" style="fill:var(--a2);opacity:.7"/>`; }).join('')}</svg>
-     <details><summary>Amortisation table (first 6 and last 3 months)</summary>${table(['Month', 'EMI', 'Interest', 'Principal', 'Balance'], rows)}</details>
-     <p class="tip"><b>Exam link:</b> "EMI" and "loan amount" questions always use the PV of an ordinary annuity. A longer tenure means a smaller EMI but much more total interest. Try 5 vs 20 years!</p>`;
-  };
-  ['#eL', '#er', '#ey'].forEach(s => $(s).oninput = draw); draw();
+  const fromSliders = () => { EMS = {L:+$('#eL').value || 0, r:+$('#er').value, n:12 * +$('#ey').value}; emiShow(); };
+  ['#eL', '#er', '#ey'].forEach(s => $(s).oninput = fromSliders); fromSliders();
 };
 
 /* --- Which formula trainer --- */
@@ -969,9 +1143,241 @@ R13.sheet = () => `
   <li>Missing "beginning of each period" ⇒ forgetting × (1 + i).</li>
   <li>FV vs PV mix-up: "today / now / loan amount" means PV.</li>
   <li>"Least number of years": round <b>up</b> to the next whole period and check both sides.</li>
-  <li>"Interest earned on an annuity" = FV − R × n, not FV.</li></ul></section>
+  <li>"Interest earned on an annuity" = FV − R × n, not FV.</li>
+  <li>Book slips: Ex 3 second part is ₹13,500 (printed 1350); Ex 14 uses √1.1025 (printed √1.0125); Ex 18 rate is 3% per quarter (printed 30%), exact deposit ₹3,721.57; Practice Q10 hint is (1.05)<sup>−4</sup>; Practice Q13 needs (1.015)<sup>24</sup> = 1.4295 (printed 1.4258), so the amount is ₹2,85,900.56, not ₹2,85,160; Practice Q14 is ₹87,298.12 (printed ₹87,302); Case Q15 FD beats PPF by ≈ ₹16,926 (printed ₹13,400). Other book answers differ only by log-table rounding (Ex 9 exact ₹460.20, Ex 16 exact ₹1,82,974.21).</li></ul></section>
  <section class="panel"><h3>How to write the answer for full marks</h3>
   <ol class="steps"><li>Write <b>Given:</b> R (or P), i per period, n.</li><li>Name the type: SI / CI / ordinary annuity / annuity due / deferred.</li><li>Write the <b>formula</b> (it carries marks on its own).</li><li>Substitute, using the value given in brackets (e.g. [Use (1.08)⁻³ = 0.7938]).</li><li>Finish with ₹, round as asked, and write "approx." if you rounded. If logs are needed, show the log and antilog lines as the book does.</li></ol></section>`;
+
+/* ==== LAB13 UPGRADE (2026-12): animations, example dropdowns, commerce cards ====
+   Every dropdown item is built by the SAME templates as the Worked examples tab (T13), so steps and answers are never typed twice.
+   item = {t, tag, k (template name), p (its parameters), q, steps, ans, biz}; tests recompute every answer from (k, p) in Python. */
+let SIS = null, CIS = null, EFS = null, EMS = null;
+function pl13(id, secs, frame){ const o = PLAY[id]; if (o) o.on = false; const P = playLoop(id, secs, frame, 1); const b = document.querySelector(`[data-play="${id}"]`); if (b) b.textContent = '▶ Play'; return P; }
+const cl13 = x => Math.max(0, Math.min(1, x));
+const short13 = q => { const s = q.replace(/<[^>]+>/g, '').replace(/\s*\[[^\]]*\]/g, '').trim(); return s.length > 62 ? s.slice(0, 60) + '…' : s; };
+const K13 = tpl => Object.keys(T13).find(k => T13[k] === tpl);
+function x13(t, tag, k, p, q, o = {}){
+  const r = T13[k](p), steps = r.steps.slice();
+  if (o.note) steps.splice(steps.length - 1, 0, `<b>Book check:</b> ${o.note}`);
+  return {t, tag, k, p, q, steps, ans:r.ans, biz:o.biz};
+}
+const xEx = (id, o = {}) => { const e = EX13.find(x => x.id === id); return x13(`${e.src}: ${short13(e.q)}`, o.tag || (/^(Book|CYP|Practice|Case)/.test(e.src) ? 'Book' : 'Exam'), K13(e.tpl), e.p, e.q, o); };
+const setV13 = (sel, v) => { const e = $(sel); if (e) e.value = v; };
+
+/* ---------- SI: bars build year by year ---------- */
+function siDraw(t){
+  const {P, R, T} = SIS, I = P * R / 100, u = t * T, W = Math.max(300, Math.min(1080, $('#main').clientWidth - 44)), H = 240, L = 66, B = 34, top = 22, maxV = P + I * T;
+  const bw = (W - L - 20) / (T + 1), every = bw < 12 ? 5 : bw < 22 ? 2 : 1, Y = v => H - B - v / maxV * (H - B - top);
+  let g = `<line class="axis" x1="${L}" x2="${W - 10}" y1="${H - B}" y2="${H - B}"/>`;
+  niceTicks(0, maxV, 4).forEach(v => g += `<line class="gridl" x1="${L}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`);
+  for (let y = 0; y <= T; y++){
+    const x = L + 4 + y * bw, w = Math.max(2, bw - 6);
+    if (y % every === 0 || y === T) g += `<text x="${x + w / 2}" y="${H - B + 16}" text-anchor="middle">${y}</text>`;
+    if (y > 0 && u <= y - 1 + 1e-9) continue;
+    g += `<rect x="${x}" y="${Y(P)}" width="${w}" height="${H - B - Y(P)}" rx="2" style="fill:var(--grid);stroke:var(--line)"/>`;
+    for (let k = 0; k < y; k++){ const f = k < y - 1 ? 1 : cl13(u - (y - 1)); if (f <= 0) continue;
+      const lo = P + I * k, hi = P + I * (k + f); g += `<rect x="${x}" y="${Y(hi)}" width="${w}" height="${Math.max(0.5, Y(lo) - Y(hi) - 1)}" rx="2" style="fill:var(--a2);opacity:${0.45 + 0.5 * (k + 1) / T}"><title>Year ${k + 1} interest: ${rs(I)}</title></rect>`; }
+  }
+  g += `<text class="axlbl" x="${(L + W) / 2}" y="${H - 2}" text-anchor="middle">Year (grey = principal, green blocks = one year's interest each)</text>`;
+  const cy = Math.min(T, Math.floor(u + 1e-9));
+  $('#siOut').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Simple interest growing year by year">${g}</svg>
+   <div class="stats-row"><div class="stat"><span>Interest each year</span><b>${rs(I)}</b></div><div class="stat a2"><span>SI after ${cy} yr</span><b>${rs(I * cy)}</b></div><div class="stat acc"><span>Amount after ${cy} yr</span><b>${rs(P + I * cy)}</b></div><div class="stat"><span>Doubles in (SI)</span><b>${fmt(100 / R, 2)} yr</b></div></div>
+   <p class="note">${SIS.cap ? SIS.cap + ' ' : ''}Every green block is the same size because interest is always ${fmt(R)}% of the <b>original</b> ${rs(P, 0)}. A sum doubles when SI = P, i.e. T = 100/R.</p>`;
+}
+function siShow(){ $('#siPv').textContent = rs(SIS.P, 0); $('#siRv').textContent = fmt(SIS.R) + '%'; $('#siTv').textContent = SIS.T; pl13('si', 1.2 + 0.3 * SIS.T, siDraw); }
+function siAnim(k, p){
+  if (k === 'si') return {P:p.P, R:p.R, T:p.T};
+  if (k === 'siRate') return {P:p.P, R:(p.A - p.P) * 100 / (p.P * p.T), T:p.T};
+  if (k === 'siMultiple') return {P:10000, R:(p.k - 1) * 100 / p.T, T:p.T, cap:`Any principal works; ₹10,000 is shown. It becomes ${p.k} × ₹10,000 after ${p.T} years.`};
+  if (k === 'siSplit'){ const x = p.S * p.r2 * p.t2 / (p.r1 * p.t1 + p.r2 * p.t2); return {P:x, R:p.r1, T:p.t1, cap:`Part 1 is shown (${rs(x, 0)} at ${p.r1}% for ${p.t1} yr). Part 2 (${rs(p.S - x, 0)} at ${p.r2}% for ${p.t2} yr) earns the same SI, ${rs(x * p.r1 * p.t1 / 100, 0)}.`}; }
+  if (k === 'siTwoAmounts'){ const per = (p.A2 - p.A1) / (p.t2 - p.t1), P = p.A1 - per * p.t1; return {P, R:per * 100 / P, T:p.t2, cap:`The bars for years ${p.t1} and ${p.t2} reach ${rs(p.A1, 0)} and ${rs(p.A2, 0)}.`}; }
+  if (k === 'siTime') return {P:p.P, R:p.R, T:Math.max(1, Math.round(100 * p.SI / (p.P * p.R)))};
+  if (k === 'siP') return {P:100 * p.SI / (p.R * p.T), R:p.R, T:p.T};
+  return {P:10000, R:5, T:6};
+}
+function siLoad(it){ SIS = Object.assign({cap:''}, siAnim(it.k, it.p)); setV13('#siP', SIS.P); setV13('#siR', SIS.R); setV13('#siT', SIS.T); siShow(); }
+
+/* ---------- SI vs CI race ---------- */
+function ciAmt(segs, P, y){ let A = P, left = y; for (const s of segs){ const d = Math.min(left, s.t); if (d <= 0) break; A *= Math.pow(1 + s.r / 100 / s.m, s.m * d); left -= d; } return A; }
+function ciDraw(t){
+  const {P, A, B} = CIS, T = A.reduce((a, s) => a + s.t, 0), u = Math.max(1e-6, t * T), N = 120;
+  const fB = y => B ? (B.si != null ? P * (1 + B.si * y / 100) : ciAmt(B.segs, P, y)) : null;
+  const CA = [], CB = [];
+  for (let j = 0; j <= N; j++){ const y = T * j / N; if (y > u + 1e-12) break; CA.push([y, ciAmt(A, P, y)]); if (B) CB.push([y, fB(y)]); }
+  if (CA[CA.length - 1][0] < u){ CA.push([u, ciAmt(A, P, u)]); if (B) CB.push([u, fB(u)]); }
+  const endA = ciAmt(A, P, T), endB = B ? fB(T) : endA, nowA = ciAmt(A, P, u), nowB = B ? fB(u) : null;
+  const ser = []; if (B) ser.push({pts:CB, color:'var(--a2)'}); ser.push({pts:CA, color:'var(--a1)'});
+  const labA = CIS.labA || 'CI', labB = CIS.labB || 'SI', single = A.length === 1;
+  const dbl = single ? Math.log(2) / Math.log(1 + A[0].r / 100 / A[0].m) / A[0].m : null;
+  let rows = [];
+  if (single && B && B.si === A[0].r && Number.isInteger(T) && T >= 1 && T <= 30){ const m = A[0].m, i = A[0].r / 100 / m;
+    for (let y = 1; y <= T; y++){ const c1 = P * Math.pow(1 + i, m * y), c0 = P * Math.pow(1 + i, m * (y - 1)), si = P * B.si / 100; rows.push([y, rs(P + si * y), rs(c1), rs(si), rs(c1 - c0), `<b>${rs(c1 - c0 - si)}</b>`]); } }
+  $('#cOut').innerHTML = lineChart(ser, {x0:0, x1:T, y0:Math.max(0, P - (Math.max(endA, endB) - P) * 0.15), y1:Math.max(endA, endB) + (Math.max(endA, endB) - P) * 0.08, areas:B ? [{top:CA, bot:CB, color:'var(--a1)'}] : [], xl:'Years', yfmt:v => fmt(v, 0), aria:'Two balances growing'}) +
+   `<p class="note"><b style="color:var(--a1)">━ ${labA}</b>${B ? ` &nbsp; <b style="color:var(--a2)">━ ${labB}</b> &nbsp; shaded = the gap between them` : ''}</p>
+   <div class="stats-row">${B ? `<div class="stat a2"><span>${labB} after ${fmt(u, 2)} yr</span><b>${rs(nowB, 0)}</b></div>` : ''}<div class="stat a1"><span>${labA} after ${fmt(u, 2)} yr</span><b>${rs(nowA, 0)}</b></div>${B ? `<div class="stat"><span>Gap</span><b>${rs(Math.abs(nowA - nowB), 0)}</b></div>` : ''}${dbl ? `<div class="stat acc"><span>Doubling time (${labA})</span><b>${fmt(dbl, 2)} yr</b></div>` : ''}</div>
+   <p class="note">${CIS.cap ? CIS.cap + ' ' : ''}${single && B && B.si != null ? `Rule of 72 check: 72 ÷ ${fmt(A[0].r)} ≈ ${fmt(72 / A[0].r, 1)} years to double, close to the exact ${fmt(dbl, 2)} years (compounded ${freqName(A[0].m)}).` : ''}</p>
+   ${rows.length ? `<details><summary>Year-by-year table (see the "interest on interest" grow)</summary>${table(['Year', 'SI amount', 'CI amount', 'SI that year', 'CI that year', 'Interest on interest'], rows)}</details>` : ''}`;
+}
+function ciShow(){ const T = CIS.A.reduce((a, s) => a + s.t, 0); $('#cPv').textContent = rs(CIS.P, 0); $('#cRv').textContent = fmt(CIS.A[0].r) + '%'; $('#cTv').textContent = fmt(T, 2); pl13('ci', Math.min(6, 2 + 0.25 * T), ciDraw); }
+function ciAnim(k, p){
+  const seg = (r, m, t) => [{r, m, t}];
+  if (k === 'ci') return {P:p.P, A:seg(p.r, p.m || 1, p.t), B:{si:p.r}};
+  if (k === 'ciFindP'){ const P = p.C / (Math.pow(1 + p.r / 100, p.t) - 1); return {P, A:seg(p.r, 1, p.t), B:{si:p.r}}; }
+  if (k === 'siVsCi') return {P:p.P, A:seg(p.rc, 1, p.t), B:{si:p.rs}, labA:p.who[1], labB:p.who[0]};
+  if (k === 'twoPhase') return {P:p.P, A:[{r:p.r1, m:p.m1, t:p.t1}, {r:p.r2, m:p.m2, t:p.t2}], B:null, labA:'Two-phase amount', cap:`The curve bends at year ${p.t1}, where the rate changes from ${p.r1}% to ${p.r2}%.`};
+  if (k === 'diffFindP') return {P:p.D / Math.pow(p.r / 100, 2), A:seg(p.r, 1, 2), B:{si:p.r}, cap:'After 2 years the gap is exactly the CI − SI given.'};
+  if (k === 'ciDiff') return {P:p.P, A:seg(p.r, 1, 2), B:{si:p.r}, cap:'After 2 years the gap is CI − SI.'};
+  if (k === 'twoCI') return {P:p.P, A:seg(p.A.r, p.A.m, p.t), B:{segs:seg(p.B.r, p.B.m, p.t)}, labA:p.names[0], labB:p.names[1]};
+  if (k === 'ciTime'){ const n = Math.log(p.A / p.P) / Math.log(1 + p.r / 100 / p.m); return {P:p.P, A:seg(p.r, p.m, n / p.m), B:null, cap:`The curve stops when it reaches ${rs(p.A, 0)}.`}; }
+  return {P:10000, A:seg(10, 1, 10), B:{si:10}};
+}
+function ciLoad(it){ CIS = Object.assign({cap:''}, ciAnim(it.k, it.p)); const a = CIS.A[0]; setV13('#cP', CIS.P); setV13('#cR', a.r); setV13('#cT', Math.round(CIS.A.reduce((s, x) => s + x.t, 0))); setV13('#cM', a.m); ciShow(); }
+
+/* ---------- Effective rate: ₹100 through one year, one step per compounding ---------- */
+function effDraw(t){
+  const O = EFS.offers, cols = ['var(--a1)', 'var(--a2)'], fin = O.map(o => 100 * Math.pow(1 + o.r / 100 / o.m, o.m)), hi = Math.max(...fin);
+  const ser = O.map((o, j) => { const i = o.r / 100 / o.m, pts = [[0, 100]];
+    for (let k = 1; k <= o.m; k++){ const x = k / o.m; if (x > t + 1e-12) break; pts.push([x, 100 * Math.pow(1 + i, k - 1)], [x, 100 * Math.pow(1 + i, k)]); }
+    const last = pts[pts.length - 1]; if (last[0] < t) pts.push([t, last[1]]); return {pts, color:cols[j]}; });
+  const now = O.map((o, j) => ser[j].pts[ser[j].pts.length - 1][1]);
+  $('#efA').innerHTML = lineChart(ser, {x0:0, x1:1, y0:100, y1:hi + (hi - 100) * 0.12, xl:'Part of the year (1 = one full year)', yfmt:v => '₹' + fmt(v, 2), aria:'Balance of ₹100 through one year', L:74}) +
+   `<div class="stats-row">${O.map((o, j) => `<div class="stat ${j ? 'a2' : 'a1'}"><span>${/%/.test(o.lab) ? o.lab : `${o.lab}: ${fmt(o.r, 4)}% ${freqName(o.m)}`}</span><b>₹100 → ₹${fmt(now[j], 4)}</b></div>`).join('')}${t >= 1 ? O.map((o, j) => `<div class="stat ${j ? 'a2' : 'a1'}"><span>Effective rate (${o.lab})</span><b>${fmt(fin[j] - 100, 3)}%</b></div>`).join('') : ''}</div>
+   <p class="note">Each step up is one compounding: interest is added and starts earning interest. ${O.some(o => o.m > 52) ? 'Daily steps are too small to see, so the line looks smooth. ' : ''}At the end of the year, the rise above ₹100 is the effective rate.</p>`;
+}
+function effLoad(it){
+  const p = it.p; let A, B, names, purpose = 'invest';
+  if (it.k === 'eff'){ A = {r:p.r, m:1}; B = {r:p.r, m:p.m}; names = [`${fmt(p.r)}% yearly`, `${fmt(p.r)}% ${freqName(p.m)}`]; }
+  else if (it.k === 'nominal'){ const i = p.m * (Math.pow(1 + p.e / 100, 1 / p.m) - 1) * 100; A = {r:p.e, m:1}; B = {r:+i.toFixed(10), m:p.m}; names = ['effective (yearly)', `nominal, ${freqName(p.m)}`]; }
+  else { A = p.A; B = p.B; names = p.names || ['A', 'B']; purpose = p.purpose; }
+  setV13('#cpAr', A.r); setV13('#cpAm', A.m); setV13('#cpBr', B.r); setV13('#cpBm', B.m); setV13('#cpP', purpose); effCmp(names);
+}
+
+/* ---------- Annuity time machine ---------- */
+function annLoad(it){
+  const p = it.p, i1 = (r, m) => r / 100 / m; let R = p.R, r = p.r, m = p.m || 1, n = p.n, type = p.due ? 'due' : 'ord', mode = 'FV', d = 2;
+  if (it.k === 'pv') mode = 'PV';
+  if (it.k === 'sinking'){ m = p.m; n = p.m * p.t; R = p.FV / ann(i1(p.r, p.m), n); }
+  if (it.k === 'annuityR'){ m = 1; R = p.FV / ann(p.r / 100, p.n); }
+  if (it.k === 'leastN'){ m = 1; n = Math.ceil(Math.log(1 + p.FV * p.r / 100 / p.R) / Math.log(1 + p.r / 100)); }
+  if (it.k === 'deferred'){ m = 1; type = 'def'; mode = 'PV'; d = p.d; }
+  if (it.k === 'cashVsInst'){ m = 1; mode = 'PV'; }
+  setV13('#anR', +R.toFixed(2)); setV13('#anr', r); setV13('#anm', m); setV13('#ann', n); setV13('#anT', type); setV13('#and', d); setV13('#anF', mode); annShow();
+}
+
+/* ---------- Loans & EMI ---------- */
+function emiLoad(it){
+  const p = it.p;
+  EMS = it.k === 'pv' ? {L:p.R * anp(p.r / 1200, p.n), r:p.r, n:p.n} : {L:p.L, r:p.r, n:p.months, k:it.k === 'emiBal' ? p.k : null};
+  setV13('#eL', +EMS.L.toFixed(2)); setV13('#er', EMS.r); setV13('#ey', Math.max(1, Math.round(EMS.n / 12))); emiShow();
+}
+
+/* ---------- the dropdown lists ---------- */
+const X13 = {
+ si:[xEx('s1'), xEx('s2'), xEx('s3', {note:'the book prints the second part as "1350"; it is ₹43,500 − ₹30,000 = ₹13,500.'}), xEx('s4'), xEx('s5'), xEx('s6'), xEx('s7'), xEx('s8'),
+  x13('Self-check: a sum doubles in 10 years', 'Book', 'siMultiple', {k:2, T:10}, 'At what rate of simple interest does a sum double itself in 10 years?'),
+  x13('Van loan from a co-operative bank', 'Commerce', 'si', {P:60000, R:9, T:3}, 'A trader borrows ₹60,000 at 9% p.a. simple interest for 3 years to buy a delivery van. How much must be repaid?', {biz:'The ₹16,200 of interest is a finance cost in the trader\'s Profit &amp; Loss Account: ₹5,400 every year.'}),
+  x13('Debenture coupons on surplus cash', 'Commerce', 'si', {P:250000, R:7.5, T:2, ask:'SI'}, 'A firm invests surplus cash of ₹2,50,000 in debentures paying 7.5% p.a. simple interest, paid out every year. Find the total interest for 2 years.', {biz:'Coupons are paid out, not reinvested, so the interest is the same every year: simple interest. The firm books ₹18,750 of interest income each year.'}),
+  x13('Microfinance loan for a tailoring unit', 'Commerce', 'si', {P:20000, R:24, T:2}, 'A self-help-group member borrows ₹20,000 at 24% p.a. simple interest for 2 years to buy sewing machines. Find the amount to be repaid.', {biz:'Small loans often carry high rates. Knowing the total repayment (₹29,600) lets the borrower check that the extra income from the machines covers it.'}),
+  x13('Find the time (SI)', 'Exam', 'siTime', {P:6000, R:6, SI:1800}, 'In how many years will ₹6,000 earn ₹1,800 as simple interest at 6% p.a.?'),
+  x13('Find the principal (SI)', 'Exam', 'siP', {SI:2400, R:5, T:4}, 'What sum of money earns ₹2,400 simple interest in 4 years at 5% p.a.?'),
+  x13('A sum becomes 4 times in 15 years', 'Exam', 'siMultiple', {k:4, T:15}, 'At what rate % p.a. simple interest will a sum become four times itself in 15 years?')],
+ ci:[xEx('c1'), xEx('c2', {note:'the book rounds (1.06)<sup>4</sup> to 1.2625 and gets ₹18,937.50 (approx.); the exact value is ₹18,937.15.'}), xEx('c3'),
+  xEx('c4', {note:'the book uses log tables and gets a difference of ₹450; the exact difference is ₹460.20.'}), xEx('c5'), xEx('c6'), xEx('c7'), xEx('c8'), xEx('c9'), xEx('c10'),
+  xEx('e8', {note:'the book key prints ₹14,16,350 from rounded tables; the exact maturity amount is ₹14,15,908.14.'}),
+  x13('Practice Q13 (ii): Meera repays a monthly-compounded loan', 'Book', 'ci', {P:200000, r:18, t:2, m:12}, 'Meera borrows ₹2,00,000 at 18% p.a. compounded monthly for 2 years. Find the amount she repays.', {note:'the book uses (1.015)<sup>24</sup> = 1.4258 and gets ₹2,85,160. In fact (1.015)<sup>24</sup> = 1.4295, so the amount is ₹2,85,900.56 and the interest ₹85,900.56.'}),
+  x13('Case Q15: FD at 7% quarterly vs PPF at 7.1% yearly', 'Book', 'twoCI', {P:500000, t:15, A:{r:7, m:4}, B:{r:7.1, m:1}, names:['the FD', 'the PPF']}, 'Mrs Sharma invests ₹5,00,000 for 15 years. Option A: an FD at 7% p.a. compounded quarterly. Option B: PPF at 7.1% p.a. compounded annually. Which gives more, and by how much?', {note:'the book key prints a difference of ₹13,400 from rounded tables; the exact difference is ₹16,926.33. The FD is better either way.'}),
+  x13('Self-check: ₹12,000 for 1 year at 10% half-yearly', 'Book', 'ci', {P:12000, r:10, t:1, m:2}, 'Find the amount on ₹12,000 for 1 year at 10% p.a. compounded half-yearly.'),
+  x13('Self-check: CI − SI on ₹50,000 at 4% for 2 years', 'Book', 'ciDiff', {P:50000, r:4}, 'Find the difference between CI and SI on ₹50,000 for 2 years at 4% p.a. (annual compounding).'),
+  x13('Business FD for surplus cash', 'Commerce', 'ci', {P:300000, r:7.2, t:2, m:4}, 'A shop parks surplus cash of ₹3,00,000 in a bank FD at 7.2% p.a. compounded quarterly for 2 years. Find the maturity amount.', {biz:'The ₹46,021.81 of interest is "other income" for the shop. Quarterly compounding earns more than the same rate compounded yearly.'}),
+  x13('Unpaid credit-card dues', 'Commerce', 'ci', {P:20000, r:36, t:0.5, m:12}, 'A trader leaves ₹20,000 unpaid on a credit card charging 3% per month (36% p.a. compounded monthly). How much is owed after 6 months?', {biz:'In just 6 months the dues grow by about ₹3,881. Paying the card in full and using cheaper working-capital finance saves this cost.'}),
+  x13('Sales growing 10% a year', 'Commerce', 'ci', {P:5000000, r:10, t:3}, 'A company\'s sales are ₹50 lakh this year and are expected to grow by 10% every year. Find the sales after 3 years.', {biz:'Growth compounds like interest: 10% a year for 3 years is a 33.1% rise, not 30%. Sales budgets and targets are built this way.'}),
+  x13('Time: ₹8,000 grows to ₹9,261 at 5%', 'Exam', 'ciTime', {P:8000, A:9261, r:5, m:1}, 'In how many years will ₹8,000 amount to ₹9,261 at 5% p.a. compounded annually?'),
+  x13('CI − SI = ₹128 at 8% for 2 years', 'Exam', 'diffFindP', {D:128, r:8}, 'The difference between the compound interest and the simple interest on a sum for 2 years at 8% p.a. is ₹128. Find the sum.'),
+  x13('CI for 1½ years, half-yearly', 'Exam', 'ci', {P:16000, r:10, t:1.5, m:2, ask:'CI'}, 'Find the compound interest on ₹16,000 for 1½ years at 10% p.a. compounded half-yearly.')],
+ eff:[xEx('e1'), xEx('e2', {note:'the book misprints √1.1025 as √1.0125; the working must use 1.1025.'}), xEx('e3'),
+  xEx('e4', {note:'the book prints the exponent for A as 1 and B\'s rate as 10%/12 (misprints); the effective rates 10.47% and 10.36% are right.'}), xEx('e5'), xEx('e6'), xEx('e7'),
+  x13('Case Q15 (iv): EAR of an FD at 7% quarterly', 'Book', 'eff', {r:7, m:4}, 'Find the effective annual rate of an FD paying 7% p.a. compounded quarterly.'),
+  x13('Self-check: 12% compounded quarterly', 'Book', 'eff', {r:12, m:4}, 'Find the effective rate equivalent to 12% p.a. compounded quarterly.'),
+  x13('Self-check: 10% half-yearly vs 10.25% yearly', 'Book', 'compare', {A:{r:10, m:2}, B:{r:10.25, m:1}, purpose:'invest', names:['Bank A', 'Bank B']}, 'Bank A pays 10% p.a. compounded half-yearly; Bank B pays 10.25% p.a. compounded annually. Which is better for a saver?'),
+  x13('App lender: "only 2.5% a month"', 'Commerce', 'eff', {r:30, m:12}, 'An app lender charges "only 2.5% per month" (30% p.a. compounded monthly). Find the true annual cost.', {biz:'The effective cost, 34.49% a year, is what a business should compare with a bank overdraft at 12% to 14%.'}),
+  x13('Supplier finance: 15% monthly vs 15.5% yearly', 'Commerce', 'compare', {A:{r:15, m:12}, B:{r:15.5, m:1}, purpose:'loan', names:['15% monthly', '15.5% yearly']}, 'A wholesaler can borrow at 15% p.a. compounded monthly or at 15.5% p.a. compounded annually. Which is cheaper?', {biz:'The higher headline rate is the cheaper loan here, because monthly compounding pushes the first offer to 16.08%.'}),
+  x13('Where to park a reserve fund', 'Commerce', 'compare', {A:{r:6.9, m:4}, B:{r:7, m:1}, purpose:'invest', names:['6.9% quarterly', '7% yearly']}, 'A firm can place its reserve fund at 6.9% p.a. compounded quarterly or at 7% p.a. compounded annually. Which earns more?', {biz:'Quarterly compounding lifts 6.9% to 7.07%, which beats a plain 7%. Treasury teams compare effective yields to two decimals.'}),
+  x13('Nominal rate from 12.36% effective', 'Exam', 'nominal', {e:12.36, m:2}, 'The effective rate is 12.36% p.a. with half-yearly compounding. Find the nominal rate.'),
+  x13('Effective rate of 6% half-yearly', 'Exam', 'eff', {r:6, m:2}, 'Find the effective rate equivalent to 6% p.a. compounded semi-annually.')],
+ ann:[xEx('a1'), xEx('a2'), xEx('a3', {note:'the book uses log tables, (1.1)<sup>8</sup> ≈ 2.144, and gets ₹1,83,040; the exact value is ₹1,82,974.21.'}), xEx('a4'),
+  xEx('a5', {note:'the book misprints the rate as 30%; it is 3% per quarter. With log tables the book gets ₹3,736; the exact deposit is ₹3,721.57.'}), xEx('a6'), xEx('a7'), xEx('a8'), xEx('a9'),
+  xEx('a10', {note:'the book key prints ₹87,302; the exact value is ₹87,298.12.'}),
+  xEx('p1', {note:'the book rounds the factor to 2.5775 and gets ₹38,662.50 (approx.).'}), xEx('p2', {note:'the book gets ₹34,000.56 from the rounded value 0.8396.'}), xEx('p3', {note:'the book key prints ₹16,339.20 (rounding).'}), xEx('p4'),
+  xEx('p5', {note:'the book key prints ₹97,618.50 (rounding).'}), xEx('p6', {note:'the book misprints the power as −12; the hint is (1.05)<sup>−4</sup> = 0.8227. The book gets ₹29,785.56 from rounded factors.'}), xEx('p8'),
+  x13('Self-check: ₹5,000 a year for 3 years at 10%', 'Book', 'fv', {R:5000, r:10, n:3}, 'Find the future value of an ordinary annuity of ₹5,000 p.a. for 3 years at 10% p.a.'),
+  x13('Sinking fund to replace a machine', 'Commerce', 'fv', {R:25000, r:8, m:4, n:12}, 'A business sets aside ₹25,000 at the end of every quarter for 3 years at 8% p.a. compounded quarterly to replace a machine. How much will the fund hold?', {biz:'Deposits of ₹3,00,000 grow to ₹3,35,302.24. The fund sits on the balance sheet as an investment until the machine is bought.'}),
+  x13('Shop rent paid in advance', 'Commerce', 'pv', {R:120000, r:9, n:5, due:true}, 'A shop\'s rent of ₹1,20,000 is paid at the beginning of each year for 5 years. Money is worth 9% p.a. What is the rent worth today?', {biz:'This present value is how a lease is measured in the books: the tenant records it as a lease liability.'}),
+  x13('Monthly SIP for one year', 'Commerce', 'fv', {R:2000, r:12, m:12, n:12}, 'An employee invests ₹2,000 at the end of every month for 1 year in an SIP earning 12% p.a. compounded monthly. Find the corpus.', {biz:'Deposits total ₹24,000; the extra ₹1,365.01 is the return. Fund houses call this FV the "corpus".'}),
+  x13('Interest earned on a quarterly RD', 'Exam', 'fv', {R:1000, r:8, m:4, n:8, ask:'interest'}, '₹1,000 is deposited at the end of every quarter for 2 years at 8% p.a. compounded quarterly. Find the interest earned.'),
+  x13('Instalments or cash for a TV?', 'Exam', 'cashVsInst', {cash:40000, R:11500, r:8, n:4}, 'A TV costs ₹40,000 cash, or 4 yearly instalments of ₹11,500 at the end of each year. Money is worth 8% p.a. Which is cheaper?')],
+ emi:[xEx('p7'),
+  x13('Home-loan EMI', 'Commerce', 'emi', {L:3000000, r:8.5, months:240}, 'A shop owner takes a home loan of ₹30,00,000 at 8.5% p.a. for 20 years (monthly EMIs). Find the EMI.', {biz:'Over 240 EMIs the borrower repays about ₹62.5 lakh, more than double the loan. Prepaying early cuts this sharply.'}),
+  x13('Delivery-van loan', 'Commerce', 'emi', {L:600000, r:9, months:60}, 'A courier firm buys a van with a loan of ₹6,00,000 at 9% p.a. for 5 years. Find the monthly EMI.', {biz:'The firm checks that each van brings in well above ₹12,455 a month before buying more vans on credit.'}),
+  x13('Term loan: total interest', 'Commerce', 'emiInt', {L:1000000, r:12, months:36}, 'A small manufacturer borrows ₹10,00,000 at 12% p.a. for 3 years, repaid by monthly EMIs. Find the total interest paid.', {biz:'This interest is spread over the 3 years as a finance cost in the Profit &amp; Loss Account; the ₹10 lakh principal itself is not an expense.'}),
+  x13('Two-wheeler loan: what was borrowed?', 'Commerce', 'pv', {R:3500, r:12, m:12, n:24}, 'A delivery rider pays an EMI of ₹3,500 for 24 months on a loan at 12% p.a. compounded monthly. How much was the loan?', {biz:'The loan is the present value of the EMIs: ₹74,351.86 borrowed, ₹84,000 repaid in all.'}),
+  x13('Education loan: balance after 2 years', 'Commerce', 'emiBal', {L:400000, r:10, months:48, k:24}, 'An education loan of ₹4,00,000 at 10% p.a. is repaid in 48 monthly EMIs. How much is still owed after 24 EMIs?', {biz:'After half the EMIs, more than half the loan is still owed, because early EMIs are mostly interest. Banks quote this figure when you close a loan early.'}),
+  x13('Long tenure: interest over 20 years', 'Commerce', 'emiInt', {L:500000, r:9, months:240}, 'A shop loan of ₹5,00,000 at 9% p.a. is repaid over 20 years by monthly EMIs. Find the total interest.', {biz:'Over 5 years the same loan costs only about ₹1.23 lakh of interest. The lower EMI of a long tenure is paid for with much more interest.'}),
+  x13('EMI on ₹2,00,000 at 9% for 2 years', 'Exam', 'emi', {L:200000, r:9, months:24}, 'Find the EMI on a loan of ₹2,00,000 at 9% p.a. (compounded monthly) repaid in 24 monthly instalments.'),
+  x13('Interest and principal in the first EMI', 'Exam', 'emiFirst', {L:500000, r:12, months:60}, 'A loan of ₹5,00,000 at 12% p.a. is repaid in 60 monthly EMIs. How much of the first EMI is interest, and how much is principal?'),
+  x13('Total interest on ₹1,50,000 at 10% for 3 years', 'Exam', 'emiInt', {L:150000, r:10, months:36}, 'A loan of ₹1,50,000 at 10% p.a. is repaid in 36 monthly EMIs. Find the total interest paid.'),
+  x13('Loan amount from a ₹10,000 EMI', 'Exam', 'pv', {R:10000, r:12, m:12, n:36}, 'What loan can be repaid by 36 monthly EMIs of ₹10,000 at 12% p.a. compounded monthly?'),
+  x13('Balance after 6 of 12 EMIs', 'Exam', 'emiBal', {L:100000, r:12, months:12, k:6}, 'A loan of ₹1,00,000 at 12% p.a. is repaid in 12 monthly EMIs. Find the balance still owed after 6 EMIs.')],
+};
+
+/* ---------- generators (tag New): each returns [template, params, question] ---------- */
+const g13 = f => () => { const [k, p, q] = f(); return x13(short13(q), 'New', k, p, q); };
+const yrs13 = (n, w = 'year') => `${n} ${w}${n === 1 ? '' : 's'}`;
+const G13X = {
+ si:g13(() => { const P = pick([5000, 8000, 12000, 15000, 20000, 25000, 40000, 60000]), R = pick([4, 5, 6, 7.5, 8, 9, 10, 12]), T = pick([2, 3, 4, 5, 6, 8]), I = P * R * T / 100;
+  return pick([
+   () => ['si', {P, R, T}, `Find the amount on ${rs(P, 0)} at ${R}% p.a. simple interest for ${T} years.`],
+   () => ['si', {P, R, T, ask:'SI'}, `Find the simple interest on ${rs(P, 0)} at ${R}% p.a. for ${T} years.`],
+   () => ['siRate', {P, A:P + I, T}, `A sum of ${rs(P, 0)} amounts to ${rs(P + I, 0)} in ${T} years at simple interest. Find the rate.`],
+   () => ['siTime', {P, R, SI:I}, `In how many years will ${rs(P, 0)} earn ${rs(I)} simple interest at ${R}% p.a.?`],
+   () => ['siP', {SI:I, R, T}, `What sum earns ${rs(I)} simple interest in ${T} years at ${R}% p.a.?`],
+   () => { const k = pick([2, 3, 4]), Tm = pick(k === 2 ? [5, 8, 10, 16, 20, 25] : [8, 10, 16, 20, 25]); return ['siMultiple', {k, T:Tm}, `At what rate % p.a. simple interest will a sum become ${k === 2 ? 'double' : k + ' times'} itself in ${Tm} years?`]; }])(); }),
+ ci:g13(() => { const P = pick([5000, 10000, 15000, 20000, 25000, 50000]), r = pick([6, 8, 10, 12, 16]), t = pick([1, 2, 3]), m = pick([1, 2, 4]);
+  return pick([
+   () => ['ci', {P, r, t, m, ask:'CI'}, `Find the compound interest on ${rs(P, 0)} at ${r}% p.a. compounded ${freqName(m)} for ${yrs13(t)}.`],
+   () => ['ci', {P, r, t, m}, `Find the amount of ${rs(P, 0)} after ${yrs13(t)} at ${r}% p.a. compounded ${freqName(m)}.`],
+   () => { const D = +(P * (r / 100) ** 2).toFixed(2); return ['diffFindP', {D, r}, `The difference between CI and SI on a sum for 2 years at ${r}% p.a. (annual compounding) is ${rs(D)}. Find the sum.`]; },
+   () => ['ciDiff', {P, r}, `Find the difference between CI and SI on ${rs(P, 0)} for 2 years at ${r}% p.a. (annual compounding).`],
+   () => { const t2 = pick([2, 3]), C = +(P * (Math.pow(1 + r / 100, t2) - 1)).toFixed(2); return ['ciFindP', {C, r, t:t2}, `The compound interest on a sum for ${t2} years at ${r}% p.a. (compounded annually) is ${rs(C)}. Find the sum.`]; },
+   () => { let rsi, tt, d; do { rsi = r + pick([1, 2]); tt = pick([2, 3, 4]); d = P * rsi * tt / 100 - P * (Math.pow(1 + r / 100, tt) - 1); } while (Math.abs(d) < 1);
+     return ['siVsCi', {P, rs:rsi, rc:r, t:tt, who:['Loan X (SI)', 'Loan Y (CI)']}, `Loan X: ${rs(P, 0)} at ${rsi}% simple interest for ${tt} years. Loan Y: the same sum at ${r}% compound interest (annual) for ${tt} years. Which costs more interest, and by how much?`]; },
+   () => { const A = Math.round(P * Math.pow(1 + r / 100 / m, m * t)); return ['ciTime', {P, A, r, m}, `In how many years will ${rs(P, 0)} amount to ${rs(A, 0)} at ${r}% p.a. compounded ${freqName(m)}?`]; }])(); }),
+ eff:g13(() => { const r = pick([6, 8, 9, 10, 12, 15, 18]), m = pick([2, 4, 12]);
+  return pick([
+   () => ['eff', {r, m}, `Find the effective rate equivalent to ${r}% p.a. compounded ${freqName(m)}.`],
+   () => { const e = +((Math.pow(1 + r / 100 / m, m) - 1) * 100).toFixed(2); return ['nominal', {e, m}, `The effective rate is ${fmt(e, 2)}% p.a. with ${freqName(m)} compounding. Find the nominal rate.`]; },
+   () => { let r2, m2, ea, eb; do { r2 = +(r + pick([-0.4, -0.3, -0.2, 0.1, 0.2, 0.3])).toFixed(1); m2 = pick([1, 2, 4, 12].filter(x => x !== m)); ea = Math.pow(1 + r / 100 / m, m); eb = Math.pow(1 + r2 / 100 / m2, m2); } while (Math.abs(ea - eb) < 0.0002);
+     const purpose = pick(['invest', 'loan']); return ['compare', {A:{r, m}, B:{r:r2, m:m2}, purpose, names:['Option A', 'Option B']}, `For ${purpose === 'invest' ? 'investing' : 'borrowing'}: Option A is ${r}% p.a. compounded ${freqName(m)}; Option B is ${r2}% p.a. compounded ${freqName(m2)}. Which is better?`]; }])(); }),
+ ann:g13(() => { const R = pick([2000, 5000, 8000, 10000, 12000, 15000]), r = pick([6, 8, 10, 12]), m = pick([1, 1, 2, 4]), n = pick([3, 4, 5, 6, 8]), due = Math.random() < 0.5, per = perName(m), when = due ? 'beginning' : 'end';
+  const rate = m === 1 ? `${r}% p.a.` : `${r}% p.a. compounded ${freqName(m)}`;
+  return pick([
+   () => ['fv', {R, r, m, n, due}, `${rs(R, 0)} is deposited at the ${when} of every ${per} for ${yrs13(n, per)} at ${rate}. Find the amount at the end.`],
+   () => ['fv', {R, r, m, n, due, ask:'interest'}, `${rs(R, 0)} is deposited at the ${when} of every ${per} for ${yrs13(n, per)} at ${rate}. Find the interest earned.`],
+   () => ['pv', {R, r, m, n, due}, `Find the present value of ${rs(R, 0)} paid at the ${when} of every ${per} for ${yrs13(n, per)}, if money is worth ${rate}.`],
+   () => { const mm = pick([1, 2, 4]), tt = pick([2, 3, 4, 5]); return ['sinking', {FV:R * 20, r, m:mm, t:tt}, `A company needs ${rs(R * 20, 0)} in ${tt} years. How much should it deposit at the end of every ${perName(mm)} in a sinking fund at ${r}% p.a. compounded ${freqName(mm)}?`]; },
+   () => { const nn = pick([3, 4, 5]), d = pick([1, 2, 3]); return ['deferred', {R, r, n:nn, d}, `${rs(R, 0)} is received at the end of each year for ${nn} years, the first payment coming at the end of year ${d + 1}. Find its present value at ${r}% p.a.`]; },
+   () => { const nn = pick([3, 4, 5]), V = R * anp(r / 100, nn); let cash; do { cash = Math.round(V * pick([0.95, 0.97, 1.03, 1.05]) / 100) * 100; } while (Math.abs(cash - V) < 50);
+     return ['cashVsInst', {cash, R, r, n:nn}, `An item costs ${rs(cash, 0)} cash, or ${nn} yearly instalments of ${rs(R, 0)} at the end of each year. Money is worth ${r}% p.a. Which is cheaper?`]; },
+   () => { let K, x; do { K = pick([6, 8, 10, 12, 15]); x = Math.log(1 + K * r / 100) / Math.log(1 + r / 100); } while (Math.abs(x - Math.round(x)) < 1e-6);
+     return ['leastN', {R, r, FV:R * K}, `Find the least number of years for which an annuity of ${rs(R, 0)} at the end of each year must run so that its amount exceeds ${rs(R * K, 0)} at ${r}% p.a. compounded annually.`]; }])(); }),
+ emi:g13(() => { const L = pick([50000, 100000, 200000, 300000, 500000, 800000, 1000000]), r = pick([8, 8.5, 9, 10, 10.5, 12]), y = pick([1, 2, 3, 4, 5]), n = 12 * y, txt = `a loan of ${rs(L, 0)} at ${r}% p.a. (compounded monthly) repaid in ${n} monthly EMIs`;
+  return pick([
+   () => ['emi', {L, r, months:n}, `Find the EMI on ${txt}.`],
+   () => ['emiInt', {L, r, months:n}, `Find the total interest paid on ${txt}.`],
+   () => ['emiFirst', {L, r, months:n}, `For ${txt}, how much of the first EMI is interest and how much is principal?`],
+   () => { const k = 6 * rnd(1, n / 6 - 1); return ['emiBal', {L, r, months:n, k}, `For ${txt}, find the balance still owed after ${k} EMIs.`]; },
+   () => { const E = pick([2500, 5000, 8000, 12000]); return ['pv', {R:E, r, m:12, n}, `What loan can be repaid by ${n} monthly EMIs of ${rs(E, 0)} at ${r}% p.a. compounded monthly?`]; }])(); }),
+};
+/* ==== end LAB13 UPGRADE ==== */
 
 LAB.examples = EX13;
 
