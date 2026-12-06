@@ -1,0 +1,434 @@
+<section class="chap t1">
+  <div class="chead"><div><div class="cnum">Internal Assessment · Book Unit 9</div><h2>Practical (Spreadsheet) &amp; Project Work</h2>
+    <div class="sub">Marks scheme · demand &amp; supply charts · graphs, maxima &amp; minima, EXP · matrices (MMULT, MINVERSE, MDETERM) · PROB &amp; dice simulation · stock data sheet · pivot tables &amp; inferences · TREND / FORECAST · finance &amp; LPP extensions · record, project, viva</div></div><div class="cmeta">20 marks</div></div>
+
+<div class="two">
+<div class="card"><h3>🎯 Learning outcomes</h3><ul>
+<li>Plot <b>graphs of functions</b> (linear, quadratic, exponential) in a spreadsheet and read off <b>maxima/minima</b>.</li>
+<li>Show <b>demand and supply</b> on one chart and find the <b>equilibrium</b>.</li>
+<li>Do <b>matrix operations</b> (product, inverse, determinant) with array formulas.</li>
+<li><b>Simulate</b> dice rolls and compute probabilities with PROB.</li>
+<li>Build a <b>stock data sheet</b>; summarise data with <b>pivot tables</b> and charts.</li>
+<li>Draw <b>meaningful inferences</b> and <b>forecast trends</b> (TREND, FORECAST) for decisions.</li></ul></div>
+<div>
+<table>
+<tr><th>Area (weightage)</th><th>Assessment</th><th>Marks</th></tr>
+<tr><td rowspan="2"><b>1. Project work</b> (10)</td><td>Project work and record</td><td>5</td></tr>
+<tr><td>Year-end presentation / viva of the project</td><td>5</td></tr>
+<tr><td rowspan="2"><b>2. Practical work</b> (10)</td><td>Performance of practical and record</td><td>5</td></tr>
+<tr><td>Year-end test of any one practical</td><td>5</td></tr>
+<tr><td colspan="2"><b>Total internal assessment</b> (theory paper: 80, 3 hours)</td><td><b>20</b></td></tr>
+</table>
+<p style="font-size:.92em">Internal assessment is spread through the year: <b>projects + Excel-based practicals</b>. Teachers may pick from the suggested list or plan <b>activities of a similar nature</b>; for data practicals, <b>local data</b> is encouraged.</p>
+</div></div>
+<p style="font-size:.88em"><i>The book's screenshots are from Excel 2013. Every step here also says what changes in <b>Excel 365</b> and <b>Google Sheets</b> (free). Figures in sections 3–9 are the book's own data, recomputed; tables marked "illustrative" are our own practice data.</i></p>
+
+<h3 class="sh">1. The suggested practicals (2026-27 syllabus = book)</h3>
+<table>
+<tr><th style="width:3%">#</th><th style="width:27%">Practical</th><th style="width:7%">Here</th><th>Main spreadsheet tools</th><th style="width:15%">Linked theory</th></tr>
+<tr><td>1</td><td><b>Graphs of functions</b>; find maxima/minima (also exponential, demand &amp; supply)</td><td>§3, §4</td><td>Scatter / line chart, <code>EXP</code>, <code>$B$1</code> locking, Trendline, <code>MAX</code>, <code>MIN</code>, <code>INDEX</code>+<code>MATCH</code></td><td>Ch 3 (max/min), Ch 1 XI functions</td></tr>
+<tr><td>2</td><td><b>Probability and dice roll simulation</b></td><td>§6</td><td><code>PROB</code>, <code>RANDBETWEEN</code>, <code>VLOOKUP</code>, <code>COUNTIF</code>, <code>SUMPRODUCT</code></td><td>Ch 6 Probability distributions</td></tr>
+<tr><td>3</td><td><b>Matrix multiplication and inverse</b></td><td>§5</td><td><code>MMULT</code>, <code>MINVERSE</code>, <code>MDETERM</code>, <code>TRANSPOSE</code>, Ctrl+Shift+Enter</td><td>Ch 2 Matrices</td></tr>
+<tr><td>4</td><td><b>Stock market data sheet</b></td><td>§7</td><td>Stocks data type (Excel 365) / <code>GOOGLEFINANCE</code>, % change, <code>AVERAGE</code>, <code>STDEV.S</code></td><td>Ch 9 Financial maths</td></tr>
+<tr><td>5</td><td><b>Weather, price, inflation, pollution data</b> → meaningful inferences</td><td>§8</td><td>PivotTable, charts, <code>AVERAGEIF</code>, <code>CORREL</code></td><td>Ch 7, Ch 8, XI statistics</td></tr>
+<tr><td>6</td><td><b>Newspaper data</b> (traffic, sports, markets) → <b>future trends</b></td><td>§9</td><td><code>TREND</code>, <code>FORECAST.LINEAR</code>, <code>FORECAST.ETS</code>, Trendline</td><td>Ch 8 Time-based data</td></tr>
+<tr><td>+</td><td>Similar-nature activities for the other units</td><td>§10</td><td><code>PMT</code>, <code>PV</code>, <code>RRI</code>, <code>SLN</code>, <b>Solver</b> (LPP)</td><td>Ch 9, Ch 10</td></tr>
+</table>
+
+<h3 class="sh">2. Spreadsheet toolkit the book assumes</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Cell references</div><b>Relative</b> <code>A2</code> shifts when the formula is copied; <b>absolute</b> <code>$B$1</code> never shifts (press <b>F4</b> after typing the address to add the $ signs); <b>mixed</b> <code>$B1</code> / <code>B$1</code> fix only the column / only the row. The book locks the cells holding a, b, c this way before filling a formula down (Fig 36).</div>
+<div class="def"><div class="dt">Array formula</div>A formula whose answer is a <b>block</b> of cells (MMULT, MINVERSE, TREND). Excel 2019 and older: <b>select the whole output block first</b>, type the formula, press <b>Ctrl + Shift + Enter</b>; Excel shows it in braces <code>{=MMULT(…)}</code>. Pressing Enter alone shows only one value. Excel 365 and Google Sheets: type in the top-left cell and press <b>Enter</b>; the answer "spills" into the block.</div>
+</div>
+<div>
+<table>
+<tr><th>Chart</th><th>Use it for</th></tr>
+<tr><td><b>Line</b></td><td>change over time; where two curves cross (equilibrium); trend</td></tr>
+<tr><td><b>Scatter (XY)</b></td><td>graph of y = f(x) from a table; relation between two variables (correlation)</td></tr>
+<tr><td><b>Column / bar</b></td><td>comparing categories; gap between demand and supply at each price</td></tr>
+<tr><td><b>Pie</b></td><td>parts of one whole (shares, %)</td></tr>
+<tr><td><b>Histogram</b></td><td>frequency of grouped data</td></tr>
+</table>
+<table>
+<tr><th>Excel</th><th>Google Sheets</th></tr>
+<tr><td>Stocks data type (365, online)</td><td><code>=GOOGLEFINANCE("NSE:INFY","price")</code></td></tr>
+<tr><td>Data → <b>Solver</b> add-in</td><td>Solver add-on, or check the corner points by formula</td></tr>
+<tr><td><b>F9</b> recalculates random numbers</td><td>any edit recalculates (File → Settings → Calculation)</td></tr>
+<tr><td>Show formulas: <b>Ctrl + `</b></td><td>View → Show → Formulas (Ctrl + `)</td></tr>
+</table>
+</div></div>
+
+<!-- ============ 3 DEMAND & SUPPLY ============ -->
+<h3 class="sh">3. Practical: demand and supply functions on a chart</h3>
+<p><b>Aim:</b> show quantity demanded and quantity supplied against price on one chart and find the <b>equilibrium</b> (where the two curves meet). The book's advice: a <b>line chart</b> shows the equilibrium best; a <b>column chart</b> shows the <b>gap</b> between demand and supply better.</p>
+<div class="two">
+<div>
+<table class="c">
+<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>1</td><td>Price (₹)</td><td>Qty demanded</td><td>Qty supplied</td><td>Excess demand <code>=B−C</code></td></tr>
+<tr><td>2</td><td>4</td><td>150</td><td>24</td><td>126</td></tr>
+<tr><td>3</td><td>5</td><td>106</td><td>55</td><td>51</td></tr>
+<tr><td>4</td><td><b>6</b></td><td><b>80</b></td><td><b>80</b></td><td><b>0</b></td></tr>
+<tr><td>5</td><td>7</td><td>65</td><td>94</td><td>−29</td></tr>
+<tr><td>6</td><td>8</td><td>50</td><td>100</td><td>−50</td></tr>
+<tr><td>7</td><td>9</td><td>29</td><td>120</td><td>−91</td></tr>
+</table>
+<ol>
+<li>Type the three columns (book Fig 1). In D2 type <code>=B2-C2</code> and fill down to D7.</li>
+<li>Select A1:C7 → <b>Insert</b> → <b>Line</b> chart (or <b>Scatter with straight lines</b>).</li>
+<li>Add a chart title and axis titles (Chart Elements <b>+</b> → Axis Titles).</li>
+<li>Read the crossing point; check it in the table where D = 0.</li>
+</ol>
+</div>
+<div class="fig"><svg width="320" height="190" viewBox="0 0 320 190" font-family="Inter,DejaVu Sans,sans-serif" xmlns="http://www.w3.org/2000/svg"><line x1="34.0" y1="160.0" x2="34.0" y2="26.0" stroke="#eef1f8"/><text x="34.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">0</text><line x1="68.2" y1="160.0" x2="68.2" y2="26.0" stroke="#eef1f8"/><text x="68.2" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">20</text><line x1="102.5" y1="160.0" x2="102.5" y2="26.0" stroke="#eef1f8"/><text x="102.5" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">40</text><line x1="136.8" y1="160.0" x2="136.8" y2="26.0" stroke="#eef1f8"/><text x="136.8" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">60</text><line x1="171.0" y1="160.0" x2="171.0" y2="26.0" stroke="#eef1f8"/><text x="171.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">80</text><line x1="205.2" y1="160.0" x2="205.2" y2="26.0" stroke="#eef1f8"/><text x="205.2" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">100</text><line x1="239.5" y1="160.0" x2="239.5" y2="26.0" stroke="#eef1f8"/><text x="239.5" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">120</text><line x1="273.8" y1="160.0" x2="273.8" y2="26.0" stroke="#eef1f8"/><text x="273.8" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">140</text><line x1="308.0" y1="160.0" x2="308.0" y2="26.0" stroke="#eef1f8"/><text x="308.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">160</text><line x1="34.0" y1="160.0" x2="308.0" y2="160.0" stroke="#eef1f8"/><text x="31.0" y="162.5" font-size="7" fill="#64748b" text-anchor="end">0</text><line x1="34.0" y1="133.2" x2="308.0" y2="133.2" stroke="#eef1f8"/><text x="31.0" y="135.7" font-size="7" fill="#64748b" text-anchor="end">2</text><line x1="34.0" y1="106.4" x2="308.0" y2="106.4" stroke="#eef1f8"/><text x="31.0" y="108.9" font-size="7" fill="#64748b" text-anchor="end">4</text><line x1="34.0" y1="79.6" x2="308.0" y2="79.6" stroke="#eef1f8"/><text x="31.0" y="82.1" font-size="7" fill="#64748b" text-anchor="end">6</text><line x1="34.0" y1="52.8" x2="308.0" y2="52.8" stroke="#eef1f8"/><text x="31.0" y="55.3" font-size="7" fill="#64748b" text-anchor="end">8</text><line x1="34.0" y1="26.0" x2="308.0" y2="26.0" stroke="#eef1f8"/><text x="31.0" y="28.5" font-size="7" fill="#64748b" text-anchor="end">10</text><line x1="34.0" y1="160.0" x2="308.0" y2="160.0" stroke="#475569"/><line x1="34.0" y1="160.0" x2="34.0" y2="26.0" stroke="#475569"/><text x="171.0" y="186" font-size="7.5" fill="#475569" text-anchor="middle">Quantity</text><text x="9" y="93.0" font-size="7.5" fill="#475569" text-anchor="middle" transform="rotate(-90 9 93.0)">Price (₹)</text><text x="160.0" y="11" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1f2333">Demand and supply (book data)</text><polyline points="290.9,106.4 215.5,93.0 171.0,79.6 145.3,66.2 119.6,52.8 83.7,39.4" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/><circle cx="290.9" cy="106.4" r="2.2" fill="#2563eb"/><circle cx="215.5" cy="93.0" r="2.2" fill="#2563eb"/><circle cx="171.0" cy="79.6" r="2.2" fill="#2563eb"/><circle cx="145.3" cy="66.2" r="2.2" fill="#2563eb"/><circle cx="119.6" cy="52.8" r="2.2" fill="#2563eb"/><circle cx="83.7" cy="39.4" r="2.2" fill="#2563eb"/><polyline points="75.1,106.4 128.2,93.0 171.0,79.6 195.0,66.2 205.2,52.8 239.5,39.4" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round"/><circle cx="75.1" cy="106.4" r="2.2" fill="#ea580c"/><circle cx="128.2" cy="93.0" r="2.2" fill="#ea580c"/><circle cx="171.0" cy="79.6" r="2.2" fill="#ea580c"/><circle cx="195.0" cy="66.2" r="2.2" fill="#ea580c"/><circle cx="205.2" cy="52.8" r="2.2" fill="#ea580c"/><circle cx="239.5" cy="39.4" r="2.2" fill="#ea580c"/><circle cx="171.0" cy="79.6" r="3.2" fill="#fff" stroke="#e11d48" stroke-width="1.6"/><text x="200.1" y="76.2" font-size="7.5" fill="#e11d48" text-anchor="start" font-weight="700">Equilibrium (80, 6)</text><text x="270.3" y="118.5" font-size="7.5" fill="#2563eb" text-anchor="start" font-weight="700">Demand</text><text x="229.2" y="32.7" font-size="7.5" fill="#ea580c" text-anchor="end" font-weight="700">Supply</text></svg><div class="cap">Price on the vertical axis (economists' habit). Excel's scatter chart puts price on the x-axis instead (book Fig 4); the crossing point is the same.</div></div>
+</div>
+<div class="ex"><div class="q">From the table and chart above (price ₹4–₹9), write the result and inference for the record: how demand and supply move with price, the equilibrium price and quantity, and what happens below and above that price.</div>
+<div class="sol">Demand falls and supply rises as price rises. At <b>₹6</b> both are <b>80 units</b> ⇒ <span class="ans">equilibrium price ₹6, equilibrium quantity 80</span>. Below ₹6, D &gt; 0 (shortage, price tends to rise); above ₹6, D &lt; 0 (surplus, price tends to fall).</div></div>
+
+<!-- ============ 4 GRAPHS & MAX/MIN ============ -->
+<h3 class="sh">4. Practical: graphs of functions, maxima and minima</h3>
+<p><b>Aim:</b> make a table of values of a function, plot it as a <b>scatter chart</b>, and study its nature: where it rises (increasing), falls (decreasing) and turns (maximum / minimum).</p>
+<div class="def"><div class="dt">Method (every function)</div>(1) x-values in one column (step 1, or 0.5 for more detail). (2) Formula for f(x) in the next cell, using the x-cell; fill down. (3) Select both columns → <b>Insert → Scatter</b> (smooth lines with markers). (4) Read the turning points; confirm with <code>=MAX(…)</code> / <code>=MIN(…)</code> and, for Class XII, with calculus: f′(x) = 0 (Chapter 3).</div>
+
+<h4 class="ssh">(a) Linear function f(x) = 3x − 3 (book Figs 31–33)</h4>
+<div class="two">
+<div><p>A2:A7 = 0, 1, …, 5; in B2 type <code>=3*A2-3</code> and fill down ⇒ <b>−3, 0, 3, 6, 9, 12</b>. The scatter chart is a <b>straight line</b> rising by 3 for every step of 1 (slope 3). A linear function has <b>no</b> maximum or minimum on R.</p></div>
+<div class="ex" style="margin:0"><div class="q">Book's pay example: Company 1 pays $450 a week; Company 2 pays $10 an hour; both want 40 hours a week. Which pays better?</div>
+<div class="sol">Company 2: pay = 10h (linear). For h = 40: 10 × 40 = $400 &lt; $450 ⇒ <span class="ans">Company 1</span>. (They are equal only at h = 45 hours.)</div></div>
+</div>
+
+<h4 class="ssh">(b) Quadratic f(x) = ax<sup>2</sup> + bx + c with a = 1, b = 4, c = 2 (book Figs 34–37)</h4>
+<div class="two">
+<div>
+<table class="c">
+<tr><th></th><th>A</th><th>B</th><th>D (x)</th><th>E: f(x)</th></tr>
+<tr><td>1</td><td>a</td><td>1</td><td>x</td><td>f(x)</td></tr>
+<tr><td>2</td><td>b</td><td>4</td><td>−5</td><td>7</td></tr>
+<tr><td>3</td><td>c</td><td>2</td><td>−4</td><td>2</td></tr>
+<tr><td>4</td><td></td><td></td><td>−3</td><td>−1</td></tr>
+<tr><td>5</td><td></td><td></td><td><b>−2</b></td><td><b>−2</b></td></tr>
+<tr><td>6</td><td></td><td></td><td>−1</td><td>−1</td></tr>
+<tr><td>7–12</td><td></td><td></td><td>0 … 5</td><td>2, 7, 14, 23, 34, 47</td></tr>
+</table>
+<p style="font-size:.92em">E2: <code>=$B$1*D2^2+$B$2*D2+$B$3</code>, fill down. (Without the $ signs the a, b, c references slide down to empty cells: the book's reason for "locking".) Smallest value: <code>=MIN(E2:E12)</code> → −2; its x: <code>=INDEX(D2:D12,MATCH(MIN(E2:E12),E2:E12,0))</code> → −2.</p>
+</div>
+<div class="fig"><svg width="300" height="190" viewBox="0 0 300 190" font-family="Inter,DejaVu Sans,sans-serif" xmlns="http://www.w3.org/2000/svg"><line x1="34.0" y1="160.0" x2="34.0" y2="26.0" stroke="#eef1f8"/><text x="34.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">-6</text><line x1="76.3" y1="160.0" x2="76.3" y2="26.0" stroke="#eef1f8"/><text x="76.3" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">-4</text><line x1="118.7" y1="160.0" x2="118.7" y2="26.0" stroke="#eef1f8"/><text x="118.7" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">-2</text><line x1="161.0" y1="160.0" x2="161.0" y2="26.0" stroke="#eef1f8"/><text x="161.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">0</text><line x1="203.3" y1="160.0" x2="203.3" y2="26.0" stroke="#eef1f8"/><text x="203.3" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">2</text><line x1="245.7" y1="160.0" x2="245.7" y2="26.0" stroke="#eef1f8"/><text x="245.7" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">4</text><line x1="288.0" y1="160.0" x2="288.0" y2="26.0" stroke="#eef1f8"/><text x="288.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">6</text><line x1="34.0" y1="160.0" x2="288.0" y2="160.0" stroke="#eef1f8"/><text x="31.0" y="162.5" font-size="7" fill="#64748b" text-anchor="end">-10</text><line x1="34.0" y1="137.7" x2="288.0" y2="137.7" stroke="#eef1f8"/><text x="31.0" y="140.2" font-size="7" fill="#64748b" text-anchor="end">0</text><line x1="34.0" y1="115.3" x2="288.0" y2="115.3" stroke="#eef1f8"/><text x="31.0" y="117.8" font-size="7" fill="#64748b" text-anchor="end">10</text><line x1="34.0" y1="93.0" x2="288.0" y2="93.0" stroke="#eef1f8"/><text x="31.0" y="95.5" font-size="7" fill="#64748b" text-anchor="end">20</text><line x1="34.0" y1="70.7" x2="288.0" y2="70.7" stroke="#eef1f8"/><text x="31.0" y="73.2" font-size="7" fill="#64748b" text-anchor="end">30</text><line x1="34.0" y1="48.3" x2="288.0" y2="48.3" stroke="#eef1f8"/><text x="31.0" y="50.8" font-size="7" fill="#64748b" text-anchor="end">40</text><line x1="34.0" y1="26.0" x2="288.0" y2="26.0" stroke="#eef1f8"/><text x="31.0" y="28.5" font-size="7" fill="#64748b" text-anchor="end">50</text><line x1="34.0" y1="160.0" x2="288.0" y2="160.0" stroke="#475569"/><line x1="34.0" y1="160.0" x2="34.0" y2="26.0" stroke="#475569"/><line x1="34.0" y1="137.7" x2="288.0" y2="137.7" stroke="#94a3b8" stroke-width="0.9"/><line x1="161.0" y1="160.0" x2="161.0" y2="26.0" stroke="#94a3b8" stroke-width="0.9"/><text x="161.0" y="186" font-size="7.5" fill="#475569" text-anchor="middle">x</text><text x="9" y="93.0" font-size="7.5" fill="#475569" text-anchor="middle" transform="rotate(-90 9 93.0)">f(x)</text><text x="150.0" y="11" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1f2333">f(x) = x<tspan baseline-shift="super" font-size="6">2</tspan> + 4x + 2  (book Fig 37)</text><polyline points="55.2,122.0 76.3,133.2 97.5,139.9 118.7,142.1 139.8,139.9 161.0,133.2 182.2,122.0 203.3,106.4 224.5,86.3 245.7,61.7 266.8,32.7" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/><circle cx="55.2" cy="122.0" r="2.2" fill="#2563eb"/><circle cx="76.3" cy="133.2" r="2.2" fill="#2563eb"/><circle cx="97.5" cy="139.9" r="2.2" fill="#2563eb"/><circle cx="118.7" cy="142.1" r="2.2" fill="#2563eb"/><circle cx="139.8" cy="139.9" r="2.2" fill="#2563eb"/><circle cx="161.0" cy="133.2" r="2.2" fill="#2563eb"/><circle cx="182.2" cy="122.0" r="2.2" fill="#2563eb"/><circle cx="203.3" cy="106.4" r="2.2" fill="#2563eb"/><circle cx="224.5" cy="86.3" r="2.2" fill="#2563eb"/><circle cx="245.7" cy="61.7" r="2.2" fill="#2563eb"/><circle cx="266.8" cy="32.7" r="2.2" fill="#2563eb"/><circle cx="118.7" cy="142.1" r="3.2" fill="#fff" stroke="#e11d48" stroke-width="1.6"/><text x="118.7" y="154.1" font-size="7.5" fill="#e11d48" font-weight="700" text-anchor="middle">minimum (−2, −2)</text></svg><div class="cap">a = 1 &gt; 0 ⇒ parabola opens upward ⇒ a minimum. Change B1 to −1 and the chart flips (opens downward, maximum).</div></div>
+</div>
+<div class="ex"><div class="q">The sheet shows f(x) = x<sup>2</sup> + 4x + 2 has its smallest value −2 at x = −2. Confirm this minimum with calculus.</div>
+<div class="sol">f′(x) = 2x + 4 = 0 ⇒ x = −2; f″(x) = 2 &gt; 0 ⇒ minimum; f(−2) = 4 − 8 + 2 = <span class="ans">−2</span>. Same as the table and the chart.</div></div>
+
+<div class="two">
+<div class="ex" style="margin:0"><div class="q">Business use (practice sheet): profit P(x) = −2x<sup>2</sup> + 40x − 50 (₹ thousand) for x = 0, 2, …, 20 hundred units. Find the most profitable output.</div>
+<div class="sol">A2:A12 = 0, 2, …, 20; B2 <code>=-2*A2^2+40*A2-50</code> ⇒ −50, 22, 78, 118, 142, <b>150</b>, 142, 118, 78, 22, −50. <code>=MAX(B2:B12)</code> = 150 at x = 10. Calculus: P′ = −4x + 40 = 0 ⇒ x = 10. <span class="ans">Max profit ₹150 thousand at 10 hundred units</span>.</div></div>
+<div class="fig" style="margin:0"><svg width="300" height="190" viewBox="0 0 300 190" font-family="Inter,DejaVu Sans,sans-serif" xmlns="http://www.w3.org/2000/svg"><line x1="34.0" y1="160.0" x2="34.0" y2="26.0" stroke="#eef1f8"/><text x="34.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">-1</text><line x1="76.3" y1="160.0" x2="76.3" y2="26.0" stroke="#eef1f8"/><text x="76.3" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">0</text><line x1="118.7" y1="160.0" x2="118.7" y2="26.0" stroke="#eef1f8"/><text x="118.7" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">1</text><line x1="161.0" y1="160.0" x2="161.0" y2="26.0" stroke="#eef1f8"/><text x="161.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">2</text><line x1="203.3" y1="160.0" x2="203.3" y2="26.0" stroke="#eef1f8"/><text x="203.3" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">3</text><line x1="245.7" y1="160.0" x2="245.7" y2="26.0" stroke="#eef1f8"/><text x="245.7" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">4</text><line x1="288.0" y1="160.0" x2="288.0" y2="26.0" stroke="#eef1f8"/><text x="288.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">5</text><line x1="34.0" y1="160.0" x2="288.0" y2="160.0" stroke="#eef1f8"/><text x="31.0" y="162.5" font-size="7" fill="#64748b" text-anchor="end">-6</text><line x1="34.0" y1="137.7" x2="288.0" y2="137.7" stroke="#eef1f8"/><text x="31.0" y="140.2" font-size="7" fill="#64748b" text-anchor="end">-3</text><line x1="34.0" y1="115.3" x2="288.0" y2="115.3" stroke="#eef1f8"/><text x="31.0" y="117.8" font-size="7" fill="#64748b" text-anchor="end">0</text><line x1="34.0" y1="93.0" x2="288.0" y2="93.0" stroke="#eef1f8"/><text x="31.0" y="95.5" font-size="7" fill="#64748b" text-anchor="end">3</text><line x1="34.0" y1="70.7" x2="288.0" y2="70.7" stroke="#eef1f8"/><text x="31.0" y="73.2" font-size="7" fill="#64748b" text-anchor="end">6</text><line x1="34.0" y1="48.3" x2="288.0" y2="48.3" stroke="#eef1f8"/><text x="31.0" y="50.8" font-size="7" fill="#64748b" text-anchor="end">9</text><line x1="34.0" y1="26.0" x2="288.0" y2="26.0" stroke="#eef1f8"/><text x="31.0" y="28.5" font-size="7" fill="#64748b" text-anchor="end">12</text><line x1="34.0" y1="160.0" x2="288.0" y2="160.0" stroke="#475569"/><line x1="34.0" y1="160.0" x2="34.0" y2="26.0" stroke="#475569"/><line x1="34.0" y1="115.3" x2="288.0" y2="115.3" stroke="#94a3b8" stroke-width="0.9"/><line x1="76.3" y1="160.0" x2="76.3" y2="26.0" stroke="#94a3b8" stroke-width="0.9"/><text x="161.0" y="186" font-size="7.5" fill="#475569" text-anchor="middle">x</text><text x="9" y="93.0" font-size="7.5" fill="#475569" text-anchor="middle" transform="rotate(-90 9 93.0)">f(x)</text><text x="150.0" y="11" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1f2333">f(x) = x<tspan baseline-shift="super" font-size="6">3</tspan> − 6x<tspan baseline-shift="super" font-size="6">2</tspan> + 9x + 1  (step 0.5)</text><polyline points="55.2,153.5 56.9,148.7 58.7,144.1 60.5,139.7 62.2,135.5 64.0,131.4 65.8,127.5 67.5,123.9 69.3,120.3 71.0,117.0 72.8,113.8 74.6,110.8 76.3,107.9 78.1,105.2 79.9,102.6 81.6,100.2 83.4,97.9 85.2,95.8 86.9,93.8 88.7,92.0 90.4,90.2 92.2,88.7 94.0,87.2 95.7,85.8 97.5,84.6 99.3,83.5 101.0,82.5 102.8,81.6 104.6,80.9 106.3,80.2 108.1,79.6 109.8,79.1 111.6,78.8 113.4,78.5 115.1,78.3 116.9,78.2 118.7,78.1 120.4,78.1 122.2,78.3 124.0,78.4 125.7,78.7 127.5,79.0 129.2,79.4 131.0,79.8 132.8,80.3 134.5,80.9 136.3,81.4 138.1,82.1 139.8,82.8 141.6,83.5 143.4,84.2 145.1,85.0 146.9,85.8 148.7,86.7 150.4,87.5 152.2,88.4 153.9,89.3 155.7,90.2 157.5,91.1 159.2,92.1 161.0,93.0 162.8,93.9 164.5,94.9 166.3,95.8 168.1,96.7 169.8,97.6 171.6,98.5 173.3,99.3 175.1,100.2 176.9,101.0 178.6,101.8 180.4,102.5 182.2,103.2 183.9,103.9 185.7,104.6 187.5,105.1 189.2,105.7 191.0,106.2 192.8,106.6 194.5,107.0 196.3,107.3 198.0,107.6 199.8,107.7 201.6,107.9 203.3,107.9 205.1,107.8 206.9,107.7 208.6,107.5 210.4,107.2 212.2,106.9 213.9,106.4 215.7,105.8 217.4,105.1 219.2,104.4 221.0,103.5 222.7,102.5 224.5,101.4 226.3,100.2 228.0,98.8 229.8,97.3 231.6,95.8 233.3,94.0 235.1,92.2 236.8,90.2 238.6,88.1 240.4,85.8 242.1,83.4 243.9,80.8 245.7,78.1 247.4,75.2 249.2,72.2 251.0,69.0 252.7,65.7 254.5,62.1 256.2,58.5 258.0,54.6 259.8,50.5 261.5,46.3 263.3,41.9 265.1,37.3 266.8,32.5" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/><circle cx="55.2" cy="153.5" r="2.2" fill="#7c3aed"/><circle cx="76.3" cy="107.9" r="2.2" fill="#7c3aed"/><circle cx="97.5" cy="84.6" r="2.2" fill="#7c3aed"/><circle cx="118.7" cy="78.1" r="2.2" fill="#7c3aed"/><circle cx="139.8" cy="82.8" r="2.2" fill="#7c3aed"/><circle cx="161.0" cy="93.0" r="2.2" fill="#7c3aed"/><circle cx="182.2" cy="103.2" r="2.2" fill="#7c3aed"/><circle cx="203.3" cy="107.9" r="2.2" fill="#7c3aed"/><circle cx="224.5" cy="101.4" r="2.2" fill="#7c3aed"/><circle cx="245.7" cy="78.1" r="2.2" fill="#7c3aed"/><circle cx="266.8" cy="32.5" r="2.2" fill="#7c3aed"/><circle cx="118.7" cy="78.1" r="3.2" fill="#fff" stroke="#e11d48" stroke-width="1.6"/><text x="118.7" y="70.1" font-size="7.5" fill="#e11d48" font-weight="700" text-anchor="middle">local max (1, 5)</text><circle cx="203.3" cy="107.9" r="3.2" fill="#fff" stroke="#059669" stroke-width="1.6"/><text x="203.3" y="120.9" font-size="7.5" fill="#059669" font-weight="700" text-anchor="middle">local min (3, 1)</text></svg><div class="cap">Turning points show where the column of values changes from rising to falling (max) or falling to rising (min).</div></div>
+</div>
+<div class="trap"><h4>🪤 Local vs overall (MAX/MIN trap)</h4>For f(x) = x<sup>3</sup> − 6x<sup>2</sup> + 9x + 1 on −0.5 ≤ x ≤ 4.5 (step 0.5) the table is −5.125, 1, 4.125, <b>5</b>, 4.375, 3, 1.625, <b>1</b>, 1.875, 5, 11.125. <code>=MAX(…)</code> returns 11.125 (the end x = 4.5), not the <b>local maximum 5 at x = 1</b>; <code>=MIN(…)</code> returns −5.125 (the end x = −0.5), not the <b>local minimum 1 at x = 3</b>. Read local turning points from the <b>pattern</b> (rise → fall, fall → rise) and confirm with f′(x) = 3x<sup>2</sup> − 12x + 9 = 3(x − 1)(x − 3) = 0.</div>
+
+<h4 class="ssh">(c) Exponential function y = e<sup>x</sup> (book Figs 38–43)</h4>
+<div class="two">
+<div>
+<p><code>=EXP(number)</code> returns e<sup>number</sup>, e ≈ 2.718282 (Euler's number). x = 1 … 13 in A3:A15; B3 <code>=EXP(A3)</code>, fill down (the book types <code>=EXP(1)</code>, <code>=EXP(2)</code>… one by one; using the cell is faster). Insert → Scatter. Right-click the curve → <b>Add Trendline</b> → <b>Exponential</b> (tick "Display equation" to see y = e<sup>x</sup>).</p>
+<p>For other bases use <code>=2^A3</code> or <code>=POWER(2,A3)</code>. Uses: population and bacteria growth, compound interest, spread of a disease.</p>
+</div>
+<table class="c">
+<tr><th>x</th><th>=EXP(x)</th><th>x</th><th>=EXP(x)</th></tr>
+<tr><td>1</td><td>2.718282</td><td>8</td><td>2,980.958</td></tr>
+<tr><td>2</td><td>7.389056</td><td>9</td><td>8,103.084</td></tr>
+<tr><td>3</td><td>20.08554</td><td>10</td><td>22,026.47</td></tr>
+<tr><td>4</td><td>54.59815</td><td>11</td><td>59,874.14</td></tr>
+<tr><td>5</td><td>148.4132</td><td>12</td><td>1,62,754.8</td></tr>
+<tr><td>6</td><td>403.4288</td><td>13</td><td>4,42,413.4</td></tr>
+<tr><td>7</td><td>1,096.633</td><td colspan="2" style="font-size:.9em">always increasing, no max/min</td></tr>
+</table>
+</div>
+
+<!-- ============ 5 MATRICES ============ -->
+<h3 class="sh">5. Practical: matrix operations (multiplication, inverse, determinant)</h3>
+<div class="two">
+<div>
+<h4 class="ssh">(a) Product with MMULT (book Figs 5–9)</h4>
+<ol>
+<li>Matrix A in <b>A2:C4</b>, matrix B in <b>G2:I4</b>.</li>
+<li>Check: columns of A (3) = rows of B (3) ⇒ AB is 3 × 3.</li>
+<li>Select the 3 × 3 output block <b>C8:E10</b>; type <code>=MMULT(A2:C4,G2:I4)</code> (array1 = A, array2 = B).</li>
+<li>Press <b>Ctrl + Shift + Enter</b> (Excel 365 / Sheets: Enter).</li>
+</ol>
+</div>
+<table class="c">
+<tr><th>A</th><th>B</th><th>AB (book Fig 9)</th></tr>
+<tr><td>1 2 4<br>3 2 8<br>2 4 9</td><td>2 3 5<br>2 6 7<br>1 2 8</td><td><b>10 23 51<br>18 37 93<br>21 48 110</b></td></tr>
+<tr><th colspan="2">BA: <code>=MMULT(G2:I4,A2:C4)</code></th><th>|A|, |B|, |AB| by MDETERM</th></tr>
+<tr><td colspan="2">21 30 77<br>34 44 119<br>23 38 92</td><td>−4, 31, −124</td></tr>
+</table>
+</div>
+<div class="ex"><div class="q">A = [1 2 4; 3 2 8; 2 4 9] and B = [2 3 5; 2 6 7; 1 2 8] (rows separated by ;). From the sheet: (i) check the first entry of AB by hand (ii) compare AB with BA (iii) compare |AB| with |A| × |B| using MDETERM.</div>
+<div class="sol">Row 1 of A × column 1 of B: 1·2 + 2·2 + 4·1 = 10 ✔. BA ≠ AB ⇒ <b>matrix multiplication is not commutative</b>. <code>=MDETERM(A2:C4)</code> = −4, <code>=MDETERM(G2:I4)</code> = 31, <code>=MDETERM(C8:E10)</code> = −124 = (−4)(31) ⇒ <span class="ans">|AB| = |A||B|</span>.</div></div>
+
+<div class="two">
+<div>
+<h4 class="ssh">(b) Inverse with MINVERSE (book Figs 10–12)</h4>
+<ol>
+<li>Matrix in <b>B2:D4</b>: rows (−2, 1, 3), (−4, 0, 5), (3, 5, 2).</li>
+<li>First test <code>=MDETERM(B2:D4)</code> = <b>13</b> ≠ 0 ⇒ the inverse exists.</li>
+<li>Select <b>F2:H4</b>, type <code>=MINVERSE(B2:D4)</code>, Ctrl + Shift + Enter.</li>
+<li>Check: <code>=MMULT(B2:D4,F2:H4)</code> gives I (a tiny value like 1E-16 is round-off, read it as 0).</li>
+</ol>
+</div>
+<table class="c">
+<tr><th>Excel shows (Fig 12)</th><th>Exact = <span class="fr"><span>1</span><span>13</span></span> adj A</th></tr>
+<tr><td>−1.92308 &nbsp; 1 &nbsp; 0.384615<br>1.769231 &nbsp; −1 &nbsp; −0.15385<br>−1.53846 &nbsp; 1 &nbsp; 0.307692</td><td><span class="fr"><span>1</span><span>13</span></span> × <br>−25 &nbsp; 13 &nbsp; 5<br>23 &nbsp; −13 &nbsp; −2<br>−20 &nbsp; 13 &nbsp; 4</td></tr>
+</table>
+</div>
+<div class="ex"><div class="q">Use the sheet to solve 2x + y + z = 7, x − y + z = 2, 3x + 2y − z = 4 (matrix method, Chapter 2).</div>
+<div class="sol">Coefficients in B2:D4, constants 7, 2, 4 in F2:F4. |A| = <code>=MDETERM(B2:D4)</code> = 7 ≠ 0. Select H2:H4 and enter <code>=MMULT(MINVERSE(B2:D4),F2:F4)</code> ⇒ X = A<sup>−1</sup>B = <span class="ans">x = 1, y = 2, z = 3</span>. Check: 2 + 2 + 3 = 7, 1 − 2 + 3 = 2, 3 + 4 − 3 = 4 ✔.</div></div>
+<div class="tip"><h4>💡 More matrix formulas</h4><code>=TRANSPOSE(A2:C4)</code> (array) gives A′ · <code>=A2:C4+G2:I4</code> (array) gives A + B · <code>=3*A2:C4</code> gives 3A · <code>=MUNIT(3)</code> gives I<sub>3</sub> (Excel 365). Errors: <b>#VALUE!</b> = sizes do not match; <b>#NUM!</b> from MINVERSE = singular matrix (|A| = 0).</div>
+
+<!-- ============ 6 PROBABILITY ============ -->
+<h3 class="sh">6. Practical: probability and dice-roll simulation</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">PROB function</div><code>=PROB(x_range, prob_range, [lower_limit], [upper_limit])</code>: Probability that X lies between the lower and upper limits (both <b>included</b>). Without an upper limit it gives P(X = lower_limit). The probabilities must lie in [0, 1] and add up to 1, otherwise <b>#NUM!</b>.</div>
+<p><b>Book example (Figs 13–15):</b> grades 50, 60, 70, 80, 90, 100 in A2:A7 with probabilities 0.5, 0.1, 0.25, 0.1, 0.04, 0.01 in B2:B7 (total 1).</p>
+</div>
+<div class="ex" style="margin:0"><div class="q">For the grade table (grades 50, 60, 70, 80, 90, 100 with probabilities 0.5, 0.1, 0.25, 0.1, 0.04, 0.01), what does C2: <code>=PROB(A2:A7,B2:B7,50,80)</code> return? Also find P(X = 80), P(70 ≤ X ≤ 100) and the mean, variance and SD of the grade with SUMPRODUCT.</div>
+<div class="sol">P(50 ≤ X ≤ 80) = 0.5 + 0.1 + 0.25 + 0.1 = <span class="ans">0.95</span> (book ✔).<br>
+<code>=PROB(A2:A7,B2:B7,80)</code> = P(X = 80) = 0.1; <code>=PROB(A2:A7,B2:B7,70,100)</code> = 0.40.<br>
+Mean (Chapter 6): <code>=SUMPRODUCT(A2:A7,B2:B7)</code> = Σ xP(x) = <span class="ans">61.1</span>; variance <code>=SUMPRODUCT(A2:A7^2,B2:B7)-61.1^2</code> = 3899 − 3733.21 = 165.79; SD ≈ 12.88.</div></div>
+</div>
+
+<h4 class="ssh">Dice-roll simulation (book Figs 16–30)</h4>
+<div class="two">
+<div>
+<ol>
+<li><b>Die faces:</b> Insert → Symbol → font <b>Segoe UI Symbol</b> → pick the six die faces. Put numbers 1–6 in <b>A3:A8</b> and one face beside each in <b>B3:B8</b>.</li>
+<li><b>Roll:</b> D3 <code>=RANDBETWEEN(1,6)</code> (bottom 1, top 6); second die in E3.</li>
+<li><b>Show the face:</b> D4 <code>=VLOOKUP(D3,$A$3:$B$8,2,FALSE)</code> (value, table locked with F4, column 2, FALSE = exact match); same in E4 for E3.</li>
+<li>Enlarge the font (Home → font size) so the faces look like dice.</li>
+<li>Copy a die and paste it as a <b>linked picture</b> on another sheet; its formula bar shows <code>=Sheet5!$D$4</code>. Press <b>F9</b> to roll again.</li>
+</ol>
+<p style="font-size:.9em">Short cut (not in the book): <code>=UNICHAR(9855+D3)</code> draws the face directly (9856 is the code of the "one" face).</p>
+</div>
+<div>
+<div class="def"><div class="dt">VLOOKUP function</div><code>=VLOOKUP(value, table, col_index, [range_lookup])</code> Looks for <b>value</b> in the first column of <b>table</b> and returns the entry from column <b>col_index</b> of that row. range_lookup: TRUE = approximate (default), FALSE = exact.</div>
+<p><b>Turn it into an experiment:</b> A2:A601 <code>=RANDBETWEEN(1,6)</code> (600 rolls); faces 1–6 in C2:C7; frequency D2 <code>=COUNTIF($A$2:$A$601,C2)</code>; relative frequency E2 <code>=D2/600</code>. Each should be near 1/6 ≈ 0.1667, and <code>=AVERAGE(A2:A601)</code> near 3.5 (<b>law of large numbers</b>).</p>
+<table class="c">
+<tr><th>Face</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>60 rolls (one run)</td><td>11</td><td>10</td><td>8</td><td>9</td><td>12</td><td>10</td></tr>
+</table>
+<p style="font-size:.88em">Illustrative run: relative frequencies 0.13–0.20, mean 3.52. Your numbers will differ every time; more rolls ⇒ closer to 1/6.</p>
+</div></div>
+<div class="two">
+<div class="fig" style="margin:0"><svg width="300" height="170" viewBox="0 0 300 170" font-family="Inter,DejaVu Sans,sans-serif" xmlns="http://www.w3.org/2000/svg"><line x1="34.0" y1="140.0" x2="288.0" y2="140.0" stroke="#eef1f8"/><text x="31.0" y="142.5" font-size="7" fill="#64748b" text-anchor="end">0</text><line x1="34.0" y1="123.7" x2="288.0" y2="123.7" stroke="#eef1f8"/><text x="31.0" y="126.2" font-size="7" fill="#64748b" text-anchor="end">1</text><line x1="34.0" y1="107.4" x2="288.0" y2="107.4" stroke="#eef1f8"/><text x="31.0" y="109.9" font-size="7" fill="#64748b" text-anchor="end">2</text><line x1="34.0" y1="91.1" x2="288.0" y2="91.1" stroke="#eef1f8"/><text x="31.0" y="93.6" font-size="7" fill="#64748b" text-anchor="end">3</text><line x1="34.0" y1="74.9" x2="288.0" y2="74.9" stroke="#eef1f8"/><text x="31.0" y="77.4" font-size="7" fill="#64748b" text-anchor="end">4</text><line x1="34.0" y1="58.6" x2="288.0" y2="58.6" stroke="#eef1f8"/><text x="31.0" y="61.1" font-size="7" fill="#64748b" text-anchor="end">5</text><line x1="34.0" y1="42.3" x2="288.0" y2="42.3" stroke="#eef1f8"/><text x="31.0" y="44.8" font-size="7" fill="#64748b" text-anchor="end">6</text><line x1="34.0" y1="26.0" x2="288.0" y2="26.0" stroke="#eef1f8"/><text x="31.0" y="28.5" font-size="7" fill="#64748b" text-anchor="end">7</text><line x1="34.0" y1="140.0" x2="288.0" y2="140.0" stroke="#475569"/><line x1="34.0" y1="140.0" x2="34.0" y2="26.0" stroke="#475569"/><text x="161.0" y="166" font-size="7.5" fill="#475569" text-anchor="middle">Sum of the two dice</text><text x="9" y="83.0" font-size="7.5" fill="#475569" text-anchor="middle" transform="rotate(-90 9 83.0)">Ways</text><text x="150.0" y="11" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1f2333">Sum of two dice: ways out of 36</text><rect x="39.6" y="123.7" width="16" height="16.3" fill="#7c3aed" rx="2"/><text x="47.6" y="150.0" font-size="7" fill="#475569" text-anchor="middle">2</text><text x="47.6" y="121.2" font-size="6.3" fill="#1f2333" text-anchor="middle">1/36</text><rect x="62.3" y="107.4" width="16" height="32.6" fill="#7c3aed" rx="2"/><text x="70.3" y="150.0" font-size="7" fill="#475569" text-anchor="middle">3</text><text x="70.3" y="104.9" font-size="6.3" fill="#1f2333" text-anchor="middle">2/36</text><rect x="85.0" y="91.1" width="16" height="48.9" fill="#7c3aed" rx="2"/><text x="93.0" y="150.0" font-size="7" fill="#475569" text-anchor="middle">4</text><text x="93.0" y="88.6" font-size="6.3" fill="#1f2333" text-anchor="middle">3/36</text><rect x="107.6" y="74.9" width="16" height="65.1" fill="#7c3aed" rx="2"/><text x="115.6" y="150.0" font-size="7" fill="#475569" text-anchor="middle">5</text><text x="115.6" y="72.4" font-size="6.3" fill="#1f2333" text-anchor="middle">4/36</text><rect x="130.3" y="58.6" width="16" height="81.4" fill="#7c3aed" rx="2"/><text x="138.3" y="150.0" font-size="7" fill="#475569" text-anchor="middle">6</text><text x="138.3" y="56.1" font-size="6.3" fill="#1f2333" text-anchor="middle">5/36</text><rect x="153.0" y="42.3" width="16" height="97.7" fill="#e11d48" rx="2"/><text x="161.0" y="150.0" font-size="7" fill="#475569" text-anchor="middle">7</text><text x="161.0" y="39.8" font-size="6.3" fill="#1f2333" text-anchor="middle">6/36</text><rect x="175.7" y="58.6" width="16" height="81.4" fill="#7c3aed" rx="2"/><text x="183.7" y="150.0" font-size="7" fill="#475569" text-anchor="middle">8</text><text x="183.7" y="56.1" font-size="6.3" fill="#1f2333" text-anchor="middle">5/36</text><rect x="198.4" y="74.9" width="16" height="65.1" fill="#7c3aed" rx="2"/><text x="206.4" y="150.0" font-size="7" fill="#475569" text-anchor="middle">9</text><text x="206.4" y="72.4" font-size="6.3" fill="#1f2333" text-anchor="middle">4/36</text><rect x="221.0" y="91.1" width="16" height="48.9" fill="#7c3aed" rx="2"/><text x="229.0" y="150.0" font-size="7" fill="#475569" text-anchor="middle">10</text><text x="229.0" y="88.6" font-size="6.3" fill="#1f2333" text-anchor="middle">3/36</text><rect x="243.7" y="107.4" width="16" height="32.6" fill="#7c3aed" rx="2"/><text x="251.7" y="150.0" font-size="7" fill="#475569" text-anchor="middle">11</text><text x="251.7" y="104.9" font-size="6.3" fill="#1f2333" text-anchor="middle">2/36</text><rect x="266.4" y="123.7" width="16" height="16.3" fill="#7c3aed" rx="2"/><text x="274.4" y="150.0" font-size="7" fill="#475569" text-anchor="middle">12</text><text x="274.4" y="121.2" font-size="6.3" fill="#1f2333" text-anchor="middle">1/36</text></svg><div class="cap">Two dice: <code>=RANDBETWEEN(1,6)+RANDBETWEEN(1,6)</code>; compare your frequency chart with this shape.</div></div>
+<div class="ex" style="margin:0"><div class="q">What should 3,600 rolls of two dice show for the sum 7? For a sum of 2?</div>
+<div class="sol">P(7) = 6/36 = 1/6 ⇒ about 3600/6 = <span class="ans">600 sevens</span>; P(2) = 1/36 ⇒ about <span class="ans">100</span>. 7 is the most likely sum (mode); the chart is symmetric about 7, so the mean sum is 7.</div></div>
+</div>
+<div class="trap"><h4>🪤 Simulation slips</h4><ul>
+<li>RANDBETWEEN changes on every recalculation: to keep one run for your record, copy → <b>Paste Special → Values</b>.</li>
+<li>VLOOKUP without <code>$</code> on the table ⇒ the table slides when copied ⇒ <b>#N/A</b>. Without FALSE it may pick a wrong row in unsorted tables.</li>
+<li>PROB with probabilities not adding to 1 ⇒ #NUM!.</li></ul></div>
+
+<!-- ============ 7 STOCK ============ -->
+<h3 class="sh">7. Practical: stock market data sheet</h3>
+<div class="two">
+<div>
+<p><b>Excel 365 (book Figs A, 44–51):</b> type company names or ticker symbols in a column → select them → <b>Data → Stocks</b> (data type). A bank-building icon shows each cell is now <b>linked to an online source</b>. Click the <b>Insert Data</b> button and pick fields: Price, Change, 52-week high, Volume … each goes in the next column. Formula form: <code>=A2.Price</code>. In a table, typing a field name (e.g. Change) as a column heading fills it. <b>Geography</b> works the same way (country/city → Population, Area…).</p>
+<p><b>Google Sheets:</b> <code>=GOOGLEFINANCE("NSE:INFY","price")</code>; history: <code>=GOOGLEFINANCE("NSE:INFY","close",DATE(2026,11,2),10)</code>. Offline: copy 10–20 days of closing prices from the newspaper.</p>
+</div>
+<div>
+<table class="c">
+<tr><th></th><th>A Day</th><th>B Close (₹)</th><th>C % change</th><th>D 3-day avg</th></tr>
+<tr><td>2</td><td>1</td><td>1,520</td><td>—</td><td>—</td></tr>
+<tr><td>3</td><td>2</td><td>1,538</td><td>1.18</td><td>—</td></tr>
+<tr><td>4</td><td>3</td><td>1,531</td><td>−0.46</td><td>1,529.67</td></tr>
+<tr><td>5</td><td>4</td><td>1,550</td><td>1.24</td><td>1,539.67</td></tr>
+<tr><td>6</td><td>5</td><td>1,562</td><td>0.77</td><td>1,547.67</td></tr>
+<tr><td>7</td><td>6</td><td>1,548</td><td>−0.90</td><td>1,553.33</td></tr>
+<tr><td>8</td><td>7</td><td>1,575</td><td>1.74</td><td>1,561.67</td></tr>
+<tr><td>9</td><td>8</td><td>1,590</td><td>0.95</td><td>1,571.00</td></tr>
+<tr><td>10</td><td>9</td><td>1,583</td><td>−0.44</td><td>1,582.67</td></tr>
+<tr><td>11</td><td>10</td><td>1,601</td><td>1.14</td><td>1,591.33</td></tr>
+</table>
+<p style="font-size:.85em;text-align:center">Illustrative closing prices of one share.</p>
+</div></div>
+<div class="ex"><div class="q">For the closing prices above: give the formulas for columns C (% change) and D (3-day average); find the highest and lowest close, the mean and SD of the % change and the overall % change; state the inference.</div>
+<div class="sol">C3 <code>=(B3-B2)/B2*100</code>; D4 <code>=AVERAGE(B2:B4)</code> (fill down: a moving average smooths daily ups and downs). Summary: <code>=MAX(B2:B11)</code> = 1,601, <code>=MIN(B2:B11)</code> = 1,520, <code>=AVERAGE(C3:C11)</code> = 0.58 % a day, <code>=STDEV.S(C3:C11)</code> = 0.93 % (volatility, a measure of risk), overall change <code>=(B11-B2)/B2*100</code> = 5.33 %. <span class="ans">Inference: an upward trend (the 3-day average rises every day) with small daily swings.</span> Draw a line chart of B and D together.</div></div>
+
+<!-- ============ 8 DATA → INFERENCE ============ -->
+<h3 class="sh">8. Practical: weather, price, inflation, pollution data → inferences</h3>
+<p><b>Data analysis</b> = cleaning, transforming and modelling data to find useful information for decisions. The book's phases (Fig 52):</p>
+<div class="flow"><span class="step">Data requirements</span><span class="arr">→</span><span class="step">Collection</span><span class="arr">→</span><span class="step">Processing</span><span class="arr">→</span><span class="step">Cleaning</span><span class="arr">→</span><span class="step">Analysis</span><span class="arr">→</span><span class="step">Communication</span></div>
+<p>Import data with <b>Data → Get External Data</b> (From Access / From Web / From Text, or From Other Sources). For large tables a <b>PivotTable</b> turns rows of records into a summary ("inference table") by sum, count, average, min or max.</p>
+<div class="two">
+<div>
+<h4 class="ssh">PivotTable (book Figs 54–60)</h4>
+<ol>
+<li>Click any cell in the data (12 insurance policies: Customer id, Policy id, Product A/B/C, Premium $, Region).</li>
+<li><b>Insert → PivotTable</b>; Excel selects the range with headings; choose <b>New Worksheet</b> → OK.</li>
+<li>In the field list tick <b>Product Id</b>, <b>Premium</b>, <b>Region</b>.</li>
+<li>Drag Region to <b>Rows</b>, Product Id to <b>Columns</b>, Sum of Premium to <b>Values</b>.</li>
+<li>Value Field Settings → Sum / Count / Average / Max; <b>Insert → PivotChart</b> for the column chart.</li>
+</ol>
+</div>
+<div>
+<table class="c">
+<tr><th>Sum of Premium ($)</th><th>A</th><th>B</th><th>C</th><th>Total</th></tr>
+<tr><td>East</td><td></td><td></td><td>20,700</td><td>20,700</td></tr>
+<tr><td>North</td><td></td><td>1,500</td><td>17,600</td><td>19,100</td></tr>
+<tr><td><b>South</b></td><td>21,400</td><td>6,700</td><td>9,600</td><td><b>37,700</b></td></tr>
+<tr><td>West</td><td>22,100</td><td>5,600</td><td></td><td>27,700</td></tr>
+<tr><td>Total</td><td>43,500</td><td>13,800</td><td><b>47,900</b></td><td>1,05,200</td></tr>
+</table>
+<p style="font-size:.92em"><b>Inferences:</b> South brings the most premium (37,700, 36 % of the total, from 5 of the 12 policies, average 7,540); product C earns the most overall (47,900) though East sells only C; product B earns least. A business would study why B is weak and copy South's approach.</p>
+</div></div>
+<div class="two">
+<div class="ex" style="margin:0"><div class="q">Weather (illustrative): max temperature (°C) 31, 33, 30, 35, 36, 34, 29, 32 and a home's electricity use (units) 12, 14, 11, 17, 18, 15, 10, 13 on the same 8 days. Is there a relation? Find CORREL, the mean temperature and the use forecast for 38 °C.</div>
+<div class="sol">Temperatures in A2:A9, units in B2:B9; scatter chart. <code>=CORREL(A2:A9,B2:B9)</code> = <span class="ans">0.994</span> ⇒ very strong positive correlation: hotter days, more electricity (fans, AC). <code>=AVERAGE(A2:A9)</code> = 32.5 °C; <code>=FORECAST.LINEAR(38,B2:B9,A2:A9)</code> ≈ 20 units on a 38 °C day.</div></div>
+<div>
+<p><b>Book's weather idea:</b> a table of date, day, temperature and weather type (rain, cloud, sun…); give each type its own colour (Home → <b>Conditional Formatting</b>) and count days of each type with <code>=COUNTIF(D2:D31,"Rain")</code> or a PivotTable.</p>
+<p><b>Inflation:</b> rate = <code>=(B3-B2)/B2*100</code> on CPI or price values. <b>Pollution:</b> <code>=AVERAGEIF(B2:B32,"&gt;200")</code> (average AQI on poor-air days), <code>=COUNTIF(B2:B32,"&gt;300")</code> (very poor days); line chart for seasonal pattern.</p>
+</div></div>
+
+<!-- ============ 9 TRENDS ============ -->
+<h3 class="sh">9. Practical: newspaper data → future trends (forecasting)</h3>
+<div class="def"><div class="dt">Words to know</div><b>Forecasting</b>: predicting future values from past and present data. <b>Time series</b>: values recorded at equal time intervals. <b>Trend</b>: long-term rise or fall (e.g. air passengers each year). <b>Seasonality</b>: a pattern repeating at fixed intervals (e.g. festival-season sales peaks every year). Used by economists (recessions), governments (planning, policy), managers (sales budgets, hiring) and to profile customer behaviour.</div>
+<table>
+<tr><th style="width:52%">Excel function</th><th>What it gives</th></tr>
+<tr><td><code>TREND(known_y's, known_x's, [new_x's])</code></td><td>points on the least-squares straight line (array)</td></tr>
+<tr><td><code>FORECAST.LINEAR(x, known_y's, known_x's)</code></td><td>one predicted value on that line (old name FORECAST)</td></tr>
+<tr><td><code>SLOPE(known_y's, known_x's)</code>, <code>INTERCEPT(…)</code></td><td>b and a of the trend line y = a + bx</td></tr>
+<tr><td><code>FORECAST.ETS(target_date, values, timeline)</code></td><td>prediction by exponential smoothing (handles seasonality)</td></tr>
+<tr><td><code>FORECAST.ETS.SEASONALITY(values, timeline)</code></td><td>length of the repeating season it finds</td></tr>
+<tr><td><code>FORECAST.ETS.CONFINT(target_date, values, timeline)</code></td><td>± margin (confidence interval) of the ETS forecast</td></tr>
+</table>
+<div class="two">
+<div>
+<p><b>Book example (Figs 61–62):</b> month numbers 1–12 in A2:A13 (x), sales in B2:B13 (y). Select C2:C13, type <code>=TREND(B2:B13,A2:A13)</code>, Ctrl + Shift + Enter. Then select B1:C13 → Insert → <b>Line</b> chart.</p>
+<table class="c">
+<tr><th>Month</th><th>Sales</th><th>Trend</th><th>Month</th><th>Sales</th><th>Trend</th></tr>
+<tr><td>1</td><td>3,100</td><td>3,552</td><td>7</td><td>4,500</td><td>3,754</td></tr>
+<tr><td>2</td><td>3,700</td><td>3,586</td><td>8</td><td>4,000</td><td>3,788</td></tr>
+<tr><td>3</td><td>3,500</td><td>3,619</td><td>9</td><td>4,200</td><td>3,822</td></tr>
+<tr><td>4</td><td>3,400</td><td>3,653</td><td>10</td><td>3,800</td><td>3,856</td></tr>
+<tr><td>5</td><td>3,350</td><td>3,687</td><td>11</td><td>3,500</td><td>3,889</td></tr>
+<tr><td>6</td><td>4,400</td><td>3,721</td><td>12</td><td>3,400</td><td>3,923</td></tr>
+</table>
+</div>
+<div class="fig"><svg width="320" height="190" viewBox="0 0 320 190" font-family="Inter,DejaVu Sans,sans-serif" xmlns="http://www.w3.org/2000/svg"><line x1="44.5" y1="160.0" x2="44.5" y2="26.0" stroke="#eef1f8"/><text x="44.5" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">1</text><line x1="65.6" y1="160.0" x2="65.6" y2="26.0" stroke="#eef1f8"/><text x="65.6" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">2</text><line x1="86.7" y1="160.0" x2="86.7" y2="26.0" stroke="#eef1f8"/><text x="86.7" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">3</text><line x1="107.8" y1="160.0" x2="107.8" y2="26.0" stroke="#eef1f8"/><text x="107.8" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">4</text><line x1="128.8" y1="160.0" x2="128.8" y2="26.0" stroke="#eef1f8"/><text x="128.8" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">5</text><line x1="149.9" y1="160.0" x2="149.9" y2="26.0" stroke="#eef1f8"/><text x="149.9" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">6</text><line x1="171.0" y1="160.0" x2="171.0" y2="26.0" stroke="#eef1f8"/><text x="171.0" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">7</text><line x1="192.1" y1="160.0" x2="192.1" y2="26.0" stroke="#eef1f8"/><text x="192.1" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">8</text><line x1="213.2" y1="160.0" x2="213.2" y2="26.0" stroke="#eef1f8"/><text x="213.2" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">9</text><line x1="234.2" y1="160.0" x2="234.2" y2="26.0" stroke="#eef1f8"/><text x="234.2" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">10</text><line x1="255.3" y1="160.0" x2="255.3" y2="26.0" stroke="#eef1f8"/><text x="255.3" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">11</text><line x1="276.4" y1="160.0" x2="276.4" y2="26.0" stroke="#eef1f8"/><text x="276.4" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">12</text><line x1="297.5" y1="160.0" x2="297.5" y2="26.0" stroke="#eef1f8"/><text x="297.5" y="170.0" font-size="7" fill="#64748b" text-anchor="middle">13</text><line x1="34.0" y1="160.0" x2="308.0" y2="160.0" stroke="#eef1f8"/><text x="31.0" y="162.5" font-size="7" fill="#64748b" text-anchor="end">3,000</text><line x1="34.0" y1="126.5" x2="308.0" y2="126.5" stroke="#eef1f8"/><text x="31.0" y="129.0" font-size="7" fill="#64748b" text-anchor="end">3,400</text><line x1="34.0" y1="93.0" x2="308.0" y2="93.0" stroke="#eef1f8"/><text x="31.0" y="95.5" font-size="7" fill="#64748b" text-anchor="end">3,800</text><line x1="34.0" y1="59.5" x2="308.0" y2="59.5" stroke="#eef1f8"/><text x="31.0" y="62.0" font-size="7" fill="#64748b" text-anchor="end">4,200</text><line x1="34.0" y1="26.0" x2="308.0" y2="26.0" stroke="#eef1f8"/><text x="31.0" y="28.5" font-size="7" fill="#64748b" text-anchor="end">4,600</text><line x1="34.0" y1="160.0" x2="308.0" y2="160.0" stroke="#475569"/><line x1="34.0" y1="160.0" x2="34.0" y2="26.0" stroke="#475569"/><text x="171.0" y="186" font-size="7.5" fill="#475569" text-anchor="middle">Month</text><text x="9" y="93.0" font-size="7.5" fill="#475569" text-anchor="middle" transform="rotate(-90 9 93.0)">Sales ($)</text><text x="160.0" y="11" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1f2333">Sales and TREND line (book Fig 62 data)</text><polyline points="44.5,151.6 65.6,101.4 86.7,118.1 107.8,126.5 128.8,130.7 149.9,42.8 171.0,34.4 192.1,76.2 213.2,59.5 234.2,93.0 255.3,118.1 276.4,126.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/><circle cx="44.5" cy="151.6" r="2.2" fill="#2563eb"/><circle cx="65.6" cy="101.4" r="2.2" fill="#2563eb"/><circle cx="86.7" cy="118.1" r="2.2" fill="#2563eb"/><circle cx="107.8" cy="126.5" r="2.2" fill="#2563eb"/><circle cx="128.8" cy="130.7" r="2.2" fill="#2563eb"/><circle cx="149.9" cy="42.8" r="2.2" fill="#2563eb"/><circle cx="171.0" cy="34.4" r="2.2" fill="#2563eb"/><circle cx="192.1" cy="76.2" r="2.2" fill="#2563eb"/><circle cx="213.2" cy="59.5" r="2.2" fill="#2563eb"/><circle cx="234.2" cy="93.0" r="2.2" fill="#2563eb"/><circle cx="255.3" cy="118.1" r="2.2" fill="#2563eb"/><circle cx="276.4" cy="126.5" r="2.2" fill="#2563eb"/><polyline points="44.5,113.8 276.4,82.7" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/><polyline points="276.4,82.7 297.5,79.9" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4 3"/><circle cx="297.5" cy="79.9" r="3.2" fill="#fff" stroke="#e11d48" stroke-width="1.6"/><text x="293.5" y="70.9" font-size="7.5" fill="#e11d48" font-weight="700" text-anchor="end">month 13 ≈ 3,957</text><text x="48.8" y="36.0" font-size="7.5" fill="#2563eb" text-anchor="start" font-weight="700">Sales</text><text x="55.1" y="149.1" font-size="7.5" fill="#ea580c" text-anchor="start" font-weight="700">Trend: y = 3518.18 + 33.74x</text></svg><div class="cap">Sales go up and down; the trend line shows the steady rise underneath (+33.74 a month).</div></div>
+</div>
+<div class="ex"><div class="q">For the monthly sales above (months 1–12), find the trend equation y = a + bx with SLOPE and INTERCEPT, and forecast sales for month 13.</div>
+<div class="sol"><code>=SLOPE(B2:B13,A2:A13)</code> = 33.74, <code>=INTERCEPT(B2:B13,A2:A13)</code> = 3,518.18 ⇒ y = 3,518.18 + 33.74x (the least-squares line of Chapter 8). Month 13: <code>=FORECAST.LINEAR(13,B2:B13,A2:A13)</code> or <code>=TREND(B2:B13,A2:A13,13)</code> = 3,518.18 + 33.74 × 13 = <span class="ans">≈ $3,957</span>. <b>Inference:</b> slow upward trend; the jump in months 6–9 (seasonal or a one-off) is smoothed out.</div></div>
+
+<!-- ============ 10 EXTENSIONS ============ -->
+<h3 class="sh">10. Similar-nature practicals for the other Class XII units</h3>
+<p>Not in the book's list, but the assessment plan lets teachers set "activities of a similar nature". These use standard Excel / Google Sheets functions and check the answers of Chapters 9 and 10. Money paid out is entered <b>negative</b> so that the answer comes out positive.</p>
+<table style="break-inside:auto">
+<tr><th style="width:20%">Topic (chapter)</th><th style="width:35%">Data</th><th style="width:27%">Formula</th><th>Result</th></tr>
+<tr><td>EMI, reducing balance (Ch 9)</td><td>Loan ₹5,00,000, 9 % p.a., 5 years, monthly</td><td><code>=PMT(9%/12,60,-500000)</code></td><td><b>₹10,379.18</b>; total paid ₹6,22,750.66, interest ₹1,22,750.66</td></tr>
+<tr><td>EMI, flat rate (Ch 9)</td><td>same loan</td><td><code>=(500000+500000*9%*5)/60</code></td><td><b>₹12,083.33</b> (dearer than reducing balance)</td></tr>
+<tr><td>Sinking fund (Ch 9)</td><td>₹10,00,000 needed in 10 years, 8 % p.a., yearly deposits</td><td><code>=PMT(8%,10,0,-1000000)</code></td><td><b>₹69,029.49</b> a year</td></tr>
+<tr><td>Bond value (Ch 9)</td><td>Face ₹1,000, coupon 8 % yearly, 5 years, market yield 10 %</td><td><code>=PV(10%,5,-80,-1000)</code></td><td><b>₹924.18</b> (below face value as yield &gt; coupon)</td></tr>
+<tr><td>Perpetuity (Ch 9)</td><td>₹6,000 a year forever, 8 %</td><td><code>=6000/8%</code></td><td><b>₹75,000</b></td></tr>
+<tr><td>CAGR (Ch 9)</td><td>₹50,000 grows to ₹80,000 in 4 years</td><td><code>=RRI(4,50000,80000)</code> or <code>=(80000/50000)^(1/4)-1</code></td><td><b>12.47 %</b> a year</td></tr>
+<tr><td>Linear depreciation (Ch 9)</td><td>Cost ₹5,00,000, scrap ₹50,000, life 5 years</td><td><code>=SLN(500000,50000,5)</code></td><td><b>₹90,000</b> a year</td></tr>
+</table>
+
+<h4 class="ssh">LPP with Solver (Chapter 10)</h4>
+<div class="two">
+<div>
+<p><b>Problem (practice):</b> Maximise Z = 50x + 40y subject to x + y ≤ 40, 2x + y ≤ 60, x + 3y ≤ 90, x, y ≥ 0.</p>
+<ol>
+<li>B1, B2 = changing cells x, y (start with 0).</li>
+<li>B4 <code>=50*B1+40*B2</code> (objective).</li>
+<li>B6 <code>=B1+B2</code>, B7 <code>=2*B1+B2</code>, B8 <code>=B1+3*B2</code>; limits 40, 60, 90 in C6:C8.</li>
+<li><b>Data → Solver</b> (enable it once: File → Options → Add-ins → Solver Add-in). Set Objective B4, <b>Max</b>, By Changing B1:B2, Add constraint B6:B8 &lt;= C6:C8, tick "Make Unconstrained Variables Non-Negative", method <b>Simplex LP</b> → Solve.</li>
+</ol>
+<p>Solver answers <span class="ans">x = 20, y = 20, Z = 1,800</span>. Check by the corner-point method: Z(0,0) = 0, Z(30,0) = 1,500, <b>Z(20,20) = 1,800</b>, Z(15,25) = 1,750, Z(0,30) = 1,200.</p>
+</div>
+<div class="fig"><svg width="300" height="200" viewBox="0 0 300 200" font-family="Inter,DejaVu Sans,sans-serif" xmlns="http://www.w3.org/2000/svg"><line x1="34.0" y1="170.0" x2="34.0" y2="26.0" stroke="#eef1f8"/><text x="34.0" y="180.0" font-size="7" fill="#64748b" text-anchor="middle">0</text><line x1="90.4" y1="170.0" x2="90.4" y2="26.0" stroke="#eef1f8"/><text x="90.4" y="180.0" font-size="7" fill="#64748b" text-anchor="middle">10</text><line x1="146.9" y1="170.0" x2="146.9" y2="26.0" stroke="#eef1f8"/><text x="146.9" y="180.0" font-size="7" fill="#64748b" text-anchor="middle">20</text><line x1="203.3" y1="170.0" x2="203.3" y2="26.0" stroke="#eef1f8"/><text x="203.3" y="180.0" font-size="7" fill="#64748b" text-anchor="middle">30</text><line x1="259.8" y1="170.0" x2="259.8" y2="26.0" stroke="#eef1f8"/><text x="259.8" y="180.0" font-size="7" fill="#64748b" text-anchor="middle">40</text><line x1="34.0" y1="170.0" x2="288.0" y2="170.0" stroke="#eef1f8"/><text x="31.0" y="172.5" font-size="7" fill="#64748b" text-anchor="end">0</text><line x1="34.0" y1="138.0" x2="288.0" y2="138.0" stroke="#eef1f8"/><text x="31.0" y="140.5" font-size="7" fill="#64748b" text-anchor="end">10</text><line x1="34.0" y1="106.0" x2="288.0" y2="106.0" stroke="#eef1f8"/><text x="31.0" y="108.5" font-size="7" fill="#64748b" text-anchor="end">20</text><line x1="34.0" y1="74.0" x2="288.0" y2="74.0" stroke="#eef1f8"/><text x="31.0" y="76.5" font-size="7" fill="#64748b" text-anchor="end">30</text><line x1="34.0" y1="42.0" x2="288.0" y2="42.0" stroke="#eef1f8"/><text x="31.0" y="44.5" font-size="7" fill="#64748b" text-anchor="end">40</text><line x1="34.0" y1="170.0" x2="288.0" y2="170.0" stroke="#475569"/><line x1="34.0" y1="170.0" x2="34.0" y2="26.0" stroke="#475569"/><text x="161.0" y="196" font-size="7.5" fill="#475569" text-anchor="middle">x (units of P)</text><text x="9" y="98.0" font-size="7.5" fill="#475569" text-anchor="middle" transform="rotate(-90 9 98.0)">y (units of Q)</text><text x="150.0" y="11" font-size="8.5" text-anchor="middle" font-weight="700" fill="#1f2333">Feasible region (Solver checks the corners)</text><polygon points="34.0,170.0 203.3,170.0 146.9,106.0 118.7,90.0 34.0,74.0" fill="#bbf7d0" fill-opacity="0.7" stroke="none"/><polyline points="34.0,42.0 259.8,170.0" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-linejoin="round"/><polyline points="76.3,26.0 203.3,170.0" fill="none" stroke="#ea580c" stroke-width="1.2" stroke-linejoin="round"/><polyline points="34.0,74.0 288.0,122.0" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-linejoin="round"/><text x="262.6" y="158.8" font-size="7" fill="#2563eb" text-anchor="start">x+y=40</text><text x="87.6" y="32.4" font-size="7" fill="#ea580c" text-anchor="start">2x+y=60</text><text x="285.2" y="113.0" font-size="7" fill="#7c3aed" text-anchor="end">x+3y=90</text><circle cx="34.0" cy="170.0" r="2.6" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="39.0" y="166.0" font-size="6.8" fill="#334155" font-weight="700" text-anchor="start">(0,0) Z=0</text><circle cx="203.3" cy="170.0" r="2.6" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="194.3" y="166.0" font-size="6.8" fill="#334155" font-weight="700" text-anchor="end">(30,0) Z=1,500</text><circle cx="146.9" cy="106.0" r="2.6" fill="#fff" stroke="#e11d48" stroke-width="1.6"/><text x="140.9" y="116.0" font-size="6.8" fill="#e11d48" font-weight="700" text-anchor="end">(20,20) Z=1,800</text><circle cx="118.7" cy="90.0" r="2.6" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="123.7" y="86.0" font-size="6.8" fill="#334155" font-weight="700" text-anchor="start">(15,25) Z=1,750</text><circle cx="34.0" cy="74.0" r="2.6" fill="#fff" stroke="#334155" stroke-width="1.6"/><text x="39.0" y="70.0" font-size="6.8" fill="#334155" font-weight="700" text-anchor="start">(0,30) Z=1,200</text></svg><div class="cap">In the exam you must still draw the region and use corner points; Solver is only for checking.</div></div>
+</div>
+
+<!-- ============ 11 RECORD & TEST ============ -->
+<h3 class="sh">11. The practical record and the year-end practical test</h3>
+<div class="two">
+<div class="tip"><h4>💡 What each practical page should contain</h4><ol>
+<li><b>Practical number, date, title</b>.</li>
+<li><b>Aim</b> (one line: what you will find or show).</li>
+<li><b>Tools</b>: Excel / Google Sheets version; functions used.</li>
+<li><b>Data</b> and its <b>source</b> (book, newspaper, website, survey; local data preferred).</li>
+<li><b>Procedure</b>: numbered steps with every formula <b>exactly as typed</b> (print it with Show Formulas, Ctrl + `).</li>
+<li><b>Observation</b>: the table and a screenshot or chart with title, axis titles and units.</li>
+<li><b>Result</b>: the numbers found (equilibrium, max/min, inverse, probability, forecast…).</li>
+<li><b>Inference / conclusion</b> in words, and <b>limitations</b> (small data, assumptions).</li>
+</ol></div>
+<div>
+<div class="card t4"><h3>📝 Year-end test of one practical (5 marks)</h3><ul>
+<li>You are given one practical from the list (or a similar one) and a data set.</li>
+<li>Marks come from: correct data entry, <b>formulas</b> (not typed answers), correct chart with labels, the right result, a sensible inference, and short viva answers on what you did.</li>
+<li>Practise each practical at least twice without the book; know the <b>argument order</b> of each function.</li></ul></div>
+<div class="trap"><h4>🪤 Marks lost in practicals</h4><ul>
+<li>Missing <b>=</b> ⇒ formula shown as text.</li>
+<li>Array formula entered with Enter alone in old Excel ⇒ one value only.</li>
+<li>Output block of the wrong size (AB of 2 × 3 and 3 × 2 is 2 × 2).</li>
+<li>No <code>$</code> on fixed cells before filling down.</li>
+<li>Rate typed as 9 instead of 9 % or 9%/12 in PMT/PV.</li>
+<li>Chart with no title or axis labels; no inference written.</li></ul></div>
+</div></div>
+
+<!-- ============ 12 PROJECT ============ -->
+<h3 class="sh">12. Project work — guidelines</h3>
+<div class="two">
+<div class="def"><div class="dt">What and who (book Unit 9)</div>A project applies mathematics to a <b>real problem in some field</b>: analysing data, predicting market trends, drawing inferences from collected data, running simulations, finding the <b>best (optimised) solution</b>. Done <b>individually or in a group of 3 to 4 students</b>; each member's role should be clear. Data sources named in the book: <b>Kaggle</b>, Google Public Datasets, AWS datasets; Indian data: data.gov.in, RBI, census, newspapers, your own survey.</div>
+<div class="def"><div class="dt">How it is assessed</div>On the <b>learning outcomes</b> and the <b>practical use of its results</b>. The <b>objective must be clear</b>; try <b>different approaches</b> and choose the best one. Project work and record: <b>5</b>; year-end presentation / viva: <b>5</b>. Honest independent work earns credit even when the result is not perfect; copied internet material earns none.</div>
+</div>
+<div class="card t2"><h3>📄 Structure of the project report</h3>
+<div class="flow"><span class="step">Title &amp; certificate</span><span class="arr">→</span><span class="step">Acknowledgement &amp; index</span><span class="arr">→</span><span class="step">Aim / objective</span><span class="arr">→</span><span class="step">Maths used</span><span class="arr">→</span><span class="step">Data: source &amp; method</span><span class="arr">→</span><span class="step">Process: tables, formulas, charts</span><span class="arr">→</span><span class="step">Outcomes &amp; inferences</span><span class="arr">→</span><span class="step">Limitations &amp; next steps</span><span class="arr">→</span><span class="step">Bibliography</span></div>
+<p style="margin:0">Choosing a topic: (1) you can <b>get real data</b> for it; (2) it uses <b>Class XII maths</b>, not just collecting facts; (3) it ends in a <b>decision or prediction</b>; (4) it fits the time (4–6 weeks).</p></div>
+
+<h4 class="ssh">Sample topics linked to the Class XII units</h4>
+<table style="break-inside:auto">
+<tr><th style="width:22%">Unit</th><th style="width:40%">Project idea</th><th>Maths and sheet tools</th></tr>
+<tr><td>I Numbers (Ch 1)</td><td>Check digits: ISBN, Aadhaar-style codes, bank IFSC; message coding with primes</td><td>modulo arithmetic, <code>MOD</code></td></tr>
+<tr><td>II Algebra (Ch 2)</td><td>Encode and decode messages with a matrix and its inverse; costing of 3 products</td><td><code>MMULT</code>, <code>MINVERSE</code></td></tr>
+<tr><td>III Calculus (Ch 3–5)</td><td>Price that maximises a canteen's or kirana shop's profit; marginal cost from real bills</td><td>tables of P(x), max/min, f′(x) = 0</td></tr>
+<tr><td>IV Probability (Ch 6)</td><td>Insurance risk from data; exit-poll style survey; simulation of a game</td><td>binomial/Poisson, <code>RANDBETWEEN</code></td></tr>
+<tr><td>V Inferential stats (Ch 7)</td><td>Do two sections differ in mean marks or screen time? Sampling from the school</td><td>mean, SD, t-statistic</td></tr>
+<tr><td>VI Time-based data (Ch 8)</td><td>Rainfall of a week over 10–15 years; monthly sales of a shop; monsoon prediction</td><td>moving averages, <code>TREND</code>, <code>FORECAST</code></td></tr>
+<tr><td>VII Finance (Ch 9)</td><td>Compare home/car-loan EMIs of 3 banks; CAGR of mutual funds; bond prices</td><td><code>PMT</code>, <code>PV</code>, <code>RRI</code></td></tr>
+<tr><td>VIII LPP (Ch 10)</td><td>Best stock mix for a kirana shop; cheapest healthy diet; ration planning</td><td>corner points, Solver</td></tr>
+</table>
+<p style="font-size:.92em"><b>Book's Class XII list:</b> COVID-19 data analysis (Johns Hopkins data) · earthquake prediction from past data · project <b>cost-trend analysis</b> (budget, previous and current year-to-date actuals, estimate to complete ⇒ under- or over-run) · e-commerce product, price and review analysis · global suicide-rate exploration (Kaggle) · most-followed Instagram accounts (visualisation) · superstore sales forecasting (143 weeks) · Uber/Rapido demand forecasting. <b>Syllabus list (XI/XII)</b> also has: primes in coding, logarithms in finance, Fibonacci in nature, truth tables, census data in pictures, monthly spending survey, newspaper graphs, migration and urbanisation, 30-day weather vs last year, a cricketer's career graph, vehicle registrations vs pollution and accidents, crops vs rain and temperature, rainfall prediction, kirana stock for maximum profit, stock-price movement, insurance risk, stock-market crashes, election exit polls, infant mortality.</p>
+
+<div class="ex"><div class="q">Model outline: "Which bank's home loan is cheapest?" (Unit VII)</div>
+<div class="sol"><b>Aim:</b> compare the total cost of a ₹20 lakh, 15-year loan at three banks. <b>Data:</b> interest rates and processing fees from the banks' websites (date noted). <b>Process:</b> <code>=PMT(rate/12,180,-2000000)</code> for each bank; total paid = EMI × 180 + fee; amortisation table (interest = balance × rate/12, principal = EMI − interest); column chart of total interest. <b>Outcome:</b> the cheapest bank and how much 0.25 % lower rate saves. <b>Limitations:</b> rates change; floating rates; prepayment not modelled. <b>Bibliography:</b> websites with dates, textbook.</div></div>
+
+<div class="two">
+<div class="memo"><h4>🧠 Viva rule of three</h4>For every table or chart be ready to say: <span class="big">WHAT · HOW · SO WHAT</span> — what it shows, how you computed it (formula), and what decision it supports.</div>
+<div class="tip"><h4>💡 Presentation tips</h4>8–10 slides or a chart; one finding per slide; real numbers with units; say the limitation before the examiner asks; every member speaks about their own part.</div>
+</div>
+
+<div class="check"><h4>✅ Viva-style self-check</h4><ol>
+<li>How are the 20 internal marks split? <span class="a">→ Project 10 (work &amp; record 5 + presentation/viva 5); Practical 10 (performance &amp; record 5 + year-end test of one practical 5)</span></li>
+<li>Why Ctrl + Shift + Enter for MMULT? <span class="a">→ it is an array formula; Enter alone (old Excel) shows only one value</span></li>
+<li>Condition before using MMULT(A, B)? <span class="a">→ columns of A = rows of B; select an output block of size rows(A) × columns(B)</span></li>
+<li>When does MINVERSE give #NUM!? <span class="a">→ when the matrix is singular, |A| = <code>MDETERM</code> = 0</span></li>
+<li><code>=PROB(A2:A7,B2:B7,50,80)</code> in the book's grade table? <span class="a">→ 0.95 (limits included)</span></li>
+<li>What does <code>=RANDBETWEEN(1,6)</code> do, and how do you roll again? <span class="a">→ a random whole number 1–6; press F9</span></li>
+<li>What is FALSE in VLOOKUP? <span class="a">→ exact match</span></li>
+<li>Why <code>$B$1</code> in the quadratic formula? <span class="a">→ locks a, b, c so they do not shift when the formula is filled down</span></li>
+<li>Equilibrium in the book's demand–supply table? <span class="a">→ price ₹6, quantity 80</span></li>
+<li>Minimum of x<sup>2</sup> + 4x + 2? <span class="a">→ −2 at x = −2</span></li>
+<li>Difference between TREND and FORECAST.LINEAR? <span class="a">→ TREND returns the whole set of fitted values (array); FORECAST.LINEAR one predicted value</span></li>
+<li>Trend vs seasonality? <span class="a">→ long-term rise/fall vs pattern repeating at regular intervals</span></li>
+<li>What does a PivotTable do? <span class="a">→ summarises a large table by groups (sum, count, average…), e.g. premium by region</span></li>
+<li>CORREL = 0.994 means? <span class="a">→ very strong positive linear relation (not proof of cause)</span></li>
+<li>EMI of ₹5 lakh at 9 % for 5 years (monthly)? <span class="a">→ <code>=PMT(9%/12,60,-500000)</code> = ₹10,379.18</span></li>
+</ol></div>
+
+<div class="trap"><h4>📕 Book slips (Unit 9)</h4><ul>
+<li><b>TREND (p 9.39–9.40):</b> Fig 61 lists sales of months 7 and 8 as $4,450 and $4,100, but Fig 62 uses $4,500 and $4,000. The printed trend column (3,552 … 3,923) belongs to the Fig 62 data; with Fig 61's numbers it would be 3,551 … 3,932. Use the Fig 62 data.</li>
+<li><b>Demand–supply (p 9.4–9.5):</b> the text says price goes on the x-axis by default, but the line chart in Fig 3 shows price on the vertical axis (quantity across); only the scatter chart (Fig 4) has price on the x-axis. The equilibrium (₹6, 80) is the same in both.</li>
+<li><b>Forecast functions (p 9.39):</b> the names are FORECAST.ETS.SEASONALITY and FORECAST.ETS.CONFINT (the book writes "forecasting.ets…"); CONFINT gives the ± confidence margin of a forecast, not the forecast value itself.</li>
+<li><b>EXP (p 9.25):</b> Fig 39 is captioned "EXP(1) Result" but shows <code>=EXP(2)</code> being typed (the two screenshots are swapped); the values e<sup>1</sup> = 2.718282, e<sup>2</sup> = 7.389056 are right.</li>
+</ul></div>
+</section>

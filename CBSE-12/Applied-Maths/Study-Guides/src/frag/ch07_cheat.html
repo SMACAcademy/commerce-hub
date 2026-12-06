@@ -1,0 +1,81 @@
+<section class="chap t5">
+  <div class="chead"><div><div class="cnum">Chapter 7 · Unit V Inferential Statistics</div><h2>Inferential Statistics — Cheat Sheet</h2>
+    <div class="sub">Population &amp; sample · Random &amp; systematic sampling · Bias · Parameter &amp; statistic · Sampling distribution, SE, CLT · CI · Hypotheses · df · One-sample t-test</div></div><div class="cmeta">Unit V · 5 marks</div></div>
+<div class="cols">
+
+<div class="card t5"><h3>👥 Population and sample</h3>
+<ul><li><b>Population</b>: the whole group we want to conclude about; size <b>N</b>. <b>Sample</b>: the part studied; size <b>n</b> (n &lt; N).</li>
+<li><b>Census</b> = every member (Census of India); <b>sample survey</b> = a part (NSSO, exit polls).</li>
+<li>Why sample: population too large, testing destroys items, saves time and money.</li>
+<li><b>Statistical inference</b>: sample → statistic → conclusion about the population.</li></ul></div>
+
+<div class="card t1"><h3>🎲 Two random methods</h3>
+<ul><li><b>Simple random</b>: equal chance for every member; <sup>N</sup>C<sub>n</sub> equally likely samples. Lottery, or random numbers 1…N (skip out-of-range and repeats). P(a given member is in) = n/N.</li>
+<li><b>Systematic random</b>: <b>k = N/n</b>; random start r (1 ≤ r ≤ k); take r, r + k, r + 2k, …</li>
+<li>12 students, start 2, k = 3 ⇒ {2, 5, 8, 11}. 90 houses, n = 15, start 4 ⇒ k = 6: 4, 10, …, 88.</li>
+<li>Random numbers 23 87 05 61 23 94 47 80 for 01–80, n = 5 ⇒ 23, 05, 61, 47, 80.</li></ul></div>
+
+<div class="card t2"><h3>⚖️ Representative? Biased?</h3>
+<ul><li><b>Representative</b>: matches the population; needs (i) <b>random selection</b> (ii) <b>large enough</b> size.</li>
+<li><b>Unbiased</b>: equal chance (simple random, systematic, stratified). <b>Biased</b>: favours some outcomes ⇒ <b>selection bias</b>.</li>
+<li>Bias types: <b>voluntary response</b> (phone-in, online polls), <b>undercoverage</b> (telephone directory), <b>convenience</b> (first 20 at the gate), <b>response bias</b> (leading question).</li>
+<li>Roll numbers ending in 2 only ⇒ biased. 20 students at random ⇒ unbiased.</li></ul></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">P–P · S–S</span> Parameter–Population, Statistic–Sample<br><span class="big">GREEK = WHOLE</span> μ, σ vs x̄, S<br><span class="big">SE = σ/√n</span> 4 × n ⇒ ½ SE<br><span class="big">|t| BIG ⇒ H<sub>0</sub> OUT</span></div>
+
+<div class="card t4"><h3>🔢 Parameter vs statistic</h3>
+<table><tr><th></th><th>Parameter</th><th>Statistic</th></tr>
+<tr><td>Of</td><td>population</td><td>sample</td></tr>
+<tr><td>Value</td><td>fixed, unknown</td><td>varies by sample</td></tr>
+<tr><td>Mean, SD, var</td><td>μ, σ, σ<sup>2</sup></td><td>x̄, S, S<sup>2</sup></td></tr></table>
+<ul><li><b>Sampling error = x̄ − μ</b> (±); falls as n grows; exists even in random samples.</li>
+<li>Limits: a statistic varies, a biased or tiny sample misleads, results hold only for the population sampled.</li>
+<li><b>Significant</b> = too large to be chance (sampling error) alone.</li></ul></div>
+
+<div class="card t5"><h3>📊 Sampling distribution · SE · CLT</h3>
+<ul><li><b>Sampling distribution of x̄</b>: x̄ of <b>all</b> samples of size n. Centre <b>μ</b>, spread <b>SE</b>.</li>
+<li>{2, 4, 6, 8} (μ = 5, σ = 2.24), n = 2: 16 means 2…8 occur 1, 2, 3, 4, 3, 2, 1 times; mean 5; SD 1.58 = σ/√2.</li>
+<li><b>SE (SEM) = σ/√n</b> (estimate S/√n). σ = 12: n = 36 ⇒ 2; n = 144 ⇒ 1. Small SE = reliable estimate.</li>
+<li><b>CLT</b>: whatever the population's shape, x̄ is approx. <b>normal</b> for large n (≥ 30), mean μ, SD σ/√n.</li></ul></div>
+
+<div class="card t6"><h3>🎯 Estimation · confidence interval</h3>
+<ul><li>Point estimate (x̄ = 200) · interval estimate (100 to 300).</li>
+<li><b>CI = statistic ± margin of error</b>, at a confidence level.</li>
+<li>95%: about 95 of 100 intervals made this way contain μ. 30% ± 5% ⇒ 25% to 35%.</li>
+<li>About the <b>mean</b>, not about 95% of individual values.</li></ul></div>
+
+<div class="card t7"><h3>❓ Hypotheses (non-directional)</h3>
+<ul><li><b>H<sub>0</sub></b>: no difference, always "=": <b>μ = μ<sub>0</sub></b>. <b>H<sub>1</sub></b>: a difference: <b>μ ≠ μ<sub>0</sub></b> ⇒ two-tailed.</li>
+<li>Label 50 kg ⇒ H<sub>0</sub>: μ = 50, H<sub>1</sub>: μ ≠ 50. Boys = girls ⇒ μ<sub>1</sub> = μ<sub>2</sub> vs μ<sub>1</sub> ≠ μ<sub>2</sub>.</li>
+<li>Non-examples: H<sub>0</sub>: x̄ = 50 (statistic!); H<sub>0</sub>: μ ≠ 50; H<sub>1</sub>: μ = 50.</li></ul></div>
+
+<div class="card t3"><h3>📏 α, critical value, df</h3>
+<ul><li><b>α</b> = 0.05 (5%, "p &lt; .05") or 0.01. None given ⇒ 5%. Two tails: <b>α/2 in each</b>.</li>
+<li>Critical values <b>±t<sub>table</sub></b>: |t| &gt; t<sub>table</sub> ⇒ rejection region.</li>
+<li><b>df = n − 1</b> = values free to vary (30 seats ⇒ 29; 5 numbers with fixed mean ⇒ 4).</li>
+<li>Table: row = df, column "Area in Two Tails" = α. df missing ⇒ nearest smaller row.</li></ul></div>
+
+<div class="card t1"><h3>📋 Two-tailed critical t</h3>
+<table class="c" style="font-size:.88em"><tr><th>df</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td>5%</td><td>3.182</td><td>2.776</td><td>2.571</td><td>2.447</td><td>2.365</td><td>2.306</td><td>2.262</td><td>2.228</td></tr>
+<tr><td>1%</td><td>5.841</td><td>4.604</td><td>4.032</td><td>3.707</td><td>3.499</td><td>3.355</td><td>3.250</td><td>3.169</td></tr></table>
+<table class="c" style="font-size:.88em"><tr><th>df</th><th>12</th><th>15</th><th>20</th><th>24</th><th>29</th><th>30</th><th>60</th><th>∞</th></tr>
+<tr><td>5%</td><td>2.179</td><td>2.131</td><td>2.086</td><td>2.064</td><td>2.045</td><td>2.042</td><td>2.000</td><td>1.960</td></tr>
+<tr><td>1%</td><td>3.055</td><td>2.947</td><td>2.845</td><td>2.797</td><td>2.756</td><td>2.750</td><td>2.660</td><td>2.576</td></tr></table>
+<p style="font-size:.88em;margin:2px 0">Two tails 0.10 = one tail 0.05 (df 18: 1.734). t-curve: symmetric, heavier tails than normal, → normal as df grows.</p></div>
+
+<div class="card t5"><h3>🧪 One-sample t-test</h3>
+<div class="fbig">t = <span class="fr"><span>x̄ − μ<sub>0</sub></span><span>S / √n</span></span>, &nbsp; df = n − 1</div>
+<ul><li>Use when σ is unknown, population ≈ normal, small sample. Raw data: S = √[Σ(x − x̄)<sup>2</sup>/(n − 1)].</li>
+<li><b>Steps</b>: ① H<sub>0</sub>, H<sub>1</sub> ② table value ±t ③ compute t ④ |t| &gt; table ⇒ reject H<sub>0</sub>, else do not reject ⑤ conclusion in words.</li>
+<li>Rainfall 8, 5, 7, 5, 6 vs 8: x̄ = 6.2, S = 1.30, t = −3.10, df 4, ±2.776 ⇒ reject (below average).</li>
+<li>Shoes: 17 vs 15, S = 5.5, n = 30 ⇒ t = 1.99 &lt; 2.045 ⇒ not rejected: claim <b>not</b> supported.</li>
+<li>Bags: 49.6 vs 50, SD 1, n = 60 ⇒ t = −3.10, |t| &gt; 2.00 ⇒ reject: inspector right.</li>
+<li>Tea 247.5 vs 250, S = 5, n = 25 ⇒ t = −2.5: reject at 5% (2.064), not at 1% (2.797).</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>df = n (wrong) — it is n − 1.</li><li>One-tail column for a two-tailed test.</li><li>S instead of S/√n in the denominator; S with n instead of n − 1.</li><li>Compare <b>|t|</b>, not t, with the table.</li><li>Hypotheses with x̄; H<sub>0</sub> without "=".</li><li>Large sample ≠ unbiased (online poll of 10,000).</li><li>"H<sub>0</sub> proved" ✗ — say "not rejected".</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>Biased/unbiased: name the method + who has no chance.</li><li>Write SE, t (2 d.p.), df, α, table value, then "|t| … ⇒ reject / do not reject H<sub>0</sub>".</li><li>Finish in the words of the question.</li><li>Book key slips: Ex 5.1 Q4 answer is <b>No</b>; Q5 take n = 64; Q6 H<sub>0</sub> is <b>rejected</b>.</li></ul>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> directional (one-tailed) hypotheses; t-test for two independent groups (pooled S<sub>p</sub>, unequal variances).</p></div>
+</div>
+</section>

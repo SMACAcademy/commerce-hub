@@ -3,7 +3,8 @@
 and style.css are used directly, never copied).
   python build_pdfs.py all            # the 3 combined PDFs (in ..), from every chapter that has fragments
   python build_pdfs.py chapter 1      # ch01 detail/cheat/quick PDFs (in ../chapter-pdfs)
-  python build_pdfs.py chapters       # every chapter PDF
+  python build_pdfs.py chapters       # every chapter PDF (and the practical section)
+  python build_pdfs.py prac           # practical & project section: prac_detail/prac_quick PDFs (in ../chapter-pdfs)
 Add --png to also write page previews to ../../../../_preview/ (git-ignored). Run with the Anaconda python (needs
 playwright + PyMuPDF + matplotlib's DejaVu fonts, see the Class XI render.py)."""
 import os, subprocess, sys
@@ -25,6 +26,10 @@ what = args[0] if args else 'all'
 if what == 'all':
     for mode, (out, title, frags) in BOOKS.items(): render(mode, os.path.join(HERE, '..', out), frags, title, 'am12_' + mode)
 else:
+    if what in ('prac', 'chapters'):
+        for mode in ('detail', 'quick'):
+            render(mode, os.path.join(HERE, '..', 'chapter-pdfs', f'prac_{mode}.pdf'), [f'prac_{mode}'], 'Applied Mathematics XII', f'am12_prac_{mode}')
+        if what == 'prac': sys.exit(0)
     chs = CH if what == 'chapters' else [f'{int(args[1]):02d}']
     for c in chs:
         for mode in ('detail', 'cheat', 'quick'):

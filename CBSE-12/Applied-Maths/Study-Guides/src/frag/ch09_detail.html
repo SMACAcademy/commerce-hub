@@ -1,0 +1,626 @@
+<section class="chap t6">
+  <div class="chead"><div><div class="cnum">Chapter 9 · Unit VII Financial Mathematics</div><h2>Financial Mathematics</h2>
+    <div class="sub">Perpetuity · Sinking fund · Valuation of bonds (present value approach, YTM) · EMI by flat-rate and reducing-balance methods · Compound annual growth rate · Linear method of depreciation</div></div><div class="cmeta">Unit VII · 15 marks</div></div>
+
+<div class="two">
+<div class="card"><h3>🎯 Learning outcomes</h3><ul>
+<li>Explain a <b>perpetuity</b> and find its present value (payments at the end or at the beginning).</li>
+<li>Explain a <b>sinking fund</b>, find the periodic deposit, and tell a sinking fund from a savings account.</li>
+<li>Use the words of <b>bond valuation</b> (face value, coupon rate, redemption price, current yield, YTM) and value a bond by the <b>present value approach</b>.</li>
+<li>Explain <b>EMI</b> and work it out by the <b>flat-rate</b> and the <b>reducing-balance</b> methods; split a payment into interest and principal.</li>
+<li>Find and use the <b>compound annual growth rate</b> (CAGR); tell it apart from the average annual growth rate.</li>
+<li>Read cost, residual value and useful life from a question and find <b>depreciation by the linear method</b>.</li></ul></div>
+<div class="card t7"><h3>🌍 Where it is used</h3><ul>
+<li><b>Perpetuity</b>: endowment scholarships, prizes paid every year for ever, rent from land held for ever, fixed dividends on irredeemable shares.</li>
+<li><b>Sinking fund</b>: replacing a machine, repaying debentures or a bond on its due date, saving for a child's education or a car.</li>
+<li><b>Bonds</b>: government securities, company bonds; deciding whether a bond's market price is fair.</li>
+<li><b>EMI</b>: home, car, education and consumer loans.</li>
+<li><b>CAGR</b>: comparing mutual funds, sales growth of companies, GDP growth.</li>
+<li><b>Depreciation</b>: accounts of every business with machines, vehicles, computers, buildings.</li></ul>
+<p style="font-size:.9em;margin-top:4px"><b>Unit VII</b> (Financial Mathematics) carries <b>15 marks</b> — joint highest with Calculus (Unit III, three chapters); here it is all in one chapter.</p></div>
+</div>
+<p style="font-size:.88em"><i>Section numbers 9.1–9.5 follow the 2026-27 syllabus (7.1–7.5). The book (Unit 7) also has nominal and effective rates of interest (a Class XI topic), stocks, shares and debentures, and two more depreciation methods (sum-of-years-digits, reducing balance). They are <b>not</b> in the 2026-27 syllabus and are kept short in the last section.</i></p>
+
+<!-- ===================== 9.0 TOOLKIT ===================== -->
+<h3 class="sh">9.0 Toolkit — the two annuity factors (revision from Class XI)</h3>
+<p>Every topic in this chapter (except CAGR and depreciation) is a <b>stream of equal payments R</b> at equal intervals: an <b>annuity</b>. Two numbers do all the work. The book writes them s<sub>n⌉i</sub> and a<sub>n⌉i</sub>; here they are written <b>s(n, i)</b> and <b>a(n, i)</b>.</p>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Rate per period and number of periods</div>A nominal rate r % p.a. converted (compounded) m times a year for t years gives
+<div class="fbig">i = <span class="fr"><span>r</span><span>100 m</span></span> &nbsp;&nbsp; n = m × t</div>
+6% compounded quarterly for 10 years ⇒ i = 0.015, n = 40. "Effective" or "p.a." with no other word ⇒ once a year (m = 1).</div>
+<div class="def"><div class="dt">The two factors</div>
+<div class="fbig">s(n, i) = <span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span></div><div class="fbig">a(n, i) = <span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span></div>
+<b>s</b> = amount (value at the end, time n) of n payments of ₹1; <b>a</b> = present value (value now, time 0) of n payments of ₹1, each at the end of a period.</div>
+</div>
+<div>
+<table class="c"><tr><th>Power</th><th>Value (6 s.f.)</th><th>Used in</th></tr>
+<tr><td>(1.015)<sup>40</sup></td><td>1.814018</td><td>sinking fund, Ex 7.1 Q6</td></tr>
+<tr><td>(1.18)<sup>4</sup></td><td>1.938778</td><td>sinking fund, Example 6</td></tr>
+<tr><td>(1.1)<sup>−10</sup></td><td>0.385543</td><td>bond, Example 10</td></tr>
+<tr><td>(1.11)<sup>−5</sup></td><td>0.593451</td><td>bond, Example 11</td></tr>
+<tr><td>(1.0075)<sup>60</sup></td><td>1.565681</td><td>EMI, Ex 7.3 Q3</td></tr>
+<tr><td>(1.01)<sup>120</sup></td><td>3.300387</td><td>EMI, Ex 7.3 Q4</td></tr></table>
+<div class="tip"><h4>💡 Rounding rule used in this chapter</h4>Keep powers and factors to <b>6 significant figures</b> (or use the value printed in the question), and round money to <b>₹ 2 decimals only at the end</b>. Rounding a factor early (5.2156 for 5.215432) moves the answer (₹19,173.25 instead of ₹19,173.87) — the source of most book-key differences. If a question gives a table value such as a(300, 0.0075) = 119.1616, use it.</div>
+</div></div>
+<div class="fig"><svg width="650" height="214" viewBox="0 0 650 214" font-family="Inter, DejaVu Sans" font-size="10">
+<text x="10" y="13" font-weight="700" fill="#7c3aed">Ordinary annuity — payment at the END of each period (sinking fund, EMI)</text>
+<line x1="22" y1="37" x2="315" y2="37" stroke="#1f2333" stroke-width="1.2"/>
+<line x1="30" y1="34" x2="30" y2="40" stroke="#1f2333"/>
+<text x="30" y="51" text-anchor="middle" fill="#5b6075" font-size="9">0</text>
+<line x1="75" y1="34" x2="75" y2="40" stroke="#1f2333"/>
+<text x="75" y="51" text-anchor="middle" fill="#5b6075" font-size="9">1</text>
+<line x1="120" y1="34" x2="120" y2="40" stroke="#1f2333"/>
+<text x="120" y="51" text-anchor="middle" fill="#5b6075" font-size="9">2</text>
+<line x1="165" y1="34" x2="165" y2="40" stroke="#1f2333"/>
+<text x="165" y="51" text-anchor="middle" fill="#5b6075" font-size="9">3</text>
+<text x="210" y="51" text-anchor="middle" fill="#5b6075" font-size="9">…</text>
+<line x1="255" y1="34" x2="255" y2="40" stroke="#1f2333"/>
+<text x="255" y="51" text-anchor="middle" fill="#5b6075" font-size="9">n−1</text>
+<line x1="300" y1="34" x2="300" y2="40" stroke="#1f2333"/>
+<text x="300" y="51" text-anchor="middle" fill="#5b6075" font-size="9">n</text>
+<text x="75" y="31" text-anchor="middle" font-weight="700" fill="#7c3aed">R</text>
+<text x="120" y="31" text-anchor="middle" font-weight="700" fill="#7c3aed">R</text>
+<text x="165" y="31" text-anchor="middle" font-weight="700" fill="#7c3aed">R</text>
+<text x="255" y="31" text-anchor="middle" font-weight="700" fill="#7c3aed">R</text>
+<text x="300" y="31" text-anchor="middle" font-weight="700" fill="#7c3aed">R</text>
+<text x="410" y="34" fill="#1f2333">Amount at n:  A = R · s(n, i)</text>
+<text x="410" y="48" fill="#1f2333">Value at 0:  P = R · a(n, i)</text>
+<text x="10" y="65" font-weight="700" fill="#e11d48">Annuity due — payment at the BEGINNING of each period</text>
+<line x1="22" y1="89" x2="315" y2="89" stroke="#1f2333" stroke-width="1.2"/>
+<line x1="30" y1="86" x2="30" y2="92" stroke="#1f2333"/>
+<text x="30" y="103" text-anchor="middle" fill="#5b6075" font-size="9">0</text>
+<line x1="75" y1="86" x2="75" y2="92" stroke="#1f2333"/>
+<text x="75" y="103" text-anchor="middle" fill="#5b6075" font-size="9">1</text>
+<line x1="120" y1="86" x2="120" y2="92" stroke="#1f2333"/>
+<text x="120" y="103" text-anchor="middle" fill="#5b6075" font-size="9">2</text>
+<line x1="165" y1="86" x2="165" y2="92" stroke="#1f2333"/>
+<text x="165" y="103" text-anchor="middle" fill="#5b6075" font-size="9">3</text>
+<text x="210" y="103" text-anchor="middle" fill="#5b6075" font-size="9">…</text>
+<line x1="255" y1="86" x2="255" y2="92" stroke="#1f2333"/>
+<text x="255" y="103" text-anchor="middle" fill="#5b6075" font-size="9">n−1</text>
+<line x1="300" y1="86" x2="300" y2="92" stroke="#1f2333"/>
+<text x="300" y="103" text-anchor="middle" fill="#5b6075" font-size="9">n</text>
+<text x="30" y="83" text-anchor="middle" font-weight="700" fill="#e11d48">R</text>
+<text x="75" y="83" text-anchor="middle" font-weight="700" fill="#e11d48">R</text>
+<text x="120" y="83" text-anchor="middle" font-weight="700" fill="#e11d48">R</text>
+<text x="165" y="83" text-anchor="middle" font-weight="700" fill="#e11d48">R</text>
+<text x="255" y="83" text-anchor="middle" font-weight="700" fill="#e11d48">R</text>
+<text x="410" y="86" fill="#1f2333">Amount at n:  A = R · s(n, i) · (1 + i)</text>
+<text x="410" y="100" fill="#1f2333">= R [s(n + 1, i) − 1]</text>
+<text x="10" y="117" font-weight="700" fill="#059669">Perpetuity — equal payments that never stop</text>
+<line x1="22" y1="141" x2="345" y2="141" stroke="#1f2333" stroke-width="1.2"/>
+<path d="M345,137 L353,141 L345,145 z" fill="#1f2333"/><text x="357" y="145" fill="#5b6075">for ever</text>
+<line x1="30" y1="138" x2="30" y2="144" stroke="#1f2333"/>
+<text x="30" y="155" text-anchor="middle" fill="#5b6075" font-size="9">0</text>
+<line x1="75" y1="138" x2="75" y2="144" stroke="#1f2333"/>
+<text x="75" y="155" text-anchor="middle" fill="#5b6075" font-size="9">1</text>
+<line x1="120" y1="138" x2="120" y2="144" stroke="#1f2333"/>
+<text x="120" y="155" text-anchor="middle" fill="#5b6075" font-size="9">2</text>
+<line x1="165" y1="138" x2="165" y2="144" stroke="#1f2333"/>
+<text x="165" y="155" text-anchor="middle" fill="#5b6075" font-size="9">3</text>
+<line x1="210" y1="138" x2="210" y2="144" stroke="#1f2333"/>
+<text x="210" y="155" text-anchor="middle" fill="#5b6075" font-size="9">4</text>
+<line x1="255" y1="138" x2="255" y2="144" stroke="#1f2333"/>
+<text x="255" y="155" text-anchor="middle" fill="#5b6075" font-size="9">5</text>
+<line x1="300" y1="138" x2="300" y2="144" stroke="#1f2333"/>
+<text x="300" y="155" text-anchor="middle" fill="#5b6075" font-size="9">6</text>
+<text x="75" y="135" text-anchor="middle" font-weight="700" fill="#059669">R</text>
+<text x="120" y="135" text-anchor="middle" font-weight="700" fill="#059669">R</text>
+<text x="165" y="135" text-anchor="middle" font-weight="700" fill="#059669">R</text>
+<text x="210" y="135" text-anchor="middle" font-weight="700" fill="#059669">R</text>
+<text x="255" y="135" text-anchor="middle" font-weight="700" fill="#059669">R</text>
+<text x="300" y="135" text-anchor="middle" font-weight="700" fill="#059669">R</text>
+<text x="410" y="138" fill="#1f2333">End of period:  P = R / i</text>
+<text x="410" y="152" fill="#1f2333">Beginning:  P = R + R / i</text>
+<text x="10" y="169" font-weight="700" fill="#0891b2">Bond — coupon R every period, redemption price C at maturity</text>
+<line x1="22" y1="193" x2="315" y2="193" stroke="#1f2333" stroke-width="1.2"/>
+<line x1="30" y1="190" x2="30" y2="196" stroke="#1f2333"/>
+<text x="30" y="207" text-anchor="middle" fill="#5b6075" font-size="9">0</text>
+<line x1="75" y1="190" x2="75" y2="196" stroke="#1f2333"/>
+<text x="75" y="207" text-anchor="middle" fill="#5b6075" font-size="9">1</text>
+<line x1="120" y1="190" x2="120" y2="196" stroke="#1f2333"/>
+<text x="120" y="207" text-anchor="middle" fill="#5b6075" font-size="9">2</text>
+<line x1="165" y1="190" x2="165" y2="196" stroke="#1f2333"/>
+<text x="165" y="207" text-anchor="middle" fill="#5b6075" font-size="9">3</text>
+<text x="210" y="207" text-anchor="middle" fill="#5b6075" font-size="9">…</text>
+<line x1="255" y1="190" x2="255" y2="196" stroke="#1f2333"/>
+<text x="255" y="207" text-anchor="middle" fill="#5b6075" font-size="9">n−1</text>
+<line x1="300" y1="190" x2="300" y2="196" stroke="#1f2333"/>
+<text x="300" y="207" text-anchor="middle" fill="#5b6075" font-size="9">n</text>
+<text x="75" y="187" text-anchor="middle" font-weight="700" fill="#0891b2">R</text>
+<text x="120" y="187" text-anchor="middle" font-weight="700" fill="#0891b2">R</text>
+<text x="165" y="187" text-anchor="middle" font-weight="700" fill="#0891b2">R</text>
+<text x="255" y="187" text-anchor="middle" font-weight="700" fill="#0891b2">R</text>
+<text x="300" y="187" text-anchor="middle" font-weight="700" fill="#0891b2">R</text>
+<text x="313" y="187" font-weight="700" fill="#d97706">+ C</text>
+<text x="410" y="190" fill="#1f2333">Value at 0:  V = R · a(n, i) + C (1 + i)<tspan dy="-4" font-size="7.5">−n</tspan></text>
+<text x="410" y="204" fill="#5b6075">coupons + redemption, discounted</text>
+</svg><div class="cap">Time-lines: draw one for every question. Where the payments sit (end, beginning, for ever, plus a lump sum) decides the formula.</div></div>
+
+<!-- ===================== 9.1 PERPETUITY ===================== -->
+<h3 class="sh">9.1 Perpetuity</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Perpetuity</div>An annuity whose payments <b>go on for ever</b>. Its <b>amount</b> (future value) is <b>not defined</b> — the total keeps growing without limit — but its <b>present value is finite</b>, because far-off payments are worth almost nothing today.</div>
+<p><b>Why P = R/i.</b> Payments R at the end of periods 1, 2, 3, … are worth today</p>
+<div class="fbig">P = <span class="fr"><span>R</span><span>1 + i</span></span> + <span class="fr"><span>R</span><span>(1 + i)<sup>2</sup></span></span> + <span class="fr"><span>R</span><span>(1 + i)<sup>3</sup></span></span> + …</div>
+<p>an infinite GP with first term <span class="f">R/(1 + i)</span> and common ratio <span class="f">1/(1 + i)</span> &lt; 1. Sum = <span class="f"><span class="fr"><span>R/(1 + i)</span><span>1 − 1/(1 + i)</span></span> = <span class="fr"><span>R</span><span>i</span></span></span>. (Also: P = R/i is the sum whose interest every period is exactly R, so the money is never used up.)</p>
+</div>
+<div>
+<table><tr><th>Type</th><th>First payment</th><th>Present value</th></tr>
+<tr><td><b>(i)</b> payable at the <b>end</b> of each period</td><td>one period from now</td><td><span class="f" style="font-size:1.15em">P = <span class="fr"><span>R</span><span>i</span></span></span></td></tr>
+<tr><td><b>(ii)</b> payable at the <b>beginning</b> of each period</td><td>now</td><td><span class="f" style="font-size:1.15em;white-space:nowrap">P = R + <span class="fr"><span>R</span><span>i</span></span></span></td></tr></table>
+<p>R = size of each payment, i = rate <b>per period</b>. Type (ii) is one payment now plus a type (i) perpetuity, so P = R(1 + i)/i.</p>
+<div class="card t4"><h3>Method — perpetuity questions</h3><ol>
+<li>Find i per period (÷ 2, ÷ 4, ÷ 12) to match the payment interval.</li>
+<li>End or beginning? ("first payment now / at the beginning" ⇒ add R.)</li>
+<li>Unknown P ⇒ P = R/i; unknown R ⇒ R = P × i; unknown rate ⇒ i = R/P, then annual rate = m × i.</li></ol></div>
+</div></div>
+
+<h4 class="ssh">Worked examples — perpetuity</h4>
+<div class="cols">
+<div class="ex"><div class="q">(Book Ex 1) ₹60 at the end of every 6 months for ever; money is worth 4% compounded semi-annually. Present value?</div><div class="sol">R = 60, i = 0.04/2 = 0.02. P = 60/0.02 = <span class="ans">₹3,000</span></div></div>
+<div class="ex"><div class="q">(Book Ex 2) At 6% converted quarterly, PV of a perpetuity of ₹600 at the end of each quarter?</div><div class="sol">i = 0.06/4 = 0.015. P = 600/0.015 = <span class="ans">₹40,000</span></div></div>
+<div class="ex"><div class="q">(Book Ex 3) At what rate converted semi-annually is the PV of ₹450 at the end of every 6 months equal to ₹20,000?</div><div class="sol">i = R/P = 450/20,000 = 0.0225 per half-year ⇒ r = 2 × 0.0225 = <span class="ans">4.5% p.a. compounded semi-annually</span></div></div>
+<div class="ex"><div class="q">(Book Ex 4) How much money endows a lecture series costing ₹2,500 at the <b>beginning</b> of each year for ever, at 3% compounded annually?</div><div class="sol">Beginning ⇒ type (ii): P = 2,500 + 2,500/0.03 = 2,500 + 83,333.33 = <span class="ans">₹85,833.33</span></div></div>
+<div class="ex"><div class="q">(Book Ex 5) PV of a perpetual income of ₹x every 6 months (end) is ₹40,000 at 6% compounded semi-annually. Find x.</div><div class="sol">i = 0.03. x = P × i = 40,000 × 0.03 = <span class="ans">₹1,200</span></div></div>
+<div class="ex"><div class="q">MCQ: The present value of ₹500 paid at the end of every quarter for ever, at 8% p.a. compounded quarterly, is (a) ₹6,250 (b) ₹25,000 (c) ₹25,500 (d) ₹40,000</div><div class="sol">i = 0.02 ⇒ 500/0.02 = 25,000 ⇒ <span class="ans">(b)</span>. (a) uses i = 0.08; (c) is the "beginning" value.</div></div>
+<div class="ex"><div class="q">Competency. Alumni of a school want to give a scholarship of ₹12,000 every year for ever. Money earns 6% p.a. (i) How much must they deposit if the first award is one year from now? (ii) If the first award is today?</div><div class="sol">(i) P = 12,000/0.06 = <span class="ans">₹2,00,000</span> (ii) P = 12,000 + 2,00,000 = <span class="ans">₹2,12,000</span>. The ₹2,00,000 earns exactly ₹12,000 a year, so it never runs out.</div></div>
+<div class="ex"><div class="q">Decision. Which is better: ₹1,00,000 cash today or ₹4,500 at the end of every half-year for ever, if money is worth 8% compounded semi-annually?</div><div class="sol">PV of the perpetuity = 4,500/0.04 = ₹1,12,500 &gt; ₹1,00,000 ⇒ <span class="ans">the perpetuity is worth ₹12,500 more</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: The amount (future value) of a perpetuity cannot be found. R: The payments of a perpetuity never stop, so their accumulated total grows without limit.</div><div class="sol">Both true and R is the reason ⇒ <span class="ans">(a)</span>. (Only the <b>present</b> value is finite.)</div></div>
+</div>
+<div class="two">
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Using the annual rate when payments are half-yearly or quarterly (600/0.06 instead of 600/0.015).</li><li>Forgetting to add the first payment R for a perpetuity "at the beginning".</li><li>Giving the rate per period (2.25%) when the question asks for the annual rate (4.5%).</li></ul></div>
+<div class="memo"><h4>🧠 Remember</h4><span class="big">P = R ÷ i</span> — "the principal whose interest IS the payment".<br><span class="big">BEGINNING? ADD ONE R</span></div>
+</div>
+
+<!-- ===================== 9.1 SINKING FUND ===================== -->
+<h3 class="sh">9.1 Sinking fund</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Sinking fund</div>A fund built up by setting aside <b>equal amounts at regular intervals</b>, earning compound interest, so that a <b>known sum A is ready on a known future date</b> — to replace an asset, repay a debt (debentures, bonds) or meet a planned expense.</div>
+<p>Deposits at the <b>end</b> of each period form an ordinary annuity whose <b>amount</b> must equal A:</p>
+<div class="fbig">A = R · s(n, i) = R <span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span></div><div class="fbig">⇒ R = <span class="fr"><span>A · i</span><span>(1 + i)<sup>n</sup> − 1</span></span> = <span class="fr"><span>A</span><span>s(n, i)</span></span></div>
+<p>Deposits at the <b>beginning</b> of each period (annuity due) earn one period more:</p>
+<div class="fbig">A = R · s(n, i)(1 + i) = R [s(n + 1, i) − 1]</div>
+<p>R = each deposit, i = rate per period, n = number of deposits, A = sum to be accumulated. <b>Replacement problems:</b> A = cost of the new asset − scrap (salvage) value of the old one.</p>
+</div>
+<div>
+<table><tr><th></th><th>Sinking fund</th><th>Savings account</th></tr>
+<tr><td>Purpose</td><td>one <b>particular</b> purpose</td><td>any purpose</td></tr>
+<tr><td>Target and date</td><td>fixed amount on a fixed date</td><td>no fixed target or date</td></tr>
+<tr><td>Deposits</td><td>equal, regular, planned (calculated R)</td><td>any amount, any time</td></tr>
+<tr><td>Withdrawal</td><td>only when the purpose falls due</td><td>whenever needed</td></tr>
+<tr><td>Typical user</td><td>companies (debt, assets), also families</td><td>individuals</td></tr></table>
+<div class="card t2"><h3>Advantages of a sinking fund</h3><ul>
+<li>The money is <b>ready on the due date</b>; no last-minute borrowing.</li>
+<li>A large payment becomes many <b>small, planned</b> ones out of yearly profits.</li>
+<li>Deposits <b>earn interest</b>, so less than A has to be put in (interest does part of the job).</li>
+<li>Lenders see <b>lower risk of default</b>, so a company with a sinking fund can borrow at a lower rate and gets a better credit rating.</li>
+<li>Builds saving discipline; the asset is replaced without disturbing working capital.</li></ul></div>
+</div></div>
+
+<h4 class="ssh">Worked examples — sinking fund</h4>
+<div class="cols">
+<div class="ex"><div class="q">(Book Ex 6) A company needs ₹1,00,000 to repay a debt in 4 years. Deposits at the end of every year earn 18% p.a. Find each deposit.</div><div class="sol">(1.18)<sup>4</sup> = 1.938778 ⇒ s(4, 0.18) = 0.938778/0.18 = 5.215432.<br>R = 1,00,000/5.215432 = <span class="ans">₹19,173.87</span> <i>(book: ₹19,173.25, from s rounded to 5.2156)</i></div></div>
+<div class="ex"><div class="q">(Book Ex 7) A ₹40,000 machine will have salvage value ₹4,000 after 10 years; a new one will then cost ₹52,000. Equal deposits at the end of each year earn 7% compounded annually. Each deposit?</div><div class="sol">A = replacement cost − salvage = 52,000 − 4,000 = 48,000.<br>(1.07)<sup>10</sup> = 1.967151 ⇒ s(10, 0.07) = 13.816448 ⇒ R = 48,000/13.816448 = <span class="ans">₹3,474.12</span></div></div>
+<div class="ex"><div class="q">(Book Ex 8) ₹1,00,000 is needed in 10 years for higher studies. How much must be saved at the <b>beginning</b> of each year at 12% compounded annually?</div><div class="sol">Annuity due: A = R[s(11, 0.12) − 1]. (1.12)<sup>11</sup> = 3.478550 ⇒ s(11, 0.12) = 2.478550/0.12 = 20.654583 ⇒ factor 19.654583.<br>R = 1,00,000/19.654583 = <span class="ans">₹5,087.87</span></div></div>
+<div class="ex"><div class="q">MCQ: ₹2,000 is put into a sinking fund at the end of every quarter for 2 years at 8% p.a. compounded quarterly. The fund then holds (a) ₹16,000 (b) ₹17,165.94 (c) ₹17,509.26 (d) ₹17,320</div><div class="sol">i = 0.02, n = 8: (1.02)<sup>8</sup> = 1.171659 ⇒ s(8, 0.02) = 8.582969 ⇒ A = 2,000 × 8.582969 = 17,165.94 ⇒ <span class="ans">(b)</span>. (c) is the beginning-of-quarter (annuity due) value.</div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: For the same target, rate and term, the deposit is smaller when it is made at the beginning of each period. R: Each beginning-of-period deposit earns interest for one more period.</div><div class="sol">Both true; R explains A (factor × (1 + i)) ⇒ <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">Sinking-fund schedule. ₹50,000 is needed in 4 years; deposits at the end of each year earn 10% p.a. Find R and show the growth of the fund.</div><div class="sol">(1.1)<sup>4</sup> = 1.4641 ⇒ R = 50,000 × 0.1/0.4641 = <span class="ans">₹10,773.54</span>
+<table class="c" style="font-size:.92em"><tr><th>Year</th><th>Interest on fund (10%)</th><th>Deposit</th><th>Fund at year end</th></tr>
+<tr><td>1</td><td>0</td><td>10,773.54</td><td>10,773.54</td></tr>
+<tr><td>2</td><td>1,077.35</td><td>10,773.54</td><td>22,624.43</td></tr>
+<tr><td>3</td><td>2,262.44</td><td>10,773.54</td><td>35,660.41</td></tr>
+<tr><td>4</td><td>3,566.04</td><td>10,773.54</td><td>49,999.99 ≈ 50,000</td></tr></table>
+Deposits ₹43,094.16 + interest ₹6,905.83. (The 1 paisa is from rounding R.) If deposits were at the <b>beginning</b>: R = 50,000/(4.641 × 1.1) = ₹9,794.13.</div></div>
+<div class="ex"><div class="q">Case study. A company issues debentures of ₹10,00,000 repayable after 5 years. It sets up a sinking fund with deposits at the end of every half-year earning 8% p.a. compounded half-yearly. (i) i and n? (ii) Each deposit? (iii) Total deposited? (iv) Interest earned by the fund?</div><div class="sol">(i) <span class="ans">i = 0.04, n = 10</span> (ii) (1.04)<sup>10</sup> = 1.480244 ⇒ s(10, 0.04) = 12.006107 ⇒ R = 10,00,000/12.006107 = <span class="ans">₹83,290.94</span><br>(iii) 10 × 83,290.94 = <span class="ans">₹8,32,909.40</span> (iv) 10,00,000 − 8,32,909.40 = <span class="ans">₹1,67,090.60</span></div></div>
+</div>
+<div class="two">
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Using a(n, i) (present value) instead of s(n, i): a sinking fund is about the amount at the <b>end</b>.</li><li>Replacement problems: forgetting to subtract the scrap value, or using the old machine's cost when the new one costs more (Ex 7: 52,000 − 4,000).</li><li>Beginning-of-period deposits: forgetting the factor (1 + i).</li></ul></div>
+<div class="tip"><h4>💡 Presentation</h4>Write: "Let each deposit be ₹R. A = …, i = …, n = …" → formula → value of the power (6 s.f.) → s(n, i) → R. One mark is usually for the correct formula with A, i, n substituted.</div>
+</div>
+
+<!-- ===================== 9.2 BONDS ===================== -->
+<h3 class="sh">9.2 Valuation of bonds</h3>
+<div class="def"><div class="dt">Bond</div>A written contract in which a borrower (government or company) promises the lender (<b>bond holder</b>) (1) interest payments, called <b>coupons</b>, at a fixed rate at equal intervals, and (2) a fixed sum, the <b>redemption price</b>, on the maturity date. <b>Bond valuation</b> = finding the bond's fair price = the <b>present value of all the cash flows it will pay</b>.</div>
+<div class="two">
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Face value F</b> (par value)</td><td>value printed on the bond; coupons are a % of F</td></tr>
+<tr><td><b>Redemption price C</b></td><td>paid at maturity; C = F if redeemed <b>at par</b>; "at 105" or "at 5% premium" ⇒ C = 1.05 F</td></tr>
+<tr><td><b>Coupon rate</b> (nominal rate)</td><td>annual coupon as a % of F: <span class="f">coupon rate = <span class="fr"><span>annual coupon</span><span>F</span></span> × 100</span></td></tr>
+<tr><td><b>Coupon R</b> per period</td><td>R = F × coupon rate per period (half-yearly coupons: half the annual rate)</td></tr>
+<tr><td><b>Current price P<sub>0</sub></b></td><td>price at which the bond trades in the market now</td></tr>
+<tr><td><b>Current yield</b></td><td><span class="f"><span class="fr"><span>annual coupon</span><span>P<sub>0</sub></span></span> × 100</span></td></tr>
+<tr><td><b>Yield to maturity (YTM)</b></td><td>the rate i that makes the PV of all cash flows equal to the price P<sub>0</sub> — the yearly return of a buyer who pays P<sub>0</sub> and holds the bond to maturity (its internal rate of return)</td></tr>
+<tr><td><b>Premium / discount</b></td><td>price above F / below F</td></tr></table>
+<div>
+<div class="fig"><svg width="320" height="205" viewBox="0 0 320 205" font-family="Inter, DejaVu Sans" font-size="9">
+<line x1="50" y1="170" x2="305" y2="170" stroke="#1f2333"/><line x1="50" y1="170" x2="50" y2="15" stroke="#1f2333"/>
+<line x1="47" y1="151.2" x2="50" y2="151.2" stroke="#1f2333"/><text x="44" y="154.2" text-anchor="end" fill="#5b6075">800</text>
+<line x1="47" y1="113.8" x2="50" y2="113.8" stroke="#1f2333"/><text x="44" y="116.8" text-anchor="end" fill="#5b6075">1,000</text>
+<line x1="47" y1="76.2" x2="50" y2="76.2" stroke="#1f2333"/><text x="44" y="79.2" text-anchor="end" fill="#5b6075">1,200</text>
+<line x1="47" y1="38.8" x2="50" y2="38.8" stroke="#1f2333"/><text x="44" y="41.8" text-anchor="end" fill="#5b6075">1,400</text>
+<line x1="50.0" y1="170" x2="50.0" y2="173" stroke="#1f2333"/><text x="50.0" y="182" text-anchor="middle" fill="#5b6075">4%</text>
+<line x1="91.7" y1="170" x2="91.7" y2="173" stroke="#1f2333"/><text x="91.7" y="182" text-anchor="middle" fill="#5b6075">6%</text>
+<line x1="133.3" y1="170" x2="133.3" y2="173" stroke="#1f2333"/><text x="133.3" y="182" text-anchor="middle" fill="#5b6075">8%</text>
+<line x1="175.0" y1="170" x2="175.0" y2="173" stroke="#1f2333"/><text x="175.0" y="182" text-anchor="middle" fill="#5b6075">10%</text>
+<line x1="216.7" y1="170" x2="216.7" y2="173" stroke="#1f2333"/><text x="216.7" y="182" text-anchor="middle" fill="#5b6075">12%</text>
+<line x1="258.3" y1="170" x2="258.3" y2="173" stroke="#1f2333"/><text x="258.3" y="182" text-anchor="middle" fill="#5b6075">14%</text>
+<line x1="300.0" y1="170" x2="300.0" y2="173" stroke="#1f2333"/><text x="300.0" y="182" text-anchor="middle" fill="#5b6075">16%</text>
+<text x="178" y="196" text-anchor="middle" fill="#5b6075">yield rate i (per year)</text>
+<text x="12" y="92" transform="rotate(-90 12 92)" text-anchor="middle" fill="#5b6075">bond value V (₹)</text>
+<line x1="50" y1="113.8" x2="305" y2="113.8" stroke="#5b6075" stroke-dasharray="4 3"/>
+<line x1="175.0" y1="170" x2="175.0" y2="20" stroke="#5b6075" stroke-dasharray="4 3"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.2" points="50.0,22.5 60.4,32.2 70.8,41.4 81.2,50.2 91.7,58.5 102.1,66.6 112.5,74.2 122.9,81.6 133.3,88.6 143.8,95.3 154.2,101.7 164.6,107.9 175.0,113.8 185.4,119.4 195.8,124.8 206.2,130.0 216.7,134.9 227.1,139.7 237.5,144.3 247.9,148.7 258.3,152.9 268.8,156.9 279.2,160.8 289.6,164.5 300.0,168.1"/>
+<circle cx="133.3" cy="88.6" r="3" fill="#7c3aed"/><text x="127.3" y="98.6" text-anchor="end" fill="#7c3aed" font-weight="700">₹1,134.20</text>
+<circle cx="175.0" cy="113.8" r="3" fill="#7c3aed"/><text x="169.0" y="126.8" text-anchor="end" fill="#7c3aed" font-weight="700">par ₹1,000</text>
+<circle cx="216.7" cy="134.9" r="3" fill="#7c3aed"/><text x="222.7" y="129.9" text-anchor="start" fill="#7c3aed" font-weight="700">₹887.00</text>
+<text x="88" y="30" fill="#059669" font-weight="700">PREMIUM</text><text x="88" y="41" fill="#059669">yield &lt; coupon 10%</text>
+<text x="300" y="90" text-anchor="end" fill="#e11d48" font-weight="700">DISCOUNT</text><text x="300" y="101" text-anchor="end" fill="#e11d48">yield &gt; coupon 10%</text>
+</svg><div class="cap">₹1,000 bond, 10% annual coupon, 10 years. Price and yield move in opposite directions; at yield = coupon rate the bond sells at par.</div></div>
+<table class="c" style="font-size:.92em"><tr><th>Bond sells at</th><th>Order of the three yields</th></tr>
+<tr><td>discount (P<sub>0</sub> &lt; F)</td><td>YTM &gt; current yield &gt; coupon rate</td></tr>
+<tr><td>premium (P<sub>0</sub> &gt; F)</td><td>coupon rate &gt; current yield &gt; YTM</td></tr>
+<tr><td>par (P<sub>0</sub> = F)</td><td>YTM = current yield = coupon rate</td></tr></table>
+</div></div>
+
+<h4 class="ssh">Present value approach</h4>
+<div class="two">
+<div>
+<p>A bond pays R at the end of each of n periods (an ordinary annuity) and C at the end of period n (a lump sum). Discount both at the yield rate i per period:</p>
+<div class="fbig">V = R · a(n, i) + C (1 + i)<sup>−n</sup></div><div class="fbig" style="font-size:1em">= R <span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span> + C (1 + i)<sup>−n</sup></div>
+<p>Redeemed at par: C = F. Comparing V with the market price tells whether the bond is <b>undervalued</b> (price &lt; V: worth buying) or <b>overvalued</b> (price &gt; V).</p>
+</div>
+<div class="card t4"><h3>Method — value of a bond</h3><ol>
+<li>Coupon <b>R = F × coupon rate per period</b> (always on the face value).</li>
+<li>Redemption price C (par: C = F; at 105: C = 1.05 F).</li>
+<li>Yield rate per period i, number of coupon periods n.</li>
+<li>Find (1 + i)<sup>−n</sup>, then a(n, i) = [1 − (1 + i)<sup>−n</sup>]/i.</li>
+<li>V = R · a(n, i) + C (1 + i)<sup>−n</sup>; check: yield below coupon ⇒ V &gt; F.</li></ol></div>
+</div>
+
+<h4 class="ssh">Worked examples — bonds</h4>
+<div class="cols">
+<div class="ex"><div class="q">(Book Ex 9) ₹600, 8% bond, coupons half-yearly, redeemable at par in 5 years. Purchase price to yield 8% compounded semi-annually?</div><div class="sol">R = 600 × 0.04 = 24, C = 600, i = 0.04, n = 10. (1.04)<sup>−10</sup> = 0.675564 ⇒ a(10, 0.04) = 8.110896.<br>V = 24 × 8.110896 + 600 × 0.675564 = 194.66 + 405.34 = <span class="ans">₹600</span> — yield = coupon rate ⇒ price = par.</div></div>
+<div class="ex"><div class="q">(Book Ex 10) ₹2,000, 8% bond (annual coupons) redeemable after 10 years at 105. Purchase price to yield 10% effective?</div><div class="sol">R = 8% of 2,000 = 160 (on F, not on C); C = 1.05 × 2,000 = 2,100; i = 0.1; n = 10.<br>(1.1)<sup>−10</sup> = 0.385543 ⇒ a(10, 0.1) = 6.144567.<br>V = 160 × 6.144567 + 2,100 × 0.385543 = 983.13 + 809.64 = <span class="ans">₹1,792.77</span> <i>(book: ₹1,792, using a = 6.14)</i></div></div>
+<div class="ex"><div class="q">(Book Ex 11) Coupon 10% annually, par value ₹2,000, 5 years to maturity, YTM 11%. Value of the bond?</div><div class="sol">R = 200, C = 2,000, i = 0.11, n = 5. (1.11)<sup>−5</sup> = 0.593451 ⇒ a(5, 0.11) = 3.695897.<br>V = 200 × 3.695897 + 2,000 × 0.593451 = 739.18 + 1,186.90 = <span class="ans">₹1,926.08</span> (discount, since YTM 11% &gt; coupon 10%)</div></div>
+<div class="ex"><div class="q">Half-yearly coupons. ₹5,000 bond, coupon 6% p.a. paid half-yearly, redeemable at par in 4 years. Find its value to yield 8% p.a. compounded half-yearly.</div><div class="sol">R = 5,000 × 0.03 = 150; i = 0.04; n = 8. (1.04)<sup>−8</sup> = 0.730690 ⇒ a(8, 0.04) = 6.732745.<br>V = 150 × 6.732745 + 5,000 × 0.730690 = 1,009.91 + 3,653.45 = <span class="ans">₹4,663.36</span></div></div>
+<div class="ex"><div class="q">Current yield. A ₹1,000 bond with a 9% coupon sells for ₹900. Find the current yield and say how the YTM compares.</div><div class="sol">Current yield = 90/900 × 100 = <span class="ans">10%</span>. Discount ⇒ <span class="ans">YTM &gt; 10% &gt; 9%</span></div></div>
+<div class="ex"><div class="q">YTM by trial. A ₹1,000 bond, 8% annual coupon, 3 years to maturity, sells for ₹950. Find its YTM.</div><div class="sol">Price below par ⇒ YTM above 8%. Quick estimate: <span class="f"><span class="fr"><span>R + (F − P<sub>0</sub>)/n</span><span>(F + P<sub>0</sub>)/2</span></span> = <span class="fr"><span>80 + 50/3</span><span>975</span></span></span> ≈ 9.9%.<br>Try i = 0.09: V = ₹974.69 (too high). Try i = 0.10: a(3, 0.1) = 2.486852, (1.1)<sup>−3</sup> = 0.751315 ⇒ V = 198.95 + 751.31 = ₹950.26 ≈ ₹950.<br><span class="ans">YTM ≈ 10% p.a.</span> (more exactly 10.01%)</div></div>
+<div class="ex"><div class="q">Case study. The bond of Example 11 (₹2,000, 10% coupon, 5 years, required yield 11%) is quoted at ₹1,900. (i) Its fair value? (ii) Over- or undervalued? (iii) Current yield at ₹1,900? (iv) Put the coupon rate, the current yield and the required yield (YTM) in order of size.</div><div class="sol">(i) <span class="ans">₹1,926.08</span> (ii) price ₹1,900 &lt; ₹1,926.08 ⇒ <span class="ans">undervalued — worth buying</span> (iii) 200/1,900 = <span class="ans">10.53%</span> (iv) discount bond: 11% (required yield) &gt; 10.53% &gt; 10% ✓</div></div>
+<div class="ex"><div class="q">MCQ: A ₹1,000 bond with a 10% coupon is quoted at ₹1,050. Then (a) its YTM is more than 10% (b) its YTM is less than 10% (c) its YTM is 10% (d) it sells at a discount</div><div class="sol">Premium ⇒ coupon &gt; current yield (9.52%) &gt; YTM ⇒ <span class="ans">(b)</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: When market interest rates rise, the price of an existing bond falls. R: A bond's value is the present value of fixed future payments, and a higher discount rate gives a smaller present value.</div><div class="sol">Both true; R explains A ⇒ <span class="ans">(a)</span> (see the price–yield curve)</div></div>
+</div>
+<div class="two">
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Coupon on the redemption price: in Ex 10, R = 8% of 2,000 = 160, <b>not</b> 8% of 2,100.</li><li>Half-yearly coupons: halve <b>both</b> the coupon rate and the yield rate, double n. A yield "6.75%" is per year (Ex 7.2 Q3).</li><li>Mixing up coupon rate (fixed, on F) and yield rate (market's required return, used for discounting).</li><li>Forgetting the redemption term C(1 + i)<sup>−n</sup>.</li></ul></div>
+<div class="memo"><h4>🧠 Remember</h4><span class="big">PRICE ↑ ⇔ YIELD ↓</span><br><span class="big">V = COUPONS' PV + REDEMPTION'S PV</span><br>"Yield <b>below</b> coupon ⇒ price <b>above</b> par." Sanity-check every answer with this.</div>
+</div>
+
+<!-- ===================== 9.3 EMI ===================== -->
+<h3 class="sh">9.3 Calculation of EMI</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">EMI (equated monthly instalment)</div>A <b>fixed amount paid every month</b> on a fixed date until a loan is repaid. A loan is <b>amortized</b> when it is cleared by equal payments at equal intervals; each payment = <b>interest</b> on the outstanding loan + <b>repayment of part of the principal</b>.</div>
+<p style="font-size:.95em"><b>Principal</b> P = amount borrowed · <b>interest</b> = price paid for using the lender's money · <b>rate</b> = % charged per year · <b>term</b> = time to repay fully.</p>
+<h4 class="ssh">(i) Flat-rate method</h4>
+<p>Interest is charged on the <b>original loan for the whole term</b>, even though the loan is being paid back.</p>
+<div class="fbig">I = P × r × t &nbsp;&nbsp; EMI = <span class="fr"><span>P + I</span><span>n</span></span></div>
+<p>r = annual rate (decimal), t = years, n = number of months = 12t.</p>
+</div>
+<div>
+<h4 class="ssh">(ii) Reducing-balance method (amortization)</h4>
+<p>Interest each month is charged only on the <b>loan still outstanding</b>. The loan is the present value of all the EMIs (an ordinary annuity):</p>
+<div class="fbig">P = R · a(n, i) &nbsp;⇒&nbsp; R = <span class="fr"><span>P · i</span><span>1 − (1 + i)<sup>−n</sup></span></span></div><div class="fbig" style="font-size:1em">or R = <span class="fr"><span>P · i (1 + i)<sup>n</sup></span><span>(1 + i)<sup>n</sup> − 1</span></span></div>
+<table><tr><th>Amortization formulas</th><th></th></tr>
+<tr><td>Instalment (EMI)</td><td>R = P / a(n, i)</td></tr>
+<tr><td>Principal outstanding at the beginning of the k<sup>th</sup> period</td><td>R · a(n − k + 1, i) (PV of the payments still to come)</td></tr>
+<tr><td>Total interest paid</td><td>nR − P</td></tr>
+<tr><td>Interest in a payment</td><td>i × outstanding balance; principal part = R − interest</td></tr></table>
+<p style="font-size:.92em">i = annual rate ÷ 12, n = number of months. Keep i unrounded (0.07/12 = 0.0058333…).</p>
+</div></div>
+
+<div class="fig"><svg width="650" height="200" viewBox="0 0 650 200" font-family="Inter, DejaVu Sans" font-size="9">
+<line x1="48" y1="150" x2="610" y2="150" stroke="#1f2333"/><line x1="48" y1="150" x2="48" y2="32" stroke="#1f2333"/>
+<text x="44" y="153.0" text-anchor="end" fill="#5b6075">0</text><line x1="45" y1="150.0" x2="48" y2="150.0" stroke="#1f2333"/>
+<text x="44" y="125.7" text-anchor="end" fill="#5b6075">20,000</text><line x1="45" y1="122.7" x2="48" y2="122.7" stroke="#1f2333"/>
+<text x="44" y="98.4" text-anchor="end" fill="#5b6075">40,000</text><line x1="45" y1="95.4" x2="48" y2="95.4" stroke="#1f2333"/>
+<text x="44" y="71.1" text-anchor="end" fill="#5b6075">60,000</text><line x1="45" y1="68.1" x2="48" y2="68.1" stroke="#1f2333"/>
+<text x="44" y="43.8" text-anchor="end" fill="#5b6075">80,000</text><line x1="45" y1="40.8" x2="48" y2="40.8" stroke="#1f2333"/>
+<rect x="56" y="52.2" width="17" height="97.8" fill="#e11d48" fill-opacity=".85"/>
+<rect x="56" y="40.0" width="17" height="12.2" fill="#7c3aed" fill-opacity=".85"/>
+<text x="64.5" y="162" text-anchor="middle" fill="#5b6075">1</text>
+<rect x="78" y="53.3" width="17" height="96.7" fill="#e11d48" fill-opacity=".85"/>
+<rect x="78" y="40.0" width="17" height="13.3" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="100" y="54.6" width="17" height="95.4" fill="#e11d48" fill-opacity=".85"/>
+<rect x="100" y="40.0" width="17" height="14.6" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="122" y="55.9" width="17" height="94.1" fill="#e11d48" fill-opacity=".85"/>
+<rect x="122" y="40.0" width="17" height="15.9" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="144" y="57.4" width="17" height="92.6" fill="#e11d48" fill-opacity=".85"/>
+<rect x="144" y="40.0" width="17" height="17.4" fill="#7c3aed" fill-opacity=".85"/>
+<text x="152.5" y="162" text-anchor="middle" fill="#5b6075">5</text>
+<rect x="166" y="59.1" width="17" height="90.9" fill="#e11d48" fill-opacity=".85"/>
+<rect x="166" y="40.0" width="17" height="19.1" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="188" y="60.9" width="17" height="89.1" fill="#e11d48" fill-opacity=".85"/>
+<rect x="188" y="40.0" width="17" height="20.9" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="210" y="62.8" width="17" height="87.2" fill="#e11d48" fill-opacity=".85"/>
+<rect x="210" y="40.0" width="17" height="22.8" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="232" y="65.0" width="17" height="85.0" fill="#e11d48" fill-opacity=".85"/>
+<rect x="232" y="40.0" width="17" height="25.0" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="254" y="67.3" width="17" height="82.7" fill="#e11d48" fill-opacity=".85"/>
+<rect x="254" y="40.0" width="17" height="27.3" fill="#7c3aed" fill-opacity=".85"/>
+<text x="262.5" y="162" text-anchor="middle" fill="#5b6075">10</text>
+<rect x="276" y="69.9" width="17" height="80.1" fill="#e11d48" fill-opacity=".85"/>
+<rect x="276" y="40.0" width="17" height="29.9" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="298" y="72.7" width="17" height="77.3" fill="#e11d48" fill-opacity=".85"/>
+<rect x="298" y="40.0" width="17" height="32.7" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="320" y="75.7" width="17" height="74.3" fill="#e11d48" fill-opacity=".85"/>
+<rect x="320" y="40.0" width="17" height="35.7" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="342" y="79.1" width="17" height="70.9" fill="#e11d48" fill-opacity=".85"/>
+<rect x="342" y="40.0" width="17" height="39.1" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="364" y="82.8" width="17" height="67.2" fill="#e11d48" fill-opacity=".85"/>
+<rect x="364" y="40.0" width="17" height="42.8" fill="#7c3aed" fill-opacity=".85"/>
+<text x="372.5" y="162" text-anchor="middle" fill="#5b6075">15</text>
+<rect x="386" y="86.8" width="17" height="63.2" fill="#e11d48" fill-opacity=".85"/>
+<rect x="386" y="40.0" width="17" height="46.8" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="408" y="91.2" width="17" height="58.8" fill="#e11d48" fill-opacity=".85"/>
+<rect x="408" y="40.0" width="17" height="51.2" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="430" y="96.0" width="17" height="54.0" fill="#e11d48" fill-opacity=".85"/>
+<rect x="430" y="40.0" width="17" height="56.0" fill="#7c3aed" fill-opacity=".85"/>
+<text x="438.5" y="162" text-anchor="middle" fill="#5b6075">18</text>
+<rect x="452" y="101.2" width="17" height="48.8" fill="#e11d48" fill-opacity=".85"/>
+<rect x="452" y="40.0" width="17" height="61.2" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="474" y="106.9" width="17" height="43.1" fill="#e11d48" fill-opacity=".85"/>
+<rect x="474" y="40.0" width="17" height="66.9" fill="#7c3aed" fill-opacity=".85"/>
+<text x="482.5" y="162" text-anchor="middle" fill="#5b6075">20</text>
+<rect x="496" y="113.2" width="17" height="36.8" fill="#e11d48" fill-opacity=".85"/>
+<rect x="496" y="40.0" width="17" height="73.2" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="518" y="120.1" width="17" height="29.9" fill="#e11d48" fill-opacity=".85"/>
+<rect x="518" y="40.0" width="17" height="80.1" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="540" y="127.6" width="17" height="22.4" fill="#e11d48" fill-opacity=".85"/>
+<rect x="540" y="40.0" width="17" height="87.6" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="562" y="135.8" width="17" height="14.2" fill="#e11d48" fill-opacity=".85"/>
+<rect x="562" y="40.0" width="17" height="95.8" fill="#7c3aed" fill-opacity=".85"/>
+<rect x="584" y="144.8" width="17" height="5.2" fill="#e11d48" fill-opacity=".85"/>
+<rect x="584" y="40.0" width="17" height="104.8" fill="#7c3aed" fill-opacity=".85"/>
+<text x="592.5" y="162" text-anchor="middle" fill="#5b6075">25</text>
+<text x="330" y="175" text-anchor="middle" fill="#5b6075">year of the loan (12 EMIs of ₹6,713.57 = ₹80,562.84 every year)</text>
+<rect x="60" y="8" width="10" height="10" fill="#e11d48"/><text x="74" y="17" fill="#1f2333">interest part</text>
+<rect x="150" y="8" width="10" height="10" fill="#7c3aed"/><text x="164" y="17" fill="#1f2333">principal (loan) repaid</text>
+<line x1="438.5" y1="38" x2="438.5" y2="30" stroke="#1f2333" stroke-dasharray="3 2"/><text x="434.5" y="27" text-anchor="end" fill="#1f2333" font-weight="700">year 18: principal part overtakes interest →</text>
+</svg><div class="cap">Book Example 13 (₹8,00,000 at 9% compounded monthly for 25 years, EMI ₹6,713.57). Early EMIs are almost all interest; the principal part grows every month and overtakes the interest only in year 18.</div></div>
+
+<h4 class="ssh">Worked examples — EMI</h4>
+<div class="cols">
+<div class="ex"><div class="q">(Book Ex 12) Loan ₹2,00,000 at 10% p.a. for 5 years. EMI by the flat-rate method?</div><div class="sol">I = 2,00,000 × 0.10 × 5 = 1,00,000; n = 60.<br>EMI = (2,00,000 + 1,00,000)/60 = <span class="ans">₹5,000</span></div></div>
+<div class="ex"><div class="q">(Book Ex 13) House ₹10,00,000, down payment ₹2,00,000; balance amortized at 9% p.a. compounded monthly for 25 years. Monthly payment and total interest? [a(300, 0.0075) = 119.1616]</div><div class="sol">P = 8,00,000, i = 0.0075, n = 300.<br>R = 8,00,000/119.1616 = <span class="ans">₹6,713.57</span><br>Total interest = 300 × 6,713.57 − 8,00,000 = 20,14,071 − 8,00,000 = <span class="ans">₹12,14,071</span> — more than the loan itself!</div></div>
+<div class="ex"><div class="q">(Book Ex 14) ₹10,00,000 home loan, 10 years, 9% compounded monthly, EMI ₹12,668. Principal and interest paid in the first year? [a(108, 0.0075) = 73.83916]</div><div class="sol">After 12 payments, 108 remain. Outstanding = 12,668 × 73.83916 = ₹9,35,395.<br>Principal repaid = 10,00,000 − 9,35,395 = <span class="ans">₹64,605</span><br>Interest = 12 × 12,668 − 64,605 = 1,52,016 − 64,605 = <span class="ans">₹87,411</span><br><i>(With the exact factor 73.83938 the figures are ₹64,602.71 and ₹87,413.29.)</i></div></div>
+<div class="ex"><div class="q">MCQ: Under the reducing-balance method, as the EMIs are paid, the interest part of each EMI (a) increases (b) decreases (c) stays the same (d) first increases, then decreases</div><div class="sol">Interest = i × outstanding loan, and the loan keeps falling ⇒ <span class="ans">(b)</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: For the same loan, rate and term, the flat-rate EMI is higher than the reducing-balance EMI. R: In the flat-rate method interest is charged on the full original loan for the whole term.</div><div class="sol">Both true; R explains A ⇒ <span class="ans">(a)</span></div></div>
+<div class="ex"><div class="q">Flat vs reducing. ₹1,20,000 is borrowed at 10% p.a. for 2 years. Find the EMI and total interest by both methods.</div><div class="sol">Flat: I = 1,20,000 × 0.1 × 2 = 24,000 ⇒ EMI = 1,44,000/24 = <span class="ans">₹6,000</span>.<br>Reducing: i = 0.1/12, (1 + i)<sup>24</sup> = 1.220391 ⇒ EMI = <span class="ans">₹5,537.39</span>; interest = 24 × 5,537.39 − 1,20,000 = <span class="ans">₹12,897.36</span>.<br>The flat rate costs almost <b>twice</b> the interest for the same "10%".</div></div>
+<div class="ex"><div class="q">Amortization schedule. ₹30,000 is borrowed at 12% p.a. compounded monthly and repaid in 6 EMIs. Find the EMI and draw up the schedule.</div><div class="sol">i = 0.01, n = 6: R = 30,000 × 0.01/(1 − 1.01<sup>−6</sup>) = <span class="ans">₹5,176.45</span>
+<table class="c" style="font-size:.9em"><tr><th>Month</th><th>Opening loan</th><th>Interest 1%</th><th>Principal</th><th>Closing loan</th></tr>
+<tr><td>1</td><td>30,000.00</td><td>300.00</td><td>4,876.45</td><td>25,123.55</td></tr>
+<tr><td>2</td><td>25,123.55</td><td>251.24</td><td>4,925.21</td><td>20,198.34</td></tr>
+<tr><td>3</td><td>20,198.34</td><td>201.98</td><td>4,974.47</td><td>15,223.87</td></tr>
+<tr><td>4</td><td>15,223.87</td><td>152.24</td><td>5,024.21</td><td>10,199.66</td></tr>
+<tr><td>5</td><td>10,199.66</td><td>102.00</td><td>5,074.45</td><td>5,125.21</td></tr>
+<tr><td>6</td><td>5,125.21</td><td>51.25</td><td>5,125.21</td><td>0</td></tr></table>
+Total interest = 300 + 251.24 + … + 51.25 = ₹1,058.71 (6 × 5,176.45 − 30,000 = ₹1,058.70; the last EMI, ₹5,176.46, absorbs 1 paisa of rounding).</div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Outstanding balance (long answer). ₹5,00,000 at 9% compounded monthly for 10 years. Find (i) the EMI (ii) the loan outstanding after 3 years (iii) principal and interest paid in those 3 years.</div><div class="sol">(i) i = 0.0075, n = 120, (1.0075)<sup>120</sup> = 2.451357 ⇒ R = 5,00,000 × 0.0075 × 2.451357/1.451357 = <span class="ans">₹6,333.79</span><br>(ii) 84 payments remain: a(84, 0.0075) = 62.153965 ⇒ 6,333.79 × 62.153965 = <span class="ans">₹3,93,670.16</span><br>(iii) principal = 5,00,000 − 3,93,670.16 = <span class="ans">₹1,06,329.84</span>; interest = 36 × 6,333.79 − 1,06,329.84 = 2,28,016.44 − 1,06,329.84 = <span class="ans">₹1,21,686.60</span></div></div>
+<div class="ex"><div class="q">Case study. Kavya buys a car for ₹8,00,000, pays 20% down and takes a loan for the rest at 9% p.a. compounded monthly for 5 years [(1.0075)<sup>60</sup> = 1.565681]. (i) Loan amount? (ii) EMI? (iii) Total interest? (iv) EMI if the dealer charged 9% flat?</div><div class="sol">(i) 8,00,000 − 1,60,000 = <span class="ans">₹6,40,000</span> (ii) R = 6,40,000 × 0.0075 × 1.565681/0.565681 = <span class="ans">₹13,285.35</span><br>(iii) 60 × 13,285.35 − 6,40,000 = <span class="ans">₹1,57,121</span> (iv) (6,40,000 + 2,88,000)/60 = <span class="ans">₹15,466.67</span></div></div>
+</div>
+<div class="two">
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Taking the down payment as part of the loan — only the <b>balance</b> is borrowed.</li><li>Using n in years or i = 9 (not 0.0075) in the EMI formula.</li><li>Cutting i = 0.07/12 to 0.0058 — this moves the EMI by ₹5 (Ex 7.3 Q2).</li><li>Flat method: forgetting to multiply by the number of <b>years</b> in I = P r t, or dividing by years instead of months.</li></ul></div>
+<div class="memo"><h4>🧠 Remember</h4><span class="big">LOAN = PV OF EMIs</span><br><span class="big">BALANCE = PV OF EMIs STILL TO PAY</span><br><span class="big">INTEREST = nR − P</span><br>Flat = "interest on the full loan, always" — simple but costly.</div>
+</div>
+
+<!-- ===================== 9.4 CAGR ===================== -->
+<h3 class="sh">9.4 Compound annual growth rate (CAGR)</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">CAGR</div>The <b>constant yearly rate</b> at which a value would have grown, with compounding, to go from its starting value to its ending value. It smooths uneven year-to-year changes into one rate.</div>
+<div class="fbig">CAGR = [ (<span class="fr"><span>EV</span><span>SV</span></span>)<sup>1/n</sup> − 1 ] × 100</div>
+<p>EV = ending value, SV = starting value, n = number of periods (years) <b>between</b> them. Rearranged: <span class="f">EV = SV (1 + CAGR)<sup>n</sup></span> and <span class="f">n = <span class="fr"><span>log (EV/SV)</span><span>log (1 + CAGR)</span></span></span> (CAGR as a decimal).</p>
+<p><b>Idea:</b> ₹1,000 growing at 10% a year: 1,100 → 1,210 → 1,331 → 1,464.10 after 4 years. Going back, (1,464.10/1,000)<sup>1/4</sup> − 1 = 0.10: the CAGR is 10%.</p>
+<ul><li>CAGR is a percentage; it compares historical returns of different investments or business measures.</li><li>It removes the effect of <b>volatility</b> (ups and downs) — but it hides it too: two very different paths can have the same CAGR.</li></ul>
+</div>
+<div>
+<div class="fig"><svg width="320" height="198" viewBox="0 0 320 198" font-family="Inter, DejaVu Sans" font-size="9">
+<line x1="45" y1="165" x2="305" y2="165" stroke="#1f2333"/><line x1="45" y1="165" x2="45" y2="18" stroke="#1f2333"/>
+<text x="41" y="168.0" text-anchor="end" fill="#5b6075">50,000</text><line x1="42" y1="165.0" x2="45" y2="165.0" stroke="#1f2333"/>
+<text x="41" y="121.3" text-anchor="end" fill="#5b6075">70,000</text><line x1="42" y1="118.3" x2="45" y2="118.3" stroke="#1f2333"/>
+<text x="41" y="74.7" text-anchor="end" fill="#5b6075">90,000</text><line x1="42" y1="71.7" x2="45" y2="71.7" stroke="#1f2333"/>
+<text x="41" y="28.0" text-anchor="end" fill="#5b6075">1,10,000</text><line x1="42" y1="25.0" x2="45" y2="25.0" stroke="#1f2333"/>
+<text x="55" y="177" text-anchor="middle" fill="#5b6075">2012</text>
+<text x="115" y="177" text-anchor="middle" fill="#5b6075">2013</text>
+<text x="175" y="177" text-anchor="middle" fill="#5b6075">2014</text>
+<text x="235" y="177" text-anchor="middle" fill="#5b6075">2015</text>
+<text x="295" y="177" text-anchor="middle" fill="#5b6075">2016</text>
+<text x="175" y="191" text-anchor="middle" fill="#5b6075">year (n = 4 gaps)</text>
+<polyline fill="none" stroke="#0891b2" stroke-width="2" points="55,158.0 115,139.8 175,110.3 235,81.0 295,36.7"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 3" points="55,158.0 115,134.9 175,107.6 235,75.2 295,36.7"/>
+<circle cx="55" cy="158.0" r="2.8" fill="#0891b2"/>
+<circle cx="115" cy="139.8" r="2.8" fill="#0891b2"/>
+<circle cx="175" cy="110.3" r="2.8" fill="#0891b2"/>
+<circle cx="235" cy="81.0" r="2.8" fill="#0891b2"/>
+<circle cx="295" cy="36.7" r="2.8" fill="#0891b2"/>
+<circle cx="55" cy="158.0" r="2.3" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<circle cx="115" cy="134.9" r="2.3" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<circle cx="175" cy="107.6" r="2.3" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<circle cx="235" cy="75.2" r="2.3" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<circle cx="295" cy="36.7" r="2.3" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="291" y="30.7" text-anchor="end" fill="#1f2333" font-weight="700">1,05,000</text>
+<text x="60" y="30" fill="#0891b2" font-weight="700">— actual sales (uneven)</text><text x="60" y="42" fill="#7c3aed" font-weight="700">- - smooth path at CAGR 18.64%</text>
+</svg><div class="cap">Book Example 20: the actual sales path is uneven; CAGR is the rate of the smooth compound path with the same start and end.</div></div>
+<table><tr><th></th><th>Average annual growth rate (AAGR)</th><th>CAGR</th></tr>
+<tr><td>How</td><td>arithmetic mean of the yearly growth rates</td><td>[(EV/SV)<sup>1/n</sup> − 1] × 100</td></tr>
+<tr><td>Compounding</td><td>ignored</td><td>included</td></tr>
+<tr><td>Volatility</td><td>usually <b>overstates</b> growth</td><td>smooths it; true average</td></tr>
+<tr><td>Uses</td><td>only the yearly rates</td><td>only the first and last values</td></tr></table>
+</div></div>
+
+<h4 class="ssh">Worked examples — CAGR</h4>
+<div class="cols">
+<div class="ex"><div class="q">(Book Ex 19) ₹10,000 grows to ₹60,000 in 4 years. CAGR?</div><div class="sol">EV/SV = 6; 6<sup>1/4</sup> = 1.565085 ⇒ CAGR = <span class="ans">56.51%</span> <i>(book: 56.50%)</i></div></div>
+<div class="ex"><div class="q">(Book Ex 20) Unit sales: 2012 – 53,000; 2013 – 60,786; 2014 – 73,450; 2015 – 86,000; 2016 – 1,05,000. CAGR?</div><div class="sol">Only the end values: SV = 53,000, EV = 1,05,000, n = 2016 − 2012 = 4.<br>(1,05,000/53,000)<sup>1/4</sup> = (1.981132)<sup>1/4</sup> = 1.186392 ⇒ CAGR = <span class="ans">18.64%</span> <i>(book: 18.63%)</i></div></div>
+<div class="ex"><div class="q">(Book Ex 21) ₹15,000 in a mutual fund became ₹25,000 at a CAGR of 8.88%. For how many years was it invested?</div><div class="sol">(1.0888)<sup>n</sup> = 25,000/15,000 = 1.666667.<br>n = log 1.666667/log 1.0888 = 0.221849/0.036948 = 6.004 ⇒ <span class="ans">6 years</span></div></div>
+<div class="ex"><div class="q">₹50,000 invested became ₹80,000 after 5 years. Find the CAGR.</div><div class="sol">(1.6)<sup>1/5</sup> = 1.098561 ⇒ CAGR = <span class="ans">9.86%</span></div></div>
+<div class="ex"><div class="q">CAGR vs AAGR. ₹10,000 rises 50% in year 1 and falls 50% in year 2. Find the AAGR and the CAGR. Which tells the truth?</div><div class="sol">Values: 10,000 → 15,000 → 7,500. AAGR = (50 − 50)/2 = <span class="ans">0%</span>. CAGR = (7,500/10,000)<sup>1/2</sup> − 1 = 0.866025 − 1 = <span class="ans">−13.40%</span>. The investor <b>lost</b> ₹2,500, so CAGR tells the truth; AAGR overstates growth.</div></div>
+<div class="ex"><div class="q">Projection. A shop's sales are ₹40 lakh and are expected to grow at a CAGR of 12%. Expected sales after 3 years?</div><div class="sol">EV = 40 × (1.12)<sup>3</sup> = 40 × 1.404928 = <span class="ans">₹56.20 lakh</span></div></div>
+<div class="ex"><div class="q">Case study. Fund A grew from ₹2,00,000 to ₹3,50,000 in 4 years; Fund B from ₹5,00,000 to ₹7,50,000 in 3 years. (i) CAGR of A? (ii) CAGR of B? (iii) Which performed better? (iv) Can B's larger rupee gain decide it?</div><div class="sol">(i) (1.75)<sup>1/4</sup> − 1 = <span class="ans">15.02%</span> (ii) (1.5)<sup>1/3</sup> − 1 = <span class="ans">14.47%</span> (iii) <span class="ans">Fund A</span> (iv) No — the amounts and periods differ; CAGR puts both on the same yearly scale.</div></div>
+<div class="ex"><div class="q">MCQ: Revenue was ₹3 crore in 2018 and ₹4.5 crore in 2023. The n used in CAGR is (a) 4 (b) 5 (c) 6 (d) 2023</div><div class="sol">n = 2023 − 2018 = 5 gaps ⇒ <span class="ans">(b)</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: For returns of +9%, −3% and +5% in three years, the average annual growth rate (3.67%) is more than the CAGR (3.55%). R: The average annual growth rate ignores compounding.</div><div class="sol">1.09 × 0.97 × 1.05 = 1.110165 ⇒ CAGR = 3.55% ✓; AAGR = 11/3 = 3.67% ✓. Both true and R explains A ⇒ <span class="ans">(a)</span></div></div>
+</div>
+<div class="two">
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Counting the years listed (5) instead of the gaps (4) for n.</li><li>Using the middle years' values — CAGR uses only the first and last.</li><li>Forgetting the "− 1" or the "× 100".</li><li>Writing CAGR 8.88 instead of 0.0888 inside log (1 + CAGR).</li></ul></div>
+<div class="tip"><h4>💡 Calculator help</h4>(EV/SV)<sup>1/n</sup>: use the x<sup>1/y</sup> key, or logs: log (EV/SV) ÷ n, then antilog. For "find n", the answer is usually close to a whole number (6.004 ⇒ 6 years).</div>
+</div>
+
+<!-- ===================== 9.5 DEPRECIATION ===================== -->
+<h3 class="sh">9.5 Linear method of depreciation</h3>
+<div class="two">
+<div>
+<div class="def"><div class="dt">Depreciation and its words</div><b>Depreciation</b> = the fall in value of a fixed asset (building, machine, vehicle, computer) through use, wear and tear, passage of time, becoming outdated or accidents.<ul>
+<li><b>Cost C</b> = purchase price <b>+ all costs to make it ready for use</b> (freight, carriage, installation, erection).</li>
+<li><b>Scrap value S</b> (residual / salvage value) = value at the end of its useful life.</li>
+<li><b>Useful life n</b> = years the asset is expected to be used.</li>
+<li><b>Total depreciation</b> (wearing value) = C − S.</li>
+<li><b>Book value</b> on a date = C − accumulated depreciation to that date.</li></ul></div>
+<p><b>Linear (straight-line) method:</b> the same amount is written off every year, so the book value falls along a straight line from C to S.</p>
+<div class="fbig">D = <span class="fr"><span>C − S</span><span>n</span></span> &nbsp;&nbsp; rate = <span class="fr"><span>D</span><span>C</span></span> × 100</div><div class="fbig">book value after k years = C − kD</div>
+</div>
+<div>
+<div class="fig"><svg width="320" height="212" viewBox="0 0 320 212" font-family="Inter, DejaVu Sans" font-size="9">
+<line x1="45" y1="180" x2="305" y2="180" stroke="#1f2333"/><line x1="45" y1="180" x2="45" y2="33" stroke="#1f2333"/>
+<text x="41" y="183.0" text-anchor="end" fill="#5b6075">0</text><line x1="42" y1="180.0" x2="45" y2="180.0" stroke="#1f2333"/>
+<text x="41" y="136.3" text-anchor="end" fill="#5b6075">10,000</text><line x1="42" y1="133.3" x2="45" y2="133.3" stroke="#1f2333"/>
+<text x="41" y="89.7" text-anchor="end" fill="#5b6075">20,000</text><line x1="42" y1="86.7" x2="45" y2="86.7" stroke="#1f2333"/>
+<text x="41" y="43.0" text-anchor="end" fill="#5b6075">30,000</text><line x1="42" y1="40.0" x2="45" y2="40.0" stroke="#1f2333"/>
+<text x="55" y="192" text-anchor="middle" fill="#5b6075">0</text>
+<text x="115" y="192" text-anchor="middle" fill="#5b6075">1</text>
+<text x="175" y="192" text-anchor="middle" fill="#5b6075">2</text>
+<text x="235" y="192" text-anchor="middle" fill="#5b6075">3</text>
+<text x="295" y="192" text-anchor="middle" fill="#5b6075">4</text>
+<text x="175" y="206" text-anchor="middle" fill="#5b6075">years used</text>
+<line x1="45" y1="161.3" x2="300" y2="161.3" stroke="#059669" stroke-dasharray="4 3"/><text x="300" y="172.3" text-anchor="end" fill="#059669" font-weight="700">scrap S = 4,000</text>
+<polyline fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3" points="55,180.0 115,149.7 175,119.3 235,89.0 295,58.7"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.4" points="55,40.0 115,70.3 175,100.7 235,131.0 295,161.3"/>
+<circle cx="55" cy="40.0" r="3" fill="#7c3aed"/>
+<text x="60" y="35.0" fill="#7c3aed" font-weight="700">30,000</text>
+<circle cx="115" cy="70.3" r="3" fill="#7c3aed"/>
+<text x="120" y="65.3" fill="#7c3aed" font-weight="700">23,500</text>
+<circle cx="175" cy="100.7" r="3" fill="#7c3aed"/>
+<text x="180" y="95.7" fill="#7c3aed" font-weight="700">17,000</text>
+<circle cx="235" cy="131.0" r="3" fill="#7c3aed"/>
+<text x="240" y="126.0" fill="#7c3aed" font-weight="700">10,500</text>
+<circle cx="295" cy="161.3" r="3" fill="#7c3aed"/>
+<text x="291" y="52.7" text-anchor="end" fill="#d97706" font-weight="700">accumulated dep. 26,000</text>
+<text x="60" y="12" fill="#7c3aed" font-weight="700">— book value = C − tD (slope −6,500 a year)</text><text x="60" y="24" fill="#d97706" font-weight="700">- - accumulated depreciation = tD</text>
+</svg><div class="cap">Book Example 27 (C = ₹30,000, S = ₹4,000, n = 4): D = ₹6,500 a year. Book value and accumulated depreciation always add up to C.</div></div>
+<div class="card t3"><h3>Part of a year (book's notes)</h3><ul>
+<li>Rate given "p.a." <b>and</b> the date of purchase given ⇒ charge only for the months the asset was held in that year.</li>
+<li>Date of purchase not given ⇒ charge a full year.</li>
+<li>Rate given without "p.a." ⇒ charge a full year.</li></ul></div>
+</div></div>
+<div class="two">
+<div class="card t4"><h3>✅ Advantages</h3><ul><li><b>Simple</b> to understand and calculate.</li><li>The <b>same charge every year</b>, so profits of different years are easy to compare.</li><li>The asset is written down <b>exactly to its scrap value</b> by the end of its life.</li><li>Suits assets that give equal service every year (buildings, furniture, leases).</li></ul></div>
+<div class="card t2"><h3>⚠️ Disadvantages</h3><ul><li>Ignores that repairs <b>rise</b> as the asset ages, so the total burden (depreciation + repairs) grows each year.</li><li>Does not match assets that lose more value early (vehicles, computers).</li><li>Takes no account of interest on the money locked in the asset.</li><li>Life and scrap value are only estimates.</li></ul></div>
+</div>
+
+<h4 class="ssh">Worked examples — linear depreciation</h4>
+<div class="cols">
+<div class="ex"><div class="q">(Book Ex 26) Machine bought 1 April 2020 for ₹40,000; erection ₹5,000; life 10 years; scrap ₹5,000. Depreciation for the year ending 31 March 2021?</div><div class="sol">C = 40,000 + 5,000 = 45,000 (erection is part of cost). Held the whole year.<br>D = (45,000 − 5,000)/10 = <span class="ans">₹4,000 p.a.</span></div></div>
+<div class="ex"><div class="q">(Book Ex 27) Cost ₹30,000, life 4 years, scrap ₹4,000. Find the annual depreciation by the linear method and draw up the depreciation schedule.</div><div class="sol">D = (30,000 − 4,000)/4 = <span class="ans">₹6,500</span>
+<table class="c" style="font-size:.9em"><tr><th>Year</th><th>Depreciation</th><th>Accumulated</th><th>Book value</th></tr>
+<tr><td>0</td><td>–</td><td>0</td><td>30,000</td></tr><tr><td>1</td><td>6,500</td><td>6,500</td><td>23,500</td></tr>
+<tr><td>2</td><td>6,500</td><td>13,000</td><td>17,000</td></tr><tr><td>3</td><td>6,500</td><td>19,500</td><td>10,500</td></tr>
+<tr><td>4</td><td>6,500</td><td>26,000</td><td>4,000 = S</td></tr></table></div></div>
+<div class="ex"><div class="q">Part year. A machine is bought on 1 October 2024 for ₹1,80,000 and ₹20,000 is spent on installation. Life 8 years, scrap ₹8,000; accounts close on 31 March. Find D p.a., the rate, the charge for 2024-25 and the book value on 31 March 2025.</div><div class="sol">C = 2,00,000. D = (2,00,000 − 8,000)/8 = <span class="ans">₹24,000 p.a.</span>; rate = 24,000/2,00,000 × 100 = <span class="ans">12% p.a.</span><br>Held 6 months (Oct–Mar): 24,000 × 6/12 = <span class="ans">₹12,000</span>; book value = 2,00,000 − 12,000 = <span class="ans">₹1,88,000</span></div></div>
+<div class="ex"><div class="q">Find the scrap value. An asset costing ₹2,50,000 with a life of 10 years is depreciated at 9% of cost every year (linear). Scrap value?</div><div class="sol">D = 9% of 2,50,000 = 22,500; total in 10 years = 2,25,000 ⇒ S = 2,50,000 − 2,25,000 = <span class="ans">₹25,000</span></div></div>
+<div class="ex"><div class="q">Find the life. Cost ₹60,000, scrap ₹6,000, yearly depreciation ₹4,500. Useful life?</div><div class="sol">n = (C − S)/D = 54,000/4,500 = <span class="ans">12 years</span></div></div>
+<div class="ex"><div class="q">MCQ: Cost ₹50,000, scrap ₹5,000, life 9 years. Book value after 3 years (linear method)? (a) ₹15,000 (b) ₹35,000 (c) ₹33,333 (d) ₹40,000</div><div class="sol">D = 45,000/9 = 5,000 ⇒ 50,000 − 3 × 5,000 = 35,000 ⇒ <span class="ans">(b)</span>. (c) wrongly ignores scrap: 50,000 − 3 × 50,000/9.</div></div>
+<div class="ex"><div class="q">Case study. A school buys a bus for ₹24,00,000, paying ₹60,000 for transport and ₹40,000 for fitting. It is expected to run 10 years and then sell for ₹1,50,000. (i) Cost of the asset? (ii) Annual depreciation? (iii) Rate on cost? (iv) Book value after 6 years?</div><div class="sol">(i) <span class="ans">₹25,00,000</span> (ii) (25,00,000 − 1,50,000)/10 = <span class="ans">₹2,35,000</span> (iii) <span class="ans">9.4% p.a.</span> (iv) 25,00,000 − 6 × 2,35,000 = <span class="ans">₹10,90,000</span></div></div>
+<div class="ex"><div class="q">Assertion–Reason. A: Under the linear method the depreciation charge is the same every year. R: D = (C − S)/n does not depend on the year.</div><div class="sol">Both true; R explains A ⇒ <span class="ans">(a)</span></div></div>
+</div>
+<div class="two">
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Leaving freight, carriage or installation out of the cost (Ex 7.7 Q6, Q8).</li><li>Ignoring the scrap value: D = C/n is wrong when S ≠ 0.</li><li>"Value after the whole life" is the <b>book value = S</b>, not the cost (Ex 7.7 Q8).</li><li>Rate of depreciation is on <b>cost C</b>, not on C − S.</li><li>Charging a full year when the date of purchase and "p.a." are given.</li></ul></div>
+<div class="memo"><h4>🧠 Remember</h4><span class="big">STRAIGHT LINE = SAME D EVERY YEAR</span><br><span class="big">C = PRICE + ALL COSTS TO START</span><br><span class="big">C − kD → S AT THE END</span></div>
+</div>
+
+<!-- ===================== BOOK SLIPS ===================== -->
+<div class="card t2"><h3>📕 Book slips (answers recomputed)</h3><ul style="font-size:.95em">
+<li><b>Example 6</b>: s(4, 0.18) = 5.215432 ⇒ R = <b>₹19,173.87</b>; the book rounds s to 5.2156 and prints ₹19,173.25.</li>
+<li><b>Bond formula</b> (p 7.8): the book writes R = C × i<sub>d</sub> with C = redemption price; the coupon is on the <b>face value</b>, R = F × coupon rate per period (the book's own Example 10 uses 8% of 2,000, not of 2,100).</li>
+<li><b>Example 10</b>: the working prints (1.01)<sup>−10</sup> for (1.1)<sup>−10</sup> and cuts a(10, 0.1) to 6.14; V = 983.13 + 809.64 = <b>₹1,792.77</b>, not ₹1,792.</li>
+<li><b>Example 11</b>: the working ends at ₹1,926.08 but the last line says "₹1,927"; the value is <b>₹1,926.08</b>.</li>
+<li><b>Example 14</b>: the given a(108, 0.0075) = 73.83916 should be 73.83938, so the exact figures are ₹9,35,397.29, <b>₹64,602.71</b> and <b>₹87,413.29</b> (book ₹9,35,395, ₹64,605, ₹87,411); the method is right.</li>
+<li><b>Examples 19, 20</b>: <b>56.51%</b> and <b>18.64%</b> (the book cuts the decimals: 56.50%, 18.63%).</li>
+<li><b>Ex 7.1</b>: Q6 <b>₹368.54</b> (key ₹373.60; (1.015)<sup>40</sup> = 1.814018); Q7 <b>₹2,401.20</b> (key ₹2,408.19); Q8 <b>₹5,968.41</b> (key ₹5,968.8).</li>
+<li><b>Ex 7.2</b>: Q3 <b>₹1,21,969.29</b> (key ₹94,671 takes 6.75% as the half-yearly rate; a yield below the coupon cannot give a price below par); Q5 <b>₹1,201.30</b> (key ₹1,201.20); Q6 <b>₹963.04</b> (the key has no line 6; "₹963" is printed on line 5).</li>
+<li><b>Ex 7.3</b>: Q2 <b>₹7,183.87</b> (key ₹7,179, from i cut to 0.0058); Q4 <b>₹2,152.06</b> and <b>₹1,08,247.20</b> (key ₹2,152.42 and ₹1,08,290.4: the given a(120, 0.01) = 69.6891 should be 69.7005); Q5 <b>₹8,547.40</b> and <b>₹11,01,376</b> (key ₹8,547.20, which does not fit its own interest figure).</li>
+<li><b>Ex 7.7 Q8</b>: value after four years = book value = <b>₹30,000</b>; the key prints the cost ₹3,30,000.</li>
+<li>Beyond-syllabus parts: Ex 7.4 Q4 <b>₹21,550.28</b> (key ₹21,560); Ex 7.6 Q2 <b>₹2,336.30</b> (key ₹2,298 uses ₹2,400 of stock); Ex 7.7 Q4 <b>₹8,235.65</b> (key ₹8,224) and Q5 <b>₹203.63</b> (key ₹203.50); Example 28 year 3 depreciation <b>₹2,000</b> (table prints 3,000); Examples 15, 17, 18(ii) <b>23.46%</b>, <b>9.97%</b>, <b>6.14%</b> (book cuts to 23.45%, 9.96%, 6.13%).</li>
+<li>Every other example and key (Examples 1–5, 7–9, 12, 13, 21, 26, 27, 29; Ex 7.1 Q1–5, Q9; 7.2 Q1, Q2, Q4; 7.3 Q1, Q3; 7.4 Q1–3, Q5; 7.5; 7.6 Q1, Q3–5; 7.7 Q1–3, Q6, Q7) was recomputed and matches.</li></ul></div>
+
+<!-- ===================== BEYOND ===================== -->
+<h3 class="sh">Beyond the 2026-27 syllabus</h3>
+<p style="font-size:.9em"><i>The book's § 7.4 (nominal and effective rate), § 7.6 (stocks, shares and debentures) and two more depreciation methods are not in the 2026-27 syllabus. Read once for understanding; the exam does not ask them.</i></p>
+
+<h4 class="ssh">A. Nominal and effective rate of interest <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div><p><b>Nominal rate r</b> = the stated yearly rate, converted m times a year. <b>Effective rate r<sub>eff</sub></b> = the rate that, compounded once a year, gives the same growth (Class XI Ch 13). Compare offers by r<sub>eff</sub>.</p>
+<div class="fbig">r<sub>eff</sub> = (1 + <span class="fr"><span>r</span><span>m</span></span>)<sup>m</sup> − 1 &nbsp;&nbsp; continuous: r<sub>eff</sub> = e<sup>r</sup> − 1</div>
+</div>
+<div>
+<div class="ex"><div class="q">(Book Ex 16, 17) Effective rate of 8% converted quarterly? Which is better: 10% compounded semi-annually or 9.5% compounded continuously?</div><div class="sol">(1.02)<sup>4</sup> − 1 = <span class="ans">8.24%</span>. (1.05)<sup>2</sup> − 1 = 10.25% &gt; e<sup>0.095</sup> − 1 = 9.97% ⇒ <span class="ans">10% semi-annually</span></div></div>
+</div></div>
+
+<h4 class="ssh">B. Stocks, shares and debentures <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div><ul>
+<li><b>Shares</b>: units of a company's capital; holders are owners; <b>dividend</b> = % of the <b>face value</b>. Market value above / equal to / below face value = at <b>premium</b> / <b>par</b> / <b>discount</b>. "8% stock at 90": ₹100 of stock costs ₹90, pays ₹8 a year.</li>
+<li><b>Brokerage</b>: <b>added</b> when buying, <b>subtracted</b> when selling.</li>
+<li><b>Debentures</b>: certificates of debt; holders are <b>creditors</b> with fixed interest (paid even in a loss) and no votes. Equity shares: permanent, dividend may vary, votes, highest risk.</li></ul>
+</div>
+<div>
+<div class="ex"><div class="q">(Book Ex 22–24) Cost of ₹7,200, 8% stock at 90? Cost of 96 shares of ₹10 at ¾ discount, brokerage ¼ per share? Better: 7.5% stock at 105 or 6.5% stock at 94?</div><div class="sol">90/100 × 7,200 = <span class="ans">₹6,480</span>. One share = 10 − ¾ + ¼ = 9.50 ⇒ 96 × 9.50 = <span class="ans">₹912</span>. Invest 105 × 94 = 9,870 in each: incomes ₹705 and ₹682.50 ⇒ <span class="ans">7.5% stock at 105</span></div></div>
+</div></div>
+
+<h4 class="ssh">C. Sum-of-years-digits and reducing-balance depreciation <span class="pill">Not in 2026-27 exam</span></h4>
+<div class="two">
+<div class="ex"><div class="q">(Book Ex 28) Sum-of-years-digits: year k's charge = (C − S) × (year's digit in reverse order)/(1 + 2 + … + n). C = ₹10,000, n = 4, S = 0. Find each year's charge and the accumulated depreciation.</div><div class="sol">Sum = 10: charges 4,000; 3,000; <b>2,000</b>; 1,000 (accumulated 4,000; 7,000; 9,000; 10,000). <i>(The book's table prints 3,000 for year 3.)</i></div></div>
+<div class="ex"><div class="q">(Book Ex 29) Reducing balance: a fixed r % of last year's book value; after n years S = C(1 − r)<sup>n</sup>. C = ₹50,000, r = 8%: charge for year 8, value after 10 years?</div><div class="sol">50,000(0.92)<sup>7</sup> = 27,892.33; 50,000(0.92)<sup>8</sup> = 25,660.94 ⇒ charge <span class="ans">₹2,231.39</span>; 50,000(0.92)<sup>10</sup> = <span class="ans">₹21,719.42</span></div></div>
+</div>
+
+<!-- ===================== CHECK + RECAP ===================== -->
+<div class="check"><h4>✅ Self-check</h4><ol style="columns:2;column-gap:22px">
+<li>PV of ₹900 every half-year for ever at 6% compounded semi-annually: end; beginning. <span class="a">→ ₹30,000; ₹30,900</span></li>
+<li>₹1,000 every quarter for ever has PV ₹50,000. Rate? <span class="a">→ i = 0.02 ⇒ 8% p.a. compounded quarterly</span></li>
+<li>Deposit at the end of each year to have ₹1,00,000 in 5 years at 10%. <span class="a">→ s(5, 0.1) = 6.1051 ⇒ ₹16,379.75</span></li>
+<li>A ₹1,000, 8% bond sells for ₹1,040. Premium or discount? YTM vs 8%? <span class="a">→ premium; YTM &lt; 8%</span></li>
+<li>Current yield of a ₹1,000, 9% bond priced ₹1,125. <span class="a">→ 90/1,125 = 8%</span></li>
+<li>Flat-rate EMI: ₹60,000 at 10% p.a. for 2 years. <span class="a">→ (60,000 + 12,000)/24 = ₹3,000</span></li>
+<li>Reducing-balance EMI and total interest: ₹1,00,000 at 12% p.a. compounded monthly, 12 months. <span class="a">→ ₹8,884.88; ₹6,618.56</span></li>
+<li>CAGR when ₹20,000 becomes ₹40,000 in 6 years. <span class="a">→ 2<sup>1/6</sup> − 1 = 12.25%</span></li>
+<li>Machine ₹80,000 + installation ₹4,000, scrap ₹4,000, life 8 years: D and book value after 3 years. <span class="a">→ ₹10,000; ₹54,000</span></li>
+<li>Which formula: "how much must be set aside each year to replace a machine"? <span class="a">→ sinking fund R = A·i/[(1 + i)<sup>n</sup> − 1]</span></li>
+</ol></div>
+
+<h3 class="sh">📌 Formula &amp; key-points recap</h3>
+<div class="two" style="font-size:.94em">
+<div class="card"><ul>
+<li>i = r/(100m), n = mt; s(n, i) = [(1 + i)<sup>n</sup> − 1]/i; a(n, i) = [1 − (1 + i)<sup>−n</sup>]/i. Powers to 6 s.f., ₹ to 2 decimals at the end.</li>
+<li>Perpetuity: P = R/i (end), R + R/i (beginning); amount not defined.</li>
+<li>Sinking fund: R = A·i/[(1 + i)<sup>n</sup> − 1]; beginning: A = R·s(n, i)(1 + i); replacement A = new cost − scrap.</li>
+<li>Bond: V = R·a(n, i) + C(1 + i)<sup>−n</sup>, R = F × coupon rate per period; current yield = coupon/P<sub>0</sub>; discount: YTM &gt; CY &gt; coupon (premium: reverse); price ↑ ⇔ yield ↓.</li></ul></div>
+<div class="card"><ul>
+<li>Flat EMI = (P + Prt)/n; reducing R = P·i/[1 − (1 + i)<sup>−n</sup>]; balance before k<sup>th</sup> EMI = R·a(n − k + 1, i); interest = nR − P.</li>
+<li>CAGR = [(EV/SV)<sup>1/n</sup> − 1] × 100; EV = SV(1 + CAGR)<sup>n</sup>; n = log(EV/SV)/log(1 + CAGR) = gaps between years.</li>
+<li>Linear depreciation: D = (C − S)/n; rate = D/C × 100; book value = C − kD; C includes freight and installation.</li>
+<li>Book extras (not examined): r<sub>eff</sub> = (1 + r/m)<sup>m</sup> − 1; stocks, shares, debentures; sum-of-years-digits, reducing balance S = C(1 − r)<sup>n</sup>.</li></ul></div>
+</div>
+</section>

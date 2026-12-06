@@ -190,11 +190,10 @@
       "short": "Maths 12",
       "code": "CBSE XII · 241",
       "accent": "a3",
-      "planned": "Chapter 1 is ready. Chapters 2–10 are being built one at a time in the same format as Class 11: Notes, Cheat sheet, One-glance, Book answers and an interactive lab for every chapter, following the 2026-27 syllabus.",
       "labs": [
         {
           "title": "All Applied Maths XII labs",
-          "note": "hub with progress · more labs as chapters are added",
+          "note": "10 labs · hub with progress",
           "path": "CBSE-12/Applied-Maths/Labs/Applied_Maths_XII_Lab_Complete.html"
         }
       ],
@@ -220,7 +219,10 @@
         "frags": "CBSE-12/Applied-Maths/Study-Guides/src/frag",
         "css": "CBSE-11/Applied-Maths/Study-Guides/src/style.css",
         "labsJson": "CBSE-12/Applied-Maths/Labs/src/labs.json",
-        "labsDir": "CBSE-12/Applied-Maths/Labs/chapter-labs"
+        "labsDir": "CBSE-12/Applied-Maths/Labs/chapter-labs",
+        "alsoRead": {
+          "errata": "Book slips (errata) — where the book key is wrong"
+        }
       },
       "more": []
     }

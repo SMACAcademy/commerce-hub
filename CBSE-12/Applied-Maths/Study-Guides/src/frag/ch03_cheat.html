@@ -1,0 +1,81 @@
+<section class="chap t3">
+  <div class="chead"><div><div class="cnum">Chapter 3 · Unit III Calculus</div><h2>Differentiation and its Applications — Cheat Sheet</h2>
+    <div class="sub">Implicit &amp; parametric · Second order · Rate of change · Cost, revenue, MC &amp; MR · Increasing/decreasing · Maxima &amp; minima</div></div><div class="cmeta">Unit III · 15 marks (Ch 3–5 together)</div></div>
+<div class="cols">
+
+<div class="card t2"><h3>🔧 Toolkit (Class XI)</h3>
+<div class="fgrid"><span class="f">(x<sup>n</sup>)′ = nx<sup>n − 1</sup></span><span class="f">(e<sup>kx</sup>)′ = ke<sup>kx</sup></span>
+<span class="f">(a<sup>x</sup>)′ = a<sup>x</sup> log a</span><span class="f">(log x)′ = 1/x</span>
+<span class="f">(fg)′ = f′g + fg′</span><span class="f">(f/g)′ = (f′g − fg′)/g<sup>2</sup></span></div>
+<ul><li><b>Chain</b>: dy/dx = (dy/du)(du/dx); d/dx log(3x + 1) = 3/(3x + 1).</li><li>log x = natural log (base e).</li></ul></div>
+
+<div class="card t3"><h3>🔁 Implicit functions</h3>
+<ul><li>x and y mixed (x<sup>3</sup> + y<sup>3</sup> = 9xy): differentiate <b>every term</b> w.r.t. x.</li>
+<li>Each y-term gets <b>× dy/dx</b>: d/dx (y<sup>n</sup>) = ny<sup>n − 1</sup>y′; d/dx (e<sup>y</sup>) = e<sup>y</sup>y′; d/dx (log y) = y′/y.</li>
+<li>d/dx (xy) = y + xy′. Collect y′, factor, divide.</li>
+<li>x<sup>3</sup> + y<sup>3</sup> = 3axy ⇒ y′ = (ay − x<sup>2</sup>)/(y<sup>2</sup> − ax); e<sup>xy</sup> − axy = a ⇒ y′ = −y/x.</li>
+<li>x<sup>2</sup> + xy + y<sup>2</sup> = 7 at (1, 2): y′ = −(2x + y)/(x + 2y) = −4/5.</li></ul></div>
+
+<div class="card t5"><h3>🅿️ Parametric functions</h3>
+<div class="fbig">dy/dx = <span class="fr"><span>dy/dt</span><span>dx/dt</span></span> &nbsp; · &nbsp; y<sub>2</sub> = <span class="fr"><span>d(y<sub>1</sub>)/dt</span><span>dx/dt</span></span></div>
+<ul><li>x = at<sup>2</sup>, y = 2at ⇒ 1/t. x = at, y = a/t ⇒ −1/t<sup>2</sup>.</li>
+<li>x = (1 − t)/(1 + t), y = 2t<sup>3</sup> ⇒ −3t<sup>2</sup>(1 + t)<sup>2</sup> = −12 at t = 1.</li>
+<li>x = t<sup>2</sup>, y = t<sup>3</sup>: y<sub>1</sub> = 3t/2, y<sub>2</sub> = 3/(4t) — <b>not</b> (d<sup>2</sup>y/dt<sup>2</sup>)/(d<sup>2</sup>x/dt<sup>2</sup>).</li></ul></div>
+
+<div class="card t4"><h3>2️⃣ Second order</h3>
+<ul><li>y<sub>2</sub> = y″ = f″(x) = d<sup>2</sup>y/dx<sup>2</sup> = d/dx (dy/dx). Syllabus: up to 2nd order.</li>
+<li>x log x → 1/x; x<sup>2</sup>e<sup>x</sup> → e<sup>x</sup>(x<sup>2</sup> + 4x + 2); log x → −1/x<sup>2</sup>; √(x<sup>2</sup> − 1) → −(x<sup>2</sup> − 1)<sup>−3/2</sup>.</li>
+<li>Implicit: x<sup>2</sup> + y<sup>2</sup> = 25 ⇒ y′ = −x/y, y″ = −25/y<sup>3</sup>.</li>
+<li><b>Prove-that</b>: clear the root first (√(x<sup>2</sup> + 1) y<sub>1</sub> = py), square if needed, differentiate again: (x<sup>2</sup> + 1)y<sub>2</sub> + xy<sub>1</sub> − p<sup>2</sup>y = 0.</li>
+<li>y = e<sup>2x</sup> ⇒ y<sub>2</sub> = 4y.</li></ul></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">EVERY y PAYS A dy/dx TAX</span><br><span class="big">PARAMETRIC: ÷ dx/dt TWICE</span><br><span class="big">MARGINAL = DERIVATIVE</span><br><span class="big">+ − PEAK · − + VALLEY</span></div>
+
+<div class="card t6"><h3>⏱️ Rate of change</h3>
+<div class="fbig">dy/dt = (dy/dx) · (dx/dt)</div>
+<ul><li>Decreasing quantity ⇒ <b>negative</b> rate. Substitute values <b>after</b> differentiating.</li>
+<li>Circle A = πr<sup>2</sup>, C = 2πr; sphere S = 4πr<sup>2</sup>, V = (4/3)πr<sup>3</sup>; cube V = x<sup>3</sup>, lateral 4x<sup>2</sup>; cylinder V = πr<sup>2</sup>h; cone V = ⅓πr<sup>2</sup>h, curved πrl.</li>
+<li>Balloon dA/dr = 8πr = 16π at r = 2. Sphere dV/dS = r/2.</li>
+<li>Shadow: 5/(x + y) = 1/y ⇒ x = 4y ⇒ dy/dt = −1/8 m/s.</li>
+<li>Ladder 10 m: x = 6, y = 8, dy/dt = −(x/y)dx/dt = −1.5 m/min.</li>
+<li>Cone h = 2r: V = ⅔πr<sup>3</sup>, dV/dt = 2πr<sup>2</sup> dr/dt; 1 m<sup>2</sup> = 10,000 cm<sup>2</sup>.</li></ul></div>
+
+<div class="card t1"><h3>💰 Cost, revenue, MC, MR</h3>
+<div class="fbig">C(x) = V(x) + k · R = p · x · P = R − C<br>MC = C′(x) · MR = R′(x)</div>
+<ul><li>Fixed k: rent, salaries, tax, storage. Variable: material, labour, freight.</li>
+<li>MC(x) ≈ cost of the (x + 1)th unit; exact = C(x + 1) − C(x). C = x<sup>2</sup> + 2x + 5000: 21st pen ₹43, MC(20) = ₹42.</li>
+<li>p = 30 − 2x ⇒ R = 30x − 2x<sup>2</sup>, MR = 30 − 4x = ₹10 at x = 5.</li>
+<li>Linear demand through (1400, ₹4), (1800, ₹2) ⇒ p = 11 − x/200, MR = 11 − x/100.</li>
+<li>AC = C/x. Least MC: d(MC)/dx = 0 (C = 300x − 10x<sup>2</sup> + x<sup>3</sup>/3 ⇒ x = 10).</li></ul></div>
+
+<div class="card t2"><h3>📈 Increasing / decreasing</h3>
+<ul><li><b>Increasing</b>: x<sub>1</sub> &lt; x<sub>2</sub> ⇒ f(x<sub>1</sub>) &lt; f(x<sub>2</sub>); f′ &gt; 0 on (a, b) is enough. <b>Decreasing</b>: f′ &lt; 0.</li>
+<li>Sufficient, not necessary: x<sup>3</sup> increases on R though f′(0) = 0.</li>
+<li><b>Critical point</b>: interior c with f′(c) = 0 or f′(c) undefined (|x|, x<sup>2/3</sup>, x<sup>1/3</sup> at 0). <b>Stationary</b>: f′(c) = 0.</li>
+<li>Method: factorise f′ → critical points → sign table → ↑ / ↓ on open intervals.</li>
+<li>x<sup>4</sup> − 8x<sup>3</sup> + 22x<sup>2</sup> − 24x + 1: f′ = 4(x − 1)(x − 2)(x − 3) ⇒ ↓(−∞, 1) ↑(1, 2) ↓(2, 3) ↑(3, ∞).</li>
+<li>Squared factors (x + 2)<sup>2</sup> do not change sign. "MC falls": show d(MC)/dx &lt; 0.</li></ul></div>
+
+<div class="card t3"><h3>⛰️ Maxima and minima</h3>
+<table class="c"><tr><th>Test</th><th>Max</th><th>Min</th></tr>
+<tr><td>1st (sign of f′ through c)</td><td>+ → −</td><td>− → +</td></tr>
+<tr><td>2nd (f′(c) = 0)</td><td>f″(c) &lt; 0</td><td>f″(c) &gt; 0</td></tr></table>
+<ul><li>No sign change ⇒ <b>point of inflexion</b> (x<sup>3</sup> − 3x<sup>2</sup> + 3x + 5 at 1). f″(c) = 0 ⇒ test fails, use the 1st test.</li>
+<li><b>Closed [a, b]</b>: f at critical points + both end points; largest = abs max, smallest = abs min. x<sup>3</sup> − 1.5x<sup>2</sup> − 18x + 1 on [−4, 6]: max 55, min −39.5.</li>
+<li>Open interval may have no extremum (2x + 5 on (−2, 4)).</li>
+<li>A local max can be below a local min: (x<sup>2</sup> − 7x + 6)/(x − 10): max 1 (x = 4), min 25 (x = 16).</li></ul></div>
+
+<div class="card t4"><h3>🏭 Optimising cost, revenue, profit</h3>
+<ul><li>One variable → derivative = 0 → second derivative → answer x, price and value.</li>
+<li><b>Max profit: MR = MC</b> and P″ &lt; 0.</li>
+<li>Price cut per extra unit: R = (6000 − 75(x − 50))x ⇒ x = 65.</li>
+<li>8x = 600 − p, C = x<sup>2</sup> + 78x + 2500 ⇒ P = −9x<sup>2</sup> + 522x − 2500 ⇒ x = 29, ₹5,069.</li>
+<li>Tour: (100 + x)(136 − 0.4x) ⇒ 220 passengers. Fuel kv<sup>2</sup> + 300 per hour ⇒ cost per km 3v/16 + 300/v ⇒ 40 km/h.</li>
+<li>Orchard (25 + x)(600 − 15x) ⇒ x = 7.5 ⇒ 32 or 33 trees.</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Missing y′ on y-terms; d/dx (xy) ≠ y′.</li><li>R = p instead of p · x; fixed cost inside MC.</li><li>Substituting before differentiating in rate problems.</li><li>Forgetting points where f′ is undefined; end points are not critical points.</li><li>Stopping at x: give price and maximum profit too.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>Write dx/dt and dy/dt on separate lines.</li><li>Sign table for every increasing/decreasing answer.</li><li>Name the test: "P″(29) = −18 &lt; 0 ⇒ maximum".</li><li>Units: cm<sup>2</sup>/s, m/min, ₹.</li></ul>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> logarithmic differentiation (x<sup>x</sup>, x<sup>y</sup> = y<sup>x</sup>); tangents and normals; optimising lengths, areas and numbers.</p></div>
+</div>
+</section>

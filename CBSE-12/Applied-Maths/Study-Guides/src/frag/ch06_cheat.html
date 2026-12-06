@@ -1,0 +1,65 @@
+<section class="chap t4">
+  <div class="chead"><div><div class="cnum">Chapter 6 · Unit IV Probability Distributions</div><h2>Probability Distributions — Cheat Sheet</h2>
+    <div class="sub">Random variable · Distribution · E(X) · Var &amp; SD · Binomial · Poisson · Normal, z-scores &amp; Z-table</div></div><div class="cmeta">Unit IV · 10 marks</div></div>
+<div class="cols">
+
+<div class="card t4"><h3>🎲 Random variable &amp; distribution</h3>
+<ul><li><b>Random variable</b>: real-valued function on the sample space (2 tosses: X = heads ⇒ 0, 1, 2).</li>
+<li><b>Discrete</b> = counted, separate values (binomial, Poisson). <b>Continuous</b> = measured, any value in an interval (normal); P(X = a) = 0.</li>
+<li>Distribution table x<sub>i</sub> | p<sub>i</sub> is valid ⇔ <b>0 ≤ p<sub>i</sub> ≤ 1</b> and <b>Σ p<sub>i</sub> = 1</b> (x may be negative).</li>
+<li>Find k from Σ p = 1: 0.2, k, 2k, 2k ⇒ k = 0.16.</li>
+<li>Without replacement: 14/20 × 13/19 …; one good + one bad has <b>2 orders</b>.</li></ul></div>
+
+<div class="card t1"><h3>📊 Expectation, variance, SD</h3>
+<div class="fbig">E(X) = μ = Σ x<sub>i</sub>p<sub>i</sub></div>
+<div class="fbig">Var(X) = Σ x<sub>i</sub><sup>2</sup>p<sub>i</sub> − (Σ x<sub>i</sub>p<sub>i</sub>)<sup>2</sup><br>= E(X<sup>2</sup>) − [E(X)]<sup>2</sup></div>
+<ul><li>σ = √Var. Table rows: x, p, xp, x<sup>2</sup>p. No division by n.</li>
+<li>Frequency data: p = f/N ⇒ E(X) = mean of the data (marks: 19.25, Var 13.89, σ 3.73).</li>
+<li>Fair game ⇔ E(gain) = 0. Loss = negative value.</li>
+<li>Bernoulli (1/0): E = p, Var = pq. Two dice sum: E = 7, Var = 35/6.</li></ul></div>
+
+<div class="card t3"><h3>🪙 Binomial B(n, p)</h3>
+<p><b>Bernoulli trials</b>: finite n · independent · two outcomes · <b>same p</b> each time (with replacement ✔, without ✗).</p>
+<div class="fbig">P(X = r) = <sup>n</sup>C<sub>r</sub> p<sup>r</sup> q<sup>n−r</sup>, r = 0, 1, …, n</div>
+<div class="fgrid c3"><span class="f">Mean = np</span><span class="f">Var = npq</span><span class="f">SD = √<span class="sq">npq</span></span></div>
+<ul><li>(r + 1)th term of (q + p)<sup>n</sup>. Mean &gt; variance always (mean 4, var 5 impossible: q = 5/4).</li>
+<li>p = ½ symmetric; p &lt; ½ tail right; p &gt; ½ tail left.</li>
+<li><b>At least one</b> = 1 − q<sup>n</sup>; 1 − (1/3)<sup>n</sup> ≥ 0.99 ⇒ n = 5.</li>
+<li>From mean &amp; variance: q = npq/np ⇒ p ⇒ n (4/3, 8/9 ⇒ n = 4, p = 1/3).</li>
+<li>9 coins: P(5 tails) = 63/256; P(≥ 5) = ½; P(≤ 5) = 191/256.</li>
+<li>"r-th success on the k-th trial" = P(r − 1 in k − 1) × p.</li></ul></div>
+
+<div class="card t5"><h3>📞 Poisson</h3>
+<div class="fbig">P(X = x) = <span class="fr"><span>e<sup>−λ</sup>λ<sup>x</sup></span><span>x!</span></span>, x = 0, 1, 2, …</div>
+<ul><li><b>Mean = variance = λ</b>; SD = √λ. One parameter.</li>
+<li>Use for counts of events in a fixed time/space interval: constant rate, independent, rare.</li>
+<li>Binomial with n large, p small ⇒ <b>λ = np</b> (3% of 100 ⇒ λ = 3).</li>
+<li><b>Scale λ</b>: 4/min ⇒ 16 per 4 min; 30/h ⇒ 5 per 10 min.</li>
+<li>P(0) = e<sup>−λ</sup>; P(x + 1) = λP(x)/(x + 1); P(X ≥ k) = 1 − [P(0) + … + P(k − 1)].</li>
+<li>λ = 3.2: P(≤ 2) = 0.380. λ = 2: P(≤ 3) = 0.857. λ = 0.61 fits the horse-kick data.</li></ul>
+<table class="c" style="font-size:.88em"><tr><th>λ</th><th>0.5</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>e<sup>−λ</sup></td><td>.6065</td><td>.3679</td><td>.1353</td><td>.0498</td><td>.0183</td><td>.0067</td></tr></table></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">ADD ONE COLUMN: Σ xp</span> — that is the mean.<br><span class="big">MEAN OF SQUARES − SQUARE OF MEAN</span> = variance.<br><span class="big">np · npq · √npq</span> (binomial)<br><span class="big">λ = λ</span> (Poisson: mean = variance)<br><span class="big">68 · 95 · 99.7</span> within 1, 2, 3 SDs.</div>
+
+<div class="card t4"><h3>🔔 Normal N(μ, σ<sup>2</sup>)</h3>
+<div class="fbig">f(x) = <span class="fr"><span>1</span><span>σ√<span class="sq">2π</span></span></span> e<sup>−½((x − μ)/σ)<sup>2</sup></sup></div>
+<ul><li>Continuous; bell-shaped; one peak; <b>symmetric about μ</b>; <b>mean = median = mode</b>.</li>
+<li>Tails never touch the x-axis; <b>total area = 1</b>; fixed by μ and σ.</li></ul>
+<div class="fbig">Z = <span class="fr"><span>X − μ</span><span>σ</span></span> ⇔ X = μ + Zσ, &nbsp;Z ~ N(0, 1)</div>
+<ul><li>z &gt; 0 above the mean, z &lt; 0 below; compare different tests by z.</li>
+<li>μ ± σ: <b>68.27%</b> · μ ± 2σ: <b>95.45%</b> · μ ± 3σ: <b>99.73%</b>.</li></ul></div>
+
+<div class="card t7"><h3>📐 Areas from the Z-table (Φ = left area)</h3>
+<div class="fgrid"><span class="f">P(Z ≤ a) = Φ(a)</span><span class="f">P(Z &gt; a) = 1 − Φ(a)</span><span class="f">P(a &lt; Z &lt; b) = Φ(b) − Φ(a)</span><span class="f">Φ(−a) = 1 − Φ(a)</span></div>
+<ul><li>Steps: sketch, shade → z = (x − μ)/σ (2 d.p.) → table → × 100 for %, × N for a count.</li>
+<li>Backwards: area → z → x = μ + zσ. 31% under 45, 8% over 64 ⇒ z = −0.5, 1.4 ⇒ μ 50, σ 10.</li>
+<li>&lt; and ≤ give the same answer (continuous).</li></ul>
+<table class="c" style="font-size:.88em"><tr><th>z</th><th>0.5</th><th>1.0</th><th>1.2</th><th>1.5</th><th>2.0</th><th>2.5</th></tr><tr><td>Φ(z)</td><td>.6915</td><td>.8413</td><td>.8849</td><td>.9332</td><td>.9772</td><td>.9938</td></tr></table>
+<p style="font-size:.9em">Φ(1.645) ≈ 0.95 · Φ(1.96) = 0.975 · Φ(2.58) ≈ 0.995.</p></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Var = Σx<sup>2</sup>p − Σxp (mean not squared).</li><li>q<sup>r</sup> instead of q<sup>n−r</sup>; variance np; SD npq.</li><li>Without replacement used as binomial.</li><li>λ not scaled to the interval; SD = λ instead of √λ.</li><li>Φ read as a right-hand area (book key slip, CYP Q19a).</li><li>Lost minus sign of z below the mean.</li><li>Probability given when "how many" is asked.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul><li>"Let X = …; X ~ B(n, p) with n = …, p = …" or "X ~ Poisson(λ = …)" — this line earns the method mark.</li><li>Check Σ p = 1 and Var ≥ 0.</li><li>Leave binomial answers as fractions; Poisson/normal to 4 d.p.</li><li>Sketch the bell for every normal question.</li></ul>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> Z-test and its conditions (sample &gt; 30, independent, random, equal sizes).</p></div>
+</div>
+</section>

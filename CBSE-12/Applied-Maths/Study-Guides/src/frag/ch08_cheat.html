@@ -1,0 +1,86 @@
+<section class="chap t8">
+  <div class="chead"><div><div class="cnum">Chapter 8 · Unit VI Time-based Data</div><h2>Time-based Data — Cheat Sheet</h2>
+    <div class="sub">Time series · Components · Secular trend · Moving averages (odd, even/centred) · Least squares (odd, even n) · Estimating values</div></div><div class="cmeta">Unit VI · 6 marks</div></div>
+<div class="cols">
+
+<div class="card t8"><h3>📈 Time series</h3>
+<ul><li><b>Time series</b>: values of a variable at <b>successive times</b> (equal intervals), in <b>chronological order</b>; pairs (t, y<sub>t</sub>), t independent.</li>
+<li><b>Cross-sectional</b>: many units at the <b>same time</b> (30 share prices today). <b>Pooled</b>: both (GDP of 20 countries, 2010–2025).</li>
+<li><b>Univariate</b>: one variable over time (this unit). <b>Multivariate</b>: several variables over time.</li>
+<li>Uses: understand the past, <b>forecast</b>, compare, evaluate. Quantitative forecasting uses past data and assumes the pattern continues; qualitative uses expert judgement.</li></ul></div>
+
+<div class="card t5"><h3>🧩 Four components</h3>
+<table><tr><th>Component</th><th>Period</th><th>Example</th></tr>
+<tr><td><b>Secular trend</b> — smooth long-term rise / fall / steady</td><td>many years</td><td>population, literacy, falling landlines</td></tr>
+<tr><td><b>Seasonal</b> — regular pattern repeating every year</td><td>&lt; 1 year</td><td>woollens in winter, Diwali rush, monsoon umbrellas</td></tr>
+<tr><td><b>Cyclical</b> — wave (boom → recession → depression → recovery)</td><td>&gt; 1 year</td><td>business cycle, real GDP</td></tr>
+<tr><td><b>Irregular</b> — random, unpredictable, non-recurring</td><td>none</td><td>flood, strike, earthquake, lockdown</td></tr></table>
+<p style="font-size:.9em">Seasonal variation needs monthly / quarterly data — it cannot appear in yearly figures.</p></div>
+
+<div class="memo"><h4>🧠 Remember</h4><span class="big">LONG · YEARLY · WAVE · SHOCK</span><br>Comes back every year ⇒ seasonal; comes back after several years ⇒ cyclical; never comes back ⇒ irregular.<br><span class="big">MIDDLE = 0 · a = AVERAGE · b = ΣXY ÷ ΣX<sup>2</sup></span></div>
+
+<div class="card t1"><h3>📉 Secular trend &amp; methods</h3>
+<ul><li>Trend = long-term tendency to <b>increase, decrease or stay constant</b>; linear or non-linear.</li>
+<li>Why: long-term direction, forecasting, compare series, study other components.</li>
+<li>Methods: graphical (free-hand), semi-averages (named only), <b>moving averages</b>, <b>least squares</b> (examined).</li></ul></div>
+
+<div class="card t4"><h3>🔢 Moving average — odd period (3, 5 …)</h3>
+<div class="fbig">MA<sub>t</sub> = <span class="fr"><span>y<sub>t − 1</sub> + y<sub>t</sub> + y<sub>t + 1</sub></span><span>3</span></span></div>
+<ul><li>Total of k values → against the <b>middle</b> year → ÷ k. Slide one year at a time.</li>
+<li>Next total = previous − dropped + added.</li>
+<li>Loses (k − 1)/2 years at <b>each</b> end: n values ⇒ n − k + 1 averages.</li>
+<li>Q10: totals 5.1, 5.3, 5.5, 4.8, 5.2, 4.2, 4.2 ⇒ ÷ 3 = 1.70, 1.77, 1.83, 1.60, 1.73, 1.40, 1.40.</li></ul></div>
+
+<div class="card t3"><h3>⚖️ Moving average — even period (4, centred)</h3>
+<ul><li>4-year total sits <b>between the 2nd and 3rd</b> years; ÷ 4 = 4-year average.</li>
+<li>Add neighbouring averages = centred total (against the 3rd year …); ÷ 2 = trend.</li></ul>
+<div class="fbig">Centred MA = <span class="fr"><span>A<sub>1</sub> + A<sub>2</sub></span><span>2</span></span> = <span class="fr"><span>T<sub>1</sub> + T<sub>2</sub></span><span>8</span></span></div>
+<ul><li>Loses k/2 years at each end (12 years ⇒ 8 values).</li>
+<li>Book Ex 10: totals 1730, 1762 ⇒ 432.5, 440.5 ⇒ 1982 trend <b>436.5</b>.</li>
+<li>Period = length of the cycle (4-year cycle ⇒ 4-year MA).</li></ul></div>
+
+<div class="card t2"><h3>📏 Least squares — straight-line trend</h3>
+<ul><li>Fit <b>Y<sub>t</sub> = a + bX</b> with Σ(Y − Y<sub>t</sub>) = 0 and Σ(Y − Y<sub>t</sub>)<sup>2</sup> least.</li></ul>
+<div class="fbig">ΣY = na + bΣX &nbsp; · &nbsp; ΣXY = aΣX + bΣX<sup>2</sup></div>
+<ul><li>Origin at the middle ⇒ ΣX = 0 ⇒ <b>a = ΣY/n</b> (mean), <b>b = ΣXY/ΣX<sup>2</sup></b> (slope).</li>
+<li>Steps: n → origin A → X (ΣX = 0) → X<sup>2</sup>, XY → a, b → equation with <b>origin and unit</b> → trend values (ΣY<sub>t</sub> = ΣY) → estimate.</li></ul></div>
+
+<div class="card t6"><h3>🔁 Odd n vs even n</h3>
+<table><tr><th></th><th>n odd</th><th>n even</th></tr>
+<tr><td>Origin A</td><td>middle year</td><td>mean of two middle years</td></tr>
+<tr><td>X</td><td>year − A</td><td>(year − A)/0.5</td></tr>
+<tr><td>Values</td><td>−2, −1, 0, 1, 2</td><td>−5, −3, −1, 1, 3, 5</td></tr>
+<tr><td>Unit of X</td><td>1 year</td><td>½ year</td></tr>
+<tr><td>Change per year</td><td>b</td><td>2b</td></tr></table>
+<ul><li>Q12 (odd): Y<sub>t</sub> = 275 + 81.5X (2003); trend 112, 193.5, 275, 356.5, 438; 2006 ⇒ 519.5.</li>
+<li>Q13 (even): Y<sub>t</sub> = 234.17 + 1.643X (1994.5, ½-yr); 1998: X = 7 ⇒ 245.67 t.</li></ul></div>
+
+<div class="card t7"><h3>🔮 Estimating &amp; interpreting</h3>
+<ul><li>Future year: odd n ⇒ X = year − A; even n ⇒ X = 2(year − A). Y<sub>t</sub> = 120 + 8X (2020): 2026 ⇒ 168.</li>
+<li><b>a</b> = trend value at the origin = mean of Y; <b>b</b> = rise (fall if b &lt; 0) per unit of X.</li>
+<li>Shift origin: Y<sub>t</sub> = 275 + 81.5X (2003) ⇒ 112 + 81.5X′ (2001). Half-years → years: Y<sub>t</sub> = a + 2b·x.</li>
+<li>"When will the trend reach K?" Solve a + bX ≥ K, round X up.</li></ul></div>
+
+<div class="card t1"><h3>🆚 Moving averages vs least squares</h3>
+<table><tr><th>Moving averages</th><th>Least squares</th></tr>
+<tr><td>curve of trend values</td><td>equation (straight line)</td></tr>
+<tr><td>no values at the ends</td><td>value for every year</td></tr>
+<tr><td>cannot forecast</td><td>can forecast</td></tr>
+<tr><td>depends on the period chosen</td><td>objective, no personal bias</td></tr>
+<tr><td>any shape; removes cycles</td><td>assumes linear trend</td></tr></table></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul>
+<li>Dividing a 3-year total by 2 (the book key does it in Q10).</li>
+<li>Not centring an even-period average; first 4-year total placed against a year.</li>
+<li>Even n: X for a future year is 2(year − A); yearly change is 2b, not b.</li>
+<li>Rounding a and b too early; ΣY added wrongly (book Ex 11: 1275, not 1065).</li>
+<li>Monsoon / festival effects are <b>seasonal</b>, not cyclical.</li></ul></div>
+
+<div class="tip"><h4>💡 Scoring tips</h4><ul>
+<li>Table first: Year · Y · X · X<sup>2</sup> · XY · Y<sub>t</sub>; totals row; ΣX = 0 shown.</li>
+<li>Equation with "origin …, X unit …"; units (₹ lakh, tons) in answers.</li>
+<li>Check ΣY<sub>t</sub> = ΣY; end with one line: "the trend rises by … a year".</li>
+<li>Book slips: Ex 9 (40.06, 40.04), Ex 10 (436.5, 441.13), Ex 11 (a = 182.14), Q10, Q11, Q12 (356.5), Q13 (245.67).</li></ul>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> index numbers — price relatives, simple and weighted aggregative, Laspeyres, Paasche, Fisher, Marshall–Edgeworth, unit and time-reversal tests.</p></div>
+</div>
+</section>

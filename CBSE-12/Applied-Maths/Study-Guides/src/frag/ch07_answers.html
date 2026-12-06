@@ -1,0 +1,83 @@
+<section class="chap t5">
+ <div class="chead"><div><div class="cnum">Chapter 7 · Book answers</div><h2>Inferential Statistics</h2>
+  <div class="sub">Every exercise of the book, in the book's order and numbering, answered step by step.</div></div><div class="cmeta">Unit V · 5 marks</div></div>
+ <div class="bqnav"><span>Jump to:</span><a href="#ex-5-1">Exercise 5.1</a></div>
+ <div class="tip"><h4>💡 How to use this page</h4>Find the section and tap the question number. Try the question in your book first, then read the working. Questions are shown in short form: the data and numbers are the book's, the wording is ours. This unit has one question set, <b>Exercise 5.1</b> (page 5.18), with its answer key just below it (there is no key for Q3). Every question here is in the 2026-27 syllabus. The book's <b>t-test for two independent groups</b> (section 5.3.3) is <span class="pill">Not in 2026-27 exam</span>, and no exercise question uses it. The syllabus asks for <b>non-directional</b> (two-tailed) alternative hypotheses; where a book question is worded one way ("longer", "over-estimating", "lowering"), we answer it as the book frames it and also show that the two-tailed test gives the same decision.</div>
+ <div class="bqtool"></div>
+
+ <!-- ===================== EXERCISE 5.1 ===================== -->
+ <h3 class="sh" id="ex-5-1">✏️ Exercise 5.1 · Sampling, critical values and the one-sample t-test</h3>
+ <div class="bqix"><span class="lbl">Q</span><a href="#ex-5-1-q1">1</a><a href="#ex-5-1-q2">2</a><a href="#ex-5-1-q3">3</a><a href="#ex-5-1-q4">4</a><a href="#ex-5-1-q5">5</a><a href="#ex-5-1-q6">6</a><a href="#ex-5-1-q7">7</a></div>
+ <div class="memo"><h4>🧠 One-sample t-test in five steps</h4>(1) Write <b>H<sub>0</sub>: μ = μ<sub>0</sub></b> and <b>H<sub>1</sub></b> (μ ≠ μ<sub>0</sub> for two tails; μ &gt; μ<sub>0</sub> or μ &lt; μ<sub>0</sub> for one tail). (2) Compute <b>t = <span class="fr"><span>x̄ − μ<sub>0</sub></span><span>S / √n</span></span></b>. (3) <b>df = n − 1</b>; read the critical value from the t-table (top row "Area in One Tail" or second row "Area in Two Tails" for your α). (4) <b>Decide:</b> reject H<sub>0</sub> if |t| is more than the table value (and t is on the side named by H<sub>1</sub> in a one-tailed test); otherwise do not reject. (5) Write the <b>conclusion in words</b> of the question.</div>
+
+ <div class="ex bq" id="ex-5-1-q1"><div class="q"><span class="qn">1</span><span>Biased or unbiased? Justify: "For a survey of daily mobile use by students, twenty students of a school are selected at random."</span></div>
+  <div class="sol"><p>A sampling process is <b>unbiased</b> when every member of the population has an <b>equal chance</b> of being chosen.</p>
+   <p>Here the twenty students are picked <b>at random</b> from all the students of the school, so this is <b>simple random sampling</b> (a probability sampling method). No student or group of students is favoured, so the selection does not systematically push the result in any direction.</p>
+   <p>Note: a sample of 20 is small, so the <b>sampling error</b> may be large — but a small sample is a question of precision, not of bias.</p>
+   <div class="fa">Answer: <b>Unbiased</b> — random selection gives every student of the school an equal chance of being in the sample (simple random sampling).</div></div></div>
+
+ <div class="ex bq" id="ex-5-1-q2"><div class="q"><span class="qn">2</span><span>From the t-table find: (i) the critical t value for α = 0.01, df = 22, left-tailed test; (ii) the critical t values for α = 0.10, df = 18, two-tailed test.</span></div>
+  <div class="sol"><p><b>(i)</b> One tail, so use the top row <b>"Area in One Tail" = 0.01</b>. Go down to the row <b>df = 22</b>: the table gives 2.508. The rejection region is in the <b>left</b> tail, so the critical value is negative.</p>
+   <p><b>(ii)</b> Two tails, so use the second row <b>"Area in Two Tails" = 0.10</b> (this is the same column as one-tail 0.05). Go down to <b>df = 18</b>: the table gives 1.734. With two tails there are two critical values, one on each side, α/2 = 0.05 in each tail.</p>
+   <table><tr><th>Part</th><th>Tails</th><th>Column</th><th>df</th><th>Table value</th><th>Critical value(s)</th></tr>
+    <tr><td>(i)</td><td>left</td><td>one tail 0.01</td><td>22</td><td>2.508</td><td>−2.508</td></tr>
+    <tr><td>(ii)</td><td>two</td><td>two tails 0.10</td><td>18</td><td>1.734</td><td>±1.734</td></tr></table>
+   <div class="trap"><h4>🪤 Trap</h4>For a two-tailed test do not use the one-tail 0.10 column (that gives 1.330). Two tails at α = 0.10 means 0.05 in each tail.</div>
+   <div class="fa">Answer: (i) <b>t = −2.508</b> (ii) <b>t = −1.734 and +1.734</b></div></div></div>
+
+ <div class="ex bq" id="ex-5-1-q3"><div class="q"><span class="qn">3</span><span>A 95% confidence interval says the population mean lies between 100 and 300. Interpret this statement.</span></div>
+  <div class="sol"><p>A confidence interval has three parts: a <b>statistic</b> (point estimate), a <b>margin of error</b> and a <b>confidence level</b>.</p>
+   <p>Point estimate = (100 + 300) ÷ 2 = <b>200</b>; margin of error = (300 − 100) ÷ 2 = <b>100</b>. So the interval is 200 ± 100.</p>
+   <p><b>Meaning:</b> we are <b>95% confident</b> that the true population mean μ lies between 100 and 300 (100 &lt; μ &lt; 300). In other words, if we took many samples of the same size by the same method and built an interval from each, about <b>95 out of every 100</b> such intervals would contain the true population mean. There remains a 5% chance that this method gives an interval that misses μ.</p>
+   <div class="trap"><h4>🪤 Trap</h4>It does not mean that 95% of the population's values lie between 100 and 300. The interval is about the <b>mean</b> μ, not about individual values.</div>
+   <div class="fa">Answer: We are <b>95% confident that the population mean lies between 100 and 300</b> (estimate 200 with margin of error 100); 95% of intervals made this way would contain the true mean.</div></div></div>
+
+ <div class="ex bq" id="ex-5-1-q4"><div class="q"><span class="qn">4</span><span>Old shoes last 15 months on average. A new design worn by 30 people lasted 17 months on average, S = 5.5 months. Is the claim of a better shoe supported? Two-tailed test, p &lt; .05.</span></div>
+  <div class="sol"><p><b>Step 1 · Hypotheses.</b> H<sub>0</sub>: μ = 15 (the new shoe lasts the same as the old one); H<sub>1</sub>: μ ≠ 15 (two-tailed, as the question asks).</p>
+   <p><b>Step 2 · Test statistic.</b> x̄ = 17, μ<sub>0</sub> = 15, S = 5.5, n = 30.</p>
+   <p>Standard error = S / √n = 5.5 / √30 = 5.5 / 5.477 = 1.004</p>
+   <p>t = <span class="fr"><span>x̄ − μ<sub>0</sub></span><span>S / √n</span></span> = <span class="fr"><span>17 − 15</span><span>1.004</span></span> = <b>1.99</b></p>
+   <p><b>Step 3 · Critical value.</b> df = n − 1 = 30 − 1 = <b>29</b>. Two tails, α = 0.05 → table value <b>t = ±2.045</b>.</p>
+   <p><b>Step 4 · Decision.</b> |t| = 1.99 &lt; 2.045, so t is not in the rejection region: <b>do not reject H<sub>0</sub></b>.</p>
+   <p><b>Step 5 · Conclusion.</b> The 2-month gain could be due to chance (sampling error). At the 5% level the trial does not give enough evidence that the new shoe lasts longer.</p>
+   <div class="bk">📕 Book note: the key prints "Yes. Null hypothesis accepted." These two parts contradict each other — if H<sub>0</sub> (no difference) is accepted, the claim of a longer-lasting shoe is <b>not</b> supported. The decision "H<sub>0</sub> not rejected" is right; the answer to the question is therefore <b>No</b>. (A one-tailed test, H<sub>1</sub>: μ &gt; 15, would use 1.699 and reject H<sub>0</sub>; but the question fixes a two-tailed test.)</div>
+   <div class="fa">Answer: t = <b>1.99</b>, df = <b>29</b>, two-tailed 5% table value <b>±2.045</b>; |t| &lt; 2.045 ⇒ <b>H<sub>0</sub> is not rejected</b>. <b>No</b> — the claim of a better shoe is not supported at the 5% level.</div></div></div>
+
+ <div class="ex bq" id="ex-5-1-q5"><div class="q"><span class="qn">5</span><span>A maker claims mean bulb life 2000 hours. A sample gives Σx = 127808 and Σ(x − x̄)<sup>2</sup> = 9694.6. At the 1% level, is the maker over-estimating the life?</span></div>
+  <div class="sol"><div class="bk">📕 Book note: the question does not give the sample size n. 127808 = 64 × 1997, and n = 64 is the only sample size that gives a whole-number mean near 2000 hours, so we take <b>n = 64</b> (x̄ = 1997 hours). The book writes Σ(x̄ − x)<sup>2</sup>; squaring makes this the same as Σ(x − x̄)<sup>2</sup>.</div>
+   <p><b>Step 1 · Hypotheses.</b> "Over-estimating" means the true mean is less than claimed. H<sub>0</sub>: μ = 2000; H<sub>1</sub>: μ &lt; 2000 (left-tailed).</p>
+   <p><b>Step 2 · Sample mean and S.</b> x̄ = Σx / n = 127808 / 64 = <b>1997</b> hours.</p>
+   <p>S<sup>2</sup> = <span class="fr"><span>Σ(x − x̄)<sup>2</sup></span><span>n − 1</span></span> = <span class="fr"><span>9694.6</span><span>63</span></span> = 153.88 ⇒ S = √153.88 = <b>12.40</b> hours</p>
+   <p>Standard error = S / √n = 12.40 / 8 = 1.551</p>
+   <p>t = <span class="fr"><span>1997 − 2000</span><span>1.551</span></span> = <b>−1.93</b></p>
+   <p><b>Step 3 · Critical value.</b> df = 64 − 1 = <b>63</b>. The table has no row 63; use the nearest smaller row, df = 60. One tail, α = 0.01 → 2.390, so the left-tail critical value is <b>−2.390</b> (df 63 exactly gives −2.387).</p>
+   <p><b>Step 4 · Decision.</b> t = −1.93 &gt; −2.390 (not far enough into the left tail): <b>do not reject H<sub>0</sub></b>.</p>
+   <p><b>Two-tailed check</b> (H<sub>1</sub>: μ ≠ 2000): two tails α = 0.01, df 60 → ±2.660; |t| = 1.93 &lt; 2.660 — same decision.</p>
+   <p><b>Step 5 · Conclusion.</b> The mean of 1997 hours is only 3 hours below the claim, which sampling error can explain.</p>
+   <div class="fa">Answer: (n = 64) x̄ = 1997, S = 12.40, t = <b>−1.93</b>, df = <b>63</b>, 1% one-tailed table value <b>−2.390</b> (row 60) ⇒ <b>H<sub>0</sub> not rejected</b>. There is <b>not sufficient evidence</b> at the 1% level that the maker over-estimates the bulb life.</div></div></div>
+
+ <div class="ex bq" id="ex-5-1-q6"><div class="q"><span class="qn">6</span><span>Bags labelled 50 kg: claimed mean 50 kg, SD 1 kg. An inspector weighs 60 bags and finds a mean of 49.6 kg. Is the inspector right to suspect the weight?</span></div>
+  <div class="sol"><p>No level of significance is given, so we use the usual <b>5%</b>. The inspector doubts the weight (it could be wrong either way), so we use a <b>two-tailed</b> test.</p>
+   <p><b>Step 1 · Hypotheses.</b> H<sub>0</sub>: μ = 50 kg (the claim is true); H<sub>1</sub>: μ ≠ 50 kg.</p>
+   <p><b>Step 2 · Test statistic.</b> x̄ = 49.6, μ<sub>0</sub> = 50, SD = 1, n = 60.</p>
+   <p>Standard error = 1 / √60 = 1 / 7.746 = 0.1291</p>
+   <p>t = <span class="fr"><span>49.6 − 50</span><span>0.1291</span></span> = <span class="fr"><span>−0.4</span><span>0.1291</span></span> = <b>−3.10</b></p>
+   <p><b>Step 3 · Critical value.</b> df = 60 − 1 = <b>59</b>. The table has rows 55 (2.004) and 60 (2.000); use the smaller row, df = 55: two tails, α = 0.05 → <b>±2.004</b> (≈ 2.00).</p>
+   <p><b>Step 4 · Decision.</b> |t| = 3.10 &gt; 2.004, so t lies in the rejection region: <b>reject H<sub>0</sub></b>. (Even at the 1% level, table value 2.668, H<sub>0</sub> is still rejected.)</p>
+   <p><b>Step 5 · Conclusion.</b> A mean of 49.6 kg from 60 bags is too far below 50 kg to be chance: the bags weigh less than claimed.</p>
+   <div class="bk">📕 Book note: the key prints "Yes. Null hypothesis is accepted." The "Yes" is right but the reason is wrong: t = −3.10 is beyond ±2.00, so the null hypothesis (mean = 50 kg) is <b>rejected</b>, and that is exactly why the inspector is right. (Here the SD 1 kg is the company's population figure, so strictly this is a large-sample z-test with table value 1.96; the decision is the same.)</div>
+   <div class="fa">Answer: t = <b>−3.10</b>, df = <b>59</b>, two-tailed 5% table value <b>±2.00</b> (row 55: 2.004); |t| &gt; 2.00 ⇒ <b>H<sub>0</sub> rejected</b>. <b>Yes</b> — the inspector is right; the mean mass is significantly less than 50 kg.</div></div></div>
+
+ <div class="ex bq" id="ex-5-1-q7"><div class="q"><span class="qn">7</span><span>Average heart rate is 72 beats/min. After six months of aerobics, 25 people had mean 69 beats/min, S = 6.5. Did the programme lower heart rate?</span></div>
+  <div class="sol"><p>No level of significance is given, so we use <b>5%</b>. The question asks whether the rate was <b>lowered</b>, so the book's framing is left-tailed.</p>
+   <p><b>Step 1 · Hypotheses.</b> H<sub>0</sub>: μ = 72 (aerobics made no difference); H<sub>1</sub>: μ &lt; 72 (heart rate lowered).</p>
+   <p><b>Step 2 · Test statistic.</b> x̄ = 69, μ<sub>0</sub> = 72, S = 6.5, n = 25.</p>
+   <p>Standard error = 6.5 / √25 = 6.5 / 5 = 1.3</p>
+   <p>t = <span class="fr"><span>69 − 72</span><span>1.3</span></span> = <b>−2.31</b></p>
+   <p><b>Step 3 · Critical value.</b> df = 25 − 1 = <b>24</b>. One tail, α = 0.05 → 1.711, so the left-tail critical value is <b>−1.711</b>.</p>
+   <p><b>Step 4 · Decision.</b> t = −2.31 &lt; −1.711, so t lies in the rejection region: <b>reject H<sub>0</sub></b>.</p>
+   <p><b>Two-tailed check</b> (H<sub>1</sub>: μ ≠ 72, the syllabus form): two tails α = 0.05, df 24 → ±2.064; |t| = 2.31 &gt; 2.064 — H<sub>0</sub> is rejected here too.</p>
+   <p><b>Step 5 · Conclusion.</b> The fall of 3 beats/min is too large to be explained by chance at the 5% level.</p>
+   <div class="tip"><h4>💡 Tip</h4>The level matters: at 1% (one-tail table value −2.492) t = −2.31 would <b>not</b> be beyond the critical value. Always state the level you used.</div>
+   <div class="fa">Answer: t = <b>−2.31</b>, df = <b>24</b>, 5% table value <b>−1.711</b> (one-tailed; two-tailed ±2.064) ⇒ <b>H<sub>0</sub> rejected</b>. <b>Yes</b> — the aerobics programme significantly lowered the heart rate.</div></div></div>
+</section>
