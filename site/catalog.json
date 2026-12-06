@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-06 10:53",
+ "built": "2026-12-06 21:07",
  "sections": [
   {
    "id": "maths",
@@ -17,7 +17,7 @@
     {
      "path": "CBSE-11/Applied-Maths/Labs/Applied_Maths_Lab_Complete.html",
      "ext": "html",
-     "kb": 1103,
+     "kb": 3509,
      "title": "All Applied Maths labs",
      "note": "13 labs · hub with progress",
      "app": false
@@ -78,6 +78,12 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Numbers_Binary_Logs_Lab.html",
        "title": "Numbers, Binary & Logarithms Lab",
@@ -233,6 +239,12 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Ratio_Proportion_Percentage_Lab.html",
+       "title": "Ratio, Proportion & Percentage",
+       "foundation": true,
+       "pill": "Ratio & % basics"
+      },
+      {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Daily_Life_Maths_Lab.html",
        "title": "Daily-life Maths Lab",
        "foundation": false
@@ -347,6 +359,12 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Sets_Venn_Logic_Lab.html",
+       "title": "Sets, Venn & Logic Language",
+       "foundation": true,
+       "pill": "Sets & logic basics"
+      },
+      {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Logical_Reasoning_Lab.html",
        "title": "Logical Reasoning Lab",
        "foundation": false
@@ -435,6 +453,12 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Sets_Venn_Logic_Lab.html",
+       "title": "Sets, Venn & Logic Language",
+       "foundation": true,
+       "pill": "Sets & logic basics"
+      },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Sets_Relations_Lab.html",
        "title": "Sets & Relations Lab",
@@ -540,6 +564,12 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Sets_Venn_Logic_Lab.html",
+       "title": "Sets, Venn & Logic Language",
+       "foundation": true,
+       "pill": "Sets & logic basics"
+      },
+      {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Sets_Relations_Lab.html",
        "title": "Sets & Relations Lab",
        "foundation": false
@@ -613,6 +643,12 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Sequences_Series_Lab.html",
        "title": "Sequences & Series Lab",
@@ -743,9 +779,22 @@
      },
      "labs": [
       {
-       "path": "CBSE-11/Applied-Maths/Labs/other-labs/Functions_Domain_Range_Lab.html",
-       "title": "Functions, Domain & Range Lab",
-       "foundation": true
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Functions_Domain_Range_Lab.html",
+       "title": "Functions, Domain & Range",
+       "foundation": true,
+       "pill": "Functions basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Limits_Continuity_Lab.html",
+       "title": "Limits & Continuity",
+       "foundation": true,
+       "pill": "Limits basics"
       },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Calculus_Limits_Derivatives_Lab.html",
@@ -892,6 +941,12 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Counting_Chance_Lab.html",
+       "title": "Counting & Chance Basics",
+       "foundation": true,
+       "pill": "Counting basics"
+      },
+      {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Counting_Probability_Lab.html",
        "title": "Counting & Probability Lab",
        "foundation": false
@@ -1016,6 +1071,12 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Counting_Chance_Lab.html",
+       "title": "Counting & Chance Basics",
+       "foundation": true,
+       "pill": "Counting basics"
+      },
+      {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Counting_Probability_Lab.html",
        "title": "Counting & Probability Lab",
        "foundation": false
@@ -1122,7 +1183,8 @@
       {
        "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
        "title": "Descriptive Statistics Lab",
-       "foundation": true
+       "foundation": true,
+       "pill": "Stats basics"
       },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Dispersion_Correlation_Regression_Lab.html",
@@ -1236,7 +1298,8 @@
       {
        "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
        "title": "Descriptive Statistics Lab",
-       "foundation": true
+       "foundation": true,
+       "pill": "Stats basics"
       },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Dispersion_Correlation_Regression_Lab.html",
@@ -1335,7 +1398,8 @@
       {
        "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
        "title": "Descriptive Statistics Lab",
-       "foundation": true
+       "foundation": true,
+       "pill": "Stats basics"
       },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Dispersion_Correlation_Regression_Lab.html",
@@ -1437,6 +1501,18 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Ratio_Proportion_Percentage_Lab.html",
+       "title": "Ratio, Proportion & Percentage",
+       "foundation": true,
+       "pill": "Ratio & % basics"
+      },
+      {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Interest_Annuities_Lab.html",
        "title": "Interest & Annuities Lab",
        "foundation": false
@@ -1530,6 +1606,12 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Ratio_Proportion_Percentage_Lab.html",
+       "title": "Ratio, Proportion & Percentage",
+       "foundation": true,
+       "pill": "Ratio & % basics"
+      },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Tax_Utility_Bills_Lab.html",
        "title": "Tax & Utility Bills Lab",
@@ -1639,6 +1721,18 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Coordinate_Lines_Inequalities_Lab.html",
+       "title": "Coordinate Plane, Lines & Inequalities",
+       "foundation": true,
+       "pill": "Lines basics"
+      },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Lines_Circles_Parabola_Lab.html",
        "title": "Lines, Circles & Parabola Lab",
@@ -1763,6 +1857,18 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Coordinate_Lines_Inequalities_Lab.html",
+       "title": "Coordinate Plane, Lines & Inequalities",
+       "foundation": true,
+       "pill": "Lines basics"
+      },
       {
        "path": "CBSE-11/Applied-Maths/Labs/chapter-labs/Lines_Circles_Parabola_Lab.html",
        "title": "Lines, Circles & Parabola Lab",
@@ -11921,7 +12027,7 @@
     {
      "path": "CBSE-12/Applied-Maths/Labs/Applied_Maths_XII_Lab_Complete.html",
      "ext": "html",
-     "kb": 1392,
+     "kb": 3922,
      "title": "All Applied Maths XII labs",
      "note": "10 labs · hub with progress",
      "app": false
@@ -11983,9 +12089,21 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Ratio_Proportion_Percentage_Lab.html",
+       "title": "Ratio, Proportion & Percentage",
+       "foundation": true,
+       "pill": "Ratio & % basics"
+      },
+      {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Numbers_Numerical_Applications_Lab.html",
        "title": "Numbers & Numerical Applications Lab",
        "foundation": false
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Coordinate_Lines_Inequalities_Lab.html",
+       "title": "Coordinate Plane, Lines & Inequalities",
+       "foundation": true,
+       "pill": "Lines basics"
       }
      ],
      "apps": [],
@@ -12132,6 +12250,12 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
+      {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Matrices_Determinants_Lab.html",
        "title": "Matrices & Determinants Lab",
        "foundation": false
@@ -12271,6 +12395,24 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Functions_Domain_Range_Lab.html",
+       "title": "Functions, Domain & Range",
+       "foundation": true,
+       "pill": "Functions basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Limits_Continuity_Lab.html",
+       "title": "Limits & Continuity",
+       "foundation": true,
+       "pill": "Limits basics"
+      },
+      {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Differentiation_Applications_Lab.html",
        "title": "Differentiation & Applications Lab",
        "foundation": false
@@ -12384,6 +12526,24 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Functions_Domain_Range_Lab.html",
+       "title": "Functions, Domain & Range",
+       "foundation": true,
+       "pill": "Functions basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Limits_Continuity_Lab.html",
+       "title": "Limits & Continuity",
+       "foundation": true,
+       "pill": "Limits basics"
+      },
       {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Integration_Applications_Lab.html",
        "title": "Integration & Applications Lab",
@@ -12524,6 +12684,24 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html",
+       "title": "Algebra & Exponents Toolkit",
+       "foundation": true,
+       "pill": "Algebra basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Functions_Domain_Range_Lab.html",
+       "title": "Functions, Domain & Range",
+       "foundation": true,
+       "pill": "Functions basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Limits_Continuity_Lab.html",
+       "title": "Limits & Continuity",
+       "foundation": true,
+       "pill": "Limits basics"
+      },
+      {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Differential_Equations_Lab.html",
        "title": "Differential Equations Lab",
        "foundation": false
@@ -12643,6 +12821,24 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Sets_Venn_Logic_Lab.html",
+       "title": "Sets, Venn & Logic Language",
+       "foundation": true,
+       "pill": "Sets & logic basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
+       "title": "Descriptive Statistics Lab",
+       "foundation": true,
+       "pill": "Stats basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Counting_Chance_Lab.html",
+       "title": "Counting & Chance Basics",
+       "foundation": true,
+       "pill": "Counting basics"
+      },
+      {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Probability_Distributions_Lab.html",
        "title": "Probability Distributions Lab",
        "foundation": false
@@ -12746,6 +12942,18 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
+       "title": "Descriptive Statistics Lab",
+       "foundation": true,
+       "pill": "Stats basics"
+      },
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Counting_Chance_Lab.html",
+       "title": "Counting & Chance Basics",
+       "foundation": true,
+       "pill": "Counting basics"
+      },
       {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Inferential_Statistics_Lab.html",
        "title": "Inferential Statistics Lab",
@@ -12891,6 +13099,12 @@
      },
      "labs": [
       {
+       "path": "CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html",
+       "title": "Descriptive Statistics Lab",
+       "foundation": true,
+       "pill": "Stats basics"
+      },
+      {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Time_Series_Lab.html",
        "title": "Time Series & Trend Lab",
        "foundation": false
@@ -13019,6 +13233,12 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Ratio_Proportion_Percentage_Lab.html",
+       "title": "Ratio, Proportion & Percentage",
+       "foundation": true,
+       "pill": "Ratio & % basics"
+      },
       {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Financial_Mathematics_Lab.html",
        "title": "Financial Mathematics Lab",
@@ -13168,6 +13388,12 @@
       }
      },
      "labs": [
+      {
+       "path": "CBSE-11/Applied-Maths/Labs/foundation-labs/Coordinate_Lines_Inequalities_Lab.html",
+       "title": "Coordinate Plane, Lines & Inequalities",
+       "foundation": true,
+       "pill": "Lines basics"
+      },
       {
        "path": "CBSE-12/Applied-Maths/Labs/chapter-labs/Linear_Programming_Lab.html",
        "title": "Linear Programming Lab",
@@ -13442,7 +13668,7 @@
  "featured": [],
  "counts": {
   "pdf": 313,
-  "labs": 38,
+  "labs": 52,
   "other": 17
  },
  "builtApps": [

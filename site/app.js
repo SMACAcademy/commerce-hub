@@ -46,7 +46,7 @@
     return `<a class="pill ${kind}${seen.has(f.path) ? ' seen' : ''}" href="${esc(h)}" ${rec(title, lbl, sec)} title="${esc(lbl + ' · ' + pg(f) + ' · ' + size(f.kb))}">${ic} ${lbl}${f.pages ? `<small>${f.pages}p</small>` : ''}</a>`;
   }
   function labPill(L, sec) {
-    return `<a class="pill lab${seen.has(L.path) ? ' seen' : ''}" href="${esc(enc(L.path))}" ${rec(L.title, 'Lab', sec)} title="${esc(L.title)}">🧪 ${lbl2(L.foundation ? 'Foundation lab' : 'Lab')}</a>`;
+    return `<a class="pill lab${seen.has(L.path) ? ' seen' : ''}" href="${esc(enc(L.path))}" ${rec(L.title, 'Lab', sec)} title="${esc(L.title)}">🧪 ${lbl2(L.foundation ? (L.pill || 'Foundation lab') : 'Lab')}</a>`;
   }
   function appPill(A, sec) {
     return `<a class="pill app${seen.has(A.path + A.route) ? ' seen' : ''}" href="${esc(enc(A.path) + A.route)}" ${rec(A.what || A.title, 'Practise', sec)} title="${esc((A.what || 'Practise') + ' — ' + A.title)}">${A.icon || '🌐'} ${lbl2(A.label || 'Practise')}</a>`;

@@ -11,6 +11,13 @@
   const url = '../' + f.split('/').map(encodeURIComponent).join('/');
   document.title = `${title} · Study Hub`; $('#ttl').textContent = title; $('#ttl').title = title;
   $('#dl').href = url; $('#dl').setAttribute('download', f.split('/').pop());
+  // ← goes to the PDF's own subject in the Hub (e.g. index.html#c11-maths), found in the catalog; the home page if not listed
+  fetch('catalog.json').then(r => r.json()).then(c => {
+    const s = (c.sections || []).find(x => JSON.stringify(x).includes(JSON.stringify(f)));
+    if (!s || !s.class || !s.subject) return;
+    const b = document.querySelector('.vbar a.vb'), name = `${s.title} · Class ${s.class}`;
+    b.href = `../index.html#c${s.class}-${s.subject}`; b.title = `Back to ${name}`; b.setAttribute('aria-label', `Back to ${name}`);
+  }).catch(() => {});
   if (!window.pdfjsLib) return fail('The PDF reader could not load.', url);
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
 
