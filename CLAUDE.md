@@ -102,6 +102,9 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
    Unicode superscript digits (²,₁) — see SPEC. (The HTML labs do use ² ³ ₂ freely.)
 7. Do not copy copyrighted text verbatim (T.S. Grewal, ICAI study material): write original explanations and
    illustrations in the same style. The CBSE Student Support Material is the source of truth for Applied Maths.
+8. **Every Notes example states its full question** (owner, 2026-12-06): all the data, every sub-part the solution
+   answers, MCQ options, Assertion and Reason in full plus the A–R options. Never just a label ("Case 11 – Bank HQ…") with
+   answers; the student must not need the Book answers page to know what was asked.
 
 ## 5. Applied Maths PDF pack (Study-Guides)
 
@@ -114,6 +117,8 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
     cheat = cover, ch01–ch16; quick = cover, ch01–ch16, prac.
   - `python3 build_pdfs.py chapter 7 [--png]` → one chapter's three PDFs in `chapter-pdfs/`.
   - Low level: `python3 render.py detail|cheat|quick OUT.pdf FRAG… [--png DIR] [--title "Footer"]`.
+  - Contents page numbers are typed in `toc_detail.html`: when a chapter's page count changes, rebuild that chapter, run
+    `python toc_pages.py` (sets them from `chapter-pdfs/`), fix the "NNN pages" total, then `build_pdfs.py all` (156 pp on 2026-12-06).
 - `src/generators/` = helper scripts used to make some fragments (SVG plot helpers `svgplot.py`/`svgh.py`,
   `figs7.py`+`build7.py` for Ch 7, `gen_ch3/4/5.py`, `chNN_*.src.html` templates with `{{FIG}}` slots,
   `build.py` for Ch 11–12). Their hard-coded paths point at the old workspace; edit paths before re-running.
@@ -177,8 +182,8 @@ scripts; the fragments were checked afterwards).
 
 ## 6f. Applied Maths XII — PDF pack + labs (2026-12-05, chapter by chapter)
 
-`CBSE-12/Applied-Maths/` — same pack and same lab kit as Class 11 (§5, §7). Built **one chapter at a time** (wait for
-"continue"); every chapter gets Notes, Cheat sheet, One-glance, Book answers and a lab with all Class 11 lab features
+`CBSE-12/Applied-Maths/` — same pack and same lab kit as Class 11 (§5, §7). Built chapter by chapter; on 2026-12-05 the owner
+said not to wait for "continue" between Class 12 chapters (pushing still needs "Push it"). Every chapter gets Notes, Cheat sheet, One-glance, Book answers and a lab with all Class 11 lab features
 (interactive tabs, "Which method?" trainer, every book example + exercise with step reveal, "+ random problem" per topic,
 quiz bank, formula sheet with "Where marks are lost" and "Book slips").
 - `Study-Guides/src/SPEC.md`: sources (book local only; `_inputs/am12/book.txt`; syllabus `_inputs/cbse-syllabus/am.txt`),
@@ -193,7 +198,15 @@ quiz bank, formula sheet with "Where marks are lost" and "Book slips").
 - Done: **Ch 1** Numbers, Quantification & Numerical Applications — lab `xii01` (12 tabs, 130 book questions, 10 generators,
   34 quiz questions; extras φ/τ/σ/μ, partnership, FCFS/SJF marked not examined). Lab-local checkers: `chkX` (mixed numbers,
   "3 h 25 min"), `chkNums` (ordered list), `chkRatio`, `chkOpt` (a–d / i–iv), `chkSign`, `chkRel`, `chkIneq`/`chkIneqZ`, `chkTime`, `chkYN`.
-- Hub section `maths12` in `site/library.json`: update its `planned` text as chapters are added.
+- Done 2026-12-06: **all 10 chapters + practical**. Labs (`labs.json` order = hub order): xii02 Matrices_Determinants, xii03
+  Differentiation_Applications, xii04 Integration_Applications, xii05 Differential_Equations, xii06 Probability_Distributions,
+  xii07 Inferential_Statistics, xii08 Time_Series, xii09 Financial_Mathematics, xii10 Linear_Programming (`*_Lab.html`); each
+  has "(extra)" topics with the NOT badge for out-of-syllabus book parts (Ch 3 optimisation: cost/revenue/profit only).
+  Fragments: `chNN_detail/cheat/quick/answers`, `prac_detail`/`prac_quick` (book Unit 9; `build_pdfs.py prac`), `cover_*`,
+  `errata.html` (book slips for Ch 1–10 + practical; add new ones before `<!-- ERRATA:NEXT -->`), `toc_detail.html`
+  (written by `src/gen_toc.py` from the built guide; after any page-count change run `build_pdfs.py all`, `gen_toc.py`, `build_pdfs.py all`).
+  Combined: Complete Study Guide 137 pp, Topic Cheat Sheets 21 pp, One-Glance 4 pp.
+- Hub section `maths12` in `site/library.json` (labsDir + `alsoRead.errata`); rerun `tools/build_site.py` after fragment changes.
 
 ## 11b. Hub navigation: class → subject (2026-11-28)
 
