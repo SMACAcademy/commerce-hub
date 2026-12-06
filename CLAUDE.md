@@ -36,11 +36,12 @@ Commerce-Hub/
 ├── CBSE-11/
 │   ├── Applied-Maths/
 │   │   ├── Labs/                         interactive HTML labs (offline, single file each)
-│   │   │   ├── Applied_Maths_Lab_Complete.html   ALL 13 labs in one file: 11 chapter labs + 2 foundation labs (hub + menu + progress)
+│   │   │   ├── Applied_Maths_Lab_Complete.html   ALL 19 labs in one file: 11 chapter labs + 7 foundation labs F1–F7 + the stats lab (hub + menu + progress)
 │   │   │   ├── chapter-labs/*.html               the 11 individual chapter labs (built output)
-│   │   │   ├── other-labs/                       2 standalone labs from other chats, embedded whole in the combined file:
-│   │   │   │                                     Functions_Domain_Range_Lab.html, Descriptive_Statistics_Lab.html
-│   │   │   └── src/                              kit.js, kit.css, labNN.js, labs.json, build.py, build_all.py, rebuild_all.py, tests/
+│   │   │   ├── foundation-labs/*.html            standard foundation labs F1–F7 (built from fnd.css/fnd.js/xb.css/xb.js/fndNN.js, shared with Class 12)
+│   │   │   ├── other-labs/                       1 standalone lab from another chat, embedded whole in the combined file:
+│   │   │   │                                     Descriptive_Statistics_Lab.html (the Functions lab from that chat was rebuilt as F7)
+│   │   │   └── src/                              kit.js, kit.css, labNN.js, fnd.css, fnd.js, xb.css, xb.js, fndNN.js, build_fnd.py, labs.json, build.py, build_all.py, rebuild_all.py, tests/
 │   │   ├── Study-Guides/                 the PDF pack (from the CBSE Student Support Material)
 │   │   │   ├── AppliedMaths_XI_Complete_Study_Guide.pdf     (150 pp, detail)
 │   │   │   ├── AppliedMaths_XI_Topic_Cheat_Sheets.pdf       (26 pp, cheat)
@@ -48,7 +49,7 @@ Commerce-Hub/
 │   │   │   ├── chapter-pdfs/chNN_{detail,cheat,quick}.pdf
 │   │   │   └── src/  SPEC.md, render.py, style.css, build_pdfs.py, frag/*.html, generators/
 │   │   ├── Statistics-Revision/          Pearson vs Spearman sheet + Excel workbook (+ links to the stats guide)
-│   │   ├── Functions/                    README with links to the Functions learning sheet & booklet (other chat); the lab is in Labs/other-labs/
+│   │   ├── Functions/                    README with links to the Functions learning sheet & booklet (other chat); the lab is F7 in Labs/foundation-labs/
 │   │   └── reference/                    AppliedMathematics_XI_2026.pdf (the CBSE book, 426 pp) + extracted .txt — both LOCAL ONLY, git-ignored
 │   ├── Business-Studies/             PDF pack, same format as Accountancy (§6b)
 │   │   ├── BusinessStudies_XI_Complete_Study_Guide.pdf / _Chapter_Cheat_Sheets.pdf / _One_Glance_Revision.pdf
@@ -69,7 +70,7 @@ Commerce-Hub/
 Not in this repo (made in other chats, live in Claude; see `CBSE-11/Applied-Maths/Functions/README.md` and
 `Statistics-Revision/README.md` for links and the exact place to drop downloaded copies):
 Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descriptive Statistics Study & Revision Guide (PDF).
-(The Functions lab and the Descriptive Statistics lab ARE in the repo, under `Labs/other-labs/`.)
+(The Descriptive Statistics lab IS in the repo, under `Labs/other-labs/`; the Functions lab was rebuilt as foundation lab F7.)
 
 ## 3. Environment
 
@@ -207,6 +208,9 @@ quiz bank, formula sheet with "Where marks are lost" and "Book slips").
   (written by `src/gen_toc.py` from the built guide; after any page-count change run `build_pdfs.py all`, `gen_toc.py`, `build_pdfs.py all`).
   Combined: Complete Study Guide 137 pp, Topic Cheat Sheets 21 pp, One-Glance 4 pp.
 - Hub section `maths12` in `site/library.json` (labsDir + `alsoRead.errata`); rerun `tools/build_site.py` after fragment changes.
+- Foundation labs (2026-12-06): `labs.json` also lists Class 11 foundation labs as `std` entries whose `html` points into
+  `CBSE-11/Applied-Maths/Labs/` (fnd02 "Foundation for Ch 1, 9", unit I; fnd01 "Foundation for Ch 2–5", unit II; fnd07 "Ch 3–5", unit III; fnd06 "Ch 3–5", unit III; fnd05 "Ch 6", fnd04 "Ch 6–7" and dslab "Ch 6–8", unit IV; fnd03 "Ch 1, 10", unit VIII).
+  They are built and tested on the Class 11 side; `build_all.py` only embeds them. `tests/testAll.py` clicks through std labs.
 
 ## 11b. Hub navigation: class → subject (2026-11-28)
 
@@ -242,20 +246,134 @@ CSS variables). Progress is saved in `localStorage` as `<labid>:solved`, `<labid
 | lab14 | Tax_Utility_Bills_Lab.html | Ch 14 | 48 |
 | lab1516 | Lines_Circles_Parabola_Lab.html | Ch 15–16 | 59 |
 
-Plus two **standalone labs** from other chats (`"std": true` in `labs.json`, file in `other-labs/`). They are not
+Plus one **standalone lab** from another chat (`"std": true` in `labs.json`, file in `other-labs/`). They are not
 built from the kit and have no `labNN.js`/test of their own; `build_all.py` embeds the finished HTML whole into the
 combined file's viewer iframe and gives it a hub card (progress read from the lab's own `localStorage` keys):
 
 | id | file | Shown under | Progress keys |
 |---|---|---|---|
-| fn | other-labs/Functions_Domain_Range_Lab.html | Unit III, "Foundation for Ch 7" | `fnlab_visited`, `fnlab_best` |
 | dslab | other-labs/Descriptive_Statistics_Lab.html | Unit V, "Foundation for Ch 10–12" | `dsl-tab` |
 
-If one of them is updated in its own chat, drop the new file over the old one and run `rebuild_all.py`. Keep (or re-add) its last line
+If it is updated in its own chat, drop the new file over the old one and run `rebuild_all.py`. Keep (or re-add) its last line
 `<script src="../../../../site/labnav.js"></script>` before `</body>`: it gives the lab its Study Hub links (see §11).
 
 `src/labs.json` holds each lab's title, subtitle, unit, tab list, blurb and test file. **It is the single source
 of truth for building** — add new labs there (order in the file = order of cards within a unit).
+
+### Foundation labs — the standard (2026-12-06)
+Owner's request: a foundation lab for every topic, as a standard, giving at least the value of the Functions lab. Plan
+(approved, one at a time, wait for "continue"): **F1 Algebra & Exponents Toolkit** (built), **F2 Ratio, Proportion & Percentage** (built),
+**F3 Coordinate Plane, Lines & Inequalities**, **F4 Counting & Chance Basics**, **F5 Sets, Venn & Logic Language** (all three built 2026-12-06).
+Upgrade plan (approved 2026-12-06, owner: "every concept an animation or simulation, a dropdown of many examples with
+step-by-step solutions, and a commerce use for every topic"; attached ideas used as ideas only): **F6 Limits & Continuity** (built) →
+**F7 Functions, Domain & Range** (built: the other-chat lab rebuilt to this standard, all 13 of its sections kept) → upgrade **F1** (done) and **F2** (done)
+(dropdowns + commerce cards) → build F3–F5 the same way (done) → upgrade the chapter labs (Class 11: 11, Class 12: 10; done 2026-12-06, see "Chapter labs upgraded" below).
+  Owner, 2026-12-06: no "continue" gate for this plan; parallel work is fine; commit/push only on "Push it".
+- Built from `kit.css`+`fnd.css`, `kit.js`+`fnd.js`+`fndNN.js` by `build_fnd.py fndNN.js "Title" "Sub" ../foundation-labs/Out.html`
+  (`rebuild_all.py` does it for `labs.json` entries with `"fnd": true`; they are also `"std": true`, so the combined file embeds
+  them whole). Output in `foundation-labs/`; Class 12 lists the same file in its own `labs.json` (§6f).
+- `fnd.js` = the foundation layer on top of the kit: `setupFoundation({id, ready, groups:[[groupName, [[id, label], …]], …]})`
+  (numbered side menu in groups with ✓ for visited and ★ for a drill streak of 5; chip row under 900 px; pager), `tryIt`
+  (predict-before-you-look MCQ), `defDrill(key, [generators])` + `drillMount` (endless drill: score, streak, best, step reveal),
+  `readyBox`/`readyMount` (readiness check → "Revise / OK" per section), `progressCards`, `hubLink` (repo-root links),
+  `plane()` (SVG coordinate plane). Checkers: `chkAlg(fn, 'factored'|'expanded'|null, vars)` (same expression at sample
+  points, form enforced), `chkNums(target, ordered)` (lists, "x = 0 or x = 1", ±), `chkLetter`, `chkSurd`.
+  Keys: `<id>:visited`, `<id>:ready`, `<id>:drill:<key>`, plus `solved`/`quizbest`/`tab`.
+- Standard sections: Start (three "stuck" stories from real chapters, big idea, readiness check, progress cards) → one section
+  per tool (big idea, playground that shows its working, Try it, endless drill, traps) → **Bridge** (where each tool appears
+  in Class 11/12 chapters, with Notes and lab links) → Exam questions (40, step reveal, "+ random" from drills) → Quiz (40+)
+  → Formula sheet & traps (+ Book slips line).
+- `labs.json` entry: `std`, `fnd`, `js`, `html`, `pill` (short name for the chapter pills, e.g. "Algebra basics"; fnd07 =
+  "Functions basics", dslab = "Stats basics"), `prog {visited, best, total}`, `keys`, `test`.
+- Test `tests/testF01.py`: exam answers recomputed in Python; 120 items per drill solved independently (regex per question
+  shape) and checked against the lab's answer; own answer accepted, wrong rejected; readiness, try-it, streak, quiz, bridge
+  links on disk; 390 px overflow. Must end with every list empty.
+- F1 (`fnd01`): 14 sections — index laws, surds, exponential equations & logs, expanding, factorising, rearranging, linear,
+  simultaneous, quadratic, completing the square, bridge; 40 exam questions, 47 quiz, 10 drills. Class 11 Ch 1, 6, 7, 13,
+  15–16 and Class 12 Ch 2–5. **Upgraded 2026-12-06** (block `F1 UPGRADE` before `setupFoundation` in fnd01.js): every tool section
+  has an example dropdown `xbox('f1<sec>')` under its playground (154 fixed examples: Core skills · Commerce · Exam, plus "New" from
+  its drill via `f1Gen`) and a "Commerce in action" panel (`F1BIZ`, 3 cards). `XI(t, tag, q, steps, chk, {set | bl, biz})`: `set` =
+  {control id: value} applied in order with an input event (`f1Load`), `bl` = balance state for Section 7. `chk` is the problem in
+  SymPy terms; `tests/verifyF01.py` (run by testF01.py with a SymPy python) recomputes every example and checks the last step shows it.
+- F2 (`fnd02`, pill "Ratio & % basics"): 14 sections — ratios, proportion & unitary method, percentages, % change, profit/
+  discount/GST, speed, work & pipes, weighted average & alligation, SI/CI, CAGR & depreciation, bridge (also Accountancy Ch 12,
+  15 and Economics Ch 7, 10); 40 exam questions, 47 quiz, 10 drills. Class 11 Ch 2, 13, 14 and Class 12 Ch 1, 9.
+  Its generators return `kind` + `p` (only the numbers printed in the question); `tests/testF02.py` solves every kind from `p`
+  and checks each `p` number is in the question (1,500 items). Options are written right-answer-first and shown shuffled
+  (`mixQ`/`tryM` in fnd02.js) — keep that for try-its and the readiness check in F3–F5.
+  **Upgraded 2026-12-06** the same way as F1 (block `F2 UPGRADE`, `F2X`/`F2BIZ`/`f2Load`/`f2Gen`, xbox ids `f2<sec>`): 139 fixed
+  examples, 13–15 per tool section, each `set` loads the playground (selects before values; `agM` is a 0–1000 position between the two
+  prices, `tkT` 80 = the meeting time). `chk` = {n, v} · {nl: [...], v: [...]} · {b, s}; a percentage may be keyed as a fraction
+  (v 0.16 for "16%"). `tests/verifyF02.py` (SymPy) recomputes every example; testF02.py loads each one and checks its controls.
+- **`xb.js` + `xb.css`** (2026-12-06, the new standard, loaded by `build_fnd.py` after `fnd.js`): `xbox(id, {items, gen, load, label,
+  preGen})` = dropdown of worked examples grouped by tag (Book · Commerce · Exam · New; ◀ ▶, "+ 5 new examples"); picking one
+  shows the question, a "Commerce in action" box (`biz`), loads it into the section's animation (`load(item, root)`) and reveals the
+  steps one at a time. `bizCard(title, html, tag)` = commerce card (`.bizgrid` of them per section); `player(id)` + `playLoop(id, secs,
+  frame)` = Play/Pause + scrub. CSS: `.scene` (graph + side panel, one column under 760 px), `.atw` (scrolling wrapper for `.atab`
+  tables), `.lights`. Every section of a new or upgraded lab: animation/simulation + example dropdown + commerce cards.
+- F6 (`fnd06`, pill "Limits basics", `Limits_Continuity_Lab.html`): 15 sections — approaching a value, left & right, algebra of limits,
+  0/0 (factorise, rationalise, zoom), xⁿ−aⁿ, eˣ and log limits, limits at infinity (long run), continuity (three lights), find k,
+  breaks (tax slabs, tariffs, scanner), derivative as a limit (secant → tangent), bridge (Class 11 Ch 7, 13, 14; Class 12 Ch 3–5, 9;
+  Economics Ch 11–12); 112 dropdown examples (64 book, 31 commerce, 17 exam), 42 exam questions, 45 quiz, 11 drills. Class 11 Ch 7,
+  Class 12 Ch 3–5. Graph helpers in fnd06.js: `planeT` (per-axis nice ticks), `curve` (lifts the pen at a jump), `autoWin`
+  (percentile window around a, always shows f(a)), `limScene`/`sceneBox`. Example data `d` = {fx | pw [[expr, cond]], a, side, win, …},
+  answers `res` = {lim|'DNE', L, R, val, cont, k, breaks, der, inf}. Kit/fnd/xb already declare `fr`: use another name (`frac`).
+  Strip tags with `/<[a-zA-Z\/][^>]*>/g`, never `<[^>]+>` (printed conditions contain "<").
+  `tests/testF06.py` has its own parser and recomputes every limit (Richardson one-sided limits), value, continuity, k, break list
+  and derivative from `d`, checks printed formulas appear in the question, 1,650 drill items, the UI, and 390 px for every example.
+- F7 (`fnd07`, pill "Functions basics", `Functions_Domain_Range_Lab.html`, 2026-12-06; replaces the other-chat
+  `other-labs/Functions_Domain_Range_Lab.html`, removed): 19 sections — symbols & intervals, relations vs functions, function
+  machine (GST machine), domain, real-life domain, horizontal-line range, tracking a set through steps, solve for x, quadratics
+  (vertex), standard functions, shifts & stretches (+ even/odd), combine & compose, inverse, calculus preview, bridge (Class 11 Ch 4–5,
+  7, 13, 15–16; Class 12 Ch 3, 10; Economics Ch 10–11; Accountancy Ch 15); 218 dropdown examples (105 book, 62 commerce, 41 exam, 10 vertical-line graphs) + generated ones, 53 exam questions, 48 quiz,
+  16-item readiness check, 13 drills. Class 11 Ch 7 and Class 12 Ch 3–5. Set helpers in fnd07.js: `Iv`, `fmtSet`, `parseRS`, `S_`,
+  `chkRS`, `shiftS`, `scaleS`, `inter`; formula reader `fnOf`/`toJS` (wraps a bare argument: `log x` → `log(x)`). Item shape
+  `I(t, tag, d, res, q, steps, biz)`, drill items `DQ(item, answer fields)`.
+  `tests/testF07.py` (Playwright, py -3.10) checks every dropdown example, exam question (typed/alt/wrong), 120 items per drill, the UI
+  and 390 px, dumps `shotsF07/claims.json` and runs `tests/verifyF07.py` with a SymPy python (Anaconda; py -3.10 has none): its own
+  parser, natural domains by walking the expression, ranges by `function_range` (signs folded into |x| pieces with `piecewise_fold`,
+  else SymPy hangs on −|x|), numeric fallback for [x]. Book slips: range of aˣ printed "R" (is (0, ∞)); Ex 7 prints "x > 0" (domain [0, ∞)).
+- F3 (`fnd03`, pill "Lines basics", `Coordinate_Lines_Inequalities_Lab.html`, 2026-12-06): 16 sections — points & quadrants, distance,
+  section formula / mid-point / centroid, area & collinearity, slope, parallel & perpendicular, forms of a line, general form & distances,
+  where lines meet (break-even sliders, equilibrium scan line), inequalities in one variable (number line, flip slider), half-planes (dot
+  rain), feasible region & LPP (corner table, profit sliders), bridge (Class 11 Ch 12, 15, 16; Class 12 Ch 1, 8, 10; Economics). 172 fixed
+  dropdown examples (+ generated), 41 exam questions, 47 quiz, 12 drills, 13 readiness items. Class 11 Ch 15–16 and Class 12 Ch 10 (LPP).
+  One builder per kind `BLD[kind](d)` → {res, steps} feeds the dropdowns (`mk`), drills (`DR`) and exam cards (`EX`); `lpSolve` = corner
+  enumeration + a recession-direction test for unbounded regions. Checkers: `chkLine` (vars lower-cased: `chkEq` lower-cases input),
+  `chkRatio`, `chkYN` (only a real yes/no counts), `chkNumsL` (accepts labelled answers such as "price ₹31, quantity 75"). Money charts
+  use `planeU` (pad 44: `plane()` takes an optional `pad`, y labels then sit in the margin). `tests/testF03.py` solves every kind with
+  Fractions, verifies printed lines by their conditions, LPPs by a big-box vertex search, 150 items per drill. Book slips: Ch 15 Ex 5
+  sign slips, general-form proof (−C/B, −C/A), Case 12 (iii) 4x − 3y − 5 = 0, Case 14 (iii) (15/√13, 10/√13); Class 12 Ch 10 Ex 6
+  (optimum B(20/19, 45/19)), Ex 8 (no maximum), Ex 10 (region empty), §8.5 (ii), Ex 8.6 Q7 (minimum −28 at (0, 14)).
+- F4 (`fnd04`, pill "Counting basics", `Counting_Chance_Lab.html`, 2026-12-06): 17 sections — counting principle (AND ×, OR +),
+  factorials, permutations, identical letters & restrictions, combinations (Pascal), P or C? (with an 18-item "Which tool?" trainer), sample
+  space, relative frequency, probability by counting, complement/addition/odds, independent events & trees, conditional probability,
+  expected value, bridge. 183 fixed examples (Book 83 · Commerce 49 · Exam 51), 44 exam questions, 45 quiz, 13 drills, 15 readiness items.
+  Class 11 Ch 8–9, Class 12 Ch 6–7. `tests/testF04.py` brute-forces every count. Book slips: CYP 8.2 Q4 (²¹P₂ = 420, key 210), Ch 9 MCQ
+  Q14 (45 %, key 30 %), Q20 (55/221, key 331/1326), CYP 9.2 "sure event" (sum ≤ 12, not < 12).
+- F5 (`fnd05`, pill "Sets & logic basics", `Sets_Venn_Logic_Lab.html`, 2026-12-06): 16 sections — set language, subsets & power set,
+  operations (live Venn shader + shading game), laws & De Morgan (law tester), two- and three-set counting, A × B, relations (arrow
+  diagrams), and/or/not, if–then & contrapositive, all/some/no, syllogisms by Venn, bridge. 160 fixed examples (Book 74 · Core 34 ·
+  Commerce 34 · Exam 18), 43 exam questions, 46 quiz, 12 drills, 14 readiness items. Class 11 Ch 3–5, Class 12 Ch 6. Helpers: `vennSVG`/
+  `VG` (regions as bit masks), `sxParse`/`sxMask`, `cntSolve`, logic `lgParse`/`worlds`/`follows`; checkers `chkS`, `chkSX`, `chkSyl`,
+  `chkN`. `tests/testF05.py` has its own set, Venn (exact linear solve) and logic engines. Offline the fallback mono font draws ∩ like
+  "n": put set expressions in the body font. Book slips (Ch 4): Table 4.2 distributive law, n(P(∅)) = 1, whole numbers below 5 include 0,
+  "{3} ∈ A" MCQ (c), "neither" 21 (key 79), A − B infinite, [0, 1] not {0, 1}, RBI case 70 (key 80), NEP case 110 (key 150), tests MCQ;
+  Ch 5 x² = y² misses (x, x); Ch 3 Q12 (c), key (d).
+- **Chapter labs upgraded (2026-12-06), all 21** (Class 11 lab01–lab1516, Class 12 xii01–xii10), same standard as the foundation
+  labs: every concept tab has a "Watch it" `player`/`playLoop` animation whose last frame shows the chosen example's answer, an
+  `xbox` example dropdown (≥ 10 fixed items: Book · Commerce · Exam, plus "+ 5 new" from the lab's generators; picking one loads
+  it into the animation and, where possible, the tab's own widget) and 2–3 `bizCard`s ("Commerce in action"). Each upgrade is a
+  block at the end of its `labNN.js`/`xiiNN.js` (lab-local helpers only; shared kit/xb files untouched).
+  Every lab's test was extended: dropdown answers recomputed in Python, ≥ 50 generated items per dropdown, scene value = answer,
+  step reveal, play/scrub, ≥ 2 bizcards, 390 px for every item. New book slips recorded in each lab's Formula sheet: Class 11
+  Ch 4–5 (x² = y² misses (x, x)), Ch 10–12 (CYP 11.1 Q4 0.818, CYP 11.2 Q5 0.929, Case Study 2 0.959/0.964, CYP 12.1 Q3 totals
+  impossible), Ch 13 (8 key/working slips, e.g. Q13 ₹2,85,900.56), Ch 14 (₹1.5 crore example total ₹48,79,680, Case Q20
+  ₹1,34,160, Jaipur water bill ₹2,588.83, A–R Q24 (d)), Ch 15–16 (Case 12(iii), CYP 3(i) centre (−1, 2/3), CYP 5 −7x, CYP 4 data).
+  Bugs fixed on the way: lab06 "which term" NaN for r < 0, lab0405 2ᵐ − 2ⁿ range, lab02 pipe-and-leak "undefined h", lab03
+  ambiguous odd-one-out/code generators, lab1012 Pearson truncation (Ex 3 −0.767) and float noise in two-lines questions,
+  lab1516 degenerate circle generator, xii02 singular commerce system. lab14 uses GST 5/18/40 % in new items (book 12 % items
+  keep the printed rate with a 22 Sep 2025 note).
 
 ### Standard structure of every lab (keep it)
 1. **Start** tab: eyebrow (chapter · unit), "big idea" box, map cards linking to every tab, "how to practise" list.
@@ -423,10 +541,17 @@ Full how-to: `site/README.md`. Published on GitHub Pages (§10); `serve_site.py`
 - Featured: top-level `featured` in `library.json` → a large card at the top of the home page (the Accounting Universe today).
 - **Links between labs and reading pages (2026-12-05)**: every reading page's tab row starts with the chapter's labs (🧪 Foundation lab /
   Lab, same order as the home page). Every lab ends with `<script src="…/site/labnav.js">` (added by both labs' `build.py`/`build_all.py`;
-  by hand in `other-labs/`), which puts a bar on top: **← Study Hub** (`index.html#c11-maths|acc`) + per chapter Notes, Cheat sheet,
-  One-glance, Book answers, the chapter's other labs and Practise apps. `site/labnav.js` is GENERATED by `build_site.py` from
+  by hand in `other-labs/`), which puts a bar on top: **☰ Labs & chapters**, **← <Subject> · Class N** (`index.html#c11-maths|acc`),
+  **🧪 All labs** (the combined hub), **‹ previous / next ›** lab of the subject (study order = first chapter each lab covers;
+  chapter ranges as runs, "Ch 7–8, 12"), then per chapter Notes, Cheat sheet, One-glance, Book answers, the chapter's other labs and
+  Practise apps; plus a side panel (every lab, this one marked; every chapter → Notes), docked on the left at ≥ 1780 px, a drawer
+  below that (Esc / backdrop closes it) (2026-12-06). Reading pages' ← and the PDF reader's ← open the subject too (`viewer.js` finds
+  the PDF's section in the catalog). `site/labnav.js` is GENERATED by `build_site.py` from
   `site/labnav.tpl.js` + the catalog, so new reading pages show up on the labs without rebuilding them. It adds nothing inside the
   combined labs' viewer iframe (`build_all.py` strips it from embedded standalone labs) and is a `<div role=navigation>`, not `<nav>`.
+  A lab listed in two sections (a foundation lab used by Class 11 and 12) shows its first section's chapters in its own bar, but
+  appears in both sections' lab lists. Foundation labs with a `pill` in `labs.json` show that name ("🧪 Algebra basics") instead of
+  "Foundation lab" on the home page, reading pages and lab bars, so a chapter with two foundation labs shows two distinct pills.
 - Apps: `chapters.apps` in `library.json` (path, routes per chapter, what, offline folders) → a **🌐 Practise** pill per chapter on the
   home page, a Practise button on that chapter's reading pages, and the app's files in "Save for offline". The Accounting Universe
   is wired this way (Ch 1–20; Ch 1–4 and 20 open Exam Practice); it links back with "← Study Hub" (`../../index.html`).
