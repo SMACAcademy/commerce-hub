@@ -229,7 +229,9 @@ def write_reader(cfg, sec, entries):
                 ot = f"Ch {o['num']} · {o['title']}" if o.get('num') is not None else o['title']
                 nav.append(f'<a class="pn-{"prev" if arrow == "←" else "next"}" href="{esc(os.path.basename(target))}"><small>{"Previous" if arrow == "←" else "Next"}</small><b>{arrow} {esc(ot)}</b></a>')
         # the chapter's labs first, then its reading pages: the same order as the chapter's row on the home page
-        tabs = ''.join(f'<a class="rtab lab" href="{up}{esc(L["path"])}" title="{esc(L["title"])}"><i>🧪</i> {esc(L.get("pill") or "Foundation lab") if L.get("foundation") else "Lab"}</a>' for L in e.get('labs', []))
+        # ?sec=&ch= tell the lab's Study Hub bar (site/labnav.js) which class and chapter it was opened from
+        lq = f'?sec={urllib_quote(sec["id"])}&amp;ch={urllib_quote(str(e["num"]) if e.get("num") is not None else e["title"])}'
+        tabs = ''.join(f'<a class="rtab lab" href="{up}{esc(L["path"])}{lq}" title="{esc(L["title"])}"><i>🧪</i> {esc(L.get("pill") or "Foundation lab") if L.get("foundation") else "Lab"}</a>' for L in e.get('labs', []))
         tabs += ''.join(f'<a class="rtab{" on" if k == kind else ""}" href="{esc(os.path.basename(e["read"][k]))}"><i>{ic}</i> {l}</a>' for k, l, ic in KINDS if k in e['read'])
         pdf = e['files'].get(kind)
         pdf_link = f'<a class="rbtn" href="{up}site/view.html?f={esc(urllib_quote(pdf["path"]))}&amp;t={esc(urllib_quote(ctitle + " — " + label))}" title="Open the printable PDF">PDF</a>' if pdf else ''
@@ -357,23 +359,25 @@ def main():
 
 
 def write_labnav(cat):
-    """site/labnav.js = site/labnav.tpl.js + {labs: lab path -> {sid, sec, hash, chapters it covers with their reading pages, labs, apps},
+    """site/labnav.js = site/labnav.tpl.js + {labs: lab path -> [one entry per section that lists it: {sid, sec, hash, chapters it covers
+    with their reading pages, labs, apps}] (a foundation lab is in Class 11 and Class 12; the lab shows the entry and chapter it was opened from),
     secs: section id -> {t, cls, hash, hub (combined lab), labs in study order with their chapter range, chapters -> Notes + labs}}.
     Every lab loads it to show the subject link, previous/next lab, a "Labs & chapters" side panel and its chapters' reading pages."""
     labs, secs = {}, {}
     for sec in cat['sections']:
         sid = sec['id']
         info = lambda: {'sid': sid, 'sec': sec['title'], 'hash': f"#c{sec['class']}-{sec['subject']}", 'ch': []}
+        mine = lambda p: next((x for x in labs.setdefault(p, []) if x['sid'] == sid), None) or (labs[p].append(info()) or labs[p][-1])
         ok = lambda p: p.endswith('.html') and os.path.isfile(full(p)) and not p.startswith('Accounting-Universe/')
         hub = None
         for L in sec['labs']:
             if ok(L['path']):
-                labs.setdefault(L['path'], info()); hub = hub or L['path']
+                mine(L['path']); hub = hub or L['path']
         order, chs = [], []
         for e in sec['chapters'] + sec.get('extras', []):
             for L in e.get('labs', []):
-                # a lab listed in two sections (a foundation lab for Classes 11 and 12) gets only its first section's chapters
-                if labs.setdefault(L['path'], info())['sid'] == sid: labs[L['path']]['ch'].append({
+                # a lab listed in two sections (a foundation lab for Classes 11 and 12) gets one entry per section
+                mine(L['path'])['ch'].append({
                     'n': e.get('num'), 't': e['title'], 'read': e.get('read', {}),
                     'labs': [{'p': x['path'], 't': x['title'], 'f': bool(x.get('foundation')), **({'pl': x['pill']} if x.get('pill') else {})} for x in e.get('labs', [])],
                     'apps': [{'p': a['path'], 'r': a['route'], 'l': a.get('label', 'Practise'), 'i': a.get('icon', '🌐'), 't': a['title'], 'w': a.get('what', '')} for a in e.get('apps', [])]})
@@ -390,8 +394,8 @@ def write_labnav(cat):
             rng.append(('Ch ' + ', '.join(f'{x}' if x == y else f'{x}–{y}' for x, y in runs)) if runs else '')
         if hub or order:
             secs[sid] = {'t': sec['title'], 'cls': sec['class'], 'hash': f"#c{sec['class']}-{sec['subject']}", 'hub': hub,
-                         'labs': [{'p': pth, 't': next(x['t'] for v in labs.values() for c in v['ch'] for x in c['labs'] if x['p'] == pth),
-                                   'c': rng[i], 'f': any(x['f'] for v in labs.values() for c in v['ch'] for x in c['labs'] if x['p'] == pth)}
+                         'labs': [{'p': pth, 't': next(x['t'] for v in labs.values() for e in v for c in e['ch'] for x in c['labs'] if x['p'] == pth),
+                                   'c': rng[i], 'f': any(x['f'] for v in labs.values() for e in v for c in e['ch'] for x in c['labs'] if x['p'] == pth)}
                                   for i, pth in enumerate(order)],
                          'ch': chs}
     tpl = open(full('site/labnav.tpl.js'), encoding='utf-8').read()

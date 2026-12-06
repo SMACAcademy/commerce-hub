@@ -45,8 +45,10 @@
     const [ic, lbl] = KIND[kind] || ['📄', 'PDF'], h = href(f, title);
     return `<a class="pill ${kind}${seen.has(f.path) ? ' seen' : ''}" href="${esc(h)}" ${rec(title, lbl, sec)} title="${esc(lbl + ' · ' + pg(f) + ' · ' + size(f.kb))}">${ic} ${lbl}${f.pages ? `<small>${f.pages}p</small>` : ''}</a>`;
   }
-  function labPill(L, sec) {
-    return `<a class="pill lab${seen.has(L.path) ? ' seen' : ''}" href="${esc(enc(L.path))}" ${rec(L.title, 'Lab', sec)} title="${esc(L.title)}">🧪 ${lbl2(L.foundation ? (L.pill || 'Foundation lab') : 'Lab')}</a>`;
+  // ?sec=&ch= tell the lab's Study Hub bar (site/labnav.js) which class and chapter it was opened from
+  function labPill(L, sec, ch) {
+    const q = ch ? `?sec=${encodeURIComponent(sec.id)}&ch=${encodeURIComponent(ch.num != null ? String(ch.num) : ch.title)}` : '';
+    return `<a class="pill lab${seen.has(L.path) ? ' seen' : ''}" href="${esc(enc(L.path) + q)}" ${rec(L.title, 'Lab', sec.short)} title="${esc(L.title)}">🧪 ${lbl2(L.foundation ? (L.pill || 'Foundation lab') : 'Lab')}</a>`;
   }
   function appPill(A, sec) {
     return `<a class="pill app${seen.has(A.path + A.route) ? ' seen' : ''}" href="${esc(enc(A.path) + A.route)}" ${rec(A.what || A.title, 'Practise', sec)} title="${esc((A.what || 'Practise') + ' — ' + A.title)}">${A.icon || '🌐'} ${lbl2(A.label || 'Practise')}</a>`;
@@ -58,7 +60,7 @@
   function chapRow(sec, ch, showSec) {
     const name = ch.num != null ? `Ch ${ch.num} · ${ch.title}` : ch.title, read = ch.read || {};
     const docs = ['detail', 'cheat', 'quick', 'answers'].map(k => read[k] ? readPill(read[k], k, `${name} — ${KIND[k][1]}`, sec.short) : ch.files[k] ? pill(ch.files[k], k, `${name} — ${KIND[k][1]}`, sec.short) : '').filter(Boolean);
-    const pills = [...(ch.labs || []).map(L => labPill(L, sec.short)), ...(ch.apps || []).map(A => appPill(A, sec.short)), ...docs];
+    const pills = [...(ch.labs || []).map(L => labPill(L, sec, ch)), ...(ch.apps || []).map(A => appPill(A, sec.short)), ...docs];
     return `<div class="chap" style="--sa:var(--${sec.accent})"><div class="cn">${ch.num != null ? ch.num : '★'}</div><div class="ct">${showSec ? `<span class="sbadge">${esc(sec.short)}</span>` : ''}<span class="cnn">${ch.num != null ? ch.num + '.' : ''}</span><b>${esc(ch.title)}</b></div>${ch.sub ? `<div class="csub">${esc(ch.sub)}</div>` : '<div></div>'}<div class="pills">${pills.join('')}</div></div>`;
   }
   function bigCard(f, title, note, kind, sec) {
@@ -163,7 +165,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-rec]'); if (!a) return;
     const meta = JSON.parse(a.dataset.rec), h = a.getAttribute('href');
-    const path = h.startsWith('site/view.html') ? new URLSearchParams(h.split('?')[1]).get('f') : decodeURIComponent(h.split('#')[0]);
+    const path = h.startsWith('site/view.html') ? new URLSearchParams(h.split('?')[1]).get('f') : decodeURIComponent(h.split('#')[0].split('?')[0]);
     seen.add(path); store.set('hub:seen', [...seen].slice(-400));
     const list = store.get('hub:recent', []).filter(r => r.href !== h);
     list.unshift({href: h, path, title: meta.title, kind: meta.kind, sec: meta.sec, t: Date.now()});
