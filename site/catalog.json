@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-06 22:01",
+ "built": "2026-12-07 13:38",
  "sections": [
   {
    "id": "maths",
@@ -27,15 +27,15 @@
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 9189,
+     "kb": 9263,
      "title": "Complete Study Guide",
-     "pages": 156,
+     "pages": 157,
      "kind": "detail"
     },
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Topic_Cheat_Sheets.pdf",
      "ext": "pdf",
-     "kb": 1587,
+     "kb": 3864,
      "title": "Topic Cheat Sheets",
      "pages": 26,
      "kind": "cheat"
@@ -43,7 +43,7 @@
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_One_Glance_Formula_Summary.pdf",
      "ext": "pdf",
-     "kb": 440,
+     "kb": 539,
      "title": "One-Glance Formula Summary",
      "pages": 5,
      "kind": "quick"
@@ -626,19 +626,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_cheat.pdf",
        "ext": "pdf",
-       "kb": 267,
+       "kb": 808,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_detail.pdf",
        "ext": "pdf",
-       "kb": 1011,
+       "kb": 1042,
        "pages": 11
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_quick.pdf",
        "ext": "pdf",
-       "kb": 73,
+       "kb": 79,
        "pages": 1
       }
      },
@@ -923,7 +923,7 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_cheat.pdf",
        "ext": "pdf",
-       "kb": 210,
+       "kb": 381,
        "pages": 2
       },
       "detail": {
@@ -935,7 +935,7 @@
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_quick.pdf",
        "ext": "pdf",
-       "kb": 90,
+       "kb": 87,
        "pages": 1
       }
      },
@@ -1163,19 +1163,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_cheat.pdf",
        "ext": "pdf",
-       "kb": 204,
+       "kb": 358,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_detail.pdf",
        "ext": "pdf",
-       "kb": 1220,
+       "kb": 1251,
        "pages": 9
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_quick.pdf",
        "ext": "pdf",
-       "kb": 82,
+       "kb": 86,
        "pages": 1
       }
      },
@@ -1378,19 +1378,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_cheat.pdf",
        "ext": "pdf",
-       "kb": 267,
+       "kb": 914,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_detail.pdf",
        "ext": "pdf",
-       "kb": 1222,
-       "pages": 8
+       "kb": 1250,
+       "pages": 9
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_quick.pdf",
        "ext": "pdf",
-       "kb": 73,
+       "kb": 74,
        "pages": 1
       }
      },
@@ -12037,7 +12037,7 @@
     {
      "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 9401,
+     "kb": 9409,
      "title": "Complete Study Guide",
      "pages": 137,
      "kind": "detail"
@@ -12515,7 +12515,7 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_detail.pdf",
        "ext": "pdf",
-       "kb": 1548,
+       "kb": 1578,
        "pages": 13
       },
       "quick": {

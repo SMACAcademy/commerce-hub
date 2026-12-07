@@ -118,6 +118,8 @@ details.cc[open] summary{border-bottom:1px solid #eef1f4}
 .hideans .ex.bq:not(.open) .sol{display:none}
 .hideans .ex.bq:not(.open) .q{cursor:pointer}
 .hideans .ex.bq:not(.open) .q::after{content:'Tap to show the answer';margin-left:auto;flex:none;font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;color:#2747a6}
+/* phones: the hint goes on its own line under the question, so long questions keep the full width */
+@media (max-width:600px){.hideans .ex.bq:not(.open) .q{flex-wrap:wrap}.hideans .ex.bq:not(.open) .q>span:not(.qn){flex:1 1 0;min-width:0}.hideans .ex.bq:not(.open) .q::after{flex-basis:100%;text-align:right;margin-left:0}}
 @media (min-width:981px){ #tocBtn{display:none} }
 @media (max-width:720px){
   body.reader.detail,body.reader.answers{font-size:16px}

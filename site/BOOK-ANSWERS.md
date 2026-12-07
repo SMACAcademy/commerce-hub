@@ -59,3 +59,10 @@ Only the book's **exercises**, never its solved examples:
 5. Reuse what the chapter's Notes and labs already explain and have verified; a short "See Notes: <topic>" pointer is fine.
 6. Components available: `.ex .q .sol`, `.fa`, `.bk`, `table` (a `.tw` scroll wrapper is added for phones), `.memo`,
    `.trap`, `.tip`, lists. No inline widths wider than the column; SVG with `style="width:100%;height:auto"` only if needed.
+7. **Never drop a figure the question depends on** (owner, 2026-12-07). If the book's question shows a graph, diagram,
+   picture, chart or table, the question block shows it too: tables as `<table>` in the question; pictures **redrawn by us as
+   original SVG** from the maths/data (never the book's image), placed right after the question line as
+   `<div class="fig qfig">…</div>` (outside `.sol`, so it stays visible when answers are hidden). Use
+   `CBSE-11/Applied-Maths/Study-Guides/src/generators/qfig.py` (`put`, `set_q`, `put_after`) from a re-runnable
+   `generators/bookfigs_chNN.py` that computes every coordinate; label colours/letters, never the thing the student must find;
+   add `role="img" aria-label="…"`.
