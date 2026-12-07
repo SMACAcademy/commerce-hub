@@ -35,39 +35,52 @@
  <div class="ex bq" id="cyp-15-1-q1"><div class="q"><span class="qn">1</span><span>Find the line that is equidistant from the lines y = 8 and y = −2.</span></div>
   <div class="sol"><p>Both lines are <b>horizontal</b> (parallel to the x-axis). A line at equal distance from both is also horizontal and lies exactly half-way between them.</p>
    <p>y = (8 + (−2))/2 = 6/2 = 3.</p>
+   <details class="why"><summary>Why take the average of 8 and −2?</summary><div class="wt"><p>Along the y-axis the lines sit at heights 8 and −2. The point half-way between two numbers is their average (the mid-point), so the middle line is at y = (8 + (−2))/2 = 3.</p></div></details>
    <p>Check: distance from y = 8 is 8 − 3 = 5; distance from y = −2 is 3 − (−2) = 5 ✓</p>
    <div class="fa">Answer: <b>y = 3</b> (i.e. y − 3 = 0)</div></div></div>
 
  <div class="ex bq" id="cyp-15-1-q2"><div class="q"><span class="qn">2</span><span>A line through (2, 2) cuts intercepts on the axes whose sum is 9. Find the line.</span></div>
   <div class="sol"><p>Let the intercepts be a and b, with a + b = 9, so b = 9 − a. Intercept form: <span class="f">x/a + y/(9 − a) = 1</span>.</p>
    <p>It passes through (2, 2): 2/a + 2/(9 − a) = 1.</p>
+   <details class="why"><summary>Why put x = 2 and y = 2?</summary><div class="wt"><p>A point lies on a line exactly when its coordinates satisfy the line's equation. So substitute x = 2, y = 2 into x/a + y/(9 − a) = 1.</p></div></details>
    <p>Multiply by a(9 − a): 2(9 − a) + 2a = a(9 − a) ⇒ 18 = 9a − a<sup>2</sup> ⇒ a<sup>2</sup> − 9a + 18 = 0 ⇒ (a − 3)(a − 6) = 0.</p>
+   <details class="why"><summary>Why multiply by a(9 − a)?</summary><div class="wt"><p>It clears both denominators: <span class="fr"><span>2</span><span>a</span></span> × a(9 − a) = 2(9 − a) and <span class="fr"><span>2</span><span>9 − a</span></span> × a(9 − a) = 2a. The left side becomes 18 − 2a + 2a = 18.</p><p>Then 18 = 9a − a<sup>2</sup> ⇒ a<sup>2</sup> − 9a + 18 = 0. Factor: two numbers with product 18 and sum 9 are 3 and 6.</p></div></details>
    <p><b>a = 3, b = 6:</b> x/3 + y/6 = 1 ⇒ 2x + y = 6. &nbsp; <b>a = 6, b = 3:</b> x/6 + y/3 = 1 ⇒ x + 2y = 6.</p>
+   <details class="why"><summary>How does x/3 + y/6 = 1 become 2x + y = 6?</summary><div class="wt"><p>Multiply every term by the L.C.M. of the denominators, 6: 6 · x/3 = 2x, 6 · y/6 = y, 6 · 1 = 6. Likewise x/6 + y/3 = 1 × 6 gives x + 2y = 6.</p></div></details>
    <p>Check (2, 2): 4 + 2 = 6 ✓ and 2 + 4 = 6 ✓</p>
    <div class="fa">Answer: <b>2x + y = 6</b> or <b>x + 2y = 6</b></div></div></div>
 
  <div class="ex bq" id="cyp-15-1-q3"><div class="q"><span class="qn">3</span><span>Reduce 5x − 12y = 60 to intercept form and find the length of the part of the line between the axes.</span></div>
   <div class="sol"><p>Divide both sides by 60: <span class="f">x/12 − y/5 = 1</span>, i.e. <span class="f">x/12 + y/(−5) = 1</span>.</p>
+   <details class="why"><summary>Why divide by 60?</summary><div class="wt"><p>The intercept form x/a + y/b = 1 needs 1 on the right, so divide every term by 60: 5x/60 = x/12 and 12y/60 = y/5.</p><p>The minus sign goes into the denominator: −y/5 = y/(−5). So a = 12, b = −5.</p></div></details>
    <p>So the x-intercept a = 12 and the y-intercept b = −5. The line meets the axes at A(12, 0) and B(0, −5).</p>
    <p>Length AB = √(a<sup>2</sup> + b<sup>2</sup>) = √(144 + 25) = √169 = 13.</p>
+   <details class="why"><summary>Why √(a<sup>2</sup> + b<sup>2</sup>)?</summary><div class="wt"><p>Distance formula between A(12, 0) and B(0, −5): √[(12 − 0)<sup>2</sup> + (0 − (−5))<sup>2</sup>] = √(144 + 25). It is Pythagoras in the right triangle OAB.</p><p>b = −5 but b<sup>2</sup> = 25 is positive: a length is never negative.</p></div></details>
    <div class="fa">Answer: <b>x/12 + y/(−5) = 1</b>; length intercepted = <b>13 units</b></div></div></div>
 
  <div class="ex bq" id="cyp-15-1-q4"><div class="q"><span class="qn">4</span><span>Find the equation of the bisector of the angle between the coordinate axes.</span></div>
   <div class="sol"><p>The axes meet at 90°. A bisector makes 45° with them, so it passes through the origin with inclination 45° or 135°.</p>
+   <details class="why"><summary>Why 45° or 135°?</summary><div class="wt"><p>The axes make four right angles at O. A bisector cuts 90° into 45° + 45°. One bisector runs through quadrants I and III (45° from the positive x-axis); the other through II and IV (90° + 45° = 135°).</p></div></details>
    <p>Inclination 45°: m = tan 45° = 1 ⇒ y = x ⇒ x − y = 0 (bisects quadrants I and III).</p>
    <p>Inclination 135°: m = tan 135° = −1 ⇒ y = −x ⇒ x + y = 0 (bisects quadrants II and IV).</p>
+   <details class="why"><summary>Why is tan 135° = −1?</summary><div class="wt"><p>tan(180° − θ) = −tan θ, so tan 135° = −tan 45° = −1.</p><p>Both lines pass through the origin, so the y-intercept is c = 0 and y = mx + c becomes y = mx.</p></div></details>
    <div class="fa">Answer: <b>x − y = 0</b> or <b>x + y = 0</b></div></div></div>
 
  <div class="ex bq" id="cyp-15-1-q5"><div class="q"><span class="qn">5</span><span>A(1, 4), B(2, −3), C(−1, −2) are the vertices of ΔABC. Find (i) the median through A (ii) the altitude through A (iii) the perpendicular bisector of BC.</span></div>
   <div class="sol"><p><b>(i) Median through A</b> joins A to the mid-point of BC.<br>Mid-point D of BC = ((2 − 1)/2, (−3 − 2)/2) = (1/2, −5/2).<br>Slope AD = (4 − (−5/2))/(1 − 1/2) = (13/2)/(1/2) = 13.<br>y − 4 = 13(x − 1) ⇒ y − 4 = 13x − 13 ⇒ 13x − y − 9 = 0.</p>
+   <details class="why"><summary>How are D and the slope 13 found?</summary><div class="wt"><p>A median joins a vertex to the mid-point of the opposite side. Mid-point formula: ((x<sub>1</sub> + x<sub>2</sub>)/2, (y<sub>1</sub> + y<sub>2</sub>)/2) = ((2 − 1)/2, (−3 − 2)/2) = (1/2, −5/2).</p><p>Slope = (y<sub>2</sub> − y<sub>1</sub>)/(x<sub>2</sub> − x<sub>1</sub>): 4 + 5/2 = 13/2 and 1 − 1/2 = 1/2; dividing by 1/2 doubles it: 13. Then point-slope form through A(1, 4).</p></div></details>
    <p><b>(ii) Altitude through A</b> is perpendicular to BC.<br>Slope BC = (−2 − (−3))/(−1 − 2) = 1/(−3) = −1/3, so the altitude's slope = 3 (product of slopes = −1).<br>y − 4 = 3(x − 1) ⇒ 3x − y + 1 = 0.</p>
+   <details class="why"><summary>Why is the altitude's slope 3?</summary><div class="wt"><p>An altitude is perpendicular to the opposite side. Perpendicular slopes multiply to −1: m × (−1/3) = −1 ⇒ m = 3.</p><p>Then y − 4 = 3x − 3 ⇒ 0 = 3x − y + 1.</p></div></details>
    <p><b>(iii) Perpendicular bisector of BC</b> passes through D(1/2, −5/2) with slope 3.<br>y + 5/2 = 3(x − 1/2) ⇒ y = 3x − 3/2 − 5/2 = 3x − 4 ⇒ 3x − y − 4 = 0.</p>
+   <details class="why"><summary>Why through D with slope 3 again?</summary><div class="wt"><p>A perpendicular bisector of BC does two jobs: it passes through the mid-point D of BC (bisects) and is perpendicular to BC (slope 3, as in (ii)).</p><p>It differs from the altitude only in the point used: D instead of A. Also 3/2 + 5/2 = 8/2 = 4.</p></div></details>
    <div class="fa">Answer: (i) <b>13x − y − 9 = 0</b> (ii) <b>3x − y + 1 = 0</b> (iii) <b>3x − y − 4 = 0</b></div></div></div>
 
  <div class="ex bq" id="cyp-15-1-q6"><div class="q"><span class="qn">6</span><span>Shoes: 30 pairs cost ₹1500, 50 pairs cost ₹2000. Cost C varies linearly with quantity q. Find the cost equation.</span></div>
   <div class="sol"><p>Points (q, C): (30, 1500) and (50, 2000).</p>
    <p>Slope m = (2000 − 1500)/(50 − 30) = 500/20 = 25 (the cost of each extra shoe, ₹25).</p>
+   <details class="why"><summary>Why is q on the x-side?</summary><div class="wt"><p>Cost depends on quantity, so q is the independent variable (x) and C the dependent one (y). The slope is change in C ÷ change in q: ₹500 more for 20 more pairs = ₹25 per pair.</p></div></details>
    <p>Point-slope form: C − 1500 = 25(q − 30) ⇒ C = 25q − 750 + 1500 = 25q + 750.</p>
+   <details class="why"><summary>How is C = 25q + 750 found?</summary><div class="wt"><p>Open the bracket: 25(q − 30) = 25q − 750. Add 1500 to both sides: C = 25q − 750 + 1500 = 25q + 750.</p></div></details>
    <p>Check q = 50: 25 × 50 + 750 = 2000 ✓. The ₹750 is the <b>fixed cost</b>.</p>
    <div class="fa">Answer: <b>C = 25q + 750</b></div></div></div>
 
@@ -81,27 +94,33 @@
 
  <div class="ex bq" id="practice-q2"><div class="q"><span class="qn">2</span><span>The slope of a line parallel to the y-axis is: (a) −1 (b) 0 (c) 1 (d) not defined</span></div>
   <div class="sol"><p>Such a line is vertical: θ = 90°, and tan 90° is not defined. (Two points on it have the same x, so x<sub>2</sub> − x<sub>1</sub> = 0 in the slope formula.)</p>
+   <details class="why"><summary>Why not (b) 0?</summary><div class="wt"><p>Slope 0 belongs to a <b>horizontal</b> line (parallel to the x-axis), where y does not change. A line parallel to the y-axis is vertical: the slope formula would divide by x<sub>2</sub> − x<sub>1</sub> = 0, which is not allowed.</p></div></details>
    <div class="fa">Answer: <b>(d) not defined</b></div></div></div>
 
  <div class="ex bq" id="practice-q3"><div class="q"><span class="qn">3</span><span>The line through (3, y) and (2, 7) is parallel to the line through (−1, 4) and (0, 6). y = ? (a) 7 (b) 8 (c) 9 (d) 10</span></div>
   <div class="sol"><p>Slope of the second line = (6 − 4)/(0 − (−1)) = 2.</p>
    <p>Parallel lines have equal slopes: (7 − y)/(2 − 3) = 2 ⇒ 7 − y = −2 ⇒ y = 9.</p>
+   <details class="why"><summary>How does (7 − y)/(2 − 3) = 2 give 7 − y = −2?</summary><div class="wt"><p>2 − 3 = −1, so the equation is (7 − y)/(−1) = 2. Multiply both sides by −1: 7 − y = −2 ⇒ y = 7 + 2 = 9.</p></div></details>
    <div class="fa">Answer: <b>(c) 9</b></div></div></div>
 
  <div class="ex bq" id="practice-q4"><div class="q"><span class="qn">4</span><span>The line with x-intercept −2 and y-intercept 3 is: (a) 3x − 2y = 6 (b) 3x − 2y + 6 = 0 (c) 3x + 2y = 6 (d) 3x + 2y = −6</span></div>
   <div class="sol"><p>Intercept form: x/(−2) + y/3 = 1. Multiply by −6: 3x − 2y = −6 ⇒ 3x − 2y + 6 = 0.</p>
+   <details class="why"><summary>Why multiply by −6?</summary><div class="wt"><p>6 is the L.C.M. of the denominators 2 and 3; using −6 also makes the x term positive.</p><p>−6 · x/(−2) = 3x, −6 · y/3 = −2y, −6 · 1 = −6. So 3x − 2y = −6, i.e. 3x − 2y + 6 = 0.</p></div></details>
    <p>Check: (−2, 0) gives −6 + 6 = 0 ✓; (0, 3) gives −6 + 6 = 0 ✓.</p>
    <div class="fa">Answer: <b>(b) 3x − 2y + 6 = 0</b></div></div></div>
 
  <div class="ex bq" id="practice-q5"><div class="q"><span class="qn">5</span><span>Line through the intersection of 2x + 3y = 5 and 3x − 2y = 1, perpendicular to 5x − 3y = 7. (a) 3x + 5y − 8 = 0 (b) 3x + 5y + 8 = 0 (c) 5x + 3y − 8 = 0 (d) 5x − 3y − 8 = 0</span></div>
   <div class="sol"><p>Solve: (2x + 3y = 5) × 2 + (3x − 2y = 1) × 3 ⇒ 13x = 13 ⇒ x = 1, then y = 1. Point (1, 1).</p>
+   <details class="why"><summary>How does 13x = 13 come out?</summary><div class="wt"><p>Elimination: × 2 gives 4x + 6y = 10; × 3 gives 9x − 6y = 3. Adding, the y terms cancel: 13x = 13 ⇒ x = 1.</p><p>Put x = 1 in 2x + 3y = 5: 3y = 3 ⇒ y = 1.</p></div></details>
    <p>Slope of 5x − 3y = 7 is 5/3, so the required slope is −3/5.</p>
+   <details class="why"><summary>How is the slope 5/3 found?</summary><div class="wt"><p>For Ax + By + C = 0 the slope is −A/B. Here A = 5, B = −3: −5/(−3) = 5/3.</p><p>Perpendicular slope = −1 ÷ (5/3) = −3/5.</p></div></details>
    <p>y − 1 = −(3/5)(x − 1) ⇒ 5y − 5 = −3x + 3 ⇒ 3x + 5y − 8 = 0.</p>
    <div class="fa">Answer: <b>(a) 3x + 5y − 8 = 0</b></div></div></div>
 
  <h4 class="ssh" id="short-and-long-answer-questions-q6-10">Short and long answer questions (Q6–10)</h4>
  <div class="ex bq" id="practice-q6"><div class="q"><span class="qn">6</span><span>Without the distance formula, show that (−2, −1), (4, 0), (3, 3) and (−3, 2) are the vertices of a parallelogram.</span></div>
   <div class="sol"><p>Name the points A(−2, −1), B(4, 0), C(3, 3), D(−3, 2). Use slopes: a quadrilateral whose <b>both pairs of opposite sides are parallel</b> is a parallelogram.</p>
+   <details class="why"><summary>Why slopes, and which sides are opposite?</summary><div class="wt"><p>The question rules out lengths, and slopes test parallel lines: equal slopes ⇒ parallel.</p><p>Going round A → B → C → D, side AB is opposite CD and BC is opposite DA. Slope = (y<sub>2</sub> − y<sub>1</sub>)/(x<sub>2</sub> − x<sub>1</sub>) for each pair of end-points.</p></div></details>
    <div class="tw"><table><tr><th>Side</th><th>Slope</th></tr>
     <tr><td>AB</td><td>(0 − (−1))/(4 − (−2)) = 1/6</td></tr>
     <tr><td>CD</td><td>(2 − 3)/(−3 − 3) = −1/−6 = 1/6</td></tr>
@@ -113,26 +132,32 @@
  <div class="ex bq" id="practice-q7"><div class="q"><span class="qn">7</span><span>Point (h, k) divides the segment of a line between the axes in the ratio 1 : 2. Find the line.</span></div>
   <div class="sol"><p>Let the line meet the x-axis at A(a, 0) and the y-axis at B(0, b), and let R(h, k) divide AB in the ratio AR : RB = 1 : 2.</p>
    <p>Section formula: h = (1 × 0 + 2 × a)/3 = 2a/3 and k = (1 × b + 2 × 0)/3 = b/3.</p>
+   <details class="why"><summary>Which section formula, and why?</summary><div class="wt"><p>A point dividing (x<sub>1</sub>, y<sub>1</sub>) to (x<sub>2</sub>, y<sub>2</sub>) internally in m : n is (<span class="fr"><span>mx<sub>2</sub> + nx<sub>1</sub></span><span>m + n</span></span>, <span class="fr"><span>my<sub>2</sub> + ny<sub>1</sub></span><span>m + n</span></span>).</p><p>Here m : n = 1 : 2, (x<sub>1</sub>, y<sub>1</sub>) = A(a, 0), (x<sub>2</sub>, y<sub>2</sub>) = B(0, b). Then h = 2a/3 ⇒ a = 3h/2, and k = b/3 ⇒ b = 3k.</p></div></details>
    <p>So a = 3h/2 and b = 3k.</p>
    <p>Intercept form: x/(3h/2) + y/(3k) = 1 ⇒ 2x/(3h) + y/(3k) = 1. Multiply by 3hk: 2kx + hy = 3hk.</p>
+   <details class="why"><summary>How does it become 2kx + hy = 3hk?</summary><div class="wt"><p>x ÷ (3h/2) = x × 2/(3h) = 2x/(3h). Multiply each term by 3hk: 2x/(3h) × 3hk = 2kx, y/(3k) × 3hk = hy, 1 × 3hk = 3hk.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints <b>3x + 2y − 18 = 0</b>, a line with numbers, although the question is in letters (h, k). That key is the special case (h, k) = (4, 3): 2(3)x + 4y = 3(4)(3) gives 6x + 4y = 36, i.e. 3x + 2y = 18. In the general question write <b>2kx + hy = 3hk</b>. (If the ratio is counted from the y-axis end instead, the same working gives kx + 2hy = 3hk.)</div>
    <div class="fa">Answer: <b>2kx + hy = 3hk</b></div></div></div>
 
  <div class="ex bq" id="practice-q8"><div class="q"><span class="qn">8</span><span>Find the line perpendicular to x − 2y + 3 = 0 through (1, −2).</span></div>
   <div class="sol"><p>Slope of x − 2y + 3 = 0 is −(1)/(−2) = 1/2, so the perpendicular slope is −2.</p>
+   <details class="why"><summary>Why −(1)/(−2)?</summary><div class="wt"><p>Slope of Ax + By + C = 0 is −A/B. Here A = 1, B = −2, so −1/(−2) = 1/2. Perpendicular: −1 ÷ (1/2) = −2.</p></div></details>
    <p>y − (−2) = −2(x − 1) ⇒ y + 2 = −2x + 2 ⇒ 2x + y = 0.</p>
    <p>Shortcut: a perpendicular to Ax + By + C = 0 is Bx − Ay + k = 0 ⇒ −2x − y + k = 0, i.e. 2x + y = k; (1, −2) gives k = 0.</p>
    <div class="fa">Answer: <b>2x + y = 0</b></div></div></div>
 
  <div class="ex bq" id="practice-q9"><div class="q"><span class="qn">9</span><span>Triangle A(1, 2), B(4, 6), C(6, 4). Find the median through A.</span></div>
   <div class="sol"><p>Mid-point D of BC = ((4 + 6)/2, (6 + 4)/2) = (5, 5).</p>
+   <details class="why"><summary>Why the mid-point of BC?</summary><div class="wt"><p>The median through A joins A to the mid-point of the opposite side BC. Mid-point = average of the x's and average of the y's.</p></div></details>
    <p>Slope AD = (5 − 2)/(5 − 1) = 3/4.</p>
    <p>y − 2 = (3/4)(x − 1) ⇒ 4y − 8 = 3x − 3 ⇒ 3x − 4y + 5 = 0.</p>
+   <details class="why"><summary>How is the 3/4 cleared?</summary><div class="wt"><p>Multiply both sides by 4: 4(y − 2) = 3(x − 1) ⇒ 4y − 8 = 3x − 3. Move everything to the right: 0 = 3x − 3 − 4y + 8 = 3x − 4y + 5.</p></div></details>
    <p>Check D(5, 5): 15 − 20 + 5 = 0 ✓</p>
    <div class="fa">Answer: <b>3x − 4y + 5 = 0</b></div></div></div>
 
  <div class="ex bq" id="practice-q10"><div class="q"><span class="qn">10</span><span>A line through (2, 2) is such that the part between the axes is bisected at (2, 2). Find the line.</span></div>
   <div class="sol"><p>Let the line meet the axes at A(a, 0) and B(0, b). (2, 2) is the mid-point of AB: a/2 = 2 and b/2 = 2 ⇒ a = 4, b = 4.</p>
+   <details class="why"><summary>Why a/2 = 2?</summary><div class="wt"><p>Mid-point of A(a, 0) and B(0, b) = ((a + 0)/2, (0 + b)/2) = (a/2, b/2). It equals (2, 2), so a/2 = 2 and b/2 = 2.</p></div></details>
    <p>Intercept form: x/4 + y/4 = 1 ⇒ x + y = 4.</p>
    <div class="fa">Answer: <b>x + y − 4 = 0</b></div></div></div>
 
@@ -141,32 +166,44 @@
 
  <div class="ex bq" id="case-q11"><div class="q"><span class="qn">11</span><span>E-commerce profit (x = month, y = profit in ₹ lakh). Electronics: (2, 5) and (8, 17). Fashion: a line through (3, 8) and (9, 14). (i) Slope for Electronics. (ii) Fashion's profit line. (iii) Electronics' line; month and amount of equal profit. (iv) New line: ₹10 lakh in month 1, parallel to Electronics; its equation and month-6 profit.</span></div>
   <div class="sol"><p><b>(i)</b> m = (17 − 5)/(8 − 2) = 12/6 = 2, i.e. profit grows by <b>₹2 lakh per month</b>.</p>
+   <details class="why"><summary>Why is the slope a "per month" rate?</summary><div class="wt"><p>Slope = change in y ÷ change in x = ₹12 lakh ÷ 6 months. So it is the extra profit for each extra month.</p></div></details>
    <p><b>(ii)</b> Fashion slope = (14 − 8)/(9 − 3) = 1. y − 8 = 1(x − 3) ⇒ y = x + 5 ⇒ <b>x − y + 5 = 0</b>.</p>
    <p><b>(iii)</b> Electronics: y − 5 = 2(x − 2) ⇒ <b>y = 2x + 1</b>. Equal profit: 2x + 1 = x + 5 ⇒ x = 4, y = 9. So in <b>month 4 (April)</b> both earn <b>₹9 lakh</b>.</p>
+   <details class="why"><summary>Why set 2x + 1 = x + 5?</summary><div class="wt"><p>Equal profit means the same y in the same month x, i.e. the point where the two lines meet. 2x − x = 5 − 1 ⇒ x = 4; then y = 2(4) + 1 = 9.</p></div></details>
    <p><b>(iv)</b> Parallel to Electronics ⇒ slope 2. Through (1, 10): y − 10 = 2(x − 1) ⇒ <b>y = 2x + 8</b>. Month 6: y = 12 + 8 = <b>₹20 lakh</b>.</p>
+   <details class="why"><summary>Why slope 2, and why (1, 10)?</summary><div class="wt"><p>Parallel lines have equal slopes, so the new line has slope 2. "₹10 lakh in month 1" is the point (1, 10).</p><p>y − 10 = 2x − 2 ⇒ y = 2x + 8. Month 6: 2 × 6 + 8 = 20.</p></div></details>
    <div class="fa">Answer: (i) <b>₹2 lakh per month</b> (ii) <b>x − y + 5 = 0</b> (iii) <b>y = 2x + 1</b>; month <b>4</b>; <b>₹9 lakh</b> (iv) <b>y = 2x + 8</b>; <b>₹20 lakh</b></div></div></div>
 
  <div class="ex bq" id="case-q12"><div class="q"><span class="qn">12</span><span>Traffic signals A(1, 2), B(4, 6), C(7, 3) (km). (i) Slope of AB. (ii) Line BC. (iii) Centroid of ΔABC, and the line through it parallel to AB. (iv) Are A, B, C collinear? If not, the area of ΔABC.</span></div>
   <div class="sol"><p><b>(i)</b> m<sub>AB</sub> = (6 − 2)/(4 − 1) = <b>4/3</b>.</p>
    <p><b>(ii)</b> m<sub>BC</sub> = (3 − 6)/(7 − 4) = −1. y − 6 = −1(x − 4) ⇒ <b>x + y − 10 = 0</b>.</p>
    <p><b>(iii)</b> Centroid G = ((1 + 4 + 7)/3, (2 + 6 + 3)/3) = <b>(4, 11/3)</b>. Parallel to AB ⇒ slope 4/3:<br>y − 11/3 = (4/3)(x − 4). Multiply by 3: 3y − 11 = 4x − 16 ⇒ <b>4x − 3y − 5 = 0</b>.<br>Check G: 16 − 11 − 5 = 0 ✓</p>
+   <details class="why"><summary>Which formula gives G, and how is 3 cleared?</summary><div class="wt"><p>Centroid = average of the three vertices: ((x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub>)/3, (y<sub>1</sub> + y<sub>2</sub> + y<sub>3</sub>)/3) = (12/3, 11/3).</p><p>Multiply y − 11/3 = (4/3)(x − 4) by 3: 3y − 11 = 4(x − 4) = 4x − 16. Move to one side: 0 = 4x − 3y − 16 + 11 = 4x − 3y − 5.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints 4x − 3y + 5 = 0. That line does not pass through G (16 − 11 + 5 = 10 ≠ 0). The correct line is <b>4x − 3y − 5 = 0</b>.</div>
    <p><b>(iv)</b> m<sub>AB</sub> = 4/3 but m<sub>BC</sub> = −1. The slopes differ, so A, B, C are <b>not collinear</b>.<br>Area = ½ |x<sub>1</sub>(y<sub>2</sub> − y<sub>3</sub>) + x<sub>2</sub>(y<sub>3</sub> − y<sub>1</sub>) + x<sub>3</sub>(y<sub>1</sub> − y<sub>2</sub>)| = ½ |1(6 − 3) + 4(3 − 2) + 7(2 − 6)| = ½ |3 + 4 − 28| = ½ × 21 = <b>10.5 sq km</b>.</p>
+   <details class="why"><summary>How does the area formula work here?</summary><div class="wt"><p>Put (x<sub>1</sub>, y<sub>1</sub>) = (1, 2), (x<sub>2</sub>, y<sub>2</sub>) = (4, 6), (x<sub>3</sub>, y<sub>3</sub>) = (7, 3): 1 × 3 = 3, 4 × 1 = 4, 7 × (−4) = −28.</p><p>Sum = −21; the modulus | | makes it 21 (area is never negative); half of it is 10.5. A non-zero area also confirms the points are not collinear.</p></div></details>
    <div class="fa">Answer: (i) <b>4/3</b> (ii) <b>x + y − 10 = 0</b> (iii) G = <b>(4, 11/3)</b>; <b>4x − 3y − 5 = 0</b> (iv) <b>not collinear</b>; area <b>10.5 sq km</b></div></div></div>
 
  <div class="ex bq" id="case-q13"><div class="q"><span class="qn">13</span><span>Stocks (x = months, y = price in ₹). Stock A bought at ₹200: ₹350 at 3 months, ₹550 at 7 months. Stock B: ₹400 at 2 months, ₹700 at 8 months. (i) Slope of A. (ii) Equation of B. (iii) When are the prices equal? (iv) Bought A at month 3, sells at ₹650: after how many months? Stock C from ₹800 at month 0 with slope perpendicular to B: its equation.</span></div>
   <div class="sol"><p><b>(i)</b> m<sub>A</sub> = (550 − 350)/(7 − 3) = 200/4 = <b>₹50 per month</b>. Line A: y − 350 = 50(x − 3) ⇒ y = 50x + 200 (₹200 at x = 0 ✓).</p>
+   <details class="why"><summary>How do we get y = 50x + 200?</summary><div class="wt"><p>Slope = ₹200 rise ÷ 4 months = 50. Point-slope through (3, 350): y − 350 = 50x − 150 ⇒ y = 50x + 200.</p><p>At x = 0 this gives ₹200, the buying price, so the data agree.</p></div></details>
    <p><b>(ii)</b> m<sub>B</sub> = (700 − 400)/(8 − 2) = 300/6 = 50. y − 400 = 50(x − 2) ⇒ <b>y = 50x + 300</b>.</p>
    <p><b>(iii)</b> Both slopes are 50 but the intercepts differ (200 and 300): the lines are <b>parallel</b> and never meet. Stock B always stays ₹100 above Stock A, so the prices <b>are never equal</b>.</p>
+   <details class="why"><summary>Why do equal slopes mean never equal?</summary><div class="wt"><p>Subtract: (50x + 300) − (50x + 200) = 100 for every x. The gap never shrinks, so the lines never meet.</p></div></details>
    <p><b>(iv)</b> 50x + 200 = 650 ⇒ x = 9, i.e. month 9. Bought at month 3, so he sells <b>9 − 3 = 6 months</b> after buying.<br>Stock C: slope = −1/m<sub>B</sub> = −1/50, intercept 800: y = −x/50 + 800 ⇒ 50y = −x + 40000 ⇒ <b>x + 50y = 40000</b>.</p>
+   <details class="why"><summary>Why is the slope of C −1/50?</summary><div class="wt"><p>Perpendicular slopes multiply to −1: m × 50 = −1 ⇒ m = −1/50. "₹800 at month 0" is the y-intercept c = 800.</p><p>y = −x/50 + 800; multiply by 50: 50y = −x + 40000 ⇒ x + 50y = 40000.</p></div></details>
    <div class="fa">Answer: (i) <b>₹50 per month</b> (ii) <b>y = 50x + 300</b> (iii) <b>never</b> (parallel lines) (iv) <b>6 months</b>; <b>x + 50y = 40000</b></div></div></div>
 
  <div class="ex bq" id="case-q14"><div class="q"><span class="qn">14</span><span>Rectangular field with opposite corners A(0, 0) and C(12, 8) (metres). (i) Length of diagonal AC. (ii) Line AC. (iii) P on AC with AP = 5 m: P, and the line through P perpendicular to AC. (iv) B = (12, 0): find D, the meeting point of the diagonals, and show it bisects both.</span></div>
   <div class="sol"><p><b>(i)</b> AC = √(12<sup>2</sup> + 8<sup>2</sup>) = √(144 + 64) = √208 = <b>4√13 m</b> ≈ 14.42 m.</p>
+   <details class="why"><summary>Why is √208 = 4√13?</summary><div class="wt"><p>Distance from (0, 0) to (12, 8) = √(12<sup>2</sup> + 8<sup>2</sup>). 208 = 16 × 13, so √208 = √16 × √13 = 4√13.</p></div></details>
    <p><b>(ii)</b> Slope = 8/12 = 2/3 and the line passes through the origin: y = (2/3)x ⇒ <b>2x − 3y = 0</b>.</p>
    <p><b>(iii)</b> Moving 5 m from A along AC covers the fraction 5/(4√13) of AC:<br>P = (12 × 5/(4√13), 8 × 5/(4√13)) = <b>(15/√13, 10/√13)</b> ≈ (4.16, 2.77). Check: √(15<sup>2</sup> + 10<sup>2</sup>)/√13 = √325/√13 = √25 = 5 ✓<br>Perpendicular slope = −3/2: y − 10/√13 = −(3/2)(x − 15/√13) ⇒ 2y − 20/√13 = −3x + 45/√13 ⇒ 3x + 2y = 65/√13 = <b>5√13</b>.</p>
+   <details class="why"><summary>Why multiply C's coordinates by 5/(4√13)?</summary><div class="wt"><p>P is on AC with AP = 5 and AC = 4√13, so P is the fraction 5/(4√13) of the way from A to C. A is the origin, so P's coordinates are that fraction of C's.</p><p>12 × 5/(4√13) = 60/(4√13) = 15/√13 and 8 × 5/(4√13) = 10/√13.</p></div></details>
+   <details class="why"><summary>Why −3/2, and why 65/√13 = 5√13?</summary><div class="wt"><p>AC has slope 2/3; perpendicular slope = −1 ÷ (2/3) = −3/2. Multiply by 2 to clear it, then collect: 3x + 2y = 45/√13 + 20/√13 = 65/√13.</p><p>Rationalise: 65/√13 = 65√13/13 = 5√13.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints P as (15√3, 10√13). The coordinates must be <b>15/√13 and 10/√13</b> (divided by √13): (15√3, 10√13) is about (26, 36), far outside the 12 m × 8 m field. The book's perpendicular line 3x + 2y = 5√13 is correct.</div>
    <p><b>(iv)</b> In rectangle ABCD with A(0, 0), B(12, 0), C(12, 8), the fourth corner is <b>D(0, 8)</b>.<br>Mid-point of AC = (6, 4); mid-point of BD = ((12 + 0)/2, (0 + 8)/2) = (6, 4).<br>Diagonal BD: slope (8 − 0)/(0 − 12) = −2/3 ⇒ 2x + 3y = 24. Solving with 2x − 3y = 0: x = 6, y = 4. The diagonals meet at <b>(6, 4)</b>, which is the mid-point of both, so each diagonal bisects the other.</p>
+   <details class="why"><summary>Why D = (0, 8), and how is (6, 4) found?</summary><div class="wt"><p>The field's sides lie along the axes, so D is above A (x = 0) and level with C (y = 8).</p><p>BD through B(12, 0) with slope −2/3: 3y = −2(x − 12) ⇒ 2x + 3y = 24. Add 2x − 3y = 0: 4x = 24 ⇒ x = 6, and then 3y = 12 ⇒ y = 4.</p></div></details>
    <div class="fa">Answer: (i) <b>4√13 m</b> (ii) <b>2x − 3y = 0</b> (iii) P = <b>(15/√13, 10/√13)</b>; <b>3x + 2y = 5√13</b> (iv) D = <b>(0, 8)</b>; diagonals meet at <b>(6, 4)</b>, the mid-point of both</div></div></div>
 
  <h3 class="sh" id="ar">✏️ Assertion–Reason</h3>
@@ -175,18 +212,22 @@
 
  <div class="ex bq" id="ar-q15"><div class="q"><span class="qn">15</span><span>A: 3x + 4y − 7 = 0 and 6x + 8y + 5 = 0 are parallel. R: a<sub>1</sub>x + b<sub>1</sub>y + c<sub>1</sub> = 0 and a<sub>2</sub>x + b<sub>2</sub>y + c<sub>2</sub> = 0 are parallel if a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> ≠ c<sub>1</sub>/c<sub>2</sub>.</span></div>
   <div class="sol"><p>a<sub>1</sub>/a<sub>2</sub> = 3/6 = 1/2, b<sub>1</sub>/b<sub>2</sub> = 4/8 = 1/2, c<sub>1</sub>/c<sub>2</sub> = −7/5. So 1/2 = 1/2 ≠ −7/5: equal slopes (−3/4), different lines. A is true; R is the correct test and is exactly what proves A.</p>
+   <details class="why"><summary>Why do equal a- and b-ratios mean parallel?</summary><div class="wt"><p>Slope = −a/b: −3/4 and −6/8 = −3/4, equal. If the c-ratio were also equal, the second equation would be the first times 2: the same line. −7/5 ≠ 1/2, so they are distinct parallel lines.</p></div></details>
    <div class="fa">Answer: <b>(a)</b></div></div></div>
 
  <div class="ex bq" id="ar-q16"><div class="q"><span class="qn">16</span><span>A: the line through (2, −5) with slope 3/4 is 3x − 4y − 23 = 0. R: point-slope form is y − y<sub>1</sub> = m(x − x<sub>1</sub>).</span></div>
   <div class="sol"><p>y + 5 = (3/4)(x − 2) ⇒ 4y + 20 = 3x − 6 ⇒ <b>3x − 4y − 26 = 0</b>, not −23. (Check (2, −5) in A's line: 6 + 20 − 23 = 3 ≠ 0.) So A is false. R is the correct point-slope form.</p>
+   <details class="why"><summary>How is the 3/4 cleared?</summary><div class="wt"><p>Multiply y + 5 = (3/4)(x − 2) by 4: 4y + 20 = 3x − 6. Move all to the right: 0 = 3x − 4y − 6 − 20 = 3x − 4y − 26.</p></div></details>
    <div class="fa">Answer: <b>(d)</b></div></div></div>
 
  <div class="ex bq" id="ar-q17"><div class="q"><span class="qn">17</span><span>A: the line through (2, −3) perpendicular to 4x − 5y + 7 = 0 is 5x + 4y + 2 = 0. R: lines are perpendicular if a<sub>1</sub>a<sub>2</sub> + b<sub>1</sub>b<sub>2</sub> = 0.</span></div>
   <div class="sol"><p>Check the point: 5(2) + 4(−3) + 2 = 10 − 12 + 2 = 0 ✓. Check perpendicularity: a<sub>1</sub>a<sub>2</sub> + b<sub>1</sub>b<sub>2</sub> = 4(5) + (−5)(4) = 0 ✓. A is true, and R is the condition used to prove it.</p>
+   <details class="why"><summary>Why is a<sub>1</sub>a<sub>2</sub> + b<sub>1</sub>b<sub>2</sub> = 0 the test?</summary><div class="wt"><p>Slopes are −a<sub>1</sub>/b<sub>1</sub> and −a<sub>2</sub>/b<sub>2</sub>. Their product is −1 ⇔ a<sub>1</sub>a<sub>2</sub>/(b<sub>1</sub>b<sub>2</sub>) = −1 ⇔ a<sub>1</sub>a<sub>2</sub> + b<sub>1</sub>b<sub>2</sub> = 0.</p><p>Here the slopes are 4/5 and −5/4, and 4/5 × (−5/4) = −1 ✓.</p></div></details>
    <div class="fa">Answer: <b>(a)</b></div></div></div>
 
  <div class="ex bq" id="ar-q18"><div class="q"><span class="qn">18</span><span>A: with C = 50x + 2000 and R = 100x, break-even is at 40 units. R: break-even is where total revenue equals zero.</span></div>
   <div class="sol"><p>Break-even: R = C ⇒ 100x = 50x + 2000 ⇒ 50x = 2000 ⇒ x = 40. A is true. R is false: at break-even <b>total revenue equals total cost</b> (profit is zero), not revenue = 0.</p>
+   <details class="why"><summary>Why is break-even R = C?</summary><div class="wt"><p>Profit = R − C. Break-even means no profit and no loss: R − C = 0. Check x = 40: R = 4000 and C = 50 × 40 + 2000 = 4000 ✓.</p></div></details>
    <div class="fa">Answer: <b>(c)</b></div></div></div>
 </section>
 

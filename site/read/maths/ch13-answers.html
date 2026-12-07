@@ -34,29 +34,37 @@
 
  <div class="ex bq" id="cyp-13-1-q1"><div class="q"><span class="qn">1</span><span>At what rate of simple interest p.a. does a sum double itself in 10 years?</span></div>
   <div class="sol"><p>Let the sum be P. It <b>doubles</b>, so the amount is 2P and the <b>SI = 2P − P = P</b>.</p>
+   <details class="why"><summary>Why is the SI equal to P?</summary><div class="wt"><p>Amount = Principal + Interest. If the sum doubles, the amount is 2P, so the interest earned is 2P − P = P.</p><p>That is the key idea for every "doubles in … years" question: the interest equals the principal itself.</p></div></details>
    <p>SI = <span class="f"><span class="fr"><span>P × R × T</span><span>100</span></span></span> ⇒ P = <span class="f"><span class="fr"><span>P × R × 10</span><span>100</span></span></span> ⇒ R = <span class="f"><span class="fr"><span>100</span><span>10</span></span></span> = 10</p>
+   <details class="why"><summary>How do we get R = 100/10?</summary><div class="wt"><p>Divide both sides of P = <span class="fr"><span>P × R × 10</span><span>100</span></span> by P (P is not zero): 1 = <span class="fr"><span>10R</span><span>100</span></span>.</p><p>Multiply both sides by 100: 100 = 10R, so R = <span class="fr"><span>100</span><span>10</span></span> = 10. The P cancels, so the answer does not depend on the sum.</p></div></details>
    <div class="fa">Answer: <b>10% p.a.</b></div></div></div>
 
  <div class="ex bq" id="cyp-13-1-q2"><div class="q"><span class="qn">2</span><span>Find the amount when ₹12,000 is invested for 1 year at 10% p.a. compounded semi-annually.</span></div>
   <div class="sol"><p>Semi-annual ⇒ rate per period i = 10%/2 = 5% = 0.05; number of periods n = 1 × 2 = 2.</p>
+   <details class="why"><summary>Why halve the rate and double n?</summary><div class="wt"><p>Semi-annually means interest is added every 6 months, i.e. 2 times a year. Each half-year earns half the yearly rate: 10% ÷ 2 = 5%.</p><p>The number of periods counts half-years, not years: 1 year × 2 = 2 periods.</p></div></details>
    <p>A = P(1 + i)<sup>n</sup> = 12000 × (1.05)<sup>2</sup> = 12000 × 1.1025 = 13,230</p>
+   <details class="why"><summary>Where does 1.1025 come from?</summary><div class="wt"><p>(1.05)<sup>2</sup> = 1.05 × 1.05 = 1.1025.</p><p>Period by period: after 6 months 12000 × 1.05 = 12,600; after 12 months 12,600 × 1.05 = 13,230. The second ₹600 earns ₹30 of interest on interest.</p></div></details>
    <p>(Compound interest earned = 13,230 − 12,000 = ₹1,230.)</p>
    <div class="fa">Answer: Amount = <b>₹13,230</b></div></div></div>
 
  <div class="ex bq" id="cyp-13-1-q3"><div class="q"><span class="qn">3</span><span>Find the difference between CI and SI on ₹50,000 for 2 years at 4% p.a.</span></div>
   <div class="sol"><p><b>SI</b> = <span class="f"><span class="fr"><span>50000 × 4 × 2</span><span>100</span></span></span> = ₹4,000</p>
    <p><b>CI</b> (compounded annually) = 50000[(1.04)<sup>2</sup> − 1] = 50000 × 0.0816 = ₹4,080</p>
+   <details class="why"><summary>Why P[(1 + i)<sup>n</sup> − 1]?</summary><div class="wt"><p>CI = Amount − Principal = P(1 + i)<sup>n</sup> − P. Take P common: CI = P[(1 + i)<sup>n</sup> − 1].</p><p>Here (1.04)<sup>2</sup> = 1.0816, so (1.04)<sup>2</sup> − 1 = 0.0816 and CI = 50000 × 0.0816 = ₹4,080.</p></div></details>
    <p>CI − SI = 4,080 − 4,000 = ₹80.</p>
    <div class="memo"><h4>🧠 Shortcut for 2 years</h4>CI − SI = P(<span class="f"><span class="fr"><span>r</span><span>100</span></span></span>)<sup>2</sup> = 50000 × (0.04)<sup>2</sup> = 50000 × 0.0016 = ₹80.</div>
+   <details class="why"><summary>Why does the shortcut work?</summary><div class="wt"><p>With i = r/100: CI for 2 years = P[(1 + i)<sup>2</sup> − 1] = P(2i + i<sup>2</sup>), and SI for 2 years = P × i × 2 = 2Pi.</p><p>Subtract: CI − SI = Pi<sup>2</sup>. The extra Pi<sup>2</sup> is the interest earned in year 2 on year 1's interest: 4% of ₹2,000 = ₹80.</p></div></details>
    <div class="fa">Answer: <b>₹80</b></div></div></div>
 
  <div class="ex bq" id="cyp-13-1-q4"><div class="q"><span class="qn">4</span><span>A bank advertises a nominal rate of 12% p.a. compounded quarterly. Find the effective rate for one year.</span></div>
   <div class="sol"><p>Nominal rate i = 0.12, compounded m = 4 times a year ⇒ rate per quarter = 0.12/4 = 0.03.</p>
    <p>r<sub>eff</sub> = (1 + <span class="f"><span class="fr"><span>i</span><span>m</span></span></span>)<sup>m</sup> − 1 = (1.03)<sup>4</sup> − 1 = 1.125509 − 1 = 0.125509</p>
+   <details class="why"><summary>How is (1.03)<sup>4</sup> worked out?</summary><div class="wt"><p>The effective rate is the actual growth of ₹1 in one year minus the ₹1 itself: ₹1 grows to (1.03)<sup>4</sup> after 4 quarters.</p><p>Square twice: (1.03)<sup>2</sup> = 1.0609, then (1.0609)<sup>2</sup> = 1.125509 (to 6 places). So r<sub>eff</sub> = 0.125509 = 12.55%.</p></div></details>
    <div class="fa">Answer: Effective rate ≈ <b>12.55% p.a.</b></div></div></div>
 
  <div class="ex bq" id="cyp-13-1-q5"><div class="q"><span class="qn">5</span><span>Which is the better return: 10% p.a. compounded semi-annually, or 9.8% p.a. compounded quarterly? [Use (1.0245)<sup>4</sup> = 1.1017]</span></div>
   <div class="sol"><p>Compare the <b>effective rates</b> (the true yearly return).</p>
+   <details class="why"><summary>Why not compare 10% with 9.8%?</summary><div class="wt"><p>Nominal rates with different compounding are not comparable: 9.8% compounded quarterly earns interest on interest 4 times a year, 10% only twice.</p><p>The effective rate turns each offer into "% per year, compounded once", so the two numbers can be compared fairly.</p></div></details>
    <p>Option 1: r<sub>eff</sub> = (1 + 0.10/2)<sup>2</sup> − 1 = (1.05)<sup>2</sup> − 1 = 1.1025 − 1 = 10.25%</p>
    <p>Option 2: r<sub>eff</sub> = (1 + 0.098/4)<sup>4</sup> − 1 = (1.0245)<sup>4</sup> − 1 = 1.1017 − 1 = 10.17%</p>
    <p>10.25% &gt; 10.17%, so the first option earns more even though it compounds less often.</p>
@@ -67,6 +75,7 @@
 
  <div class="ex bq" id="cyp-13-2-q1"><div class="q"><span class="qn">1</span><span>₹10,000 is deposited at the end of every year for 3 years at 10% p.a. Find the amount at the end of the 3rd year.</span></div>
   <div class="sol"><p>Payments at the <b>end</b> of each year ⇒ <b>ordinary annuity</b>. R = 10,000, i = 0.10, n = 3.</p>
+   <details class="why"><summary>Why this FV formula?</summary><div class="wt"><p>Each deposit grows for a different time: the 1st for 2 years, the 2nd for 1 year, the 3rd for 0 years. FV = 10000(1.1)<sup>2</sup> + 10000(1.1) + 10000.</p><p>That is a GP with ratio 1.1; its sum is R × <span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span>. Check: 12,100 + 11,000 + 10,000 = 33,100 ✓.</p></div></details>
    <p>FV = R × <span class="f"><span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span></span> = 10000 × <span class="f"><span class="fr"><span>(1.1)<sup>3</sup> − 1</span><span>0.1</span></span></span> = 10000 × <span class="f"><span class="fr"><span>0.331</span><span>0.1</span></span></span> = 10000 × 3.31 = 33,100</p>
    <div class="fa">Answer: <b>₹33,100</b></div></div></div>
 
@@ -74,23 +83,29 @@
   <div class="sol"><div class="bk">📕 Book note: the question does not say what to find; we read it as "find the accumulated amount at the end of the year" (the book's key ₹10,608 is this amount).</div>
    <p>Payments at the <b>beginning</b> ⇒ <b>annuity due</b>. R = 5,000, i = 8%/2 = 0.04, n = 2.</p>
    <p>FV = R × <span class="f"><span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span></span> × (1 + i) = 5000 × <span class="f"><span class="fr"><span>(1.04)<sup>2</sup> − 1</span><span>0.04</span></span></span> × 1.04 = 5000 × 2.04 × 1.04 = 10,608</p>
+   <details class="why"><summary>Why the extra × (1 + i)?</summary><div class="wt"><p>In an annuity due each payment is made one period earlier than in an ordinary annuity, so every payment earns interest for one more period. That multiplies the whole FV by (1 + i).</p><p>Numbers: <span class="fr"><span>(1.04)<sup>2</sup> − 1</span><span>0.04</span></span> = <span class="fr"><span>0.0816</span><span>0.04</span></span> = 2.04. Check: 5000(1.04)<sup>2</sup> + 5000(1.04) = 5,408 + 5,200 = 10,608 ✓.</p></div></details>
    <div class="fa">Answer: <b>₹10,608</b></div></div></div>
 
  <div class="ex bq" id="cyp-13-2-q3"><div class="q"><span class="qn">3</span><span>A loan is repaid by ₹6,000 at the end of every 6 months for 1.5 years at 10% p.a. compounded semi-annually. What was the loan?</span></div>
   <div class="sol"><p>The loan = <b>present value</b> of the repayments (ordinary annuity). R = 6,000, i = 10%/2 = 0.05, n = 1.5 × 2 = 3.</p>
    <p>(1.05)<sup>−3</sup> = 0.863838</p>
+   <details class="why"><summary>Why is the loan a present value?</summary><div class="wt"><p>The bank lends money today. A fair loan equals today's value of all the repayments, so we discount each repayment back to today.</p><p>(1.05)<sup>−3</sup> = <span class="fr"><span>1</span><span>(1.05)<sup>3</sup></span></span> = <span class="fr"><span>1</span><span>1.157625</span></span> = 0.863838.</p></div></details>
    <p>PV = R × <span class="f"><span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span></span> = 6000 × <span class="f"><span class="fr"><span>1 − 0.863838</span><span>0.05</span></span></span> = 6000 × 2.723248 = 16,339.49</p>
+   <details class="why"><summary>How do we get 2.723248?</summary><div class="wt"><p>With 7 decimals, (1.05)<sup>−3</sup> = 0.8638376, so <span class="fr"><span>1 − 0.8638376</span><span>0.05</span></span> = <span class="fr"><span>0.1361624</span><span>0.05</span></span> = 2.723248.</p><p>Check payment by payment: 6000/1.05 + 6000/(1.05)<sup>2</sup> + 6000/(1.05)<sup>3</sup> = 5,714.29 + 5,442.18 + 5,183.03 = 16,339.49 ✓.</p></div></details>
    <div class="bk">📕 Book note: the key prints ₹16,339.20, which comes from rounding the factor to 2.7232. The exact value is ₹16,339.49; both are accepted as "≈ ₹16,339".</div>
    <div class="fa">Answer: Loan ≈ <b>₹16,339.49</b></div></div></div>
 
  <div class="ex bq" id="cyp-13-2-q4"><div class="q"><span class="qn">4</span><span>An appliance costs ₹25,000 cash or 3 equal annual instalments of ₹9,000 at the end of each year. Money is worth 6% p.a. Which is cheaper?</span></div>
   <div class="sol"><p>Compare like with like: bring the instalments to <b>today's value</b> (PV of an ordinary annuity). R = 9,000, i = 0.06, n = 3; (1.06)<sup>−3</sup> = 0.839619.</p>
+   <details class="why"><summary>Why not compare 27,000 with 25,000?</summary><div class="wt"><p>Three instalments of ₹9,000 total ₹27,000, but money paid later is worth less today, because it could earn 6% meanwhile.</p><p>So each instalment is discounted to today: 9000/1.06 + 9000/(1.06)<sup>2</sup> + 9000/(1.06)<sup>3</sup> = 8,490.57 + 8,009.97 + 7,556.57 = 24,057.11. That is what the PV formula does in one line.</p></div></details>
    <p>PV = 9000 × <span class="f"><span class="fr"><span>1 − 0.839619</span><span>0.06</span></span></span> = 9000 × 2.673012 = 24,057.11</p>
+   <details class="why"><summary>How do we get 2.673012?</summary><div class="wt"><p>With 7 decimals, (1.06)<sup>−3</sup> = 0.8396193, so <span class="fr"><span>1 − 0.8396193</span><span>0.06</span></span> = <span class="fr"><span>0.1603807</span><span>0.06</span></span> = 2.673012.</p><p>Then 9000 × 2.673012 = 24,057.11.</p></div></details>
    <p>PV of instalments ₹24,057.11 &lt; cash price ₹25,000. Saving = 25,000 − 24,057.11 = ₹942.89 ≈ ₹943.</p>
    <div class="fa">Answer: The <b>instalment option is cheaper by about ₹943</b></div></div></div>
 
  <div class="ex bq" id="cyp-13-2-q5"><div class="q"><span class="qn">5</span><span>A father wants to give his son ₹50,000 at the start of each year for the next 2 years. Money is worth 5% p.a. How much must he invest today?</span></div>
   <div class="sol"><p>Payments at the <b>start</b> of each year ⇒ PV of an <b>annuity due</b>. R = 50,000, i = 0.05, n = 2; (1.05)<sup>−2</sup> = 0.907029.</p>
+   <details class="why"><summary>Why × (1 + i) for an annuity due?</summary><div class="wt"><p>An annuity due pays each amount one period earlier than an ordinary annuity, so each PV is discounted one period less. That multiplies the ordinary PV by (1 + i).</p><p>Numbers (7 decimals): (1.05)<sup>−2</sup> = 0.9070295, <span class="fr"><span>1 − 0.9070295</span><span>0.05</span></span> = <span class="fr"><span>0.0929705</span><span>0.05</span></span> = 1.859410; × 1.05 = 1.952381; × 50000 = 97,619.05.</p></div></details>
    <p>PV = R × <span class="f"><span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span></span> × (1 + i) = 50000 × <span class="f"><span class="fr"><span>1 − 0.907029</span><span>0.05</span></span></span> × 1.05 = 50000 × 1.859410 × 1.05 = 97,619.05</p>
    <p>Check: the first ₹50,000 is paid today; the second is worth 50000/1.05 = 47,619.05 today; total 97,619.05 ✓</p>
    <div class="bk">📕 Book note: the key prints ₹97,618.50 (from a rounded value of (1.05)<sup>−2</sup>). The exact answer is ₹97,619.05.</div>
@@ -102,10 +117,12 @@
  <h4 class="ssh" id="multiple-choice-questions-q1-7">Multiple choice questions (Q1–7)</h4>
  <div class="ex bq" id="practice-q1"><div class="q"><span class="qn">1</span><span>A sum doubles in 8 years at simple interest. The rate is: (a) 10% (b) 12% (c) 12.5% (d) 15%</span></div>
   <div class="sol"><p>Doubling ⇒ SI = P. P = P × R × 8/100 ⇒ R = 100/8 = 12.5%.</p>
+   <details class="why"><summary>How does P cancel?</summary><div class="wt"><p>Divide P = P × R × 8/100 by P: 1 = 8R/100, so 8R = 100 and R = 12.5.</p><p>Quick rule for "doubles at SI": R × T = 100. Here 12.5 × 8 = 100 ✓.</p></div></details>
    <div class="fa">Answer: <b>(c) 12.5%</b></div></div></div>
 
  <div class="ex bq" id="practice-q2"><div class="q"><span class="qn">2</span><span>If compounding becomes more frequent (annual → quarterly) at the same nominal rate, the effective rate: (a) decreases (b) increases (c) stays the same (d) becomes zero</span></div>
   <div class="sol"><p>More compounding periods ⇒ more "interest on interest" within the year, so (1 + i/m)<sup>m</sup> − 1 grows with m.</p>
+   <details class="why"><summary>Can we see it with numbers?</summary><div class="wt"><p>Take a nominal 12%. Annually: (1.12)<sup>1</sup> − 1 = 12%. Semi-annually: (1.06)<sup>2</sup> − 1 = 12.36%. Quarterly: (1.03)<sup>4</sup> − 1 = 12.55%.</p><p>The effective rate rises as m rises, so the answer is (b).</p></div></details>
    <div class="fa">Answer: <b>(b) Increases</b></div></div></div>
 
  <div class="ex bq" id="practice-q3"><div class="q"><span class="qn">3</span><span>In an annuity due, the first payment is made at: (a) end of 1st period (b) beginning of 1st period (c) end of 2nd period (d) after a deferment period</span></div>
@@ -114,10 +131,12 @@
 
  <div class="ex bq" id="practice-q4"><div class="q"><span class="qn">4</span><span>CI on ₹1,000 for 1 year at 10% p.a. compounded half-yearly: (a) ₹100 (b) ₹102.50 (c) ₹105 (d) ₹110</span></div>
   <div class="sol"><p>i = 0.05, n = 2: A = 1000 × (1.05)<sup>2</sup> = 1000 × 1.1025 = 1,102.50 ⇒ CI = 1,102.50 − 1,000 = 102.50.</p>
+   <details class="why"><summary>Why not (a) ₹100?</summary><div class="wt"><p>₹100 is the interest if it were added only once a year (or simple interest).</p><p>Half-yearly: after 6 months the ₹50 interest is added, and in the next 6 months it earns 5% of ₹50 = ₹2.50. Total ₹50 + ₹52.50 = ₹102.50.</p></div></details>
    <div class="fa">Answer: <b>(b) ₹102.50</b></div></div></div>
 
  <div class="ex bq" id="practice-q5"><div class="q"><span class="qn">5</span><span>Effective rate for a nominal 6% p.a. compounded semi-annually: (a) 6.05% (b) 6.09% (c) 6.12% (d) 6.15%</span></div>
   <div class="sol"><p>r<sub>eff</sub> = (1 + 0.06/2)<sup>2</sup> − 1 = (1.03)<sup>2</sup> − 1 = 1.0609 − 1 = 0.0609 = 6.09%.</p>
+   <details class="why"><summary>Where does 1.0609 come from?</summary><div class="wt"><p>(1.03)<sup>2</sup> = (1 + 0.03)<sup>2</sup> = 1 + 2(0.03) + (0.03)<sup>2</sup> = 1 + 0.06 + 0.0009 = 1.0609.</p><p>The 0.0009 (= 0.09%) is the interest on interest, which is why the effective rate is 6.09%, not 6%.</p></div></details>
    <div class="fa">Answer: <b>(b) 6.09%</b></div></div></div>
 
  <div class="ex bq" id="practice-q6"><div class="q"><span class="qn">6</span><span>SI on ₹5,000 at 6% p.a. for 3 years: (a) ₹1200 (b) ₹1000 (c) ₹900 (d) ₹800</span></div>
@@ -132,10 +151,12 @@
  <div class="ex bq" id="practice-q8"><div class="q"><span class="qn">8</span><span>Find the FV of an ordinary annuity of ₹5,000 a year for 3 years at 10% p.a.</span></div>
   <div class="sol"><p>R = 5,000, i = 0.10, n = 3.</p>
    <p>FV = 5000 × <span class="f"><span class="fr"><span>(1.1)<sup>3</sup> − 1</span><span>0.1</span></span></span> = 5000 × <span class="f"><span class="fr"><span>0.331</span><span>0.1</span></span></span> = 5000 × 3.31 = 16,550</p>
+   <details class="why"><summary>Why ordinary annuity, and why 0.331?</summary><div class="wt"><p>No timing is given, so payments are at the end of each year (ordinary annuity). (1.1)<sup>3</sup> = 1.331, so (1.1)<sup>3</sup> − 1 = 0.331 and 0.331 ÷ 0.1 = 3.31.</p><p>Check: the 1st payment grows 2 years, the 2nd 1 year, the 3rd not at all: 5000(1.21) + 5000(1.1) + 5000 = 6,050 + 5,500 + 5,000 = 16,550 ✓.</p></div></details>
    <div class="fa">Answer: <b>₹16,550</b></div></div></div>
 
  <div class="ex bq" id="practice-q9"><div class="q"><span class="qn">9</span><span>The difference between CI and SI on a sum for 2 years at 10% p.a. is ₹100. Find the sum.</span></div>
   <div class="sol"><p>SI for 2 years = P × 0.10 × 2 = 0.2P.  CI = P[(1.1)<sup>2</sup> − 1] = 0.21P.</p>
+   <details class="why"><summary>Why is CI = 0.21P?</summary><div class="wt"><p>(1.1)<sup>2</sup> = 1.21, so CI = P(1.21 − 1) = 0.21P.</p><p>The extra 0.01P is interest in year 2 on year 1's interest (10% of 0.1P). So the whole ₹100 gap is 0.01P.</p></div></details>
    <p>CI − SI = 0.21P − 0.2P = 0.01P = 100 ⇒ P = 100/0.01 = 10,000.</p>
    <p>(Same as the shortcut P(r/100)<sup>2</sup> = 100.)</p>
    <div class="fa">Answer: Principal = <b>₹10,000</b></div></div></div>
@@ -144,23 +165,27 @@
   <div class="sol"><div class="bk">📕 Book note: the hint is printed as (1.05)<sup>−12</sup> = 0.8227. For 4 yearly payments the power must be −4, and 0.8227 is indeed (1.05)<sup>−4</sup>; we read it that way.</div>
    <p>Annuity due: R = 8,000, i = 0.05, n = 4.</p>
    <p>PV = R × <span class="f"><span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span></span> × (1 + i) = 8000 × <span class="f"><span class="fr"><span>1 − 0.8227</span><span>0.05</span></span></span> × 1.05 = 8000 × 3.546 × 1.05 = 29,786.40</p>
+   <details class="why"><summary>How do we get 3.546, and why × 1.05?</summary><div class="wt"><p><span class="fr"><span>1 − 0.8227</span><span>0.05</span></span> = <span class="fr"><span>0.1773</span><span>0.05</span></span> = 3.546. Then 8000 × 3.546 = 28,368.</p><p>Annuity due: every payment is one year earlier than in an ordinary annuity, so the PV is multiplied by (1 + i): 28,368 × 1.05 = 29,786.40.</p></div></details>
    <div class="bk">📕 Book note: the key prints ₹29,785.56. With the given 0.8227 the answer is ₹29,786.40; with the exact (1.05)<sup>−4</sup> = 0.822702 it is ₹29,785.98. All round to ≈ ₹29,786.</div>
    <div class="fa">Answer: PV ≈ <b>₹29,786</b> (₹29,786.40 using the given value)</div></div></div>
 
  <div class="ex bq" id="practice-q11"><div class="q"><span class="qn">11</span><span>Aditya borrows ₹50,000 for 2 years. Bank P: 10% p.a. SI; Bank Q: 10% p.a. CI compounded annually. Which bank should he choose? Show how much extra each charges.</span></div>
   <div class="sol"><p><b>Bank P (SI):</b> SI = 50000 × 10 × 2/100 = ₹10,000 ⇒ repay 50,000 + 10,000 = <b>₹60,000</b>.</p>
    <p><b>Bank Q (CI):</b> A = 50000 × (1.1)<sup>2</sup> = 50000 × 1.21 = <b>₹60,500</b> ⇒ interest ₹10,500.</p>
+   <details class="why"><summary>Where does the extra ₹500 come from?</summary><div class="wt"><p>Year 1 at Bank Q: 10% of 50,000 = ₹5,000, so the debt becomes ₹55,000.</p><p>Year 2: 10% of 55,000 = ₹5,500 (not ₹5,000). Total interest 5,000 + 5,500 = ₹10,500, i.e. ₹500 more than simple interest.</p></div></details>
    <p>Bank Q charges 60,500 − 60,000 = ₹500 more, because in year 2 it also charges interest on year 1's interest (10% of ₹5,000 = ₹500).</p>
    <div class="fa">Answer: Choose <b>Bank P</b>: repay ₹60,000 (extra ₹10,000) vs ₹60,500 at Bank Q (extra ₹10,500); saving <b>₹500</b></div></div></div>
 
  <div class="ex bq" id="practice-q12"><div class="q"><span class="qn">12</span><span>Bank A: 10% p.a. compounded semi-annually. Bank B: 10.25% p.a. compounded annually. Find both effective rates and the difference.</span></div>
   <div class="sol"><p>Bank A: r<sub>eff</sub> = (1 + 0.10/2)<sup>2</sup> − 1 = (1.05)<sup>2</sup> − 1 = 0.1025 = 10.25%.</p>
    <p>Bank B: compounded annually ⇒ r<sub>eff</sub> = nominal = 10.25%.</p>
+   <details class="why"><summary>Why is annual = effective?</summary><div class="wt"><p>With m = 1 the formula gives (1 + 0.1025)<sup>1</sup> − 1 = 0.1025. Interest is added once a year, so there is no interest on interest inside the year.</p></div></details>
    <p>Difference = 10.25% − 10.25% = 0.</p>
    <div class="fa">Answer: Both <b>10.25%</b>; <b>no difference</b> — the two offers are equally good</div></div></div>
 
  <div class="ex bq" id="practice-q13"><div class="q"><span class="qn">13</span><span>Meera borrows ₹2,00,000 at 18% p.a. compounded monthly for 2 years. Find (i) the effective annual rate (ii) the amount repaid (iii) the interest. [Use (1.015)<sup>12</sup> = 1.1956, (1.015)<sup>24</sup> = 1.4258]</span></div>
   <div class="sol"><p>Monthly ⇒ i = 18%/12 = 1.5% = 0.015; in 2 years n = 24.</p>
+   <details class="why"><summary>Why 1.5% and 24?</summary><div class="wt"><p>Monthly compounding: 12 periods a year, so the rate per month is 18% ÷ 12 = 1.5%.</p><p>Periods = years × 12 = 2 × 12 = 24. For (i) only one year counts, so the power is 12.</p></div></details>
    <p>(i) r<sub>eff</sub> = (1.015)<sup>12</sup> − 1 = 1.1956 − 1 = 0.1956 = <b>19.56%</b>.</p>
    <p>(ii) A = 200000 × (1.015)<sup>24</sup>.</p>
    <div class="bk">📕 Book note: the hint value (1.015)<sup>24</sup> = 1.4258 is a slip. Since (1.015)<sup>24</sup> = [(1.015)<sup>12</sup>]<sup>2</sup> = (1.1956)<sup>2</sup> ≈ 1.4295, the correct value is 1.429503. The book's key (₹2,85,160 and ₹85,160) uses the wrong 1.4258.</div>
@@ -171,9 +196,11 @@
  <div class="ex bq" id="practice-q14"><div class="q"><span class="qn">14</span><span>Arjun (age 30) invests ₹50,000 at the end of every year at 10% p.a. compounded annually, retiring at 50. Find the interest earned after 3 years, and the yearly investment needed to reach ₹50,00,000 by 50. [Use (1.1)<sup>20</sup> = 6.7275]</span></div>
   <div class="sol"><p><b>Part 1 (3 years):</b> ordinary annuity, R = 50,000, i = 0.10, n = 3.</p>
    <p>FV = 50000 × <span class="f"><span class="fr"><span>(1.1)<sup>3</sup> − 1</span><span>0.1</span></span></span> = 50000 × 3.31 = ₹1,65,500. Money put in = 3 × 50,000 = ₹1,50,000.</p>
+   <details class="why"><summary>Why subtract ₹1,50,000?</summary><div class="wt"><p>The FV includes the deposits themselves. Interest earned = what you have − what you put in = 1,65,500 − 1,50,000.</p></div></details>
    <p>Interest earned = 1,65,500 − 1,50,000 = <b>₹15,500</b>.</p>
    <p><b>Part 2 (target):</b> age 30 to 50 ⇒ n = 20; FV = 50,00,000.</p>
    <p>R = <span class="f"><span class="fr"><span>FV × i</span><span>(1 + i)<sup>n</sup> − 1</span></span></span> = <span class="f"><span class="fr"><span>5000000 × 0.1</span><span>6.7275 − 1</span></span></span> = <span class="f"><span class="fr"><span>500000</span><span>5.7275</span></span></span> = 87,298.12</p>
+   <details class="why"><summary>Where does this formula for R come from?</summary><div class="wt"><p>Start from FV = R × <span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span> and solve for R: multiply both sides by i and divide by [(1 + i)<sup>n</sup> − 1].</p><p>Here n = 50 − 30 = 20 yearly payments, (1.1)<sup>20</sup> − 1 = 5.7275, and 5000000 × 0.1 = 5,00,000. So R = 500000 ÷ 5.7275 = 87,298.12.</p></div></details>
    <div class="bk">📕 Book note: the key prints ₹87,302. Dividing 5,00,000 by 5.7275 gives ₹87,298.12 (the exact (1.1)<sup>20</sup> gives the same), so ≈ ₹87,298 is correct.</div>
    <div class="fa">Answer: Interest after 3 years = <b>₹15,500</b>; yearly investment needed ≈ <b>₹87,298.12</b></div></div></div>
 
@@ -183,8 +210,10 @@
  <div class="ex bq" id="case-q15"><div class="q"><span class="qn">15</span><span>Mrs. Sharma invests a lump sum of ₹5,00,000 for 15 years. Option A: PPF at 7.1% p.a. compounded annually. Option B: SBI FD at 7% p.a. compounded quarterly. (i) PPF amount (ii) FD amount (iii) which is higher and by how much (iv) effective annual rate of the FD.</span></div>
   <div class="sol"><p>(i) <b>PPF:</b> i = 0.071, n = 15. A = 500000 × (1.071)<sup>15</sup> = 500000 × 2.797964 = <b>₹13,98,981.81</b></p>
    <p>(ii) <b>FD:</b> i = 0.07/4 = 0.0175 per quarter, n = 15 × 4 = 60. A = 500000 × (1.0175)<sup>60</sup> = 500000 × 2.831816 = <b>₹14,15,908.14</b></p>
+   <details class="why"><summary>Why 0.0175 and 60?</summary><div class="wt"><p>Quarterly = 4 times a year, so the rate per quarter is 7% ÷ 4 = 1.75% = 0.0175 and the number of quarters is 15 × 4 = 60.</p><p>The PPF compounds yearly, so it uses the full 7.1% and n = 15. Powers like (1.071)<sup>15</sup> = 2.797964 and (1.0175)<sup>60</sup> = 2.831816 need a calculator or log table.</p></div></details>
    <p>(iii) FD − PPF = 14,15,908.14 − 13,98,981.81 = <b>₹16,926.33</b>. The FD wins: its lower nominal rate is more than made up by quarterly compounding.</p>
    <p>(iv) r<sub>eff</sub> = (1.0175)<sup>4</sup> − 1 = 1.071859 − 1 = 0.071859 ≈ <b>7.19%</b> (higher than PPF's 7.1%, which confirms (iii)).</p>
+   <details class="why"><summary>Why does the EAR confirm (iii)?</summary><div class="wt"><p>The EAR turns the FD's quarterly offer into a once-a-year rate: (1.0175)<sup>4</sup> = 1.071859, i.e. 7.19% a year.</p><p>7.19% &gt; 7.1% (PPF, already annual), so ₹1 grows faster in the FD every year, and over 15 years the FD must end higher.</p></div></details>
    <div class="bk">📕 Book note: the key prints ₹14,02,950, ₹14,16,350 and a difference of ₹13,400; these come from rounded powers. The exact values are ₹13,98,981.81, ₹14,15,908.14 and ₹16,926.33. The conclusion (FD better; EAR 7.19%) is the same. (Real life: PPF takes yearly deposits of at most ₹1.5 lakh, so a ₹5 lakh lump sum is only the book's model.)</div>
    <div class="fa">Answer: (i) <b>₹13,98,981.81</b> (ii) <b>₹14,15,908.14</b> (iii) <b>SBI FD, by ≈ ₹16,926</b> (iv) <b>7.19%</b></div></div></div>
 
@@ -193,6 +222,7 @@
    <p>(ii) Semi-annually = <b>2 times</b> a year.</p>
    <p>(iii) EAR<sub>A</sub> = (1 + 0.12/4)<sup>4</sup> − 1 = (1.03)<sup>4</sup> − 1 = 1.125509 − 1 ≈ <b>12.55%</b></p>
    <p>(iv) EAR<sub>B</sub> = (1 + 0.122/2)<sup>2</sup> − 1 = (1.061)<sup>2</sup> − 1 = 1.125721 − 1 ≈ <b>12.57%</b></p>
+   <details class="why"><summary>How is (1.061)<sup>2</sup> worked out?</summary><div class="wt"><p>(1.061)<sup>2</sup> = 1 + 2(0.061) + (0.061)<sup>2</sup> = 1 + 0.122 + 0.003721 = 1.125721.</p><p>For A: (1.03)<sup>4</sup> = (1.0609)<sup>2</sup> = 1.125509. So B costs 12.57% against A's 12.55%: a little more, even though both look close to 12%.</p></div></details>
    <p>For a <b>loan</b> the lower effective rate is cheaper, so Option A is better for the borrower.</p>
    <div class="fa">Answer: (i) <b>12%</b> (ii) <b>2</b> (iii) <b>12.55%</b> (iv) <b>12.57%</b> — Option A is cheaper</div></div></div>
 
@@ -201,6 +231,7 @@
    <p>(ii) <b>P = ₹10,00,000, n = 4, i = 0.09</b></p>
    <p>(iii) A = 1000000 × (1.09)<sup>4</sup> = 1000000 × 1.4116 = <b>₹14,11,600</b> (interest ₹4,11,600)</p>
    <p>(iv) Interest: A ₹4,00,000 vs B ₹4,11,600 ⇒ Lender A is cheaper by 4,11,600 − 4,00,000 = <b>₹11,600</b>. Over 4 years, 9% compounding overtakes 10% simple interest. (With the exact (1.09)<sup>4</sup> = 1.411582 the gap is ₹11,581.61.)</p>
+   <details class="why"><summary>How can 9% beat 10%?</summary><div class="wt"><p>At SI each year's interest stays ₹1,00,000. At CI the interest grows each year because it is charged on the growing amount: 90,000, then 98,100, then 1,06,929, then 1,16,552.61.</p><p>By year 4 the growth has piled up to more than ₹4,00,000 in total, so the lower compound rate ends up dearer.</p></div></details>
    <div class="fa">Answer: (i) <b>₹4,00,000</b> (ii) P = ₹10,00,000, n = 4, i = 0.09 (iii) <b>₹14,11,600</b> (iv) <b>Lender A, saving ₹11,600</b></div></div></div>
 
  <h3 class="sh" id="ar">✏️ Assertion–Reason</h3>
@@ -209,18 +240,22 @@
 
  <div class="ex bq" id="ar-q18"><div class="q"><span class="qn">18</span><span>A: The effective rate is always ≥ the nominal rate. R: Compounding frequency increases the total interest earned in a year.</span></div>
   <div class="sol"><p>A is true: (1 + i/m)<sup>m</sup> − 1 ≥ i, with equality only for m = 1. R is true, and it is exactly why A holds: each extra compounding adds interest on interest.</p>
+   <details class="why"><summary>Why is (1 + i/m)<sup>m</sup> ≥ 1 + i?</summary><div class="wt"><p>Expand by the binomial theorem: (1 + i/m)<sup>m</sup> = 1 + m · <span class="fr"><span>i</span><span>m</span></span> + (positive terms) = 1 + i + (positive terms).</p><p>The positive terms appear only when m ≥ 2 (they are the interest on interest). For m = 1 there are none, so the two rates are equal.</p></div></details>
    <div class="fa">Answer: <b>(a)</b></div></div></div>
 
  <div class="ex bq" id="ar-q19"><div class="q"><span class="qn">19</span><span>A: SI for the first year equals CI (compounded annually) for the first year. R: In SI, interest is always calculated on the original principal.</span></div>
   <div class="sol"><p>A is true: in year 1 both are P × r. R is true. But R only describes SI; the equality holds because in year 1 the <b>CI</b> is also on the original principal (no interest has been added yet). So R does not explain A.</p>
+   <details class="why"><summary>Why not (a)?</summary><div class="wt"><p>R says SI always uses the original principal. That is true, but it says nothing about CI.</p><p>A holds because in year 1 the CI also happens to be on the original principal. The reason that explains A is about CI, which R does not mention, so the answer is (b).</p></div></details>
    <div class="fa">Answer: <b>(b)</b></div></div></div>
 
  <div class="ex bq" id="ar-q20"><div class="q"><span class="qn">20</span><span>A: Doubling the time always doubles the compound interest. R: Compound interest grows exponentially.</span></div>
   <div class="sol"><p>A is false: ₹100 at 10% gives CI ₹21 in 2 years but ₹46.41 in 4 years — more than double. R is true: A = P(1 + i)<sup>n</sup> is exponential in n.</p>
+   <details class="why"><summary>Where do ₹21 and ₹46.41 come from?</summary><div class="wt"><p>2 years: 100 × (1.1)<sup>2</sup> = 121, so CI = ₹21. 4 years: 100 × (1.1)<sup>4</sup> = 100 × 1.4641 = 146.41, so CI = ₹46.41.</p><p>Doubling ₹21 would give ₹42, but the actual CI is ₹46.41, so A is false. One counter-example is enough to reject "always".</p></div></details>
    <div class="fa">Answer: <b>(d)</b></div></div></div>
 
  <div class="ex bq" id="ar-q21"><div class="q"><span class="qn">21</span><span>A: The FV of an annuity increases with the number of payment periods. R: More payments mean more money deposited and more interest earned.</span></div>
   <div class="sol"><p>Both are true, and R gives the reason: every extra period adds one more payment R and more compound interest on all earlier payments.</p>
+   <details class="why"><summary>Can we see it with numbers?</summary><div class="wt"><p>At 10%, FV factors: n = 2 → 2.1, n = 3 → 3.31, n = 4 → 4.641. Each extra year adds one more payment (+1) and more interest on all the earlier ones (+0.21, +0.331), so FV keeps rising.</p></div></details>
    <div class="fa">Answer: <b>(a)</b></div></div></div>
 </section>
 

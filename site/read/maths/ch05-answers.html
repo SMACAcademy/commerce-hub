@@ -36,6 +36,7 @@
  <div class="ex bq" id="cyp-5-1-q1"><div class="q"><span class="qn">1</span><span>A = {1, 2, 3, 6}, B = {2, 4, 8}; R = {(x, y) : x − y is odd, x ∈ A, y ∈ B}. Write R in roster form and draw its arrow diagram.</span></div>
   <div class="sol"><p>Every element of B is even. Even − even is even, odd − even is odd. So x must be <b>odd</b>: x = 1 or 3, paired with every y in B.</p>
    <p>x = 2 and x = 6 give even differences (e.g. 6 − 2 = 4), so they are not related to anything.</p>
+   <details class="why"><summary>Why must x be odd?</summary><div class="wt"><p>Parity rules: odd − even = odd, even − even = even. Every y in B is even, so x − y is odd only when x is odd.</p><p>Negative answers count too: 1 − 8 = −7 and 3 − 4 = −1 are odd, so (1, 8) and (3, 4) belong to R. In A only 1 and 3 are odd, and each pairs with all 3 elements of B: 2 × 3 = 6 pairs.</p></div></details>
    <svg viewBox="0 0 260 142" style="width:100%;height:auto;max-width:280px;display:block;margin:6px auto" font-family="Inter,DejaVu Sans,sans-serif"><defs><marker id="ch5ans-ar1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#e11d48"/></marker></defs><ellipse cx="60" cy="73.0" rx="30" ry="58" fill="#fff0f3" stroke="#e11d48" stroke-width="1.4"/><ellipse cx="200" cy="73.0" rx="30" ry="58" fill="#ebf2ff" stroke="#2563eb" stroke-width="1.4"/><text x="60" y="14" font-size="12" font-weight="700" text-anchor="middle" fill="#e11d48">A</text><text x="200" y="14" font-size="12" font-weight="700" text-anchor="middle" fill="#2563eb">B</text><text x="60" y="41.0" font-size="12" text-anchor="middle" fill="#111">1</text><text x="60" y="65.0" font-size="12" text-anchor="middle" fill="#111">2</text><text x="60" y="89.0" font-size="12" text-anchor="middle" fill="#111">3</text><text x="60" y="113.0" font-size="12" text-anchor="middle" fill="#111">6</text><text x="200" y="53.0" font-size="12" text-anchor="middle" fill="#111">2</text><text x="200" y="77.0" font-size="12" text-anchor="middle" fill="#111">4</text><text x="200" y="101.0" font-size="12" text-anchor="middle" fill="#111">8</text><line x1="72" y1="37.0" x2="186" y2="49.0" stroke="#e11d48" stroke-width="1.1" marker-end="url(#ch5ans-ar1)"/><line x1="72" y1="37.0" x2="186" y2="73.0" stroke="#e11d48" stroke-width="1.1" marker-end="url(#ch5ans-ar1)"/><line x1="72" y1="37.0" x2="186" y2="97.0" stroke="#e11d48" stroke-width="1.1" marker-end="url(#ch5ans-ar1)"/><line x1="72" y1="85.0" x2="186" y2="49.0" stroke="#e11d48" stroke-width="1.1" marker-end="url(#ch5ans-ar1)"/><line x1="72" y1="85.0" x2="186" y2="73.0" stroke="#e11d48" stroke-width="1.1" marker-end="url(#ch5ans-ar1)"/><line x1="72" y1="85.0" x2="186" y2="97.0" stroke="#e11d48" stroke-width="1.1" marker-end="url(#ch5ans-ar1)"/></svg>
    <div class="fa">Answer: R = <b>{(1, 2), (1, 4), (1, 8), (3, 2), (3, 4), (3, 8)}</b>; arrows go from 1 and from 3 to each of 2, 4, 8.</div></div></div>
 
@@ -43,6 +44,7 @@
   <div class="sol"><p>x ∈ {1, 2, 3, 4}; add 7 to each to get y.</p>
    <p>x = 1 → y = 8; x = 2 → 9; x = 3 → 10; x = 4 → 11.</p>
    <p>Domain = {1, 2, 3, 4}; range = {8, 9, 10, 11}.</p>
+   <details class="why"><summary>Why is x only 1, 2, 3, 4?</summary><div class="wt"><p>Natural numbers start at 1, and "less than 5" leaves out 5 itself. So x ∈ {1, 2, 3, 4}.</p><p>Domain = the first entries, range = the second entries (each x + 7).</p></div></details>
    <div class="bk">📕 Book note: the printed question stops at "x is a natural number less" and does not say what to find. The key's answer shows it means "less than 5" and "write R in roster form"; it is answered that way.</div>
    <div class="fa">Answer: R = <b>{(1, 8), (2, 9), (3, 10), (4, 11)}</b></div></div></div>
 
@@ -51,20 +53,24 @@
    <ul><li>1 divides every element → (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 8)</li>
    <li>2 → (2, 2), (2, 4), (2, 8)</li><li>3 → (3, 3)</li><li>4 → (4, 4), (4, 8)</li><li>5 → (5, 5)</li><li>8 → (8, 8)</li></ul>
    <p>That is 14 ordered pairs. Every element divides itself, so each element appears as a first entry and as a second entry.</p>
+   <details class="why"><summary>Why is (2, 3) not in R?</summary><div class="wt"><p>"x divides y" means y ÷ x is a whole number. 3 ÷ 2 = 1.5, so 2 does not divide 3. Also (4, 2) is out: 4 does not divide 2, even though 2 divides 4.</p><p>Count: 6 + 3 + 1 + 2 + 1 + 1 = 14 pairs.</p></div></details>
    <div class="fa">Answer: (i) R = <b>{(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 8), (2, 2), (2, 4), (2, 8), (3, 3), (4, 4), (4, 8), (5, 5), (8, 8)}</b> (ii) Domain = <b>{1, 2, 3, 4, 5, 8}</b>, Codomain = <b>A = {1, 2, 3, 4, 5, 8}</b>, Range = <b>{1, 2, 3, 4, 5, 8}</b></div></div></div>
 
  <div class="ex bq" id="cyp-5-1-q4"><div class="q"><span class="qn">4</span><span>The arrow diagram below shows a relation from A = {7, 8, 9} to B = {4, 5, 6, 7}. Write the relation in (i) set-builder form (ii) roster form. What are its domain and range?</span></div>
   <!--qfig:cyp-5-1-q4--><div class="fig qfig"><svg width="250" height="150" viewBox="0 0 250 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arrow diagram: set A with 7, 8, 9; set B with 4, 5, 6, 7; arrows 7 to 4, 8 to 5, 9 to 6"><defs><marker id="bq5-ar4" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#e11d48"/></marker></defs><ellipse cx="62" cy="80" rx="30" ry="58" fill="#fff0f3" stroke="#e11d48" stroke-width="1.4"/><ellipse cx="188" cy="80" rx="30" ry="58" fill="#ebf2ff" stroke="#2563eb" stroke-width="1.4"/><text x="62" y="15" font-size="11" font-weight="700" text-anchor="middle" fill="#e11d48" font-family="Inter,DejaVu Sans,sans-serif">A</text><text x="188" y="15" font-size="11" font-weight="700" text-anchor="middle" fill="#2563eb" font-family="Inter,DejaVu Sans,sans-serif">B</text><text x="62" y="60.0" font-size="11" text-anchor="middle" fill="#111" font-family="Inter,DejaVu Sans,sans-serif">7</text><text x="62" y="84.0" font-size="11" text-anchor="middle" fill="#111" font-family="Inter,DejaVu Sans,sans-serif">8</text><text x="62" y="108.0" font-size="11" text-anchor="middle" fill="#111" font-family="Inter,DejaVu Sans,sans-serif">9</text><text x="188" y="48.0" font-size="11" text-anchor="middle" fill="#111" font-family="Inter,DejaVu Sans,sans-serif">4</text><text x="188" y="72.0" font-size="11" text-anchor="middle" fill="#111" font-family="Inter,DejaVu Sans,sans-serif">5</text><text x="188" y="96.0" font-size="11" text-anchor="middle" fill="#111" font-family="Inter,DejaVu Sans,sans-serif">6</text><text x="188" y="120.0" font-size="11" text-anchor="middle" fill="#111" font-family="Inter,DejaVu Sans,sans-serif">7</text><line x1="72" y1="56.0" x2="176" y2="44.0" stroke="#e11d48" stroke-width="1.2" marker-end="url(#bq5-ar4)"/><line x1="72" y1="80.0" x2="176" y2="68.0" stroke="#e11d48" stroke-width="1.2" marker-end="url(#bq5-ar4)"/><line x1="72" y1="104.0" x2="176" y2="92.0" stroke="#e11d48" stroke-width="1.2" marker-end="url(#bq5-ar4)"/></svg></div><!--/qfig-->
   <div class="sol">
    <p>Each arrow goes from x to x − 3: 7 − 3 = 4, 8 − 3 = 5, 9 − 3 = 6.</p>
+   <details class="why"><summary>How do we find the rule y = x − 3?</summary><div class="wt"><p>List the arrows as pairs (7, 4), (8, 5), (9, 6) and compare each first entry with its second: the difference is 3 every time.</p><p>A rule must fit every pair, so y = x − 3.</p></div></details>
    <ul><li>(i) Set-builder: R = {(x, y) : y = x − 3, x ∈ A, y ∈ B}.</li>
    <li>(ii) Roster: R = {(7, 4), (8, 5), (9, 6)}.</li></ul>
    <p>Domain = first entries = {7, 8, 9}; range = second entries = {4, 5, 6}. (7 ∈ B gets no arrow, so it is in the codomain B but not in the range.)</p>
+   <details class="why"><summary>Why is 7 in B not in the range?</summary><div class="wt"><p>The range has only the images actually reached by an arrow. No arrow ends at 7, so 7 is not in the range.</p><p>The codomain is always the whole of B = {4, 5, 6, 7}, used or not.</p></div></details>
    <div class="bk">📕 Book note: in the book's figure the third arrow is drawn level with 7 in B (all three arrows sit a little low). The pattern and the book's key (y = x − 3, range {4, 5, 6}) show it is 9 → 6; it is read that way here.</div>
    <div class="fa">Answer: (i) R = <b>{(x, y) : y = x − 3, x ∈ A, y ∈ B}</b> (ii) R = <b>{(7, 4), (8, 5), (9, 6)}</b>; Domain = <b>{7, 8, 9}</b>, Range = <b>{4, 5, 6}</b></div></div></div>
 
  <div class="ex bq" id="cyp-5-1-q5"><div class="q"><span class="qn">5</span><span>Write R = {(x, x<sup>2</sup>) : x is a prime number less than 12} in roster form.</span></div>
   <div class="sol"><p>Primes less than 12: 2, 3, 5, 7, 11. Square each: 4, 9, 25, 49, 121.</p>
+   <details class="why"><summary>Why not 1 or 9?</summary><div class="wt"><p>A prime has exactly two factors, 1 and itself. 1 has only one factor, so it is not prime; 9 = 3 × 3 is not prime either.</p><p>Each pair is (x, x<sup>2</sup>), so the second entry is the square: 11<sup>2</sup> = 121.</p></div></details>
    <div class="fa">Answer: R = <b>{(2, 4), (3, 9), (5, 25), (7, 49), (11, 121)}</b></div></div></div>
 
  <h3 class="sh" id="practice">📝 Practice exercise</h3>
@@ -73,45 +79,54 @@
  <h4 class="ssh" id="multiple-choice-questions-1-5">Multiple-choice questions (1–5)</h4>
  <div class="ex bq" id="practice-q1"><div class="q"><span class="qn">1</span><span>A = {1, 2}, B = {3, 4, 5}. Number of relations from A to B: (a) 32 (b) 64 (c) 16 (d) 8</span></div>
   <div class="sol"><p>n(A × B) = 2 × 3 = 6. Every subset of A × B is a relation, so the number of relations = 2<sup>6</sup> = 64.</p>
+   <details class="why"><summary>Why 2<sup>6</sup>?</summary><div class="wt"><p>A relation is any subset of A × B. For each of the 6 pairs there are 2 choices: put it in or leave it out.</p><p>6 independent choices of 2 give 2 × 2 × 2 × 2 × 2 × 2 = 2<sup>6</sup> = 64. (32 = 2<sup>5</sup> would be for 5 pairs.)</p></div></details>
    <div class="fa">Answer: <b>(b) 64</b></div></div></div>
 
  <div class="ex bq" id="practice-q2"><div class="q"><span class="qn">2</span><span>B × A = {(a, 1), (a, 5), (b, 1), (b, 5)}. Then (a) A = {1, 5}, B = {a, b} (b) A = {a, b}, B = {1, 5} (c) A = {a, b, 1, 5}, B = {a, b} (d) A = B = {a, b, 1, 5}</span></div>
   <div class="sol"><p>In B × A the <b>first</b> entries come from B and the <b>second</b> entries from A.</p>
    <p>First entries: a, b ⇒ B = {a, b}. Second entries: 1, 5 ⇒ A = {1, 5}. Check: 2 × 2 = 4 pairs ✓</p>
+   <details class="why"><summary>Why not (b)?</summary><div class="wt"><p>Option (b) reads the pairs as if they were A × B (first entries from A). The question gives <b>B × A</b>, so the first entries a, b are the elements of B.</p></div></details>
    <div class="fa">Answer: <b>(a) A = {1, 5}, B = {a, b}</b></div></div></div>
 
  <div class="ex bq" id="practice-q3"><div class="q"><span class="qn">3</span><span>R on A = {1, 2, 3, 4}: R = {(a, b) : a − b is even}. Number of elements in R: (a) 6 (b) 8 (c) 10 (d) 12</span></div>
   <div class="sol"><p>a − b is even exactly when a and b are both odd or both even.</p>
    <p>Odd pairs from {1, 3}: 2 × 2 = 4 — (1, 1), (1, 3), (3, 1), (3, 3). Even pairs from {2, 4}: 2 × 2 = 4 — (2, 2), (2, 4), (4, 2), (4, 4). Total 8.</p>
+   <details class="why"><summary>Why does same parity give an even difference?</summary><div class="wt"><p>odd − odd = even (3 − 1 = 2), even − even = even (4 − 2 = 2), but odd − even = odd (3 − 2 = 1).</p><p>Remember 0 is even, so (1, 1), (2, 2), (3, 3), (4, 4) all belong to R (a − a = 0).</p></div></details>
    <div class="fa">Answer: <b>(b) 8</b></div></div></div>
 
  <div class="ex bq" id="practice-q4"><div class="q"><span class="qn">4</span><span>A = {1, 2, 3}, B = {2, 3, 4}. (A × B) ∩ (B × A) = ? (a) φ (b) {(1, 2), (2, 3), (3, 4)} (c) {(2, 3), (3, 2)} (d) {(2, 2), (2, 3), (3, 2), (3, 3)}</span></div>
   <div class="sol"><p>A pair (x, y) lies in both products only if x ∈ A and x ∈ B, and y ∈ B and y ∈ A. So x, y ∈ A ∩ B = {2, 3}.</p>
    <p>(A × B) ∩ (B × A) = (A ∩ B) × (A ∩ B) = {2, 3} × {2, 3} = {(2, 2), (2, 3), (3, 2), (3, 3)}.</p>
+   <details class="why"><summary>Why must x be in both A and B?</summary><div class="wt"><p>(x, y) ∈ A × B means x ∈ A and y ∈ B. (x, y) ∈ B × A means x ∈ B and y ∈ A. Both together: x ∈ A ∩ B and y ∈ A ∩ B.</p><p>A ∩ B = {2, 3}, so all 2 × 2 = 4 pairs from {2, 3} count. Option (c) misses (2, 2) and (3, 3).</p></div></details>
    <div class="fa">Answer: <b>(d) {(2, 2), (2, 3), (3, 2), (3, 3)}</b></div></div></div>
 
  <div class="ex bq" id="practice-q5"><div class="q"><span class="qn">5</span><span>n(A) = 3, n(B) = 4. n(A × B) = ? (a) 7 (b) 10 (c) 12 (d) 14</span></div>
   <div class="sol"><p>n(A × B) = n(A) × n(B) = 3 × 4 = 12.</p>
+   <details class="why"><summary>Why multiply, not add?</summary><div class="wt"><p>Each of the 3 elements of A is paired with each of the 4 elements of B: 3 rows of 4 pairs, 3 × 4 = 12. Adding (3 + 4 = 7, option (a)) counts elements, not pairs.</p></div></details>
    <div class="fa">Answer: <b>(c) 12</b></div></div></div>
 
  <h4 class="ssh" id="short-answer-questions-6-8">Short answer questions (6–8)</h4>
  <div class="ex bq" id="practice-q6"><div class="q"><span class="qn">6</span><span>R on Z: R = {(x, y) : x, y ∈ Z, x<sup>2</sup> = y<sup>2</sup>}. Write R in roster form and find its domain and range.</span></div>
   <div class="sol"><p>x<sup>2</sup> = y<sup>2</sup> ⇒ (x − y)(x + y) = 0 ⇒ <b>y = x or y = −x</b>.</p>
+   <details class="why"><summary>Why two cases?</summary><div class="wt"><p>Move y<sup>2</sup> across: x<sup>2</sup> − y<sup>2</sup> = 0, and the difference of squares factorises as (x − y)(x + y).</p><p>A product is 0 only when one factor is 0: x − y = 0 (y = x) or x + y = 0 (y = −x). E.g. x = 3 is related to 3 and to −3.</p></div></details>
    <p>So every integer x is related to x and to −x:</p>
    <p>R = {…, (−2, −2), (−2, 2), (−1, −1), (−1, 1), (0, 0), (1, −1), (1, 1), (2, −2), (2, 2), …}</p>
    <p>i.e. R = {(x, x) : x ∈ Z} ∪ {(x, −x) : x ∈ Z}.</p>
    <p>Every integer appears as a first entry and as a second entry, so domain = range = Z.</p>
+   <details class="why"><summary>Why is the domain all of Z?</summary><div class="wt"><p>Every integer x has at least one partner, y = x (since x<sup>2</sup> = x<sup>2</sup>). So every x is a first entry, and in the same way every integer is a second entry.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints R = {(x, −x) : x ∈ Z}. That misses the pairs (x, x) such as (1, 1) and (2, 2), which also satisfy x<sup>2</sup> = y<sup>2</sup>. The domain and range (Z) in the key are right.</div>
    <div class="fa">Answer: R = <b>{(x, x) : x ∈ Z} ∪ {(x, −x) : x ∈ Z}</b> = {…, (−1, −1), (−1, 1), (0, 0), (1, −1), (1, 1), …}; Domain = <b>Z</b>, Range = <b>Z</b></div></div></div>
 
  <div class="ex bq" id="practice-q7"><div class="q"><span class="qn">7</span><span>A = {1, 2, …, 16}; R from A to A: R = {(x, y) : 4x − y = 0}. Find its domain, codomain and range.</span></div>
   <div class="sol"><p>4x − y = 0 ⇒ y = 4x. y must be in A, so 4x ≤ 16 ⇒ x ≤ 4.</p>
+   <details class="why"><summary>Why must x be 4 or less?</summary><div class="wt"><p>R is from A to A, so the image y = 4x must also be in A = {1, … , 16}.</p><p>x = 4 gives 16 ✓, but x = 5 gives 20, which is not in A. Divide 4x ≤ 16 by 4: x ≤ 4.</p></div></details>
    <p>R = {(1, 4), (2, 8), (3, 12), (4, 16)}.</p>
    <div class="fa">Answer: Domain = <b>{1, 2, 3, 4}</b>; Codomain = <b>A = {1, 2, 3, …, 16}</b>; Range = <b>{4, 8, 12, 16}</b></div></div></div>
 
  <div class="ex bq" id="practice-q8"><div class="q"><span class="qn">8</span><span>A = {1, 2, 3, 4, 5, 6}; R on A: R = {(a, b) : a − b ∈ Z}. Find the domain and range of R.</span></div>
   <div class="sol"><p>The difference of any two integers is an integer, so <b>every</b> pair (a, b) of A × A is in R.</p>
    <p>R = A × A (the <b>universal relation</b> on A), with 6 × 6 = 36 pairs.</p>
+   <details class="why"><summary>Why is every pair in R?</summary><div class="wt"><p>a and b are whole numbers, so a − b is always an integer: e.g. (2, 5) gives 2 − 5 = −3 ∈ Z.</p><p>No pair fails the rule, so R is all of A × A: 6 × 6 = 36 pairs, and every element is both a first and a second entry.</p></div></details>
    <div class="fa">Answer: Domain = <b>{1, 2, 3, 4, 5, 6}</b>; Range = <b>{1, 2, 3, 4, 5, 6}</b></div></div></div>
 
  <h3 class="sh" id="case">📊 Case studies</h3>
@@ -120,15 +135,19 @@
  <div class="ex bq" id="case-q9"><div class="q"><span class="qn">9</span><span>Train times (in hours) as rational numbers; R = {(a, b) : a, b ∈ Q, a − b ∈ Z} ("synchronized" times). (i) Does (a, b) ∈ R imply (b, a) ∈ R? (ii) Do (a, b) ∈ R and (b, c) ∈ R imply (a, c) ∈ R?</span></div>
   <div class="sol"><p><b>(i)</b> Let (a, b) ∈ R, so a − b = k for some integer k. Then b − a = −k, also an integer. So (b, a) ∈ R. <b>Yes.</b></p>
    <p>Example: a = 7.5 (7:30), b = 4.5 (4:30): a − b = 3 and b − a = −3, both whole numbers of hours.</p>
+   <details class="why"><summary>Why is −k an integer?</summary><div class="wt"><p>b − a = −(a − b) = −k. The negative of an integer is an integer (−3, −1, 0, 2, …), so b − a ∈ Z.</p></div></details>
    <p><b>(ii)</b> Let a − b = k and b − c = m, with k, m integers. Then a − c = (a − b) + (b − c) = k + m, an integer. So (a, c) ∈ R. <b>Yes.</b></p>
    <p>Example: 7.5, 4.5, 1.5: differences 3 and 3, and 7.5 − 1.5 = 6.</p>
+   <details class="why"><summary>Why split a − c into two parts?</summary><div class="wt"><p>Subtract and add b: a − c = a − b + b − c = (a − b) + (b − c). This brings in the two differences we already know.</p><p>They are k and m, and the sum of two integers is an integer, so a − c ∈ Z.</p></div></details>
    <div class="fa">Answer: (i) <b>Yes</b> (b − a = −(a − b) ∈ Z) (ii) <b>Yes</b> (a − c = (a − b) + (b − c) ∈ Z)</div></div></div>
 
  <div class="ex bq" id="case-q10"><div class="q"><span class="qn">10</span><span>Zones Z = {R, A, S, H, U}; Route = {(R, A), (R, S), (A, H), (S, H), (S, U), (H, U), (U, R)}; B = {R, A, S}, C = {H, U}. (i) Domain and range of Route (ii) n(B × C) (iii) B × C in roster form, and how many of its pairs are already routes (iv) pairs of B × C not yet in Route.</span></div>
   <div class="sol"><p><b>(i)</b> First entries: R, A, S, H, U → domain = {R, A, S, H, U}. Second entries: A, S, H, U, R → range = {R, A, S, H, U}. Every zone has a bus out and a bus in.</p>
+   <details class="why"><summary>How do we read domain and range from Route?</summary><div class="wt"><p>First entries in order: R, R, A, S, S, H, U. Writing each zone once: {R, A, S, H, U}.</p><p>Second entries: A, S, H, H, U, U, R, i.e. {A, S, H, U, R}, the same five zones.</p></div></details>
    <p><b>(ii)</b> n(B × C) = 3 × 2 = 6.</p>
    <p><b>(iii)</b> B × C = {(R, H), (R, U), (A, H), (A, U), (S, H), (S, U)}. Already in Route: (A, H), (S, H), (S, U) → 3 pairs.</p>
    <p><b>(iv)</b> The other 3 pairs are not yet routes: (R, H), (R, U), (A, U). These are the 3 new routes to add.</p>
+   <details class="why"><summary>How do we find which pairs are routes?</summary><div class="wt"><p>Write B × C with the odometer method: R with H and U, A with H and U, S with H and U.</p><p>Tick each against the Route list: (A, H), (S, H), (S, U) are there; (R, H), (R, U), (A, U) are not.</p></div></details>
    <div class="bk">📕 Book note: the case says the relation is "on set A"; it means the set of zones Z (A is also the name of the Airport zone).</div>
    <div class="fa">Answer: (i) Domain = Range = <b>{R, A, S, H, U}</b> (ii) <b>6</b> (iii) B × C = {(R, H), (R, U), (A, H), (A, U), (S, H), (S, U)}; <b>3</b> already present: (A, H), (S, H), (S, U) (iv) <b>(R, H), (R, U), (A, U)</b></div></div></div>
 
@@ -138,15 +157,18 @@
 
  <div class="ex bq" id="ar-q11"><div class="q"><span class="qn">11</span><span>A: If A = {1, 2}, B = {3, 4}, the number of relations from A to B is 16. R: The number of relations from A to B is 2<sup>n</sup>, where n = n(A × B).</span></div>
   <div class="sol"><p>R is true: a relation is any subset of A × B. Here n(A × B) = 2 × 2 = 4, so by R there are 2<sup>4</sup> = 16 relations. A is true and follows from R.</p>
+   <details class="why"><summary>Why (a), not (b)?</summary><div class="wt"><p>The 16 in A is worked out with exactly the formula in R (2<sup>n</sup> with n = 4). When R is the rule that gives A, the answer is (a).</p></div></details>
    <div class="fa">Answer: <b>(a)</b></div></div></div>
 
  <div class="ex bq" id="ar-q12"><div class="q"><span class="qn">12</span><span>A: For finite non-empty sets A and B, n(A × B) = n(B × A). R: For any two sets, A × B = B × A.</span></div>
   <div class="sol"><p>A is true: both equal n(A) × n(B).</p>
    <p>R is false: order matters in a pair. E.g. A = {1}, B = {2}: A × B = {(1, 2)} but B × A = {(2, 1)}. They are equal only when A = B (or one set is empty).</p>
+   <details class="why"><summary>How can A be true if R is false?</summary><div class="wt"><p>A only counts pairs: n(A × B) = pq and n(B × A) = qp, and pq = qp. R says the sets themselves are equal, which needs the very same pairs.</p><p>Same number of pairs, different pairs: A true, R false, so (c).</p></div></details>
    <div class="fa">Answer: <b>(c)</b></div></div></div>
 
  <div class="ex bq" id="ar-q13"><div class="q"><span class="qn">13</span><span>A: R = {(1, 2), (2, 3)} on A = {1, 2, 3} has domain {1, 2} and range {1, 2, 3}. R: The domain is the set of first entries and the range the set of second entries.</span></div>
   <div class="sol"><p>By R (a true definition): domain = {1, 2} ✓, but range = second entries = <b>{2, 3}</b>, not {1, 2, 3}. ({1, 2, 3} is the codomain.) So A is false.</p>
+   <details class="why"><summary>Why is {1, 2, 3} wrong?</summary><div class="wt"><p>The second entries of (1, 2) and (2, 3) are 2 and 3. Nothing is related to 1, so 1 is not in the range.</p><p>{1, 2, 3} is the whole set (the codomain). A is false while R is a true definition: (d).</p></div></details>
    <div class="fa">Answer: <b>(d)</b></div></div></div>
 </section>
 

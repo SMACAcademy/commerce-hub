@@ -37,17 +37,21 @@
  <div class="ex bq" id="ex-7-1-q1"><div class="q"><span class="qn">1</span><span>Present value of ₹80 paid at the end of every 6 months for ever; money is worth 4% compounded semi-annually.</span></div>
   <div class="sol"><p>Payments at the <b>end</b> of each period ⇒ perpetuity of the first type.</p>
    <p>R = 80, i = <span class="fr"><span>0.04</span><span>2</span></span> = 0.02 per half-year.</p>
+    <details class="why"><summary>Why divide 4% by 2?</summary><div class="wt"><p>The ₹80 comes every 6 months, so the rate must also be <b>per 6 months</b>. "4% compounded semi-annually" means 4% a year added in two halves: 4% ÷ 2 = 2% per half-year = 0.02.</p><p>Rule: i = annual rate ÷ number of payments in a year (here 2).</p></div></details>
    <p>P = <span class="fr"><span>R</span><span>i</span></span> = <span class="fr"><span>80</span><span>0.02</span></span> = 4,000</p>
+    <details class="why"><summary>Why is P = R ÷ i?</summary><div class="wt"><p>Put ₹P in the bank at 2% per half-year. Every half-year it earns P × 0.02 in interest. If that interest is exactly the ₹80 payment, we can pay ₹80 for ever and never touch P.</p><p>So P × 0.02 = 80, i.e. P = <span class="fr"><span>80</span><span>0.02</span></span> = 4,000. Check: 2% of 4,000 = 80 ✓.</p></div></details>
    <div class="fa">Answer: Present value = <b>₹4,000</b></div></div></div>
 
  <div class="ex bq" id="ex-7-1-q2"><div class="q"><span class="qn">2</span><span>Present value of ₹1,800 paid at the end of every quarter for ever; money is worth 5% compounded quarterly.</span></div>
   <div class="sol"><p>R = 1,800, i = <span class="fr"><span>0.05</span><span>4</span></span> = 0.0125 per quarter.</p>
    <p>P = <span class="fr"><span>R</span><span>i</span></span> = <span class="fr"><span>1800</span><span>0.0125</span></span> = 1,44,000</p>
+    <details class="why"><summary>How do we get 1,44,000?</summary><div class="wt"><p>Payments are quarterly, so i = 5% ÷ 4 = 1.25% = 0.0125 per quarter.</p><p>Dividing by 0.0125 is the same as multiplying by 80 (because 0.0125 × 80 = 1). So 1,800 ÷ 0.0125 = 1,800 × 80 = 1,44,000. Check: 1.25% of 1,44,000 = 1,800 ✓.</p></div></details>
    <div class="fa">Answer: Present value = <b>₹1,44,000</b></div></div></div>
 
  <div class="ex bq" id="ex-7-1-q3"><div class="q"><span class="qn">3</span><span>The cash equivalent (present value) of a perpetuity of ₹300 at the end of each quarter is ₹24,000. Find the rate compounded quarterly.</span></div>
   <div class="sol"><p>Let r = annual rate compounded quarterly, so i = r/4 per quarter.</p>
    <p>P = <span class="fr"><span>R</span><span>i</span></span> ⇒ i = <span class="fr"><span>R</span><span>P</span></span> = <span class="fr"><span>300</span><span>24000</span></span> = 0.0125 per quarter</p>
+    <details class="why"><summary>How do we get i = R ÷ P?</summary><div class="wt"><p>Start from P = <span class="fr"><span>R</span><span>i</span></span>. Multiply both sides by i: P × i = R. Divide both sides by P: i = <span class="fr"><span>R</span><span>P</span></span>.</p><p>With the numbers: i = <span class="fr"><span>300</span><span>24000</span></span> = <span class="fr"><span>1</span><span>80</span></span> = 0.0125, i.e. 1.25% per quarter.</p></div></details>
    <p>r = 4 × 0.0125 = 0.05 = 5%</p>
    <div class="trap"><h4>🪤 Trap</h4>0.0125 is the rate <b>per quarter</b>. The question asks for the annual rate compounded quarterly, so multiply by 4.</div>
    <div class="fa">Answer: Rate = <b>5% p.a. compounded quarterly</b></div></div></div>
@@ -56,18 +60,23 @@
   <div class="sol"><p>Payment at the <b>beginning</b> ⇒ one payment now plus an ordinary perpetuity: P = R + <span class="fr"><span>R</span><span>i</span></span>.</p>
    <p>R = 780, i = 0.06 ("6% effective" = 6% compounded once a year).</p>
    <p>P = 780 + <span class="fr"><span>780</span><span>0.06</span></span> = 780 + 13,000 = 13,780</p>
+    <details class="why"><summary>Why add one ₹780 in front?</summary><div class="wt"><p>The first ₹780 is paid <b>today</b>, so its present value is the full ₹780 — no discounting.</p><p>The rest (₹780 at the start of every later year) begin one year from now, which is an ordinary perpetuity worth <span class="fr"><span>R</span><span>i</span></span> = <span class="fr"><span>780</span><span>0.06</span></span> = 13,000. Total = 780 + 13,000 = 13,780.</p></div></details>
    <div class="fa">Answer: Present value = <b>₹13,780</b></div></div></div>
 
  <div class="ex bq" id="ex-7-1-q5"><div class="q"><span class="qn">5</span><span>The present value of a perpetual income of ₹x at the end of each 6 months is ₹36,000. Find x if money is worth 6% compounded semi-annually.</span></div>
   <div class="sol"><p>P = 36,000, i = <span class="fr"><span>0.06</span><span>2</span></span> = 0.03 per half-year.</p>
    <p>P = <span class="fr"><span>x</span><span>i</span></span> ⇒ x = P × i = 36,000 × 0.03 = 1,080</p>
+    <details class="why"><summary>Why x = P × i?</summary><div class="wt"><p>The formula is P = <span class="fr"><span>x</span><span>i</span></span>. Multiply both sides by i to get x on its own: x = P × i.</p><p>i = 6% ÷ 2 = 3% per half-year, so x = 3% of 36,000 = 1,080. Check: <span class="fr"><span>1080</span><span>0.03</span></span> = 36,000 ✓.</p></div></details>
    <div class="fa">Answer: x = <b>₹1,080</b> every six months</div></div></div>
 
  <div class="ex bq" id="ex-7-1-q6"><div class="q"><span class="qn">6</span><span>You need ₹20,000 for your daughter's education. How much must you set aside each quarter for 10 years at 6% compounded quarterly?</span></div>
   <div class="sol"><p>This is a <b>sinking fund</b>; deposits are taken at the end of each quarter (ordinary annuity, as in the book's Examples 6–7).</p>
    <p>A = 20,000, i = <span class="fr"><span>0.06</span><span>4</span></span> = 0.015, n = 10 × 4 = 40 quarters.</p>
+    <details class="why"><summary>Why i = 0.015 and n = 40?</summary><div class="wt"><p>The money is put in every quarter, so both i and n are counted in quarters: i = 6% ÷ 4 = 1.5% = 0.015, and 10 years × 4 quarters = 40 deposits.</p></div></details>
    <p>(1.015)<sup>40</sup> = 1.814018 ⇒ s(40, 0.015) = <span class="fr"><span>1.814018 − 1</span><span>0.015</span></span> = 54.267894</p>
+    <details class="why"><summary>What is s(40, 0.015)?</summary><div class="wt"><p>s(n, i) is what ₹1 put in at the end of every period grows to after n periods: s(n, i) = <span class="fr"><span>(1 + i)<sup>n</sup> − 1</span><span>i</span></span>.</p><p>Here (1.015)<sup>40</sup> = 1.814018, so the top is 1.814018 − 1 = 0.814018, and 0.814018 ÷ 0.015 = 54.267894. So ₹1 a quarter becomes about ₹54.27.</p></div></details>
    <p>R = <span class="fr"><span>A</span><span>s(n, i)</span></span> = <span class="fr"><span>20000</span><span>54.267894</span></span> = 368.54</p>
+    <details class="why"><summary>Why divide A by s(n, i)?</summary><div class="wt"><p>A sinking fund must <b>grow to</b> A, so A = R · s(n, i). Divide both sides by s(n, i): R = <span class="fr"><span>A</span><span>s(n, i)</span></span>.</p><p>If ₹1 a quarter grows to 54.267894, the deposit needed for 20,000 is 20,000 ÷ 54.267894 = 368.54.</p></div></details>
    <p>Check: 368.54 × 54.267894 ≈ 20,000. ✓</p>
    <div class="bk">📕 Book note: the key prints <b>₹373.60</b>. That figure needs (1.015)<sup>40</sup> ≈ 1.8030, but (1.015)<sup>40</sup> = 1.8140, so the key's power is wrong. Even with deposits at the beginning of each quarter the answer would be ₹363.10, not ₹373.60. The correct quarterly deposit is <b>₹368.54</b>.</div>
    <div class="fa">Answer: Set aside <b>₹368.54</b> at the end of every quarter</div></div></div>
@@ -76,20 +85,24 @@
   <div class="sol"><p>Yearly deposits at the end of each year: A = 1,00,000, i = 0.04, n = 25.</p>
    <p>(1.04)<sup>25</sup> = 2.665836 ⇒ s(25, 0.04) = <span class="fr"><span>2.665836 − 1</span><span>0.04</span></span> = 41.645908</p>
    <p>R = <span class="fr"><span>100000</span><span>41.645908</span></span> = 2,401.20</p>
+    <details class="why"><summary>How do we reach R = 2,401.20?</summary><div class="wt"><p>Yearly deposits, so i = 0.04 and n = 25. s(25, 0.04) = <span class="fr"><span>(1.04)<sup>25</sup> − 1</span><span>0.04</span></span> = <span class="fr"><span>1.665836</span><span>0.04</span></span> = 41.645908.</p><p>A = R · s(n, i), so R = 1,00,000 ÷ 41.645908 = 2,401.20. In 25 years the fund collects 25 × 2,401.20 = 60,030 in deposits; interest supplies the rest of the 1,00,000.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹2,408.19</b>, which comes from taking (1.04)<sup>25</sup> ≈ 2.6610 (a rounding slip; the true value is 2.665836). The correct yearly amount is <b>₹2,401.20</b>.</div>
    <div class="fa">Answer: Keep aside <b>₹2,401.20</b> each year</div></div></div>
 
  <div class="ex bq" id="ex-7-1-q8"><div class="q"><span class="qn">8</span><span>A machine costs ₹1,00,000, life 12 years, scrap ₹5,000. Yearly sinking fund (end of each year) at 5% effective to replace it. Find the yearly amount.</span></div>
   <div class="sol"><p>Amount needed = cost of the new machine − scrap value = 1,00,000 − 5,000 = 95,000 (the new model is taken to cost the same).</p>
+    <details class="why"><summary>Why subtract the scrap value?</summary><div class="wt"><p>When the old machine is replaced, it is sold for its scrap value ₹5,000. That money pays part of the new machine, so the fund has to supply only the rest: 1,00,000 − 5,000 = 95,000.</p></div></details>
    <p>A = 95,000, i = 0.05, n = 12.</p>
    <p>(1.05)<sup>12</sup> = 1.795856 ⇒ s(12, 0.05) = <span class="fr"><span>1.795856 − 1</span><span>0.05</span></span> = 15.917127</p>
    <p>R = <span class="fr"><span>95000</span><span>15.917127</span></span> = 5,968.41</p>
+    <details class="why"><summary>How do we reach 5,968.41?</summary><div class="wt"><p>(1.05)<sup>12</sup> = 1.795856, so s(12, 0.05) = <span class="fr"><span>0.795856</span><span>0.05</span></span> = 15.917127: ₹1 a year for 12 years grows to about ₹15.92.</p><p>R = <span class="fr"><span>A</span><span>s(n, i)</span></span> = 95,000 ÷ 15.917127 = 5,968.41.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹5,968.8</b>, a rounding difference from a shortened table value of s(12, 0.05) (about 15.916). With s(12, 0.05) = 15.917127 the amount is <b>₹5,968.41</b>.</div>
    <div class="fa">Answer: Set aside <b>₹5,968.41</b> at the end of each year</div></div></div>
 
  <div class="ex bq" id="ex-7-1-q9"><div class="q"><span class="qn">9</span><span>A ₹50,000 machine is replaced after 10 years; salvage ₹5,000; new machine costs the same. Equal deposits at the end of each quarter earn 8% compounded quarterly. Find each deposit.</span></div>
   <div class="sol"><p>Fund needed = replacement cost − salvage value = 50,000 − 5,000 = 45,000.</p>
    <p>i = <span class="fr"><span>0.08</span><span>4</span></span> = 0.02, n = 10 × 4 = 40 quarters.</p>
+    <details class="why"><summary>Why i = 0.02 and n = 40?</summary><div class="wt"><p>Deposits are made every quarter, so use the rate per quarter, 8% ÷ 4 = 2% = 0.02, and count quarters: 10 × 4 = 40.</p><p>The fund needed is 50,000 − 5,000 = 45,000 because the old machine's salvage ₹5,000 pays part of the new one. Then R = 45,000 ÷ s(40, 0.02) = 45,000 ÷ 60.401983 = 745.01.</p></div></details>
    <p>(1.02)<sup>40</sup> = 2.208040 ⇒ s(40, 0.02) = <span class="fr"><span>2.208040 − 1</span><span>0.02</span></span> = 60.401983</p>
    <p>R = <span class="fr"><span>45000</span><span>60.401983</span></span> = 745.01</p>
    <div class="fa">Answer: Each quarterly deposit = <b>₹745.01</b> (≈ ₹745)</div></div></div>
@@ -102,22 +115,29 @@
  <div class="ex bq" id="ex-7-2-q1"><div class="q"><span class="qn">1</span><span>Face value ₹1,000, redeemable at par in 15 years, nominal (coupon) rate 10% p.a. Find the price to yield 8% effective.</span></div>
   <div class="sol"><p>R = 10% of 1,000 = 100 a year; C = 1,000; i = 0.08; n = 15.</p>
    <p>(1.08)<sup>−15</sup> = 0.315242 ⇒ a(15, 0.08) = <span class="fr"><span>1 − 0.315242</span><span>0.08</span></span> = 8.559479</p>
+    <details class="why"><summary>What are (1.08)<sup>−15</sup> and a(15, 0.08)?</summary><div class="wt"><p>(1.08)<sup>−15</sup> = <span class="fr"><span>1</span><span>(1.08)<sup>15</sup></span></span> = <span class="fr"><span>1</span><span>3.172169</span></span> = 0.315242: the value today of ₹1 paid 15 years from now at 8%.</p><p>a(n, i) = <span class="fr"><span>1 − (1 + i)<sup>−n</sup></span><span>i</span></span> is the value today of ₹1 paid at the end of every year for n years: <span class="fr"><span>0.684758</span><span>0.08</span></span> = 8.559479.</p></div></details>
    <p>V = 100 × 8.559479 + 1,000 × 0.315242 = 855.95 + 315.24 = 1,171.19</p>
+    <details class="why"><summary>Why does V have two parts?</summary><div class="wt"><p>The bond pays two kinds of money: a coupon of ₹100 every year for 15 years (an annuity, value today 100 × a(15, 0.08)) and ₹1,000 once at the end (a single sum, value today 1,000 × (1.08)<sup>−15</sup>).</p><p>Price = value today of everything it pays: 100 × 8.559479 = 855.95 and 1,000 × 0.315242 = 315.24; total 1,171.19.</p></div></details>
    <p>Yield 8% &lt; coupon 10% ⇒ premium, as expected.</p>
    <div class="fa">Answer: Price = <b>₹1,171.19</b></div></div></div>
 
  <div class="ex bq" id="ex-7-2-q2"><div class="q"><span class="qn">2</span><span>Face value ₹1,000, redeemable after 12 years at a 15% premium, annual coupon 8%. Find the purchase price to yield 10% p.a. effective.</span></div>
   <div class="sol"><p>R = 8% of 1,000 = 80 (coupon is always on the face value); C = 1.15 × 1,000 = 1,150; i = 0.10; n = 12.</p>
+    <details class="why"><summary>Why is C = 1,150?</summary><div class="wt"><p>"Redeemable at a 15% premium" means the holder gets back the face value plus 15% of it: 1,000 + 150 = 1,150 = 1.15 × 1,000.</p><p>The coupon does not change: it is always the coupon rate on the <b>face value</b>, 8% of 1,000 = 80.</p></div></details>
    <p>(1.1)<sup>−12</sup> = 0.318631 ⇒ a(12, 0.10) = <span class="fr"><span>1 − 0.318631</span><span>0.10</span></span> = 6.813692</p>
    <p>V = 80 × 6.813692 + 1,150 × 0.318631 = 545.10 + 366.43 = 911.53</p>
+    <details class="why"><summary>How do the two parts come out?</summary><div class="wt"><p>Coupons: 80 × a(12, 0.10) = 80 × 6.813692 = 545.10. Redemption: 1,150 × (1.1)<sup>−12</sup> = 1,150 × 0.318631 = 366.43.</p><p>Price = 545.10 + 366.43 = 911.53. The buyer wants 10% a year but the coupon gives only 8%, so the bond must be bought cheap.</p></div></details>
    <div class="trap"><h4>🪤 Trap</h4>The premium changes only the <b>redemption price C</b>. The coupon is still 8% of the face value ₹1,000, not of ₹1,150.</div>
    <div class="fa">Answer: Purchase price = <b>₹911.53</b></div></div></div>
 
  <div class="ex bq" id="ex-7-2-q3"><div class="q"><span class="qn">3</span><span>5-year bond, face value ₹1,00,000 at par, coupon 12% p.a. paid half-yearly. The investor's minimum yield is 6.75%. Find the fair value.</span></div>
   <div class="sol"><p>Coupon per half-year R = <span class="fr"><span>12%</span><span>2</span></span> × 1,00,000 = 6,000; C = 1,00,000; n = 5 × 2 = 10 half-years.</p>
+    <details class="why"><summary>Why 6,000 and 10 periods?</summary><div class="wt"><p>Coupons are paid twice a year, so each payment is half the yearly coupon: 12% ÷ 2 = 6% of 1,00,000 = 6,000.</p><p>Five years have 5 × 2 = 10 half-years, so there are 10 coupons.</p></div></details>
    <p>Yield 6.75% p.a. compounded half-yearly ⇒ i = <span class="fr"><span>0.0675</span><span>2</span></span> = 0.03375 per half-year.</p>
+    <details class="why"><summary>Why halve the 6.75%?</summary><div class="wt"><p>A yield is quoted <b>per year</b>. With half-yearly compounding, each half-year earns half of it: 6.75% ÷ 2 = 3.375% = 0.03375.</p><p>Rule: when coupons are half-yearly, halve both the coupon rate and the yield rate, and double n.</p></div></details>
    <p>(1.03375)<sup>−10</sup> = 0.717538 ⇒ a(10, 0.03375) = <span class="fr"><span>1 − 0.717538</span><span>0.03375</span></span> = 8.369251</p>
    <p>V = 6,000 × 8.369251 + 1,00,000 × 0.717538 = 50,215.51 + 71,753.78 = 1,21,969.29</p>
+    <details class="why"><summary>How do the two parts come out?</summary><div class="wt"><p>Coupons: 6,000 × 8.369251 = 50,215.51. Redemption: 1,00,000 × (1.03375)<sup>−10</sup> = 1,00,000 × 0.7175378 = 71,753.78 (keep 7 decimals of the power for this large face value).</p><p>Total = 50,215.51 + 71,753.78 = 1,21,969.29.</p></div></details>
    <p>Yield 6.75% is well below the 12% coupon, so the bond must be worth <b>more</b> than its face value.</p>
    <div class="bk">📕 Book note: the key prints <b>₹94,671</b>. That value comes from using 6.75% as the rate <b>per half-year</b> (i = 0.0675, i.e. 13.5% a year): 6,000 × 7.1055 + 1,00,000 × 0.5204 ≈ 94,671. A yield is quoted per year, and a value below par is impossible when the yield (6.75%) is lower than the coupon (12%). The fair value is <b>₹1,21,969.29</b>.</div>
    <div class="fa">Answer: Fair value ≈ <b>₹1,21,969</b> (₹1,21,969.29)</div></div></div>
@@ -125,13 +145,17 @@
  <div class="ex bq" id="ex-7-2-q4"><div class="q"><span class="qn">4</span><span>Face value ₹1,000, matures in 10 years, coupon 5% p.a. paid half-yearly. Price ₹950. Find the YTM.</span></div>
   <div class="sol"><p>R = 2.5% of 1,000 = 25 per half-year; C = 1,000; n = 20 half-years; V = 950. Find the half-yearly yield i with</p>
    <p>950 = 25 · a(20, i) + 1,000 (1 + i)<sup>−20</sup></p>
+    <details class="why"><summary>Why can we not solve this directly?</summary><div class="wt"><p>Price = value today of the 20 coupons of ₹25 + value today of ₹1,000 at the end, worked at the unknown yield i.</p><p>But i sits inside powers like (1 + i)<sup>−20</sup>, so no simple algebra gives i. We try values of i until the value comes out ₹950.</p></div></details>
    <p>The price is below par, so the yield is <b>above</b> the coupon rate 2.5% per half-year. Try values of i:</p>
    <div class="tw"><table><tr><th>i (per half-year)</th><th>(1 + i)<sup>−20</sup></th><th>a(20, i)</th><th>Value V (₹)</th></tr>
     <tr><td>0.025</td><td>0.610271</td><td>15.589162</td><td>1,000.00</td></tr>
     <tr><td>0.028</td><td>0.575622</td><td>15.156342</td><td>954.53</td></tr>
     <tr><td>0.0285</td><td>0.570051</td><td>15.085913</td><td>947.20</td></tr></table></div>
+    <details class="why"><summary>How is a row of the table worked?</summary><div class="wt"><p>Take i = 0.028: (1.028)<sup>−20</sup> = 0.575622 and a(20, 0.028) = <span class="fr"><span>1 − 0.575622</span><span>0.028</span></span> = 15.156342.</p><p>V = 25 × 15.156342 + 1,000 × 0.575622 = 378.91 + 575.62 = 954.53. A bigger i gives a smaller V, so to come down to 950 we need i a little above 0.028.</p></div></details>
    <p>₹950 lies between 954.53 and 947.20. Interpolate: i ≈ 0.028 + <span class="fr"><span>954.53 − 950</span><span>954.53 − 947.20</span></span> × 0.0005 = 0.028 + 0.000309 = 0.028309 (2.83% per half-year).</p>
+    <details class="why"><summary>How does the interpolation work?</summary><div class="wt"><p>From i = 0.028 to 0.0285 (a step of 0.0005) the value falls by 954.53 − 947.20 = 7.33. We need it to fall only 954.53 − 950 = 4.53.</p><p>That is <span class="fr"><span>4.53</span><span>7.33</span></span> = 0.618 of the step, so i ≈ 0.028 + 0.618 × 0.0005 = 0.028 + 0.000309 = 0.028309.</p></div></details>
    <p>YTM (annual, compounded half-yearly) = 2 × 2.8309% = 5.66%.</p>
+    <details class="why"><summary>Why multiply by 2?</summary><div class="wt"><p>2.8309% is the yield for <b>one half-year</b>. A YTM is quoted per year, compounded half-yearly, so it is 2 × the half-yearly rate: 2 × 2.8309% = 5.66%.</p></div></details>
    <div class="tip"><h4>💡 Quick estimate</h4>Approximate yield per period ≈ <span class="fr"><span>R + (F − V)/n</span><span>(F + V)/2</span></span> = <span class="fr"><span>25 + 50/20</span><span>975</span></span> = 2.82% ⇒ about 5.64% a year: a good check on the trial values.</div>
    <div class="fa">Answer: YTM ≈ <b>5.66% p.a.</b> (2.83% per half-year)</div></div></div>
 
@@ -139,6 +163,7 @@
   <div class="sol"><p>R = 11% of 1,000 = 110; C = 1,000; i = 0.08; n = 10.</p>
    <p>(1.08)<sup>−10</sup> = 0.463193 ⇒ a(10, 0.08) = <span class="fr"><span>1 − 0.463193</span><span>0.08</span></span> = 6.710081</p>
    <p>V = 110 × 6.710081 + 1,000 × 0.463193 = 738.11 + 463.19 = 1,201.30</p>
+    <details class="why"><summary>How do the two parts come out?</summary><div class="wt"><p>Coupons: 110 × a(10, 0.08) = 110 × 6.710081 = 738.11. Redemption: 1,000 × (1.08)<sup>−10</sup> = 1,000 × 0.463193 = 463.19.</p><p>Price = 1,201.30. Sense check: the buyer wants only 8% but the coupon pays 11%, so the bond costs more than ₹1,000 (a premium).</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹1,201.20</b>; recomputing gives <b>₹1,201.30</b> (the key's last figure is a rounding slip).</div>
    <div class="fa">Answer: Price = <b>₹1,201.30</b></div></div></div>
 
@@ -146,6 +171,7 @@
   <div class="sol"><p>R = 10% of 1,000 = 100; C = 1,000; i = 0.11; n = 5.</p>
    <p>(1.11)<sup>−5</sup> = 0.593451 ⇒ a(5, 0.11) = <span class="fr"><span>1 − 0.593451</span><span>0.11</span></span> = 3.695897</p>
    <p>V = 100 × 3.695897 + 1,000 × 0.593451 = 369.59 + 593.45 = 963.04</p>
+    <details class="why"><summary>Where do 0.593451 and 3.695897 come from?</summary><div class="wt"><p>(1.11)<sup>5</sup> = 1.685058, so (1.11)<sup>−5</sup> = <span class="fr"><span>1</span><span>1.685058</span></span> = 0.593451. Then a(5, 0.11) = <span class="fr"><span>1 − 0.593451</span><span>0.11</span></span> = <span class="fr"><span>0.406549</span><span>0.11</span></span> = 3.695897.</p><p>V = 100 × 3.695897 + 1,000 × 0.593451 = 369.59 + 593.45 = 963.04.</p></div></details>
    <p>YTM 11% &gt; coupon 10% ⇒ discount, as expected.</p>
    <div class="bk">📕 Book note: the key has no line 6; its line 5 prints two figures, "₹1,201.20 ₹963". The second one, <b>₹963</b>, is the answer to Q6.</div>
    <div class="fa">Answer: Value of the bond = <b>₹963.04</b> (≈ ₹963)</div></div></div>
@@ -157,14 +183,18 @@
 
  <div class="ex bq" id="ex-7-3-q1"><div class="q"><span class="qn">1</span><span>Mohan borrows ₹5,00,000 at 8% p.a. for 6 years. Find the EMI by the flat-rate method.</span></div>
   <div class="sol"><p>P = 5,00,000. Interest on the whole loan for the whole term: I = 5,00,000 × <span class="fr"><span>8</span><span>100</span></span> × 6 = 2,40,000.</p>
+    <details class="why"><summary>Why interest on the whole ₹5,00,000?</summary><div class="wt"><p>In the <b>flat-rate</b> method the interest is simple interest on the <b>original</b> loan for the full term, even though the loan is being repaid month by month.</p><p>I = P × r × t = 5,00,000 × 0.08 × 6 = 2,40,000 (t in years).</p></div></details>
    <p>n = 6 × 12 = 72 months.</p>
    <p>EMI = <span class="fr"><span>P + I</span><span>n</span></span> = <span class="fr"><span>5,00,000 + 2,40,000</span><span>72</span></span> = <span class="fr"><span>7,40,000</span><span>72</span></span> = 10,277.78</p>
+    <details class="why"><summary>Why divide by 72?</summary><div class="wt"><p>The borrower repays the loan and the interest together, 5,00,000 + 2,40,000 = 7,40,000, in equal monthly parts. 6 years = 72 months.</p><p>7,40,000 ÷ 72 = 10,277.78 (to paise).</p></div></details>
    <div class="fa">Answer: EMI = <b>₹10,277.78</b> (≈ ₹10,278)</div></div></div>
 
  <div class="ex bq" id="ex-7-3-q2"><div class="q"><span class="qn">2</span><span>XYZ company borrows ₹3,00,000 at 7% p.a. for 4 years. Find the EMI by the reducing-balance method.</span></div>
   <div class="sol"><p>P = 3,00,000; i = <span class="fr"><span>0.07</span><span>12</span></span> = 0.0058333 per month; n = 4 × 12 = 48.</p>
+    <details class="why"><summary>Why 0.07 ÷ 12 and 48?</summary><div class="wt"><p>EMIs are paid every month, so the rate must be per month: 7% ÷ 12 = 0.0058333… (keep it unrounded), and n counts months: 4 × 12 = 48.</p></div></details>
    <p>(1.0058333)<sup>48</sup> = 1.322054</p>
    <p>EMI = <span class="fr"><span>P · i · (1 + i)<sup>n</sup></span><span>(1 + i)<sup>n</sup> − 1</span></span> = <span class="fr"><span>3,00,000 × 0.0058333 × 1.322054</span><span>0.322054</span></span> = 7,183.87</p>
+    <details class="why"><summary>How does the EMI come out?</summary><div class="wt"><p>P × i = 3,00,000 × <span class="fr"><span>0.07</span><span>12</span></span> = 1,750 exactly. Top: 1,750 × 1.322054 = 2,313.59. Bottom: 1.322054 − 1 = 0.322054.</p><p>EMI = 2,313.59 ÷ 0.322054 = 7,183.87.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹7,179</b>. That is close to what you get if 0.07/12 is cut to 0.0058 (₹7,178.31) instead of 0.0058333…. Keep the monthly rate unrounded: the EMI is <b>₹7,183.87</b>.</div>
    <div class="fa">Answer: EMI = <b>₹7,183.87</b> (≈ ₹7,184)</div></div></div>
 
@@ -172,13 +202,16 @@
   <div class="sol"><p>P = 6,00,000; i = <span class="fr"><span>0.09</span><span>12</span></span> = 0.0075; n = 60.</p>
    <p>(1.0075)<sup>60</sup> = 1.565681</p>
    <p>EMI = <span class="fr"><span>6,00,000 × 0.0075 × 1.565681</span><span>0.565681</span></span> = 12,455.01</p>
+    <details class="why"><summary>How does the EMI come out?</summary><div class="wt"><p>i = 9% ÷ 12 = 0.0075 a month, n = 5 × 12 = 60. P × i = 6,00,000 × 0.0075 = 4,500.</p><p>Top: 4,500 × 1.565681 = 7,045.56. Bottom: 1.565681 − 1 = 0.565681. EMI = 7,045.56 ÷ 0.565681 = 12,455.01.</p></div></details>
    <div class="fa">Answer: EMI = <b>₹12,455.01</b> (≈ ₹12,455)</div></div></div>
 
  <div class="ex bq" id="ex-7-3-q4"><div class="q"><span class="qn">4</span><span>A person amortizes a loan of ₹1,50,000 for a new home by a 10-year mortgage at 12% compounded monthly. Find (i) the monthly payment (ii) the total interest paid. [Given a(120, 0.01) = 69.6891 — see the Book note.]</span></div>
   <div class="sol"><p>P = 1,50,000; i = <span class="fr"><span>0.12</span><span>12</span></span> = 0.01; n = 120.</p>
    <p>(1.01)<sup>120</sup> = 3.300387</p>
    <p><b>(i)</b> R = <span class="fr"><span>1,50,000 × 0.01 × 3.300387</span><span>2.300387</span></span> = 2,152.06</p>
+    <details class="why"><summary>How does R come out?</summary><div class="wt"><p>i = 12% ÷ 12 = 0.01 a month, n = 10 × 12 = 120. P × i = 1,50,000 × 0.01 = 1,500.</p><p>Top: 1,500 × 3.300387 = 4,950.58. Bottom: 3.300387 − 1 = 2.300387. R = 4,950.58 ÷ 2.300387 = 2,152.06.</p></div></details>
    <p><b>(ii)</b> Total interest = nR − P = 120 × 2,152.06 − 1,50,000 = 2,58,247.20 − 1,50,000 = 1,08,247.20</p>
+    <details class="why"><summary>Why is total interest = nR − P?</summary><div class="wt"><p>Over the loan the person pays 120 EMIs: 120 × 2,152.06 = 2,58,247.20 in all. Of that, ₹1,50,000 just returns the money borrowed.</p><p>Whatever is paid beyond the loan is interest: 2,58,247.20 − 1,50,000 = 1,08,247.20.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹2,152.42</b> and <b>₹1,08,290.4</b> (= 120 × 2,152.42 − 1,50,000). The EMI 2,152.42 comes from the factor printed in the question, a(120, 0.01) = 69.6891 (1,50,000 ÷ 69.6891 = 2,152.42), but that factor is wrong: a(120, 0.01) = [1 − (1.01)<sup>−120</sup>] ÷ 0.01 = <b>69.7005</b>. With it (or with (1.01)<sup>120</sup> = 3.300387) the EMI is <b>₹2,152.06</b> and the total interest <b>₹1,08,247.20</b>.</div>
    <div class="fa">Answer: (i) Monthly payment = <b>₹2,152.06</b> (ii) Total interest = <b>₹1,08,247.20</b></div></div></div>
 
@@ -186,7 +219,9 @@
   <div class="sol"><p>Loan P = 12,00,000 − 2,50,000 = 9,50,000; i = 0.0075; n = 20 × 12 = 240.</p>
    <p>(1.0075)<sup>240</sup> = 6.009152</p>
    <p><b>(i)</b> R = <span class="fr"><span>9,50,000 × 0.0075 × 6.009152</span><span>5.009152</span></span> = 8,547.40</p>
+    <details class="why"><summary>How does R come out?</summary><div class="wt"><p>Loan = price − down payment = 9,50,000; i = 9% ÷ 12 = 0.0075; n = 20 × 12 = 240. P × i = 9,50,000 × 0.0075 = 7,125.</p><p>Top: 7,125 × 6.009152 = 42,815.21. Bottom: 6.009152 − 1 = 5.009152. R = 42,815.21 ÷ 5.009152 = 8,547.40.</p></div></details>
    <p><b>(ii)</b> Total interest = nR − P = 240 × 8,547.40 − 9,50,000 = 20,51,376 − 9,50,000 = 11,01,376</p>
+    <details class="why"><summary>Why is total interest = nR − P?</summary><div class="wt"><p>240 EMIs of ₹8,547.40 add up to 20,51,376. Only ₹9,50,000 of that repays the loan (the down payment was never borrowed), so the rest, 11,01,376, is interest.</p></div></details>
    <div class="trap"><h4>🪤 Trap</h4>The down payment is paid at once; only the <b>balance</b> ₹9,50,000 is the loan.</div>
    <div class="bk">📕 Book note: the key prints <b>₹8,547.20</b> and <b>₹11,01,376.17</b>. The two do not agree with each other (240 × 8,547.20 − 9,50,000 = 11,01,328). The EMI is <b>₹8,547.40</b>; the key's interest figure fits this correct EMI (to within rounding).</div>
    <div class="fa">Answer: (i) Monthly payment = <b>₹8,547.40</b> (ii) Total interest = <b>₹11,01,376</b></div></div></div>
@@ -199,26 +234,31 @@
  <div class="ex bq" id="ex-7-4-q1"><div class="q"><span class="qn">1</span><span>Effective annual rate equivalent to 5% p.a. compounded quarterly.</span></div>
   <div class="sol"><p>r = 0.05, m = 4 ⇒ r/m = 0.0125.</p>
    <p>r<sub>eff</sub> = (1.0125)<sup>4</sup> − 1 = 1.050945 − 1 = 0.050945</p>
+    <details class="why"><summary>Why (1.0125)<sup>4</sup> − 1?</summary><div class="wt"><p>Each quarter ₹1 is multiplied by 1 + 0.0125 = 1.0125. In a year (4 quarters) it becomes (1.0125)<sup>4</sup> = 1.050945.</p><p>The growth in one year is 1.050945 − 1 = 0.050945, i.e. 5.09%: that is the effective (once-a-year) rate.</p></div></details>
    <div class="fa">Answer: Effective rate = <b>5.09%</b> p.a.</div></div></div>
 
  <div class="ex bq" id="ex-7-4-q2"><div class="q"><span class="qn">2</span><span>Better investment: 3% p.a. compounded monthly or 3.1% p.a. compounded quarterly?</span></div>
   <div class="sol"><p>3% monthly: r<sub>eff</sub> = (1 + <span class="fr"><span>0.03</span><span>12</span></span>)<sup>12</sup> − 1 = (1.0025)<sup>12</sup> − 1 = 0.030416 = 3.04%</p>
    <p>3.1% quarterly: r<sub>eff</sub> = (1 + <span class="fr"><span>0.031</span><span>4</span></span>)<sup>4</sup> − 1 = (1.00775)<sup>4</sup> − 1 = 0.031362 = 3.14%</p>
    <p>3.14% &gt; 3.04%.</p>
+    <details class="why"><summary>Why compare effective rates?</summary><div class="wt"><p>Nominal rates with different compounding cannot be compared directly: 3% monthly and 3.1% quarterly grow money at different speeds.</p><p>Turning each into the growth of ₹1 in one year puts both on the same scale: ₹1 becomes ₹1.0304 in one, ₹1.0314 in the other. The bigger one is the better investment.</p></div></details>
    <div class="fa">Answer: <b>3.1% p.a. compounded quarterly</b> is better (effective 3.14% against 3.04%)</div></div></div>
 
  <div class="ex bq" id="ex-7-4-q3"><div class="q"><span class="qn">3</span><span>Effective rate equivalent to a nominal 8% converted quarterly.</span></div>
   <div class="sol"><p>r<sub>eff</sub> = (1 + <span class="fr"><span>0.08</span><span>4</span></span>)<sup>4</sup> − 1 = (1.02)<sup>4</sup> − 1 = 1.082432 − 1 = 0.082432</p>
+    <details class="why"><summary>How is (1.02)<sup>4</sup> found?</summary><div class="wt"><p>8% ÷ 4 = 2% a quarter, so ₹1 is multiplied by 1.02 four times. Square twice: (1.02)<sup>2</sup> = 1.0404, then (1.0404)<sup>2</sup> = 1.08243216.</p><p>Effective rate = 1.082432 − 1 = 0.082432 = 8.24%.</p></div></details>
    <div class="fa">Answer: Effective rate = <b>8.24%</b> p.a.</div></div></div>
 
  <div class="ex bq" id="ex-7-4-q4"><div class="q"><span class="qn">4</span><span>To what amount will ₹12,000 grow in 12 years at an effective rate of 5%?</span></div>
   <div class="sol"><p>"Effective" = compounded once a year. A = P(1 + i)<sup>n</sup> = 12,000 × (1.05)<sup>12</sup> = 12,000 × 1.795856 = 21,550.28</p>
+    <details class="why"><summary>Why i = 0.05 and n = 12?</summary><div class="wt"><p>"Effective rate 5%" means 5% compounded once a year, so i = 0.05 and n is the number of years, 12.</p><p>A = 12,000 × (1.05)<sup>12</sup> = 12,000 × 1.795856 = 21,550.28.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹21,560 approximately</b>. With (1.05)<sup>12</sup> = 1.795856 the amount is <b>₹21,550.28</b> (about ₹21,550).</div>
    <div class="fa">Answer: Amount = <b>₹21,550.28</b></div></div></div>
 
  <div class="ex bq" id="ex-7-4-q5"><div class="q"><span class="qn">5</span><span>Which yields more: 8% effective or 7.8% compounded semi-annually?</span></div>
   <div class="sol"><p>7.8% semi-annually: r<sub>eff</sub> = (1 + <span class="fr"><span>0.078</span><span>2</span></span>)<sup>2</sup> − 1 = (1.039)<sup>2</sup> − 1 = 0.079521 = 7.95%</p>
    <p>8% effective is 8% already. 8% &gt; 7.95%.</p>
+    <details class="why"><summary>Why is 8% effective not converted?</summary><div class="wt"><p>"Effective" already means the growth in one year with interest added once a year. Only the 7.8% semi-annual rate needs converting.</p><p>3.9% each half-year: (1.039)<sup>2</sup> = 1.079521, so its effective rate is 7.95%, less than 8%.</p></div></details>
    <div class="fa">Answer: <b>8% effective</b> (the first option) yields more</div></div></div>
 
  <!-- ===================== EXERCISE 7.5 ===================== -->
@@ -229,23 +269,27 @@
  <div class="ex bq" id="ex-7-5-q1"><div class="q"><span class="qn">1</span><span>An investment grows from ₹5,000 to ₹25,000 in 4 years. Find the CAGR.</span></div>
   <div class="sol"><p>EV/SV = 25,000/5,000 = 5; n = 4.</p>
    <p>CAGR = [5<sup>1/4</sup> − 1] × 100 = [1.495349 − 1] × 100 = 49.53%</p>
+    <details class="why"><summary>What does 5<sup>1/4</sup> mean?</summary><div class="wt"><p>The money became 5 times bigger in 4 years. If it grows by the same factor g every year, then g × g × g × g = 5, so g = 5<sup>1/4</sup> (the 4th root of 5) = 1.495349.</p><p>Check: 1.495349<sup>4</sup> ≈ 5. A yearly factor of 1.495349 means a growth of 0.495349, i.e. 49.53% a year.</p></div></details>
    <div class="fa">Answer: CAGR = <b>49.53%</b></div></div></div>
 
  <div class="ex bq" id="ex-7-5-q2"><div class="q"><span class="qn">2</span><span>An investment grows from ₹2,000 to ₹18,000 in 3 years. Find the CAGR.</span></div>
   <div class="sol"><p>EV/SV = 18,000/2,000 = 9; n = 3.</p>
    <p>CAGR = [9<sup>1/3</sup> − 1] × 100 = [2.080084 − 1] × 100 = 108.01%</p>
+    <details class="why"><summary>Can CAGR be over 100%?</summary><div class="wt"><p>Yes. 9<sup>1/3</sup> = 2.080084 is the cube root of 9: the value is multiplied by about 2.08 every year.</p><p>Check: 2,000 → 4,160.17 → 8,653.50 → 18,000. Growth of 1.080084 a year = 108.01%.</p></div></details>
    <div class="fa">Answer: CAGR = <b>108.01%</b> (≈ 108%)</div></div></div>
 
  <div class="ex bq" id="ex-7-5-q3"><div class="q"><span class="qn">3</span><span>Calculate the CAGR from the following data.</span></div>
   <!--qfig:ex-7-5-q3--><div class="fig qfig"><div class="tw"><table class="c" style="margin:2px auto;font-size:.9em"><tr><th style="padding:4px 5px">Year</th><td style="padding:4px 5px">2015</td><td style="padding:4px 5px">2016</td><td style="padding:4px 5px">2017</td><td style="padding:4px 5px">2018</td></tr><tr><th style="padding:4px 5px">Revenue (₹)</th><td style="padding:4px 5px">3,00,000</td><td style="padding:4px 5px">3,50,000</td><td style="padding:4px 5px">4,00,000</td><td style="padding:4px 5px">4,50,000</td></tr></table></div></div><!--/qfig-->
   <div class="sol"><p>Only the first and last values are used: SV = 3,00,000 (2015), EV = 4,50,000 (2018); n = 2018 − 2015 = 3.</p>
    <p>CAGR = [(<span class="fr"><span>4,50,000</span><span>3,00,000</span></span>)<sup>1/3</sup> − 1] × 100 = [(1.5)<sup>1/3</sup> − 1] × 100 = [1.144714 − 1] × 100 = 14.47%</p>
+    <details class="why"><summary>Why ignore 2016 and 2017?</summary><div class="wt"><p>CAGR is the one steady yearly rate that takes the first value to the last. The middle values show the path, but they do not change where it started and ended.</p><p>(1.5)<sup>1/3</sup> = 1.144714 (check: 1.144714<sup>3</sup> ≈ 1.5), so the steady growth is 14.47% a year.</p></div></details>
    <div class="trap"><h4>🪤 Trap</h4>Four years are listed, but there are only <b>three</b> years of growth. Using n = 4 gives a wrong 10.67%.</div>
    <div class="fa">Answer: CAGR = <b>14.47%</b></div></div></div>
 
  <div class="ex bq" id="ex-7-5-q4"><div class="q"><span class="qn">4</span><span>Mr Kumar invested ₹20,000 in 2014 for 5 years at a CAGR of 11.84%. Find the end balance.</span></div>
   <div class="sol"><p>EV = SV (1 + CAGR)<sup>n</sup> = 20,000 × (1.1184)<sup>5</sup></p>
    <p>(1.1184)<sup>5</sup> = 1.749789 ⇒ EV = 20,000 × 1.749789 = 34,995.79</p>
+    <details class="why"><summary>Why (1.1184)<sup>5</sup>?</summary><div class="wt"><p>CAGR = (EV/SV)<sup>1/n</sup> − 1 turned around: 1 + CAGR = (EV/SV)<sup>1/n</sup>, so EV = SV (1 + CAGR)<sup>n</sup>.</p><p>Each year multiplies the money by 1 + 0.1184 = 1.1184; five years multiply it by (1.1184)<sup>5</sup> = 1.749789. 20,000 × 1.749789 = 34,995.79.</p></div></details>
    <p>The key gives this rounded to ₹35,000.</p>
    <div class="fa">Answer: End balance = <b>₹34,995.79</b> (≈ ₹35,000)</div></div></div>
 
@@ -253,6 +297,7 @@
   <div class="sol"><p>SV = 200 × 100 = 20,000; EV = 30,000; CAGR = 0.2247.</p>
    <p>(1.2247)<sup>n</sup> = <span class="fr"><span>30,000</span><span>20,000</span></span> = 1.5</p>
    <p>Take logs: n = <span class="fr"><span>log 1.5</span><span>log 1.2247</span></span> = <span class="fr"><span>0.17609</span><span>0.08803</span></span> = 2.0004 ≈ 2</p>
+    <details class="why"><summary>Why take logs?</summary><div class="wt"><p>The unknown n is in the power: (1.2247)<sup>n</sup> = 1.5. The log rule log(a<sup>n</sup>) = n log a brings it down: n × log 1.2247 = log 1.5.</p><p>Divide: n = <span class="fr"><span>log 1.5</span><span>log 1.2247</span></span> = <span class="fr"><span>0.17609</span><span>0.08803</span></span> = 2.0004, i.e. 2 years.</p></div></details>
    <div class="fa">Answer: He held the shares for <b>2 years</b></div></div></div>
 
  <!-- ===================== EXERCISE 7.6 ===================== -->
@@ -263,11 +308,13 @@
  <div class="ex bq" id="ex-7-6-q1"><div class="q"><span class="qn">1</span><span>Cash needed to buy ₹3,200 of 7½% stock at 107, brokerage ½%.</span></div>
   <div class="sol"><p>Cost of ₹100 stock = 107 + ½ = ₹107.50 (brokerage added when buying).</p>
    <p>Cost of ₹3,200 stock = <span class="fr"><span>107.50</span><span>100</span></span> × 3,200 = 3,440</p>
+    <details class="why"><summary>Why 107.50 ÷ 100 × 3,200?</summary><div class="wt"><p>Prices are quoted per ₹100 of stock. ₹3,200 of stock = 32 lots of ₹100, and each lot costs 107 + ½ brokerage = ₹107.50.</p><p>Cost = 32 × 107.50 = 3,440.</p></div></details>
    <div class="fa">Answer: Cash required = <b>₹3,440</b></div></div></div>
 
  <div class="ex bq" id="ex-7-6-q2"><div class="q"><span class="qn">2</span><span>Cash realised by selling ₹2,440 of 9.5% stock at 4 discount, brokerage ¼%.</span></div>
   <div class="sol"><p>Market price of ₹100 stock = 100 − 4 = ₹96; selling, so brokerage is subtracted: 96 − ¼ = ₹95.75.</p>
    <p>Cash realised = <span class="fr"><span>95.75</span><span>100</span></span> × 2,440 = 2,336.30</p>
+    <details class="why"><summary>Why 96 and then 95.75?</summary><div class="wt"><p>"At 4 discount" means ₹4 below ₹100: one lot of ₹100 stock sells for 96. When selling, the broker's ¼ is taken out of what you receive: 96 − 0.25 = 95.75.</p><p>₹2,440 of stock = 24.4 lots: 24.4 × 95.75 = 2,336.30.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹2,298</b>, which is 95.75% of <b>₹2,400</b> — the key used ₹2,400 of stock, not the ₹2,440 printed in the question. For ₹2,440 of stock the cash realised is <b>₹2,336.30</b>.</div>
    <div class="fa">Answer: Cash realised = <b>₹2,336.30</b> (₹2,298 if the stock is ₹2,400)</div></div></div>
 
@@ -275,17 +322,20 @@
   <div class="sol"><p>Compare the income on the same investment. Take investment = 143 × 117 = ₹16,731.</p>
    <p>11% stock at 143: income = <span class="fr"><span>11</span><span>143</span></span> × 16,731 = ₹1,287 (7.69% return)</p>
    <p>9¾% stock at 117: income = <span class="fr"><span>9.75</span><span>117</span></span> × 16,731 = ₹1,394.25 (8.33% return)</p>
+    <details class="why"><summary>Why invest 143 × 117?</summary><div class="wt"><p>To compare fairly we put the same money in both. Any amount works; 143 × 117 = 16,731 is handy because it divides exactly by both prices.</p><p>16,731 ÷ 143 = 117 lots, each paying ₹11: 1,287. 16,731 ÷ 117 = 143 lots, each paying ₹9.75: 1,394.25. Same as comparing 11 ÷ 143 = 7.69% with 9.75 ÷ 117 = 8.33%.</p></div></details>
    <div class="fa">Answer: <b>9¾% stock at 117</b> is better (8.33% return against 7.69%)</div></div></div>
 
  <div class="ex bq" id="ex-7-6-q4"><div class="q"><span class="qn">4</span><span>88 shares of ₹25 each at ₹5 premium, brokerage ¼ per share, dividend 7½% p.a. Find the income and the rate of return on the investment.</span></div>
   <div class="sol"><p>Income (dividend on face value) = 88 × 25 × <span class="fr"><span>7.5</span><span>100</span></span> = ₹165</p>
    <p>Cost of one share = 25 + 5 + ¼ = ₹30.25; investment = 88 × 30.25 = ₹2,662</p>
+    <details class="why"><summary>Why is income on ₹25, cost on ₹30.25?</summary><div class="wt"><p>Dividend is always a % of the <b>face value</b>: 7½% of ₹25 = ₹1.875 a share, × 88 = ₹165.</p><p>But the money paid out is face value + premium + brokerage (added when buying): 25 + 5 + 0.25 = ₹30.25 a share, × 88 = ₹2,662. Return = 165 ÷ 2,662 = 6.20%.</p></div></details>
    <p>Rate of return = <span class="fr"><span>165</span><span>2,662</span></span> × 100 = 6.20%</p>
    <div class="fa">Answer: Income = <b>₹165</b>; rate of return on the investment = <b>6.2%</b></div></div></div>
 
  <div class="ex bq" id="ex-7-6-q5"><div class="q"><span class="qn">5</span><span>A man buys ₹25 shares paying 9% dividend; his money earns 10% on the investment. At what price did he buy each share?</span></div>
   <div class="sol"><p>Dividend per share = 9% of ₹25 = ₹2.25.</p>
    <p>This ₹2.25 is 10% of the price paid: price = <span class="fr"><span>2.25</span><span>0.10</span></span> = ₹22.50</p>
+    <details class="why"><summary>How do we get ₹22.50?</summary><div class="wt"><p>Each share pays 9% of ₹25 = ₹2.25. He earns 10% on what he paid, so 10% of price = 2.25, i.e. price × 0.10 = 2.25.</p><p>Price = <span class="fr"><span>2.25</span><span>0.10</span></span> = 22.50. Check: 10% of 22.50 = 2.25 ✓.</p></div></details>
    <div class="fa">Answer: He bought each share at <b>₹22.50</b> (₹2.50 below face value)</div></div></div>
 
  <!-- ===================== EXERCISE 7.7 ===================== -->
@@ -295,14 +345,17 @@
 
  <div class="ex bq" id="ex-7-7-q1"><div class="q"><span class="qn">1</span><span>Machine ₹30,000, useful life 13 years, scrap ₹4,000. Annual depreciation by the straight-line method.</span></div>
   <div class="sol"><p>D = <span class="fr"><span>C − S</span><span>n</span></span> = <span class="fr"><span>30,000 − 4,000</span><span>13</span></span> = <span class="fr"><span>26,000</span><span>13</span></span> = 2,000</p>
+    <details class="why"><summary>Why subtract the scrap value first?</summary><div class="wt"><p>The machine is not used up completely: ₹4,000 comes back when it is scrapped. Only 30,000 − 4,000 = 26,000 is lost over its life.</p><p>The straight-line method spreads that loss equally over 13 years: 26,000 ÷ 13 = 2,000. Check: 13 × 2,000 = 26,000 ✓.</p></div></details>
    <div class="fa">Answer: Annual depreciation = <b>₹2,000</b></div></div></div>
 
  <div class="ex bq" id="ex-7-7-q2"><div class="q"><span class="qn">2</span><span>Asset ₹15,000, useful life 5 years, scrap ₹3,000. Annual depreciation by the straight-line method.</span></div>
   <div class="sol"><p>D = <span class="fr"><span>15,000 − 3,000</span><span>5</span></span> = <span class="fr"><span>12,000</span><span>5</span></span> = 2,400</p>
+    <details class="why"><summary>How can we check ₹2,400?</summary><div class="wt"><p>Over 5 years the total charge is 5 × 2,400 = 12,000. The book value at the end is 15,000 − 12,000 = 3,000, exactly the scrap value ✓.</p></div></details>
    <div class="fa">Answer: Annual depreciation = <b>₹2,400</b></div></div></div>
 
  <div class="ex bq" id="ex-7-7-q3"><div class="q"><span class="qn">3</span><span>Machinery ₹10,000, life 4 years, scrap nil. Annual depreciation by the sum-of-years-digits method. <span class="pill">Not in 2026-27 exam</span></span></div>
   <div class="sol"><p>Sum of the digits of the life = 1 + 2 + 3 + 4 = 10. Total depreciation = C − S = 10,000. Year k's fraction = (digit in reverse order)/10.</p>
+    <details class="why"><summary>Why is year 1's fraction 4/10?</summary><div class="wt"><p>The digits of a 4-year life are 1, 2, 3, 4; their sum is 1 + 2 + 3 + 4 = 10 (or <span class="fr"><span>n(n + 1)</span><span>2</span></span> = <span class="fr"><span>4 × 5</span><span>2</span></span> = 10).</p><p>Reverse order gives the <b>first</b> year the biggest digit, 4, because a new machine loses most value early. Fractions 4/10, 3/10, 2/10, 1/10 add up to 1, so the whole 10,000 is written off.</p></div></details>
    <div class="tw"><table><tr><th>Year</th><th>Fraction</th><th>Dep. (₹)</th><th>Total dep. (₹)</th><th>Book value (₹)</th></tr>
     <tr><td>1</td><td>4/10</td><td>4,000</td><td>4,000</td><td>6,000</td></tr>
     <tr><td>2</td><td>3/10</td><td>3,000</td><td>7,000</td><td>3,000</td></tr>
@@ -312,6 +365,7 @@
 
  <div class="ex bq" id="ex-7-7-q4"><div class="q"><span class="qn">4</span><span>Machine ₹40,000, life 15 years, depreciated at a constant 10% p.a. (reducing balance). Find the scrap value. <span class="pill">Not in 2026-27 exam</span></span></div>
   <div class="sol"><p>S = C(1 − r)<sup>n</sup> = 40,000 × (0.9)<sup>15</sup></p>
+    <details class="why"><summary>Why (0.9)<sup>15</sup>?</summary><div class="wt"><p>Each year the machine loses 10% of its value <b>at the start of that year</b>, so 90% is left: the value is multiplied by 0.9 every year.</p><p>After 1 year 40,000 × 0.9, after 2 years 40,000 × 0.9 × 0.9, … after 15 years 40,000 × (0.9)<sup>15</sup> = 40,000 × 0.205891 = 8,235.65.</p></div></details>
    <p>(0.9)<sup>15</sup> = 0.205891 ⇒ S = 40,000 × 0.205891 = 8,235.65</p>
    <div class="bk">📕 Book note: the key prints <b>₹8,224</b>. Since (0.9)<sup>15</sup> = 0.205891 (log 0.9 × 15 = −0.68636), the scrap value is <b>₹8,235.65</b>.</div>
    <div class="fa">Answer: Scrap value = <b>₹8,235.65</b></div></div></div>
@@ -321,6 +375,7 @@
    <p>End of year 4: 5,000 × (0.95)<sup>4</sup> = 5,000 × 0.814506 = 4,072.53</p>
    <p>End of year 5: 5,000 × (0.95)<sup>5</sup> = 5,000 × 0.773781 = 3,868.90</p>
    <p>Depreciation = 4,072.53 − 3,868.90 = 203.63 (same as 5% of 4,072.53)</p>
+    <details class="why"><summary>Why the difference of two values?</summary><div class="wt"><p>Depreciation of a year = value at its start − value at its end. Year 5 starts at the end of year 4 (4,072.53) and ends at 3,868.90.</p><p>Same thing directly: in year 5 the machine loses 5% of its value at the start, 0.05 × 4,072.53 = 203.63.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹203.50</b>; the exact value is <b>₹203.63</b> (the key's figure comes from a rounded power of 0.95).</div>
    <div class="fa">Answer: Depreciation for the 5th year = <b>₹203.63</b></div></div></div>
 
@@ -328,14 +383,17 @@
   <div class="sol"><p>Cost C = 7,40,000 + 60,000 = 8,00,000 (installation is part of the cost).</p>
    <p>D = <span class="fr"><span>8,00,000 − 40,000</span><span>5</span></span> = <span class="fr"><span>7,60,000</span><span>5</span></span> = 1,52,000 p.a.</p>
    <p>Rate = <span class="fr"><span>D</span><span>C</span></span> × 100 = <span class="fr"><span>1,52,000</span><span>8,00,000</span></span> × 100 = 19% p.a. (on cost)</p>
+    <details class="why"><summary>Why is the rate on ₹8,00,000?</summary><div class="wt"><p>Installation is a cost of making the machine ready to use, so C = 7,40,000 + 60,000 = 8,00,000. The rate of depreciation is always worked on this cost C, not on C − S.</p><p>Rate = <span class="fr"><span>1,52,000</span><span>8,00,000</span></span> × 100 = 0.19 × 100 = 19%.</p></div></details>
    <div class="fa">Answer: Annual depreciation = <b>₹1,52,000</b>; rate = <b>19% p.a.</b></div></div></div>
 
  <div class="ex bq" id="ex-7-7-q7"><div class="q"><span class="qn">7</span><span>Mobile phone ₹21,000 bought 1 April 2019; life 10 years; residual value ₹1,000. Annual depreciation by the linear method.</span></div>
   <div class="sol"><p>D = <span class="fr"><span>21,000 − 1,000</span><span>10</span></span> = <span class="fr"><span>20,000</span><span>10</span></span> = 2,000 p.a.</p>
+    <details class="why"><summary>Why a full ₹2,000 in the first year?</summary><div class="wt"><p>It was bought on 1 April 2019, the first day of the financial year, so it is held for the full 12 months and each year carries a full year's charge.</p><p>Total to write off = 21,000 − 1,000 = 20,000, spread equally over 10 years.</p></div></details>
    <div class="fa">Answer: Annual depreciation = <b>₹2,000 p.a.</b></div></div></div>
 
  <div class="ex bq" id="ex-7-7-q8"><div class="q"><span class="qn">8</span><span>AC bought 1 April 2015 for ₹3,00,000 + freight ₹21,000 + carriage ₹3,000 + installation ₹6,000; scrap ₹30,000 after 4 years. Find the annual depreciation and the value after four years (linear method).</span></div>
   <div class="sol"><p>Cost C = 3,00,000 + 21,000 + 3,000 + 6,000 = 3,30,000.</p>
+    <details class="why"><summary>Why add freight, carriage, installation?</summary><div class="wt"><p>The cost of an asset is everything paid to get it working in place: price + freight + carriage + installation. All of it wears out with the asset, so all of it is depreciated.</p></div></details>
    <p>D = <span class="fr"><span>3,30,000 − 30,000</span><span>4</span></span> = <span class="fr"><span>3,00,000</span><span>4</span></span> = 75,000 p.a.</p>
    <div class="tw"><table><tr><th>Year</th><th>Dep. (₹)</th><th>Total dep. (₹)</th><th>Book value (₹)</th></tr>
     <tr><td>0</td><td>–</td><td>0</td><td>3,30,000</td></tr>
@@ -343,6 +401,7 @@
     <tr><td>2</td><td>75,000</td><td>1,50,000</td><td>1,80,000</td></tr>
     <tr><td>3</td><td>75,000</td><td>2,25,000</td><td>1,05,000</td></tr>
     <tr><td>4</td><td>75,000</td><td>3,00,000</td><td>30,000</td></tr></table></div>
+    <details class="why"><summary>Why is the value after 4 years ₹30,000?</summary><div class="wt"><p>Book value = cost − depreciation so far. After 4 years: 3,30,000 − 4 × 75,000 = 3,30,000 − 3,00,000 = 30,000.</p><p>At the end of its life the linear method always leaves exactly the scrap value S.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>₹3,30,000</b> as the second answer. That is the total <b>cost</b>. The value of the machinery after four years is the book value 3,30,000 − 4 × 75,000 = <b>₹30,000</b>, the scrap value.</div>
    <div class="fa">Answer: Annual depreciation = <b>₹75,000 p.a.</b>; value after four years = <b>₹30,000</b> (cost ₹3,30,000)</div></div></div>
 </section>

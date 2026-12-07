@@ -35,23 +35,32 @@
  <div class="ex bq" id="cyp-6-1-q1"><div class="q"><span class="qn">1</span><span>Insert n arithmetic means between 1 and 31 so that (7<sup>th</sup> mean) : ((n − 1)<sup>th</sup> mean) = 5 : 9. Find n and the A.P.</span></div>
   <div class="sol"><p>With n means, the A.P. has <b>n + 2 terms</b>: 1, A<sub>1</sub>, A<sub>2</sub>, …, A<sub>n</sub>, 31.</p>
    <p>Last term: 31 = 1 + (n + 1)d ⇒ <b>d = 30/(n + 1)</b>.</p>
+   <details class="why"><summary>Why (n + 1)d and not nd?</summary><div class="wt"><p>Count the terms: the first term 1, then the n means, then the last term 31. That is 1 + n + 1 = <b>n + 2</b> terms.</p><p>The last term is the (n + 2)<sup>th</sup> term, and a<sub>N</sub> = a + (N − 1)d with N = n + 2 gives 31 = 1 + (n + 1)d. So 30 = (n + 1)d and d = <span class="fr"><span>30</span><span>n + 1</span></span>.</p></div></details>
    <p>The k<sup>th</sup> mean is the (k + 1)<sup>th</sup> term, so A<sub>7</sub> = 1 + 7d and A<sub>n−1</sub> = 1 + (n − 1)d.</p>
+   <details class="why"><summary>Why is A<sub>7</sub> = 1 + 7d?</summary><div class="wt"><p>The first term 1 is not a mean. So A<sub>1</sub> is the 2<sup>nd</sup> term, A<sub>2</sub> the 3<sup>rd</sup>, … and A<sub>7</sub> is the 8<sup>th</sup> term: a<sub>8</sub> = 1 + (8 − 1)d = 1 + 7d.</p><p>In the same way A<sub>n−1</sub> is the n<sup>th</sup> term: 1 + (n − 1)d.</p></div></details>
    <p>Given (1 + 7d) : (1 + (n − 1)d) = 5 : 9 ⇒ 9(1 + 7d) = 5(1 + (n − 1)d) ⇒ 4 + 63d = 5(n − 1)d.</p>
+   <details class="why"><summary>How do we get 4 + 63d = 5(n − 1)d?</summary><div class="wt"><p>A ratio p : q = 5 : 9 means <span class="fr"><span>p</span><span>q</span></span> = <span class="fr"><span>5</span><span>9</span></span>. Cross-multiply: 9p = 5q.</p><p>So 9(1 + 7d) = 5(1 + (n − 1)d), i.e. 9 + 63d = 5 + 5(n − 1)d. Take 5 from both sides: 4 + 63d = 5(n − 1)d.</p></div></details>
    <p>Put d = 30/(n + 1) and multiply through by (n + 1): 4(n + 1) + 1890 = 150(n − 1) ⇒ 4n + 1894 = 150n − 150 ⇒ 146n = 2044 ⇒ <b>n = 14</b>.</p>
+   <details class="why"><summary>Where do 1890 and 150 come from?</summary><div class="wt"><p>Put d = <span class="fr"><span>30</span><span>n + 1</span></span> and multiply every term by (n + 1) to clear the fraction:</p><p>4 × (n + 1) = 4n + 4; &nbsp; 63d × (n + 1) = 63 × 30 = 1890; &nbsp; 5(n − 1)d × (n + 1) = 5 × 30 × (n − 1) = 150(n − 1).</p><p>Then 4n + 1894 = 150n − 150 ⇒ 1894 + 150 = 150n − 4n ⇒ 2044 = 146n ⇒ n = 14 (146 × 14 = 2044).</p></div></details>
    <p>Then d = 30/15 = 2. Check: A<sub>7</sub> = 15, A<sub>13</sub> = 27 and 15 : 27 = 5 : 9 ✓</p>
    <div class="fa">Answer: <b>n = 14</b>; the A.P. is <b>1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31</b>.</div></div></div>
 
  <div class="ex bq" id="cyp-6-1-q2"><div class="q"><span class="qn">2</span><span>A.M. of two numbers is 34. One is increased by 6 and the other decreased by 4: A.M. becomes 35. Their difference is 8. Find the numbers.</span></div>
   <div class="sol"><p>Let the numbers be x and y (x &gt; y).</p>
    <p>A.M. = 34 ⇒ x + y = 68. &nbsp; Difference: x − y = 8.</p>
+   <details class="why"><summary>Why does A.M. = 34 give x + y = 68?</summary><div class="wt"><p>The A.M. of two numbers is their average: <span class="fr"><span>x + y</span><span>2</span></span> = 34. Multiply both sides by 2: x + y = 68.</p></div></details>
    <p>Add: 2x = 76 ⇒ x = 38; then y = 30.</p>
+   <details class="why"><summary>Why add the two equations?</summary><div class="wt"><p>Adding makes y cancel: (x + y) + (x − y) = 2x, and 68 + 8 = 76. So x = 38.</p><p>Then put x = 38 in x + y = 68: y = 68 − 38 = 30.</p></div></details>
    <p>Check the second condition: (38 + 6) + (30 − 4) = 44 + 26 = 70, and 70/2 = 35 ✓ (it only confirms the data: a +6 and −4 change always raises the sum by 2).</p>
+   <details class="why"><summary>Why is the second condition only a check?</summary><div class="wt"><p>New sum = (x + 6) + (y − 4) = x + y + 2 = 68 + 2 = 70, so the new A.M. is 70/2 = 35 for <b>any</b> two numbers with sum 68.</p><p>It adds no new fact, so we need the difference x − y = 8 to find the numbers.</p></div></details>
    <div class="fa">Answer: the numbers are <b>38 and 30</b>.</div></div></div>
 
  <div class="ex bq" id="cyp-6-1-q3"><div class="q"><span class="qn">3</span><span>Three numbers in A.P. have sum 27 and sum of squares 293. Find them.</span></div>
   <div class="sol"><p>Take the three terms as <b>a − d, a, a + d</b> (selection of terms).</p>
+   <details class="why"><summary>Why a − d, a, a + d?</summary><div class="wt"><p>With the middle term called a, the d's cancel when we add: (a − d) + a + (a + d) = 3a. So the sum gives a at once (3a = 27, a = 9).</p></div></details>
    <p>Sum: 3a = 27 ⇒ a = 9.</p>
    <p>Squares: (9 − d)<sup>2</sup> + 81 + (9 + d)<sup>2</sup> = 293 ⇒ 243 + 2d<sup>2</sup> = 293 ⇒ d<sup>2</sup> = 25 ⇒ d = ±5.</p>
+   <details class="why"><summary>How do we get 243 + 2d<sup>2</sup>?</summary><div class="wt"><p>Expand: (9 − d)<sup>2</sup> = 81 − 18d + d<sup>2</sup> and (9 + d)<sup>2</sup> = 81 + 18d + d<sup>2</sup>. The −18d and +18d cancel.</p><p>Sum = 81 + 81 + 81 + 2d<sup>2</sup> = 243 + 2d<sup>2</sup> = 293 ⇒ 2d<sup>2</sup> = 50 ⇒ d<sup>2</sup> = 25 ⇒ d = 5 or −5.</p></div></details>
    <p>d = 5 gives 4, 9, 14; d = −5 gives 14, 9, 4 (same numbers). Check: 16 + 81 + 196 = 293 ✓</p>
    <div class="fa">Answer: <b>4, 9 and 14</b>.</div></div></div>
 
@@ -61,43 +70,58 @@
  <div class="ex bq" id="cyp-6-2-q1"><div class="q"><span class="qn">1</span><span>Find the indicated terms: (i) 4, 12, 36, …; 5<sup>th</sup> term (ii) 3, −1, 1/3, −1/9, …; 4<sup>th</sup> term and n<sup>th</sup> term.</span></div>
   <div class="sol"><p>Use <b>a<sub>n</sub> = ar<sup>n−1</sup></b>.</p>
    <p>(i) a = 4, r = 12/4 = 3 ⇒ a<sub>5</sub> = 4 × 3<sup>4</sup> = 4 × 81 = 324.</p>
+   <details class="why"><summary>Why 3<sup>4</sup> for the 5th term?</summary><div class="wt"><p>In a G.P. a<sub>n</sub> = ar<sup>n−1</sup>: the power is one less than the term number, because the first term has not been multiplied by r yet.</p><p>n = 5 ⇒ power 4. And r = second term ÷ first term = 12 ÷ 4 = 3.</p></div></details>
    <p>(ii) a = 3, r = −1/3 ⇒ a<sub>4</sub> = 3 × (−1/3)<sup>3</sup> = 3 × (−1/27) = −1/9.<br>
    a<sub>n</sub> = 3(−1/3)<sup>n−1</sup> = (−1)<sup>n−1</sup> × 3/3<sup>n−1</sup> = (−1)<sup>n−1</sup>/3<sup>n−2</sup>.</p>
+   <details class="why"><summary>How is 3(−1/3)<sup>n−1</sup> simplified?</summary><div class="wt"><p>Split the sign from the number: (−1/3)<sup>n−1</sup> = (−1)<sup>n−1</sup> × <span class="fr"><span>1</span><span>3<sup>n−1</sup></span></span>.</p><p>Then <span class="fr"><span>3</span><span>3<sup>n−1</sup></span></span> = 3<sup>1 − (n − 1)</sup> = 3<sup>2 − n</sup> = <span class="fr"><span>1</span><span>3<sup>n−2</sup></span></span> (subtract powers when dividing).</p><p>Check n = 4: (−1)<sup>3</sup>/3<sup>2</sup> = −1/9 ✓ (an odd power of a negative number stays negative).</p></div></details>
    <div class="fa">Answer: (i) <b>324</b> (ii) a<sub>4</sub> = <b>−1/9</b>, a<sub>n</sub> = <b>(−1)<sup>n−1</sup>/3<sup>n−2</sup></b> (= 3(−1/3)<sup>n−1</sup>).</div></div></div>
 
  <div class="ex bq" id="cyp-6-2-q2"><div class="q"><span class="qn">2</span><span>Find the position n of the given term: (i) 5, 10, 20, 40, … is 5120 (ii) 2, 2√2, 4, … is 128 (iii) 2, 1, 1/2, 1/4, … is 1/128.</span></div>
   <div class="sol"><p>Set ar<sup>n−1</sup> equal to the given term and compare powers of the same base.</p>
    <p>(i) a = 5, r = 2: 5 × 2<sup>n−1</sup> = 5120 ⇒ 2<sup>n−1</sup> = 1024 = 2<sup>10</sup> ⇒ n − 1 = 10 ⇒ n = 11.</p>
+   <details class="why"><summary>How do we see 1024 = 2<sup>10</sup>?</summary><div class="wt"><p>5120 ÷ 5 = 1024. Keep doubling from 2: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, which is the 10<sup>th</sup> power of 2.</p><p>When the bases are the same, the powers must be equal: 2<sup>n−1</sup> = 2<sup>10</sup> ⇒ n − 1 = 10.</p></div></details>
    <p>(ii) a = 2, r = 2√2/2 = √2: 2(√2)<sup>n−1</sup> = 128 ⇒ (√2)<sup>n−1</sup> = 64 = 2<sup>6</sup> = (√2)<sup>12</sup> ⇒ n − 1 = 12 ⇒ n = 13.</p>
+   <details class="why"><summary>Why write 64 as (√2)<sup>12</sup>?</summary><div class="wt"><p>To compare powers, both sides need the base √2. Since (√2)<sup>2</sup> = 2, we get 2<sup>6</sup> = ((√2)<sup>2</sup>)<sup>6</sup> = (√2)<sup>12</sup>.</p><p>Also 128 ÷ 2 = 64 and r = 2√2 ÷ 2 = √2.</p></div></details>
    <p>(iii) a = 2, r = 1/2: 2(1/2)<sup>n−1</sup> = 1/128 ⇒ 2<sup>n−1</sup> = 256 = 2<sup>8</sup> ⇒ n = 9.</p>
+   <details class="why"><summary>How do we get 2<sup>n−1</sup> = 256?</summary><div class="wt"><p>(1/2)<sup>n−1</sup> = <span class="fr"><span>1</span><span>2<sup>n−1</sup></span></span>, so the equation is <span class="fr"><span>2</span><span>2<sup>n−1</sup></span></span> = <span class="fr"><span>1</span><span>128</span></span>.</p><p>Cross-multiply: 2 × 128 = 2<sup>n−1</sup>, so 2<sup>n−1</sup> = 256 = 2<sup>8</sup> ⇒ n − 1 = 8 ⇒ n = 9.</p></div></details>
    <div class="fa">Answer: (i) <b>11<sup>th</sup> term</b> (ii) <b>13<sup>th</sup> term</b> (iii) <b>9<sup>th</sup> term</b>.</div></div></div>
 
  <div class="ex bq" id="cyp-6-2-q3"><div class="q"><span class="qn">3</span><span>Find the sum: (i) √3, 3, 3√3, … to 6 terms (ii) 0.15 + 0.015 + 0.0015 + … to 20 terms.</span></div>
   <div class="sol"><p>Use <b>S<sub>n</sub> = a(r<sup>n</sup> − 1)/(r − 1)</b> when r &gt; 1 and <b>S<sub>n</sub> = a(1 − r<sup>n</sup>)/(1 − r)</b> when r &lt; 1.</p>
    <p>(i) a = √3, r = √3, n = 6: (√3)<sup>6</sup> = 27.<br>
    S<sub>6</sub> = √3(27 − 1)/(√3 − 1) = 26√3/(√3 − 1). Rationalise: × (√3 + 1)/(√3 + 1) ⇒ 26√3(√3 + 1)/2 = 13(3 + √3) = 39 + 13√3 (≈ 61.52).</p>
+   <details class="why"><summary>Why rationalise, and how?</summary><div class="wt"><p>r = √3 &gt; 1, so use a(r<sup>n</sup> − 1)/(r − 1). (√3)<sup>6</sup> = ((√3)<sup>2</sup>)<sup>3</sup> = 3<sup>3</sup> = 27.</p><p>A root in the denominator is cleared by multiplying top and bottom by the conjugate √3 + 1: (√3 − 1)(√3 + 1) = 3 − 1 = 2.</p><p>Top: 26√3(√3 + 1) = 26(3 + √3). Divide by 2: 13(3 + √3) = 39 + 13√3.</p></div></details>
    <p>(ii) a = 0.15, r = 0.1, n = 20:<br>
    S<sub>20</sub> = 0.15[1 − (0.1)<sup>20</sup>]/(1 − 0.1) = (0.15/0.9)[1 − (0.1)<sup>20</sup>] = (1/6)[1 − (0.1)<sup>20</sup>].</p>
+   <details class="why"><summary>Why r = 0.1, and why 0.15/0.9 = 1/6?</summary><div class="wt"><p>r = 0.015 ÷ 0.15 = 0.1 (each term moves one decimal place right). r &lt; 1, so use the a(1 − r<sup>n</sup>)/(1 − r) form; 1 − 0.1 = 0.9.</p><p>0.15/0.9 = 15/90 = 1/6 (multiply top and bottom by 100, then cancel 15).</p></div></details>
    <div class="fa">Answer: (i) <b>39 + 13√3</b> (ii) <b>(1/6)[1 − (0.1)<sup>20</sup>]</b> (just under 1/6 ≈ 0.1667).</div></div></div>
 
  <div class="ex bq" id="cyp-6-2-q4"><div class="q"><span class="qn">4</span><span>Evaluate Σ<sub>k=1</sub><sup>10</sup> (3 + 2<sup>k</sup>).</span></div>
   <div class="sol"><p>Split the sum: Σ(3 + 2<sup>k</sup>) = Σ3 + Σ2<sup>k</sup>.</p>
    <p>Σ3 (10 times) = 30.</p>
+   <details class="why"><summary>Why can we split the Σ, and why is Σ3 = 30?</summary><div class="wt"><p>Σ just means "add all the brackets for k = 1 to 10". Adding (3 + 2<sup>1</sup>) + (3 + 2<sup>2</sup>) + … is the same as adding all the 3s and all the powers of 2 separately.</p><p>Σ3 has no k in it, so it is 3 written 10 times: 3 × 10 = 30.</p></div></details>
    <p>Σ2<sup>k</sup> = 2 + 2<sup>2</sup> + … + 2<sup>10</sup>: a G.P. with a = 2, r = 2, n = 10 ⇒ 2(2<sup>10</sup> − 1)/(2 − 1) = 2<sup>11</sup> − 2 = 2046.</p>
+   <details class="why"><summary>Why is it 2<sup>11</sup> − 2?</summary><div class="wt"><p>S<sub>n</sub> = a(r<sup>n</sup> − 1)/(r − 1) with a = 2, r = 2, n = 10; the denominator is 2 − 1 = 1.</p><p>2(2<sup>10</sup> − 1) = 2 × 2<sup>10</sup> − 2 = 2<sup>11</sup> − 2 = 2048 − 2 = 2046.</p></div></details>
    <p>Total = 30 + 2<sup>11</sup> − 2 = 28 + 2<sup>11</sup> = 28 + 2048 = 2076.</p>
    <div class="fa">Answer: <b>28 + 2<sup>11</sup> = 2076</b>.</div></div></div>
 
  <div class="ex bq" id="cyp-6-2-q5"><div class="q"><span class="qn">5</span><span>Insert 6 geometric means between 27 and 1/81.</span></div>
   <div class="sol"><p>6 means ⇒ 8 terms, with a = 27 and a<sub>8</sub> = 1/81.</p>
+   <details class="why"><summary>Why 8 terms?</summary><div class="wt"><p>First term 27 + 6 means + last term 1/81 = 8 terms. So 1/81 is the 8<sup>th</sup> term: a<sub>8</sub> = ar<sup>7</sup>.</p></div></details>
    <p>27r<sup>7</sup> = 1/81 ⇒ r<sup>7</sup> = 1/(27 × 81) = 1/2187 = (1/3)<sup>7</sup> ⇒ r = 1/3.</p>
+   <details class="why"><summary>How do we see 2187 = 3<sup>7</sup>?</summary><div class="wt"><p>Divide both sides by 27: r<sup>7</sup> = <span class="fr"><span>1</span><span>81 × 27</span></span>. Now 27 = 3<sup>3</sup> and 81 = 3<sup>4</sup>, so 27 × 81 = 3<sup>3 + 4</sup> = 3<sup>7</sup> = 2187.</p><p>r<sup>7</sup> = (1/3)<sup>7</sup>. Seven is an odd power, so there is only one real value: r = 1/3.</p></div></details>
    <p>Means: 27 × 1/3 = 9, then 3, 1, 1/3, 1/9, 1/27 (next term 1/81 ✓).</p>
    <div class="fa">Answer: <b>9, 3, 1, 1/3, 1/9, 1/27</b>.</div></div></div>
 
  <div class="ex bq" id="cyp-6-2-q6"><div class="q"><span class="qn">6</span><span>Express 0.4<span style="text-decoration:overline">73</span> (= 0.47373…) as a rational number using an infinite G.P.</span></div>
   <div class="sol"><p>0.47373… = 0.4 + 0.073 + 0.00073 + 0.0000073 + …</p>
+   <details class="why"><summary>Why split 0.47373… this way?</summary><div class="wt"><p>Only the block 73 repeats; the 4 does not. So keep 0.4 aside and write the rest as 0.073 + 0.00073 + …: each new 73 sits two decimal places further right.</p></div></details>
    <p>After 0.4 the terms form an infinite G.P. with a = 0.073 = 73/1000, r = 1/100 (|r| &lt; 1).</p>
+   <details class="why"><summary>Why is r = 1/100?</summary><div class="wt"><p>0.00073 ÷ 0.073 = 0.01 = 1/100: moving two decimal places right is dividing by 100. |r| &lt; 1, so the sum to infinity exists.</p></div></details>
    <p>S<sub>∞</sub> = a/(1 − r) = (73/1000)/(99/100) = 73/990.</p>
+   <details class="why"><summary>How is it 73/990?</summary><div class="wt"><p>1 − 1/100 = 99/100. Dividing by a fraction is multiplying by its flip: <span class="fr"><span>73</span><span>1000</span></span> × <span class="fr"><span>100</span><span>99</span></span> = <span class="fr"><span>73</span><span>10 × 99</span></span> = <span class="fr"><span>73</span><span>990</span></span>.</p></div></details>
    <p>Number = 4/10 + 73/990 = 396/990 + 73/990 = 469/990.</p>
+   <details class="why"><summary>Why is 4/10 = 396/990?</summary><div class="wt"><p>Use the common denominator 990 = 10 × 99. Multiply top and bottom of 4/10 by 99: 4 × 99 = 396.</p></div></details>
    <div class="fa">Answer: <b>469/990</b>.</div></div></div>
 
  <h3 class="sh" id="practice">📝 Practice exercise</h3>
@@ -107,68 +131,84 @@
 
  <div class="ex bq" id="practice-q1"><div class="q"><span class="qn">1</span><span>A.M. of two numbers is 17 and one number is 12. The other is: (a) 5 (b) 22 (c) 29 (d) 34</span></div>
   <div class="sol"><p>(12 + x)/2 = 17 ⇒ 12 + x = 34 ⇒ x = 22.</p>
+   <details class="why"><summary>Why not (a) 5?</summary><div class="wt"><p>5 is only the gap between 12 and 17. The mean sits in the middle, so the other number is as far <b>above</b> 17 as 12 is below it: 17 + 5 = 22.</p></div></details>
    <div class="fa">Answer: <b>(b) 22</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q2"><div class="q"><span class="qn">2</span><span>7 A.M.s are inserted between 2 and 34. The 4<sup>th</sup> A.M. is: (a) 14 (b) 16 (c) 18 (d) 20</span></div>
   <div class="sol"><p>9 terms in all: 34 = 2 + 8d ⇒ d = 4. The 4<sup>th</sup> mean is the 5<sup>th</sup> term = 2 + 4 × 4 = 18.</p>
+   <details class="why"><summary>Why 9 terms, and why the 5th term?</summary><div class="wt"><p>2 + 7 means + 34 = 9 terms, so 34 = a<sub>9</sub> = 2 + 8d ⇒ 8d = 32 ⇒ d = 4.</p><p>The first term 2 is not a mean, so the k<sup>th</sup> mean is the (k + 1)<sup>th</sup> term: the 4<sup>th</sup> mean = a<sub>5</sub> = 2 + 4d.</p></div></details>
    <div class="fa">Answer: <b>(c) 18</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q3"><div class="q"><span class="qn">3</span><span>5<sup>th</sup> term of the G.P. 3, 6, 12, 24, … is: (a) 36 (b) 48 (c) 96 (d) 192</span></div>
   <div class="sol"><p>a = 3, r = 2 ⇒ a<sub>5</sub> = 3 × 2<sup>4</sup> = 48.</p>
+   <details class="why"><summary>Why not (c) 96?</summary><div class="wt"><p>96 = 3 × 2<sup>5</sup>, which uses the power 5. The 5<sup>th</sup> term needs r<sup>n−1</sup> = 2<sup>4</sup> (96 is the 6<sup>th</sup> term). Listing 3, 6, 12, 24, 48 confirms it.</p></div></details>
    <div class="bk">📕 Book note: the third option is printed as "(a) 96"; we read it as (c) 96. The key (b) is right.</div>
    <div class="fa">Answer: <b>(b) 48</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q4"><div class="q"><span class="qn">4</span><span>Which term of 2, 8, 32, 128, … is 131072? (a) 8<sup>th</sup> (b) 9<sup>th</sup> (c) 10<sup>th</sup> (d) 11<sup>th</sup></span></div>
   <div class="sol"><p>a = 2, r = 4: 2 × 4<sup>n−1</sup> = 131072 ⇒ 4<sup>n−1</sup> = 65536 = 4<sup>8</sup> ⇒ n = 9.</p>
+   <details class="why"><summary>How do we see 65536 = 4<sup>8</sup>?</summary><div class="wt"><p>r = 8/2 = 4 and 131072 ÷ 2 = 65536. Powers of 4: 4, 16, 64, 256, 1024, 4096, 16384, 65536, the 8<sup>th</sup> power.</p><p>So n − 1 = 8 ⇒ n = 9.</p></div></details>
    <div class="fa">Answer: <b>(b) 9<sup>th</sup> term</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q5"><div class="q"><span class="qn">5</span><span>The 3<sup>rd</sup> term of a G.P. is 6. Product of its first 5 terms: (a) 5<sup>6</sup> (b) 6<sup>5</sup> (c) 5<sup>2</sup> (d) 6<sup>2</sup></span></div>
   <div class="sol"><p>a · ar · ar<sup>2</sup> · ar<sup>3</sup> · ar<sup>4</sup> = a<sup>5</sup>r<sup>10</sup> = (ar<sup>2</sup>)<sup>5</sup> = (3<sup>rd</sup> term)<sup>5</sup> = 6<sup>5</sup>.</p>
+   <details class="why"><summary>Why is a<sup>5</sup>r<sup>10</sup> = (ar<sup>2</sup>)<sup>5</sup>?</summary><div class="wt"><p>Multiplying adds powers: r<sup>0 + 1 + 2 + 3 + 4</sup> = r<sup>10</sup>, and a appears 5 times.</p><p>(ar<sup>2</sup>)<sup>5</sup> = a<sup>5</sup>r<sup>2 × 5</sup> = a<sup>5</sup>r<sup>10</sup>. And ar<sup>2</sup> is the 3<sup>rd</sup> term, which is 6.</p></div></details>
    <div class="fa">Answer: <b>(b) 6<sup>5</sup></b>.</div></div></div>
 
  <div class="ex bq" id="practice-q6"><div class="q"><span class="qn">6</span><span>1 + 1/3 + 1/9 + 1/27 + … up to 6 terms is: (a) 364/243 (b) 728/729 (c) 364/729 (d) 728/243</span></div>
   <div class="sol"><p>a = 1, r = 1/3, n = 6: S<sub>6</sub> = [1 − (1/3)<sup>6</sup>]/(1 − 1/3) = (728/729) × (3/2) = 364/243.</p>
+   <details class="why"><summary>Where do 728/729 and 3/2 come from?</summary><div class="wt"><p>(1/3)<sup>6</sup> = 1/729, so 1 − 1/729 = 728/729. Dividing by 1 − 1/3 = 2/3 is multiplying by 3/2.</p><p>Cancel: 728 ÷ 2 = 364 and 729 ÷ 3 = 243, giving 364/243.</p></div></details>
    <div class="fa">Answer: <b>(a) 364/243</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q7"><div class="q"><span class="qn">7</span><span>How many terms of 3, 3<sup>2</sup>, 3<sup>3</sup>, … give the sum 120? (a) 3 (b) 4 (c) 5 (d) 6</span></div>
   <div class="sol"><p>S<sub>n</sub> = 3(3<sup>n</sup> − 1)/(3 − 1) = 120 ⇒ 3<sup>n</sup> − 1 = 80 ⇒ 3<sup>n</sup> = 81 = 3<sup>4</sup> ⇒ n = 4. (Check: 3 + 9 + 27 + 81 = 120 ✓)</p>
+   <details class="why"><summary>How do we get 3<sup>n</sup> − 1 = 80?</summary><div class="wt"><p>a = 3, r = 3, so S<sub>n</sub> = <span class="fr"><span>3(3<sup>n</sup> − 1)</span><span>2</span></span> = 120. Multiply both sides by 2/3: 3<sup>n</sup> − 1 = 120 × 2/3 = 80.</p></div></details>
    <div class="fa">Answer: <b>(b) 4</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q8"><div class="q"><span class="qn">8</span><span>Three geometric means between 1 and 256: (a) 2, 8, 32 (b) 8, 32, 128 (c) 4, 32, 128 (d) 4, 16, 64</span></div>
   <div class="sol"><p>5 terms: 1 × r<sup>4</sup> = 256 ⇒ r = 4 (taking the real positive value). Means: 4, 16, 64.</p>
+   <details class="why"><summary>Why 5 terms, and why r = 4?</summary><div class="wt"><p>1 + 3 means + 256 = 5 terms, so 256 = ar<sup>4</sup> with a = 1.</p><p>r<sup>4</sup> = 256 = 4<sup>4</sup>. An even power also allows r = −4 (giving −4, 16, −64), but no option has that, so r = 4: 1 × 4 = 4, 4 × 4 = 16, 16 × 4 = 64.</p></div></details>
    <div class="fa">Answer: <b>(d) 4, 16, 64</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q9"><div class="q"><span class="qn">9</span><span>An infinite G.P. has sum 3, and the sum of the squares of its terms is also 3. First term and ratio: (a) 1, 1/2 (b) 1/2, 3/2 (c) 3/2, 1/2 (d) 1, 1/4</span></div>
   <div class="sol"><p>a/(1 − r) = 3 …(1). The squares a<sup>2</sup>, a<sup>2</sup>r<sup>2</sup>, … form a G.P. with ratio r<sup>2</sup>: a<sup>2</sup>/(1 − r<sup>2</sup>) = 3 …(2).</p>
+   <details class="why"><summary>Why is the ratio of the squares r<sup>2</sup>?</summary><div class="wt"><p>Divide a square by the one before it: (ar)<sup>2</sup> ÷ a<sup>2</sup> = r<sup>2</sup>. Since |r| &lt; 1, also r<sup>2</sup> &lt; 1, so S<sub>∞</sub> = first term/(1 − ratio) works for the squares too.</p></div></details>
    <p>Square (1): a<sup>2</sup>/(1 − r)<sup>2</sup> = 9. Divide by (2): (1 + r)/(1 − r) = 3 ⇒ 1 + r = 3 − 3r ⇒ r = 1/2.</p>
+   <details class="why"><summary>How does dividing give (1 + r)/(1 − r)?</summary><div class="wt"><p><span class="fr"><span>a<sup>2</sup></span><span>(1 − r)<sup>2</sup></span></span> ÷ <span class="fr"><span>a<sup>2</sup></span><span>1 − r<sup>2</sup></span></span> = <span class="fr"><span>1 − r<sup>2</sup></span><span>(1 − r)<sup>2</sup></span></span>, and the right side is 9 ÷ 3 = 3.</p><p>Factor 1 − r<sup>2</sup> = (1 − r)(1 + r) and cancel one (1 − r): <span class="fr"><span>1 + r</span><span>1 − r</span></span> = 3. Then 1 + r = 3 − 3r ⇒ 4r = 2 ⇒ r = 1/2.</p></div></details>
    <p>From (1): a = 3(1 − 1/2) = 3/2.</p>
    <div class="fa">Answer: <b>(c) a = 3/2, r = 1/2</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q10"><div class="q"><span class="qn">10</span><span>A and G are the A.M. and G.M. of two positive numbers. Relation: (a) A &lt; G (b) A = G (c) A ≥ G (d) A &gt; G for unequal numbers</span></div>
   <div class="sol"><p>A − G = (a + b)/2 − √ab = (√a − √b)<sup>2</sup>/2 ≥ 0, with equality only when a = b. So for unequal numbers <b>A &gt; G</b>.</p>
+   <details class="why"><summary>Why is A − G a perfect square over 2?</summary><div class="wt"><p>Common denominator: <span class="fr"><span>a + b</span><span>2</span></span> − √ab = <span class="fr"><span>a + b − 2√ab</span><span>2</span></span>.</p><p>Write a = (√a)<sup>2</sup> and b = (√b)<sup>2</sup>: the top is (√a)<sup>2</sup> − 2√a√b + (√b)<sup>2</sup> = (√a − √b)<sup>2</sup>. A square is never negative, and it is 0 only when √a = √b.</p></div></details>
    <div class="bk">📕 Book note: (c) A ≥ G is also a true statement (it covers equal numbers too). The key picks (d), the sharper form for unequal numbers; give (d) in this question.</div>
    <div class="fa">Answer: <b>(d) A &gt; G for unequal numbers</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q11"><div class="q"><span class="qn">11</span><span>An antique worth ₹9000 appreciates 10% a year. Worth after 3 years: (a) ₹6,561 (b) ₹10,890 (c) ₹11,979 (d) ₹12,000</span></div>
   <div class="sol"><p>Values form a G.P. with r = 1.1: 9000 × (1.1)<sup>3</sup> = 9000 × 1.331 = ₹11,979.</p>
+   <details class="why"><summary>Why multiply by 1.1 each year?</summary><div class="wt"><p>A 10% rise adds one-tenth: new value = old + 0.1 × old = 1.1 × old. Three years ⇒ three multiplications: 1.1 × 1.1 × 1.1 = 1.331.</p></div></details>
    <div class="fa">Answer: <b>(c) ₹11,979</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q12"><div class="q"><span class="qn">12</span><span>₹5000 at 6% p.a. compounded semi-annually; value after 5 years: (a) 5000(1.06)<sup>5</sup> (b) 5000(1.03)<sup>5</sup> (c) 5000(1.06)<sup>10</sup> (d) 5000(1.03)<sup>10</sup></span></div>
   <div class="sol"><p>Half-yearly: rate per period = 6%/2 = 3%; periods = 5 × 2 = 10. Value = 5000(1.03)<sup>10</sup> ≈ ₹6,719.58.</p>
+   <details class="why"><summary>Why not (b) 5000(1.03)<sup>5</sup>?</summary><div class="wt"><p>(b) halves the rate but forgets that there are two half-years in every year. In 5 years there are 10 half-years, so 1.03 is multiplied 10 times.</p></div></details>
    <div class="bk">📕 Book note: the third option is printed as "(a) 5000(1.06)<sup>10</sup>"; we read it as (c). The key (d) is right.</div>
    <div class="fa">Answer: <b>(d) 5000(1.03)<sup>10</sup></b>.</div></div></div>
 
  <div class="ex bq" id="practice-q13"><div class="q"><span class="qn">13</span><span>a, b, c are in A.P. and also in G.P. Then: (a) a = b ≠ c (b) a ≠ b ≠ c (c) a = b = c (d) a ≠ b = c</span></div>
   <div class="sol"><p>A.P.: 2b = a + c. G.P.: b<sup>2</sup> = ac. So ((a + c)/2)<sup>2</sup> = ac ⇒ a<sup>2</sup> + 2ac + c<sup>2</sup> = 4ac ⇒ (a − c)<sup>2</sup> = 0 ⇒ a = c, and then b = (a + c)/2 = a.</p>
+   <details class="why"><summary>How does (a − c)<sup>2</sup> = 0 appear?</summary><div class="wt"><p>Put b = (a + c)/2 into b<sup>2</sup> = ac: <span class="fr"><span>(a + c)<sup>2</sup></span><span>4</span></span> = ac. Multiply by 4: a<sup>2</sup> + 2ac + c<sup>2</sup> = 4ac.</p><p>Take 4ac across: a<sup>2</sup> − 2ac + c<sup>2</sup> = 0, which is (a − c)<sup>2</sup> = 0. A square is 0 only if a − c = 0.</p></div></details>
    <div class="fa">Answer: <b>(c) a = b = c</b> (non-zero).</div></div></div>
 
  <div class="ex bq" id="practice-q14"><div class="q"><span class="qn">14</span><span>Which number added to 3, 7, 15 makes them a G.P.? (a) 1 (b) 2 (c) 3 (d) 4</span></div>
   <div class="sol"><p>Middle-term test: (7 + x)<sup>2</sup> = (3 + x)(15 + x) ⇒ 49 + 14x + x<sup>2</sup> = 45 + 18x + x<sup>2</sup> ⇒ 4x = 4 ⇒ x = 1.</p>
+   <details class="why"><summary>Why (7 + x)<sup>2</sup> = (3 + x)(15 + x)?</summary><div class="wt"><p>Three numbers p, q, s are in G.P. when q/p = s/q, i.e. q<sup>2</sup> = ps (middle squared = product of the ends).</p><p>Expand: (3 + x)(15 + x) = 45 + 3x + 15x + x<sup>2</sup> = 45 + 18x + x<sup>2</sup>. The x<sup>2</sup> cancels: 49 − 45 = 18x − 14x ⇒ 4 = 4x.</p></div></details>
    <p>Check: 4, 8, 16 (r = 2) ✓</p>
    <div class="fa">Answer: <b>(a) 1</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q15"><div class="q"><span class="qn">15</span><span>The G.M. between 3 and 12 is: (a) 4 (b) 6 (c) 9 (d) 12</span></div>
   <div class="sol"><p>G = √(3 × 12) = √36 = 6.</p>
+   <details class="why"><summary>Why √(3 × 12)?</summary><div class="wt"><p>3, G, 12 in G.P. ⇒ G/3 = 12/G ⇒ G<sup>2</sup> = 3 × 12 = 36 ⇒ G = 6 (the G.M. of positive numbers is taken positive).</p></div></details>
    <div class="fa">Answer: <b>(b) 6</b>.</div></div></div>
 
  <h4 class="ssh" id="short-and-long-answer-questions-q16-31">Short and long answer questions (Q16–31)</h4>
@@ -176,7 +216,9 @@
  <div class="ex bq" id="practice-q16"><div class="q"><span class="qn">16</span><span>Sums of n terms of two A.P.s are in the ratio (5n + 4) : (9n + 6). Find the ratio of their 18<sup>th</sup> terms.</span></div>
   <div class="sol"><p>Let the A.P.s have first terms a, a′ and differences d, d′.</p>
    <p>S<sub>n</sub>/S′<sub>n</sub> = (n/2)[2a + (n − 1)d] / (n/2)[2a′ + (n − 1)d′] = [a + ((n − 1)/2)d] / [a′ + ((n − 1)/2)d′] = (5n + 4)/(9n + 6).</p>
+   <details class="why"><summary>Where did n/2 and the 2 go?</summary><div class="wt"><p>Both sums have the factor n/2, so it cancels in the ratio.</p><p>Then divide top and bottom by 2: <span class="fr"><span>2a + (n − 1)d</span><span>2</span></span> = a + <span class="fr"><span>n − 1</span><span>2</span></span>d (and the same for the second A.P.).</p></div></details>
    <p>The 18<sup>th</sup> terms are a + 17d and a′ + 17d′, so we need (n − 1)/2 = 17 ⇒ <b>n = 35</b>.</p>
+   <details class="why"><summary>Why must (n − 1)/2 equal 17?</summary><div class="wt"><p>The ratio holds for every n, so we may choose n. With (n − 1)/2 = 17 the left side becomes <span class="fr"><span>a + 17d</span><span>a′ + 17d′</span></span>, which is exactly the ratio of the 18<sup>th</sup> terms.</p><p>(n − 1)/2 = 17 ⇒ n − 1 = 34 ⇒ n = 35. Then 5 × 35 + 4 = 179 and 9 × 35 + 6 = 321.</p></div></details>
    <p>Ratio = (5 × 35 + 4) : (9 × 35 + 6) = 179 : 321.</p>
    <div class="memo">Shortcut: for the ratio of m<sup>th</sup> terms, put n = 2m − 1 in the ratio of sums.</div>
    <div class="fa">Answer: <b>179 : 321</b>.</div></div></div>
@@ -184,37 +226,51 @@
  <div class="ex bq" id="practice-q17"><div class="q"><span class="qn">17</span><span>In a G.P., the first two terms add to 36, and (1<sup>st</sup> term) × (3<sup>rd</sup> term) = 9 × (2<sup>nd</sup> term). Find the sum of the first 8 terms.</span></div>
   <div class="sol"><p>a + ar = 36 …(1) and a · ar<sup>2</sup> = 9 · ar …(2).</p>
    <p>From (2), divide by ar (≠ 0): ar = 9. Put in (1): a = 36 − 9 = 27, so r = 9/27 = 1/3.</p>
+   <details class="why"><summary>Why divide by ar?</summary><div class="wt"><p>a · ar<sup>2</sup> = a<sup>2</sup>r<sup>2</sup>, so (2) says a<sup>2</sup>r<sup>2</sup> = 9ar. Terms of a G.P. are never 0, so ar ≠ 0 and we may divide by it: ar = 9.</p><p>ar is the 2<sup>nd</sup> term. From (1), first term = 36 − 9 = 27, and r = second ÷ first = 9/27 = 1/3.</p></div></details>
    <p>S<sub>8</sub> = 27[1 − (1/3)<sup>8</sup>]/(1 − 1/3) = 27 × (6560/6561) × (3/2) = 3280/81 (≈ 40.49).</p>
+   <details class="why"><summary>How do we get 3280/81?</summary><div class="wt"><p>(1/3)<sup>8</sup> = 1/6561, so 1 − 1/6561 = 6560/6561. Dividing by 1 − 1/3 = 2/3 is multiplying by 3/2: 27 × 3/2 = 81/2.</p><p><span class="fr"><span>81</span><span>2</span></span> × <span class="fr"><span>6560</span><span>6561</span></span>: since 6561 = 81 × 81, this is <span class="fr"><span>6560</span><span>2 × 81</span></span> = <span class="fr"><span>3280</span><span>81</span></span>.</p></div></details>
    <div class="fa">Answer: S<sub>8</sub> = <b>3280/81</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q18"><div class="q"><span class="qn">18</span><span>Find the sum to n terms of 7, 77, 777, 7777, …</span></div>
   <div class="sol"><p>S<sub>n</sub> = 7(1 + 11 + 111 + … n terms) = (7/9)(9 + 99 + 999 + … n terms)</p>
+   <details class="why"><summary>Why take 7 out and bring in 9?</summary><div class="wt"><p>7 = 7 × 1, 77 = 7 × 11, 777 = 7 × 111, so 7 is a common factor.</p><p>1, 11, 111 are awkward, but 9, 99, 999 are easy: 1 = 9/9, 11 = 99/9, 111 = 999/9. So multiply inside by 9 and divide outside by 9.</p></div></details>
    <p>= (7/9)[(10 − 1) + (10<sup>2</sup> − 1) + … + (10<sup>n</sup> − 1)] = (7/9)[(10 + 10<sup>2</sup> + … + 10<sup>n</sup>) − n]</p>
+   <details class="why"><summary>Why is 99 = 10<sup>2</sup> − 1?</summary><div class="wt"><p>A number made of k nines is one less than 10<sup>k</sup>: 9 = 10 − 1, 99 = 100 − 1, 999 = 1000 − 1.</p><p>There are n brackets, each with a −1, so together they give −n.</p></div></details>
    <p>The bracket is a G.P. with a = 10, r = 10: 10(10<sup>n</sup> − 1)/9.</p>
    <p>S<sub>n</sub> = (7/9)[10(10<sup>n</sup> − 1)/9 − n] = (70/81)(10<sup>n</sup> − 1) − 7n/9.</p>
+   <details class="why"><summary>How is the bracket opened?</summary><div class="wt"><p>10 + 10<sup>2</sup> + … + 10<sup>n</sup> is a G.P. with a = 10, r = 10: sum = 10(10<sup>n</sup> − 1)/(10 − 1) = 10(10<sup>n</sup> − 1)/9.</p><p>Multiply each part by 7/9: <span class="fr"><span>7</span><span>9</span></span> × <span class="fr"><span>10(10<sup>n</sup> − 1)</span><span>9</span></span> = <span class="fr"><span>70</span><span>81</span></span>(10<sup>n</sup> − 1), and <span class="fr"><span>7</span><span>9</span></span> × n = <span class="fr"><span>7n</span><span>9</span></span>.</p></div></details>
    <p>Check n = 2: (70/81)(99) − 14/9 = 770/9 − 14/9 = 84 = 7 + 77 ✓</p>
    <div class="fa">Answer: <b>S<sub>n</sub> = (70/81)(10<sup>n</sup> − 1) − 7n/9</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q19"><div class="q"><span class="qn">19</span><span>The first three terms of a G.P. add to 39/10 and their product is 1. Find the common ratio and the terms.</span></div>
   <div class="sol"><p>Take the terms as <b>a/r, a, ar</b>. Product = a<sup>3</sup> = 1 ⇒ a = 1.</p>
+   <details class="why"><summary>Why choose a/r, a, ar?</summary><div class="wt"><p>In the product the r's cancel: (a/r) × a × (ar) = a<sup>3</sup>. So the product alone gives a: a<sup>3</sup> = 1 ⇒ a = 1 (the only real cube root of 1).</p></div></details>
    <p>Sum: 1/r + 1 + r = 39/10 ⇒ r + 1/r = 29/10 ⇒ 10r<sup>2</sup> − 29r + 10 = 0.</p>
+   <details class="why"><summary>How do we reach 10r<sup>2</sup> − 29r + 10 = 0?</summary><div class="wt"><p>Take the 1 across: r + 1/r = 39/10 − 1 = 29/10.</p><p>Multiply both sides by 10r to clear both fractions: 10r<sup>2</sup> + 10 = 29r. Bring 29r across.</p></div></details>
    <p>(5r − 2)(2r − 5) = 0 ⇒ r = 2/5 or 5/2.</p>
+   <details class="why"><summary>How does it factorise?</summary><div class="wt"><p>Split the middle term: we need two numbers with product 10 × 10 = 100 and sum −29: they are −25 and −4.</p><p>10r<sup>2</sup> − 25r − 4r + 10 = 5r(2r − 5) − 2(2r − 5) = (5r − 2)(2r − 5). Each bracket = 0 gives r = 2/5 or 5/2.</p></div></details>
    <p>r = 5/2: terms 2/5, 1, 5/2. &nbsp; r = 2/5: terms 5/2, 1, 2/5. Check: 0.4 + 1 + 2.5 = 3.9 ✓</p>
    <div class="fa">Answer: <b>r = 5/2 or 2/5</b>; the terms are <b>2/5, 1, 5/2</b> (or <b>5/2, 1, 2/5</b>).</div></div></div>
 
  <div class="ex bq" id="practice-q20"><div class="q"><span class="qn">20</span><span>Find four numbers in G.P. where the 3<sup>rd</sup> term exceeds the 1<sup>st</sup> by 9 and the 2<sup>nd</sup> exceeds the 4<sup>th</sup> by 18.</span></div>
   <div class="sol"><p>Terms a, ar, ar<sup>2</sup>, ar<sup>3</sup>.</p>
    <p>ar<sup>2</sup> − a = 9 ⇒ a(r<sup>2</sup> − 1) = 9 …(1)<br>ar − ar<sup>3</sup> = 18 ⇒ ar(1 − r<sup>2</sup>) = 18 ⇒ −ar(r<sup>2</sup> − 1) = 18 …(2)</p>
+   <details class="why"><summary>Why rewrite 1 − r<sup>2</sup> as −(r<sup>2</sup> − 1)?</summary><div class="wt"><p>So that (2) has the same bracket (r<sup>2</sup> − 1) as (1). Then dividing (2) by (1) cancels both a and the bracket.</p></div></details>
    <p>Divide (2) by (1): −r = 2 ⇒ r = −2. From (1): a(4 − 1) = 9 ⇒ a = 3.</p>
+   <details class="why"><summary>Why does dividing give −r = 2?</summary><div class="wt"><p><span class="fr"><span>−ar(r<sup>2</sup> − 1)</span><span>a(r<sup>2</sup> − 1)</span></span> = −r, and <span class="fr"><span>18</span><span>9</span></span> = 2. So r = −2.</p><p>Then r<sup>2</sup> = 4, and (1) gives a × 3 = 9 ⇒ a = 3. Terms: 3, 3(−2) = −6, 12, −24.</p></div></details>
    <p>Numbers: 3, −6, 12, −24. Check: 12 − 3 = 9 ✓, −6 − (−24) = 18 ✓</p>
    <div class="fa">Answer: <b>3, −6, 12, −24</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q21"><div class="q"><span class="qn">21</span><span>The A.M. of two unequal positive numbers a and b (a &gt; b) is twice their G.M. Show that a : b = (2 + √3) : (2 − √3).</span></div>
   <div class="sol"><p>Given (a + b)/2 = 2√ab ⇒ (a + b)/(2√ab) = 2/1.</p>
+   <details class="why"><summary>Why write it as a ratio 2/1?</summary><div class="wt"><p>Componendo–dividendo works on a ratio: if <span class="fr"><span>p</span><span>q</span></span> = <span class="fr"><span>m</span><span>n</span></span> then <span class="fr"><span>p + q</span><span>p − q</span></span> = <span class="fr"><span>m + n</span><span>m − n</span></span>.</p><p>Dividing both sides of (a + b)/2 = 2√ab by √ab gives the ratio form, with p = a + b, q = 2√ab, m = 2, n = 1.</p></div></details>
    <p>Componendo–dividendo: (a + b + 2√ab)/(a + b − 2√ab) = (2 + 1)/(2 − 1) = 3 ⇒ (√a + √b)<sup>2</sup>/(√a − √b)<sup>2</sup> = 3.</p>
+   <details class="why"><summary>Why is a + b + 2√ab a perfect square?</summary><div class="wt"><p>Write a = (√a)<sup>2</sup> and b = (√b)<sup>2</sup>. Then (√a + √b)<sup>2</sup> = a + 2√ab + b and (√a − √b)<sup>2</sup> = a − 2√ab + b.</p></div></details>
    <p>Since a &gt; b, √a − √b &gt; 0, so take the positive root: (√a + √b)/(√a − √b) = √3/1.</p>
    <p>Componendo–dividendo again: 2√a/2√b = (√3 + 1)/(√3 − 1) ⇒ √a/√b = (√3 + 1)/(√3 − 1).</p>
+   <details class="why"><summary>How does C–D give 2√a/2√b?</summary><div class="wt"><p>Now p = √a + √b and q = √a − √b. Then p + q = 2√a and p − q = 2√b; on the right, m = √3, n = 1 give (√3 + 1)/(√3 − 1). The 2s cancel.</p></div></details>
    <p>Square: a/b = (√3 + 1)<sup>2</sup>/(√3 − 1)<sup>2</sup> = (4 + 2√3)/(4 − 2√3) = (2 + √3)/(2 − √3). ∎</p>
+   <details class="why"><summary>How are the squares simplified?</summary><div class="wt"><p>(√3 + 1)<sup>2</sup> = 3 + 2√3 + 1 = 4 + 2√3 and (√3 − 1)<sup>2</sup> = 3 − 2√3 + 1 = 4 − 2√3.</p><p>Take 2 out of the top and the bottom and cancel it: (2 + √3)/(2 − √3).</p></div></details>
    <p>Check: a = 2 + √3, b = 2 − √3 give A.M. = 2 and G.M. = √(4 − 3) = 1, and 2 = 2 × 1 ✓</p>
    <div class="fa">Answer: <b>a : b = (2 + √3) : (2 − √3)</b>, as required.</div></div></div>
 
@@ -222,49 +278,60 @@
   <div class="sol"><p>Let the G.P. be a, ar, …, ar<sup>n−1</sup> with r ≠ 1.</p>
    <p><b>S</b> = a(r<sup>n</sup> − 1)/(r − 1).</p>
    <p><b>P</b> = a<sup>n</sup> r<sup>0 + 1 + … + (n−1)</sup> = a<sup>n</sup> r<sup>n(n−1)/2</sup> ⇒ P<sup>2</sup> = a<sup>2n</sup> r<sup>n(n−1)</sup>.</p>
+   <details class="why"><summary>Why is the power of r n(n − 1)/2?</summary><div class="wt"><p>Multiplying the n terms adds the powers of r: 0 + 1 + 2 + … + (n − 1). That is the sum of the first (n − 1) natural numbers = <span class="fr"><span>(n − 1)n</span><span>2</span></span>.</p><p>Squaring doubles every power: P<sup>2</sup> = a<sup>2n</sup>r<sup>n(n−1)</sup>.</p></div></details>
    <p><b>R</b> = 1/a + 1/(ar) + … + 1/(ar<sup>n−1</sup>): a G.P. with first term 1/a and ratio 1/r.<br>
    R = (1/a)(1 − 1/r<sup>n</sup>)/(1 − 1/r) = (r<sup>n</sup> − 1)/(a r<sup>n−1</sup>(r − 1)).</p>
+   <details class="why"><summary>How is R simplified?</summary><div class="wt"><p>1 − 1/r<sup>n</sup> = <span class="fr"><span>r<sup>n</sup> − 1</span><span>r<sup>n</sup></span></span> and 1 − 1/r = <span class="fr"><span>r − 1</span><span>r</span></span>.</p><p>Dividing: <span class="fr"><span>r<sup>n</sup> − 1</span><span>r<sup>n</sup></span></span> × <span class="fr"><span>r</span><span>r − 1</span></span> = <span class="fr"><span>r<sup>n</sup> − 1</span><span>r<sup>n−1</sup>(r − 1)</span></span>. Times 1/a gives R.</p></div></details>
    <p>R<sup>n</sup> = (r<sup>n</sup> − 1)<sup>n</sup>/(a<sup>n</sup> r<sup>n(n−1)</sup>(r − 1)<sup>n</sup>).</p>
    <p>P<sup>2</sup>R<sup>n</sup> = a<sup>2n</sup> r<sup>n(n−1)</sup> × (r<sup>n</sup> − 1)<sup>n</sup>/(a<sup>n</sup> r<sup>n(n−1)</sup>(r − 1)<sup>n</sup>) = a<sup>n</sup>(r<sup>n</sup> − 1)<sup>n</sup>/(r − 1)<sup>n</sup> = [a(r<sup>n</sup> − 1)/(r − 1)]<sup>n</sup> = S<sup>n</sup>. ∎</p>
+   <details class="why"><summary>What cancels here?</summary><div class="wt"><p>r<sup>n(n−1)</sup> is on the top and the bottom, so it cancels. a<sup>2n</sup> ÷ a<sup>n</sup> = a<sup>n</sup>.</p><p>What is left, a<sup>n</sup>(r<sup>n</sup> − 1)<sup>n</sup>/(r − 1)<sup>n</sup>, has every factor to the power n, so it is [a(r<sup>n</sup> − 1)/(r − 1)]<sup>n</sup> = S<sup>n</sup>.</p></div></details>
    <p>(If r = 1: S = na, P = a<sup>n</sup>, R = n/a, and P<sup>2</sup>R<sup>n</sup> = a<sup>2n</sup>n<sup>n</sup>/a<sup>n</sup> = (na)<sup>n</sup> = S<sup>n</sup> as well.)</p>
    <div class="fa">Answer: <b>P<sup>2</sup>R<sup>n</sup> = S<sup>n</sup></b>, proved.</div></div></div>
 
  <div class="ex bq" id="practice-q23"><div class="q"><span class="qn">23</span><span>What will ₹5000 amount to in 10 years at 8% p.a. compounded annually?</span></div>
   <div class="sol"><p>Year-end amounts 5000(1.08), 5000(1.08)<sup>2</sup>, … form a G.P. with r = 1.08.</p>
    <p>Amount after 10 years = 5000(1.08)<sup>10</sup> = 5000 × 2.158925 ≈ ₹10,794.62.</p>
+   <details class="why"><summary>Why (1.08)<sup>10</sup>?</summary><div class="wt"><p>Each year the amount grows by 8%: new = old × (1 + 8/100) = old × 1.08. After 10 years it has been multiplied by 1.08 ten times.</p></div></details>
    <div class="fa">Answer: <b>₹5000(1.08)<sup>10</sup> ≈ ₹10,794.62</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q24"><div class="q"><span class="qn">24</span><span>The first and n<sup>th</sup> terms of a G.P. are a and b; P is the product of the n terms. Prove P<sup>2</sup> = (ab)<sup>n</sup>.</span></div>
   <div class="sol"><p>Let the ratio be r, so b = ar<sup>n−1</sup>.</p>
    <p>P = a · ar · ar<sup>2</sup> · … · ar<sup>n−1</sup> = a<sup>n</sup> r<sup>1 + 2 + … + (n−1)</sup> = a<sup>n</sup> r<sup>n(n−1)/2</sup>.</p>
    <p>P<sup>2</sup> = a<sup>2n</sup> r<sup>n(n−1)</sup> = [a · a r<sup>n−1</sup>]<sup>n</sup> = (a · b)<sup>n</sup>. ∎</p>
+   <details class="why"><summary>Why is it [a · ar<sup>n−1</sup>]<sup>n</sup>?</summary><div class="wt"><p>Check backwards: [a · ar<sup>n−1</sup>]<sup>n</sup> = [a<sup>2</sup>r<sup>n−1</sup>]<sup>n</sup> = a<sup>2n</sup>r<sup>n(n−1)</sup>, which is P<sup>2</sup>.</p><p>And ar<sup>n−1</sup> is the n<sup>th</sup> term b, so a · ar<sup>n−1</sup> = ab.</p></div></details>
    <div class="fa">Answer: <b>P<sup>2</sup> = (ab)<sup>n</sup></b>, proved.</div></div></div>
 
  <div class="ex bq" id="practice-q25"><div class="q"><span class="qn">25</span><span>Bacteria double every 20 minutes; none die. With 1 million now, how many after 3 hours?</span></div>
   <div class="sol"><p>3 hours = 180 minutes = 9 doubling periods.</p>
    <p>Populations 1, 2, 4, … (millions) form a G.P. with a = 1, r = 2. After 9 doublings we need the 10<sup>th</sup> term: 1 × 2<sup>9</sup> = 512.</p>
+   <details class="why"><summary>Why the 10th term and not the 9th?</summary><div class="wt"><p>180 ÷ 20 = 9 doublings. "Now" (1 million) is term 1. Each doubling moves one term on, so after 9 doublings we are at term 10 = ar<sup>9</sup> = 2<sup>9</sup> = 512.</p></div></details>
    <div class="fa">Answer: <b>512 million</b> bacteria.</div></div></div>
 
  <div class="ex bq" id="practice-q26"><div class="q"><span class="qn">26</span><span>Equilateral triangle of side 24 cm; mid-points joined again and again for ever. Find the sum of the perimeters of all the triangles.</span></div>
   <div class="sol"><p>Joining mid-points halves each side (mid-point theorem), so sides are 24, 12, 6, … and perimeters 72, 36, 18, …</p>
    <p>Infinite G.P.: a = 72, r = 1/2 (|r| &lt; 1). S<sub>∞</sub> = 72/(1 − 1/2) = 144.</p>
+   <details class="why"><summary>Why do the perimeters halve?</summary><div class="wt"><p>Mid-point theorem: the segment joining the mid-points of two sides is half the third side. So each new triangle has sides 12 (then 6, …) and perimeter 3 × 12 = 36.</p><p>r = 36/72 = 1/2, and 72 ÷ (1/2) = 144.</p></div></details>
    <div class="fa">Answer: <b>144 cm</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q27"><div class="q"><span class="qn">27</span><span>An OPD had 1000 patients one day; the number falls by 50 each day. Will there be a day with no patients? If yes, which day?</span></div>
   <div class="sol"><p>Daily patients 1000, 950, 900, … form an <b>A.P.</b> with a = 1000, d = −50 (day 1 = the 1000-patient day).</p>
    <p>a<sub>n</sub> = 1000 + (n − 1)(−50) = 0 ⇒ n − 1 = 20 ⇒ n = 21, a whole number, so such a day exists.</p>
+   <details class="why"><summary>How do we get n − 1 = 20?</summary><div class="wt"><p>1000 − 50(n − 1) = 0 ⇒ 50(n − 1) = 1000 ⇒ n − 1 = 20.</p><p>n must be a whole number for the day to exist; if we had got, say, n = 21.4, no day would have exactly 0 patients.</p></div></details>
    <div class="fa">Answer: <b>Yes</b>, on the <b>21<sup>st</sup> day</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q28"><div class="q"><span class="qn">28</span><span>A ball dropped from 240 cm rebounds 4/5 of the height it falls each time. Total distance before it rests?</span></div>
   <div class="sol"><p>Down 240, then up and down each rebound: 192 + 192, 153.6 + 153.6, …</p>
    <p>Total = 240 + 2(192 + 153.6 + …). The rebounds form an infinite G.P. with a = 240 × 4/5 = 192, r = 4/5.</p>
+   <details class="why"><summary>Why is each rebound counted twice?</summary><div class="wt"><p>After each bounce the ball goes <b>up</b> the rebound height and then comes back <b>down</b> the same height. Only the first 240 cm drop happens once.</p></div></details>
    <p>Total = 240 + 2 × 192/(1 − 4/5) = 240 + 2 × 960 = 2160 cm = 21.6 m.</p>
+   <details class="why"><summary>How is 192/(1 − 4/5) = 960?</summary><div class="wt"><p>1 − 4/5 = 1/5, and dividing by 1/5 is multiplying by 5: 192 × 5 = 960. Then 2 × 960 + 240 = 2160 cm, and 2160 ÷ 100 = 21.6 m.</p></div></details>
    <div class="bk">📕 Book note: the fraction is printed as "4th over 5"; we read it as 4/5. The key 21.6 m is right (= 2160 cm; the question is in cm).</div>
    <div class="fa">Answer: <b>2160 cm = 21.6 m</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q29"><div class="q"><span class="qn">29</span><span>A chain letter: each person mails it to 5 new friends; postage 50 paise a letter. Amount spent on postage when the 8<sup>th</sup> set of letters is mailed?</span></div>
   <div class="sol"><p>Letters in each set: 5, 25, 125, …: a G.P. with a = 5, r = 5.</p>
    <p>Letters up to the 8<sup>th</sup> set: S<sub>8</sub> = 5(5<sup>8</sup> − 1)/(5 − 1) = 5 × 390624/4 = 4,88,280.</p>
+   <details class="why"><summary>Why add all 8 sets, and how is it 4,88,280?</summary><div class="wt"><p>Postage is paid on every letter mailed so far, so we need the total of all 8 sets (the sum), not just the 8<sup>th</sup> set (that alone is 5<sup>8</sup> = 3,90,625).</p><p>5<sup>8</sup> = 390625, so 5<sup>8</sup> − 1 = 390624; 390624 ÷ 4 = 97656; × 5 = 488280.</p></div></details>
    <p>Postage = 4,88,280 × ₹0.50 = ₹2,44,140.</p>
    <div class="bk">📕 Book note: the key prints "₹24,4140.60", which is a misprint; the total is ₹2,44,140 (no paise, since 4,88,280 letters at 50 paise is a whole number of rupees).</div>
    <div class="fa">Answer: <b>₹2,44,140</b>.</div></div></div>
@@ -272,11 +339,13 @@
  <div class="ex bq" id="practice-q30"><div class="q"><span class="qn">30</span><span>An extra ₹30,000 of income; 70% is spent on consumer goods, the producers spend 70% of that, and so on for ever. Total spent on consumer goods?</span></div>
   <div class="sol"><p>Spending rounds: 70% of 30,000 = 21,000; then 14,700; then 10,290; … (multiplier effect).</p>
    <p>Infinite G.P. with a = 21,000, r = 0.7: S<sub>∞</sub> = 21000/(1 − 0.7) = 21000/0.3 = 70,000.</p>
+   <details class="why"><summary>Why start at 21,000, not 30,000?</summary><div class="wt"><p>The ₹30,000 is income; only the part spent on consumer goods counts. The first spending is 70% of 30,000 = 21,000, and each round is 70% of the round before, so r = 0.7.</p><p>21000 ÷ 0.3 = 210000 ÷ 3 = 70,000.</p></div></details>
    <div class="fa">Answer: <b>₹70,000</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q31"><div class="q"><span class="qn">31</span><span>A machine loses one-fifth of its value each year. Worth ₹51,000 now; worth after 3 years?</span></div>
   <div class="sol"><p>Each year value × (1 − 1/5) = × 4/5, so values form a G.P. with r = 4/5.</p>
    <p>Value after 3 years = 51000 × (4/5)<sup>3</sup> = 51000 × 64/125 = 26,112.</p>
+   <details class="why"><summary>Why multiply by 4/5 each year?</summary><div class="wt"><p>Losing one-fifth leaves 1 − 1/5 = 4/5 of the value. (4/5)<sup>3</sup> = 64/125; 51000 ÷ 125 = 408 and 408 × 64 = 26,112.</p></div></details>
    <div class="fa">Answer: <b>₹26,112</b>.</div></div></div>
 
  <h3 class="sh" id="case">📊 Case studies</h3>
@@ -285,15 +354,20 @@
  <div class="ex bq" id="case-q32"><div class="q"><span class="qn">32</span><span>Stepped garden: lowest terrace 20 m; each terrace above is 1.5 m shorter; 12 terraces. (i) Sequence and d (ii) top terrace (iii) panelling cost at ₹500 per m for all 12 (iv) how many terraces use exactly 118 m?</span></div>
   <div class="sol"><p>(i) Lengths 20, 18.5, 17, 15.5, …: an A.P. with a = 20, <b>d = −1.5</b>.</p>
    <p>(ii) a<sub>12</sub> = 20 + 11(−1.5) = 20 − 16.5 = 3.5 m.</p>
+   <details class="why"><summary>Why 11 steps for the 12th terrace?</summary><div class="wt"><p>a<sub>n</sub> = a + (n − 1)d. From terrace 1 to terrace 12 there are 11 steps of −1.5 m: 11 × (−1.5) = −16.5.</p></div></details>
    <p>(iii) Total length S<sub>12</sub> = (12/2)[2(20) + 11(−1.5)] = 6(40 − 16.5) = 141 m. Cost = 141 × 500 = ₹70,500.</p>
+   <details class="why"><summary>Why add all 12 lengths?</summary><div class="wt"><p>Every terrace edge is panelled, so the total length is the sum S<sub>12</sub> = <span class="fr"><span>n</span><span>2</span></span>[2a + (n − 1)d], with n/2 = 6 and 2a = 40.</p><p>6 × 23.5 = 141 m; at ₹500 a metre, 141 × 500 = ₹70,500.</p></div></details>
    <p>(iv) (n/2)[40 + (n − 1)(−1.5)] = 118 ⇒ n(41.5 − 1.5n) = 236 ⇒ 3n<sup>2</sup> − 83n + 472 = 0 ⇒ n = (83 ± 35)/6 = 8 or 19⅔. n must be a whole number (and at most 12), so n = 8. Check: S<sub>8</sub> = 4(40 − 10.5) = 118 ✓</p>
+   <details class="why"><summary>How do we get 3n<sup>2</sup> − 83n + 472 = 0?</summary><div class="wt"><p>40 + (n − 1)(−1.5) = 40 − 1.5n + 1.5 = 41.5 − 1.5n. Multiply (n/2)(41.5 − 1.5n) = 118 by 2: n(41.5 − 1.5n) = 236.</p><p>Open and multiply by 2 again: 83n − 3n<sup>2</sup> = 472 ⇒ 3n<sup>2</sup> − 83n + 472 = 0.</p><p>Quadratic formula: D = 83<sup>2</sup> − 4 × 3 × 472 = 6889 − 5664 = 1225 = 35<sup>2</sup>, so n = (83 ± 35)/6 = 118/6 or 48/6.</p></div></details>
    <div class="bk">📕 Book note: part (iii) prints the price as "Rupee Foradian500"; we read it as ₹500 per metre.</div>
    <div class="fa">Answer: (i) <b>20, 18.5, 17, …; d = −1.5</b> (ii) <b>3.5 m</b> (iii) <b>₹70,500</b> (iv) <b>8 terraces</b>.</div></div></div>
 
  <div class="ex bq" id="case-q33"><div class="q"><span class="qn">33</span><span>App downloads: 10 on day 1, and daily new downloads triple each day. (i) First three days and r (ii) day 5 downloads (iii) total of at least 3,500 by day 6? (iv) first day with more than 5,000 new downloads?</span></div>
   <div class="sol"><p>(i) 10, 30, 90, …: G.P. with a = 10, <b>r = 3</b>.</p>
    <p>(ii) a<sub>5</sub> = 10 × 3<sup>4</sup> = 810.</p>
+   <details class="why"><summary>Why 3<sup>4</sup> on day 5?</summary><div class="wt"><p>Day n is the n<sup>th</sup> term, ar<sup>n−1</sup>. Day 5 ⇒ r<sup>4</sup> = 81, and 10 × 81 = 810.</p></div></details>
    <p>(iii) S<sub>6</sub> = 10(3<sup>6</sup> − 1)/(3 − 1) = 10 × 728/2 = 3640 ≥ 3500, so the target is met.</p>
+   <details class="why"><summary>Why S<sub>6</sub> and not a<sub>6</sub>?</summary><div class="wt"><p>The target is the <b>total</b> by the end of day 6, so add days 1 to 6. 3<sup>6</sup> = 729, so 3<sup>6</sup> − 1 = 728, and 10 × 728 ÷ 2 = 3640.</p></div></details>
    <p>(iv) 10 × 3<sup>n−1</sup> &gt; 5000 ⇒ 3<sup>n−1</sup> &gt; 500. 3<sup>5</sup> = 243 (too small), 3<sup>6</sup> = 729 ⇒ n − 1 = 6 ⇒ n = 7. (Day 6: 2430; day 7: 7290.)</p>
    <div class="fa">Answer: (i) <b>10, 30, 90; r = 3</b> (ii) <b>810</b> (iii) <b>3640 — yes, target achieved</b> (iv) <b>7<sup>th</sup> day</b>.</div></div></div>
 
@@ -302,6 +376,7 @@
   <div class="sol"><p>(i) 80 × 3/4 = 60 m.</p>
    <p>(ii) 60 × 3/4 = 45 m.</p>
    <p>(iii) Total = 80 + 2(60 + 45 + …) = 80 + 2 × 60/(1 − 3/4) = 80 + 2 × 240 = 560 m.</p>
+   <details class="why"><summary>Why 80 + 2 × 60/(1 − 3/4)?</summary><div class="wt"><p>The 80 m drop happens once; every rebound height is gone up and then down, so it is counted twice.</p><p>Rebounds 60, 45, … are an infinite G.P. with a = 60, r = 3/4: S<sub>∞</sub> = 60 ÷ (1/4) = 240. Doubled: 480; plus 80 = 560 m.</p></div></details>
    <p>(iv) Rebounds 40, 20, …: total = 80 + 2 × 40/(1 − 1/2) = 80 + 160 = 240 m.</p>
    <div class="fa">Answer: (i) <b>60 m</b> (ii) <b>45 m</b> (iii) <b>560 m</b> (iv) <b>240 m</b>.</div></div></div>
 
@@ -309,7 +384,9 @@
   <div class="sol"><p>(i) 150/100 = 1.5 and 225/150 = 1.5: the ratio is constant, so <b>yes, a G.P. with r = 1.5</b>.</p>
    <p>(ii) For distinct positive numbers, <b>A.M. &gt; G.M.</b> (in general A.M. ≥ G.M., with equality only when the numbers are equal).</p>
    <p>(iii) a + b = 2 × 25 = 50 and ab = 20<sup>2</sup> = 400. So a, b are roots of x<sup>2</sup> − 50x + 400 = 0 ⇒ (x − 10)(x − 40) = 0 ⇒ 10 and 40.</p>
+   <details class="why"><summary>Why form x<sup>2</sup> − 50x + 400 = 0?</summary><div class="wt"><p>A.M. = 25 ⇒ (a + b)/2 = 25 ⇒ a + b = 50. G.M. = 20 ⇒ √ab = 20 ⇒ ab = 400.</p><p>Two numbers with sum S and product P are the roots of x<sup>2</sup> − Sx + P = 0. Factor: 10 × 40 = 400 and 10 + 40 = 50.</p></div></details>
    <p>(iv) 10, A<sub>1</sub>, A<sub>2</sub>, 40: 40 = 10 + 3d ⇒ d = 10 ⇒ A<sub>1</sub> = 20, A<sub>2</sub> = 30.</p>
+   <details class="why"><summary>Why 40 = 10 + 3d?</summary><div class="wt"><p>2 means ⇒ 4 terms, so 40 is the 4<sup>th</sup> term: a + 3d. 30 = 3d ⇒ d = 10.</p></div></details>
    <div class="bk">📕 Book note: the key gives (ii) as "A.M. ≥ G.M."; since the question says distinct numbers, the strict A.M. &gt; G.M. holds. Writing "A.M. ≥ G.M., equality only for equal numbers" earns the mark either way.</div>
    <div class="fa">Answer: (i) <b>Yes, r = 1.5</b> (ii) <b>A.M. &gt; G.M.</b> (A.M. ≥ G.M. in general) (iii) <b>10 and 40</b> (iv) <b>20 and 30</b>.</div></div></div>
 
@@ -317,6 +394,7 @@
   <div class="sol"><p>Each year value × 0.8, so values form a G.P. with r = 0.8.</p>
    <p>(i) 50,00,000 × 0.8 = ₹40,00,000.</p>
    <p>(ii) V<sub>n</sub> = 50,00,000 × (0.8)<sup>n</sup>, i.e. a(0.8)<sup>n</sup> with a = cost.</p>
+   <details class="why"><summary>Why (0.8)<sup>n</sup> and not (0.8)<sup>n−1</sup>?</summary><div class="wt"><p>Losing 20% leaves 80%: each year value × 0.8. "After n years" means n such cuts, so the cost is multiplied by 0.8 exactly n times.</p><p>(If the cost is called term 1, the value after n years is term n + 1 = ar<sup>n</sup>.)</p></div></details>
    <p>(iii) V<sub>4</sub> = 50,00,000 × (0.8)<sup>4</sup> = 50,00,000 × 0.4096 = ₹20,48,000.</p>
    <p>(iv) V<sub>5</sub> = 20,48,000 × 0.8 = ₹16,38,400 (still above ₹15,00,000); V<sub>6</sub> = 16,38,400 × 0.8 = ₹13,10,720 (below). So it is sold after the 6<sup>th</sup> year.</p>
    <div class="bk">📕 Book note: the key labels the last part "(iii)" twice; its "6th year" is the answer to (iv).</div>
@@ -328,26 +406,31 @@
 
  <div class="ex bq" id="ar-q37"><div class="q"><span class="qn">37</span><span>A: positive x, y, z in G.P. ⇒ 2 log y = log x + log z. R: a, b, c in G.P. ⇒ 2b = a + c.</span></div>
   <div class="sol"><p>A: In a G.P., y<sup>2</sup> = xz. Take logs: 2 log y = log x + log z. <b>True</b>.</p>
+   <details class="why"><summary>Why do logs turn y<sup>2</sup> = xz into a sum?</summary><div class="wt"><p>Log rules: log(y<sup>2</sup>) = 2 log y and log(xz) = log x + log z. The numbers are positive, so their logs exist.</p></div></details>
    <p>R: 2b = a + c is the condition for an <b>A.P.</b>; for a G.P. it is b<sup>2</sup> = ac. <b>False</b> (e.g. 1, 2, 4: 2 × 2 ≠ 5).</p>
    <div class="fa">Answer: <b>(c)</b> A is true but R is false.</div></div></div>
 
  <div class="ex bq" id="ar-q38"><div class="q"><span class="qn">38</span><span>A: 1 + 3/2 + 9/4 + 27/8 + … = −2. R: the sum to infinity of a G.P. exists if and only if |r| &lt; 1.</span></div>
   <div class="sol"><p>Here r = 3/2, so |r| &gt; 1: the terms grow and the series has <b>no finite sum</b>. Blindly using a/(1 − r) = 1/(1 − 3/2) = −2 is wrong, so A is <b>false</b>.</p>
+   <details class="why"><summary>Why can −2 not be right?</summary><div class="wt"><p>Every term 1, 3/2, 9/4, … is positive and bigger than the one before, so the sum only grows: it cannot be negative. a/(1 − r) is only valid when |r| &lt; 1.</p></div></details>
    <p>R is the correct condition for S<sub>∞</sub>: <b>true</b>.</p>
    <div class="fa">Answer: <b>(d)</b> A is false but R is true.</div></div></div>
 
  <div class="ex bq" id="ar-q39"><div class="q"><span class="qn">39</span><span>A: an A.P. with a = 5, d = 2 has S<sub>10</sub> = 140. R: the sum of the first n odd natural numbers is n<sup>2</sup>.</span></div>
   <div class="sol"><p>A: S<sub>10</sub> = (10/2)[2(5) + 9(2)] = 5 × 28 = 140. <b>True</b>.</p>
    <p>R: 1 + 3 + … + (2n − 1) = (n/2)(1 + 2n − 1) = n<sup>2</sup>. <b>True</b>.</p>
+   <details class="why"><summary>Why is the odd-number sum n<sup>2</sup>?</summary><div class="wt"><p>1, 3, 5, … is an A.P. with a = 1, d = 2; its n<sup>th</sup> term is 2n − 1. S<sub>n</sub> = <span class="fr"><span>n</span><span>2</span></span>(first + last) = <span class="fr"><span>n</span><span>2</span></span> × 2n = n<sup>2</sup>.</p></div></details>
    <p>But A's series starts at 5, not 1, so R is not the reason A holds; A follows from S<sub>n</sub> = (n/2)[2a + (n − 1)d].</p>
    <div class="fa">Answer: <b>(b)</b> both true, but R does not explain A.</div></div></div>
 
  <div class="ex bq" id="ar-q40"><div class="q"><span class="qn">40</span><span>A: a, b, c in G.P. ⇒ a<sup>2</sup>, b<sup>2</sup>, c<sup>2</sup> in G.P. R: equal powers (squares, cubes, …) of numbers in G.P. are also in G.P.</span></div>
   <div class="sol"><p>If b/a = c/b = r, then b<sup>k</sup>/a<sup>k</sup> = c<sup>k</sup>/b<sup>k</sup> = r<sup>k</sup>: equal powers stay in G.P. with ratio r<sup>k</sup>. R is <b>true</b>, and A is its case k = 2, so A is <b>true</b> and R explains it.</p>
+   <details class="why"><summary>Why do equal powers keep a constant ratio?</summary><div class="wt"><p>b<sup>k</sup>/a<sup>k</sup> = (b/a)<sup>k</sup> = r<sup>k</sup>, the same for every pair of neighbours. Example: 1, 2, 4 (r = 2) ⇒ squares 1, 4, 16 (ratio 4 = 2<sup>2</sup>).</p></div></details>
    <div class="fa">Answer: <b>(a)</b> both true and R explains A.</div></div></div>
 
  <div class="ex bq" id="ar-q41"><div class="q"><span class="qn">41</span><span>A: 5 + 55 + 555 + … to n terms cannot be found directly by the G.P. sum formula. R: 5, 55, 555, … have no constant common ratio.</span></div>
   <div class="sol"><p>R: 55/5 = 11 but 555/55 ≈ 10.09, so the ratio is not constant: <b>true</b>.</p>
+   <details class="why"><summary>Why is 555/55 not 11?</summary><div class="wt"><p>55 × 10 = 550, so 555/55 = 10 + 5/55 = 10 + 1/11 ≈ 10.09, while 55/5 = 11. Two different ratios ⇒ not a G.P.</p></div></details>
    <p>A: because it is not a G.P., S<sub>n</sub> = a(r<sup>n</sup> − 1)/(r − 1) cannot be applied directly; we first rewrite it as (5/9)[(10 − 1) + (10<sup>2</sup> − 1) + …]. <b>True</b>, and R is exactly why.</p>
    <div class="fa">Answer: <b>(a)</b> both true and R explains A.</div></div></div>
 </section>

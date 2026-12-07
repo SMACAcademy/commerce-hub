@@ -66,3 +66,8 @@ Only the book's **exercises**, never its solved examples:
    `CBSE-11/Applied-Maths/Study-Guides/src/generators/qfig.py` (`put`, `set_q`, `put_after`) from a re-runnable
    `generators/bookfigs_chNN.py` that computes every coordinate; label colours/letters, never the thing the student must find;
    add `role="img" aria-label="…"`.
+8. **Explain every jump** (owner, 2026-12-07): wherever the working uses a rule, factorises, substitutes into a formula, splits
+   cases or skips a mini-step, add a 💡 Why note on its own line right after that step:
+   `<details class="why"><summary>Why divide by x/3?</summary><div class="wt"><p>…</p></div></details>` — summary = a short
+   question naming the move; 1–3 short paragraphs = the rule and the missing step with this question's numbers. Insert only;
+   `py -3.10 tools/check_why.py FRAG --list` must print OK.

@@ -35,48 +35,63 @@
 
  <div class="ex bq" id="cyp-16-1-q1"><div class="q"><span class="qn">1</span><span>Find the circle with: (i) centre (0, 2), radius 2 (ii) centre (0, 0), radius 3 (iii) centre (−a, −b), radius √(a<sup>2</sup> − b<sup>2</sup>).</span></div>
   <div class="sol"><p><b>(i)</b> (x − 0)<sup>2</sup> + (y − 2)<sup>2</sup> = 2<sup>2</sup> ⇒ x<sup>2</sup> + y<sup>2</sup> − 4y + 4 = 4 ⇒ x<sup>2</sup> + y<sup>2</sup> − 4y = 0.</p>
+    <details class="why"><summary>Where does x<sup>2</sup> + y<sup>2</sup> − 4y = 0 come from?</summary><div class="wt"><p>Standard form (x − h)<sup>2</sup> + (y − k)<sup>2</sup> = r<sup>2</sup> with centre (h, k) = (0, 2) and r = 2.</p><p>Expand (y − 2)<sup>2</sup> = y<sup>2</sup> − 4y + 4 using (a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>. The +4 on the left and r<sup>2</sup> = 4 on the right cancel, leaving x<sup>2</sup> + y<sup>2</sup> − 4y = 0.</p></div></details>
    <p><b>(ii)</b> x<sup>2</sup> + y<sup>2</sup> = 3<sup>2</sup> ⇒ x<sup>2</sup> + y<sup>2</sup> − 9 = 0.</p>
    <p><b>(iii)</b> (x + a)<sup>2</sup> + (y + b)<sup>2</sup> = a<sup>2</sup> − b<sup>2</sup> ⇒ x<sup>2</sup> + 2ax + a<sup>2</sup> + y<sup>2</sup> + 2by + b<sup>2</sup> = a<sup>2</sup> − b<sup>2</sup> ⇒ x<sup>2</sup> + y<sup>2</sup> + 2ax + 2by + 2b<sup>2</sup> = 0.</p>
+    <details class="why"><summary>Why (x + a) and where does 2b<sup>2</sup> come from?</summary><div class="wt"><p>Here h = −a and k = −b, so x − h = x − (−a) = x + a and y − k = y + b.</p><p>After expanding, move the right side across: a<sup>2</sup> + b<sup>2</sup> − (a<sup>2</sup> − b<sup>2</sup>) = a<sup>2</sup> + b<sup>2</sup> − a<sup>2</sup> + b<sup>2</sup> = 2b<sup>2</sup>. The a<sup>2</sup> terms cancel.</p></div></details>
    <div class="bk">📕 Book note: for (iii) the book's key prints x<sup>2</sup> + y<sup>2</sup> − 2ax + 2by + 2b<sup>2</sup> = 0 (with an extra "= 0"). The centre is (−a, −b), so the x-term comes from (x + a)<sup>2</sup> and is <b>+2ax</b>.</div>
    <div class="fa">Answer: (i) <b>x<sup>2</sup> + y<sup>2</sup> − 4y = 0</b> (ii) <b>x<sup>2</sup> + y<sup>2</sup> − 9 = 0</b> (iii) <b>x<sup>2</sup> + y<sup>2</sup> + 2ax + 2by + 2b<sup>2</sup> = 0</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-1-q2"><div class="q"><span class="qn">2</span><span>Find the circle drawn on a diagonal of the rectangle with sides x = 4, x = −5, y = 5, y = −1 as diameter.</span></div>
   <div class="sol"><p>The corners are (4, 5), (−5, 5), (−5, −1), (4, −1). Take the diagonal from (4, 5) to (−5, −1). (The other diagonal has the same mid-point and length, so it gives the same circle.)</p>
+    <details class="why"><summary>Why are these the corners?</summary><div class="wt"><p>Each side is a line. A corner is where a vertical side (x = 4 or x = −5) meets a horizontal side (y = 5 or y = −1), so each corner takes one x-value and one y-value.</p><p>A circle on a diagonal as diameter passes through all four corners: each corner sees the diagonal at a right angle, and the angle in a semicircle is 90°.</p></div></details>
    <p>Diameter form: (x − 4)(x + 5) + (y − 5)(y + 1) = 0 ⇒ x<sup>2</sup> + x − 20 + y<sup>2</sup> − 4y − 5 = 0.</p>
+    <details class="why"><summary>How does the diameter form expand?</summary><div class="wt"><p>With ends (x<sub>1</sub>, y<sub>1</sub>) = (4, 5) and (x<sub>2</sub>, y<sub>2</sub>) = (−5, −1): x − (−5) = x + 5 and y − (−1) = y + 1.</p><p>(x − 4)(x + 5) = x<sup>2</sup> + 5x − 4x − 20 = x<sup>2</sup> + x − 20 and (y − 5)(y + 1) = y<sup>2</sup> + y − 5y − 5 = y<sup>2</sup> − 4y − 5. The constants add: −20 − 5 = −25.</p></div></details>
    <p>Check: centre (−1/2, 2) is the mid-point of the diagonal ✓</p>
    <div class="fa">Answer: <b>x<sup>2</sup> + y<sup>2</sup> + x − 4y − 25 = 0</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-1-q3"><div class="q"><span class="qn">3</span><span>Which are circles? Give centre and radius. (i) 3x<sup>2</sup> + 3y<sup>2</sup> + 6x − 4y = 1 (ii) 2x<sup>2</sup> + 2y<sup>2</sup> + 3y + 10 = 0 (iii) x<sup>2</sup> + y<sup>2</sup> − 12x + 6y + 45 = 0</span></div>
   <div class="sol"><p><b>(i)</b> Divide by 3: x<sup>2</sup> + y<sup>2</sup> + 2x − (4/3)y − 1/3 = 0. So 2g = 2 ⇒ g = 1; 2f = −4/3 ⇒ f = −2/3; c = −1/3.<br>Centre (−g, −f) = (−1, 2/3). r<sup>2</sup> = 1 + 4/9 + 1/3 = 16/9 &gt; 0 ⇒ r = 4/3. A real circle.</p>
+    <details class="why"><summary>Why divide by 3 first?</summary><div class="wt"><p>The formulas centre (−g, −f), r = √(g<sup>2</sup> + f<sup>2</sup> − c) only work when x<sup>2</sup> and y<sup>2</sup> both have coefficient 1. Also bring the 1 to the left: c = −<span class="fr"><span>1</span><span>3</span></span>.</p><p>Then r<sup>2</sup> = 1<sup>2</sup> + (−<span class="fr"><span>2</span><span>3</span></span>)<sup>2</sup> − (−<span class="fr"><span>1</span><span>3</span></span>) = <span class="fr"><span>9</span><span>9</span></span> + <span class="fr"><span>4</span><span>9</span></span> + <span class="fr"><span>3</span><span>9</span></span> = <span class="fr"><span>16</span><span>9</span></span>, so r = <span class="fr"><span>4</span><span>3</span></span>.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints the centre as (−1, 1/2). With f = −2/3 the centre is <b>(−1, 2/3)</b>; the radius 4/3 in the key is right (it is only possible with f = −2/3).</div>
    <p><b>(ii)</b> Divide by 2: x<sup>2</sup> + y<sup>2</sup> + (3/2)y + 5 = 0. g = 0, f = 3/4, c = 5.<br>r<sup>2</sup> = 0 + 9/16 − 5 = −71/16 &lt; 0 ⇒ no real radius ⇒ <b>not a circle</b>.</p>
+    <details class="why"><summary>Why is r<sup>2</sup> &lt; 0 not a circle?</summary><div class="wt"><p>r<sup>2</sup> is a squared distance, and no real number squared is negative. With r<sup>2</sup> = <span class="fr"><span>9</span><span>16</span></span> − 5 = <span class="fr"><span>9 − 80</span><span>16</span></span> = −<span class="fr"><span>71</span><span>16</span></span>, no real point satisfies the equation.</p><p>So the equation has the look of a circle but draws nothing.</p></div></details>
    <p><b>(iii)</b> g = −6, f = 3, c = 45. r<sup>2</sup> = 36 + 9 − 45 = 0 ⇒ a <b>point circle</b> at (6, −3) (radius 0).</p>
+    <details class="why"><summary>What is a point circle?</summary><div class="wt"><p>When r<sup>2</sup> = 0 the equation is (x − 6)<sup>2</sup> + (y + 3)<sup>2</sup> = 0. A sum of two squares is 0 only if both are 0, so x = 6 and y = −3.</p><p>Only one point satisfies it: a "circle" of radius 0. The centre is (−g, −f) = (6, −3).</p></div></details>
    <div class="fa">Answer: (i) circle, centre <b>(−1, 2/3)</b>, radius <b>4/3</b> (ii) <b>not a circle</b> (iii) <b>point circle</b>, centre <b>(6, −3)</b>, radius <b>0</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-1-q4"><div class="q"><span class="qn">4</span><span>One end of a diameter of x<sup>2</sup> + y<sup>2</sup> − 6x + 5y − 7 = 0 is (−1, 3). Find the other end.</span></div>
   <div class="sol"><p>g = −3, f = 5/2 ⇒ centre (3, −5/2). The centre is the mid-point of every diameter.</p>
+    <details class="why"><summary>How is the centre found?</summary><div class="wt"><p>Compare with x<sup>2</sup> + y<sup>2</sup> + 2gx + 2fy + c = 0: 2g = −6 ⇒ g = −3 and 2f = 5 ⇒ f = <span class="fr"><span>5</span><span>2</span></span>.</p><p>Centre (−g, −f) = (3, −<span class="fr"><span>5</span><span>2</span></span>). The sign flips for both coordinates.</p></div></details>
    <p>If the other end is (α, β): (−1 + α)/2 = 3 ⇒ α = 7; (3 + β)/2 = −5/2 ⇒ β = −8.</p>
+    <details class="why"><summary>How is the mid-point formula used?</summary><div class="wt"><p>Mid-point of (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>2</sub>, y<sub>2</sub>) is (<span class="fr"><span>x<sub>1</sub> + x<sub>2</sub></span><span>2</span></span>, <span class="fr"><span>y<sub>1</sub> + y<sub>2</sub></span><span>2</span></span>). Here the mid-point (the centre) is known and one end is missing.</p><p>x: −1 + α = 2 × 3 = 6 ⇒ α = 7. y: 3 + β = 2 × (−<span class="fr"><span>5</span><span>2</span></span>) = −5 ⇒ β = −8.</p></div></details>
    <p>So the other end is (7, −8): the centre (3, −5/2) is half-way between (−1, 3) and (7, −8) ✓</p>
    <div class="bk">📕 Book note: the data does not fit exactly. Putting (−1, 3) into the equation gives 1 + 9 + 6 + 15 − 7 = 24, not 0, so (−1, 3) is not really on this circle (r<sup>2</sup> = 9 + 25/4 + 7 = 89/4, but the distance<sup>2</sup> from the centre to (−1, 3) is 185/4). The intended method, "centre = mid-point of the diameter", gives the book's answer (7, −8), and that is what the exam expects.</div>
    <div class="fa">Answer: <b>(7, −8)</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-1-q5"><div class="q"><span class="qn">5</span><span>Find the circle through (2, 3) and (−1, 1) whose centre lies on x − 3y − 11 = 0.</span></div>
   <div class="sol"><p>Let the centre be (h, k). It is equally far from both points:<br>(h − 2)<sup>2</sup> + (k − 3)<sup>2</sup> = (h + 1)<sup>2</sup> + (k − 1)<sup>2</sup> ⇒ −4h − 6k + 13 = 2h − 2k + 2 ⇒ 6h + 4k = 11 … (1)</p>
+    <details class="why"><summary>How does it simplify to 6h + 4k = 11?</summary><div class="wt"><p>Both points are on the circle, so both are at distance r from the centre; squaring the distances avoids roots.</p><p>Expand: h<sup>2</sup> − 4h + 4 + k<sup>2</sup> − 6k + 9 = h<sup>2</sup> + 2h + 1 + k<sup>2</sup> − 2k + 1. The h<sup>2</sup> and k<sup>2</sup> cancel: −4h − 6k + 13 = 2h − 2k + 2. Collect: 11 = 6h + 4k.</p></div></details>
    <p>Centre on the line: h − 3k = 11 … (2) ⇒ h = 3k + 11. Put in (1): 18k + 66 + 4k = 11 ⇒ 22k = −55 ⇒ k = −5/2, h = 7/2.</p>
+    <details class="why"><summary>How are h and k found?</summary><div class="wt"><p>The centre lies on x − 3y − 11 = 0, so h − 3k = 11, i.e. h = 3k + 11. Substitute in (1): 6(3k + 11) + 4k = 18k + 66 + 4k = 11.</p><p>22k = 11 − 66 = −55 ⇒ k = −<span class="fr"><span>55</span><span>22</span></span> = −<span class="fr"><span>5</span><span>2</span></span>. Then h = 3(−<span class="fr"><span>5</span><span>2</span></span>) + 11 = −<span class="fr"><span>15</span><span>2</span></span> + <span class="fr"><span>22</span><span>2</span></span> = <span class="fr"><span>7</span><span>2</span></span>.</p></div></details>
    <p>r<sup>2</sup> = (2 − 7/2)<sup>2</sup> + (3 + 5/2)<sup>2</sup> = 9/4 + 121/4 = 130/4 = 65/2.</p>
    <p>(x − 7/2)<sup>2</sup> + (y + 5/2)<sup>2</sup> = 65/2 ⇒ x<sup>2</sup> + y<sup>2</sup> − 7x + 5y + 49/4 + 25/4 − 130/4 = 0 ⇒ x<sup>2</sup> + y<sup>2</sup> − 7x + 5y − 14 = 0.</p>
+    <details class="why"><summary>How is the general form obtained?</summary><div class="wt"><p>(x − <span class="fr"><span>7</span><span>2</span></span>)<sup>2</sup> = x<sup>2</sup> − 7x + <span class="fr"><span>49</span><span>4</span></span> and (y + <span class="fr"><span>5</span><span>2</span></span>)<sup>2</sup> = y<sup>2</sup> + 5y + <span class="fr"><span>25</span><span>4</span></span>. Move r<sup>2</sup> = <span class="fr"><span>65</span><span>2</span></span> = <span class="fr"><span>130</span><span>4</span></span> to the left.</p><p>Constant: <span class="fr"><span>49 + 25 − 130</span><span>4</span></span> = <span class="fr"><span>−56</span><span>4</span></span> = −14.</p></div></details>
    <p>Check (2, 3): 4 + 9 − 14 + 15 − 14 = 0 ✓ &nbsp; (−1, 1): 1 + 1 + 7 + 5 − 14 = 0 ✓</p>
    <div class="bk">📕 Book note: the book's key prints x<sup>2</sup> + y<sup>2</sup> <b>+ 7x</b> + 5y − 14 = 0. That circle has centre (−7/2, −5/2), which is not on x − 3y − 11 = 0, and (2, 3) does not lie on it. The correct term is <b>−7x</b>.</div>
    <div class="fa">Answer: <b>x<sup>2</sup> + y<sup>2</sup> − 7x + 5y − 14 = 0</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-1-q6"><div class="q"><span class="qn">6</span><span>Find p so that x<sup>2</sup> + y<sup>2</sup> + 8x + 10y + p = 0 is a circle of radius 7.</span></div>
   <div class="sol"><p>g = 4, f = 5, c = p. r<sup>2</sup> = g<sup>2</sup> + f<sup>2</sup> − c ⇒ 49 = 16 + 25 − p ⇒ p = 41 − 49 = −8.</p>
+    <details class="why"><summary>Why is r<sup>2</sup> = g<sup>2</sup> + f<sup>2</sup> − c?</summary><div class="wt"><p>Comparing with x<sup>2</sup> + y<sup>2</sup> + 2gx + 2fy + c = 0: 2g = 8 ⇒ g = 4, 2f = 10 ⇒ f = 5, and the constant c = p.</p><p>Completing the squares gives (x + 4)<sup>2</sup> + (y + 5)<sup>2</sup> = 16 + 25 − p, so r<sup>2</sup> = 41 − p. With r = 7: 49 = 41 − p ⇒ p = −8.</p></div></details>
    <div class="fa">Answer: <b>p = −8</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-1-q7"><div class="q"><span class="qn">7</span><span>Find k so that x<sup>2</sup> + y<sup>2</sup> − 3x + ky − 5 = 0 and 4x<sup>2</sup> + 4y<sup>2</sup> − 12x − y − 9 = 0 are concentric.</span></div>
   <div class="sol"><p><b>Concentric</b> = same centre.</p>
    <p>First circle: centre (3/2, −k/2).</p>
+    <details class="why"><summary>Why is the centre (3/2, −k/2)?</summary><div class="wt"><p>2g = −3 ⇒ g = −<span class="fr"><span>3</span><span>2</span></span>, and 2f = k ⇒ f = <span class="fr"><span>k</span><span>2</span></span>.</p><p>Centre (−g, −f) = (<span class="fr"><span>3</span><span>2</span></span>, −<span class="fr"><span>k</span><span>2</span></span>).</p></div></details>
    <p>Second: divide by 4: x<sup>2</sup> + y<sup>2</sup> − 3x − y/4 − 9/4 = 0 ⇒ g = −3/2, f = −1/8 ⇒ centre (3/2, 1/8).</p>
+    <details class="why"><summary>Why divide the second equation by 4?</summary><div class="wt"><p>The centre formula needs x<sup>2</sup> and y<sup>2</sup> with coefficient 1, so divide every term by 4.</p><p>2g = −3 ⇒ g = −<span class="fr"><span>3</span><span>2</span></span>; 2f = −<span class="fr"><span>1</span><span>4</span></span> ⇒ f = −<span class="fr"><span>1</span><span>8</span></span>. Centre (<span class="fr"><span>3</span><span>2</span></span>, <span class="fr"><span>1</span><span>8</span></span>). Then −<span class="fr"><span>k</span><span>2</span></span> = <span class="fr"><span>1</span><span>8</span></span> ⇒ k = −<span class="fr"><span>2</span><span>8</span></span> = −<span class="fr"><span>1</span><span>4</span></span>.</p></div></details>
    <p>x-coordinates already agree. −k/2 = 1/8 ⇒ k = −1/4.</p>
    <div class="fa">Answer: <b>k = −1/4</b></div></div></div>
 
@@ -90,26 +105,31 @@
     <tr><td>(ii) y<sup>2</sup> = −8x</td><td>y<sup>2</sup> = −4ax, a = 2</td><td>(−2, 0)</td><td>x-axis (y = 0)</td><td>x = 2</td><td>8</td></tr>
     <tr><td>(iii) 3x<sup>2</sup> = 8y</td><td>x<sup>2</sup> = (8/3)y = 4ay, a = 2/3</td><td>(0, 2/3)</td><td>y-axis (x = 0)</td><td>y = −2/3</td><td>8/3</td></tr>
     <tr><td>(iv) x<sup>2</sup> = −7y</td><td>x<sup>2</sup> = −4ay, a = 7/4</td><td>(0, −7/4)</td><td>y-axis (x = 0)</td><td>y = 7/4</td><td>7</td></tr></table></div>
+    <details class="why"><summary>How do the signs and a work here?</summary><div class="wt"><p>Rewrite with coefficient 1 on the squared term, then match 4a with the number. (iii) 3x<sup>2</sup> = 8y ⇒ x<sup>2</sup> = <span class="fr"><span>8</span><span>3</span></span>y, so 4a = <span class="fr"><span>8</span><span>3</span></span> and a = <span class="fr"><span>8</span><span>12</span></span> = <span class="fr"><span>2</span><span>3</span></span>.</p><p>a is always positive; the minus sign only tells the direction. (ii) y<sup>2</sup> = −8x = −4(2)x opens to the left: focus (−a, 0) = (−2, 0) and directrix x = +a = 2, on the other side of the vertex.</p><p>Latus rectum = 4a: (iii) 4 × <span class="fr"><span>2</span><span>3</span></span> = <span class="fr"><span>8</span><span>3</span></span>; (iv) 4 × <span class="fr"><span>7</span><span>4</span></span> = 7.</p></div></details>
    <div class="fa">Answer: (i) <b>F(4, 0)</b>, x-axis, <b>x = −4</b>, LR <b>16</b> (ii) <b>F(−2, 0)</b>, x-axis, <b>x = 2</b>, LR <b>8</b> (iii) <b>F(0, 2/3)</b>, y-axis, <b>y = −2/3</b>, LR <b>8/3</b> (iv) <b>F(0, −7/4)</b>, y-axis, <b>y = 7/4</b>, LR <b>7</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-2-q2"><div class="q"><span class="qn">2</span><span>Parabola with focus (6, 0) and directrix x = −6.</span></div>
   <div class="sol"><p>Focus on the positive x-axis and directrix x = −6 ⇒ vertex at the origin, form y<sup>2</sup> = 4ax with a = 6.</p>
+    <details class="why"><summary>Why is the vertex at the origin?</summary><div class="wt"><p>The vertex is the point of the parabola half-way between the focus and the directrix. Focus (6, 0) and directrix x = −6 are 12 apart, so the vertex is 6 from each: at (0, 0).</p><p>a = distance from vertex to focus = 6, and the focus is on the right, so y<sup>2</sup> = 4ax = 4 · 6 · x = 24x.</p></div></details>
    <p>y<sup>2</sup> = 4(6)x = 24x.</p>
    <div class="fa">Answer: <b>y<sup>2</sup> = 24x</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-2-q3"><div class="q"><span class="qn">3</span><span>Parabola with focus (0, 5) and directrix y = −5.</span></div>
   <div class="sol"><p>Focus on the positive y-axis ⇒ opens upward, form x<sup>2</sup> = 4ay with a = 5.</p>
+    <details class="why"><summary>Why x<sup>2</sup> = 4ay?</summary><div class="wt"><p>Focus (0, 5) and directrix y = −5 are on opposite sides of the origin at equal distance, so the vertex is (0, 0) and a = 5.</p><p>The focus is on the y-axis above the vertex, so the parabola opens upward: x<sup>2</sup> = 4ay = 20y.</p></div></details>
    <p>x<sup>2</sup> = 20y.</p>
    <div class="fa">Answer: <b>x<sup>2</sup> = 20y</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-2-q4"><div class="q"><span class="qn">4</span><span>Parabola with vertex (0, 0) and focus (−2, 0).</span></div>
   <div class="sol"><p>Focus on the negative x-axis ⇒ opens to the left, form y<sup>2</sup> = −4ax with a = 2.</p>
+    <details class="why"><summary>Why y<sup>2</sup> = −4ax?</summary><div class="wt"><p>A parabola always opens towards its focus. The focus (−2, 0) is on the negative x-axis, so it opens to the left.</p><p>a is the distance from vertex to focus: 2. So y<sup>2</sup> = −4 · 2 · x = −8x.</p></div></details>
    <p>y<sup>2</sup> = −8x.</p>
    <div class="fa">Answer: <b>y<sup>2</sup> = −8x</b></div></div></div>
 
  <div class="ex bq" id="cyp-16-2-q5"><div class="q"><span class="qn">5</span><span>Parabola with vertex at the origin, axis along the y-axis, passing through (4, −8).</span></div>
   <div class="sol"><p>Axis along the y-axis ⇒ x<sup>2</sup> = ±4ay. The point (4, −8) is below the x-axis, so the parabola opens downward: x<sup>2</sup> = −4ay.</p>
    <p>Put (4, −8): 16 = −4a(−8) = 32a ⇒ a = 1/2. So x<sup>2</sup> = −4(1/2)y = −2y.</p>
+    <details class="why"><summary>Why choose x<sup>2</sup> = −4ay?</summary><div class="wt"><p>For x<sup>2</sup> = 4ay (opening up) every y is ≥ 0, but the point has y = −8. So it must open downward.</p><p>Put x = 4, y = −8 into x<sup>2</sup> = −4ay: 16 = −4a(−8) = 32a ⇒ a = <span class="fr"><span>16</span><span>32</span></span> = <span class="fr"><span>1</span><span>2</span></span>. Check: 4<sup>2</sup> = 16 and −2(−8) = 16 ✓.</p></div></details>
    <div class="fa">Answer: <b>x<sup>2</sup> = −2y</b></div></div></div>
 
  <h3 class="sh" id="practice">✏️ Practice exercise</h3>
@@ -118,52 +138,65 @@
  <h4 class="ssh" id="multiple-choice-questions-q1-5">Multiple choice questions (Q1–5)</h4>
  <div class="ex bq" id="practice-q1"><div class="q"><span class="qn">1</span><span>Centre of x<sup>2</sup> + y<sup>2</sup> − 4x − 10y + 4 = 0: (a) (−2, 5) (b) (−2, −5) (c) (2, −5) (d) (2, 5)</span></div>
   <div class="sol"><p>2g = −4 ⇒ g = −2; 2f = −10 ⇒ f = −5. Centre (−g, −f) = (2, 5).</p>
+    <details class="why"><summary>Why is the centre (−g, −f)?</summary><div class="wt"><p>Expanding (x − h)<sup>2</sup> + (y − k)<sup>2</sup> = r<sup>2</sup> gives x<sup>2</sup> − 2hx + … , so 2g = −2h, i.e. h = −g (and k = −f). The signs of the x and y coefficients flip.</p><p>Here the coefficients are −4 and −10, so the centre is (+2, +5). Option (b) forgets to flip the signs; a quick shortcut: centre = (−½ × coefficient of x, −½ × coefficient of y).</p></div></details>
    <div class="fa">Answer: <b>(d) (2, 5)</b></div></div></div>
 
  <div class="ex bq" id="practice-q2"><div class="q"><span class="qn">2</span><span>The point (0, 0) lies ____ the circle x<sup>2</sup> + y<sup>2</sup> − 2x − 4y = 0. (a) inside (b) outside (c) on (d) cannot be determined</span></div>
   <div class="sol"><p>Put (0, 0) in the left side: 0 + 0 − 0 − 0 = 0. The value is zero, so the point is <b>on</b> the circle (negative ⇒ inside, positive ⇒ outside).</p>
+    <details class="why"><summary>Why does the sign decide the position?</summary><div class="wt"><p>The left side equals (x − h)<sup>2</sup> + (y − k)<sup>2</sup> − r<sup>2</sup> = d<sup>2</sup> − r<sup>2</sup>, where d is the distance of the point from the centre.</p><p>d<sup>2</sup> − r<sup>2</sup> = 0 means d = r (on); negative means d &lt; r (inside); positive means d &gt; r (outside). Here c = 0, and a circle with no constant term always passes through the origin.</p></div></details>
    <div class="fa">Answer: <b>(c) on the circle</b></div></div></div>
 
  <div class="ex bq" id="practice-q3"><div class="q"><span class="qn">3</span><span>Distance between the directrix and the latus rectum of x<sup>2</sup> = −8y: (a) 2 (b) 4 (c) 6 (d) 8 units</span></div>
   <div class="sol"><p>x<sup>2</sup> = −4ay with 4a = 8 ⇒ a = 2. Directrix y = 2; latus rectum lies on y = −2 (through the focus (0, −2)). Distance = 2 − (−2) = 4 = 2a.</p>
+    <details class="why"><summary>Where are the directrix and the latus rectum?</summary><div class="wt"><p>x<sup>2</sup> = −8y opens downward, so the focus is below the vertex at (0, −a) = (0, −2) and the directrix is above it at y = a = 2.</p><p>The latus rectum is the chord through the focus, at right angles to the axis, so it lies on y = −2. The gap is a + a = 2a = 4. (Its length, 4a = 8, is option (d) — a trap.)</p></div></details>
    <div class="fa">Answer: <b>(b) 4 units</b></div></div></div>
 
  <div class="ex bq" id="practice-q4"><div class="q"><span class="qn">4</span><span>Circle concentric with x<sup>2</sup> + y<sup>2</sup> − 6x + 4y − 3 = 0 with radius √50. (a) x<sup>2</sup> + y<sup>2</sup> − 6x + 4y − 37 = 0 (b) x<sup>2</sup> + y<sup>2</sup> − 6x + 4y + 37 = 0 (c) x<sup>2</sup> + y<sup>2</sup> + 6x − 4y − 37 = 0 (d) x<sup>2</sup> + y<sup>2</sup> − 6x + 4y + 3 = 0</span></div>
   <div class="sol"><p>Centre of the given circle = (3, −2). New circle: (x − 3)<sup>2</sup> + (y + 2)<sup>2</sup> = 50 ⇒ x<sup>2</sup> + y<sup>2</sup> − 6x + 4y + 9 + 4 − 50 = 0 ⇒ x<sup>2</sup> + y<sup>2</sup> − 6x + 4y − 37 = 0.</p>
+    <details class="why"><summary>Why only the constant changes?</summary><div class="wt"><p>Concentric means the same centre, so g and f, and therefore the terms −6x + 4y, stay the same. Options (c) and (d) are out at once.</p><p>The constant is c = g<sup>2</sup> + f<sup>2</sup> − r<sup>2</sup> = 9 + 4 − 50 = −37. Option (b) has the sign of 37 wrong.</p></div></details>
    <div class="fa">Answer: <b>(a) x<sup>2</sup> + y<sup>2</sup> − 6x + 4y − 37 = 0</b></div></div></div>
 
  <div class="ex bq" id="practice-q5"><div class="q"><span class="qn">5</span><span>y<sup>2</sup> = 4ax passes through (3, 6). Length of its latus rectum: (a) 3 (b) 6 (c) 9 (d) 12 units</span></div>
   <div class="sol"><p>6<sup>2</sup> = 4a(3) ⇒ 36 = 12a ⇒ a = 3. Latus rectum = 4a = 12.</p>
+    <details class="why"><summary>Why put (3, 6) into the equation?</summary><div class="wt"><p>A point lies on a curve when its coordinates satisfy the equation. So y = 6, x = 3 must make y<sup>2</sup> = 4ax true: 36 = 4a × 3 = 12a ⇒ a = 3.</p><p>The latus rectum is 4a, not a: 4 × 3 = 12. Option (a), 3, is the value of a itself.</p></div></details>
    <div class="fa">Answer: <b>(d) 12 units</b></div></div></div>
 
  <h4 class="ssh" id="short-and-long-answer-questions-q6-10">Short and long answer questions (Q6–10)</h4>
  <div class="ex bq" id="practice-q6"><div class="q"><span class="qn">6</span><span>Find the equation of the circle passing through the origin and having its centre at (−4, −3). Also find the points where this circle cuts the x-axis.</span></div>
   <div class="sol"><p>Radius = distance from (−4, −3) to (0, 0) = √(16 + 9) = 5.</p>
+    <details class="why"><summary>Why is the radius the distance to (0, 0)?</summary><div class="wt"><p>The circle passes through the origin, so the origin is a point on it, and every point on a circle is exactly r from the centre.</p><p>Distance formula: √((−4 − 0)<sup>2</sup> + (−3 − 0)<sup>2</sup>) = √(16 + 9) = √25 = 5.</p></div></details>
    <p>(x + 4)<sup>2</sup> + (y + 3)<sup>2</sup> = 25 ⇒ x<sup>2</sup> + 8x + 16 + y<sup>2</sup> + 6y + 9 = 25 ⇒ x<sup>2</sup> + y<sup>2</sup> + 8x + 6y = 0.</p>
    <p>On the x-axis y = 0: x<sup>2</sup> + 8x = 0 ⇒ x(x + 8) = 0 ⇒ x = 0 or x = −8.</p>
+    <details class="why"><summary>Why put y = 0?</summary><div class="wt"><p>Every point on the x-axis has y = 0. Putting y = 0 leaves x<sup>2</sup> + 8x = 0.</p><p>Take x common: x(x + 8) = 0, so x = 0 or x = −8. The points are (0, 0), which we knew, and (−8, 0).</p></div></details>
    <div class="bk">📕 Book note: the book's key gives only the equation; the second part (the x-axis points) is answered here.</div>
    <div class="fa">Answer: <b>x<sup>2</sup> + y<sup>2</sup> + 8x + 6y = 0</b>; it cuts the x-axis at <b>(0, 0)</b> and <b>(−8, 0)</b></div></div></div>
 
  <div class="ex bq" id="practice-q7"><div class="q"><span class="qn">7</span><span>Circle through (1, 1) and (2, 2) with radius 1.</span></div>
   <div class="sol"><p>Let the centre be (h, k). Distance 1 from both points:<br>(1 − h)<sup>2</sup> + (1 − k)<sup>2</sup> = 1 … (1) and (2 − h)<sup>2</sup> + (2 − k)<sup>2</sup> = 1 … (2)</p>
    <p>(2) − (1): (4 − 4h) − (1 − 2h) + (4 − 4k) − (1 − 2k) = 0 ⇒ 6 − 2h − 2k = 0 ⇒ h + k = 3 ⇒ k = 3 − h.</p>
+    <details class="why"><summary>How does (2) − (1) simplify?</summary><div class="wt"><p>Subtracting removes the squares: (2 − h)<sup>2</sup> − (1 − h)<sup>2</sup> = (4 − 4h + h<sup>2</sup>) − (1 − 2h + h<sup>2</sup>) = 3 − 2h. In the same way the k terms give 3 − 2k. The right sides give 1 − 1 = 0.</p><p>So 6 − 2h − 2k = 0; divide by 2: h + k = 3.</p></div></details>
    <p>Put in (1): (1 − h)<sup>2</sup> + (h − 2)<sup>2</sup> = 1 ⇒ 2h<sup>2</sup> − 6h + 5 = 1 ⇒ h<sup>2</sup> − 3h + 2 = 0 ⇒ h = 1 or 2.</p>
+    <details class="why"><summary>Where does h<sup>2</sup> − 3h + 2 = 0 come from?</summary><div class="wt"><p>With k = 3 − h: 1 − k = 1 − 3 + h = h − 2. So (1) becomes (1 − h)<sup>2</sup> + (h − 2)<sup>2</sup> = 1.</p><p>Expand: 1 − 2h + h<sup>2</sup> + h<sup>2</sup> − 4h + 4 = 2h<sup>2</sup> − 6h + 5 = 1 ⇒ 2h<sup>2</sup> − 6h + 4 = 0 ⇒ h<sup>2</sup> − 3h + 2 = 0 = (h − 1)(h − 2). Two centres, so two circles.</p></div></details>
    <p>Centres (1, 2) and (2, 1), radius 1:<br>(x − 1)<sup>2</sup> + (y − 2)<sup>2</sup> = 1 ⇒ x<sup>2</sup> + y<sup>2</sup> − 2x − 4y + 4 = 0<br>(x − 2)<sup>2</sup> + (y − 1)<sup>2</sup> = 1 ⇒ x<sup>2</sup> + y<sup>2</sup> − 4x − 2y + 4 = 0</p>
    <div class="fa">Answer: <b>x<sup>2</sup> + y<sup>2</sup> − 2x − 4y + 4 = 0</b> or <b>x<sup>2</sup> + y<sup>2</sup> − 4x − 2y + 4 = 0</b></div></div></div>
 
  <div class="ex bq" id="practice-q8"><div class="q"><span class="qn">8</span><span>Ends of a diameter: (−4, 3) and (12, −1). Find the circle. Is (8, 5) inside, outside or on it?</span></div>
   <div class="sol"><p>Diameter form: (x + 4)(x − 12) + (y − 3)(y + 1) = 0 ⇒ x<sup>2</sup> − 8x − 48 + y<sup>2</sup> − 2y − 3 = 0 ⇒ x<sup>2</sup> + y<sup>2</sup> − 8x − 2y − 51 = 0.</p>
+    <details class="why"><summary>How does the diameter form expand?</summary><div class="wt"><p>(x − x<sub>1</sub>)(x − x<sub>2</sub>) + (y − y<sub>1</sub>)(y − y<sub>2</sub>) = 0 with (−4, 3) and (12, −1): x − (−4) = x + 4 and y − (−1) = y + 1.</p><p>(x + 4)(x − 12) = x<sup>2</sup> − 12x + 4x − 48 = x<sup>2</sup> − 8x − 48; (y − 3)(y + 1) = y<sup>2</sup> − 2y − 3. Constants: −48 − 3 = −51. Centre (4, 1) is the mid-point of the ends ✓.</p></div></details>
    <p>Centre (4, 1), r<sup>2</sup> = 16 + 1 + 51 = 68.</p>
    <p>Put (8, 5): 64 + 25 − 64 − 10 − 51 = −36 &lt; 0 ⇒ <b>inside</b>. (Distance from the centre = √(16 + 16) = √32 &lt; √68.)</p>
+    <details class="why"><summary>Why does −36 mean inside?</summary><div class="wt"><p>The left side of the circle equation equals d<sup>2</sup> − r<sup>2</sup> for any point. A negative value means d<sup>2</sup> &lt; r<sup>2</sup>, so the point is closer to the centre than the radius.</p><p>Check directly: d<sup>2</sup> = (8 − 4)<sup>2</sup> + (5 − 1)<sup>2</sup> = 32 and r<sup>2</sup> = 68; 32 − 68 = −36, the same number.</p></div></details>
    <div class="fa">Answer: <b>x<sup>2</sup> + y<sup>2</sup> − 8x − 2y − 51 = 0</b>; (8, 5) lies <b>inside</b> the circle</div></div></div>
 
  <div class="ex bq" id="practice-q9"><div class="q"><span class="qn">9</span><span>Parabola with focus (0, −3) and vertex at the origin; also the length of the latus rectum.</span></div>
   <div class="sol"><p>Focus on the negative y-axis ⇒ opens downward: x<sup>2</sup> = −4ay with a = 3 ⇒ x<sup>2</sup> = −12y.</p>
+    <details class="why"><summary>Why x<sup>2</sup> = −4ay?</summary><div class="wt"><p>The focus (0, −3) is on the y-axis, so the axis is the y-axis and the equation has x<sup>2</sup>. It is below the vertex, so the parabola opens downward: minus sign.</p><p>a = distance from vertex (0, 0) to focus = 3, so 4a = 12 and x<sup>2</sup> = −12y.</p></div></details>
    <p>Latus rectum = 4a = 12.</p>
    <div class="fa">Answer: <b>x<sup>2</sup> = −12y</b>; latus rectum <b>12 units</b></div></div></div>
 
  <div class="ex bq" id="practice-q10"><div class="q"><span class="qn">10</span><span>Vertex at the origin, axis along the positive x-axis, passing through (9, 6). Find the parabola, its focus and directrix.</span></div>
   <div class="sol"><p>Form y<sup>2</sup> = 4ax. Put (9, 6): 36 = 36a ⇒ a = 1.</p>
+    <details class="why"><summary>Why does 36 = 36a?</summary><div class="wt"><p>The point (9, 6) is on the parabola, so y = 6, x = 9 satisfy y<sup>2</sup> = 4ax: 6<sup>2</sup> = 4 · a · 9.</p><p>36 = 36a ⇒ a = 1. Then the focus is (a, 0) = (1, 0) and the directrix is x = −a = −1.</p></div></details>
    <p>y<sup>2</sup> = 4x; focus (a, 0) = (1, 0); directrix x = −a, i.e. x = −1.</p>
    <div class="fa">Answer: <b>y<sup>2</sup> = 4x</b>; focus <b>(1, 0)</b>; directrix <b>x = −1</b></div></div></div>
 
@@ -173,16 +206,22 @@
  <div class="ex bq" id="case-q11"><div class="q"><span class="qn">11</span><span>Bank HQ at (0, 0); service area = all points within 10 km. (i) Boundary equation. (ii) Is a partner at (6, 9) inside? (iii) Radius up 20%: new equation and extra area. (iv) Branch at (10, 0) with area (x − 10)<sup>2</sup> + y<sup>2</sup> = 64: where do the two boundaries meet?</span></div>
   <div class="sol"><p><b>(i)</b> Centre (0, 0), r = 10: <b>x<sup>2</sup> + y<sup>2</sup> = 100</b>.</p>
    <p><b>(ii)</b> 6<sup>2</sup> + 9<sup>2</sup> − 100 = 36 + 81 − 100 = 17 &gt; 0 ⇒ the point is <b>outside</b> (its distance √117 ≈ 10.82 km &gt; 10 km). So <b>No</b>, the partner is not in the primary area.</p>
+    <details class="why"><summary>Why does 17 &gt; 0 mean outside?</summary><div class="wt"><p>For x<sup>2</sup> + y<sup>2</sup> = 100, the value x<sup>2</sup> + y<sup>2</sup> − 100 is d<sup>2</sup> − r<sup>2</sup> (d = distance from HQ). Positive ⇒ d &gt; r.</p><p>d = √(36 + 81) = √117 ≈ 10.82 km, more than the 10 km radius.</p></div></details>
    <p><b>(iii)</b> New radius = 10 × 1.2 = 12 km: <b>x<sup>2</sup> + y<sup>2</sup> = 144</b>.<br>Extra area = π(12<sup>2</sup> − 10<sup>2</sup>) = π(144 − 100) = <b>44π sq km ≈ 138.23 sq km</b>.</p>
+    <details class="why"><summary>Why is the extra area π(12<sup>2</sup> − 10<sup>2</sup>)?</summary><div class="wt"><p>20% more than 10 km is 10 + 2 = 12 km. The new area is π × 12<sup>2</sup> = 144π and the old one π × 10<sup>2</sup> = 100π.</p><p>The extra part is the ring between the circles: 144π − 100π = 44π ≈ 44 × 3.1416 ≈ 138.23 sq km.</p></div></details>
    <p><b>(iv)</b> Subtract the equations: x<sup>2</sup> − (x − 10)<sup>2</sup> = 100 − 64 ⇒ 20x − 100 = 36 ⇒ x = 136/20 = 34/5 = 6.8.<br>Then y<sup>2</sup> = 100 − 6.8<sup>2</sup> = 100 − 46.24 = 53.76 ⇒ y = ±√53.76 = ±8√21/5 ≈ ±7.33.<br>Check in the second circle: (6.8 − 10)<sup>2</sup> + 53.76 = 10.24 + 53.76 = 64 ✓</p>
+    <details class="why"><summary>Why subtract the two equations?</summary><div class="wt"><p>A meeting point satisfies both equations. Subtracting x<sup>2</sup> + y<sup>2</sup> = 100 and (x − 10)<sup>2</sup> + y<sup>2</sup> = 64 removes y<sup>2</sup>, and since (x − 10)<sup>2</sup> = x<sup>2</sup> − 20x + 100, x<sup>2</sup> − (x<sup>2</sup> − 20x + 100) = 20x − 100.</p><p>20x − 100 = 36 ⇒ 20x = 136 ⇒ x = 6.8. Then y<sup>2</sup> = 100 − 46.24 = 53.76 = <span class="fr"><span>1344</span><span>25</span></span> = <span class="fr"><span>64 × 21</span><span>25</span></span>, so y = ±<span class="fr"><span>8√21</span><span>5</span></span> ≈ ±7.33.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints the meeting points as (6, 8) and (6, −8). These lie on x<sup>2</sup> + y<sup>2</sup> = 100 but not on the branch circle: (6 − 10)<sup>2</sup> + 8<sup>2</sup> = 80 ≠ 64. The correct points are <b>(6.8, ±7.33)</b>, exactly (34/5, ±8√21/5). (The key also leaves out the area difference asked in (iii).)</div>
    <div class="fa">Answer: (i) <b>x<sup>2</sup> + y<sup>2</sup> = 100</b> (ii) <b>No</b> (outside) (iii) <b>x<sup>2</sup> + y<sup>2</sup> = 144</b>; extra area <b>44π ≈ 138.23 sq km</b> (iv) <b>(6.8, 7.33)</b> and <b>(6.8, −7.33)</b></div></div></div>
 
  <div class="ex bq" id="case-q12"><div class="q"><span class="qn">12</span><span>Tower A at (3, 4), range 5 km; Tower B at (8, 10), range 8 km. (i) A's circle in standard form. (ii) B's circle in general form. (iii) Does a house at (6, 8) get signal from both, one or neither? (iv) Tower C midway between A and B, radius half of AB: its circle in standard form.</span></div>
   <div class="sol"><p><b>(i)</b> <b>(x − 3)<sup>2</sup> + (y − 4)<sup>2</sup> = 25</b>.</p>
    <p><b>(ii)</b> (x − 8)<sup>2</sup> + (y − 10)<sup>2</sup> = 64 ⇒ x<sup>2</sup> − 16x + 64 + y<sup>2</sup> − 20y + 100 − 64 = 0 ⇒ <b>x<sup>2</sup> + y<sup>2</sup> − 16x − 20y + 100 = 0</b>.</p>
+    <details class="why"><summary>How is standard form turned into general form?</summary><div class="wt"><p>Expand both brackets: (x − 8)<sup>2</sup> = x<sup>2</sup> − 16x + 64 and (y − 10)<sup>2</sup> = y<sup>2</sup> − 20y + 100, then move 64 to the left.</p><p>Constants: 64 + 100 − 64 = 100. So x<sup>2</sup> + y<sup>2</sup> − 16x − 20y + 100 = 0.</p></div></details>
    <p><b>(iii)</b> Distance from A = √((6 − 3)<sup>2</sup> + (8 − 4)<sup>2</sup>) = √25 = 5 = radius ⇒ the house is <b>on the boundary</b> of A's range.<br>Distance from B = √((6 − 8)<sup>2</sup> + (8 − 10)<sup>2</sup>) = √8 ≈ 2.83 &lt; 8 ⇒ <b>inside</b> B's range.<br>So it gets signal from <b>both</b> towers: clearly from B, and only just (at the edge) from A.</p>
+    <details class="why"><summary>Why compare distances with radii?</summary><div class="wt"><p>A point gets signal when its distance from the tower is at most the range. Distance = radius means it is exactly on the boundary circle.</p><p>From A: √(3<sup>2</sup> + 4<sup>2</sup>) = √25 = 5 = range (on the edge). From B: √(2<sup>2</sup> + 2<sup>2</sup>) = √8 ≈ 2.83, well inside 8.</p></div></details>
    <p><b>(iv)</b> Mid-point of AB = ((3 + 8)/2, (4 + 10)/2) = (11/2, 7). AB = √(5<sup>2</sup> + 6<sup>2</sup>) = √61, so r = √61/2 and r<sup>2</sup> = 61/4.<br><b>(x − 11/2)<sup>2</sup> + (y − 7)<sup>2</sup> = 61/4</b>.</p>
+    <details class="why"><summary>How are the centre and r<sup>2</sup> found?</summary><div class="wt"><p>Midway = mid-point: (<span class="fr"><span>3 + 8</span><span>2</span></span>, <span class="fr"><span>4 + 10</span><span>2</span></span>) = (<span class="fr"><span>11</span><span>2</span></span>, 7).</p><p>AB = √((8 − 3)<sup>2</sup> + (10 − 4)<sup>2</sup>) = √(25 + 36) = √61. Radius = <span class="fr"><span>√61</span><span>2</span></span>, so r<sup>2</sup> = <span class="fr"><span>61</span><span>4</span></span> (square top and bottom).</p></div></details>
    <div class="fa">Answer: (i) <b>(x − 3)<sup>2</sup> + (y − 4)<sup>2</sup> = 25</b> (ii) <b>x<sup>2</sup> + y<sup>2</sup> − 16x − 20y + 100 = 0</b> (iii) inside B's area and on the boundary of A's area (iv) <b>(x − 11/2)<sup>2</sup> + (y − 7)<sup>2</sup> = 61/4</b></div></div></div>
 
  <h3 class="sh" id="ar">✏️ Assertion–Reason</h3>
@@ -191,14 +230,17 @@
 
  <div class="ex bq" id="ar-q13"><div class="q"><span class="qn">13</span><span>A: the latus rectum of 5y<sup>2</sup> + 20x = 0 is 4 units. R: the axis of y<sup>2</sup> = −4ax is y = 0.</span></div>
   <div class="sol"><p>5y<sup>2</sup> = −20x ⇒ y<sup>2</sup> = −4x ⇒ 4a = 4 ⇒ latus rectum = 4. A is true. R is also true (the parabola is symmetric about the x-axis), but the axis does not tell us the length of the latus rectum, so R does not explain A.</p>
+    <details class="why"><summary>How is the latus rectum 4?</summary><div class="wt"><p>Make y<sup>2</sup> stand alone: 5y<sup>2</sup> = −20x ⇒ y<sup>2</sup> = −4x. Compare with y<sup>2</sup> = −4ax: 4a = 4, so a = 1.</p><p>Latus rectum = 4a = 4. R only names the axis; it plays no part in this calculation.</p></div></details>
    <div class="fa">Answer: <b>(b)</b></div></div></div>
 
  <div class="ex bq" id="ar-q14"><div class="q"><span class="qn">14</span><span>A: the centre of x<sup>2</sup> + y<sup>2</sup> − 10x + 4y − 20 = 0 is (−5, 2). R: its radius is 7 units.</span></div>
   <div class="sol"><p>g = −5, f = 2 ⇒ centre (−g, −f) = (5, −2), not (−5, 2). A is false. r<sup>2</sup> = 25 + 4 + 20 = 49 ⇒ r = 7, so R is true.</p>
+    <details class="why"><summary>Why is the centre (5, −2)?</summary><div class="wt"><p>2g = −10 ⇒ g = −5 and 2f = 4 ⇒ f = 2. The centre is (−g, −f): flip both signs, giving (5, −2). A writes the signs unflipped.</p><p>Radius: c = −20, so r<sup>2</sup> = g<sup>2</sup> + f<sup>2</sup> − c = 25 + 4 + 20 = 49 and r = 7.</p></div></details>
    <div class="fa">Answer: <b>(d)</b></div></div></div>
 
  <div class="ex bq" id="ar-q15"><div class="q"><span class="qn">15</span><span>A: x<sup>2</sup> + y<sup>2</sup> − 6x + 4y − 12 = 0 and the circle with centre (3, −2), radius 5 are the same circle. R: circles with the same centre and same radius are identical.</span></div>
   <div class="sol"><p>g = −3, f = 2 ⇒ centre (3, −2); r<sup>2</sup> = 9 + 4 + 12 = 25 ⇒ r = 5. Same centre and same radius, so A is true, and R is exactly the reason.</p>
+    <details class="why"><summary>Why is r<sup>2</sup> = 9 + 4 + 12?</summary><div class="wt"><p>g = −3, f = 2, c = −12. r<sup>2</sup> = g<sup>2</sup> + f<sup>2</sup> − c = 9 + 4 − (−12) = 25.</p><p>Subtracting a negative c adds it. So r = 5, matching the given circle exactly.</p></div></details>
    <div class="fa">Answer: <b>(a)</b></div></div></div>
 </section>
 

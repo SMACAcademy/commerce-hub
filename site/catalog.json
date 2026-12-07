@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-07 13:38",
+ "built": "2026-12-07 14:57",
  "sections": [
   {
    "id": "maths",
@@ -27,9 +27,9 @@
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 9263,
+     "kb": 10990,
      "title": "Complete Study Guide",
-     "pages": 157,
+     "pages": 198,
      "kind": "detail"
     },
     {
@@ -61,19 +61,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_cheat.pdf",
        "ext": "pdf",
-       "kb": 307,
+       "kb": 848,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 1495,
-       "pages": 11
+       "kb": 1739,
+       "pages": 14
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_quick.pdf",
        "ext": "pdf",
-       "kb": 107,
+       "kb": 122,
        "pages": 1
       }
      },
@@ -221,19 +221,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_cheat.pdf",
        "ext": "pdf",
-       "kb": 285,
+       "kb": 1143,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_detail.pdf",
        "ext": "pdf",
-       "kb": 1202,
-       "pages": 10
+       "kb": 1431,
+       "pages": 13
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_quick.pdf",
        "ext": "pdf",
-       "kb": 89,
+       "kb": 86,
        "pages": 1
       }
      },
@@ -341,19 +341,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_cheat.pdf",
        "ext": "pdf",
-       "kb": 196,
+       "kb": 351,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_detail.pdf",
        "ext": "pdf",
-       "kb": 904,
-       "pages": 6
+       "kb": 1074,
+       "pages": 8
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_quick.pdf",
        "ext": "pdf",
-       "kb": 79,
+       "kb": 77,
        "pages": 1
       }
      },
@@ -436,19 +436,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_cheat.pdf",
        "ext": "pdf",
-       "kb": 271,
+       "kb": 474,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_detail.pdf",
        "ext": "pdf",
-       "kb": 1090,
-       "pages": 10
+       "kb": 1305,
+       "pages": 13
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_quick.pdf",
        "ext": "pdf",
-       "kb": 91,
+       "kb": 97,
        "pages": 1
       }
      },
@@ -546,19 +546,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_cheat.pdf",
        "ext": "pdf",
-       "kb": 227,
+       "kb": 367,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_detail.pdf",
        "ext": "pdf",
-       "kb": 804,
-       "pages": 5
+       "kb": 945,
+       "pages": 6
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_quick.pdf",
        "ext": "pdf",
-       "kb": 85,
+       "kb": 83,
        "pages": 1
       }
      },
@@ -632,8 +632,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_detail.pdf",
        "ext": "pdf",
-       "kb": 1042,
-       "pages": 11
+       "kb": 1309,
+       "pages": 15
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_quick.pdf",
@@ -761,19 +761,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_cheat.pdf",
        "ext": "pdf",
-       "kb": 294,
+       "kb": 483,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_detail.pdf",
        "ext": "pdf",
-       "kb": 1765,
-       "pages": 16
+       "kb": 2082,
+       "pages": 21
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_quick.pdf",
        "ext": "pdf",
-       "kb": 54,
+       "kb": 53,
        "pages": 1
       }
      },
@@ -929,8 +929,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_detail.pdf",
        "ext": "pdf",
-       "kb": 1135,
-       "pages": 11
+       "kb": 1398,
+       "pages": 14
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_quick.pdf",
@@ -1053,19 +1053,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_cheat.pdf",
        "ext": "pdf",
-       "kb": 270,
+       "kb": 914,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_detail.pdf",
        "ext": "pdf",
-       "kb": 1066,
-       "pages": 8
+       "kb": 1240,
+       "pages": 10
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_quick.pdf",
        "ext": "pdf",
-       "kb": 75,
+       "kb": 81,
        "pages": 1
       }
      },
@@ -1169,8 +1169,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_detail.pdf",
        "ext": "pdf",
-       "kb": 1251,
-       "pages": 9
+       "kb": 1406,
+       "pages": 10
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_quick.pdf",
@@ -1278,19 +1278,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_cheat.pdf",
        "ext": "pdf",
-       "kb": 267,
+       "kb": 946,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_detail.pdf",
        "ext": "pdf",
-       "kb": 1389,
-       "pages": 8
+       "kb": 1545,
+       "pages": 10
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_quick.pdf",
        "ext": "pdf",
-       "kb": 73,
+       "kb": 76,
        "pages": 1
       }
      },
@@ -1384,8 +1384,8 @@
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_detail.pdf",
        "ext": "pdf",
-       "kb": 1250,
-       "pages": 9
+       "kb": 1402,
+       "pages": 11
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_quick.pdf",
@@ -1483,19 +1483,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_cheat.pdf",
        "ext": "pdf",
-       "kb": 200,
+       "kb": 359,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_detail.pdf",
        "ext": "pdf",
-       "kb": 1006,
-       "pages": 9
+       "kb": 1205,
+       "pages": 12
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_quick.pdf",
        "ext": "pdf",
-       "kb": 80,
+       "kb": 82,
        "pages": 1
       }
      },
@@ -1589,19 +1589,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_cheat.pdf",
        "ext": "pdf",
-       "kb": 242,
+       "kb": 396,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_detail.pdf",
        "ext": "pdf",
-       "kb": 1243,
-       "pages": 10
+       "kb": 1396,
+       "pages": 12
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_quick.pdf",
        "ext": "pdf",
-       "kb": 84,
+       "kb": 101,
        "pages": 1
       }
      },
@@ -1704,19 +1704,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_cheat.pdf",
        "ext": "pdf",
-       "kb": 233,
+       "kb": 604,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_detail.pdf",
        "ext": "pdf",
-       "kb": 1318,
-       "pages": 8
+       "kb": 1478,
+       "pages": 10
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_quick.pdf",
        "ext": "pdf",
-       "kb": 73,
+       "kb": 72,
        "pages": 1
       }
      },
@@ -1840,19 +1840,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_cheat.pdf",
        "ext": "pdf",
-       "kb": 254,
+       "kb": 513,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_detail.pdf",
        "ext": "pdf",
-       "kb": 1276,
-       "pages": 7
+       "kb": 1437,
+       "pages": 10
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_quick.pdf",
        "ext": "pdf",
-       "kb": 71,
+       "kb": 83,
        "pages": 1
       }
      },
