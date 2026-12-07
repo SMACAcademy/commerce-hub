@@ -110,6 +110,12 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
    question (Book answers or Notes) are shown with it — tables as `<table>`, pictures redrawn as original SVG (never the
    book's image) by a re-runnable `generators/bookfigs_chNN.py` using `qfig.py` (`<div class="fig qfig">` after the
    question line, outside `.sol`). See `site/BOOK-ANSWERS.md` rule 7.
+10. **Every step is explained "to the root"** (owner, 2026-12-07): every worked solution (Notes examples and Book answers, Maths
+   Class 11 first, then Class 12) has 💡 Why notes wherever a step jumps (which rule, the missing mini-step, with this question's
+   numbers): `<details class="why"><summary>Why take 3 out?</summary><div class="wt">…</div></details>` on its own line right
+   after the step, never inside a `<p>`. Tap to open on the web; `render.py` prints them open in the PDFs. Notes are INSERTED,
+   never a rewrite: `py -3.10 tools/check_why.py FRAG… [--list]` removes them and compares with git HEAD byte for byte, checks the
+   structure and lists worked blocks that still have no note. Sample: `ch07_answers.html` `cyp-7-4-q4`.
 
 ## 5. Applied Maths PDF pack (Study-Guides)
 
@@ -123,7 +129,7 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
   - `python3 build_pdfs.py chapter 7 [--png]` → one chapter's three PDFs in `chapter-pdfs/`.
   - Low level: `python3 render.py detail|cheat|quick OUT.pdf FRAG… [--png DIR] [--title "Footer"]`.
   - Contents page numbers are typed in `toc_detail.html`: when a chapter's page count changes, rebuild that chapter, run
-    `python toc_pages.py` (sets them from `chapter-pdfs/`), fix the "NNN pages" total, then `build_pdfs.py all` (157 pp on 2026-12-07).
+    `python toc_pages.py` (sets them from `chapter-pdfs/`), fix the "NNN pages" total, then `build_pdfs.py all` (198 pp on 2026-12-07, with the 💡 Why notes printed open; the errata appendix has no chapter PDF, it is 2 pp). PDFs are built with the Anaconda `python` (PyMuPDF), not `py -3.10`.
 - `src/generators/` = helper scripts used to make some fragments (SVG plot helpers `svgplot.py`/`svgh.py`,
   `figs7.py`+`build7.py` for Ch 7, `gen_ch3/4/5.py`, `chNN_*.src.html` templates with `{{FIG}}` slots,
   `build.py` for Ch 11–12). Their hard-coded paths point at the old workspace; edit paths before re-running.
@@ -210,7 +216,7 @@ quiz bank, formula sheet with "Where marks are lost" and "Book slips").
   Fragments: `chNN_detail/cheat/quick/answers`, `prac_detail`/`prac_quick` (book Unit 9; `build_pdfs.py prac`), `cover_*`,
   `errata.html` (book slips for Ch 1–10 + practical; add new ones before `<!-- ERRATA:NEXT -->`), `toc_detail.html`
   (written by `src/gen_toc.py` from the built guide; after any page-count change run `build_pdfs.py all`, `gen_toc.py`, `build_pdfs.py all`).
-  Combined: Complete Study Guide 137 pp, Topic Cheat Sheets 21 pp, One-Glance 4 pp.
+  Combined: Complete Study Guide 197 pp (with the 💡 Why notes), Topic Cheat Sheets 21 pp, One-Glance 4 pp.
 - Hub section `maths12` in `site/library.json` (labsDir + `alsoRead.errata`); rerun `tools/build_site.py` after fragment changes.
 - Foundation labs (2026-12-06): `labs.json` also lists Class 11 foundation labs as `std` entries whose `html` points into
   `CBSE-11/Applied-Maths/Labs/` (fnd02 "Foundation for Ch 1, 9", unit I; fnd01 "Foundation for Ch 2–5", unit II; fnd07 "Ch 3–5", unit III; fnd06 "Ch 3–5", unit III; fnd05 "Ch 6", fnd04 "Ch 6–7" and dslab "Ch 6–8", unit IV; fnd03 "Ch 1, 10", unit VIII).
