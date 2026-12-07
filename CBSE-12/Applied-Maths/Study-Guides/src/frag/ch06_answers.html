@@ -14,6 +14,7 @@
  <div class="ex bq" id="cyp-4-8-q1"><div class="q"><span class="qn">1</span><span>State which of the following are <b>not</b> probability distributions of a random variable. Give reasons for your answer.</span></div>
   <!--qfig:cyp-4-8-q1--><div class="fig qfig"><div style="display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center"><div style="display:flex;gap:6px;align-items:center"><b>(a)</b><table class="c" style="margin:2px 0;width:auto"><tr><th style="padding:4px 6px">X</th><td style="padding:4px 6px">−1</td><td style="padding:4px 6px">0</td><td style="padding:4px 6px">1</td><td style="padding:4px 6px">2</td></tr><tr><th style="padding:4px 6px">P(X)</th><td style="padding:4px 6px">0.1</td><td style="padding:4px 6px">0.8</td><td style="padding:4px 6px">0.001</td><td style="padding:4px 6px">0.2</td></tr></table></div><div style="display:flex;gap:6px;align-items:center"><b>(b)</b><table class="c" style="margin:2px 0;width:auto"><tr><th style="padding:4px 6px">X</th><td style="padding:4px 6px">1</td><td style="padding:4px 6px">2</td><td style="padding:4px 6px">3</td><td style="padding:4px 6px">4</td><td style="padding:4px 6px">5</td></tr><tr><th style="padding:4px 6px">P(X)</th><td style="padding:4px 6px">0.1</td><td style="padding:4px 6px">0.4</td><td style="padding:4px 6px">0.05</td><td style="padding:4px 6px">−0.2</td><td style="padding:4px 6px">0.2</td></tr></table></div><div style="display:flex;gap:6px;align-items:center"><b>(c)</b><table class="c" style="margin:2px 0;width:auto"><tr><th style="padding:4px 6px">X</th><td style="padding:4px 6px">−2</td><td style="padding:4px 6px">2</td><td style="padding:4px 6px">5</td></tr><tr><th style="padding:4px 6px">P(X)</th><td style="padding:4px 6px">0.5</td><td style="padding:4px 6px">0.2</td><td style="padding:4px 6px">0.3</td></tr></table></div></div></div><!--/qfig-->
   <div class="sol"><p>A table is a probability distribution only if <b>(1) every P(X) lies between 0 and 1</b> and <b>(2) ΣP(X) = 1</b>.</p>
+   <details class="why"><summary>Why must ΣP add up to exactly 1?</summary><div class="wt"><p>The table lists <b>every</b> value X can take. In each trial exactly one of them happens, so their chances share out the whole certainty, which is 1. A total of 1.101 would mean "more than certain", and a total below 1 would mean some outcome is missing from the list.</p><p>So one failed check is enough to reject a table: (a) fails the total, (b) fails the "no negative probability" rule.</p></div></details>
    <p>(a) All values are between 0 and 1, but ΣP = 0.1 + 0.8 + 0.001 + 0.2 = <b>1.101 ≠ 1</b> ⇒ not a distribution.</p>
    <p>(b) P(X = 4) = <b>−0.2 &lt; 0</b>; a probability can never be negative ⇒ not a distribution. (Also ΣP = 0.55 ≠ 1.)</p>
    <p>(c) Every P is between 0 and 1 and ΣP = 0.5 + 0.2 + 0.3 = 1 ⇒ it <b>is</b> a distribution. (X itself may be negative: only the probabilities must be non-negative.)</p>
@@ -23,7 +24,9 @@
   <div class="sol"><p>The pen is put back, so the two draws are independent and P(red) = <b>1/3</b>, P(black) = 2/3 on each draw.</p>
    <p>X can take the values <b>0, 1, 2</b>.</p>
    <p>P(X = 0) = P(BB) = 2/3 × 2/3 = 4/9</p>
+   <details class="why"><summary>Why multiply 2/3 × 2/3?</summary><div class="wt"><p>The pen is put back, so the second draw does not depend on the first: these are <b>independent</b> events, and P(A and B) = P(A) × P(B).</p><p>X = 0 means no red pen at all, i.e. black on draw 1 <b>and</b> black on draw 2: 2/3 × 2/3 = 4/9.</p></div></details>
    <p>P(X = 1) = P(RB) + P(BR) = 1/3 × 2/3 + 2/3 × 1/3 = 4/9</p>
+   <details class="why"><summary>Why two ways for X = 1?</summary><div class="wt"><p>One red pen can come on the first draw (R then B) or on the second (B then R). These are different outcomes that cannot both happen, so their probabilities are <b>added</b>.</p><p>Each way is 1/3 × 2/3 = 2/9, so P(X = 1) = 2/9 + 2/9 = 4/9. Forgetting the second order gives only 2/9, and then the table would not add up to 1.</p></div></details>
    <p>P(X = 2) = P(RR) = 1/3 × 1/3 = 1/9</p>
    <table><tr><th>X</th><th>0</th><th>1</th><th>2</th></tr><tr><td>P(X)</td><td>4/9</td><td>4/9</td><td>1/9</td></tr></table>
    <p>Check: 4/9 + 4/9 + 1/9 = 1. (This is the binomial B(2, 1/3).)</p>
@@ -31,33 +34,45 @@
 
  <div class="ex bq" id="cyp-4-8-q3"><div class="q"><span class="qn">3</span><span>A die has 1 on three faces, 2 on two faces and 5 on one face. Find the mean of the number obtained when it is thrown.</span></div>
   <div class="sol"><table><tr><th>X</th><th>1</th><th>2</th><th>5</th></tr><tr><td>P(X)</td><td>3/6</td><td>2/6</td><td>1/6</td></tr></table>
+   <details class="why"><summary>Where do 3/6, 2/6, 1/6 come from?</summary><div class="wt"><p>The die has 6 faces, each equally likely. Three faces show 1, so P(X = 1) = 3/6; two faces show 2, so P(X = 2) = 2/6; one face shows 5, so P(X = 5) = 1/6.</p><p>Check: 3/6 + 2/6 + 1/6 = 6/6 = 1.</p></div></details>
    <p>Mean = E(X) = Σ x<sub>i</sub>p<sub>i</sub> = 1 × 3/6 + 2 × 2/6 + 5 × 1/6 = (3 + 4 + 5)/6 = 12/6 = 2</p>
+   <details class="why"><summary>Why not just (1 + 2 + 5)/3?</summary><div class="wt"><p>The three values are not equally likely: 1 turns up three times as often as 5. The mean of a random variable is a <b>weighted</b> average, each value multiplied by its probability: E(X) = Σ x<sub>i</sub>p<sub>i</sub>.</p><p>1 × 3/6 = 3/6, 2 × 2/6 = 4/6, 5 × 1/6 = 5/6; together 12/6 = 2. The plain average (1 + 2 + 5)/3 = 8/3 would wrongly treat each value as 1/3 likely.</p></div></details>
    <div class="fa">Answer: Mean = E(X) = <b>2</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q4"><div class="q"><span class="qn">4</span><span>Raheem tosses a fair coin 10 times. Find P(i) exactly 6 heads (ii) at least 6 heads (iii) at most 6 heads.</span></div>
   <div class="sol"><p>Binomial with n = 10, p = q = 1/2: P(X = r) = <sup>10</sup>C<sub>r</sub> (1/2)<sup>10</sup> = <sup>10</sup>C<sub>r</sub>/1024.</p>
+   <details class="why"><summary>Why (1/2)<sup>10</sup> for every r?</summary><div class="wt"><p>The binomial rule is P(X = r) = <sup>n</sup>C<sub>r</sub> p<sup>r</sup> q<sup>n−r</sup>. With p = q = 1/2: (1/2)<sup>r</sup> × (1/2)<sup>10−r</sup> = (1/2)<sup>r + 10 − r</sup> = (1/2)<sup>10</sup>.</p><p>2<sup>10</sup> = 1024, so every probability is just <sup>10</sup>C<sub>r</sub> out of 1024.</p></div></details>
    <p>Useful values: <sup>10</sup>C<sub>6</sub> = 210, <sup>10</sup>C<sub>7</sub> = 120, <sup>10</sup>C<sub>8</sub> = 45, <sup>10</sup>C<sub>9</sub> = 10, <sup>10</sup>C<sub>10</sub> = 1.</p>
+   <details class="why"><summary>How do we get <sup>10</sup>C<sub>6</sub> = 210?</summary><div class="wt"><p>Use <sup>n</sup>C<sub>r</sub> = <sup>n</sup>C<sub>n−r</sub> to make the work shorter: <sup>10</sup>C<sub>6</sub> = <sup>10</sup>C<sub>4</sub> = <span class="fr"><span>10 · 9 · 8 · 7</span><span>4 · 3 · 2 · 1</span></span> = <span class="fr"><span>5040</span><span>24</span></span> = 210.</p><p>In the same way <sup>10</sup>C<sub>7</sub> = <sup>10</sup>C<sub>3</sub> = 720/6 = 120, <sup>10</sup>C<sub>8</sub> = <sup>10</sup>C<sub>2</sub> = 90/2 = 45, <sup>10</sup>C<sub>9</sub> = <sup>10</sup>C<sub>1</sub> = 10.</p></div></details>
    <p>(i) P(X = 6) = 210/1024 = <b>105/512</b></p>
    <p>(ii) P(X ≥ 6) = (210 + 120 + 45 + 10 + 1)/1024 = 386/1024 = <b>193/512</b></p>
+   <details class="why"><summary>Which values make "at least 6"?</summary><div class="wt"><p>"At least 6 heads" means 6 or more: X = 6, 7, 8, 9 or 10. These cannot happen together, so add their probabilities: 210 + 120 + 45 + 10 + 1 = 386 out of 1024.</p><p>Divide top and bottom by 2: 386/1024 = 193/512.</p></div></details>
    <p>(iii) P(X ≤ 6) = 1 − P(X ≥ 7) = 1 − (120 + 45 + 10 + 1)/1024 = 1 − 176/1024 = 848/1024 = <b>53/64</b></p>
+   <details class="why"><summary>Why use 1 − P(X ≥ 7)?</summary><div class="wt"><p>"At most 6" is X = 0, 1, …, 6 (seven terms). Its opposite is X = 7, 8, 9, 10 (only four terms). Complement rule: P(X ≤ 6) = 1 − P(X ≥ 7), which is quicker.</p><p>1 − 176/1024 = 848/1024. Divide by 16: 848 ÷ 16 = 53 and 1024 ÷ 16 = 64, so 53/64.</p></div></details>
    <div class="fa">Answer: (i) <b>105/512</b> (ii) <b>193/512</b> (iii) <b>53/64</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q5"><div class="q"><span class="qn">5</span><span>Find the probability of getting a 5 exactly twice in 7 throws of a fair die.</span></div>
   <div class="sol"><p>Success = "a 5 shows": n = 7, p = 1/6, q = 5/6, r = 2.</p>
    <p>P(X = 2) = <sup>7</sup>C<sub>2</sub> (1/6)<sup>2</sup> (5/6)<sup>5</sup> = 21 × 5<sup>5</sup>/6<sup>7</sup> = 21 × 3125/279936 = 65625/279936 = 21875/93312 ≈ 0.2344</p>
+   <details class="why"><summary>Why 5<sup>5</sup>/6<sup>7</sup>?</summary><div class="wt"><p>Success = "a 5 shows", wanted r = 2 times. The other 7 − 2 = 5 throws are failures, each with q = 5/6: (5/6)<sup>5</sup>. And <sup>7</sup>C<sub>2</sub> = <span class="fr"><span>7 · 6</span><span>2</span></span> = 21 counts which 2 of the 7 throws show the 5.</p><p>(1/6)<sup>2</sup> × (5/6)<sup>5</sup> = <span class="fr"><span>1 × 5<sup>5</sup></span><span>6<sup>2</sup> × 6<sup>5</sup></span></span> = <span class="fr"><span>3125</span><span>6<sup>7</sup></span></span>, and 6<sup>7</sup> = 279936.</p><p>21 × 3125 = 65625. Divide top and bottom by 3: 65625/279936 = 21875/93312 ≈ 0.2344.</p></div></details>
    <div class="fa">Answer: P = <sup>7</sup>C<sub>2</sub> × 5<sup>5</sup>/6<sup>7</sup> = <b>21875/93312 ≈ 0.234</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q6"><div class="q"><span class="qn">6</span><span>X = hours a student studies on a school day; P(X = x) = 0.1 if x = 0; kx if x = 1 or 2; k(5 − x) if x = 3 or 4. (a) Find k. (b) Find P(at least 2 h), P(exactly 2 h), P(at most 2 h).</span></div>
   <div class="sol"><table><tr><th>X</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>P(X)</td><td>0.1</td><td>k</td><td>2k</td><td>2k</td><td>k</td></tr></table>
+   <details class="why"><summary>Why is P(3) = 2k and P(4) = k?</summary><div class="wt"><p>Use the rule that fits each value. x = 1, 2 use kx: k × 1 = k, k × 2 = 2k. x = 3, 4 use k(5 − x): k(5 − 3) = 2k, k(5 − 4) = k.</p></div></details>
    <p>(a) ΣP = 1 ⇒ 0.1 + k + 2k + 2k + k = 1 ⇒ 6k = 0.9 ⇒ <b>k = 0.15</b></p>
+   <details class="why"><summary>How do we get 6k = 0.9?</summary><div class="wt"><p>All probabilities must add to 1. Collect the k terms: k + 2k + 2k + k = 6k, so 0.1 + 6k = 1.</p><p>Take 0.1 to the other side: 6k = 1 − 0.1 = 0.9, so k = 0.9 ÷ 6 = 0.15.</p></div></details>
    <p>(b) P(X ≥ 2) = 2k + 2k + k = 5k = 0.75</p>
+   <details class="why"><summary>Which values are "at least 2"?</summary><div class="wt"><p>At least 2 hours means X = 2, 3 or 4: 2k + 2k + k = 5k = 5 × 0.15 = 0.75.</p><p>Check with the complement: P(X ≤ 1) = 0.1 + k = 0.25, and 0.75 + 0.25 = 1.</p></div></details>
    <p>P(X = 2) = 2k = 0.30</p>
    <p>P(X ≤ 2) = 0.1 + k + 2k = 0.1 + 0.45 = 0.55</p>
    <div class="fa">Answer: (a) <b>k = 0.15</b> (b) at least 2 h: <b>0.75</b>; exactly 2 h: <b>0.3</b>; at most 2 h: <b>0.55</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q7"><div class="q"><span class="qn">7</span><span>How many times must Sumit toss a fair coin so that P(at least one head) is more than 90%?</span></div>
   <div class="sol"><p>In n tosses, P(no head) = (1/2)<sup>n</sup>, so P(at least one head) = 1 − (1/2)<sup>n</sup>.</p>
+   <details class="why"><summary>Why 1 − (1/2)<sup>n</sup>?</summary><div class="wt"><p>"At least one head" has many cases (1 head, 2 heads, …). Its only opposite is "no head at all", i.e. every toss is a tail.</p><p>Tosses are independent, so P(all tails) = 1/2 × 1/2 × … (n times) = (1/2)<sup>n</sup>. Complement rule: P(at least one head) = 1 − (1/2)<sup>n</sup>.</p></div></details>
    <p>Need 1 − (1/2)<sup>n</sup> &gt; 0.9 ⇒ (1/2)<sup>n</sup> &lt; 0.1 ⇒ 2<sup>n</sup> &gt; 10.</p>
+   <details class="why"><summary>Why do the signs turn round?</summary><div class="wt"><p>1 − y &gt; 0.9 gives −y &gt; −0.1; multiplying by −1 reverses the sign, so y &lt; 0.1, i.e. (1/2)<sup>n</sup> &lt; 0.1.</p><p>(1/2)<sup>n</sup> = 1/2<sup>n</sup>. For positive numbers, 1/2<sup>n</sup> &lt; 1/10 means the bottom must be bigger: 2<sup>n</sup> &gt; 10. Now just try n = 3, 4, …</p></div></details>
    <p>n = 3: 2<sup>3</sup> = 8 (P = 0.875, not enough); n = 4: 2<sup>4</sup> = 16 (P = 15/16 = 0.9375 &gt; 0.9).</p>
    <div class="fa">Answer: at least <b>4 tosses</b> (n ≥ 4)</div></div></div>
 
@@ -65,29 +80,36 @@
   <div class="sol"><p>36 equally likely outcomes. Number of ways for each sum:</p>
    <table><tr><th>X</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr><tr><td>36·P(X)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table>
    <p>Σx<sub>i</sub>p<sub>i</sub> = (2 + 6 + 12 + 20 + 30 + 42 + 40 + 36 + 30 + 22 + 12)/36 = 252/36 = 7</p>
+   <details class="why"><summary>Where do 2, 6, 12, … come from?</summary><div class="wt"><p>Each term is (sum) × (number of ways), all over 36: 2 × 1 = 2, 3 × 2 = 6, 4 × 3 = 12, 5 × 4 = 20, 6 × 5 = 30, 7 × 6 = 42, 8 × 5 = 40, 9 × 4 = 36, 10 × 3 = 30, 11 × 2 = 22, 12 × 1 = 12.</p><p>The ways come from listing pairs, e.g. a sum of 7: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1) = 6 ways. Total 252, and 252 ÷ 36 = 7.</p></div></details>
    <p>Short cut: E(sum) = E(first die) + E(second die) = 3.5 + 3.5 = 7.</p>
+   <details class="why"><summary>Why can we just add the two means?</summary><div class="wt"><p>Expectation is additive: E(X + Y) = E(X) + E(Y), always.</p><p>One die: E = (1 + 2 + 3 + 4 + 5 + 6)/6 = 21/6 = 3.5. Two dice: 3.5 + 3.5 = 7, the same as the long table.</p></div></details>
    <div class="fa">Answer: E(X) = <b>7</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q9"><div class="q"><span class="qn">9</span><span>Find the variance of a Bernoulli random variable with probability of success 0.6.</span></div>
   <div class="sol"><p>A Bernoulli variable takes 1 (success, p) and 0 (failure, q). E(X) = p, E(X<sup>2</sup>) = p ⇒ Var(X) = p − p<sup>2</sup> = pq.</p>
+   <details class="why"><summary>Why is E(X<sup>2</sup>) = p too?</summary><div class="wt"><p>X is 1 with probability p and 0 with probability q. Then X<sup>2</sup> is 1<sup>2</sup> = 1 with probability p and 0<sup>2</sup> = 0 with probability q, so E(X<sup>2</sup>) = 1 × p + 0 × q = p.</p><p>Var(X) = E(X<sup>2</sup>) − [E(X)]<sup>2</sup> = p − p<sup>2</sup> = p(1 − p) = pq. Here 0.6 − 0.36 = 0.24, the same as 0.6 × 0.4.</p></div></details>
    <p>p = 0.6, q = 0.4 ⇒ Var(X) = 0.6 × 0.4 = 0.24</p>
    <div class="fa">Answer: Var(X) = <b>0.24</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q10"><div class="q"><span class="qn">10</span><span>The mean and variance of a binomial distribution are 4/3 and 8/9. Find P(X = 1).</span></div>
   <div class="sol"><p>np = 4/3 and npq = 8/9. Divide: q = (8/9) ÷ (4/3) = 2/3 ⇒ p = 1 − q = 1/3.</p>
+   <details class="why"><summary>Why divide the variance by the mean?</summary><div class="wt"><p>For a binomial, mean = np and variance = npq. Dividing, <span class="fr"><span>npq</span><span>np</span></span> = q: n and p cancel and q is left alone.</p><p>(8/9) ÷ (4/3) = 8/9 × 3/4 = 24/36 = 2/3. Then p = 1 − 2/3 = 1/3, and n = np ÷ p = (4/3) ÷ (1/3) = 4/3 × 3 = 4.</p></div></details>
    <p>n = (4/3) ÷ (1/3) = 4.</p>
    <p>P(X = 1) = <sup>4</sup>C<sub>1</sub> (1/3)<sup>1</sup> (2/3)<sup>3</sup> = 4 × 1/3 × 8/27 = 32/81 ≈ 0.395</p>
+   <details class="why"><summary>Why (2/3)<sup>3</sup>?</summary><div class="wt"><p>P(X = r) = <sup>n</sup>C<sub>r</sub> p<sup>r</sup> q<sup>n−r</sup> with n = 4, r = 1: one success and 4 − 1 = 3 failures, so q<sup>3</sup> = (2/3)<sup>3</sup> = 8/27.</p><p><sup>4</sup>C<sub>1</sub> = 4, so P = 4 × 1/3 × 8/27 = 32/81.</p></div></details>
    <div class="fa">Answer: n = 4, p = 1/3; P(X = 1) = <b>32/81</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q11"><div class="q"><span class="qn">11</span><span>What is the expected number of tails in one throw of a fair coin?</span></div>
   <div class="sol"><table><tr><th>X (tails)</th><th>0</th><th>1</th></tr><tr><td>P(X)</td><td>1/2</td><td>1/2</td></tr></table>
    <p>E(X) = 0 × 1/2 + 1 × 1/2 = 1/2</p>
+   <details class="why"><summary>How can we "expect" half a tail?</summary><div class="wt"><p>E(X) is a long-run average, not a value of one throw. One throw gives 0 or 1 tail; over many throws, about half give a tail, so the average number of tails per throw settles near 1/2.</p></div></details>
    <div class="fa">Answer: E(X) = <b>0.5</b></div></div></div>
 
  <h4 class="ssh">Q12–18 · Poisson distribution · P(X = x) = e<sup>−λ</sup>λ<sup>x</sup>/x!, mean = variance = λ</h4>
 
  <div class="ex bq" id="cyp-4-8-q12"><div class="q"><span class="qn">12</span><span>A call centre gets on average 4.5 calls per 5 minutes (Poisson). Each executive handles one call per 5-minute period; extra calls go on hold. Find the fewest executives so that calls are on hold at most 10% of the time.</span></div>
   <div class="sol"><p>X = calls in a 5-minute period, λ = 4.5. With k executives, calls go on hold when X &gt; k. Need the smallest k with <b>P(X &gt; k) ≤ 0.10</b>, i.e. P(X ≤ k) ≥ 0.90.</p>
+   <details class="why"><summary>Why P(X ≤ k) ≥ 0.90?</summary><div class="wt"><p>k executives can take k calls. Calls wait only when more than k calls arrive, so "on hold" is the event X &gt; k.</p><p>Complement rule: P(X &gt; k) = 1 − P(X ≤ k). So P(X &gt; k) ≤ 0.10 is the same as P(X ≤ k) ≥ 0.90. Now add up the table until the running total first reaches 0.90.</p></div></details>
    <p>P(X = x) = e<sup>−4.5</sup> × (4.5)<sup>x</sup>/x!, with e<sup>−4.5</sup> ≈ 0.011109.</p>
    <table><tr><th>x</th><th>P(X = x)</th><th>P(X ≤ x)</th><th>P(X &gt; x) (on hold)</th></tr>
     <tr><td>0</td><td>0.0111</td><td>0.0111</td><td>0.9889</td></tr>
@@ -98,16 +120,20 @@
     <tr><td>5</td><td>0.1708</td><td>0.7029</td><td>0.2971</td></tr>
     <tr><td>6</td><td>0.1281</td><td>0.8311</td><td>0.1689</td></tr>
     <tr><td>7</td><td>0.0824</td><td>0.9134</td><td>0.0866</td></tr></table>
+   <details class="why"><summary>How is each row worked out quickly?</summary><div class="wt"><p>Since P(x) = e<sup>−λ</sup>λ<sup>x</sup>/x!, each term is the one before it times <span class="fr"><span>λ</span><span>x</span></span>: P(x) = P(x − 1) × <span class="fr"><span>4.5</span><span>x</span></span>.</p><p>P(0) = 0.0111; P(1) = 0.0111 × 4.5 = 0.0500; P(2) = 0.0500 × 4.5/2 = 0.1125; P(3) = 0.1125 × 4.5/3 = 0.1687; and so on. The P(X ≤ x) column is the running total, and the last column is 1 minus it.</p></div></details>
    <p>k = 6: P(X &gt; 6) = 1 − 0.8311 = 0.1689 &gt; 0.10 ✗ &nbsp; k = 7: P(X &gt; 7) = 1 − 0.9134 = 0.0866 ≤ 0.10 ✓</p>
    <div class="fa">Answer: at least <b>7 executives</b> (calls on hold only about 8.7% of the time)</div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q13"><div class="q"><span class="qn">13</span><span>On average 1.6 trucks reach a crossing per minute (Poisson). Find P(3 or more trucks in a minute).</span></div>
   <div class="sol"><p>λ = 1.6; P(X ≥ 3) = 1 − [P(0) + P(1) + P(2)] = 1 − e<sup>−1.6</sup>(1 + 1.6 + 1.6<sup>2</sup>/2)</p>
+   <details class="why"><summary>Why 1 minus the first three terms?</summary><div class="wt"><p>"3 or more" is 3, 4, 5, … with no end, so it cannot be added up directly. Its opposite is just 0, 1 or 2 trucks.</p><p>P(0) = e<sup>−1.6</sup>, P(1) = e<sup>−1.6</sup> × 1.6, P(2) = e<sup>−1.6</sup> × 1.6<sup>2</sup>/2!. Take e<sup>−1.6</sup> out as a common factor to get e<sup>−1.6</sup>(1 + 1.6 + 1.6<sup>2</sup>/2).</p></div></details>
    <p>= 1 − 0.2019 × (1 + 1.6 + 1.28) = 1 − 0.2019 × 3.88 = 1 − 0.7834 = 0.2166</p>
+   <details class="why"><summary>How do we get 1.28 and 0.2019?</summary><div class="wt"><p>1.6<sup>2</sup> = 2.56 and 2.56 ÷ 2 = 1.28, so the bracket is 1 + 1.6 + 1.28 = 3.88.</p><p>e<sup>−1.6</sup> ≈ 0.2019 (calculator or e<sup>−x</sup> table). 0.2019 × 3.88 ≈ 0.7834, and 1 − 0.7834 = 0.2166.</p></div></details>
    <div class="fa">Answer: P(X ≥ 3) ≈ <b>0.217</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q14"><div class="q"><span class="qn">14</span><span>Errors per test area on a disk follow Poisson with λ = 0.2. What percentage of test areas have 2 or fewer errors?</span></div>
   <div class="sol"><p>P(X ≤ 2) = e<sup>−0.2</sup>(1 + 0.2 + 0.2<sup>2</sup>/2) = 0.81873 × (1 + 0.2 + 0.02) = 0.81873 × 1.22 = 0.99885</p>
+   <details class="why"><summary>Why three terms, and why 0.02?</summary><div class="wt"><p>"2 or fewer errors" means X = 0, 1 or 2. Adding P(0) + P(1) + P(2) and taking e<sup>−0.2</sup> out gives e<sup>−0.2</sup>(1 + 0.2 + 0.2<sup>2</sup>/2!).</p><p>0.2<sup>2</sup> = 0.04 and 0.04 ÷ 2 = 0.02, so the bracket is 1.22. e<sup>−0.2</sup> ≈ 0.81873, and 0.81873 × 1.22 ≈ 0.99885. As a percentage: × 100 = 99.885% ≈ 99.89%.</p></div></details>
    <div class="fa">Answer: ≈ <b>99.89%</b> of test areas</div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q15"><div class="q"><span class="qn">15</span><span>In a Poisson distribution the mean is 2. What is the variance?</span></div>
@@ -117,17 +143,20 @@
  <div class="ex bq" id="cyp-4-8-q16"><div class="q"><span class="qn">16</span><span>3% of a company's bulbs are defective. Using Poisson, find P(no defective bulb in 100 bulbs). (Use e<sup>−3</sup> = 0.05.)</span></div>
   <div class="sol"><p>n = 100, p = 0.03 ⇒ λ = np = 3.</p>
    <p>P(X = 0) = e<sup>−3</sup> × 3<sup>0</sup>/0! = e<sup>−3</sup> = 0.05 (more exactly 0.0498).</p>
+   <details class="why"><summary>Why may we use Poisson here?</summary><div class="wt"><p>The real model is binomial (n = 100 bulbs, p = 0.03). When n is large and p is small, the binomial is very close to a Poisson with the same mean λ = np = 100 × 0.03 = 3.</p><p>For X = 0: 3<sup>0</sup> = 1 and 0! = 1, so P(X = 0) = e<sup>−3</sup>, which the question gives as 0.05.</p></div></details>
    <div class="fa">Answer: P(no defective) = <b>0.05</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q17"><div class="q"><span class="qn">17</span><span>Mortality rate of a disease is 0.007. Using Poisson, find P(2 deaths in a group of 400 people).</span></div>
   <div class="sol"><p>λ = np = 400 × 0.007 = 2.8.</p>
    <p>P(X = 2) = e<sup>−2.8</sup> × (2.8)<sup>2</sup>/2! = 0.06081 × 7.84/2 = 0.06081 × 3.92 = 0.2384</p>
+   <details class="why"><summary>Where do 2.8 and 3.92 come from?</summary><div class="wt"><p>Poisson stands in for the binomial here (n = 400 large, p = 0.007 small), with mean λ = np = 400 × 0.007 = 2.8.</p><p>P(X = 2) = e<sup>−λ</sup>λ<sup>2</sup>/2!: 2.8<sup>2</sup> = 7.84, 2! = 2, 7.84 ÷ 2 = 3.92. e<sup>−2.8</sup> ≈ 0.06081, and 0.06081 × 3.92 ≈ 0.2384.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>0.235</b>. That is what you get if e<sup>−2.8</sup> is cut to 0.06 (0.06 × 3.92 = 0.2352). With e<sup>−2.8</sup> = 0.0608 the answer is <b>0.238</b>. Either way the method is the same; if the paper gives a value of e<sup>−2.8</sup>, use it.</div>
    <div class="fa">Answer: P(X = 2) ≈ <b>0.238</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q18"><div class="q"><span class="qn">18</span><span>An ice-cream parlour gets on average 4 customers per minute (Poisson). Find P(exactly 16 customers in a 4-minute period).</span></div>
   <div class="sol"><p>The mean must be for the <b>same time interval</b>: λ = 4 × 4 = 16 per 4 minutes.</p>
    <p>P(X = 16) = e<sup>−16</sup> × 16<sup>16</sup>/16! ≈ 0.0992</p>
+   <details class="why"><summary>How is 0.0992 worked out?</summary><div class="wt"><p>The numbers are huge, so use scientific notation on a calculator: 16<sup>16</sup> ≈ 1.8447 × 10<sup>19</sup> and 16! ≈ 2.0923 × 10<sup>13</sup>, so 16<sup>16</sup>/16! ≈ 8.8166 × 10<sup>5</sup>.</p><p>e<sup>−16</sup> ≈ 1.1254 × 10<sup>−7</sup>. Multiply: 8.8166 × 10<sup>5</sup> × 1.1254 × 10<sup>−7</sup> ≈ 0.0992.</p></div></details>
    <div class="trap"><h4>🪤 Trap</h4>Using λ = 4 with x = 16 is wrong: the rate is per minute but the question is about 4 minutes. Scale λ first.</div>
    <div class="fa">Answer: P(X = 16) ≈ <b>0.099</b></div></div></div>
 
@@ -138,23 +167,29 @@
    <p>(a) P(Z &lt; 1.20) = Φ(1.20) = 0.8849</p>
    <p>(b) For a <b>continuous</b> variable P(Z = 1.20) = 0, so P(Z ≤ 1.20) = P(Z &lt; 1.20) = 0.8849.</p>
    <p>(c) P(−0.5 ≤ Z ≤ 1.0) = Φ(1.0) − Φ(−0.5) = 0.8413 − 0.3085 = 0.5328</p>
+   <details class="why"><summary>Why subtract Φ(−0.5)?</summary><div class="wt"><p>Φ(z) is the area to the <b>left</b> of z. The area between −0.5 and 1.0 = (area left of 1.0) − (area left of −0.5), because the part left of −0.5 is counted in both.</p><p>If only positive z is in the table, use symmetry: Φ(−0.5) = 1 − Φ(0.5) = 1 − 0.6915 = 0.3085.</p></div></details>
    <p>(d) P(−1.0 ≤ Z ≤ 1.0) = Φ(1.0) − Φ(−1.0) = 0.8413 − 0.1587 = 0.6826 (the "68% rule"; 5-decimal tables give 0.68269)</p>
+   <details class="why"><summary>Why is Φ(−1.0) = 0.1587?</summary><div class="wt"><p>The normal curve is symmetric about 0, so the area left of −1 equals the area right of +1: Φ(−1) = 1 − Φ(1) = 1 − 0.8413 = 0.1587.</p><p>So P(−1 ≤ Z ≤ 1) = 0.8413 − 0.1587 = 0.6826: about 68% of values lie within 1 SD of the mean.</p></div></details>
    <div class="bk">📕 Book note: the key prints <b>0.11507</b> for (a). That is P(Z &gt; 1.20) = 1 − 0.88493, the area to the <b>right</b>. P(Z &lt; 1.20) is the area to the left, <b>0.88493</b> — the same as (b), which the key gets right.</div>
    <div class="fa">Answer: (a) <b>0.8849</b> (b) <b>0.8849</b> (c) <b>0.5328</b> (d) <b>0.6826</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q20"><div class="q"><span class="qn">20</span><span>50 employees took an IQ test (out of 120). Mean 62, SD 11. Volunteer A scored 74. How well did A do compared with the others?</span></div>
   <div class="sol"><p>Z = (X − μ)/σ = (74 − 62)/11 = 12/11 = 1.09 (to 2 decimals).</p>
+   <details class="why"><summary>Why turn 74 into a z-score?</summary><div class="wt"><p>The table is only for the standard normal (mean 0, SD 1). z tells how many SDs a score is above the mean: 74 is 12 marks above 62, and 12 ÷ 11 = 1.0909…</p><p>The table reads z to 2 decimals, so use z = 1.09.</p></div></details>
    <p>From the table, Φ(1.09) = 0.8621: about <b>86.21%</b> of scores lie below 74.</p>
+   <details class="why"><summary>Why does Φ(1.09) mean "below 74"?</summary><div class="wt"><p>Φ(z) is the area to the left of z, i.e. the proportion of scores <b>smaller</b> than the one with that z. Φ(1.09) = 0.8621 means 86.21% scored below 74.</p><p>Of 50 people: 0.8621 × 50 = 43.1; a count of people must be whole, so about 43.</p></div></details>
    <p>Out of 50 volunteers: 0.8621 × 50 = 43.1 ≈ 43.</p>
    <div class="fa">Answer: A's z-score is 1.09; A did better than about <b>86%</b> of the volunteers, i.e. better than <b>43</b> of them.</div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q21"><div class="q"><span class="qn">21</span><span>Fan life is normal with mean 300 days and SD 50 days. Find P(a fan lasts at most 365 days).</span></div>
   <div class="sol"><p>Z = (365 − 300)/50 = 65/50 = 1.30</p>
    <p>P(X ≤ 365) = P(Z ≤ 1.30) = Φ(1.30) = 0.9032 (table)</p>
+   <details class="why"><summary>Why is "at most 365" read directly?</summary><div class="wt"><p>"At most 365 days" means X ≤ 365, which is the area to the <b>left</b> of 365. The book table gives left areas, so after z = (365 − 300)/50 = 65/50 = 1.30 we read Φ(1.30) straight off, with no subtraction.</p></div></details>
    <div class="fa">Answer: P ≈ <b>0.9032</b>, i.e. about <b>90%</b></div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q22"><div class="q"><span class="qn">22</span><span>Travel times (min) of 20 students: 26, 33, 65, 28, 34, 55, 25, 44, 50, 36, 26, 37, 43, 62, 35, 38, 45, 32, 28, 34. Mean 38.8, SD 11.4. Convert each to a z-score.</span></div>
   <div class="sol"><p>Z = (x − 38.8)/11.4 for each student (rounded to 2 decimals).</p>
+   <details class="why"><summary>Why subtract 38.8 first?</summary><div class="wt"><p>A z-score is (distance from the mean) ÷ SD. First find the distance x − 38.8 (the middle column), then divide by 11.4.</p><p>Example, student 3: 65 − 38.8 = 26.2 and 26.2 ÷ 11.4 = 2.298… ≈ 2.30. A negative distance (shorter trip than average) gives a negative z.</p></div></details>
    <table><tr><th>Student</th><th>x</th><th>x − 38.8</th><th>Z</th></tr>
     <tr><td>1</td><td>26</td><td>−12.8</td><td>−1.12</td></tr>
     <tr><td>2</td><td>33</td><td>−5.8</td><td>−0.51</td></tr>
@@ -177,23 +212,30 @@
     <tr><td>19</td><td>28</td><td>−10.8</td><td>−0.95</td></tr>
     <tr><td>20</td><td>34</td><td>−4.8</td><td>−0.42</td></tr></table>
    <p>Check: the given mean 38.8 and SD 11.4 are exactly the mean and the population SD (divide by n = 20) of these data, and the z-scores add up to 0. A positive z means longer than the average trip; the 65-minute trip (z = 2.30) is the most unusual.</p>
+   <details class="why"><summary>Why do the z-scores add up to 0?</summary><div class="wt"><p>The data total is Σx = 776 = 20 × 38.8, so the distances from the mean, x − 38.8, add up to 776 − 776 = 0 (they always do).</p><p>Every distance is divided by the same 11.4, so the z-scores also add up to 0 ÷ 11.4 = 0. This is a quick check on the table.</p></div></details>
    <div class="bk">📕 Book note: the answer key skips Q22; the table above is the full answer.</div>
    <div class="fa">Answer: the z-scores are <b>−1.12, −0.51, 2.30, −0.95, −0.42, 1.42, −1.21, 0.46, 0.98, −0.25, −1.12, −0.16, 0.37, 2.04, −0.33, −0.07, 0.54, −0.60, −0.95, −0.42</b> (in the given order).</div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q23"><div class="q"><span class="qn">23</span><span>2000 students; marks normal with mean 30, SD 6.25. How many are expected to score (i) between 20 and 40 (ii) less than 25?</span></div>
   <div class="sol"><p>(i) Z<sub>1</sub> = (20 − 30)/6.25 = −1.6; Z<sub>2</sub> = (40 − 30)/6.25 = 1.6.</p>
    <p>P(20 &lt; X &lt; 40) = Φ(1.6) − Φ(−1.6) = 0.9452 − 0.0548 = 0.8904</p>
+   <details class="why"><summary>Why Φ(1.6) − Φ(−1.6)?</summary><div class="wt"><p>Area between two z values = (left area of the larger) − (left area of the smaller). The z values are (20 − 30)/6.25 = −10/6.25 = −1.6 and +1.6.</p><p>By symmetry Φ(−1.6) = 1 − Φ(1.6) = 1 − 0.9452 = 0.0548. So 0.9452 − 0.0548 = 0.8904; then 2000 × 0.8904 = 1780.8, rounded to a whole number of students: 1781.</p></div></details>
    <p>Expected number = 2000 × 0.8904 = 1780.8 ≈ <b>1781</b></p>
    <p>(ii) Z = (25 − 30)/6.25 = −0.8; P(X &lt; 25) = Φ(−0.8) = 0.2119</p>
+   <details class="why"><summary>Why is Φ(−0.8) = 0.2119?</summary><div class="wt"><p>"Less than 25" is the left area, so it is Φ(−0.8) directly. 25 is below the mean, so the area is under one half.</p><p>By symmetry Φ(−0.8) = 1 − Φ(0.8) = 1 − 0.7881 = 0.2119. Then 2000 × 0.2119 = 423.8 ≈ 424.</p></div></details>
    <p>Expected number = 2000 × 0.2119 = 423.8 ≈ <b>424</b></p>
    <div class="fa">Answer: (i) about <b>1781</b> students (ii) about <b>424</b> students</div></div></div>
 
  <div class="ex bq" id="cyp-4-8-q24"><div class="q"><span class="qn">24</span><span>In a normal distribution, 31% of items are under 45 and 8% are over 64. Find the mean and SD.</span></div>
   <div class="sol"><p><b>Under 45:</b> area to the left of z<sub>1</sub> is 0.31. The table gives Φ(−0.50) = 0.3085 ≈ 0.31 ⇒ z<sub>1</sub> = −0.5.</p>
+   <details class="why"><summary>Why is z<sub>1</sub> negative?</summary><div class="wt"><p>Only 31% of items are under 45, less than half, so 45 lies <b>below</b> the mean, and a value below the mean has a negative z.</p><p>Look in the table for the area closest to 0.31: Φ(−0.50) = 0.3085, so z<sub>1</sub> = −0.5.</p></div></details>
    <p><b>Over 64:</b> 8% to the right ⇒ area to the left = 0.92. The table gives Φ(1.40) = 0.9192 ≈ 0.92 ⇒ z<sub>2</sub> = 1.4.</p>
+   <details class="why"><summary>Why look up 0.92, not 0.08?</summary><div class="wt"><p>The table gives areas to the <b>left</b>. 8% are over 64, so 100% − 8% = 92% are under 64: Φ(z<sub>2</sub>) = 0.92.</p><p>The closest table value is Φ(1.40) = 0.9192, so z<sub>2</sub> = 1.4 (positive, since 64 is above the mean).</p></div></details>
    <p>(45 − μ)/σ = −0.5 ⇒ μ − 0.5σ = 45 … (1)</p>
+   <details class="why"><summary>How does (45 − μ)/σ = −0.5 become (1)?</summary><div class="wt"><p>Multiply both sides by σ: 45 − μ = −0.5σ. Move μ to the right and −0.5σ to the left: 45 = μ − 0.5σ.</p><p>In the same way (64 − μ)/σ = 1.4 gives 64 − μ = 1.4σ, i.e. μ + 1.4σ = 64.</p></div></details>
    <p>(64 − μ)/σ = 1.4 ⇒ μ + 1.4σ = 64 … (2)</p>
    <p>(2) − (1): 1.9σ = 19 ⇒ σ = 10; then μ = 45 + 0.5 × 10 = 50.</p>
+   <details class="why"><summary>Why subtract (1) from (2)?</summary><div class="wt"><p>Both equations have μ, so subtracting removes it: (μ + 1.4σ) − (μ − 0.5σ) = 1.4σ + 0.5σ = 1.9σ, and 64 − 45 = 19.</p><p>1.9σ = 19 gives σ = 19 ÷ 1.9 = 10. Put σ = 10 in (1): μ − 5 = 45, so μ = 50.</p></div></details>
    <p>Check: (45 − 50)/10 = −0.5 and (64 − 50)/10 = 1.4. (Taking z<sub>2</sub> = 1.41, which is just as close to 0.92, gives μ ≈ 49.97 and σ ≈ 9.95 — the same answer after rounding.)</p>
    <div class="fa">Answer: Mean μ = <b>50</b>, standard deviation σ = <b>10</b></div></div></div>
 </section>
