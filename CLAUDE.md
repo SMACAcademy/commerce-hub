@@ -106,6 +106,10 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
 8. **Every Notes example states its full question** (owner, 2026-12-06): all the data, every sub-part the solution
    answers, MCQ options, Assertion and Reason in full plus the A–R options. Never just a label ("Case 11 – Bank HQ…") with
    answers; the student must not need the Book answers page to know what was asked.
+9. **Never drop a figure a question depends on** (owner, 2026-12-07): book graphs, diagrams, pictures and tables in a
+   question (Book answers or Notes) are shown with it — tables as `<table>`, pictures redrawn as original SVG (never the
+   book's image) by a re-runnable `generators/bookfigs_chNN.py` using `qfig.py` (`<div class="fig qfig">` after the
+   question line, outside `.sol`). See `site/BOOK-ANSWERS.md` rule 7.
 
 ## 5. Applied Maths PDF pack (Study-Guides)
 
@@ -119,7 +123,7 @@ Functions Learning Sheet, Domain–Codomain–Range booklet + proposal, Descript
   - `python3 build_pdfs.py chapter 7 [--png]` → one chapter's three PDFs in `chapter-pdfs/`.
   - Low level: `python3 render.py detail|cheat|quick OUT.pdf FRAG… [--png DIR] [--title "Footer"]`.
   - Contents page numbers are typed in `toc_detail.html`: when a chapter's page count changes, rebuild that chapter, run
-    `python toc_pages.py` (sets them from `chapter-pdfs/`), fix the "NNN pages" total, then `build_pdfs.py all` (156 pp on 2026-12-06).
+    `python toc_pages.py` (sets them from `chapter-pdfs/`), fix the "NNN pages" total, then `build_pdfs.py all` (157 pp on 2026-12-07).
 - `src/generators/` = helper scripts used to make some fragments (SVG plot helpers `svgplot.py`/`svgh.py`,
   `figs7.py`+`build7.py` for Ch 7, `gen_ch3/4/5.py`, `chNN_*.src.html` templates with `{{FIG}}` slots,
   `build.py` for Ch 11–12). Their hard-coded paths point at the old workspace; edit paths before re-running.
