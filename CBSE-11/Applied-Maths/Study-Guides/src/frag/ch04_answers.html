@@ -15,6 +15,7 @@
    <li>(iii) {−2, −1, 0, 1, …, 20} → <b>a set</b>.</li>
    <li>(iv) {2, 4, 6, 8, …} → <b>a set</b>.</li>
    <li>(v) "Best" changes from person to person → <b>not a set</b>.</li></ul>
+   <details class="why"><summary>How do we test “well-defined”?</summary><div class="wt"><p>Ask: could two careful people disagree about whether an object belongs? If yes, the collection is not a set.</p><p>(ii), (iii), (iv): everyone writes the same list. (i) and (v): one person’s "most talented" or "best" may differ from another’s, so membership is not clear.</p></div></details>
    <div class="fa">Answer: <b>(ii), (iii) and (iv)</b> are sets; (i) and (v) are not.</div></div></div>
 
  <div class="ex bq" id="cyp-4-1-q2"><div class="q"><span class="qn">2</span><span>Set-builder form: A = {4, 8, 12, 16, 20}; B = {2, 3, 5, 7, 11, 13, 17, 19, …}; C = {b, c, d, f, …, z}; D = {−1, 1}; E = {41, 43, 47}; F = {1, 1/2, 1/3, 1/4, …}; G = {1, 1/4, 1/9, 1/16, …}.</span></div>
@@ -25,6 +26,8 @@
    <li>D: −1 and 1 are the roots of x<sup>2</sup> − 1 = 0.</li>
    <li>E: the primes between 40 and 50 are 41, 43, 47 (42, 44, 45, 46, 48, 49 are composite).</li>
    <li>F: 1/1, 1/2, 1/3, … → x = 1/n. G: 1/1<sup>2</sup>, 1/2<sup>2</sup>, 1/3<sup>2</sup>, … → x = 1/n<sup>2</sup>.</li></ul>
+   <details class="why"><summary>How do we write A as 4n?</summary><div class="wt"><p>4 = 4 × 1, 8 = 4 × 2, …, 20 = 4 × 5. So every element is 4n, with n running over the natural numbers 1 to 5: n ∈ N, n ≤ 5.</p><p>D: we need an equation whose only solutions are −1 and 1: (x + 1)(x − 1) = x<sup>2</sup> − 1 = 0.</p></div></details>
+   <details class="why"><summary>Why is G = 1/n<sup>2</sup>?</summary><div class="wt"><p>Write each denominator as a square: 1 = 1<sup>2</sup>, 4 = 2<sup>2</sup>, 9 = 3<sup>2</sup>, 16 = 4<sup>2</sup>. So the n-th element is <span class="fr"><span>1</span><span>n<sup>2</sup></span></span>, and "…" means n goes on for ever: n ∈ N.</p><p>F works the same way with plain n: 1/1, 1/2, 1/3, 1/4, … ⇒ <span class="fr"><span>1</span><span>n</span></span>.</p></div></details>
    <div class="fa">Answer: A = {x : x = 4n, n ∈ N, n ≤ 5}; B = {x : x is a prime number}; C = {x : x is a consonant of the English alphabet}; D = {x : x is a solution of x<sup>2</sup> − 1 = 0}; E = {x : x is a prime number between 40 and 50}; F = {x : x = 1/n, n ∈ N}; G = {x : x = 1/n<sup>2</sup>, n ∈ N}.</div></div></div>
 
  <div class="ex bq" id="cyp-4-1-q3"><div class="q"><span class="qn">3</span><span>Roster form: (i) whole numbers less than 5 (ii) integers with −4 &lt; x ≤ 6 (iii) letters of FOLLOW (iv) two-digit numbers whose digits add up to 6 (v) letters of ARITHMETIC.</span></div>
@@ -33,6 +36,8 @@
    <li>(iii) F, O, L, L, O, W → write each letter once: <b>{F, O, L, W}</b>.</li>
    <li>(iv) Tens digit 1 to 6, units digit = 6 − tens digit: 15, 24, 33, 42, 51, 60 → <b>{15, 24, 33, 42, 51, 60}</b>.</li>
    <li>(v) A, R, I, T, H, M, E, T, I, C → drop the repeated T and I: <b>{A, R, I, T, H, M, E, C}</b>.</li></ul>
+   <details class="why"><summary>Why −3 to 6?</summary><div class="wt"><p>"−4 &lt; x" is strict, so −4 itself is left out and the first integer is −3. "x ≤ 6" allows 6. From −3 to 6 there are 10 integers.</p></div></details>
+   <details class="why"><summary>How do we list them without missing any?</summary><div class="wt"><p>Let the tens digit be a and the units digit b, with a + b = 6. a cannot be 0 (06 is not a two-digit number), so a = 1, 2, 3, 4, 5, 6 and b = 6 − a.</p><p>That gives 15, 24, 33, 42, 51, 60: six numbers, and no others.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints A = {1, 2, 3, 4} for (i). It misses 0: whole numbers start at 0, so the correct set is {0, 1, 2, 3, 4}. ({1, 2, 3, 4} would be "natural numbers less than 5".)</div>
    <div class="fa">Answer: (i) {0, 1, 2, 3, 4} (ii) {−3, −2, −1, 0, 1, 2, 3, 4, 5, 6} (iii) {F, O, L, W} (iv) {15, 24, 33, 42, 51, 60} (v) {A, R, I, T, H, M, E, C}</div></div></div>
 
@@ -42,11 +47,13 @@
    <li>(iii) Days beginning with T: Tuesday, Thursday → (a).</li>
    <li>(iv) n<sup>2</sup> − 1 for n = 1, 2, 3, 4: 0, 3, 8, 15 → (b).</li>
    <li>(v) The smallest natural number is 1 → (d).</li></ul>
+   <details class="why"><summary>How do we check (iv)?</summary><div class="wt"><p>Put n = 1, 2, 3, 4 into n<sup>2</sup> − 1: 1 − 1 = 0, 4 − 1 = 3, 9 − 1 = 8, 16 − 1 = 15. That gives exactly {0, 3, 8, 15}.</p><p>Match the sure ones first ((iii) days, (v) the single element 1), then the rest fall into place.</p></div></details>
    <div class="bk">📕 Book note: the factors of 12 are 1, 2, 3, 4, 6, 12, so the set in (i) should include 4. The matching is still (i) – (c), as in the key.</div>
    <div class="fa">Answer: (i) – (c), (ii) – (e), (iii) – (a), (iv) – (b), (v) – (d)</div></div></div>
 
  <div class="ex bq" id="cyp-4-1-q5"><div class="q"><span class="qn">5</span><span>A = {1, 2, 3, 4, 5}, B = {x : x is a factor of 4}, C = {1, 4, 9}. Fill ∈ or ∉: (i) 4 _ A (ii) 3 _ B (iii) 9 _ C (iv) 1 _ B (v) 3 _ C.</span></div>
   <div class="sol"><p>First write B in roster form: the factors of 4 are 1, 2, 4, so <b>B = {1, 2, 4}</b>.</p>
+   <details class="why"><summary>Why write B in roster form first?</summary><div class="wt"><p>∈ asks "is this object in the list?", so we need the list. A factor of 4 divides 4 with no remainder: 4 ÷ 1 = 4, 4 ÷ 2 = 2, 4 ÷ 4 = 1.</p><p>4 ÷ 3 leaves remainder 1, so 3 is not a factor: 3 ∉ B.</p></div></details>
    <ul><li>(i) 4 is in A → 4 ∈ A.</li><li>(ii) 3 is not a factor of 4 → 3 ∉ B.</li><li>(iii) 9 is in C → 9 ∈ C.</li><li>(iv) 1 is a factor of 4 → 1 ∈ B.</li><li>(v) C = {1, 4, 9} has no 3 → 3 ∉ C.</li></ul>
    <div class="bk">📕 Book note: the book's key prints "(ii)" against part (v), a misprint. The correct symbol is ∉, because 3 is not an element of C.</div>
    <div class="fa">Answer: (i) ∈ (ii) ∉ (iii) ∈ (iv) ∈ (v) ∉</div></div></div>
@@ -61,6 +68,8 @@
    <li>(iv) {1, 4, 9, 16, …} never ends → <b>infinite</b>.</li>
    <li>(v) Every line y = (3/2)x + c, for any real c, is parallel to it → <b>infinite</b>.</li>
    <li>(vi) Between 0 and 1 there are infinitely many real numbers (0.1, 0.01, 0.001, …) → <b>infinite</b>.</li></ul>
+   <details class="why"><summary>Why 99 and not 100?</summary><div class="wt"><p>Natural numbers start at 1, and "less than 100" stops at 99. So the set is 1, 2, …, 99, which has 99 elements.</p></div></details>
+   <details class="why"><summary>Why infinitely many parallel lines?</summary><div class="wt"><p>2y = 3x + 7 ⇒ y = <span class="fr"><span>3</span><span>2</span></span>x + <span class="fr"><span>7</span><span>2</span></span>, so the slope is <span class="fr"><span>3</span><span>2</span></span>.</p><p>Every line y = <span class="fr"><span>3</span><span>2</span></span>x + c has the same slope, so it is parallel to the given line; c can be any real number, so there is no end to such lines.</p></div></details>
    <div class="fa">Answer: (i) finite, cardinality 99 (ii) infinite (iii) finite, cardinality 7 (iv) infinite (v) infinite (vi) infinite</div></div></div>
 
  <div class="ex bq" id="cyp-4-2-q2"><div class="q"><span class="qn">2</span><span>Empty or singleton? (i) even primes (ii) {x ∈ N : −1 &lt; x &lt; 1} (iii) {x ∈ Z : −1 &lt; x &lt; 1} (iv) vowels in 'EYE' (v) {x ∈ N : x + 10 = 0}.</span></div>
@@ -69,6 +78,7 @@
    <li>(iii) Now 0 ∈ Z → {0}, <b>singleton</b>.</li>
    <li>(iv) E, Y, E: the only vowel is E → {E}, <b>singleton</b>.</li>
    <li>(v) x = −10, but −10 ∉ N → <b>empty</b>.</li></ul>
+   <details class="why"><summary>Why does N or Z change the answer?</summary><div class="wt"><p>The only integer strictly between −1 and 1 is 0. Z contains 0, so {x ∈ Z : −1 &lt; x &lt; 1} = {0}; N starts at 1, so {x ∈ N : −1 &lt; x &lt; 1} has no element.</p><p>x + 10 = 0 gives x = −10, and negative numbers are not natural, so that set is empty too. The only even prime is 2, since every other even number has 2 as a factor.</p></div></details>
    <div class="fa">Answer: (i) singleton (ii) empty (iii) singleton (iv) singleton (v) empty</div></div></div>
 
  <div class="ex bq" id="cyp-4-2-q3"><div class="q"><span class="qn">3</span><span>Which pairs are equal? (i) A = {−2, 3}, B = roots of x<sup>2</sup> − x − 6 = 0 (ii) letters of FOLLOW and WOLF (iii) letters of ASSET and EAST (iv) A = {−1, 1}, B = real roots of x<sup>2</sup> + 1 = 0 (v) A = {1, 4, 9}, B = {x : x = n<sup>2</sup>, n ∈ N, n &lt; 5}.</span></div>
@@ -77,6 +87,8 @@
    <li>(iii) ASSET → {A, S, E, T}; EAST → {E, A, S, T}. Same elements → <b>equal</b>.</li>
    <li>(iv) x<sup>2</sup> = −1 has no real root, so B = φ ≠ A → <b>not equal</b>.</li>
    <li>(v) n = 1, 2, 3, 4 gives B = {1, 4, 9, 16}; 16 ∉ A → <b>not equal</b>.</li></ul>
+   <details class="why"><summary>How do we factorise x<sup>2</sup> − x − 6?</summary><div class="wt"><p>Find two numbers whose product is −6 and sum is −1: −3 and +2. So x<sup>2</sup> − x − 6 = (x − 3)(x + 2).</p><p>A product is 0 only when one factor is 0: x − 3 = 0 or x + 2 = 0 ⇒ x = 3 or x = −2.</p></div></details>
+   <details class="why"><summary>Why has x<sup>2</sup> + 1 = 0 no real root?</summary><div class="wt"><p>It needs x<sup>2</sup> = −1. The square of any real number is 0 or positive, never −1. So B = φ, while A has two elements.</p></div></details>
    <div class="fa">Answer: the pairs in <b>(i), (ii) and (iii)</b> are equal; (iv) and (v) are not.</div></div></div>
 
  <div class="ex bq" id="cyp-4-2-q4"><div class="q"><span class="qn">4</span><span>A = {1, 2, {3, 4}, 5}. Put ⊂, ⊄, ∈ or ∉: (i) {3, 4} _ A (ii) {1} _ A (iii) {3} _ A (iv) {{3, 4}} _ A (v) {1, 3} _ A (vi) {1, 5} _ A (vii) φ _ A.</span></div>
@@ -88,15 +100,18 @@
    <li>(v) 3 ∉ A → {1, 3} ⊄ A.</li>
    <li>(vi) 1 ∈ A and 5 ∈ A → {1, 5} ⊂ A.</li>
    <li>(vii) The empty set is a subset of every set → φ ⊂ A.</li></ul>
+   <details class="why"><summary>∈ or ⊂: how do we decide?</summary><div class="wt"><p>List A’s elements: 1, 2, {3, 4}, 5. Use ∈ if the left side itself is one item of that list. Use ⊂ if every item <b>inside</b> the left side is in the list.</p><p>{3, 4} is itself an item ⇒ {3, 4} ∈ A; but 3 and 4 are not items, so {3, 4} ⊄ A. {{3, 4}}: its only item, {3, 4}, is in the list ⇒ {{3, 4}} ⊂ A. {3}: 3 is not in the list ⇒ {3} ⊄ A (and {3} ∉ A).</p></div></details>
    <div class="bk">📕 Book note: the book's key prints ∉ for (iii) and (v). Those statements are also true ({3} and {1, 3} are not elements of A), but the point being tested is the subset test, so ⊄ is the better answer. Either symbol makes a true statement.</div>
    <div class="fa">Answer: (i) ∈ (ii) ⊂ (iii) ⊄ (iv) ⊂ (v) ⊄ (vi) ⊂ (vii) ⊂</div></div></div>
 
  <div class="ex bq" id="cyp-4-2-q5"><div class="q"><span class="qn">5</span><span>Write in set-builder form: (i) (1, 3) (ii) [−1, 3] (iii) (−4, 0] (iv) [−1, 1) (v) [0, ∞).</span></div>
   <div class="sol"><p>Round bracket → end point excluded (&lt;); square bracket → end point included (≤).</p>
+   <details class="why"><summary>How does a bracket become an inequality?</summary><div class="wt"><p>Round bracket = end left out (&lt;); square bracket = end kept (≤). So (1, 3) ⇒ 1 &lt; x &lt; 3; (−4, 0] ⇒ −4 &lt; x ≤ 0; [−1, 1) ⇒ −1 ≤ x &lt; 1.</p><p>[0, ∞): ∞ is not a number, so there is no right end to write; the set is just x ≥ 0.</p></div></details>
    <div class="fa">Answer: (i) {x : x ∈ R, 1 &lt; x &lt; 3} (ii) {x : x ∈ R, −1 ≤ x ≤ 3} (iii) {x : x ∈ R, −4 &lt; x ≤ 0} (iv) {x : x ∈ R, −1 ≤ x &lt; 1} (v) {x : x ∈ R, x ≥ 0}</div></div></div>
 
  <div class="ex bq" id="cyp-4-2-q6"><div class="q"><span class="qn">6</span><span>Write as intervals: (i) {x ∈ R : −3 &lt; x ≤ 4} (ii) {x ∈ R : −5 &lt; x &lt; 0} (iii) {x ∈ R : 4 ≤ x ≤ 9}.</span></div>
   <div class="sol"><p>"&lt;" gives a round bracket, "≤" a square bracket. (In (i) the book drops the comma after x ∈ R; read it as x ∈ R, −3 &lt; x ≤ 4.)</p>
+   <details class="why"><summary>How do we choose the brackets?</summary><div class="wt"><p>−3 &lt; x: −3 is left out ⇒ round bracket "(" at −3. x ≤ 4: 4 is kept ⇒ square bracket "]" at 4. So (−3, 4].</p><p>Both ends strict ⇒ (−5, 0); both ends kept ⇒ [4, 9].</p></div></details>
    <div class="fa">Answer: (i) (−3, 4] (ii) (−5, 0) (iii) [4, 9]</div></div></div>
 
  <h3 class="sh" id="cyp-4-3">✏️ Check your progress 4.3</h3>
@@ -108,16 +123,20 @@
    <li>(iii) A = {1, 3, 5, …} (odd), B = {2, 4, 6, …} (even). No number is both, and together they make every natural number: A ∩ B = <b>φ</b>; A ∪ B = <b>N</b>.</li>
    <li>(iv) B ⊂ A, so A ∩ B = B = <b>{2, 4}</b> and A ∪ B = A = <b>{2, 4, 6, 8, 10}</b>.</li>
    <li>(v) As θ moves from 0° to 90°, sin θ rises from 0 to 1 and takes <b>every</b> value in between; cos θ falls from 1 to 0 and also takes every value. So A = B = [0, 1], and A ∩ B = A ∪ B = <b>[0, 1]</b>.</li></ul>
+   <details class="why"><summary>Why 8 + 9 − 4 = 13 letters?</summary><div class="wt"><p>A ∪ B lists every letter once. Adding n(A) + n(B) = 8 + 9 = 17 counts the 4 common letters (M, T, E, I) twice, so take them away once: 17 − 4 = 13.</p></div></details>
+   <details class="why"><summary>Why does sin θ take every value?</summary><div class="wt"><p>sin 0° = 0 and sin 90° = 1. As θ turns smoothly from 0° to 90°, sin θ rises without jumps, so it passes every number in between (for example sin 30° = <span class="fr"><span>1</span><span>2</span></span>).</p><p>cos θ = sin(90° − θ), so cos θ takes the same values in reverse order. Both sets are the whole interval [0, 1], not just {0, 1}.</p></div></details>
    <div class="bk">📕 Book note: for (v) the key prints A ∩ B = A ∪ B = {0, 1}. That would be true only if θ took just the two values 0° and 90°. For every θ from 0° to 90° the sets are the whole interval [0, 1] (for example sin 30° = 1/2 is in A).</div>
    <div class="fa">Answer: (i) ∩ = {M, T, E, I}, ∪ = {M, A, T, H, E, I, C, S, R, G, O, N, Y} (ii) ∩ = {2, 4}, ∪ = {1, 2, 3, 4, 5, 6, 8, 10} (iii) ∩ = φ, ∪ = N (iv) ∩ = {2, 4}, ∪ = {2, 4, 6, 8, 10} (v) ∩ = ∪ = [0, 1]</div></div></div>
 
  <div class="ex bq" id="cyp-4-3-q2"><div class="q"><span class="qn">2</span><span>U = {1, …, 8}, A = {1, 2, 3, 4}, B = {3, 4, 6}, C = {5, 6, 7, 8}. Find (i) A − (B ∪ C) (ii) A ∩ C′ (iii) B′ ∩ C′ (iv) B′ ∪ A′ (v) A − (B ∪ C)′.</span></div>
   <div class="sol"><p>Useful pieces: B ∪ C = {3, 4, 5, 6, 7, 8}; A′ = {5, 6, 7, 8}; B′ = {1, 2, 5, 7, 8}; C′ = {1, 2, 3, 4}.</p>
+   <details class="why"><summary>How do we find a complement?</summary><div class="wt"><p>X′ = U − X: from {1, 2, …, 8} strike out X’s elements. C′: strike out 5, 6, 7, 8 → {1, 2, 3, 4}. B′: strike out 3, 4, 6 → {1, 2, 5, 7, 8}.</p></div></details>
    <ul><li>(i) Remove 3, 4, 5, 6, 7, 8 from A → <b>{1, 2}</b>.</li>
    <li>(ii) A ∩ C′ = {1, 2, 3, 4} ∩ {1, 2, 3, 4} = <b>{1, 2, 3, 4}</b>.</li>
    <li>(iii) B′ ∩ C′ = {1, 2, 5, 7, 8} ∩ {1, 2, 3, 4} = <b>{1, 2}</b> (= (B ∪ C)′, De Morgan).</li>
    <li>(iv) B′ ∪ A′ = {1, 2, 5, 7, 8} ∪ {5, 6, 7, 8} = <b>{1, 2, 5, 6, 7, 8}</b> (= (A ∩ B)′).</li>
    <li>(v) (B ∪ C)′ = {1, 2}; A − {1, 2} = <b>{3, 4}</b>.</li></ul>
+   <details class="why"><summary>Why is (v) different from (i)?</summary><div class="wt"><p>In (v) the dash is on the bracket: first B ∪ C = {3, …, 8}, then its complement (B ∪ C)′ = {1, 2}, then remove that from A: {1, 2, 3, 4} − {1, 2} = {3, 4}.</p><p>In (i) we remove B ∪ C itself from A, which leaves {1, 2}.</p></div></details>
    <div class="fa">Answer: (i) {1, 2} (ii) {1, 2, 3, 4} (iii) {1, 2} (iv) {1, 2, 5, 6, 7, 8} (v) {3, 4}</div></div></div>
 
  <div class="ex bq" id="cyp-4-3-q3"><div class="q"><span class="qn">3</span><span>U = {1, …, 8}, A = {1, 2, 3}, B = {2, 4, 6}, C = {3, 6, 9, 12}. Verify (i) (A ∪ B)′ = A′ ∩ B′ (ii) (A ∩ B)′ = A′ ∪ B′ (iii) A′ ∩ (B ∪ C) = (A′ ∩ B) ∪ (A′ ∩ C) (iv) A′ ∪ B = (A ∩ B′)′ (v) A′ − B′ = B − A.</span></div>
@@ -127,6 +146,8 @@
    <li>(iii) B ∪ C = {2, 3, 4, 6, 9, 12} → A′ ∩ (B ∪ C) = {4, 6}. A′ ∩ B = {4, 6}, A′ ∩ C = {6} → union {4, 6}. <b>Equal ✓</b></li>
    <li>(iv) A′ ∪ B = {2, 4, 5, 6, 7, 8}. A ∩ B′ = {1, 3} → (A ∩ B′)′ = {2, 4, 5, 6, 7, 8}. <b>Equal ✓</b></li>
    <li>(v) A′ − B′ = {4, 5, 6, 7, 8} − {1, 3, 5, 7, 8} = {4, 6}. B − A = {4, 6}. <b>Equal ✓</b></li></ul>
+   <details class="why"><summary>Why does (iii) work?</summary><div class="wt"><p>It is the distributive law: ∩ spreads over ∪, just as a(b + c) = ab + ac. "Outside A and in (B or C)" is the same as "(outside A and in B) or (outside A and in C)".</p></div></details>
+   <details class="why"><summary>Why is A′ − B′ = B − A?</summary><div class="wt"><p>x ∈ A′ − B′ means x ∈ A′ and x ∉ B′, i.e. x ∉ A and x ∈ B. That is exactly x ∈ B − A.</p></div></details>
    <div class="bk">📕 Book note: C = {3, 6, 9, 12} contains 9 and 12, which are not in U = {1, …, 8}, so strictly C is not a subset of U. It does not change any result here, because 9 and 12 are not in A′ either.</div>
    <div class="fa">Answer: all five statements hold — (i) {5, 7, 8} (ii) {1, 3, 4, 5, 6, 7, 8} (iii) {4, 6} (iv) {2, 4, 5, 6, 7, 8} (v) {4, 6} on both sides.</div></div></div>
 
@@ -136,6 +157,7 @@
    <li>(ii) (A ∩ B)′: everything <b>except the common part</b> (the lens) of A and B.</li>
    <li>(iii) A′ ∩ B′: outside A <b>and</b> outside B → the same region as (i) (De Morgan).</li>
    <li>(iv) A′ ∪ B′: outside A <b>or</b> outside B → the same region as (ii) (De Morgan).</li></ul>
+   <details class="why"><summary>Why do (i) and (iii) look the same?</summary><div class="wt"><p>A′ is everything outside A and B′ everything outside B. Their common part (∩) is outside both circles, which is (A ∪ B)′: De Morgan’s first law.</p><p>A′ ∪ B′ = "outside A or outside B" misses only the points inside both circles (the lens), so it equals (A ∩ B)′.</p></div></details>
    <svg viewBox="0 0 420 300" style="width:100%;height:auto;max-width:440px;display:block;margin:6px auto" font-family="Inter,DejaVu Sans,sans-serif"><rect x="10" y="8" width="195" height="112" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.3"/><circle cx="87.5" cy="64.0" r="34" fill="#fff"/><circle cx="127.5" cy="64.0" r="34" fill="#fff"/><circle cx="87.5" cy="64.0" r="34" fill="none" stroke="#e11d48" stroke-width="1.5"/><circle cx="127.5" cy="64.0" r="34" fill="none" stroke="#2563eb" stroke-width="1.5"/><text x="59.5" y="42.0" font-size="12" font-weight="700" fill="#e11d48">A</text><text x="147.5" y="42.0" font-size="12" font-weight="700" fill="#2563eb">B</text><text x="193" y="22" font-size="11" font-weight="700" fill="#1e3a8a">U</text><text x="107.5" y="137" font-size="12.5" font-weight="700" text-anchor="middle" fill="#111">(i) (A ∪ B)′</text><rect x="215" y="8" width="195" height="112" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.3"/><clipPath id="ch4ans-clip1"><circle cx="292.5" cy="64.0" r="34"/></clipPath><circle cx="332.5" cy="64.0" r="34" fill="#fff" clip-path="url(#ch4ans-clip1)"/><circle cx="292.5" cy="64.0" r="34" fill="none" stroke="#e11d48" stroke-width="1.5"/><circle cx="332.5" cy="64.0" r="34" fill="none" stroke="#2563eb" stroke-width="1.5"/><text x="264.5" y="42.0" font-size="12" font-weight="700" fill="#e11d48">A</text><text x="352.5" y="42.0" font-size="12" font-weight="700" fill="#2563eb">B</text><text x="398" y="22" font-size="11" font-weight="700" fill="#1e3a8a">U</text><text x="312.5" y="137" font-size="12.5" font-weight="700" text-anchor="middle" fill="#111">(ii) (A ∩ B)′</text><rect x="10" y="156" width="195" height="112" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.3"/><circle cx="87.5" cy="212.0" r="34" fill="#fff"/><circle cx="127.5" cy="212.0" r="34" fill="#fff"/><circle cx="87.5" cy="212.0" r="34" fill="none" stroke="#e11d48" stroke-width="1.5"/><circle cx="127.5" cy="212.0" r="34" fill="none" stroke="#2563eb" stroke-width="1.5"/><text x="59.5" y="190.0" font-size="12" font-weight="700" fill="#e11d48">A</text><text x="147.5" y="190.0" font-size="12" font-weight="700" fill="#2563eb">B</text><text x="193" y="170" font-size="11" font-weight="700" fill="#1e3a8a">U</text><text x="107.5" y="285" font-size="12.5" font-weight="700" text-anchor="middle" fill="#111">(iii) A′ ∩ B′</text><rect x="215" y="156" width="195" height="112" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.3"/><clipPath id="ch4ans-clip3"><circle cx="292.5" cy="212.0" r="34"/></clipPath><circle cx="332.5" cy="212.0" r="34" fill="#fff" clip-path="url(#ch4ans-clip3)"/><circle cx="292.5" cy="212.0" r="34" fill="none" stroke="#e11d48" stroke-width="1.5"/><circle cx="332.5" cy="212.0" r="34" fill="none" stroke="#2563eb" stroke-width="1.5"/><text x="264.5" y="190.0" font-size="12" font-weight="700" fill="#e11d48">A</text><text x="352.5" y="190.0" font-size="12" font-weight="700" fill="#2563eb">B</text><text x="398" y="170" font-size="11" font-weight="700" fill="#1e3a8a">U</text><text x="312.5" y="285" font-size="12.5" font-weight="700" text-anchor="middle" fill="#111">(iv) A′ ∪ B′</text></svg>
    <div class="fa">Answer: (i) and (iii) shade the region outside both circles; (ii) and (iv) shade all of U except A ∩ B.</div></div></div>
 
@@ -145,17 +167,20 @@
  <div class="ex bq" id="cyp-4-4-q1"><div class="q"><span class="qn">1</span><span>70 people: 37 like coffee, 52 like tea, everyone likes at least one. How many like both?</span></div>
   <div class="sol"><p>Let C = coffee, T = tea. Everyone likes at least one, so n(C ∪ T) = 70.</p>
    <p>n(C ∪ T) = n(C) + n(T) − n(C ∩ T) ⇒ 70 = 37 + 52 − n(C ∩ T) ⇒ n(C ∩ T) = 89 − 70 = 19.</p>
+   <details class="why"><summary>Why subtract n(C ∩ T)?</summary><div class="wt"><p>The people who like both are counted once in the 37 and again in the 52. So 37 + 52 = 89 counts them twice, while 70 counts every person once.</p><p>The extra 89 − 70 = 19 is exactly the double-counted group: n(C ∩ T) = 19.</p></div></details>
    <div class="fa">Answer: <b>19</b> people like both coffee and tea.</div></div></div>
 
  <div class="ex bq" id="cyp-4-4-q2"><div class="q"><span class="qn">2</span><span>65 people: 40 like cricket, 10 like both cricket and tennis. How many like tennis only? How many like tennis?</span></div>
   <div class="sol"><p>Read it as: each of the 65 likes at least one of the two games (the book's key uses this), so n(C ∪ T) = 65.</p>
    <p>n(C ∪ T) = n(C) + n(T) − n(C ∩ T) ⇒ 65 = 40 + n(T) − 10 ⇒ n(T) = 35.</p>
+   <details class="why"><summary>How do we solve for n(T)?</summary><div class="wt"><p>65 = 40 + n(T) − 10 ⇒ 65 = 30 + n(T) ⇒ n(T) = 65 − 30 = 35.</p><p>Tennis only leaves out those who also play cricket: 35 − 10 = 25.</p></div></details>
    <p>Tennis only = n(T) − n(C ∩ T) = 35 − 10 = 25. (Check: cricket only 30 + both 10 + tennis only 25 = 65 ✓)</p>
    <div class="fa">Answer: tennis only = <b>25</b>; tennis = <b>35</b>.</div></div></div>
 
  <div class="ex bq" id="cyp-4-4-q3"><div class="q"><span class="qn">3</span><span>600 students: 150 take apple juice, 225 orange juice, 100 both. How many take neither?</span></div>
   <div class="sol"><p>n(A ∪ O) = 150 + 225 − 100 = 275 take at least one juice.</p>
    <p>Neither = n(U) − n(A ∪ O) = 600 − 275 = 325.</p>
+   <details class="why"><summary>Why subtract from 600?</summary><div class="wt"><p>"Neither" is the complement of "at least one": n(A′ ∩ O′) = n((A ∪ O)′) = n(U) − n(A ∪ O) (De Morgan). So 600 − 275 = 325.</p></div></details>
    <div class="fa">Answer: <b>325</b> students take neither juice.</div></div></div>
 
  <h3 class="sh" id="practice">📝 Practice exercise</h3>
@@ -164,26 +189,31 @@
  <h4 class="ssh">Multiple-choice questions (1–10)</h4>
  <div class="ex bq" id="practice-q1"><div class="q"><span class="qn">1</span><span>Election between A and B: y % of all voters voted for A, (y + 30) % for B, and 20 % did not vote. y = ? (a) 30 (b) 25 (c) 40 (d) 35</span></div>
   <div class="sol"><p>Those who voted = 100 − 20 = 80 % ⇒ y + (y + 30) = 80 ⇒ 2y = 50 ⇒ y = 25.</p>
+   <details class="why"><summary>Why do the two shares add to 80 %?</summary><div class="wt"><p>All voters make 100 %: A’s share + B’s share + those who did not vote = 100. y + (y + 30) + 20 = 100 ⇒ 2y + 50 = 100 ⇒ 2y = 50 ⇒ y = 25.</p><p>Check: A 25 %, B 55 %, did not vote 20 %: 25 + 55 + 20 = 100 ✓.</p></div></details>
    <div class="fa">Answer: <b>(b) 25</b></div></div></div>
 
  <div class="ex bq" id="practice-q2"><div class="q"><span class="qn">2</span><span>70 students wrote test I and test II; 50 % failed test I and 40 % failed test II. How many passed both? (a) 21 (b) 7 (c) 28 (d) 14</span></div>
   <div class="sol"><p>Failed test I = 50 % of 70 = 35; failed test II = 40 % of 70 = 28.</p>
    <p>The printed question does not say how many failed <b>both</b>; the book's key needs <b>21</b> (this figure sits in the PDF but is not visible on the page). With it:</p>
    <p>Failed at least one = 35 + 28 − 21 = 42 ⇒ passed both = 70 − 42 = 28.</p>
+   <details class="why"><summary>Why is “passed both” 70 − 42?</summary><div class="wt"><p>Failed test I = 50 % of 70 = 35; failed test II = 40 % of 70 = 28. Passing both tests = failing neither, the complement of "failed at least one".</p><p>n(failed I ∪ failed II) = 35 + 28 − 21 = 42 (the 21 who failed both are inside the 35 and the 28), so passed both = 70 − 42 = 28.</p></div></details>
    <div class="bk">📕 Book note: as printed the question cannot be solved — the number who failed both tests (21) is missing. With 21 failing both, the key's (c) 28 is correct.</div>
    <div class="fa">Answer: <b>(c) 28</b> (taking 21 students as failing both tests)</div></div></div>
 
  <div class="ex bq" id="practice-q3"><div class="q"><span class="qn">3</span><span>For finite sets A and B, n(A) + n(B) = ? (a) n(A ∪ B) (b) n(A ∩ B) (c) n(A ∪ B) + n(A ∩ B) (d) n(A ∪ B) − n(A ∩ B)</span></div>
   <div class="sol"><p>n(A ∪ B) = n(A) + n(B) − n(A ∩ B) ⇒ n(A) + n(B) = n(A ∪ B) + n(A ∩ B). (The common part is counted twice in n(A) + n(B).)</p>
+   <details class="why"><summary>Can we check with small sets?</summary><div class="wt"><p>A = {1, 2, 3}, B = {3, 4}: n(A) + n(B) = 3 + 2 = 5. A ∪ B = {1, 2, 3, 4} has 4 elements and A ∩ B = {3} has 1, and 4 + 1 = 5 ✓.</p><p>Option (d) would give 4 − 1 = 3 ✗.</p></div></details>
    <div class="fa">Answer: <b>(c) n(A ∪ B) + n(A ∩ B)</b></div></div></div>
 
  <div class="ex bq" id="practice-q4"><div class="q"><span class="qn">4</span><span>A = even natural numbers, B = prime numbers. A − B is (a) finite (b) infinite (c) singleton (d) null set</span></div>
   <div class="sol"><p>The only even prime is 2, so A − B removes just 2: A − B = {4, 6, 8, 10, …}, which never ends.</p>
+   <details class="why"><summary>Why is only 2 removed?</summary><div class="wt"><p>A − B keeps the even numbers that are not prime. Every even number above 2 has 2 as a factor besides 1 and itself, so it is not prime; only 2 is both even and prime.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints (d) null set. That is wrong: A − B = {4, 6, 8, …} is an infinite set, so the answer is (b).</div>
    <div class="fa">Answer: <b>(b) an infinite set</b></div></div></div>
 
  <div class="ex bq" id="practice-q5"><div class="q"><span class="qn">5</span><span>U = triangles, P = isosceles, Q = equilateral, R = right-angled. P ∩ Q and R − P are: (a) isosceles; non-isosceles right-angled (b) isosceles; right-angled (c) equilateral; right-angled (d) isosceles; equilateral</span></div>
   <div class="sol"><p>Every equilateral triangle is also isosceles, so Q ⊂ P and <b>P ∩ Q = Q = equilateral triangles</b>.</p>
+   <details class="why"><summary>Why is Q inside P?</summary><div class="wt"><p>Isosceles means at least two equal sides. An equilateral triangle has all three sides equal, so it certainly has two: every equilateral triangle is isosceles, Q ⊂ P.</p><p>When one set is inside the other, their common part is the smaller set: P ∩ Q = Q.</p></div></details>
    <p>R − P = right-angled triangles that are <b>not</b> isosceles.</p>
    <p>So the true pair is "equilateral; non-isosceles right-angled". No option says exactly this: (a) has the correct second part, (c) has the correct first part.</p>
    <div class="bk">📕 Book note: the key gives (a). Option (a) is fully correct only for P ∪ Q (= P, isosceles triangles) and R − P, so the question probably meant P ∪ Q. For P ∩ Q as printed, the first set is the equilateral triangles.</div>
@@ -191,43 +221,52 @@
 
  <div class="ex bq" id="practice-q6"><div class="q"><span class="qn">6</span><span>If A = φ, the number of elements in P(A) is (a) 1 (b) 0 (c) 2 (d) 3</span></div>
   <div class="sol"><p>The empty set has exactly one subset, itself: P(φ) = {φ}. So n(P(A)) = 2<sup>0</sup> = 1.</p>
+   <details class="why"><summary>Why is P(φ) not empty?</summary><div class="wt"><p>P(A) lists every subset of A. φ is a subset of every set, including itself, so P(φ) contains φ: P(φ) = {φ}, one element.</p><p>A box holding an empty box is not empty. That is why (b) 0 is wrong.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints (b) 0. That is wrong: P(φ) = {φ} has one element, so the answer is (a).</div>
    <div class="fa">Answer: <b>(a) 1</b></div></div></div>
 
  <div class="ex bq" id="practice-q7"><div class="q"><span class="qn">7</span><span>A = [0, 3], B = [2, 6). A ∪ B = ? (a) [0, 2] (b) [0, 6] (c) [0, 6) (d) [3, 6]</span></div>
   <div class="sol"><p>On the number line the two intervals overlap from 2 to 3, so together they run from 0 (included) to 6 (excluded, as in B).</p>
+   <details class="why"><summary>How do we read the ends?</summary><div class="wt"><p>A = [0, 3] runs from 0 to 3, both ends in. B = [2, 6) runs from 2 to 6, 2 in and 6 out. They overlap on [2, 3], so there is no gap.</p><p>Left end of the union: 0, from A, included ⇒ "[". Right end: 6, reached only by B, where it is excluded ⇒ ")". So [0, 6).</p></div></details>
    <div class="fa">Answer: <b>(c) [0, 6)</b></div></div></div>
 
  <div class="ex bq" id="practice-q8"><div class="q"><span class="qn">8</span><span>Which is not correct? (a) N ⊂ R (b) N ⊂ Q (c) Q ⊂ R (d) Z ⊂ N</span></div>
   <div class="sol"><p>N ⊂ W ⊂ Z ⊂ Q ⊂ R, so (a), (b), (c) are true. Z ⊂ N is false: −1 ∈ Z but −1 ∉ N.</p>
+   <details class="why"><summary>Why is N ⊂ W ⊂ Z ⊂ Q ⊂ R?</summary><div class="wt"><p>Each set contains the one before: natural numbers are whole numbers, whole numbers are integers, every integer n is the fraction <span class="fr"><span>n</span><span>1</span></span> (rational), and every rational number is real.</p><p>Reversing a step fails: Z has −1, −2, … and 0, which are not natural, so Z ⊂ N is false.</p></div></details>
    <div class="fa">Answer: <b>(d) Z ⊂ N</b></div></div></div>
 
  <div class="ex bq" id="practice-q9"><div class="q"><span class="qn">9</span><span>A = {1, 2, 3, 5, 9}. Which is not true? (a) 0 ∉ A (b) 3 ∈ A (c) {3} ∈ A (d) {3} ⊂ A</span></div>
   <div class="sol"><ul><li>(a) 0 is not in A → true.</li><li>(b) 3 is in A → true.</li><li>(c) The elements of A are numbers; the set {3} is not one of them → <b>false</b>.</li><li>(d) 3 ∈ A, so {3} is a subset → true.</li></ul>
+   <details class="why"><summary>∈ or ⊂ for {3}?</summary><div class="wt"><p>∈ needs {3} itself to be an item in A’s list. A’s items are the numbers 1, 2, 3, 5, 9; the set {3} is not one of them ⇒ {3} ∈ A is false.</p><p>⊂ needs every item of {3} to be in A: 3 ∈ A ✓, so {3} ⊂ A is true.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints (a). But 0 ∉ A is a true statement; the false one is (c) {3} ∈ A.</div>
    <div class="fa">Answer: <b>(c) {3} ∈ A</b></div></div></div>
 
  <div class="ex bq" id="practice-q10"><div class="q"><span class="qn">10</span><span>100 students know Hindi, 50 English, 25 both; each knows at least one. Number in the group? (a) 50 (b) 75 (c) 175 (d) 125</span></div>
   <div class="sol"><p>n(H ∪ E) = 100 + 50 − 25 = 125.</p>
+   <details class="why"><summary>Why is the group n(H ∪ E)?</summary><div class="wt"><p>Each student knows at least one language, so every student is in H ∪ E. The 25 who know both are counted in the 100 and again in the 50, so subtract them once: 100 + 50 − 25 = 125.</p></div></details>
    <div class="fa">Answer: <b>(d) 125</b></div></div></div>
 
  <h4 class="ssh">Short and long answer questions (11–22)</h4>
  <div class="ex bq" id="practice-q11"><div class="q"><span class="qn">11</span><span>A = φ. Find P(P(A)).</span></div>
   <div class="sol"><p>P(A) = P(φ) = {φ}, a set with one element.</p>
    <p>The subsets of {φ} are φ and {φ} itself, so P(P(A)) = {φ, {φ}}, with 2<sup>1</sup> = 2 elements.</p>
+   <details class="why"><summary>Why are φ and {φ} different?</summary><div class="wt"><p>φ has no elements. {φ} has one element, the empty set, like a box holding an empty box. So P(φ) = {φ} has 1 element (2<sup>0</sup> = 1), not 0.</p><p>A one-element set {a} has 2<sup>1</sup> = 2 subsets: φ and {a}. Here a = φ, so P(P(φ)) = {φ, {φ}}.</p></div></details>
    <div class="fa">Answer: P(P(A)) = <b>{φ, {φ}}</b> — it has <b>2</b> elements (the book's key gives this count, 2).</div></div></div>
 
  <div class="ex bq" id="practice-q12"><div class="q"><span class="qn">12</span><span>Number of subsets of B = {a, b, c, d}.</span></div>
   <div class="sol"><p>A set with n elements has 2<sup>n</sup> subsets. n(B) = 4 ⇒ 2<sup>4</sup> = 16.</p>
+   <details class="why"><summary>Why 2<sup>n</sup> subsets?</summary><div class="wt"><p>To build a subset, decide for each element: in or out, 2 choices. For a, b, c, d: 2 × 2 × 2 × 2 = 2<sup>4</sup> = 16 ways, each giving a different subset (all "out" gives φ, all "in" gives B itself).</p></div></details>
    <div class="fa">Answer: <b>16</b> subsets</div></div></div>
 
  <div class="ex bq" id="practice-q13"><div class="q"><span class="qn">13</span><span>P has five elements. How many subsets and how many proper subsets?</span></div>
   <div class="sol"><p>Subsets = 2<sup>5</sup> = 32. Proper subsets leave out P itself: 32 − 1 = 31.</p>
+   <details class="why"><summary>Why subtract only 1?</summary><div class="wt"><p>A proper subset is any subset except the set itself. Of the 32 subsets, only one equals P, so 32 − 1 = 31 (φ counts as a proper subset).</p></div></details>
    <div class="fa">Answer: <b>32</b> subsets; <b>31</b> proper subsets</div></div></div>
 
  <div class="ex bq" id="practice-q14"><div class="q"><span class="qn">14</span><span>A = {a, b, c}, B = {a, b, c, d}. Is A ⊆ B? Find A ∪ B and A ∩ B.</span></div>
   <div class="sol"><p>Each of a, b, c is in B, so <b>A ⊆ B</b> (in fact a proper subset).</p>
    <p>A ∪ B = {a, b, c, d} = B; A ∩ B = {a, b, c} = A.</p>
+   <details class="why"><summary>Why is A ∪ B = B here?</summary><div class="wt"><p>When A ⊆ B, A brings nothing new to B, so the union is B; and every element of A is common to both, so A ∩ B = A.</p><p>A is a proper subset because d ∈ B but d ∉ A.</p></div></details>
    <div class="fa">Answer: <b>Yes</b>, A ⊆ B; A ∪ B = <b>B</b> = {a, b, c, d}; A ∩ B = <b>A</b> = {a, b, c}</div></div></div>
 
  <div class="ex bq" id="practice-q15"><div class="q"><span class="qn">15</span><span>A = primes less than 20, B = even numbers less than 15. Find (i) A ∩ B (ii) A − B (iii) (A ∪ B)′.</span></div>
@@ -235,38 +274,47 @@
    <ul><li>(i) Common element: only 2 → A ∩ B = {2}.</li>
    <li>(ii) Remove 2 from A → A − B = {3, 5, 7, 11, 13, 17, 19}.</li>
    <li>(iii) A complement needs a universal set, which the question does not give. Take U = natural numbers less than 20 = {1, 2, …, 19} (this is what the book's key uses). A ∪ B = {2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 17, 19}, so (A ∪ B)′ = {1, 9, 15, 16, 18}.</li></ul>
+   <details class="why"><summary>How do we get (A ∪ B)′?</summary><div class="wt"><p>Join the two lists, writing 2 once: A ∪ B = {2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 17, 19}, which has 8 + 7 − 1 = 14 numbers.</p><p>A complement needs U; with U = {1, …, 19}, strike these 14 out and 19 − 14 = 5 numbers remain: 1, 9, 15, 16, 18.</p></div></details>
    <div class="bk">📕 Book note: U is not stated in the question. The key's answer {1, 9, 15, 16, 18} is correct for U = {1, 2, …, 19}; state this U in your answer.</div>
    <div class="fa">Answer: (i) {2} (ii) {3, 5, 7, 11, 13, 17, 19} (iii) {1, 9, 15, 16, 18} (with U = {1, 2, …, 19})</div></div></div>
 
  <div class="ex bq" id="practice-q16"><div class="q"><span class="qn">16</span><span>n(A) = 15, n(B) = 20, n(A ∪ B) = 28. Are A and B disjoint? Find n(A ∩ B) and n(A − B).</span></div>
   <div class="sol"><p>n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = 15 + 20 − 28 = 7.</p>
+   <details class="why"><summary>Where does 15 + 20 − 28 come from?</summary><div class="wt"><p>Start from n(A ∪ B) = n(A) + n(B) − n(A ∩ B): 28 = 35 − n(A ∩ B) ⇒ n(A ∩ B) = 35 − 28 = 7.</p><p>Disjoint sets share nothing, so n(A ∩ B) would be 0 and n(A ∪ B) would be 15 + 20 = 35.</p></div></details>
    <p>n(A ∩ B) ≠ 0, so A and B are <b>not disjoint</b>. (If they were disjoint, n(A ∪ B) would be 35.)</p>
    <p>n(A − B) = n(A) − n(A ∩ B) = 15 − 7 = 8.</p>
+   <details class="why"><summary>Why is n(A − B) = n(A) − n(A ∩ B)?</summary><div class="wt"><p>A splits into two parts with nothing in common: the part only in A (A − B) and the part shared with B (A ∩ B). So 15 = n(A − B) + 7 ⇒ n(A − B) = 8.</p></div></details>
    <div class="fa">Answer: <b>not disjoint</b>; n(A ∩ B) = <b>7</b>; n(A − B) = <b>8</b></div></div></div>
 
  <div class="ex bq" id="practice-q17"><div class="q"><span class="qn">17</span><span>A = {x : x<sup>2</sup> − 5x + 6 = 0}, B = {x : x<sup>2</sup> − 3x + 2 = 0}. Find A ∪ B, A ∩ B, and check whether A − B = B − A.</span></div>
   <div class="sol"><p>x<sup>2</sup> − 5x + 6 = (x − 2)(x − 3) = 0 ⇒ A = {2, 3}.</p>
    <p>x<sup>2</sup> − 3x + 2 = (x − 1)(x − 2) = 0 ⇒ B = {1, 2}.</p>
+   <details class="why"><summary>How do we factorise these?</summary><div class="wt"><p>x<sup>2</sup> − 5x + 6: two numbers with product 6 and sum −5 are −2 and −3 ⇒ (x − 2)(x − 3). x<sup>2</sup> − 3x + 2: product 2 and sum −3 ⇒ −1 and −2 ⇒ (x − 1)(x − 2).</p><p>A product is 0 only when one bracket is 0, so A = {2, 3} and B = {1, 2}.</p></div></details>
    <p>A ∪ B = {1, 2, 3}; A ∩ B = {2}; A − B = {3}; B − A = {1}.</p>
    <p>{3} ≠ {1}, so A − B ≠ B − A.</p>
    <div class="fa">Answer: A ∪ B = <b>{1, 2, 3}</b>; A ∩ B = <b>{2}</b>; A − B = {3} and B − A = {1}, so <b>A − B ≠ B − A</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q18"><div class="q"><span class="qn">18</span><span>If A ⊂ B, prove that (a) A ∩ B = A (b) A ∪ B = B (c) B′ ⊂ A′.</span></div>
   <div class="sol"><p>To prove two sets are equal, show each is a subset of the other.</p>
+   <details class="why"><summary>Why prove it “both ways”?</summary><div class="wt"><p>Two sets are equal exactly when each is a subset of the other: X = Y ⇔ X ⊆ Y and Y ⊆ X. So we take any element of one side, show it lies in the other side, then do the reverse.</p></div></details>
    <p><b>(a)</b> A ∩ B ⊆ A always (its elements are in A). Now let x ∈ A. Since A ⊂ B, x ∈ B too, so x ∈ A ∩ B. Hence A ⊆ A ∩ B. Both ways ⇒ <b>A ∩ B = A</b>.</p>
    <p><b>(b)</b> B ⊆ A ∪ B always. Now let x ∈ A ∪ B. Then x ∈ A or x ∈ B; if x ∈ A, then x ∈ B (as A ⊂ B). Either way x ∈ B, so A ∪ B ⊆ B. Both ways ⇒ <b>A ∪ B = B</b>.</p>
    <p><b>(c)</b> Let x ∈ B′, so x ∉ B. If x were in A, then x would be in B (A ⊂ B) — impossible. So x ∉ A, i.e. x ∈ A′. Every element of B′ is in A′ ⇒ <b>B′ ⊂ A′</b>.</p>
+   <details class="why"><summary>Why suppose x is in A?</summary><div class="wt"><p>This is proof by contradiction. Suppose the opposite, x ∈ A. Then A ⊂ B forces x ∈ B, but we started with x ∉ B. The clash shows x ∉ A, i.e. x ∈ A′.</p></div></details>
    <div class="fa">Answer: proved — A ∩ B = A, A ∪ B = B and B′ ⊂ A′ whenever A ⊂ B.</div></div></div>
 
  <div class="ex bq" id="practice-q19"><div class="q"><span class="qn">19</span><span>U = {1, …, 10}, A = {1, 2, 3, 4, 5}, B = {2, 4, 6, 8}. Verify De Morgan's laws.</span></div>
   <div class="sol"><p>A′ = {6, 7, 8, 9, 10}; B′ = {1, 3, 5, 7, 9, 10}.</p>
+   <details class="why"><summary>How do we get A′ and B′?</summary><div class="wt"><p>Strike A’s elements out of U = {1, …, 10}: 6, 7, 8, 9, 10 remain. For B′ strike out 2, 4, 6, 8: 1, 3, 5, 7, 9, 10 remain.</p><p>A′ ∩ B′ keeps what is in both lists: 7, 9, 10. A′ ∪ B′ joins the lists: 1, 3, 5, 6, 7, 8, 9, 10.</p></div></details>
    <p><b>Law 1: (A ∪ B)′ = A′ ∩ B′.</b> A ∪ B = {1, 2, 3, 4, 5, 6, 8} ⇒ (A ∪ B)′ = {7, 9, 10}. A′ ∩ B′ = {7, 9, 10}. Equal ✓</p>
    <p><b>Law 2: (A ∩ B)′ = A′ ∪ B′.</b> A ∩ B = {2, 4} ⇒ (A ∩ B)′ = {1, 3, 5, 6, 7, 8, 9, 10}. A′ ∪ B′ = {1, 3, 5, 6, 7, 8, 9, 10}. Equal ✓</p>
    <div class="fa">Answer: both laws hold: (A ∪ B)′ = A′ ∩ B′ = <b>{7, 9, 10}</b> and (A ∩ B)′ = A′ ∪ B′ = <b>{1, 3, 5, 6, 7, 8, 9, 10}</b>.</div></div></div>
 
  <div class="ex bq" id="practice-q20"><div class="q"><span class="qn">20</span><span>Two sets have m and n elements. The first has 56 more subsets than the second. Find m and n.</span></div>
   <div class="sol"><p>2<sup>m</sup> − 2<sup>n</sup> = 56 ⇒ 2<sup>n</sup>(2<sup>m − n</sup> − 1) = 56 = 2<sup>3</sup> × 7.</p>
+   <details class="why"><summary>Why take 2<sup>n</sup> out?</summary><div class="wt"><p>Index law: 2<sup>m</sup> = 2<sup>n</sup> × 2<sup>m − n</sup>. So 2<sup>m</sup> − 2<sup>n</sup> = 2<sup>n</sup> × 2<sup>m − n</sup> − 2<sup>n</sup> × 1 = 2<sup>n</sup>(2<sup>m − n</sup> − 1).</p><p>And 56 = 8 × 7 = 2<sup>3</sup> × 7.</p></div></details>
    <p>2<sup>m − n</sup> − 1 is odd, so it must be the odd part 7, and 2<sup>n</sup> = 2<sup>3</sup>.</p>
+   <details class="why"><summary>Why must the bracket be 7?</summary><div class="wt"><p>56 &gt; 0, so m &gt; n and 2<sup>m − n</sup> is even; even − 1 is odd. 56 can be written as (power of 2) × (odd number) in one way only, 8 × 7.</p><p>So 2<sup>n</sup> = 8 ⇒ n = 3, and 2<sup>m − n</sup> − 1 = 7 ⇒ 2<sup>m − n</sup> = 8 ⇒ m − n = 3.</p></div></details>
    <p>n = 3; 2<sup>m − n</sup> = 8 ⇒ m − n = 3 ⇒ m = 6. Check: 2<sup>6</sup> − 2<sup>3</sup> = 64 − 8 = 56 ✓</p>
    <div class="fa">Answer: <b>m = 6, n = 3</b></div></div></div>
 
@@ -274,12 +322,15 @@
   <div class="sol"><ul><li>(i) Only Maths = 72 − 58 = 14.</li>
    <li>(ii) Only Science = 65 − 58 = 7.</li>
    <li>(iii) At least one = 72 + 65 − 58 = 79 ⇒ neither = 100 − 79 = 21.</li></ul>
+   <details class="why"><summary>Why subtract 58?</summary><div class="wt"><p>The 72 who like Maths include the 58 who like both. Only Maths = 72 − 58 = 14; likewise only Science = 65 − 58 = 7.</p><p>"Neither" is everyone outside M ∪ S: n(M ∪ S) = 72 + 65 − 58 = 79, so neither = 100 − 79 = 21. Check: 14 + 58 + 7 + 21 = 100 ✓.</p></div></details>
    <div class="bk">📕 Book note: the book's key prints 79 for (iii). 79 is the number who like <b>at least one</b> subject; those who like neither are 100 − 79 = 21.</div>
    <div class="fa">Answer: (i) <b>14</b> (ii) <b>7</b> (iii) <b>21</b></div></div></div>
 
  <div class="ex bq" id="practice-q22"><div class="q"><span class="qn">22</span><span>50 students: Cricket 30, Football 25, Basketball 20; C &amp; F 10, F &amp; B 12, C &amp; B 8, all three 5. How many play (i) at least one game (ii) exactly two (iii) none?</span></div>
   <div class="sol"><p>(i) n(C ∪ F ∪ B) = 30 + 25 + 20 − 10 − 12 − 8 + 5 = 50.</p>
+   <details class="why"><summary>Why add the 5 back?</summary><div class="wt"><p>Someone who plays all three is counted 3 times in 30 + 25 + 20, then removed 3 times by − 10 − 12 − 8 (they are in every pair). That leaves them counted 0 times, so + 5 brings them back once.</p></div></details>
    <p>(ii) Exactly two = (10 − 5) + (12 − 5) + (8 − 5) = 5 + 7 + 3 = 15.</p>
+   <details class="why"><summary>Why subtract 5 from each pair?</summary><div class="wt"><p>"C &amp; F = 10" includes the 5 who play all three. Exactly C and F (not B) = 10 − 5 = 5; in the same way 12 − 5 = 7 and 8 − 5 = 3, so exactly two = 15.</p></div></details>
    <p>(iii) None = 50 − 50 = 0.</p>
    <p>Check with the regions: only C 17, only F 8, only B 5, C &amp; F only 5, F &amp; B only 7, C &amp; B only 3, all three 5 → total 50 ✓</p>
    <div class="fa">Answer: (i) <b>50</b> (ii) <b>15</b> (iii) <b>0</b></div></div></div>
@@ -289,8 +340,10 @@
 
  <div class="ex bq" id="case-q23"><div class="q"><span class="qn">23</span><span>Online platform, 150 students: A = Programming 85, B = Data Science 70, both 35. (i) How many are in exactly one type of course? (ii) Find A′ ∩ B′ and interpret it.</span></div>
   <div class="sol"><p>Only A = 85 − 35 = 50; only B = 70 − 35 = 35.</p>
+   <details class="why"><summary>Why subtract 35?</summary><div class="wt"><p>The 85 in Programming include the 35 who take both, so only A = 85 − 35 = 50; likewise only B = 70 − 35 = 35. Exactly one course = only A + only B.</p></div></details>
    <p>(i) Exactly one = 50 + 35 = 85.</p>
    <p>(ii) A′ ∩ B′ = (A ∪ B)′ (De Morgan). n(A ∪ B) = 85 + 70 − 35 = 120 ⇒ n(A′ ∩ B′) = 150 − 120 = 30. These are the students enrolled in <b>neither</b> Programming nor Data Science.</p>
+   <details class="why"><summary>Why is A′ ∩ B′ “neither”?</summary><div class="wt"><p>A′ = not in Programming, B′ = not in Data Science; both at once = in neither course.</p><p>De Morgan: A′ ∩ B′ = (A ∪ B)′, so its size is n(U) − n(A ∪ B) = 150 − 120 = 30.</p></div></details>
    <div class="fa">Answer: (i) <b>85</b> students (ii) n(A′ ∩ B′) = <b>30</b> — students taking neither course</div></div></div>
 
  <div class="ex bq" id="case-q24"><div class="q"><span class="qn">24</span><span>RBI survey, 1000 young adults: UPI (A) 650, wallets (B) 520, cards (C) 480; A &amp; B 350, A &amp; C 280, B &amp; C 240, all three 150, none 80. Find: (i) UPI or wallets but not cards (ii) only cards (iii) no UPI but at least one of the other two (iv) exactly two methods.</span></div>
@@ -303,10 +356,12 @@
    <tr><td>Only A</td><td>650 − 200 − 130 − 150</td><td>170</td></tr>
    <tr><td>Only B</td><td>520 − 200 − 90 − 150</td><td>80</td></tr>
    <tr><td>Only C</td><td>480 − 130 − 90 − 150</td><td>110</td></tr></table>
+   <details class="why"><summary>Why start from the centre?</summary><div class="wt"><p>"A &amp; B = 350" counts everyone who uses UPI and wallets, including the 150 who also use cards. So A &amp; B only = 350 − 150 = 200; the other pairs work the same way.</p><p>Only A = all of A minus the three inner pieces of A: 650 − (200 + 130 + 150) = 170.</p></div></details>
    <ul><li>(i) (A ∪ B) − C = only A + only B + A &amp; B only = 170 + 80 + 200 = 450.</li>
    <li>(ii) Only C = 110.</li>
    <li>(iii) (B ∪ C) − A = only B + only C + B &amp; C only = 80 + 110 + 90 = 280.</li>
    <li>(iv) Exactly two = 200 + 130 + 90 = 420.</li></ul>
+   <details class="why"><summary>Which regions make (i) and (iii)?</summary><div class="wt"><p>(i) "UPI or wallets but not cards": inside A or B, outside C ⇒ only A + only B + A &amp; B only.</p><p>(iii) "No UPI but at least one other": outside A, inside B or C ⇒ only B + only C + B &amp; C only = 80 + 110 + 90 = 280.</p></div></details>
    <div class="bk">📕 Book note: the data do not add up. The seven regions total 930 users, so non-users should be 1000 − 930 = 70, not 80. None of the four questions uses this figure, so the answers stand.</div>
    <div class="fa">Answer: (i) <b>450</b> (ii) <b>110</b> (iii) <b>280</b> (iv) <b>420</b></div></div></div>
 
@@ -320,10 +375,12 @@
    <tr><td>Only A</td><td>280 − 70 − 50 − 40</td><td>120</td></tr>
    <tr><td>Only B</td><td>240 − 70 − 30 − 40</td><td>100</td></tr>
    <tr><td>Only C</td><td>200 − 50 − 30 − 40</td><td>80</td></tr></table>
+   <details class="why"><summary>How is “only A” found?</summary><div class="wt"><p>Pair figures include the 40 in all three, so A &amp; B only = 110 − 40 = 70, and so on.</p><p>Only A = all of A minus its three inner pieces (A &amp; B only, A &amp; C only, all three): 280 − 70 − 50 − 40 = 120.</p></div></details>
    <ul><li>(i) (A ∪ B) − C = 120 + 100 + 70 = 290.</li>
    <li>(ii) Only B = 100.</li>
    <li>(iii) (B ∪ C) − A = 100 + 80 + 30 = 210 students to invite.</li>
    <li>(iv) Exactly two = 70 + 50 + 30 = 150.</li></ul>
+   <details class="why"><summary>Which regions are “not AI”?</summary><div class="wt"><p>(iii) asks for students outside A but in B or C: only B 100 + only C 80 + B &amp; C only 30 = 210.</p><p>(i) is the same idea the other way: inside A or B but outside C: 120 + 100 + 70 = 290.</p></div></details>
    <div class="bk">📕 Book note: the data do not add up. The seven regions total 490 students, so those in no course should be 600 − 490 = 110, not 150. The four answers do not use this figure, so they stand.</div>
    <div class="fa">Answer: (i) <b>290</b> (ii) <b>100</b> (iii) <b>210</b> (iv) <b>150</b></div></div></div>
 
@@ -333,25 +390,30 @@
 
  <div class="ex bq" id="ar-q26"><div class="q"><span class="qn">26</span><span>A: If A ⊆ B and B ⊆ C, then A ⊆ (B ∩ C). R: If B ⊆ C, then B ∩ C = B.</span></div>
   <div class="sol"><p>R is true: every element of B is also in C, so the common part is B itself. Using R, B ∩ C = B, and A ⊆ B gives A ⊆ B ∩ C. So A is true and R is exactly the step that proves it.</p>
+   <details class="why"><summary>Why is B ∩ C = B?</summary><div class="wt"><p>B ∩ C is always inside B. And each x ∈ B is also in C (as B ⊆ C), so x ∈ B ∩ C: B is inside B ∩ C. Both ways ⇒ B ∩ C = B.</p><p>Then A ⊆ B = B ∩ C gives A ⊆ B ∩ C. R supplies the key step, so the answer is (a).</p></div></details>
    <div class="fa">Answer: <b>(a)</b></div></div></div>
 
  <div class="ex bq" id="ar-q27"><div class="q"><span class="qn">27</span><span>A: If A ∩ B = A ∪ B, then A = B. R: For any two sets, A ∩ B ⊆ A ∪ B.</span></div>
   <div class="sol"><p>A is true: A ⊆ A ∪ B = A ∩ B ⊆ B, so A ⊆ B; in the same way B ⊆ A; hence A = B.</p>
    <p>R is true for all sets, but it holds whether or not A = B, so it does not explain the assertion.</p>
+   <details class="why"><summary>Why doesn’t R explain A?</summary><div class="wt"><p>R holds for every pair of sets, even unequal ones: A = {1}, B = {2} gives A ∩ B = φ ⊆ {1, 2} = A ∪ B. A fact true for all pairs cannot be the reason two particular sets are equal.</p><p>The real reason is the chain A ⊆ A ∪ B = A ∩ B ⊆ B, and the same with A and B swapped.</p></div></details>
    <div class="fa">Answer: <b>(b)</b></div></div></div>
 
  <div class="ex bq" id="ar-q28"><div class="q"><span class="qn">28</span><span>A: If A = {1, 2, {3, 4}}, then {3, 4} ⊂ A. R: If an element belongs to a set, the set containing that element is a subset of the set.</span></div>
   <div class="sol"><p>A is false: {3, 4} is an <b>element</b> of A ({3, 4} ∈ A), but 3 ∉ A and 4 ∉ A, so {3, 4} ⊄ A.</p>
+   <details class="why"><summary>How do we test {3, 4} ⊂ A?</summary><div class="wt"><p>A’s elements are three items: 1, 2 and {3, 4}. ⊂ needs 3 and 4 to be items of A; they are not (only the pair {3, 4} is), so {3, 4} ⊄ A.</p><p>R used correctly: {3, 4} ∈ A ⇒ {{3, 4}} ⊂ A.</p></div></details>
    <p>R is true: if x ∈ A then {x} ⊆ A (here {{3, 4}} ⊂ A).</p>
    <div class="fa">Answer: <b>(d)</b></div></div></div>
 
  <div class="ex bq" id="ar-q29"><div class="q"><span class="qn">29</span><span>A: A = primes less than 10, B = odd numbers less than 10, then A − B = {2}. R: A − B has the elements in A but not in B.</span></div>
   <div class="sol"><p>A = {2, 3, 5, 7}, B = {1, 3, 5, 7, 9}. Only 2 is in A but not in B, so A − B = {2}: A is true.</p>
+   <details class="why"><summary>Why are 1 and 2 placed this way?</summary><div class="wt"><p>1 is not prime (a prime has exactly two factors; 1 has only one), so A starts at 2. 2 is even, so it is not in B; 3, 5, 7 are odd primes and lie in both.</p><p>Removing B’s elements from A therefore leaves only 2.</p></div></details>
    <p>R is the definition of set difference, and it is exactly how A − B was found.</p>
    <div class="fa">Answer: <b>(a)</b></div></div></div>
 
  <div class="ex bq" id="ar-q30"><div class="q"><span class="qn">30</span><span>A: For any sets A, B, C, if A ⊆ B and B ⊆ C, then A ∪ B = B. R: If A ⊆ B, then A ∪ B = A.</span></div>
   <div class="sol"><p>A is true: A ⊆ B, so A adds nothing new to B, and A ∪ B = B.</p>
    <p>R is false: when A ⊆ B, A ∪ B = <b>B</b> (it is A ∩ B that equals A). E.g. A = {1}, B = {1, 2}: A ∪ B = {1, 2} ≠ A.</p>
+   <details class="why"><summary>How do we pick (c)?</summary><div class="wt"><p>Judge A and R separately first: A is true, R is false.</p><p>Options (a) and (b) need both true, and (d) needs A false, so only (c) fits.</p></div></details>
    <div class="fa">Answer: <b>(c)</b></div></div></div>
 </section>

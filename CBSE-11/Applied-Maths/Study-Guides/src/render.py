@@ -19,6 +19,7 @@ mode, out, frags = args[0], args[1], args[2:]
 here = os.path.dirname(os.path.abspath(__file__))
 css = open(os.path.join(here, "style.css"), encoding="utf-8").read()
 body = "\n".join(open(f, encoding="utf-8").read() for f in frags)
+body = body.replace('<details class="why">', '<details class="why" open>')  # 💡 Why notes print open in the PDFs
 # Fonts: Inter + Poppins from Google Fonts (embedded in the PDF); DejaVu Sans/Serif from a local copy when they are not
 # installed system-wide (matplotlib ships them, e.g. with Anaconda). Without these Chromium falls back to Arial/Times.
 fonts = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700'

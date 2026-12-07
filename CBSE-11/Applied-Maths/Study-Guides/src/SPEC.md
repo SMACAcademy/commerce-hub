@@ -64,6 +64,8 @@ Detail and cheat fragments start with:
 - `<div class="memo"><h4>🧠 Title</h4>… <span class="big">MNEMONIC</span></div>`
 - `<div class="trap"><h4>🪤 Common mistakes</h4><ul>…</ul></div>`
 - `<div class="tip"><h4>💡 Exam tip</h4>…</div>`
+- 💡 Why note (explains one step of a worked solution; own line right after that step's `</p>`, never inside it; printed open):
+  `<details class="why"><summary>Why take 3 out?</summary><div class="wt"><p>rule + mini-step</p></div></details>` — check with `tools/check_why.py`
 - `<div class="check"><h4>✅ Self-check</h4><ol><li>Q … <span class="a">→ answer</span></li></ol></div>`
 - Maths: inline `<span class="f">…</span>` (serif); display `<div class="fbig">…</div>`;
   fraction `<span class="fr"><span>num</span><span>den</span></span>`; root `√<span class="sq">x+1</span>`;
