@@ -318,7 +318,7 @@ def main():
         if s.get('hidden'):
             continue
         sec = {k: s.get(k, '') for k in ('id', 'title', 'short', 'code', 'accent', 'class', 'subject', 'planned', 'moreTitle')}
-        sec['labs'] = [x for x in (fileinfo(L['path'], L['title'], note=L.get('note', ''), app=bool(L.get('app'))) for L in s.get('labs', [])) if x]
+        sec['labs'] = [x for x in (fileinfo(L['path'], L['title'], note=L.get('note', ''), app=bool(L.get('app')), **({'icon': L['icon']} if L.get('icon') else {})) for L in s.get('labs', [])) if x]
         sec['guides'] = [x for x in (fileinfo(g['path'], g['title'], kind=g.get('kind', 'detail')) for g in s.get('guides', [])) if x]
         sec['chapters'], sec['units'] = [], []
         if s.get('chapters'):

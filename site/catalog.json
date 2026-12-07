@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-07 14:57",
+ "built": "2026-12-07 23:39",
  "sections": [
   {
    "id": "maths",
@@ -21,6 +21,15 @@
      "title": "All Applied Maths labs",
      "note": "13 labs · hub with progress",
      "app": false
+    },
+    {
+     "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+     "ext": "html",
+     "kb": 2,
+     "title": "Formula flashcards",
+     "note": "568 cards · quick-fire · trap cards · fill the gap · 10-min sprint · print",
+     "app": false,
+     "icon": "🃏"
     }
    ],
    "guides": [
@@ -90,7 +99,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=1",
+       "what": "Formula flashcards — binary, indices, logs, log tables, antilogs, Indian numeration",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch01-detail.html",
       "cheat": "site/read/maths/ch01-cheat.html",
@@ -250,7 +268,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=2",
+       "what": "Formula flashcards — clocks, calendars, time and work, speed, seating",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch02-detail.html",
       "cheat": "site/read/maths/ch02-cheat.html",
@@ -370,7 +397,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=3",
+       "what": "Formula flashcards — odd one out, syllogisms, blood relations, coding–decoding",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch03-detail.html",
       "cheat": "site/read/maths/ch03-cheat.html",
@@ -465,7 +501,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=4",
+       "what": "Formula flashcards — sets, subsets, intervals, Venn diagrams, counting",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch04-detail.html",
       "cheat": "site/read/maths/ch04-cheat.html",
@@ -575,7 +620,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=5",
+       "what": "Formula flashcards — ordered pairs, Cartesian product, relations and their types",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch05-detail.html",
       "cheat": "site/read/maths/ch05-cheat.html",
@@ -655,7 +709,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=6",
+       "what": "Formula flashcards — A.P., G.P., means, sums, infinite G.P., recurring decimals",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch06-detail.html",
       "cheat": "site/read/maths/ch06-cheat.html",
@@ -802,7 +865,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=7",
+       "what": "Formula flashcards — functions, limits, continuity, derivatives",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch07-detail.html",
       "cheat": "site/read/maths/ch07-cheat.html",
@@ -952,7 +1024,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=8",
+       "what": "Formula flashcards — factorials, counting, permutations, combinations",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch08-detail.html",
       "cheat": "site/read/maths/ch08-cheat.html",
@@ -1082,7 +1163,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=9",
+       "what": "Formula flashcards — sample space, events, probability rules",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch09-detail.html",
       "cheat": "site/read/maths/ch09-cheat.html",
@@ -1192,7 +1282,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=10",
+       "what": "Formula flashcards — range, quartiles, mean deviation, SD, percentiles",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch10-detail.html",
       "cheat": "site/read/maths/ch10-cheat.html",
@@ -1307,7 +1406,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=11",
+       "what": "Formula flashcards — scatter, Pearson r, Spearman rank correlation",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch11-detail.html",
       "cheat": "site/read/maths/ch11-cheat.html",
@@ -1407,7 +1515,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=12",
+       "what": "Formula flashcards — least squares, regression coefficients and lines",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch12-detail.html",
       "cheat": "site/read/maths/ch12-cheat.html",
@@ -1518,7 +1635,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=13",
+       "what": "Formula flashcards — SI, CI, effective rate, annuities, EMI",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch13-detail.html",
       "cheat": "site/read/maths/ch13-cheat.html",
@@ -1618,7 +1744,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=14",
+       "what": "Formula flashcards — GST, income tax slabs, electricity and water bills",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch14-detail.html",
       "cheat": "site/read/maths/ch14-cheat.html",
@@ -1739,7 +1874,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=15",
+       "what": "Formula flashcards — slope, forms of a line, distances, applications",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch15-detail.html",
       "cheat": "site/read/maths/ch15-cheat.html",
@@ -1875,7 +2019,16 @@
        "foundation": false
       }
      ],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Formula flashcards",
+       "path": "CBSE-11/Applied-Maths/Flashcards/index.html",
+       "route": "#ch=16",
+       "what": "Formula flashcards — circles, parabola, focus and latus rectum",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/maths/ch16-detail.html",
       "cheat": "site/read/maths/ch16-cheat.html",
@@ -2116,7 +2269,28 @@
      ]
     }
    ],
-   "appFiles": [],
+   "appFiles": [
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch01.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch02.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch03.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch04.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch05.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch06.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch07.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch08.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch09.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch10.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch11.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch12.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch13.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch14.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch15.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/ch16.js",
+    "CBSE-11/Applied-Maths/Flashcards/deck/which.js",
+    "CBSE-11/Applied-Maths/Flashcards/index.html",
+    "site/flash/flash.css",
+    "site/flash/flash.js"
+   ],
    "more": [
     {
      "path": "CBSE-11/Applied-Maths/Statistics-Revision/Pearson_vs_Spearman_Correlation.pdf",
@@ -12037,9 +12211,9 @@
     {
      "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 9409,
+     "kb": 11312,
      "title": "Complete Study Guide",
-     "pages": 137,
+     "pages": 197,
      "kind": "detail"
     },
     {
@@ -12077,8 +12251,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 1556,
-       "pages": 13
+       "kb": 1884,
+       "pages": 19
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_quick.pdf",
@@ -12238,8 +12412,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch02_detail.pdf",
        "ext": "pdf",
-       "kb": 1814,
-       "pages": 13
+       "kb": 2102,
+       "pages": 19
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch02_quick.pdf",
@@ -12383,8 +12557,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch03_detail.pdf",
        "ext": "pdf",
-       "kb": 1530,
-       "pages": 14
+       "kb": 1941,
+       "pages": 24
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch03_quick.pdf",
@@ -12515,8 +12689,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_detail.pdf",
        "ext": "pdf",
-       "kb": 1578,
-       "pages": 13
+       "kb": 1940,
+       "pages": 23
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_quick.pdf",
@@ -12672,8 +12846,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch05_detail.pdf",
        "ext": "pdf",
-       "kb": 1412,
-       "pages": 10
+       "kb": 1676,
+       "pages": 14
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch05_quick.pdf",
@@ -12809,8 +12983,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch06_detail.pdf",
        "ext": "pdf",
-       "kb": 1734,
-       "pages": 11
+       "kb": 2031,
+       "pages": 16
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch06_quick.pdf",
@@ -12931,8 +13105,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch07_detail.pdf",
        "ext": "pdf",
-       "kb": 1543,
-       "pages": 12
+       "kb": 1739,
+       "pages": 15
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch07_quick.pdf",
@@ -13087,8 +13261,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch08_detail.pdf",
        "ext": "pdf",
-       "kb": 1511,
-       "pages": 12
+       "kb": 1697,
+       "pages": 15
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch08_quick.pdf",
@@ -13222,8 +13396,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch09_detail.pdf",
        "ext": "pdf",
-       "kb": 1520,
-       "pages": 13
+       "kb": 1795,
+       "pages": 19
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch09_quick.pdf",
@@ -13377,8 +13551,8 @@
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch10_detail.pdf",
        "ext": "pdf",
-       "kb": 2536,
-       "pages": 12
+       "kb": 2758,
+       "pages": 19
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch10_quick.pdf",
@@ -13668,7 +13842,7 @@
  "featured": [],
  "counts": {
   "pdf": 313,
-  "labs": 52,
+  "labs": 53,
   "other": 17
  },
  "builtApps": [

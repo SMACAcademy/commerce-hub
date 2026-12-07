@@ -14,7 +14,8 @@
       "code": "CBSE XI · 241",
       "accent": "a3",
       "labs": [
-        {"title": "All Applied Maths labs", "note": "13 labs · hub with progress", "path": "CBSE-11/Applied-Maths/Labs/Applied_Maths_Lab_Complete.html"}
+        {"title": "All Applied Maths labs", "note": "13 labs · hub with progress", "path": "CBSE-11/Applied-Maths/Labs/Applied_Maths_Lab_Complete.html"},
+        {"title": "Formula flashcards", "note": "568 cards · quick-fire · trap cards · fill the gap · 10-min sprint · print", "icon": "🃏", "path": "CBSE-11/Applied-Maths/Flashcards/index.html"}
       ],
       "guides": [
         {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Complete_Study_Guide.pdf"},
@@ -27,7 +28,47 @@
         "labsJson": "CBSE-11/Applied-Maths/Labs/src/labs.json",
         "labsDir": "CBSE-11/Applied-Maths/Labs/chapter-labs",
         "skip": ["sample.pdf"],
-        "alsoRead": {"errata": "Book slips (errata) — where the book key is wrong"}
+        "alsoRead": {"errata": "Book slips (errata) — where the book key is wrong"},
+        "apps": [
+          {"title": "Formula flashcards", "path": "CBSE-11/Applied-Maths/Flashcards/index.html", "icon": "🃏", "label": "Flashcards",
+           "routes": {
+             "1": "#ch=1",
+             "2": "#ch=2",
+             "3": "#ch=3",
+             "4": "#ch=4",
+             "5": "#ch=5",
+             "6": "#ch=6",
+             "7": "#ch=7",
+             "8": "#ch=8",
+             "9": "#ch=9",
+             "10": "#ch=10",
+             "11": "#ch=11",
+             "12": "#ch=12",
+             "13": "#ch=13",
+             "14": "#ch=14",
+             "15": "#ch=15",
+             "16": "#ch=16"
+           },
+           "what": {
+             "1": "Formula flashcards — binary, indices, logs, log tables, antilogs, Indian numeration",
+             "2": "Formula flashcards — clocks, calendars, time and work, speed, seating",
+             "3": "Formula flashcards — odd one out, syllogisms, blood relations, coding–decoding",
+             "4": "Formula flashcards — sets, subsets, intervals, Venn diagrams, counting",
+             "5": "Formula flashcards — ordered pairs, Cartesian product, relations and their types",
+             "6": "Formula flashcards — A.P., G.P., means, sums, infinite G.P., recurring decimals",
+             "7": "Formula flashcards — functions, limits, continuity, derivatives",
+             "8": "Formula flashcards — factorials, counting, permutations, combinations",
+             "9": "Formula flashcards — sample space, events, probability rules",
+             "10": "Formula flashcards — range, quartiles, mean deviation, SD, percentiles",
+             "11": "Formula flashcards — scatter, Pearson r, Spearman rank correlation",
+             "12": "Formula flashcards — least squares, regression coefficients and lines",
+             "13": "Formula flashcards — SI, CI, effective rate, annuities, EMI",
+             "14": "Formula flashcards — GST, income tax slabs, electricity and water bills",
+             "15": "Formula flashcards — slope, forms of a line, distances, applications",
+             "16": "Formula flashcards — circles, parabola, focus and latus rectum"
+           },
+           "offline": ["CBSE-11/Applied-Maths/Flashcards", "site/flash"]}
+        ]
       },
       "more": [
         {"title": "Pearson vs Spearman — revision sheet", "path": "CBSE-11/Applied-Maths/Statistics-Revision/Pearson_vs_Spearman_Correlation.pdf"},

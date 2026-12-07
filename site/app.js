@@ -64,7 +64,7 @@
     return `<div class="chap" style="--sa:var(--${sec.accent})"><div class="cn">${ch.num != null ? ch.num : '★'}</div><div class="ct">${showSec ? `<span class="sbadge">${esc(sec.short)}</span>` : ''}<span class="cnn">${ch.num != null ? ch.num + '.' : ''}</span><b>${esc(ch.title)}</b></div>${ch.sub ? `<div class="csub">${esc(ch.sub)}</div>` : '<div></div>'}<div class="pills">${pills.join('')}</div></div>`;
   }
   function bigCard(f, title, note, kind, sec) {
-    const ic = kind === 'lab' ? '🧪' : (KIND[kind] || ['📄'])[0];
+    const ic = f.icon || (kind === 'lab' ? '🧪' : (KIND[kind] || ['📄'])[0]);
     return `<a class="big ${kind === 'lab' ? 'lab' : ''}" href="${esc(href(f, title))}" ${rec(title, kind === 'lab' ? 'Lab' : (KIND[kind] || [0, 'PDF'])[1], sec.short)}><span class="ic">${ic}</span><span><b>${esc(title)}</b><span>${esc(note || [pg(f), size(f.kb)].filter(Boolean).join(' · '))}</span></span></a>`;
   }
   function fileRow(f, title, sec) {
