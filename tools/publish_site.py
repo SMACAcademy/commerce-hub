@@ -18,7 +18,7 @@ import argparse, fnmatch, hashlib, io, json, os, posixpath, re, subprocess, sys,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # never published (prefixes / exact paths / patterns), whatever links to them
-PRIVATE = ['CLAUDE.md', 'README.md', '_inputs/', '.github/', 'tools/', '*/reference/*', '*/class-notes/*',
+PRIVATE = ['CLAUDE.md', 'README.md', '_inputs/', '_private/', '.github/', 'tools/', '*/reference/*', '*/class-notes/*',
            'site/login.html', 'site/users.local.json', 'site/library.json', 'site/README.md', '*/tests/*', '*/docs/*', '.gitignore', '*/.gitignore']
 # text that must not appear in any published file: plain fragments, and personal words kept only as SHA-256 hashes
 # (so this public script does not itself publish them). Every word of every text file is hashed and compared.

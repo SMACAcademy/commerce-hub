@@ -13,6 +13,9 @@ _inputs/
 **/reference/
 **/class-notes/
 
+# ---- Owner's private material: NEVER committed or published (solutions to third-party books, shared privately) ----
+_private/
+
 # Study Hub logins (password hashes) stay on this computer only
 site/users.local.json
 *.local.json
