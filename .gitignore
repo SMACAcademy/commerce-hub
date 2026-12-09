@@ -11,6 +11,7 @@ node_modules/
 # The older reference folders below stay where the build notes expect them, and are ignored too.
 _inputs/
 **/reference/
+**/Ref/
 **/class-notes/
 
 # ---- Owner's private material: NEVER committed or published (solutions to third-party books, shared privately) ----
