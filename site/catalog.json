@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-07 23:39",
+ "built": "2026-12-09 09:33",
  "sections": [
   {
    "id": "maths",
@@ -2349,6 +2349,15 @@
      "title": "Accountancy Learning App",
      "note": "Practise and test every chapter: levels, fresh questions that name your mistake, cards, case studies, written answers, viva and timed mock papers",
      "app": true
+    },
+    {
+     "path": "CBSE-11/Accountancy/Flashcards/index.html",
+     "ext": "html",
+     "kb": 3,
+     "title": "Revision flashcards",
+     "note": "584 cards · 108 trap cards · fill the gap · 595 quick-fire · 10-min sprint · print",
+     "app": false,
+     "icon": "🃏"
     }
    ],
    "guides": [
@@ -2428,6 +2437,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=1",
+       "what": "Revision flashcards — Meaning and process · Book-keeping and accounting · Objectives and branches · Users of accounting information …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -2573,6 +2590,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=2",
+       "what": "Revision flashcards — Entity and transaction · Capital and drawings · Liabilities · Assets …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -2713,6 +2738,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=3",
+       "what": "Revision flashcards — GAAP · Concepts · Identify the concept · Systems of accounting …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -2943,6 +2976,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=4",
+       "what": "Revision flashcards — Meaning of basis · Cash basis · Accrual basis · Cash vs accrual …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -3043,6 +3084,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=5",
+       "what": "Revision flashcards — Meaning of the equation · What moves capital · Effects of transactions · Special items …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -3158,6 +3207,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=6",
+       "what": "Revision flashcards — Account, debit and credit · Modern approach · Special accounts (modern) · Traditional approach …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -3293,6 +3350,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=7",
+       "what": "Revision flashcards — Source documents · Cash memo and invoice · GST tax invoice · Receipt, pay-in-slip and cheque …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -3438,6 +3503,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=8",
+       "what": "Revision flashcards — Journal and journalising · Format of the journal · Simple, compound and opening entries · Capital, drawings, goods and returns …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -3648,6 +3721,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=9",
+       "what": "Revision flashcards — Ledger and its utility · Format · Posting from the journal · Compound and opening entries …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -3813,6 +3894,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=10",
+       "what": "Revision flashcards — Cash book · Kinds of cash book · Simple cash book · Posting the cash book …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -3953,6 +4042,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=11",
+       "what": "Revision flashcards — Subsidiary books · Purchases Book · Sales Book · GST in the day books …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -4050,6 +4147,14 @@
        "what": "GST Lab",
        "icon": "🌐",
        "label": "Practise"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=12",
+       "what": "Revision flashcards — Meaning of GST · Features and advantages · Types · Rates and taxable value …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -4175,6 +4280,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=13",
+       "what": "Revision flashcards — Cash book and pass book · Meaning and need of BRS · Causes of difference · Plus / minus rules …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -4295,6 +4408,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=14",
+       "what": "Revision flashcards — Meaning and objectives · Features · Errors a TB does not disclose · Balance method …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -4420,6 +4541,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=15",
+       "what": "Revision flashcards — Meaning and features · Causes, need and factors · Depletion and amortisation · Straight Line Method …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -4595,6 +4724,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=16",
+       "what": "Revision flashcards — Provisions · Provision for doubtful debts · Reserves · Provision vs reserve …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -4750,6 +4887,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=17",
+       "what": "Revision flashcards — Types of errors · Errors and the trial balance · Locating errors · Stages and the 3-step method …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -4890,6 +5035,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=18",
+       "what": "Revision flashcards — Meaning, objectives and users · Capital and revenue · Trading Account · Profit and Loss Account …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -5015,6 +5168,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=19",
+       "what": "Revision flashcards — Two-effect rule and exam method · Closing stock · Expenses · Incomes …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -5200,6 +5361,14 @@
        "what": "",
        "icon": "🎯",
        "label": "Practise & test"
+      },
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Accountancy/Flashcards/index.html",
+       "route": "#ch=20",
+       "what": "Revision flashcards — Meaning and features · Reasons and limitations · Double entry vs single entry · Statement of Affairs and profit …",
+       "icon": "🃏",
+       "label": "Flashcards"
       }
      ],
      "read": {
@@ -5426,7 +5595,31 @@
     "Accounting-Universe/packs/generator.js",
     "Accounting-Universe/packs/import_lab_quiz.js",
     "Accounting-Universe/packs/labquiz.js",
-    "Accounting-Universe/packs/traps.js"
+    "Accounting-Universe/packs/traps.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch01.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch02.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch03.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch04.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch05.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch06.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch07.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch08.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch09.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch10.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch11.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch12.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch13.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch14.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch15.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch16.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch17.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch18.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch19.js",
+    "CBSE-11/Accountancy/Flashcards/deck/ch20.js",
+    "CBSE-11/Accountancy/Flashcards/deck/which.js",
+    "CBSE-11/Accountancy/Flashcards/index.html",
+    "site/flash/flash.css",
+    "site/flash/flash.js"
    ],
    "more": []
   },
@@ -5560,7 +5753,17 @@
    "subject": "bst",
    "planned": "",
    "moreTitle": "",
-   "labs": [],
+   "labs": [
+    {
+     "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+     "ext": "html",
+     "kb": 3,
+     "title": "Revision flashcards",
+     "note": "309 cards · 58 trap cards · fill the gap · 10-min sprint · print",
+     "app": false,
+     "icon": "🃏"
+    }
+   ],
    "guides": [
     {
      "path": "CBSE-11/Business-Studies/BusinessStudies_XI_Complete_Study_Guide.pdf",
@@ -5616,7 +5819,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=1",
+       "what": "Revision flashcards — Indigenous banking · Trade history of India · India in the world economy · Concept and features of business …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch01-detail.html",
       "cheat": "site/read/bst/ch01-cheat.html",
@@ -5784,7 +5996,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=2",
+       "what": "Revision flashcards — Sole proprietorship · Joint Hindu family business · Partnership · Types of partners and the minor …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch02-detail.html",
       "cheat": "site/read/bst/ch02-cheat.html",
@@ -5942,7 +6163,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=3",
+       "what": "Revision flashcards — Private and public sector · Departmental undertaking · Statutory corporation · Government company …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch03-detail.html",
       "cheat": "site/read/bst/ch03-cheat.html",
@@ -6075,7 +6305,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=4",
+       "what": "Revision flashcards — Services and the five I's · Goods vs services; types · Bank accounts · Draft, overdraft, cash credit …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch04-detail.html",
       "cheat": "site/read/bst/ch04-cheat.html",
@@ -6218,7 +6457,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=5",
+       "what": "Revision flashcards — Emerging modes · e-Business and e-commerce · Scope · Applications of e-business …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch05-detail.html",
       "cheat": "site/read/bst/ch05-cheat.html",
@@ -6336,7 +6584,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=6",
+       "what": "Revision flashcards — Concept · Case for and against · Forces behind social responsibility · Kinds of social responsibility …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch06-detail.html",
       "cheat": "site/read/bst/ch06-cheat.html",
@@ -6474,7 +6731,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=7",
+       "what": "Revision flashcards — Stages of formation · Promotion and the promoter · Position of promoters · MoA, AoA and other documents …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch07-detail.html",
       "cheat": "site/read/bst/ch07-cheat.html",
@@ -6577,7 +6843,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=8",
+       "what": "Revision flashcards — Business finance and its need · Classification of sources · Equity shares · Preference shares …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch08-detail.html",
       "cheat": "site/read/bst/ch08-cheat.html",
@@ -6740,7 +7015,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=9",
+       "what": "Revision flashcards — MSME definition · Classifying an enterprise · Role of small business in India · Role in rural India …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch09-detail.html",
       "cheat": "site/read/bst/ch09-cheat.html",
@@ -6898,7 +7182,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=10",
+       "what": "Revision flashcards — Internal trade · Services of wholesalers · Services of retailers · Itinerant retailers …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch10-detail.html",
       "cheat": "site/read/bst/ch10-cheat.html",
@@ -7091,7 +7384,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Business-Studies/Flashcards/index.html",
+       "route": "#ch=11",
+       "what": "Revision flashcards — Meaning and reason · Domestic vs international · Scope · Benefits …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/bst/ch11-detail.html",
       "cheat": "site/read/bst/ch11-cheat.html",
@@ -7279,7 +7581,22 @@
      ]
     }
    ],
-   "appFiles": [],
+   "appFiles": [
+    "CBSE-11/Business-Studies/Flashcards/deck/ch01.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch02.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch03.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch04.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch05.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch06.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch07.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch08.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch09.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch10.js",
+    "CBSE-11/Business-Studies/Flashcards/deck/ch11.js",
+    "CBSE-11/Business-Studies/Flashcards/index.html",
+    "site/flash/flash.css",
+    "site/flash/flash.js"
+   ],
    "more": []
   },
   {
@@ -7292,7 +7609,17 @@
    "subject": "eco",
    "planned": "",
    "moreTitle": "",
-   "labs": [],
+   "labs": [
+    {
+     "path": "CBSE-11/Economics/Flashcards/index.html",
+     "ext": "html",
+     "kb": 3,
+     "title": "Revision flashcards",
+     "note": "378 cards · 67 trap cards · fill the gap · 10-min sprint · print",
+     "app": false,
+     "icon": "🃏"
+    }
+   ],
    "guides": [
     {
      "path": "CBSE-11/Economics/Economics_XI_Complete_Study_Guide.pdf",
@@ -7348,7 +7675,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=1",
+       "what": "Revision flashcards — Economics · Scarcity and choice · Consumption, production, distribution · Meaning of statistics …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch01-detail.html",
       "cheat": "site/read/eco11/ch01-cheat.html",
@@ -7461,7 +7797,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=2",
+       "what": "Revision flashcards — Data, variables and observations · Primary and secondary data · Questionnaire and schedule · Modes of collection and pilot survey …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch02-detail.html",
       "cheat": "site/read/eco11/ch02-cheat.html",
@@ -7589,7 +7934,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=3",
+       "what": "Revision flashcards — Raw data and classification · Kinds of classification · Continuous and discrete variables · Frequency distribution …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch03-detail.html",
       "cheat": "site/read/eco11/ch03-cheat.html",
@@ -7722,7 +8076,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=4",
+       "what": "Revision flashcards — Text and tables · Parts of a table · Diagrams · Bar diagrams …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch04-detail.html",
       "cheat": "site/read/eco11/ch04-cheat.html",
@@ -7845,7 +8208,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=5",
+       "what": "Revision flashcards — Averages · Arithmetic mean · Properties of the mean · Weighted mean …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch05-detail.html",
       "cheat": "site/read/eco11/ch05-cheat.html",
@@ -7978,7 +8350,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=6",
+       "what": "Revision flashcards — Meaning of correlation · Types and degrees · Scatter diagram · Karl Pearson's r …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch06-detail.html",
       "cheat": "site/read/eco11/ch06-cheat.html",
@@ -8086,7 +8467,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=7",
+       "what": "Revision flashcards — Meaning of index numbers · Constructing an index · Simple aggregative method · Price relatives and weighted indices …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch07-detail.html",
       "cheat": "site/read/eco11/ch07-cheat.html",
@@ -8214,7 +8604,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=8",
+       "what": "Revision flashcards — Steps of a project · Target group and data · Choosing the tool · The worked fuel survey …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch08-detail.html",
       "cheat": "site/read/eco11/ch08-cheat.html",
@@ -8347,7 +8746,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=9",
+       "what": "Revision flashcards — Scarcity and the economic problem · Economy and the central problems · PPC, opportunity cost and MRT · Points on the PPC and its shifts …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch09-detail.html",
       "cheat": "site/read/eco11/ch09-cheat.html",
@@ -8470,7 +8878,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=10",
+       "what": "Revision flashcards — Utility, TU and MU · Equilibrium · Budget set and budget line · Preferences, ICs and MRS …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch10-detail.html",
       "cheat": "site/read/eco11/ch10-cheat.html",
@@ -8648,7 +9065,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=11",
+       "what": "Revision flashcards — Production function, short and long run · TP, AP and MP · TP–AP–MP relationships · Law of variable proportions …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch11-detail.html",
       "cheat": "site/read/eco11/ch11-cheat.html",
@@ -8776,7 +9202,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=12",
+       "what": "Revision flashcards — Perfect competition · Revenue · Revenue when price falls · Profit and producer's equilibrium …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch12-detail.html",
       "cheat": "site/read/eco11/ch12-cheat.html",
@@ -8894,7 +9329,16 @@
       }
      },
      "labs": [],
-     "apps": [],
+     "apps": [
+      {
+       "title": "Revision flashcards",
+       "path": "CBSE-11/Economics/Flashcards/index.html",
+       "route": "#ch=13",
+       "what": "Revision flashcards — Equilibrium price and quantity · Excess demand and excess supply · Shift in demand · Shift in supply …",
+       "icon": "🃏",
+       "label": "Flashcards"
+      }
+     ],
      "read": {
       "detail": "site/read/eco11/ch13-detail.html",
       "cheat": "site/read/eco11/ch13-cheat.html",
@@ -9047,7 +9491,24 @@
      ]
     }
    ],
-   "appFiles": [],
+   "appFiles": [
+    "CBSE-11/Economics/Flashcards/deck/ch01.js",
+    "CBSE-11/Economics/Flashcards/deck/ch02.js",
+    "CBSE-11/Economics/Flashcards/deck/ch03.js",
+    "CBSE-11/Economics/Flashcards/deck/ch04.js",
+    "CBSE-11/Economics/Flashcards/deck/ch05.js",
+    "CBSE-11/Economics/Flashcards/deck/ch06.js",
+    "CBSE-11/Economics/Flashcards/deck/ch07.js",
+    "CBSE-11/Economics/Flashcards/deck/ch08.js",
+    "CBSE-11/Economics/Flashcards/deck/ch09.js",
+    "CBSE-11/Economics/Flashcards/deck/ch10.js",
+    "CBSE-11/Economics/Flashcards/deck/ch11.js",
+    "CBSE-11/Economics/Flashcards/deck/ch12.js",
+    "CBSE-11/Economics/Flashcards/deck/ch13.js",
+    "CBSE-11/Economics/Flashcards/index.html",
+    "site/flash/flash.css",
+    "site/flash/flash.js"
+   ],
    "more": []
   },
   {
@@ -13842,7 +14303,7 @@
  "featured": [],
  "counts": {
   "pdf": 313,
-  "labs": 53,
+  "labs": 56,
   "other": 17
  },
  "builtApps": [

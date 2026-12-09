@@ -87,7 +87,8 @@
       "labs": [
         {"title": "All Accountancy labs", "note": "11 labs · hub with progress", "path": "CBSE-11/Accountancy/Labs/Accountancy_Lab_Complete.html"},
         {"title": "Accounting Universe", "note": "run a business · watch every transaction flow · endless demos and error hunts", "path": "Accounting-Universe/app/index.html"},
-        {"title": "Accountancy Learning App", "app": true, "note": "Practise and test every chapter: levels, fresh questions that name your mistake, cards, case studies, written answers, viva and timed mock papers", "path": "accountancy/home"}
+        {"title": "Accountancy Learning App", "app": true, "note": "Practise and test every chapter: levels, fresh questions that name your mistake, cards, case studies, written answers, viva and timed mock papers", "path": "accountancy/home"},
+        {"title": "Revision flashcards", "note": "584 cards · 108 trap cards · fill the gap · 595 quick-fire · 10-min sprint · print", "icon": "🃏", "path": "CBSE-11/Accountancy/Flashcards/index.html"}
       ],
       "guides": [
         {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Accountancy/Accountancy_XI_Complete_Study_Guide.pdf"},
@@ -107,7 +108,53 @@
            "offline": ["Accounting-Universe/app", "Accounting-Universe/engine", "Accounting-Universe/packs"]},
           {"title": "Accountancy Learning App", "path": "accountancy/", "icon": "🎯", "label": "Practise & test",
            "what": {},
-           "routes": {"1": "topics/introduction-to-accounting", "2": "topics/introduction-to-accounting", "3": "topics/theory-base", "4": "topics/theory-base", "5": "topics/accounting-equation", "6": "topics/journal-entries", "7": "topics/journal-entries", "8": "topics/journal-entries", "9": "topics/ledger", "10": "topics/cash-book", "11": "topics/subsidiary-books", "13": "topics/bank-reconciliation", "14": "topics/trial-balance", "15": "topics/depreciation", "16": "topics/provisions-and-reserves", "17": "topics/rectification-of-errors", "18": "topics/final-accounts", "19": "topics/final-accounts-adjustments", "20": "topics/incomplete-records"}}
+           "routes": {"1": "topics/introduction-to-accounting", "2": "topics/introduction-to-accounting", "3": "topics/theory-base", "4": "topics/theory-base", "5": "topics/accounting-equation", "6": "topics/journal-entries", "7": "topics/journal-entries", "8": "topics/journal-entries", "9": "topics/ledger", "10": "topics/cash-book", "11": "topics/subsidiary-books", "13": "topics/bank-reconciliation", "14": "topics/trial-balance", "15": "topics/depreciation", "16": "topics/provisions-and-reserves", "17": "topics/rectification-of-errors", "18": "topics/final-accounts", "19": "topics/final-accounts-adjustments", "20": "topics/incomplete-records"}},
+          {"title": "Revision flashcards", "path": "CBSE-11/Accountancy/Flashcards/index.html", "icon": "🃏", "label": "Flashcards",
+           "routes": {
+             "1": "#ch=1",
+             "2": "#ch=2",
+             "3": "#ch=3",
+             "4": "#ch=4",
+             "5": "#ch=5",
+             "6": "#ch=6",
+             "7": "#ch=7",
+             "8": "#ch=8",
+             "9": "#ch=9",
+             "10": "#ch=10",
+             "11": "#ch=11",
+             "12": "#ch=12",
+             "13": "#ch=13",
+             "14": "#ch=14",
+             "15": "#ch=15",
+             "16": "#ch=16",
+             "17": "#ch=17",
+             "18": "#ch=18",
+             "19": "#ch=19",
+             "20": "#ch=20"
+           },
+           "what": {
+             "1": "Revision flashcards — Meaning and process · Book-keeping and accounting · Objectives and branches · Users of accounting information …",
+             "2": "Revision flashcards — Entity and transaction · Capital and drawings · Liabilities · Assets …",
+             "3": "Revision flashcards — GAAP · Concepts · Identify the concept · Systems of accounting …",
+             "4": "Revision flashcards — Meaning of basis · Cash basis · Accrual basis · Cash vs accrual …",
+             "5": "Revision flashcards — Meaning of the equation · What moves capital · Effects of transactions · Special items …",
+             "6": "Revision flashcards — Account, debit and credit · Modern approach · Special accounts (modern) · Traditional approach …",
+             "7": "Revision flashcards — Source documents · Cash memo and invoice · GST tax invoice · Receipt, pay-in-slip and cheque …",
+             "8": "Revision flashcards — Journal and journalising · Format of the journal · Simple, compound and opening entries · Capital, drawings, goods and returns …",
+             "9": "Revision flashcards — Ledger and its utility · Format · Posting from the journal · Compound and opening entries …",
+             "10": "Revision flashcards — Cash book · Kinds of cash book · Simple cash book · Posting the cash book …",
+             "11": "Revision flashcards — Subsidiary books · Purchases Book · Sales Book · GST in the day books …",
+             "12": "Revision flashcards — Meaning of GST · Features and advantages · Types · Rates and taxable value …",
+             "13": "Revision flashcards — Cash book and pass book · Meaning and need of BRS · Causes of difference · Plus / minus rules …",
+             "14": "Revision flashcards — Meaning and objectives · Features · Errors a TB does not disclose · Balance method …",
+             "15": "Revision flashcards — Meaning and features · Causes, need and factors · Depletion and amortisation · Straight Line Method …",
+             "16": "Revision flashcards — Provisions · Provision for doubtful debts · Reserves · Provision vs reserve …",
+             "17": "Revision flashcards — Types of errors · Errors and the trial balance · Locating errors · Stages and the 3-step method …",
+             "18": "Revision flashcards — Meaning, objectives and users · Capital and revenue · Trading Account · Profit and Loss Account …",
+             "19": "Revision flashcards — Two-effect rule and exam method · Closing stock · Expenses · Incomes …",
+             "20": "Revision flashcards — Meaning and features · Reasons and limitations · Double entry vs single entry · Statement of Affairs and profit …"
+           },
+           "offline": ["CBSE-11/Accountancy/Flashcards", "site/flash"]}
         ]
       },
       "more": []
@@ -150,7 +197,9 @@
       "short": "BST 11",
       "code": "CBSE XI · 054",
       "accent": "a1",
-      "labs": [],
+      "labs": [
+        {"title": "Revision flashcards", "note": "309 cards · 58 trap cards · fill the gap · 10-min sprint · print", "icon": "🃏", "path": "CBSE-11/Business-Studies/Flashcards/index.html"}
+      ],
       "guides": [
         {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Business-Studies/BusinessStudies_XI_Complete_Study_Guide.pdf"},
         {"kind": "cheat", "title": "Chapter Cheat Sheets", "path": "CBSE-11/Business-Studies/BusinessStudies_XI_Chapter_Cheat_Sheets.pdf"},
@@ -158,7 +207,37 @@
       ],
       "chapters": {
         "pdfs": "CBSE-11/Business-Studies/chapter-pdfs",
-        "frags": "CBSE-11/Business-Studies/src/frag"
+        "frags": "CBSE-11/Business-Studies/src/frag",
+        "apps": [
+          {"title": "Revision flashcards", "path": "CBSE-11/Business-Studies/Flashcards/index.html", "icon": "🃏", "label": "Flashcards",
+           "routes": {
+             "1": "#ch=1",
+             "2": "#ch=2",
+             "3": "#ch=3",
+             "4": "#ch=4",
+             "5": "#ch=5",
+             "6": "#ch=6",
+             "7": "#ch=7",
+             "8": "#ch=8",
+             "9": "#ch=9",
+             "10": "#ch=10",
+             "11": "#ch=11"
+           },
+           "what": {
+             "1": "Revision flashcards — Indigenous banking · Trade history of India · India in the world economy · Concept and features of business …",
+             "2": "Revision flashcards — Sole proprietorship · Joint Hindu family business · Partnership · Types of partners and the minor …",
+             "3": "Revision flashcards — Private and public sector · Departmental undertaking · Statutory corporation · Government company …",
+             "4": "Revision flashcards — Services and the five I's · Goods vs services; types · Bank accounts · Draft, overdraft, cash credit …",
+             "5": "Revision flashcards — Emerging modes · e-Business and e-commerce · Scope · Applications of e-business …",
+             "6": "Revision flashcards — Concept · Case for and against · Forces behind social responsibility · Kinds of social responsibility …",
+             "7": "Revision flashcards — Stages of formation · Promotion and the promoter · Position of promoters · MoA, AoA and other documents …",
+             "8": "Revision flashcards — Business finance and its need · Classification of sources · Equity shares · Preference shares …",
+             "9": "Revision flashcards — MSME definition · Classifying an enterprise · Role of small business in India · Role in rural India …",
+             "10": "Revision flashcards — Internal trade · Services of wholesalers · Services of retailers · Itinerant retailers …",
+             "11": "Revision flashcards — Meaning and reason · Domestic vs international · Scope · Benefits …"
+           },
+           "offline": ["CBSE-11/Business-Studies/Flashcards", "site/flash"]}
+        ]
       },
       "more": []
     },
@@ -170,7 +249,9 @@
       "short": "Eco 11",
       "code": "CBSE XI · 030",
       "accent": "a3",
-      "labs": [],
+      "labs": [
+        {"title": "Revision flashcards", "note": "378 cards · 67 trap cards · fill the gap · 10-min sprint · print", "icon": "🃏", "path": "CBSE-11/Economics/Flashcards/index.html"}
+      ],
       "guides": [
         {"kind": "detail", "title": "Complete Study Guide", "path": "CBSE-11/Economics/Economics_XI_Complete_Study_Guide.pdf"},
         {"kind": "cheat", "title": "Chapter Cheat Sheets", "path": "CBSE-11/Economics/Economics_XI_Chapter_Cheat_Sheets.pdf"},
@@ -178,7 +259,41 @@
       ],
       "chapters": {
         "pdfs": "CBSE-11/Economics/chapter-pdfs",
-        "frags": "CBSE-11/Economics/src/frag"
+        "frags": "CBSE-11/Economics/src/frag",
+        "apps": [
+          {"title": "Revision flashcards", "path": "CBSE-11/Economics/Flashcards/index.html", "icon": "🃏", "label": "Flashcards",
+           "routes": {
+             "1": "#ch=1",
+             "2": "#ch=2",
+             "3": "#ch=3",
+             "4": "#ch=4",
+             "5": "#ch=5",
+             "6": "#ch=6",
+             "7": "#ch=7",
+             "8": "#ch=8",
+             "9": "#ch=9",
+             "10": "#ch=10",
+             "11": "#ch=11",
+             "12": "#ch=12",
+             "13": "#ch=13"
+           },
+           "what": {
+             "1": "Revision flashcards — Economics · Scarcity and choice · Consumption, production, distribution · Meaning of statistics …",
+             "2": "Revision flashcards — Data, variables and observations · Primary and secondary data · Questionnaire and schedule · Modes of collection and pilot survey …",
+             "3": "Revision flashcards — Raw data and classification · Kinds of classification · Continuous and discrete variables · Frequency distribution …",
+             "4": "Revision flashcards — Text and tables · Parts of a table · Diagrams · Bar diagrams …",
+             "5": "Revision flashcards — Averages · Arithmetic mean · Properties of the mean · Weighted mean …",
+             "6": "Revision flashcards — Meaning of correlation · Types and degrees · Scatter diagram · Karl Pearson's r …",
+             "7": "Revision flashcards — Meaning of index numbers · Constructing an index · Simple aggregative method · Price relatives and weighted indices …",
+             "8": "Revision flashcards — Steps of a project · Target group and data · Choosing the tool · The worked fuel survey …",
+             "9": "Revision flashcards — Scarcity and the economic problem · Economy and the central problems · PPC, opportunity cost and MRT · Points on the PPC and its shifts …",
+             "10": "Revision flashcards — Utility, TU and MU · Equilibrium · Budget set and budget line · Preferences, ICs and MRS …",
+             "11": "Revision flashcards — Production function, short and long run · TP, AP and MP · TP–AP–MP relationships · Law of variable proportions …",
+             "12": "Revision flashcards — Perfect competition · Revenue · Revenue when price falls · Profit and producer's equilibrium …",
+             "13": "Revision flashcards — Equilibrium price and quantity · Excess demand and excess supply · Shift in demand · Shift in supply …"
+           },
+           "offline": ["CBSE-11/Economics/Flashcards", "site/flash"]}
+        ]
       },
       "more": []
     },
