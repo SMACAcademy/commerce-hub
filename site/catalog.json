@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-09 09:33",
+ "built": "2026-12-09 16:55",
  "sections": [
   {
    "id": "maths",
@@ -36,25 +36,25 @@
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 10990,
+     "kb": 14796,
      "title": "Complete Study Guide",
-     "pages": 198,
+     "pages": 333,
      "kind": "detail"
     },
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_Topic_Cheat_Sheets.pdf",
      "ext": "pdf",
-     "kb": 3864,
+     "kb": 4475,
      "title": "Topic Cheat Sheets",
-     "pages": 26,
+     "pages": 31,
      "kind": "cheat"
     },
     {
      "path": "CBSE-11/Applied-Maths/Study-Guides/AppliedMaths_XI_One_Glance_Formula_Summary.pdf",
      "ext": "pdf",
-     "kb": 539,
+     "kb": 606,
      "title": "One-Glance Formula Summary",
-     "pages": 5,
+     "pages": 6,
      "kind": "quick"
     }
    ],
@@ -70,19 +70,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_cheat.pdf",
        "ext": "pdf",
-       "kb": 848,
+       "kb": 995,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 1739,
-       "pages": 14
+       "kb": 2140,
+       "pages": 23
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch01_quick.pdf",
        "ext": "pdf",
-       "kb": 122,
+       "kb": 138,
        "pages": 1
       }
      },
@@ -117,6 +117,21 @@
      },
      "topics": [
       {
+       "t": "1.0 Prime Numbers, Primality and RSA Encryption 📗 School-book extra",
+       "h": "site/read/maths/ch01-detail.html#1-0-prime-numbers-primality-and-rsa-encryption-s",
+       "l": 1
+      },
+      {
+       "t": "Testing primality — two methods",
+       "h": "site/read/maths/ch01-detail.html#testing-primality-two-methods",
+       "l": 2
+      },
+      {
+       "t": "Encryption, decryption, modulo and the RSA algorithm",
+       "h": "site/read/maths/ch01-detail.html#encryption-decryption-modulo-and-the-rsa-algorit",
+       "l": 2
+      },
+      {
        "t": "1.1 Binary Number System",
        "h": "site/read/maths/ch01-detail.html#1-1-binary-number-system",
        "l": 1
@@ -142,6 +157,16 @@
        "l": 2
       },
       {
+       "t": "1.1.5 Binary arithmetic (+ − × ÷) 📗 School-book extra",
+       "h": "site/read/maths/ch01-detail.html#1-1-5-binary-arithmetic-school-book-extra",
+       "l": 2
+      },
+      {
+       "t": "1.1A Complex Numbers 📗 School-book extra",
+       "h": "site/read/maths/ch01-detail.html#1-1a-complex-numbers-school-book-extra",
+       "l": 1
+      },
+      {
        "t": "1.2 Indices (Powers / Exponents)",
        "h": "site/read/maths/ch01-detail.html#1-2-indices-powers-exponents",
        "l": 1
@@ -149,6 +174,11 @@
       {
        "t": "Worked examples — indices (book Ex 4 + exercise types)",
        "h": "site/read/maths/ch01-detail.html#worked-examples-indices-book-ex-4-exercise-types",
+       "l": 2
+      },
+      {
+       "t": "More index question types for school tests 📗 School-book extra",
+       "h": "site/read/maths/ch01-detail.html#more-index-question-types-for-school-tests-schoo",
        "l": 2
       },
       {
@@ -164,6 +194,11 @@
       {
        "t": "Worked examples — laws of logarithms",
        "h": "site/read/maths/ch01-detail.html#worked-examples-laws-of-logarithms",
+       "l": 2
+      },
+      {
+       "t": "More logarithm question types for school tests 📗 School-book extra",
+       "h": "site/read/maths/ch01-detail.html#more-logarithm-question-types-for-school-tests-s",
        "l": 2
       },
       {
@@ -184,6 +219,11 @@
       {
        "t": "1.3.4 Antilogarithm",
        "h": "site/read/maths/ch01-detail.html#1-3-4-antilogarithm",
+       "l": 2
+      },
+      {
+       "t": "More log-table question types 📗 School-book extra",
+       "h": "site/read/maths/ch01-detail.html#more-log-table-question-types-school-book-extra",
        "l": 2
       },
       {
@@ -222,6 +262,11 @@
        "l": 1
       },
       {
+       "t": "Fill in the blanks — a school-test type 📗 School-book extra",
+       "h": "site/read/maths/ch01-detail.html#fill-in-the-blanks-a-school-test-type-school-boo",
+       "l": 2
+      },
+      {
        "t": "📌 Formula & key-points recap",
        "h": "site/read/maths/ch01-detail.html#formula-key-points-recap",
        "l": 1
@@ -233,25 +278,25 @@
      "num": 2,
      "title": "Numbers in Day-to-Day Life",
      "unit": "Chapter 2 · Unit I Numbers, Quantification & Numerical Applications",
-     "sub": "Clocks · Calendar · Time & work (pipes & cisterns) · Speed, distance & time · Seating arrangement",
+     "sub": "Clocks · Calendar · Time & work (pipes & cisterns) · Speed, distance & time · Seating arrangement · Averages · Mensuration",
      "marks": "Unit I · 10 marks",
      "files": {
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_cheat.pdf",
        "ext": "pdf",
-       "kb": 1143,
+       "kb": 1344,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_detail.pdf",
        "ext": "pdf",
-       "kb": 1431,
-       "pages": 13
+       "kb": 2059,
+       "pages": 30
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch02_quick.pdf",
        "ext": "pdf",
-       "kb": 86,
+       "kb": 105,
        "pages": 1
       }
      },
@@ -311,6 +356,11 @@
        "l": 2
       },
       {
+       "t": "Fast and slow clocks (gaining / losing) 📗 School-book extra",
+       "h": "site/read/maths/ch02-detail.html#fast-and-slow-clocks-gaining-losing-school-book-",
+       "l": 2
+      },
+      {
        "t": "2.2 Calendar",
        "h": "site/read/maths/ch02-detail.html#2-2-calendar",
        "l": 1
@@ -326,14 +376,29 @@
        "l": 2
       },
       {
+       "t": "Counting from a known date; dates that fall on a given day 📗 School-book extra",
+       "h": "site/read/maths/ch02-detail.html#counting-from-a-known-date-dates-that-fall-on-a-",
+       "l": 2
+      },
+      {
        "t": "2.3 Time and Work",
        "h": "site/read/maths/ch02-detail.html#2-3-time-and-work",
        "l": 1
       },
       {
+       "t": "More school-test types: part of the work, equivalent workers, sharing the pay 📗 School-book extra",
+       "h": "site/read/maths/ch02-detail.html#more-school-test-types-part-of-the-work-equivale",
+       "l": 2
+      },
+      {
        "t": "2.4 Speed, Distance and Time",
        "h": "site/read/maths/ch02-detail.html#2-4-speed-distance-and-time",
        "l": 1
+      },
+      {
+       "t": "Proportion rules, late and early, equal-time average 📗 School-book extra",
+       "h": "site/read/maths/ch02-detail.html#proportion-rules-late-and-early-equal-time-avera",
+       "l": 2
       },
       {
        "t": "2.5 Seating Arrangement",
@@ -343,6 +408,46 @@
       {
        "t": "Worked examples — seating",
        "h": "site/read/maths/ch02-detail.html#worked-examples-seating",
+       "l": 2
+      },
+      {
+       "t": "Counting seats and puzzle-type questions 📗 School-book extra",
+       "h": "site/read/maths/ch02-detail.html#counting-seats-and-puzzle-type-questions-school-",
+       "l": 2
+      },
+      {
+       "t": "2.6 Averages 📗 School-book extra",
+       "h": "site/read/maths/ch02-detail.html#2-6-averages-school-book-extra",
+       "l": 1
+      },
+      {
+       "t": "Methods for the usual question types",
+       "h": "site/read/maths/ch02-detail.html#methods-for-the-usual-question-types",
+       "l": 2
+      },
+      {
+       "t": "2.7 Mensuration — perimeter, area, surface area and volume 📗 School-book extra",
+       "h": "site/read/maths/ch02-detail.html#2-7-mensuration-perimeter-area-surface-area-and-",
+       "l": 1
+      },
+      {
+       "t": "Plane figures — formulas",
+       "h": "site/read/maths/ch02-detail.html#plane-figures-formulas",
+       "l": 2
+      },
+      {
+       "t": "Methods for plane-figure questions",
+       "h": "site/read/maths/ch02-detail.html#methods-for-plane-figure-questions",
+       "l": 2
+      },
+      {
+       "t": "Solids — formulas",
+       "h": "site/read/maths/ch02-detail.html#solids-formulas",
+       "l": 2
+      },
+      {
+       "t": "Methods for solid questions",
+       "h": "site/read/maths/ch02-detail.html#methods-for-solid-questions",
        "l": 2
       },
       {
@@ -362,25 +467,25 @@
      "num": 3,
      "title": "Mathematical Logic",
      "unit": "Chapter 3 · Unit II Algebra",
-     "sub": "Odd Man Out · Syllogism · Blood Relations · Coding–Decoding",
+     "sub": "Odd Man Out · Syllogism · Blood Relations · Coding–Decoding · Statements & Truth Tables",
      "marks": "Unit II · 18 marks",
      "files": {
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_cheat.pdf",
        "ext": "pdf",
-       "kb": 351,
-       "pages": 1
+       "kb": 440,
+       "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_detail.pdf",
        "ext": "pdf",
-       "kb": 1074,
-       "pages": 8
+       "kb": 1633,
+       "pages": 20
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch03_quick.pdf",
        "ext": "pdf",
-       "kb": 77,
+       "kb": 88,
        "pages": 1
       }
      },
@@ -430,6 +535,11 @@
        "l": 2
       },
       {
+       "t": "Number series — find the wrong term 📗 School-book extra",
+       "h": "site/read/maths/ch03-detail.html#number-series-find-the-wrong-term-school-book-ex",
+       "l": 2
+      },
+      {
        "t": "3.2 Syllogism (Categorical Syllogism)",
        "h": "site/read/maths/ch03-detail.html#3-2-syllogism-categorical-syllogism",
        "l": 1
@@ -445,9 +555,24 @@
        "l": 2
       },
       {
+       "t": "\"Which conclusions are true?\" — the all-diagrams method 📗 School-book extra",
+       "h": "site/read/maths/ch03-detail.html#which-conclusions-are-true-the-all-diagrams-meth",
+       "l": 2
+      },
+      {
        "t": "3.3 Blood Relations",
        "h": "site/read/maths/ch03-detail.html#3-3-blood-relations",
        "l": 1
+      },
+      {
+       "t": "\"Who\" chains and family puzzles 📗 School-book extra",
+       "h": "site/read/maths/ch03-detail.html#who-chains-and-family-puzzles-school-book-extra",
+       "l": 2
+      },
+      {
+       "t": "More relation names 📗 School-book extra",
+       "h": "site/read/maths/ch03-detail.html#more-relation-names-school-book-extra",
+       "l": 2
       },
       {
        "t": "3.4 Coding – Decoding",
@@ -457,6 +582,66 @@
       {
        "t": "Alphabet positions (must know)",
        "h": "site/read/maths/ch03-detail.html#alphabet-positions-must-know",
+       "l": 2
+      },
+      {
+       "t": "More coding patterns 📗 School-book extra",
+       "h": "site/read/maths/ch03-detail.html#more-coding-patterns-school-book-extra",
+       "l": 2
+      },
+      {
+       "t": "Letter arithmetic (coding for digits) 📗 School-book extra",
+       "h": "site/read/maths/ch03-detail.html#letter-arithmetic-coding-for-digits-school-book-",
+       "l": 2
+      },
+      {
+       "t": "3.5 Mathematical Reasoning — Statements, Connectives & Truth Tables 📗 School-book extra",
+       "h": "site/read/maths/ch03-detail.html#3-5-mathematical-reasoning-statements-connective",
+       "l": 1
+      },
+      {
+       "t": "Statements (propositions)",
+       "h": "site/read/maths/ch03-detail.html#statements-propositions",
+       "l": 2
+      },
+      {
+       "t": "Negation (~p)",
+       "h": "site/read/maths/ch03-detail.html#negation-p",
+       "l": 2
+      },
+      {
+       "t": "Compound statements: \"and\" (∧), \"or\" (∨)",
+       "h": "site/read/maths/ch03-detail.html#compound-statements-and-or",
+       "l": 2
+      },
+      {
+       "t": "Negating \"and\" / \"or\" (De Morgan)",
+       "h": "site/read/maths/ch03-detail.html#negating-and-or-de-morgan",
+       "l": 2
+      },
+      {
+       "t": "Quantifiers: \"for every\" (∀), \"there exists\" (∃)",
+       "h": "site/read/maths/ch03-detail.html#quantifiers-for-every-there-exists",
+       "l": 2
+      },
+      {
+       "t": "Conditional \"If p, then q\" (p → q)",
+       "h": "site/read/maths/ch03-detail.html#conditional-if-p-then-q-p-q",
+       "l": 2
+      },
+      {
+       "t": "Converse, inverse (opposite) and contrapositive",
+       "h": "site/read/maths/ch03-detail.html#converse-inverse-opposite-and-contrapositive",
+       "l": 2
+      },
+      {
+       "t": "Biconditional \"p if and only if q\" (p ↔ q)",
+       "h": "site/read/maths/ch03-detail.html#biconditional-p-if-and-only-if-q-p-q",
+       "l": 2
+      },
+      {
+       "t": "Truth tables, tautology, contradiction, equivalence",
+       "h": "site/read/maths/ch03-detail.html#truth-tables-tautology-contradiction-equivalence",
        "l": 2
       }
      ]
@@ -472,19 +657,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_cheat.pdf",
        "ext": "pdf",
-       "kb": 474,
+       "kb": 500,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_detail.pdf",
        "ext": "pdf",
-       "kb": 1305,
-       "pages": 13
+       "kb": 1580,
+       "pages": 19
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch04_quick.pdf",
        "ext": "pdf",
-       "kb": 97,
+       "kb": 119,
        "pages": 1
       }
      },
@@ -529,14 +714,29 @@
        "l": 1
       },
       {
+       "t": "Long lists and membership by a property 📗 School-book extra",
+       "h": "site/read/maths/ch04-detail.html#long-lists-and-membership-by-a-property-school-b",
+       "l": 2
+      },
+      {
        "t": "4.3 Types of Sets",
        "h": "site/read/maths/ch04-detail.html#4-3-types-of-sets",
        "l": 1
       },
       {
+       "t": "More about types; finding equal sets 📗 School-book extra",
+       "h": "site/read/maths/ch04-detail.html#more-about-types-finding-equal-sets-school-book-",
+       "l": 2
+      },
+      {
        "t": "4.4 Subsets, Power Set, Universal Set",
        "h": "site/read/maths/ch04-detail.html#4-4-subsets-power-set-universal-set",
        "l": 1
+      },
+      {
+       "t": "Superset, proper and improper subsets 📗 School-book extra",
+       "h": "site/read/maths/ch04-detail.html#superset-proper-and-improper-subsets-school-book",
+       "l": 2
       },
       {
        "t": "Power set",
@@ -551,6 +751,11 @@
       {
        "t": "Table 4.1 — Summary of intervals",
        "h": "site/read/maths/ch04-detail.html#table-4-1-summary-of-intervals",
+       "l": 2
+      },
+      {
+       "t": "Interval names and A − B on the real line 📗 School-book extra",
+       "h": "site/read/maths/ch04-detail.html#interval-names-and-a-b-on-the-real-line-school-b",
        "l": 2
       },
       {
@@ -569,13 +774,28 @@
        "l": 2
       },
       {
+       "t": "More school-test types on operations 📗 School-book extra",
+       "h": "site/read/maths/ch04-detail.html#more-school-test-types-on-operations-school-book",
+       "l": 2
+      },
+      {
        "t": "4.8 Practical Problems on Operations on Sets (Counting)",
        "h": "site/read/maths/ch04-detail.html#4-8-practical-problems-on-operations-on-sets-cou",
        "l": 1
       },
       {
+       "t": "More counting types in school tests 📗 School-book extra",
+       "h": "site/read/maths/ch04-detail.html#more-counting-types-in-school-tests-school-book-",
+       "l": 2
+      },
+      {
        "t": "MCQ & Assertion–Reason practice (book)",
        "h": "site/read/maths/ch04-detail.html#mcq-assertion-reason-practice-book",
+       "l": 2
+      },
+      {
+       "t": "Fill in the blanks 📗 School-book extra",
+       "h": "site/read/maths/ch04-detail.html#fill-in-the-blanks-school-book-extra",
        "l": 2
       }
      ]
@@ -591,19 +811,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_cheat.pdf",
        "ext": "pdf",
-       "kb": 367,
+       "kb": 403,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_detail.pdf",
        "ext": "pdf",
-       "kb": 945,
-       "pages": 6
+       "kb": 1163,
+       "pages": 10
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch05_quick.pdf",
        "ext": "pdf",
-       "kb": 83,
+       "kb": 107,
        "pages": 1
       }
      },
@@ -643,9 +863,19 @@
        "l": 1
       },
       {
+       "t": "Ordered pairs: two more question types 📗 School-book extra",
+       "h": "site/read/maths/ch05-detail.html#ordered-pairs-two-more-question-types-school-boo",
+       "l": 2
+      },
+      {
        "t": "5.2 Cartesian Product of Two Sets",
        "h": "site/read/maths/ch05-detail.html#5-2-cartesian-product-of-two-sets",
        "l": 1
+      },
+      {
+       "t": "Pairs with a condition; B × A from A × B 📗 School-book extra",
+       "h": "site/read/maths/ch05-detail.html#pairs-with-a-condition-b-a-from-a-b-school-book-",
+       "l": 2
       },
       {
        "t": "5.3 Relations",
@@ -658,14 +888,29 @@
        "l": 2
       },
       {
+       "t": "Relations given by an equation; finding the rule 📗 School-book extra",
+       "h": "site/read/maths/ch05-detail.html#relations-given-by-an-equation-finding-the-rule-",
+       "l": 2
+      },
+      {
        "t": "5.4 Types of Relations",
        "h": "site/read/maths/ch05-detail.html#5-4-types-of-relations",
        "l": 1
       },
       {
+       "t": "Reflexive, symmetric, transitive and equivalence relations 📗 School-book extra",
+       "h": "site/read/maths/ch05-detail.html#reflexive-symmetric-transitive-and-equivalence-r",
+       "l": 2
+      },
+      {
        "t": "Practice — every question type in the book",
        "h": "site/read/maths/ch05-detail.html#practice-every-question-type-in-the-book",
        "l": 1
+      },
+      {
+       "t": "Fill in the blanks 📗 School-book extra",
+       "h": "site/read/maths/ch05-detail.html#fill-in-the-blanks-school-book-extra",
+       "l": 2
       }
      ]
     },
@@ -680,19 +925,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_cheat.pdf",
        "ext": "pdf",
-       "kb": 808,
+       "kb": 844,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_detail.pdf",
        "ext": "pdf",
-       "kb": 1309,
-       "pages": 15
+       "kb": 1597,
+       "pages": 24
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch06_quick.pdf",
        "ext": "pdf",
-       "kb": 79,
+       "kb": 91,
        "pages": 1
       }
      },
@@ -737,9 +982,19 @@
        "l": 2
       },
       {
+       "t": "Sequences given by a formula or by a rule; ∑ notation 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#sequences-given-by-a-formula-or-by-a-rule-notati",
+       "l": 2
+      },
+      {
        "t": "2. Arithmetic Progression — recap from Class X (used throughout the book)",
        "h": "site/read/maths/ch06-detail.html#2-arithmetic-progression-recap-from-class-x-used",
        "l": 1
+      },
+      {
+       "t": "More A.P. tools for school tests 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#more-a-p-tools-for-school-tests-school-book-extr",
+       "l": 2
       },
       {
        "t": "3. Arithmetic Mean (6.2)",
@@ -747,14 +1002,29 @@
        "l": 1
       },
       {
+       "t": "Each A.M. in terms of a and b; A.M. identities 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#each-a-m-in-terms-of-a-and-b-a-m-identities-scho",
+       "l": 2
+      },
+      {
        "t": "4. Geometric Progression — Definition & General Term (6.3.1, 6.3.2)",
        "h": "site/read/maths/ch06-detail.html#4-geometric-progression-definition-general-term-",
        "l": 1
       },
       {
+       "t": "More G.P. tools for school tests 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#more-g-p-tools-for-school-tests-school-book-extr",
+       "l": 2
+      },
+      {
        "t": "5. Selection of Terms of a G.P. (6.3.3)",
        "h": "site/read/maths/ch06-detail.html#5-selection-of-terms-of-a-g-p-6-3-3",
        "l": 1
+      },
+      {
+       "t": "Sum of products in pairs; product of all the terms 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#sum-of-products-in-pairs-product-of-all-the-term",
+       "l": 2
       },
       {
        "t": "6. Sum of n Terms of a G.P. (6.3.4)",
@@ -767,9 +1037,19 @@
        "l": 2
       },
       {
+       "t": "More sum tools: last term, ratios of sums, ∑ with k 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#more-sum-tools-last-term-ratios-of-sums-with-k-s",
+       "l": 2
+      },
+      {
        "t": "7. Geometric Mean (6.3.5)",
        "h": "site/read/maths/ch06-detail.html#7-geometric-mean-6-3-5",
        "l": 1
+      },
+      {
+       "t": "Each G.M. in terms of a and b; mixed A.M.–G.M. results 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#each-g-m-in-terms-of-a-and-b-mixed-a-m-g-m-resul",
+       "l": 2
       },
       {
        "t": "8. Relationship between A.M. and G.M. (6.4)",
@@ -777,9 +1057,19 @@
        "l": 1
       },
       {
+       "t": "Least value using A.M. ≥ G.M. 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#least-value-using-a-m-g-m-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "9. Infinite Geometric Progression (6.5)",
        "h": "site/read/maths/ch06-detail.html#9-infinite-geometric-progression-6-5",
        "l": 1
+      },
+      {
+       "t": "Infinite products, \"each term = k × the rest\", never reaching a target 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#infinite-products-each-term-k-the-rest-never-rea",
+       "l": 2
       },
       {
        "t": "10. Applications (Growth, Depreciation, Finance, Physics)",
@@ -792,6 +1082,11 @@
        "l": 1
       },
       {
+       "t": "More \"prove that\" types 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#more-prove-that-types-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "12. Assertion–Reason (book style)",
        "h": "site/read/maths/ch06-detail.html#12-assertion-reason-book-style",
        "l": 1
@@ -800,6 +1095,11 @@
        "t": "13. Book MCQs — answer key with one-line reasons",
        "h": "site/read/maths/ch06-detail.html#13-book-mcqs-answer-key-with-one-line-reasons",
        "l": 1
+      },
+      {
+       "t": "School-test patterns: fill in the blanks and new MCQ types 📗 School-book extra",
+       "h": "site/read/maths/ch06-detail.html#school-test-patterns-fill-in-the-blanks-and-new-",
+       "l": 2
       },
       {
        "t": "14. A.P. vs G.P. at a glance",
@@ -818,25 +1118,25 @@
      "num": 7,
      "title": "Calculus",
      "unit": "Chapter 7 · Unit III Calculus",
-     "sub": "functions · domain & range · types & graphs · operations & composition · limits (LHL/RHL, methods, standard limits) · continuity · derivative (first principle) · algebra of derivatives · chain rule · applications",
+     "sub": "functions · domain & range · types & graphs · operations & composition · limits (LHL/RHL, methods, standard limits) · continuity · derivative (first principle) · algebra of derivatives · chain rule · applications · 📗 [x] equations · implicit, logarithmic & parametric differentiation · second derivative · rates · tangents",
      "marks": "Unit III · 12 marks",
      "files": {
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_cheat.pdf",
        "ext": "pdf",
-       "kb": 483,
+       "kb": 522,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_detail.pdf",
        "ext": "pdf",
-       "kb": 2082,
-       "pages": 21
+       "kb": 2445,
+       "pages": 30
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch07_quick.pdf",
        "ext": "pdf",
-       "kb": 53,
+       "kb": 60,
        "pages": 1
       }
      },
@@ -903,14 +1203,29 @@
        "l": 2
       },
       {
+       "t": "Functions as ordered pairs · real functions · equal functions · range by algebra 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#functions-as-ordered-pairs-real-functions-equal-",
+       "l": 2
+      },
+      {
        "t": "2. Types of functions & their graphs (7.1.3)",
        "h": "site/read/maths/ch07-detail.html#2-types-of-functions-their-graphs-7-1-3",
        "l": 1
       },
       {
+       "t": "Greatest-integer equations, log laws and \"prove that\" identities 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#greatest-integer-equations-log-laws-and-prove-th",
+       "l": 2
+      },
+      {
        "t": "3. Operations on functions & composite functions (7.1.4–7.1.5)",
        "h": "site/read/maths/ch07-detail.html#3-operations-on-functions-composite-functions-7-",
        "l": 1
+      },
+      {
+       "t": "More operations: cf, fn, 1/f, fof, gog, functions given as pairs 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#more-operations-cf-fn-1-f-fof-gog-functions-give",
+       "l": 2
       },
       {
        "t": "4. Limit of a function (7.2.1)",
@@ -948,9 +1263,19 @@
        "l": 2
       },
       {
+       "t": "More limit tools: neighbourhoods, ∞ − ∞, fractional powers, more e/log forms 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#more-limit-tools-neighbourhoods-fractional-power",
+       "l": 2
+      },
+      {
        "t": "5. Continuity of a function (7.2.2)",
        "h": "site/read/maths/ch07-detail.html#5-continuity-of-a-function-7-2-2",
        "l": 1
+      },
+      {
+       "t": "Left/right continuity · removable or not · \"find k\" with a standard limit 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#left-right-continuity-removable-or-not-find-k-wi",
+       "l": 2
       },
       {
        "t": "6. Differentiation — instantaneous rate of change (7.3)",
@@ -968,14 +1293,54 @@
        "l": 2
       },
       {
+       "t": "Derivative at a point, left/right derivatives, notation 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#derivative-at-a-point-left-right-derivatives-not",
+       "l": 2
+      },
+      {
        "t": "7. Algebra of derivatives (7.4)",
        "h": "site/read/maths/ch07-detail.html#7-algebra-of-derivatives-7-4",
        "l": 1
       },
       {
+       "t": "7A. More ways to differentiate — implicit, logarithmic, parametric, second order 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#7a-more-ways-to-differentiate-implicit-logarithm",
+       "l": 1
+      },
+      {
+       "t": "1. Implicit differentiation",
+       "h": "site/read/maths/ch07-detail.html#1-implicit-differentiation",
+       "l": 2
+      },
+      {
+       "t": "2. Logarithmic differentiation",
+       "h": "site/read/maths/ch07-detail.html#2-logarithmic-differentiation",
+       "l": 2
+      },
+      {
+       "t": "3. Parametric form · one function with respect to another",
+       "h": "site/read/maths/ch07-detail.html#3-parametric-form-one-function-with-respect-to-a",
+       "l": 2
+      },
+      {
+       "t": "4. Second-order derivative",
+       "h": "site/read/maths/ch07-detail.html#4-second-order-derivative",
+       "l": 2
+      },
+      {
        "t": "8. Applications of differentiation (business & real life)",
        "h": "site/read/maths/ch07-detail.html#8-applications-of-differentiation-business-real-",
        "l": 1
+      },
+      {
+       "t": "Rate of change with time (related rates) 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#rate-of-change-with-time-related-rates-school-bo",
+       "l": 2
+      },
+      {
+       "t": "Tangents: slope, angle, equation 📗 School-book extra",
+       "h": "site/read/maths/ch07-detail.html#tangents-slope-angle-equation-school-book-extra",
+       "l": 2
       },
       {
        "t": "9. Book's MCQ & Assertion–Reason practice — solved",
@@ -989,25 +1354,25 @@
      "num": 8,
      "title": "Combinatorics",
      "unit": "Chapter 8 · Unit IV Combinatorics & Probability",
-     "sub": "Factorial · Fundamental principle of counting · Permutations (distinct, repetition, identical, restricted) · Combinations · Combinations with repetition",
+     "sub": "Factorial · Fundamental principle of counting · Permutations (distinct, repetition, identical, restricted) · Combinations · Combinations with repetition · Circular arrangements and distributions",
      "marks": "Unit IV · 10 marks",
      "files": {
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_cheat.pdf",
        "ext": "pdf",
-       "kb": 381,
+       "kb": 404,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_detail.pdf",
        "ext": "pdf",
-       "kb": 1398,
-       "pages": 14
+       "kb": 1720,
+       "pages": 23
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch08_quick.pdf",
        "ext": "pdf",
-       "kb": 87,
+       "kb": 97,
        "pages": 1
       }
      },
@@ -1057,6 +1422,11 @@
        "l": 1
       },
       {
+       "t": "More product-rule patterns 📗 School-book extra",
+       "h": "site/read/maths/ch08-detail.html#more-product-rule-patterns-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "8.3 Permutations",
        "h": "site/read/maths/ch08-detail.html#8-3-permutations",
        "l": 1
@@ -1067,13 +1437,33 @@
        "l": 2
       },
       {
+       "t": "Distributions and yes/no choices — \"each object chooses\" 📗 School-book extra",
+       "h": "site/read/maths/ch08-detail.html#distributions-and-yes-no-choices-each-object-cho",
+       "l": 2
+      },
+      {
        "t": "Restricted permutations — the standard techniques",
        "h": "site/read/maths/ch08-detail.html#restricted-permutations-the-standard-techniques",
        "l": 2
       },
       {
+       "t": "More restrictions the school tests ask 📗 School-book extra",
+       "h": "site/read/maths/ch08-detail.html#more-restrictions-the-school-tests-ask-school-bo",
+       "l": 2
+      },
+      {
        "t": "8.3.2 When all objects are not different (identical objects)",
        "h": "site/read/maths/ch08-detail.html#8-3-2-when-all-objects-are-not-different-identic",
+       "l": 2
+      },
+      {
+       "t": "Repeated letters with a condition 📗 School-book extra",
+       "h": "site/read/maths/ch08-detail.html#repeated-letters-with-a-condition-school-book-ex",
+       "l": 2
+      },
+      {
+       "t": "8.3.3 Circular permutations — the full method 📗 School-book extra",
+       "h": "site/read/maths/ch08-detail.html#8-3-3-circular-permutations-the-full-method-scho",
        "l": 2
       },
       {
@@ -1087,8 +1477,18 @@
        "l": 2
       },
       {
+       "t": "Solving for n or r — more patterns 📗 School-book extra",
+       "h": "site/read/maths/ch08-detail.html#solving-for-n-or-r-more-patterns-school-book-ext",
+       "l": 2
+      },
+      {
        "t": "Selection problems",
        "h": "site/read/maths/ch08-detail.html#selection-problems",
+       "l": 2
+      },
+      {
+       "t": "Always in, always out, \"at most\", \"exactly one\" 📗 School-book extra",
+       "h": "site/read/maths/ch08-detail.html#always-in-always-out-at-most-exactly-one-school-",
        "l": 2
       },
       {
@@ -1120,6 +1520,11 @@
        "t": "Case studies (book style)",
        "h": "site/read/maths/ch08-detail.html#case-studies-book-style",
        "l": 2
+      },
+      {
+       "t": "School-test question types: fill in the blank, MCQ, prove that 📗 School-book extra",
+       "h": "site/read/maths/ch08-detail.html#school-test-question-types-fill-in-the-blank-mcq",
+       "l": 2
       }
      ]
     },
@@ -1134,19 +1539,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_cheat.pdf",
        "ext": "pdf",
-       "kb": 914,
+       "kb": 1094,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_detail.pdf",
        "ext": "pdf",
-       "kb": 1240,
-       "pages": 10
+       "kb": 1624,
+       "pages": 19
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch09_quick.pdf",
        "ext": "pdf",
-       "kb": 81,
+       "kb": 95,
        "pages": 1
       }
      },
@@ -1191,9 +1596,34 @@
        "l": 2
       },
       {
+       "t": "More sample-space patterns 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#more-sample-space-patterns-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "2. Event and its Probability (9.2)",
        "h": "site/read/maths/ch09-detail.html#2-event-and-its-probability-9-2",
        "l": 1
+      },
+      {
+       "t": "Kinds of events; events in words and in sets 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#kinds-of-events-events-in-words-and-in-sets-scho",
+       "l": 2
+      },
+      {
+       "t": "Axiomatic approach to probability 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#axiomatic-approach-to-probability-school-book-ex",
+       "l": 2
+      },
+      {
+       "t": "Odds in favour and odds against 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#odds-in-favour-and-odds-against-school-book-extr",
+       "l": 2
+      },
+      {
+       "t": "Probability by counting — using P and C 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#probability-by-counting-using-p-and-c-school-boo",
+       "l": 2
       },
       {
        "t": "3. Types of Events (9.2.1, 9.2.2)",
@@ -1221,13 +1651,38 @@
        "l": 1
       },
       {
+       "t": "More laws: subsets, \"neither / not both\", three events 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#more-laws-subsets-neither-not-both-three-events-",
+       "l": 2
+      },
+      {
        "t": "5. Conditional Probability (9.3)",
        "h": "site/read/maths/ch09-detail.html#5-conditional-probability-9-3",
        "l": 1
       },
       {
+       "t": "Properties of conditional probability 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#properties-of-conditional-probability-school-boo",
+       "l": 2
+      },
+      {
        "t": "Case studies (book Q23–Q26)",
        "h": "site/read/maths/ch09-detail.html#case-studies-book-q23-q26",
+       "l": 2
+      },
+      {
+       "t": "5A. Multiplication rule for more events; more on independence 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#5a-multiplication-rule-for-more-events-more-on-i",
+       "l": 1
+      },
+      {
+       "t": "5B. Law of total probability and Bayes' theorem 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#5b-law-of-total-probability-and-bayes-theorem-sc",
+       "l": 1
+      },
+      {
+       "t": "School-test question types: fill in the blank, MCQ, show that 📗 School-book extra",
+       "h": "site/read/maths/ch09-detail.html#school-test-question-types-fill-in-the-blank-mcq",
        "l": 2
       },
       {
@@ -1253,19 +1708,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_cheat.pdf",
        "ext": "pdf",
-       "kb": 358,
-       "pages": 1
+       "kb": 417,
+       "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_detail.pdf",
        "ext": "pdf",
-       "kb": 1406,
-       "pages": 10
+       "kb": 1941,
+       "pages": 23
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch10_quick.pdf",
        "ext": "pdf",
-       "kb": 86,
+       "kb": 98,
        "pages": 1
       }
      },
@@ -1299,6 +1754,41 @@
       "answers": "site/read/maths/ch10-answers.html"
      },
      "topics": [
+      {
+       "t": "10.A Data, variables and scales of measurement 📗 School-book extra",
+       "h": "site/read/maths/ch10-detail.html#10-a-data-variables-and-scales-of-measurement-sc",
+       "l": 1
+      },
+      {
+       "t": "10.B Presenting data — pie chart, bar graph, histogram, frequency polygon 📗 School-book extra",
+       "h": "site/read/maths/ch10-detail.html#10-b-presenting-data-pie-chart-bar-graph-histogr",
+       "l": 1
+      },
+      {
+       "t": "Pie chart (circle graph)",
+       "h": "site/read/maths/ch10-detail.html#pie-chart-circle-graph",
+       "l": 2
+      },
+      {
+       "t": "Bar graph",
+       "h": "site/read/maths/ch10-detail.html#bar-graph",
+       "l": 2
+      },
+      {
+       "t": "Histogram",
+       "h": "site/read/maths/ch10-detail.html#histogram",
+       "l": 2
+      },
+      {
+       "t": "Frequency polygon",
+       "h": "site/read/maths/ch10-detail.html#frequency-polygon",
+       "l": 2
+      },
+      {
+       "t": "10.C Averages — mean, median, mode (measures of central tendency) 📗 School-book extra",
+       "h": "site/read/maths/ch10-detail.html#10-c-averages-mean-median-mode-measures-of-centr",
+       "l": 1
+      },
       {
        "t": "10.1 Dispersion",
        "h": "site/read/maths/ch10-detail.html#10-1-dispersion",
@@ -1345,8 +1835,33 @@
        "l": 2
       },
       {
+       "t": "Two missing observations; \"prove that\" questions 📗 School-book extra",
+       "h": "site/read/maths/ch10-detail.html#two-missing-observations-prove-that-questions-sc",
+       "l": 2
+      },
+      {
        "t": "Comparing the measures (book's \"Use of measures\" + summary)",
        "h": "site/read/maths/ch10-detail.html#comparing-the-measures-book-s-use-of-measures-su",
+       "l": 2
+      },
+      {
+       "t": "10.D Moments, skewness and kurtosis 📗 School-book extra",
+       "h": "site/read/maths/ch10-detail.html#10-d-moments-skewness-and-kurtosis-school-book-e",
+       "l": 1
+      },
+      {
+       "t": "Central moments",
+       "h": "site/read/maths/ch10-detail.html#central-moments",
+       "l": 2
+      },
+      {
+       "t": "Skewness",
+       "h": "site/read/maths/ch10-detail.html#skewness",
+       "l": 2
+      },
+      {
+       "t": "Kurtosis",
+       "h": "site/read/maths/ch10-detail.html#kurtosis",
        "l": 2
       },
       {
@@ -1363,6 +1878,11 @@
        "t": "10.3.2 Percentile rank — grouped data",
        "h": "site/read/maths/ch10-detail.html#10-3-2-percentile-rank-grouped-data",
        "l": 2
+      },
+      {
+       "t": "10.3.3 Quartile rank 📗 School-book extra",
+       "h": "site/read/maths/ch10-detail.html#10-3-3-quartile-rank-school-book-extra",
+       "l": 2
       }
      ]
     },
@@ -1377,19 +1897,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_cheat.pdf",
        "ext": "pdf",
-       "kb": 946,
-       "pages": 1
+       "kb": 984,
+       "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_detail.pdf",
        "ext": "pdf",
-       "kb": 1545,
-       "pages": 10
+       "kb": 1691,
+       "pages": 12
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch11_quick.pdf",
        "ext": "pdf",
-       "kb": 76,
+       "kb": 84,
        "pages": 1
       }
      },
@@ -1434,6 +1954,11 @@
        "l": 1
       },
       {
+       "t": "2A. Covariance 📗 School-book extra",
+       "h": "site/read/maths/ch11-detail.html#2a-covariance-school-book-extra",
+       "l": 1
+      },
+      {
        "t": "3. Karl Pearson’s coefficient of correlation (product-moment r)",
        "h": "site/read/maths/ch11-detail.html#3-karl-pearson-s-coefficient-of-correlation-prod",
        "l": 1
@@ -1454,6 +1979,11 @@
        "l": 2
       },
       {
+       "t": "Missing value from the means 📗 School-book extra",
+       "h": "site/read/maths/ch11-detail.html#missing-value-from-the-means-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "4. Spearman’s rank correlation coefficient (rs)",
        "h": "site/read/maths/ch11-detail.html#4-spearman-s-rank-correlation-coefficient-rs",
        "l": 1
@@ -1461,6 +1991,11 @@
       {
        "t": "Steps",
        "h": "site/read/maths/ch11-detail.html#steps",
+       "l": 2
+      },
+      {
+       "t": "Correcting a wrong rank difference; comment and other factors 📗 School-book extra",
+       "h": "site/read/maths/ch11-detail.html#correcting-a-wrong-rank-difference-comment-and-o",
        "l": 2
       },
       {
@@ -1486,19 +2021,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_cheat.pdf",
        "ext": "pdf",
-       "kb": 914,
+       "kb": 916,
        "pages": 1
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_detail.pdf",
        "ext": "pdf",
-       "kb": 1402,
+       "kb": 1421,
        "pages": 11
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch12_quick.pdf",
        "ext": "pdf",
-       "kb": 74,
+       "kb": 75,
        "pages": 1
       }
      },
@@ -1600,19 +2135,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_cheat.pdf",
        "ext": "pdf",
-       "kb": 359,
+       "kb": 379,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_detail.pdf",
        "ext": "pdf",
-       "kb": 1205,
-       "pages": 12
+       "kb": 1499,
+       "pages": 20
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch13_quick.pdf",
        "ext": "pdf",
-       "kb": 82,
+       "kb": 91,
        "pages": 1
       }
      },
@@ -1673,9 +2208,39 @@
        "l": 1
       },
       {
+       "t": "Year-by-year method, part-repayments and tax on interest 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#year-by-year-method-part-repayments-and-tax-on-i",
+       "l": 2
+      },
+      {
+       "t": "Changing rates, SI then CI, and part of a year 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#changing-rates-si-then-ci-and-part-of-a-year-sch",
+       "l": 2
+      },
+      {
+       "t": "Rate, time or sum by hand 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#rate-time-or-sum-by-hand-school-book-extra",
+       "l": 2
+      },
+      {
+       "t": "Working back from two interest figures 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#working-back-from-two-interest-figures-school-bo",
+       "l": 2
+      },
+      {
+       "t": "Present value of a single sum (discounting) 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#present-value-of-a-single-sum-discounting-school",
+       "l": 2
+      },
+      {
        "t": "4. Effective Rate of Interest (13.1.3)",
        "h": "site/read/maths/ch13-detail.html#4-effective-rate-of-interest-13-1-3",
        "l": 1
+      },
+      {
+       "t": "Equivalent rates; nominal rate for any compounding 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#equivalent-rates-nominal-rate-for-any-compoundin",
+       "l": 2
       },
       {
        "t": "5. Annuities (13.2)",
@@ -1685,6 +2250,11 @@
       {
        "t": "13.2.1 Types of annuities (based on when the payment is made)",
        "h": "site/read/maths/ch13-detail.html#13-2-1-types-of-annuities-based-on-when-the-paym",
+       "l": 2
+      },
+      {
+       "t": "Classification by the term of payment 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#classification-by-the-term-of-payment-school-boo",
        "l": 2
       },
       {
@@ -1698,9 +2268,24 @@
        "l": 2
       },
       {
+       "t": "Loans repaid in equal instalments 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#loans-repaid-in-equal-instalments-school-book-ex",
+       "l": 2
+      },
+      {
+       "t": "13.2.4 Net present value (NPV) 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#13-2-4-net-present-value-npv-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "6. Practice set — book's case-study, MCQ & A-R types",
        "h": "site/read/maths/ch13-detail.html#6-practice-set-book-s-case-study-mcq-a-r-types",
        "l": 1
+      },
+      {
+       "t": "School-test question types: fill in the blanks, MCQ 📗 School-book extra",
+       "h": "site/read/maths/ch13-detail.html#school-test-question-types-fill-in-the-blanks-mc",
+       "l": 2
       }
      ]
     },
@@ -1715,19 +2300,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_cheat.pdf",
        "ext": "pdf",
-       "kb": 396,
+       "kb": 445,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_detail.pdf",
        "ext": "pdf",
-       "kb": 1396,
-       "pages": 12
+       "kb": 1623,
+       "pages": 20
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch14_quick.pdf",
        "ext": "pdf",
-       "kb": 101,
+       "kb": 106,
        "pages": 1
       }
      },
@@ -1772,6 +2357,11 @@
        "l": 1
       },
       {
+       "t": "Words school questions use · taxes GST replaced · why GST 📗 School-book extra",
+       "h": "site/read/maths/ch14-detail.html#words-school-questions-use-taxes-gst-replaced-wh",
+       "l": 2
+      },
+      {
        "t": "Input Tax Credit (ITC) — the heart of GST",
        "h": "site/read/maths/ch14-detail.html#input-tax-credit-itc-the-heart-of-gst",
        "l": 2
@@ -1792,6 +2382,16 @@
        "l": 2
       },
       {
+       "t": "GST along a chain of sellers — profit, discounts and who pays what 📗 School-book extra",
+       "h": "site/read/maths/ch14-detail.html#gst-along-a-chain-of-sellers-profit-discounts-an",
+       "l": 2
+      },
+      {
+       "t": "Working backwards with GST 📗 School-book extra",
+       "h": "site/read/maths/ch14-detail.html#working-backwards-with-gst-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "3. Income Tax (14.1.3)",
        "h": "site/read/maths/ch14-detail.html#3-income-tax-14-1-3",
        "l": 1
@@ -1799,6 +2399,11 @@
       {
        "t": "Steps to calculate income tax (book)",
        "h": "site/read/maths/ch14-detail.html#steps-to-calculate-income-tax-book",
+       "l": 2
+      },
+      {
+       "t": "The old regime: deductions, slabs and the full method 📗 School-book extra",
+       "h": "site/read/maths/ch14-detail.html#the-old-regime-deductions-slabs-and-the-full-met",
        "l": 2
       },
       {
@@ -1825,6 +2430,11 @@
        "t": "5. MCQ & Assertion–Reason (book)",
        "h": "site/read/maths/ch14-detail.html#5-mcq-assertion-reason-book",
        "l": 1
+      },
+      {
+       "t": "School-test question types: an MCQ set on one story, fill in the blanks 📗 School-book extra",
+       "h": "site/read/maths/ch14-detail.html#school-test-question-types-an-mcq-set-on-one-sto",
+       "l": 2
       }
      ]
     },
@@ -1839,19 +2449,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_cheat.pdf",
        "ext": "pdf",
-       "kb": 604,
-       "pages": 1
+       "kb": 647,
+       "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_detail.pdf",
        "ext": "pdf",
-       "kb": 1478,
-       "pages": 10
+       "kb": 1855,
+       "pages": 21
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch15_quick.pdf",
        "ext": "pdf",
-       "kb": 72,
+       "kb": 79,
        "pages": 1
       }
      },
@@ -1897,6 +2507,21 @@
        "l": 1
       },
       {
+       "t": "0.1 Section formula — external division and the k : 1 method 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#0-1-section-formula-external-division-and-the-k-",
+       "l": 2
+      },
+      {
+       "t": "0.2 Distance-formula question types 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#0-2-distance-formula-question-types-school-book-",
+       "l": 2
+      },
+      {
+       "t": "0.3 Missing vertices, centres of a triangle, areas 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#0-3-missing-vertices-centres-of-a-triangle-areas",
+       "l": 2
+      },
+      {
        "t": "1. Straight line & its equation (15.1)",
        "h": "site/read/maths/ch15-detail.html#1-straight-line-its-equation-15-1",
        "l": 1
@@ -1912,8 +2537,23 @@
        "l": 2
       },
       {
+       "t": "2.1A Slope ↔ inclination both ways 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#2-1a-slope-inclination-both-ways-school-book-ext",
+       "l": 2
+      },
+      {
        "t": "2.2 Parallel and perpendicular lines (15.2.1, 15.2.2)",
        "h": "site/read/maths/ch15-detail.html#2-2-parallel-and-perpendicular-lines-15-2-1-15-2",
+       "l": 2
+      },
+      {
+       "t": "2.3 \"Using slopes, show that …\" 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#2-3-using-slopes-show-that-school-book-extra",
+       "l": 2
+      },
+      {
+       "t": "2.4 Angle between two lines 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#2-4-angle-between-two-lines-school-book-extra",
        "l": 2
       },
       {
@@ -1942,6 +2582,16 @@
        "l": 2
       },
       {
+       "t": "8A. Slope with x-intercept, signs of intercepts, intercept problems 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#8a-slope-with-x-intercept-signs-of-intercepts-in",
+       "l": 2
+      },
+      {
+       "t": "8B. Normal (perpendicular) form 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#8b-normal-perpendicular-form-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "9. General form — Theorem",
        "h": "site/read/maths/ch15-detail.html#9-general-form-theorem",
        "l": 2
@@ -1952,9 +2602,24 @@
        "l": 2
       },
       {
+       "t": "9A. General form → normal form, and quick facts 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#9a-general-form-normal-form-and-quick-facts-scho",
+       "l": 2
+      },
+      {
        "t": "Worked examples (book & exercise types)",
        "h": "site/read/maths/ch15-detail.html#worked-examples-book-exercise-types",
        "l": 2
+      },
+      {
+       "t": "3A. Two or more lines: meeting point, concurrency, foot and image 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#3a-two-or-more-lines-meeting-point-concurrency-f",
+       "l": 1
+      },
+      {
+       "t": "3B. Distance of a point from a line; distance between parallel lines 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#3b-distance-of-a-point-from-a-line-distance-betw",
+       "l": 1
       },
       {
        "t": "4. Applications — economics & business",
@@ -1964,6 +2629,11 @@
       {
        "t": "Case studies (book Practice Q11–Q14)",
        "h": "site/read/maths/ch15-detail.html#case-studies-book-practice-q11-q14",
+       "l": 2
+      },
+      {
+       "t": "Fill in the blanks and MCQ patterns 📗 School-book extra",
+       "h": "site/read/maths/ch15-detail.html#fill-in-the-blanks-and-mcq-patterns-school-book-",
        "l": 2
       },
       {
@@ -1984,19 +2654,19 @@
       "cheat": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_cheat.pdf",
        "ext": "pdf",
-       "kb": 513,
-       "pages": 1
+       "kb": 610,
+       "pages": 2
       },
       "detail": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_detail.pdf",
        "ext": "pdf",
-       "kb": 1437,
-       "pages": 10
+       "kb": 1821,
+       "pages": 19
       },
       "quick": {
        "path": "CBSE-11/Applied-Maths/Study-Guides/chapter-pdfs/ch16_quick.pdf",
        "ext": "pdf",
-       "kb": 83,
+       "kb": 91,
        "pages": 1
       }
      },
@@ -2042,6 +2712,11 @@
        "l": 1
       },
       {
+       "t": "Where circles and parabolas come from: sections of a cone 📗 School-book extra",
+       "h": "site/read/maths/ch16-detail.html#where-circles-and-parabolas-come-from-sections-o",
+       "l": 2
+      },
+      {
        "t": "16.1.1 Standard form (centre at origin)",
        "h": "site/read/maths/ch16-detail.html#16-1-1-standard-form-centre-at-origin",
        "l": 2
@@ -2062,13 +2737,28 @@
        "l": 2
       },
       {
+       "t": "Centre and radius by completing the square 📗 School-book extra",
+       "h": "site/read/maths/ch16-detail.html#centre-and-radius-by-completing-the-square-schoo",
+       "l": 2
+      },
+      {
        "t": "2. Properties of circles (16.2)",
        "h": "site/read/maths/ch16-detail.html#2-properties-of-circles-16-2",
        "l": 1
       },
       {
+       "t": "More facts that school tests use 📗 School-book extra",
+       "h": "site/read/maths/ch16-detail.html#more-facts-that-school-tests-use-school-book-ext",
+       "l": 2
+      },
+      {
        "t": "Worked examples — circle",
        "h": "site/read/maths/ch16-detail.html#worked-examples-circle",
+       "l": 2
+      },
+      {
+       "t": "More circle question types (school tests) 📗 School-book extra",
+       "h": "site/read/maths/ch16-detail.html#more-circle-question-types-school-tests-school-b",
        "l": 2
       },
       {
@@ -2092,8 +2782,23 @@
        "l": 2
       },
       {
+       "t": "Focal chord and focal distance 📗 School-book extra",
+       "h": "site/read/maths/ch16-detail.html#focal-chord-and-focal-distance-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "Worked examples — parabola",
        "h": "site/read/maths/ch16-detail.html#worked-examples-parabola",
+       "l": 2
+      },
+      {
+       "t": "More parabola question types (school tests) 📗 School-book extra",
+       "h": "site/read/maths/ch16-detail.html#more-parabola-question-types-school-tests-school",
+       "l": 2
+      },
+      {
+       "t": "School-test question types: fill in the blank, MCQ, prove that 📗 School-book extra",
+       "h": "site/read/maths/ch16-detail.html#school-test-question-types-fill-in-the-blank-mcq",
        "l": 2
       }
      ]

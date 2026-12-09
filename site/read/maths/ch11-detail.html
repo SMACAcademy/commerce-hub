@@ -20,7 +20,7 @@
 </header>
 <div class="rtabs"><a class="rtab lab" href="../../../CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html?sec=maths&amp;ch=11" title="Descriptive Statistics Lab"><i>🧪</i> Stats basics</a><a class="rtab lab" href="../../../CBSE-11/Applied-Maths/Labs/chapter-labs/Dispersion_Correlation_Regression_Lab.html?sec=maths&amp;ch=11" title="Dispersion, Correlation &amp; Regression Lab"><i>🧪</i> Lab</a><a class="rtab on" href="ch11-detail.html"><i>📘</i> Notes</a><a class="rtab" href="ch11-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch11-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch11-answers.html"><i>✍️</i> Book answers</a></div>
 <div class="rlayout">
-  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this notes</div><ol><li class="l1"><a href="#1-correlation-meaning-types">1. Correlation — meaning &amp; types</a></li><li class="l1"><a href="#2-scatter-diagram">2. Scatter diagram</a></li><li class="l1"><a href="#3-karl-pearson-s-coefficient-of-correlation-prod">3. Karl Pearson’s coefficient of correlation (product-moment r)</a></li><li class="l2"><a href="#steps-assumed-mean-method-the-most-used-in-exams">Steps (assumed-mean method — the most used in exams)</a></li><li class="l2"><a href="#properties-of-r">Properties of r</a></li><li class="l2"><a href="#worked-examples">Worked examples</a></li><li class="l1"><a href="#4-spearman-s-rank-correlation-coefficient-rs">4. Spearman’s rank correlation coefficient (rs)</a></li><li class="l2"><a href="#steps">Steps</a></li><li class="l1"><a href="#5-objective-questions-mcq-assertion-reason">5. Objective questions (MCQ · Assertion–Reason)</a></li><li class="l1"><a href="#6-formula-key-points-recap">6. Formula &amp; key-points recap</a></li></ol></nav>
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this notes</div><ol><li class="l1"><a href="#1-correlation-meaning-types">1. Correlation — meaning &amp; types</a></li><li class="l1"><a href="#2-scatter-diagram">2. Scatter diagram</a></li><li class="l1"><a href="#2a-covariance-school-book-extra">2A. Covariance 📗 School-book extra</a></li><li class="l1"><a href="#3-karl-pearson-s-coefficient-of-correlation-prod">3. Karl Pearson’s coefficient of correlation (product-moment r)</a></li><li class="l2"><a href="#steps-assumed-mean-method-the-most-used-in-exams">Steps (assumed-mean method — the most used in exams)</a></li><li class="l2"><a href="#properties-of-r">Properties of r</a></li><li class="l2"><a href="#worked-examples">Worked examples</a></li><li class="l2"><a href="#missing-value-from-the-means-school-book-extra">Missing value from the means 📗 School-book extra</a></li><li class="l1"><a href="#4-spearman-s-rank-correlation-coefficient-rs">4. Spearman’s rank correlation coefficient (rs)</a></li><li class="l2"><a href="#steps">Steps</a></li><li class="l2"><a href="#correcting-a-wrong-rank-difference-comment-and-o">Correcting a wrong rank difference; comment and other factors 📗 School-book extra</a></li><li class="l1"><a href="#5-objective-questions-mcq-assertion-reason">5. Objective questions (MCQ · Assertion–Reason)</a></li><li class="l1"><a href="#6-formula-key-points-recap">6. Formula &amp; key-points recap</a></li></ol></nav>
   <main class="rmain t5">
 <section class="chap t5">
   <div class="chead"><div><div class="cnum">Chapter 11 · Unit V Descriptive Statistics</div><h2>Correlation Analysis</h2>
@@ -80,6 +80,44 @@ The <b>degree of correspondence (relationship) between two variables</b>. When o
 <div class="fig"><svg width="300" height="200" viewBox="0 0 300 200" font-family="Inter,DejaVu Sans,sans-serif"><rect x="0.5" y="0.5" width="299" height="199" rx="8" fill="#fff" stroke="#cbd5e1"/><line x1="40.0" y1="12" x2="40.0" y2="168" stroke="#eef2f7"/><text x="40.0" y="179" font-size="8" text-anchor="middle" fill="#334155">0</text><line x1="71.0" y1="12" x2="71.0" y2="168" stroke="#eef2f7"/><text x="71.0" y="179" font-size="8" text-anchor="middle" fill="#334155">10</text><line x1="102.0" y1="12" x2="102.0" y2="168" stroke="#eef2f7"/><text x="102.0" y="179" font-size="8" text-anchor="middle" fill="#334155">20</text><line x1="133.0" y1="12" x2="133.0" y2="168" stroke="#eef2f7"/><text x="133.0" y="179" font-size="8" text-anchor="middle" fill="#334155">30</text><line x1="164.0" y1="12" x2="164.0" y2="168" stroke="#eef2f7"/><text x="164.0" y="179" font-size="8" text-anchor="middle" fill="#334155">40</text><line x1="195.0" y1="12" x2="195.0" y2="168" stroke="#eef2f7"/><text x="195.0" y="179" font-size="8" text-anchor="middle" fill="#334155">50</text><line x1="226.0" y1="12" x2="226.0" y2="168" stroke="#eef2f7"/><text x="226.0" y="179" font-size="8" text-anchor="middle" fill="#334155">60</text><line x1="257.0" y1="12" x2="257.0" y2="168" stroke="#eef2f7"/><text x="257.0" y="179" font-size="8" text-anchor="middle" fill="#334155">70</text><line x1="288.0" y1="12" x2="288.0" y2="168" stroke="#eef2f7"/><text x="288.0" y="179" font-size="8" text-anchor="middle" fill="#334155">80</text><line x1="40" y1="168.0" x2="288" y2="168.0" stroke="#eef2f7"/><text x="36" y="171.0" font-size="8" text-anchor="end" fill="#334155">0</text><line x1="40" y1="142.0" x2="288" y2="142.0" stroke="#eef2f7"/><text x="36" y="145.0" font-size="8" text-anchor="end" fill="#334155">100</text><line x1="40" y1="116.0" x2="288" y2="116.0" stroke="#eef2f7"/><text x="36" y="119.0" font-size="8" text-anchor="end" fill="#334155">200</text><line x1="40" y1="90.0" x2="288" y2="90.0" stroke="#eef2f7"/><text x="36" y="93.0" font-size="8" text-anchor="end" fill="#334155">300</text><line x1="40" y1="64.0" x2="288" y2="64.0" stroke="#eef2f7"/><text x="36" y="67.0" font-size="8" text-anchor="end" fill="#334155">400</text><line x1="40" y1="38.0" x2="288" y2="38.0" stroke="#eef2f7"/><text x="36" y="41.0" font-size="8" text-anchor="end" fill="#334155">500</text><line x1="40" y1="12.0" x2="288" y2="12.0" stroke="#eef2f7"/><text x="36" y="15.0" font-size="8" text-anchor="end" fill="#334155">600</text><line x1="40" y1="168" x2="288" y2="168" stroke="#334155" stroke-width="1.2"/><line x1="40" y1="168" x2="40" y2="12" stroke="#334155" stroke-width="1.2"/><text x="164.0" y="194" font-size="9" text-anchor="middle" fill="#334155">X</text><text x="11" y="90.0" font-size="9" text-anchor="middle" fill="#334155" transform="rotate(-90 11 90.0)">Y</text><line x1="55.5" y1="157.6" x2="272.5" y2="12.0" stroke="#e11d48" stroke-width="1.4"/><circle cx="71.0" cy="147.2" r="3" fill="#0891b2"/><circle cx="102.0" cy="126.4" r="3" fill="#0891b2"/><circle cx="133.0" cy="105.6" r="3" fill="#0891b2"/><circle cx="164.0" cy="84.8" r="3" fill="#0891b2"/><circle cx="195.0" cy="64.0" r="3" fill="#0891b2"/><circle cx="226.0" cy="43.2" r="3" fill="#0891b2"/><circle cx="257.0" cy="22.4" r="3" fill="#0891b2"/></svg><div class="cap">Scatter diagram for Example 1 — all points on Y = 8X.</div></div>
 </div>
 <div class="tip"><h4>💡 Drawing a scatter diagram in the exam</h4>Draw &amp; label both axes with variable names and units, choose a uniform scale (write it: “1 cm = 10 units”), plot points as dots, <b>don’t join them</b>, then write a one-line comment: <i>direction</i> (upward/downward) + <i>degree</i> (perfect/high/low/zero).</div>
+
+<h3 class="sh" id="2a-covariance-school-book-extra">2A. Covariance <span class="pill">📗 School-book extra</span></h3>
+<p>A scatter diagram shows the direction by eye. <b>Covariance</b> turns that direction into a number, and Karl Pearson's r (§3) is built from it.</p>
+<div class="two">
+<div class="def"><div class="dt">Covariance of X and Y</div>The mean of the products of the deviations of the paired values from their means:
+<div class="fbig">Cov(X, Y) = <span class="fr"><span>∑(x − x̄)(y − ȳ)</span><span>N</span></span> = <span class="fr"><span>∑xy</span><span>N</span></span> − x̄ ȳ</div>
+From totals: <span class="f">Cov = <span class="fr"><span>1</span><span>N</span></span>[∑xy − <span class="fr"><span>∑x ∑y</span><span>N</span></span>]</span>. With u = x − a, v = y − b: <span class="f">Cov = <span class="fr"><span>1</span><span>N</span></span>[∑uv − <span class="fr"><span>∑u ∑v</span><span>N</span></span>]</span>.</div>
+<div class="fig"><svg width="330" height="185" viewBox="0 0 330 185" font-family="Inter,DejaVu Sans" font-size="10"><rect x="175.0" y="20.0" width="135.0" height="62.2" fill="#dcfce7"/><rect x="40.0" y="82.2" width="135.0" height="77.8" fill="#dcfce7"/><rect x="40.0" y="20.0" width="135.0" height="62.2" fill="#ffe4e6"/><rect x="175.0" y="82.2" width="135.0" height="77.8" fill="#ffe4e6"/><line x1="175.0" y1="20.0" x2="175.0" y2="160.0" stroke="#1f2333" stroke-dasharray="4 2"/><line x1="40.0" y1="82.2" x2="310.0" y2="82.2" stroke="#1f2333" stroke-dasharray="4 2"/><line x1="40.0" y1="160.0" x2="310.0" y2="160.0" stroke="#1f2333"/><line x1="40.0" y1="160.0" x2="40.0" y2="20.0" stroke="#1f2333"/><text x="78.6" y="172.0" text-anchor="middle" font-size="8.5">12</text><text x="155.7" y="172.0" text-anchor="middle" font-size="8.5">18</text><text x="232.9" y="172.0" text-anchor="middle" font-size="8.5">24</text><text x="310.0" y="172.0" text-anchor="middle" font-size="8.5">30</text><text x="36.0" y="163.0" text-anchor="end" font-size="8.5">15</text><text x="36.0" y="124.1" text-anchor="end" font-size="8.5">20</text><text x="36.0" y="85.2" text-anchor="end" font-size="8.5">25</text><text x="36.0" y="46.3" text-anchor="end" font-size="8.5">30</text><circle cx="78.6" cy="43.3" r="3.2" fill="#0891b2"/><circle cx="117.1" cy="66.7" r="3.2" fill="#0891b2"/><circle cx="155.7" cy="51.1" r="3.2" fill="#0891b2"/><circle cx="194.3" cy="90.0" r="3.2" fill="#0891b2"/><circle cx="232.9" cy="105.6" r="3.2" fill="#0891b2"/><circle cx="271.4" cy="136.7" r="3.2" fill="#0891b2"/><text x="271.4" y="31.7" text-anchor="middle" font-weight="700" fill="#047857">I: (+)(+) = +</text><text x="91.4" y="31.7" text-anchor="middle" font-weight="700" fill="#be123c">II: (−)(+) = −</text><text x="91.4" y="148.3" text-anchor="middle" font-weight="700" fill="#047857">III: (−)(−) = +</text><text x="266.3" y="148.3" text-anchor="middle" font-weight="700" fill="#be123c">IV: (+)(−) = −</text><text x="178.0" y="29.0" font-size="8.5">x̄ = 19.5</text><text x="308.0" y="79.2" font-size="8.5" text-anchor="end">ȳ = 25</text><text x="175" y="183" text-anchor="middle" font-size="9">Price x (₹)</text><text x="10" y="90" transform="rotate(-90 10 90)" text-anchor="middle" font-size="9">Packets sold y (hundreds)</text></svg><div class="cap">The means cut the plane into four parts; products are + in I and III, − in II and IV. All six points of Example (c) lie in II and IV ⇒ Cov &lt; 0</div></div>
+</div>
+<ul>
+<li><b>Sign gives the direction</b>: Cov &gt; 0 → positive relationship, Cov &lt; 0 → negative, Cov = 0 → no linear relationship.</li>
+<li><b>Not affected by a change of origin</b>: Cov(X + c, Y + d) = Cov(X, Y). <b>Affected by a change of scale</b>: Cov(aX, bY) = ab Cov(X, Y). Cov(X, X) = Var(X); Cov(X, Y) = Cov(Y, X).</li>
+<li>Its unit is (unit of X) × (unit of Y), so its size does not tell the strength. Dividing by σ<sub>x</sub>σ<sub>y</sub> removes the units: <span class="f">r = <span class="fr"><span>Cov(X, Y)</span><span>σ<sub>x</sub> σ<sub>y</sub></span></span> = <span class="fr"><span>Cov(X, Y)</span><span>√<span class="sq">Var(X) · Var(Y)</span></span></span></span>.</li>
+</ul>
+<div class="two">
+<div class="ex"><div class="q">(a) For 8 pairs, ∑x = 40, ∑y = −24 and ∑xy = −150. Find Cov(X, Y). (b) For 10 pairs, ∑x = 120, ∑y = 90 and ∑(x − 10)(y − 8) = 50. Find Cov(X, Y).</div>
+<div class="sol">(a) x̄ = 5, ȳ = −3: <span class="f">Cov = <span class="fr"><span>−150</span><span>8</span></span> − (5)(−3) = −18.75 + 15</span> = <span class="ans">−3.75</span><br>
+(b) u = x − 10, v = y − 8: ∑u = 120 − 100 = 20, ∑v = 90 − 80 = 10, ∑uv = 50<br>
+<span class="f">Cov = <span class="fr"><span>1</span><span>10</span></span>[50 − <span class="fr"><span>20 × 10</span><span>10</span></span>] = <span class="fr"><span>30</span><span>10</span></span></span> = <span class="ans">3</span>
+<details class="why"><summary>Why is ∑u = 120 − 100?</summary><div class="wt"><p>There are 10 pairs and 10 is taken from each x, so ∑u = ∑x − 10 × 10 = 20. In the same way ∑v = 90 − 8 × 10 = 10.</p><p>Covariance does not change with origin, so working with u, v gives the covariance of x, y directly. Check: x̄ = 12, ȳ = 9 and ∑xy = 50 + 8∑x + 10∑y − 800 = 1110, so 111 − 108 = 3 ✓.</p></div></details></div></div>
+<div class="ex"><div class="q">(c) Price x (₹) and packets sold y (hundreds) of a snack on six days: x: 12, 15, 18, 21, 24, 27; y: 30, 27, 29, 24, 22, 18. Find the covariance and Karl Pearson's coefficient of correlation, taking assumed means 20 and 25.</div>
+<div class="sol"><div class="tw"><table class="c"><tr><th>u = x − 20</th><td>−8</td><td>−5</td><td>−2</td><td>1</td><td>4</td><td>7</td><th>−3</th></tr><tr><th>v = y − 25</th><td>5</td><td>2</td><td>4</td><td>−1</td><td>−3</td><td>−7</td><th>0</th></tr><tr><th>uv</th><td>−40</td><td>−10</td><td>−8</td><td>−1</td><td>−12</td><td>−49</td><th>−120</th></tr><tr><th>u<sup>2</sup></th><td>64</td><td>25</td><td>4</td><td>1</td><td>16</td><td>49</td><th>159</th></tr><tr><th>v<sup>2</sup></th><td>25</td><td>4</td><td>16</td><td>1</td><td>9</td><td>49</td><th>104</th></tr></table></div>
+<span class="f">Cov = <span class="fr"><span>1</span><span>6</span></span>[−120 − <span class="fr"><span>(−3)(0)</span><span>6</span></span>]</span> = <span class="ans">−20</span><br>
+σ<sub>x</sub><sup>2</sup> = 159/6 − (−0.5)<sup>2</sup> = 26.25 ⇒ σ<sub>x</sub> = 5.123; σ<sub>y</sub><sup>2</sup> = 104/6 = 17.333 ⇒ σ<sub>y</sub> = 4.163<br>
+<span class="f">r = <span class="fr"><span>−20</span><span>5.123 × 4.163</span></span></span> = <span class="ans">−0.94 (high negative: dearer days, fewer packets)</span>
+<details class="why"><summary>Why do the variances use u and v?</summary><div class="wt"><p>Variance, like covariance, ignores a change of origin, so σ<sub>x</sub><sup>2</sup> = ∑u<sup>2</sup>/n − (∑u/n)<sup>2</sup> = 26.5 − 0.25 = 26.25.</p><p>The same r comes from the assumed-mean formula of §3: (6 × (−120) − (−3)(0))/(√(6 × 159 − 9) × √(6 × 104 − 0)) = −720/(√945 × √624) ≈ −0.94.</p></div></details></div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">(d) Cov(X, Y) = −12, Var(X) = 16 and Var(Y) = 25. Find the coefficient of correlation. (e) r = 0.8, Cov(X, Y) = 18 and Var(X) = 9. Find the standard deviation of Y.</div>
+<div class="sol">(d) <span class="f">r = <span class="fr"><span>−12</span><span>√<span class="sq">16 × 25</span></span></span> = <span class="fr"><span>−12</span><span>20</span></span></span> = <span class="ans">−0.6</span><br>
+(e) σ<sub>x</sub> = √9 = 3: 0.8 = 18/(3σ<sub>y</sub>) ⇒ σ<sub>y</sub> = 18/2.4 = <span class="ans">7.5</span>
+<details class="why"><summary>Why take square roots of 16 and 25?</summary><div class="wt"><p>The formula needs the standard deviations σ<sub>x</sub> = 4 and σ<sub>y</sub> = 5, while the question gives variances. √(16 × 25) = 4 × 5 = 20. Dividing by 400 would give −0.03, far too small.</p></div></details></div></div>
+<div class="tip"><h4>💡 Two ways to write it — covariance and r</h4><ul>
+<li>Some school books write <b>ρ(x, y)</b> or r<sub>xy</sub> for r, and <span class="f">ρ(x, y) = <span class="fr"><span>Cov(x, y)</span><span>√<span class="sq">var(x) · var(y)</span></span></span></span>; our <span class="f">Cov(x, y)/(σ<sub>x</sub>σ<sub>y</sub>)</span> is the same thing.</li>
+<li>The "1/N" form <span class="f">r = <span class="fr"><span>∑xy/N − x̄ȳ</span><span>σ<sub>x</sub> σ<sub>y</sub></span></span></span> is our actual-value formula with top and bottom divided by n<sup>2</sup>: same answer.</li>
+<li><b>Degree of r</b>: some books use three bands — high 0.75 ≤ |r| ≤ 1, moderate 0.25 ≤ |r| &lt; 0.75, low |r| &lt; 0.25 — while the scale in §1 splits more finely (moderate ≈ 0.5–0.75, low ≈ 0.25–0.5). Write the direction and a degree that fits either scale (e.g. −0.94: "high negative").</li>
+<li>Spearman's coefficient is also written r<sub>rank</sub>, R or ρ. Divide covariances and variances by N (not n − 1), as in Ch 10.</li></ul></div>
+</div>
 
 <h3 class="sh" id="3-karl-pearson-s-coefficient-of-correlation-prod">3. Karl Pearson’s coefficient of correlation (product-moment r)</h3>
 <p>For bivariate data <span class="f">x<sub>1</sub>, x<sub>2</sub>, …, x<sub>n</sub></span> and <span class="f">y<sub>1</sub>, y<sub>2</sub>, …, y<sub>n</sub></span>:</p>
@@ -155,6 +193,13 @@ The <b>degree of correspondence (relationship) between two variables</b>. When o
    <details class="why"><summary>How is r<sup>2</sup> worked out?</summary><div class="wt"><p>r<sup>2</sup> = 0.959 × 0.959 ≈ 0.92, so 1 − r<sup>2</sup> ≈ 0.08.</p><p>In words: about 92 parts out of 100 of the change in PM2.5 move in step with AQI along a straight line, and only 8 parts are left unexplained. 0.92 is far bigger than 0.08.</p></div></details>
 <i>Note:</i> with the 11 tabulated values, r ≈ 0.959 and r<sub>s</sub> ≈ 0.964 (the book prints 0.97, 0.98, r<sup>2</sup> = 0.94; the conclusion is the same). Karl Pearson’s r is “more accurate” because it uses actual values; Spearman uses only ranks.</div></div>
 
+<h4 class="ssh" id="missing-value-from-the-means-school-book-extra">Missing value from the means <span class="pill">📗 School-book extra</span></h4>
+<div class="ex"><div class="q">The mean of X is 7 and the mean of Y is 12 for the data X: 5, 9, 3, 11, 7; Y: 14, ?, 8, 16, 10. Find the missing value of Y and Karl Pearson's coefficient of correlation.</div>
+<div class="sol">∑Y = 5 × 12 = 60 ⇒ missing value = 60 − (14 + 8 + 16 + 10) = <span class="ans">12</span><br>
+x = X − 7: −2, 2, −4, 4, 0; y = Y − 12: 2, 0, −4, 4, −2 ⇒ ∑xy = −4 + 0 + 16 + 16 + 0 = 28, ∑x<sup>2</sup> = 40, ∑y<sup>2</sup> = 40<br>
+<span class="f">r = <span class="fr"><span>28</span><span>√<span class="sq">40 × 40</span></span></span> = <span class="fr"><span>28</span><span>40</span></span></span> = <span class="ans">0.7 (moderate positive)</span>
+<details class="why"><summary>Why use the mean of Y first?</summary><div class="wt"><p>The mean fixes the total: ȳ = ∑Y/n gives ∑Y = 12 × 5 = 60. The four known values add to 48, so the missing one is 12.</p><p>Both means are whole numbers, so the direct method (deviations from the actual means) is quickest.</p></div></details></div></div>
+
 <div class="memo"><h4>🧠 Remember the actual-value formula</h4>Top: <b>“n times the product-sum minus sum times sum”</b>. Bottom: the <b>same pattern</b> with X·X and Y·Y under two square roots.
 <span class="big">n∑XY − ∑X∑Y  over  √(n∑X<sup>2</sup>−(∑X)<sup>2</sup>)·√(n∑Y<sup>2</sup>−(∑Y)<sup>2</sup>)</span><br>Assumed-mean formula = the same formula with X → d<sub>x</sub>, Y → d<sub>y</sub>.</div>
 <div class="trap"><h4>🪤 Common mistakes in Karl Pearson</h4><ul>
@@ -162,7 +207,9 @@ The <b>degree of correspondence (relationship) between two variables</b>. When o
 <li>Losing the sign: <span class="f">−∑d<sub>x</sub>∑d<sub>y</sub></span> with ∑d<sub>y</sub> negative becomes <b>+</b> (Ex 4: 496 <b>+</b> 42).</li>
 <li>Getting |r| &gt; 1 → an arithmetic error for sure. Re-check totals.</li>
 <li>Forgetting to <b>interpret</b> (direction + degree) — usually ½ mark.</li>
-<li>In “wrong pairs” questions forgetting to correct <b>every</b> total (∑x, ∑y, ∑x<sup>2</sup>, ∑y<sup>2</sup>, ∑xy).</li></ul></div>
+<li>In “wrong pairs” questions forgetting to correct <b>every</b> total (∑x, ∑y, ∑x<sup>2</sup>, ∑y<sup>2</sup>, ∑xy).</li>
+<li>Covariance from totals: divide ∑xy by N <b>before</b> subtracting x̄ȳ. Covariance changes with scale (Cov(2X, 3Y) = 6 Cov(X, Y)); r does not.</li>
+<li>Given variances, take square roots for σ<sub>x</sub>, σ<sub>y</sub>: √(16 × 25) = 20, not 400.</li></ul></div>
 
 <h3 class="sh" id="4-spearman-s-rank-correlation-coefficient-rs">4. Spearman’s rank correlation coefficient (r<sub>s</sub>)</h3>
 <div class="def"><div class="dt">Spearman’s rank correlation</div>Developed by British psychologist <b>Charles Edward Spearman (1904)</b>. The x-values and y-values are <b>ranked</b> and the ranks of x are compared with the ranks of y. Used instead of Pearson’s r when data is <b>not normally distributed</b>, has <b>outliers</b> (method is not sensitive to outliers — it uses only ranks), or for <b>qualitative</b> variables (efficiency, honesty, beauty, singing). It gives an <b>estimated</b> value of correlation.</div>
@@ -218,6 +265,16 @@ The <b>degree of correspondence (relationship) between two variables</b>. When o
 <span class="f">r<sub>s</sub> = 1 − <span class="fr"><span>6 × 26</span><span>9 × 80</span></span> = 1 − <span class="fr"><span>156</span><span>720</span></span></span> = <span class="ans">0.78</span> (3) High positive correlation: teams strong in Tests also tend to be strong in T20.
    <details class="why"><summary>How are the T20 ranks found?</summary><div class="wt"><p>T20 from highest: India 272 (1), Australia 265 (2), England 258 (3), New Zealand 251 (4), South Africa 242 (5), Pakistan 236 (6), West Indies 234 (7), Sri Lanka 228 (8), Bangladesh 223 (9). In the given team order that is 2, 5, 3, 1, 4, 8, 6, 7, 9.</p><p>n = 9: n(n<sup>2</sup> − 1) = 9 × 80 = 720; 6 × 26 = 156; 156/720 ≈ 0.217, and 1 − 0.217 ≈ 0.78.</p></div></details></div></div>
 
+<h4 class="ssh" id="correcting-a-wrong-rank-difference-comment-and-o">Correcting a wrong rank difference; comment and other factors <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="ex"><div class="q">For 8 pairs of ranks, Spearman's rank correlation coefficient was found to be 0.75. Later it was found that one difference of ranks had been taken as 2 instead of 5. Find the correct coefficient.</div>
+<div class="sol"><span class="f">0.75 = 1 − <span class="fr"><span>6∑d<sup>2</sup></span><span>8 × 63</span></span></span> ⇒ 6∑d<sup>2</sup> = 0.25 × 504 = 126 ⇒ ∑d<sup>2</sup> = 21<br>
+Correct ∑d<sup>2</sup> = 21 − 2<sup>2</sup> + 5<sup>2</sup> = 42<br>
+<span class="f">r<sub>s</sub> = 1 − <span class="fr"><span>6 × 42</span><span>504</span></span> = 1 − 0.5</span> = <span class="ans">0.5</span>
+<details class="why"><summary>Why work back to ∑d<sup>2</sup>?</summary><div class="wt"><p>The wrong d sits inside ∑d<sup>2</sup>, so first undo the formula: 1 − 0.75 = 0.25 = 6∑d<sup>2</sup>/504, so ∑d<sup>2</sup> = 21.</p><p>Then take out the wrong square (2<sup>2</sup> = 4) and put in the right one (5<sup>2</sup> = 25): 21 − 4 + 25 = 42. n(n<sup>2</sup> − 1) = 8 × 63 = 504 does not change.</p></div></details></div></div>
+<div class="tip"><h4>💡 "Comment on the result" and "other factors"</h4>School tests often add: "Comment" or "What other factors may affect …?". Write one line on <b>direction and degree</b> ("r<sub>s</sub> = 0.5: moderate positive agreement between the two judges") and one line that <b>correlation is not causation</b>, naming one or two other factors in words (e.g. for marks in two subjects: hours of study, interest, the teacher; for price and sales: season, advertising, competitors' prices). Each line usually earns ½–1 mark.</div>
+</div>
+
 <div class="tw"><table>
 <tr><th>Point</th><th>Karl Pearson’s r</th><th>Spearman’s r<sub>s</sub></th></tr>
 <tr><td>Uses</td><td>actual values</td><td>ranks only</td></tr>
@@ -232,7 +289,8 @@ The <b>degree of correspondence (relationship) between two variables</b>. When o
 <li>Tied values get the <b>average</b> rank; the next value gets the next unused rank (after 7.5, 7.5 comes 9, not 8).</li>
 <li>Forgetting the correction factor for ties in <b>Y</b> as well as X.</li>
 <li>Check <span class="f">∑d = 0</span> before squaring — catches ranking errors.</li>
-<li>“<span class="f"><span class="fr"><span>1 − 6∑D<sup>2</sup></span><span>N(N<sup>2</sup>−1)</span></span></span>” (whole thing over the denominator) is a <b>wrong</b> formula (book Ex 12).</li></ul></div>
+<li>“<span class="f"><span class="fr"><span>1 − 6∑D<sup>2</sup></span><span>N(N<sup>2</sup>−1)</span></span></span>” (whole thing over the denominator) is a <b>wrong</b> formula (book Ex 12).</li>
+<li>A wrong d (or a wrong rank): get ∑d<sup>2</sup> back from the given r<sub>s</sub>, then subtract the wrong square and add the right one.</li></ul></div>
 
 <h3 class="sh" id="5-objective-questions-mcq-assertion-reason">5. Objective questions (MCQ · Assertion–Reason)</h3>
 <div class="two">
@@ -264,6 +322,25 @@ The <b>degree of correspondence (relationship) between two variables</b>. When o
 <li>Round r to <b>2–3 decimals</b>; keep √ values to 2 decimals inside working.</li>
 <li>A–R: decide truth of A and R <i>separately</i>, then ask “does R explain A?”.</li></ul></div>
 
+<div class="tip"><h4>📗 School-test checklist</h4>
+<div class="tw"><table>
+<tr><th>Question type</th><th>Method</th><th>See</th></tr>
+<tr><td>Draw a scatter diagram and comment</td><td>Plot pairs, do not join; trend + scatter</td><td>§2</td></tr>
+<tr><td>Covariance from totals, or from ∑(x − a)(y − b)</td><td>∑xy/N − x̄ȳ; (1/N)[∑uv − ∑u∑v/N]</td><td>§2A</td></tr>
+<tr><td>Covariance from pairs or a table; assumed means</td><td>u, v, uv columns and totals</td><td>§2A</td></tr>
+<tr><td>r from Cov and variances; find σ<sub>y</sub> or Cov from r</td><td>r = Cov/√(Var x · Var y)</td><td>§2A</td></tr>
+<tr><td>Cov and r from totals (∑x, ∑y, ∑x<sup>2</sup>, ∑y<sup>2</sup>, ∑xy)</td><td>1/N form or actual-value formula</td><td>§2A, §3</td></tr>
+<tr><td>r from deviation sums ∑xy, ∑x<sup>2</sup>, ∑y<sup>2</sup></td><td>∑xy/√(∑x<sup>2</sup>∑y<sup>2</sup>)</td><td>§3</td></tr>
+<tr><td>Karl Pearson's r from a table (direct, actual values, assumed mean)</td><td>Table with totals → formula → interpret</td><td>§3</td></tr>
+<tr><td>Missing value given the means, then r</td><td>∑y = nȳ</td><td>§3</td></tr>
+<tr><td>Wrongly copied pairs corrected</td><td>Correct all five totals</td><td>§3</td></tr>
+<tr><td>Interpret r (direction + degree); r<sup>2</sup></td><td>Sign; size of |r|</td><td>§1, §3</td></tr>
+<tr><td>Spearman: distinct ranks; repeated ranks</td><td>1 − 6∑d<sup>2</sup>/n(n<sup>2</sup> − 1); + (m<sup>3</sup> − m)/12</td><td>§4</td></tr>
+<tr><td>Find n; wrong d corrected; which judges agree most</td><td>Work back from r<sub>s</sub>; compare ∑d<sup>2</sup></td><td>§4</td></tr>
+<tr><td>Comment on r<sub>s</sub> and other factors</td><td>Direction + degree; not causation</td><td>§4</td></tr>
+<tr><td>MCQ / Assertion–Reason on properties of r</td><td>−1 ≤ r ≤ 1; origin and scale</td><td>§5</td></tr>
+</table></div></div>
+
 <div class="check"><h4>✅ Self-check</h4><ol>
 <li>∑xy = 120, ∑x<sup>2</sup> = 90, ∑y<sup>2</sup> = 160 (deviations from means). r = ? <span class="a">→ 120/√14400 = 120/120 = 1 (perfect positive)</span></li>
 <li>r between X and Y is −0.6. Find r between U = (X − 5)/2 and V = 3Y + 7. <span class="a">→ −0.6 (origin &amp; scale changes, both positive factors)</span></li>
@@ -275,6 +352,11 @@ The <b>degree of correspondence (relationship) between two variables</b>. When o
 <li>X: 12, 15, 18, 21, 24, 27, 30; Y: 6, 8, 10, 12, 14, 16, 18. r = ? <span class="a">→ +1 (Y = (2X − 6)/3, exact line) — Practice Q11</span></li>
 <li>Which method suits ranking of “honesty” of candidates? <span class="a">→ Spearman’s rank method</span></li>
 <li>If r = 0.8, what % of variation is explained? <span class="a">→ r<sup>2</sup> = 0.64 → 64%</span></li>
+<li>n = 8, ∑x = 40, ∑y = −24, ∑xy = −150. Cov(X, Y) = ? <span class="a">→ −18.75 − (5)(−3) = −3.75</span></li>
+<li>Cov(X, Y) = −12, Var(X) = 16, Var(Y) = 25. r = ? <span class="a">→ −12/20 = −0.6</span></li>
+<li>Cov(X, Y) = 4. Cov(2X + 1, 3Y − 5) = ? <span class="a">→ 2 × 3 × 4 = 24 (origin ignored, scale multiplies)</span></li>
+<li>X: −2, −1, 0, 1, 2 and Y = X<sup>2</sup>. Cov(X, Y) and r? <span class="a">→ ∑xy = ∑x<sup>3</sup> = 0, x̄ = 0 ⇒ Cov = 0, r = 0, yet Y depends on X (not linear)</span></li>
+<li>r<sub>s</sub> = 0.75 for 8 pairs; one d was 2 instead of 5. Correct r<sub>s</sub>? <span class="a">→ ∑d<sup>2</sup> 21 → 42 ⇒ 0.5</span></li>
 </ol></div>
 
 <h3 class="sh" id="6-formula-key-points-recap">6. Formula &amp; key-points recap</h3>
@@ -289,6 +371,10 @@ The <b>degree of correspondence (relationship) between two variables</b>. When o
 <span class="f">Ties: r<sub>s</sub> = 1 − 6[∑d<sup>2</sup> + ∑(m<sup>3</sup>−m)/12] / [n(n<sup>2</sup>−1)]</span>
 <span class="f">Excel: =CORREL( ), =PEARSON( )</span>
 <span class="f">r<sup>2</sup> = explained, 1 − r<sup>2</sup> = unexplained variation</span>
+<span class="f">Cov(X, Y) = ∑(x − x̄)(y − ȳ)/N = ∑xy/N − x̄ȳ</span>
+<span class="f">Cov = (1/N)[∑uv − ∑u∑v/N], u = x − a, v = y − b</span>
+<span class="f">r = Cov/√(Var x · Var y)</span>
+<span class="f">Cov(aX + c, bY + d) = ab Cov(X, Y)</span>
 </div>
 <ul><li>Three methods: <b>scatter diagram</b> (visual, no exact value), <b>Karl Pearson</b> (exact, actual values), <b>Spearman</b> (ranks, estimate).</li>
 <li>Upward trend ⇒ positive; downward ⇒ negative; less scatter ⇒ higher degree; no trend ⇒ zero.</li>
