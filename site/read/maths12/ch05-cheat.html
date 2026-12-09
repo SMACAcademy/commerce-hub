@@ -20,7 +20,7 @@
 </header>
 <div class="rtabs"><a class="rtab lab" href="../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Algebra_Exponents_Toolkit_Lab.html?sec=maths12&amp;ch=5" title="Algebra &amp; Exponents Toolkit"><i>🧪</i> Algebra basics</a><a class="rtab lab" href="../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Functions_Domain_Range_Lab.html?sec=maths12&amp;ch=5" title="Functions, Domain &amp; Range"><i>🧪</i> Functions basics</a><a class="rtab lab" href="../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Limits_Continuity_Lab.html?sec=maths12&amp;ch=5" title="Limits &amp; Continuity"><i>🧪</i> Limits basics</a><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Differential_Equations_Lab.html?sec=maths12&amp;ch=5" title="Differential Equations Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch05-detail.html"><i>📘</i> Notes</a><a class="rtab on" href="ch05-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch05-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch05-answers.html"><i>✍️</i> Book answers</a></div>
 <div class="rlayout">
-  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#what-it-is">📘 What it is</a></li><li class="l1"><a href="#order-and-degree">🔢 Order and degree</a></li><li class="l1"><a href="#solutions">🧩 Solutions</a></li><li class="l1"><a href="#forming-a-differential-equation">✍️ Forming a differential equation</a></li><li class="l1"><a href="#variable-separable">🔀 Variable separable</a></li><li class="l1"><a href="#solved-results-to-know">✅ Solved results to know</a></li></ol></nav>
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#what-it-is">📘 What it is</a></li><li class="l1"><a href="#order-and-degree">🔢 Order and degree</a></li><li class="l1"><a href="#solutions">🧩 Solutions</a></li><li class="l1"><a href="#forming-a-differential-equation">✍️ Forming a differential equation</a></li><li class="l1"><a href="#variable-separable">🔀 Variable separable</a></li><li class="l1"><a href="#solved-results-to-know">✅ Solved results to know</a></li><li class="l1"><a href="#school-test-extras">📗 School-test extras</a></li></ol></nav>
   <main class="rmain t3">
 <section class="chap t3">
   <div class="chead"><div><div class="cnum">Chapter 5 · Unit III Calculus</div><h2>Differential Equations and Modeling — Cheat Sheet</h2>
@@ -88,10 +88,18 @@
 <li>log(dy/dx) = 3x + 4y, y(0) = 0 ⇒ e<sup>3x</sup>/3 + e<sup>−4y</sup>/4 = 7/12.</li>
 <li>y′ = −x/y through (3, 4) ⇒ x<sup>2</sup> + y<sup>2</sup> = 25. MC = 3x<sup>2</sup> − 8x + 10, FC 500 ⇒ C = x<sup>3</sup> − 4x<sup>2</sup> + 10x + 500.</li></ul></div>
 
+<div class="card t7"><h3 id="school-test-extras">📗 School-test extras</h3>
+<ul><li>Degree: <b>isolate</b> the root, then square; simplify (y′)<sup>2</sup> may cancel. √x, x<sup>2/3</sup> are harmless. Constants in general solution = <b>order</b>, not degree.</li>
+<li>Verify, way 2: differentiate as many times as there are constants, eliminate them. (a + bx)e<sup>3x</sup> ⇒ y″ − 6y′ + 9y = 0.</li>
+<li>Circles: x<sup>2</sup> + y<sup>2</sup> + 2gx + 2fy + c = 0, cut constants with conditions. Touch both axes ⇒ centre (±r, ±r), 1 constant. Touch y-axis at O ⇒ 2xyy′ = y<sup>2</sup> − x<sup>2</sup>. Centre on x-axis (any r) ⇒ yy″ + (y′)<sup>2</sup> + 1 = 0.</li>
+<li>Divide/power trick: y<sup>3</sup> = (x − c)<sup>2</sup> ⇒ 9y(y′)<sup>2</sup> = 4.</li>
+<li>Separable: xy + 2x + y + 2 = (x + 1)(y + 2); y/(y + 4) = 1 − 4/(y + 4); ∫ y dy/√<span class="sq">y<sup>2</sup> + 4</span> = √<span class="sq">y<sup>2</sup> + 4</span>.</li>
+<li>Families: x dy − y dx = 0 ⇒ y = Cx; x dy + y dx = 0 ⇒ xy = C; x dx + y dy = 0 ⇒ circles.</li></ul></div>
+
 <div class="trap"><h4>🪤 Traps</h4><ul><li>Degree = largest power anywhere (wrong: power of the <b>highest</b> derivative).</li><li>"Not defined" because of e<sup>y</sup> (only a derivative inside spoils it).</li><li>Constant left in a formed equation; wrong number of differentiations.</li><li>Losing the minus in ∫ e<sup>−y</sup> dy = −e<sup>−y</sup>; + c on both sides.</li><li>c found from the differential equation instead of the solution.</li></ul></div>
 
 <div class="tip"><h4>💡 Scoring tips</h4><ul><li>Verifying: write y′, y″, then "LHS = … = RHS".</li><li>Write "Separating the variables" and "Integrating both sides"; box the answer.</li><li>Check a solution by differentiating it.</li></ul>
-<p style="font-size:.9em"><b>Book extras (not examined):</b> modelling with y = Ae<sup>kt</sup>: growth/decay (doubling time log 2/k), continuous compound interest A = A<sub>0</sub>e<sup>rt</sup>, Newton's cooling T − A = (T<sub>0</sub> − A)e<sup>−kt</sup>, carbon dating, drug assimilation.</p></div>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> modelling with y = Ae<sup>kt</sup>: growth/decay (doubling time log 2/k), continuous compound interest A = A<sub>0</sub>e<sup>rt</sup>, Newton's cooling T − A = (T<sub>0</sub> − A)e<sup>−kt</sup>, carbon dating, drug assimilation. School-book extras (may appear in school tests): linear dy/dx + Py = Q, I.F. = e<sup>∫P dx</sup>, y·I.F. = ∫Q·I.F. dx + C; p % growth in T ⇒ k = (1/T) log(1 + p/100); m-fold time = log m/k.</p></div>
 </div>
 </section>
 

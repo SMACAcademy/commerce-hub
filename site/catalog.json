@@ -1,7 +1,7 @@
 {
  "title": "Commerce Study Hub",
  "tagline": "CBSE commerce, Class 11 and Class 12 — Accountancy, Business Studies, Economics and Applied Maths: notes, labs and practice tests.",
- "built": "2026-12-09 16:55",
+ "built": "2026-12-09 21:24",
  "sections": [
   {
    "id": "maths",
@@ -13377,15 +13377,15 @@
     {
      "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Complete_Study_Guide.pdf",
      "ext": "pdf",
-     "kb": 11312,
+     "kb": 14136,
      "title": "Complete Study Guide",
-     "pages": 197,
+     "pages": 264,
      "kind": "detail"
     },
     {
      "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_Topic_Cheat_Sheets.pdf",
      "ext": "pdf",
-     "kb": 3629,
+     "kb": 3787,
      "title": "Topic Cheat Sheets",
      "pages": 21,
      "kind": "cheat"
@@ -13393,7 +13393,7 @@
     {
      "path": "CBSE-12/Applied-Maths/Study-Guides/AppliedMaths_XII_One_Glance_Formula_Summary.pdf",
      "ext": "pdf",
-     "kb": 429,
+     "kb": 481,
      "title": "One-Glance Formula Summary",
      "pages": 4,
      "kind": "quick"
@@ -13411,19 +13411,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_cheat.pdf",
        "ext": "pdf",
-       "kb": 710,
+       "kb": 752,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_detail.pdf",
        "ext": "pdf",
-       "kb": 1884,
-       "pages": 19
+       "kb": 2378,
+       "pages": 30
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch01_quick.pdf",
        "ext": "pdf",
-       "kb": 90,
+       "kb": 100,
        "pages": 1
       }
      },
@@ -13480,6 +13480,11 @@
        "l": 2
       },
       {
+       "t": "Last digits, long sums and clock sums 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#last-digits-long-sums-and-clock-sums-school-book",
+       "l": 2
+      },
+      {
        "t": "1.2 Congruence modulo",
        "h": "site/read/maths12/ch01-detail.html#1-2-congruence-modulo",
        "l": 1
@@ -13495,6 +13500,11 @@
        "l": 2
       },
       {
+       "t": "Find the modulus, the least value or every x 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#find-the-modulus-the-least-value-or-every-x-scho",
+       "l": 2
+      },
+      {
        "t": "1.3 Alligation and mixture",
        "h": "site/read/maths12/ch01-detail.html#1-3-alligation-and-mixture",
        "l": 1
@@ -13505,9 +13515,19 @@
        "l": 2
       },
       {
+       "t": "More mixture questions 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#more-mixture-questions-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "1.4 Numerical problems — boats and streams",
        "h": "site/read/maths12/ch01-detail.html#1-4-numerical-problems-boats-and-streams",
        "l": 1
+      },
+      {
+       "t": "Ready-made boat formulas 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#ready-made-boat-formulas-school-book-extra",
+       "l": 2
       },
       {
        "t": "1.4 Numerical problems — pipes and cisterns",
@@ -13515,14 +13535,29 @@
        "l": 1
       },
       {
+       "t": "Ready formulas and harder pipe questions 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#ready-formulas-and-harder-pipe-questions-school-",
+       "l": 2
+      },
+      {
        "t": "1.4 Numerical problems — races and games",
        "h": "site/read/maths12/ch01-detail.html#1-4-numerical-problems-races-and-games",
        "l": 1
       },
       {
+       "t": "Different race lengths, unknown course and game length 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#different-race-lengths-unknown-course-and-game-l",
+       "l": 2
+      },
+      {
        "t": "1.5 Numerical inequalities",
        "h": "site/read/maths12/ch01-detail.html#1-5-numerical-inequalities",
        "l": 1
+      },
+      {
+       "t": "Words used with inequalities 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#words-used-with-inequalities-school-book-extra",
+       "l": 2
       },
       {
        "t": "Method: solve a linear inequation · compare two numbers",
@@ -13532,6 +13567,26 @@
       {
        "t": "Worked examples — inequalities",
        "h": "site/read/maths12/ch01-detail.html#worked-examples-inequalities",
+       "l": 2
+      },
+      {
+       "t": "Systems of linear inequalities in one variable · word problems 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#systems-of-linear-inequalities-in-one-variable-w",
+       "l": 2
+      },
+      {
+       "t": "AM ≥ GM for three numbers · least values · \"prove that\" 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#am-gm-for-three-numbers-least-values-prove-that-",
+       "l": 2
+      },
+      {
+       "t": "Inequalities with modulus |x| · sign of a quotient 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#inequalities-with-modulus-x-sign-of-a-quotient-s",
+       "l": 2
+      },
+      {
+       "t": "Linear inequalities in two variables — graphs 📗 School-book extra",
+       "h": "site/read/maths12/ch01-detail.html#linear-inequalities-in-two-variables-graphs-scho",
        "l": 2
       },
       {
@@ -13572,19 +13627,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch02_cheat.pdf",
        "ext": "pdf",
-       "kb": 910,
+       "kb": 954,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch02_detail.pdf",
        "ext": "pdf",
-       "kb": 2102,
-       "pages": 19
+       "kb": 2628,
+       "pages": 28
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch02_quick.pdf",
        "ext": "pdf",
-       "kb": 79,
+       "kb": 98,
        "pages": 1
       }
      },
@@ -13685,8 +13740,18 @@
        "l": 2
       },
       {
+       "t": "A2. Line through two points by a determinant Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch02-detail.html#a2-line-through-two-points-by-a-determinant-not-",
+       "l": 2
+      },
+      {
        "t": "B. Properties of determinants Not in 2026-27 exam",
        "h": "site/read/maths12/ch02-detail.html#b-properties-of-determinants-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "B2. Using the properties: prove an identity, solve an equation Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch02-detail.html#b2-using-the-properties-prove-an-identity-solve-",
        "l": 2
       },
       {
@@ -13697,6 +13762,11 @@
       {
        "t": "D. Leontief input–output model (two sectors) Not in 2026-27 exam",
        "h": "site/read/maths12/ch02-detail.html#d-leontief-input-output-model-two-sectors-not-in",
+       "l": 2
+      },
+      {
+       "t": "E. Homogeneous systems Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch02-detail.html#e-homogeneous-systems-not-in-2026-27-exam-school",
        "l": 2
       },
       {
@@ -13717,19 +13787,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch03_cheat.pdf",
        "ext": "pdf",
-       "kb": 776,
+       "kb": 813,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch03_detail.pdf",
        "ext": "pdf",
-       "kb": 1941,
-       "pages": 24
+       "kb": 2319,
+       "pages": 30
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch03_quick.pdf",
        "ext": "pdf",
-       "kb": 81,
+       "kb": 101,
        "pages": 1
       }
      },
@@ -13797,6 +13867,16 @@
        "l": 1
       },
       {
+       "t": "Cost components, demand, average revenue and break-even 📗 School-book extra",
+       "h": "site/read/maths12/ch03-detail.html#cost-components-demand-average-revenue-and-break",
+       "l": 2
+      },
+      {
+       "t": "Marginal average cost and MR from the demand rule 📗 School-book extra",
+       "h": "site/read/maths12/ch03-detail.html#marginal-average-cost-and-mr-from-the-demand-rul",
+       "l": 2
+      },
+      {
        "t": "3.4 Increasing and decreasing functions",
        "h": "site/read/maths12/ch03-detail.html#3-4-increasing-and-decreasing-functions",
        "l": 1
@@ -13832,6 +13912,11 @@
        "l": 2
       },
       {
+       "t": "D. Third and higher derivatives Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch03-detail.html#d-third-and-higher-derivatives-not-in-2026-27-ex",
+       "l": 2
+      },
+      {
        "t": "📌 Formula & key-points recap",
        "h": "site/read/maths12/ch03-detail.html#formula-key-points-recap",
        "l": 1
@@ -13849,19 +13934,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_cheat.pdf",
        "ext": "pdf",
-       "kb": 848,
+       "kb": 896,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_detail.pdf",
        "ext": "pdf",
-       "kb": 1940,
-       "pages": 23
+       "kb": 2365,
+       "pages": 28
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch04_quick.pdf",
        "ext": "pdf",
-       "kb": 82,
+       "kb": 93,
        "pages": 1
       }
      },
@@ -13909,6 +13994,11 @@
        "l": 2
       },
       {
+       "t": "Simplify before you integrate 📗 School-book extra",
+       "h": "site/read/maths12/ch04-detail.html#simplify-before-you-integrate-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "Worked examples — standard integrals",
        "h": "site/read/maths12/ch04-detail.html#worked-examples-standard-integrals",
        "l": 2
@@ -13921,6 +14011,11 @@
       {
        "t": "Worked examples — substitution",
        "h": "site/read/maths12/ch04-detail.html#worked-examples-substitution",
+       "l": 2
+      },
+      {
+       "t": "Quadratics: complete the square, or split the top 📗 School-book extra",
+       "h": "site/read/maths12/ch04-detail.html#quadratics-complete-the-square-or-split-the-top-",
        "l": 2
       },
       {
@@ -13964,6 +14059,11 @@
        "l": 2
       },
       {
+       "t": "More areas: against the y-axis, symmetry, two curves 📗 School-book extra",
+       "h": "site/read/maths12/ch04-detail.html#more-areas-against-the-y-axis-symmetry-two-curve",
+       "l": 2
+      },
+      {
        "t": "4.7 Consumers' surplus, producers' surplus and equilibrium",
        "h": "site/read/maths12/ch04-detail.html#4-7-consumers-surplus-producers-surplus-and-equi",
        "l": 1
@@ -13989,6 +14089,11 @@
        "l": 2
       },
       {
+       "t": "C. More property questions for school tests Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch04-detail.html#c-more-property-questions-for-school-tests-not-i",
+       "l": 2
+      },
+      {
        "t": "📌 Formula & key-points recap",
        "h": "site/read/maths12/ch04-detail.html#formula-key-points-recap",
        "l": 1
@@ -14006,19 +14111,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch05_cheat.pdf",
        "ext": "pdf",
-       "kb": 561,
+       "kb": 582,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch05_detail.pdf",
        "ext": "pdf",
-       "kb": 1676,
-       "pages": 14
+       "kb": 1941,
+       "pages": 22
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch05_quick.pdf",
        "ext": "pdf",
-       "kb": 81,
+       "kb": 86,
        "pages": 1
       }
      },
@@ -14071,6 +14176,11 @@
        "l": 2
       },
       {
+       "t": "More order-and-degree patterns 📗 School-book extra",
+       "h": "site/read/maths12/ch05-detail.html#more-order-and-degree-patterns-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "5.3 General and particular solutions",
        "h": "site/read/maths12/ch05-detail.html#5-3-general-and-particular-solutions",
        "l": 1
@@ -14086,6 +14196,11 @@
        "l": 2
       },
       {
+       "t": "Second way: verify by eliminating the constants 📗 School-book extra",
+       "h": "site/read/maths12/ch05-detail.html#second-way-verify-by-eliminating-the-constants-s",
+       "l": 2
+      },
+      {
        "t": "5.5 Forming a differential equation",
        "h": "site/read/maths12/ch05-detail.html#5-5-forming-a-differential-equation",
        "l": 1
@@ -14093,6 +14208,11 @@
       {
        "t": "Worked examples — forming",
        "h": "site/read/maths12/ch05-detail.html#worked-examples-forming",
+       "l": 2
+      },
+      {
+       "t": "Families of circles, and eliminating by dividing 📗 School-book extra",
+       "h": "site/read/maths12/ch05-detail.html#families-of-circles-and-eliminating-by-dividing-",
        "l": 2
       },
       {
@@ -14111,6 +14231,11 @@
        "l": 2
       },
       {
+       "t": "More separable patterns from school tests 📗 School-book extra",
+       "h": "site/read/maths12/ch05-detail.html#more-separable-patterns-from-school-tests-school",
+       "l": 2
+      },
+      {
        "t": "Beyond the 2026-27 syllabus",
        "h": "site/read/maths12/ch05-detail.html#beyond-the-2026-27-syllabus",
        "l": 1
@@ -14123,6 +14248,16 @@
       {
        "t": "B. Growth and decay Not in 2026-27 exam",
        "h": "site/read/maths12/ch05-detail.html#b-growth-and-decay-not-in-2026-27-exam",
+       "l": 2
+      },
+      {
+       "t": "G. Linear equations and the integrating factor Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch05-detail.html#g-linear-equations-and-the-integrating-factor-no",
+       "l": 2
+      },
+      {
+       "t": "H. More growth models used in school tests Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch05-detail.html#h-more-growth-models-used-in-school-tests-not-in",
        "l": 2
       },
       {
@@ -14143,19 +14278,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch06_cheat.pdf",
        "ext": "pdf",
-       "kb": 697,
+       "kb": 736,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch06_detail.pdf",
        "ext": "pdf",
-       "kb": 2031,
-       "pages": 16
+       "kb": 2447,
+       "pages": 23
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch06_quick.pdf",
        "ext": "pdf",
-       "kb": 80,
+       "kb": 95,
        "pages": 1
       }
      },
@@ -14198,9 +14333,19 @@
        "l": 1
       },
       {
+       "t": "Range of a random variable; listing its values 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#range-of-a-random-variable-listing-its-values-sc",
+       "l": 2
+      },
+      {
        "t": "6.2 Probability distribution of a discrete random variable",
        "h": "site/read/maths12/ch06-detail.html#6-2-probability-distribution-of-a-discrete-rando",
        "l": 1
+      },
+      {
+       "t": "More ways a distribution is given 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#more-ways-a-distribution-is-given-school-book-ex",
+       "l": 2
       },
       {
        "t": "6.3 Mathematical expectation (mean) of a random variable",
@@ -14208,9 +14353,19 @@
        "l": 1
       },
       {
+       "t": "Games that stop early; expectation of aX + b 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#games-that-stop-early-expectation-of-ax-b-school",
+       "l": 2
+      },
+      {
        "t": "6.4 Variance and standard deviation of a random variable",
        "h": "site/read/maths12/ch06-detail.html#6-4-variance-and-standard-deviation-of-a-random-",
        "l": 1
+      },
+      {
+       "t": "\"Show that\" — the short formula for the variance 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#show-that-the-short-formula-for-the-variance-sch",
+       "l": 2
       },
       {
        "t": "6.5 Binomial distribution",
@@ -14218,9 +14373,19 @@
        "l": 1
       },
       {
+       "t": "More binomial question types 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#more-binomial-question-types-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "6.6 Poisson distribution",
        "h": "site/read/maths12/ch06-detail.html#6-6-poisson-distribution",
        "l": 1
+      },
+      {
+       "t": "Binomial or Poisson? Finding λ; counts 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#binomial-or-poisson-finding-counts-school-book-e",
+       "l": 2
       },
       {
        "t": "6.7 Normal distribution",
@@ -14230,6 +14395,11 @@
       {
        "t": "Reading areas from the Z-table",
        "h": "site/read/maths12/ch06-detail.html#reading-areas-from-the-z-table",
+       "l": 2
+      },
+      {
+       "t": "Density, F(z) and backwards questions 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#density-f-z-and-backwards-questions-school-book-",
        "l": 2
       },
       {
@@ -14245,6 +14415,16 @@
       {
        "t": "Z-test for a normal distribution Not in 2026-27 exam",
        "h": "site/read/maths12/ch06-detail.html#z-test-for-a-normal-distribution-not-in-2026-27-",
+       "l": 2
+      },
+      {
+       "t": "Where np, npq and \"mean = variance = λ\" come from Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#where-np-npq-and-mean-variance-come-from-not-in-",
+       "l": 2
+      },
+      {
+       "t": "Is the coin biased? The μ ± 2σ, μ ± 3σ rule Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch06-detail.html#is-the-coin-biased-the-2-3-rule-not-in-2026-27-e",
        "l": 2
       },
       {
@@ -14265,19 +14445,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch07_cheat.pdf",
        "ext": "pdf",
-       "kb": 938,
+       "kb": 982,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch07_detail.pdf",
        "ext": "pdf",
-       "kb": 1739,
-       "pages": 15
+       "kb": 2016,
+       "pages": 21
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch07_quick.pdf",
        "ext": "pdf",
-       "kb": 86,
+       "kb": 107,
        "pages": 1
       }
      },
@@ -14319,6 +14499,11 @@
        "l": 2
       },
       {
+       "t": "Finite and infinite populations · eight ways of sampling 📗 School-book extra",
+       "h": "site/read/maths12/ch07-detail.html#finite-and-infinite-populations-eight-ways-of-sa",
+       "l": 2
+      },
+      {
        "t": "Representative and unrepresentative samples",
        "h": "site/read/maths12/ch07-detail.html#representative-and-unrepresentative-samples",
        "l": 2
@@ -14339,6 +14524,11 @@
        "l": 1
       },
       {
+       "t": "Point estimates of μ and σ 📗 School-book extra",
+       "h": "site/read/maths12/ch07-detail.html#point-estimates-of-and-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "Sampling distribution — seen by simulation",
        "h": "site/read/maths12/ch07-detail.html#sampling-distribution-seen-by-simulation",
        "l": 2
@@ -14346,6 +14536,11 @@
       {
        "t": "Estimation and confidence interval",
        "h": "site/read/maths12/ch07-detail.html#estimation-and-confidence-interval",
+       "l": 2
+      },
+      {
+       "t": "Reading a confidence interval from its two ends 📗 School-book extra",
+       "h": "site/read/maths12/ch07-detail.html#reading-a-confidence-interval-from-its-two-ends-",
        "l": 2
       },
       {
@@ -14404,6 +14599,16 @@
        "l": 2
       },
       {
+       "t": "C. Z-based confidence intervals and the Z-test (σ known) Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch07-detail.html#c-z-based-confidence-intervals-and-the-z-test-kn",
+       "l": 2
+      },
+      {
+       "t": "D. Type I and Type II errors Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch07-detail.html#d-type-i-and-type-ii-errors-not-in-2026-27-exam-",
+       "l": 2
+      },
+      {
        "t": "📌 Formula & key-points recap",
        "h": "site/read/maths12/ch07-detail.html#formula-key-points-recap",
        "l": 1
@@ -14421,19 +14626,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch08_cheat.pdf",
        "ext": "pdf",
-       "kb": 837,
+       "kb": 869,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch08_detail.pdf",
        "ext": "pdf",
-       "kb": 1697,
-       "pages": 15
+       "kb": 1964,
+       "pages": 21
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch08_quick.pdf",
        "ext": "pdf",
-       "kb": 69,
+       "kb": 75,
        "pages": 1
       }
      },
@@ -14469,6 +14674,11 @@
        "l": 1
       },
       {
+       "t": "How the four components combine — additive and multiplicative models 📗 School-book extra",
+       "h": "site/read/maths12/ch08-detail.html#how-the-four-components-combine-additive-and-mul",
+       "l": 2
+      },
+      {
        "t": "8.3 Secular trend and the methods of measuring it",
        "h": "site/read/maths12/ch08-detail.html#8-3-secular-trend-and-the-methods-of-measuring-i",
        "l": 1
@@ -14484,8 +14694,18 @@
        "l": 2
       },
       {
+       "t": "Odd periods for days, weeks and months · choosing the period 📗 School-book extra",
+       "h": "site/read/maths12/ch08-detail.html#odd-periods-for-days-weeks-and-months-choosing-t",
+       "l": 2
+      },
+      {
        "t": "B. Even period (4 years) — the centred moving average",
        "h": "site/read/maths12/ch08-detail.html#b-even-period-4-years-the-centred-moving-average",
+       "l": 2
+      },
+      {
+       "t": "C. Even periods for quarters and months · the moving-average graph 📗 School-book extra",
+       "h": "site/read/maths12/ch08-detail.html#c-even-periods-for-quarters-and-months-the-movin",
        "l": 2
       },
       {
@@ -14504,6 +14724,11 @@
        "l": 2
       },
       {
+       "t": "C. Years with a gap — when ΣX ≠ 0 📗 School-book extra",
+       "h": "site/read/maths12/ch08-detail.html#c-years-with-a-gap-when-x-0-school-book-extra",
+       "l": 2
+      },
+      {
        "t": "8.6 Comparing the two methods; mixed exam practice",
        "h": "site/read/maths12/ch08-detail.html#8-6-comparing-the-two-methods-mixed-exam-practic",
        "l": 1
@@ -14516,6 +14741,11 @@
       {
        "t": "Competency-based and case study",
        "h": "site/read/maths12/ch08-detail.html#competency-based-and-case-study",
+       "l": 2
+      },
+      {
+       "t": "More school-test question types 📗 School-book extra",
+       "h": "site/read/maths12/ch08-detail.html#more-school-test-question-types-school-book-extr",
        "l": 2
       },
       {
@@ -14556,19 +14786,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch09_cheat.pdf",
        "ext": "pdf",
-       "kb": 897,
+       "kb": 914,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch09_detail.pdf",
        "ext": "pdf",
-       "kb": 1795,
-       "pages": 19
+       "kb": 2057,
+       "pages": 24
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch09_quick.pdf",
        "ext": "pdf",
-       "kb": 82,
+       "kb": 94,
        "pages": 1
       }
      },
@@ -14597,6 +14827,11 @@
        "t": "9.0 Toolkit — the two annuity factors (revision from Class XI)",
        "h": "site/read/maths12/ch09-detail.html#9-0-toolkit-the-two-annuity-factors-revision-fro",
        "l": 1
+      },
+      {
+       "t": "Powers by log tables or annuity tables 📗 School-book extra",
+       "h": "site/read/maths12/ch09-detail.html#powers-by-log-tables-or-annuity-tables-school-bo",
+       "l": 2
       },
       {
        "t": "9.1 Perpetuity",
@@ -14634,6 +14869,11 @@
        "l": 2
       },
       {
+       "t": "Working back: coupon rate and approximate YTM 📗 School-book extra",
+       "h": "site/read/maths12/ch09-detail.html#working-back-coupon-rate-and-approximate-ytm-sch",
+       "l": 2
+      },
+      {
        "t": "9.3 Calculation of EMI",
        "h": "site/read/maths12/ch09-detail.html#9-3-calculation-of-emi",
        "l": 1
@@ -14651,6 +14891,11 @@
       {
        "t": "Worked examples — EMI",
        "h": "site/read/maths12/ch09-detail.html#worked-examples-emi",
+       "l": 2
+      },
+      {
+       "t": "Working back from the EMI, and the k-th payment 📗 School-book extra",
+       "h": "site/read/maths12/ch09-detail.html#working-back-from-the-emi-and-the-k-th-payment-s",
        "l": 2
       },
       {
@@ -14694,6 +14939,11 @@
        "l": 2
       },
       {
+       "t": "D. Rate of return; nominal and real return Not in 2026-27 exam 📗 School-book extra",
+       "h": "site/read/maths12/ch09-detail.html#d-rate-of-return-nominal-and-real-return-not-in-",
+       "l": 2
+      },
+      {
        "t": "📌 Formula & key-points recap",
        "h": "site/read/maths12/ch09-detail.html#formula-key-points-recap",
        "l": 1
@@ -14711,19 +14961,19 @@
       "cheat": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch10_cheat.pdf",
        "ext": "pdf",
-       "kb": 774,
+       "kb": 791,
        "pages": 2
       },
       "detail": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch10_detail.pdf",
        "ext": "pdf",
-       "kb": 2758,
-       "pages": 19
+       "kb": 3094,
+       "pages": 23
       },
       "quick": {
        "path": "CBSE-12/Applied-Maths/Study-Guides/chapter-pdfs/ch10_quick.pdf",
        "ext": "pdf",
-       "kb": 73,
+       "kb": 79,
        "pages": 1
       }
      },
@@ -14754,9 +15004,19 @@
        "l": 1
       },
       {
+       "t": "Requirements, advantages and limitations of linear programming 📗 School-book extra",
+       "h": "site/read/maths12/ch10-detail.html#requirements-advantages-and-limitations-of-linea",
+       "l": 2
+      },
+      {
        "t": "10.2 Mathematical formulation of an LPP",
        "h": "site/read/maths12/ch10-detail.html#10-2-mathematical-formulation-of-an-lpp",
        "l": 1
+      },
+      {
+       "t": "More formulation patterns 📗 School-book extra",
+       "h": "site/read/maths12/ch10-detail.html#more-formulation-patterns-school-book-extra",
+       "l": 2
       },
       {
        "t": "10.3 Different types of LPP",
@@ -14769,14 +15029,39 @@
        "l": 1
       },
       {
+       "t": "Strict inequalities 📗 School-book extra",
+       "h": "site/read/maths12/ch10-detail.html#strict-inequalities-school-book-extra",
+       "l": 2
+      },
+      {
+       "t": "Reading the constraints from a graph 📗 School-book extra",
+       "h": "site/read/maths12/ch10-detail.html#reading-the-constraints-from-a-graph-school-book",
+       "l": 2
+      },
+      {
        "t": "10.5 Feasible and infeasible regions — bounded, unbounded, empty",
        "h": "site/read/maths12/ch10-detail.html#10-5-feasible-and-infeasible-regions-bounded-unb",
        "l": 1
       },
       {
+       "t": "Convex regions, redundant constraints and one-point regions 📗 School-book extra",
+       "h": "site/read/maths12/ch10-detail.html#convex-regions-redundant-constraints-and-one-poi",
+       "l": 2
+      },
+      {
+       "t": "Maximum and minimum of the same Z 📗 School-book extra",
+       "h": "site/read/maths12/ch10-detail.html#maximum-and-minimum-of-the-same-z-school-book-ex",
+       "l": 2
+      },
+      {
        "t": "10.6 Feasible and infeasible solutions, optimal feasible solution",
        "h": "site/read/maths12/ch10-detail.html#10-6-feasible-and-infeasible-solutions-optimal-f",
        "l": 1
+      },
+      {
+       "t": "More objective-question types 📗 School-book extra",
+       "h": "site/read/maths12/ch10-detail.html#more-objective-question-types-school-book-extra",
+       "l": 2
       },
       {
        "t": "Beyond the 2026-27 syllabus",

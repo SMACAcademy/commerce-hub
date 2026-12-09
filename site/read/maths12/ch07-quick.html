@@ -28,11 +28,15 @@
 <span class="f">μ = ΣX/N, &nbsp;x̄ = Σx/n</span><span class="f">Parameter μ, σ, σ<sup>2</sup> · statistic x̄, S, S<sup>2</sup></span><span class="f">SE = σ<sub>M</sub> = σ/√n (est. S/√n)</span>
 <span class="f">CI = statistic ± margin of error</span><span class="f">H<sub>0</sub>: μ = μ<sub>0</sub> · H<sub>1</sub>: μ ≠ μ<sub>0</sub></span><span class="f">df = n − 1</span>
 <span class="f">t = (x̄ − μ<sub>0</sub>)/(S/√n)</span><span class="f">S = √[Σ(x − x̄)<sup>2</sup>/(n − 1)]</span><span class="f">|t| &gt; t<sub>table</sub> ⇒ reject H<sub>0</sub></span>
+<span class="f">📗 Stratified: n<sub>h</sub> = n × N<sub>h</sub>/N</span><span class="f">📗 μ ≈ x̄, σ ≈ S; population σ<sup>2</sup> = Σ(X − μ)<sup>2</sup>/N</span><span class="f">📗 E(x̄) = μ, Var(x̄) = σ<sup>2</sup>/n</span>
+<span class="f">📗 CI a to b: x̄ = (a + b)/2, E = (b − a)/2</span><span class="f">📗 H<sub>a</sub> = H<sub>1</sub>; upper-tail table: two-tailed α ⇒ α/2</span><span class="f">📗 t<sub>9</sub>(0.05) = t<sub>0.025</sub> (df 9) = 2.262</span>
 </div>
 <ul>
 <li>Representative = random + large enough. Bias: voluntary response, undercoverage, convenience, response. CLT: x̄ ≈ normal for n ≥ 30, mean μ, SD σ/√n, any population shape.</li>
 <li>Two-tailed (α/2 each tail), 5%: df 4 → 2.776 · 9 → 2.262 · 10 → 2.228 · 15 → 2.131 · 20 → 2.086 · 24 → 2.064 · 29 → 2.045 · 60 → 2.000 · ∞ → 1.96; 1%: df 10 → 3.169, 24 → 2.797. Steps: H<sub>0</sub>/H<sub>1</sub> → table → t → decide → words.</li>
+<li>📗 Probability sampling also stratified, cluster; non-probability (biased): convenience, voluntary, judgement, snowball. Finite vs infinite population. σ known, n large: t with σ or Z (1.96), same decision.</li>
 <li>Book extras (not examined): one-tailed (directional) tests; t-test for two independent groups.</li>
+<li>📗 Also not examined: Z-interval x̄ ± Z<sub>α/2</sub>σ/√n (1.645 · 1.96 · 2.576), n = (Zσ/E)<sup>2</sup>; Z-test; two-sample long df (round down); Type I (reject true H<sub>0</sub>, prob. α) / Type II.</li>
 </ul></div>
 
     <nav class="pn"><a class="pn-prev" href="ch06-quick.html"><small>Previous</small><b>← Ch 6 · Probability Distributions</b></a><a class="pn-next" href="ch08-quick.html"><small>Next</small><b>→ Ch 8 · Time-based Data</b></a></nav>

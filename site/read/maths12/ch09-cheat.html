@@ -33,12 +33,13 @@
 <ul><li>s = value at the <b>end</b> of n payments of ₹1; a = value <b>now</b>. (Book: s<sub>n⌉i</sub>, a<sub>n⌉i</sub>.)</li>
 <li>m = 2 half-yearly, 4 quarterly, 12 monthly; "effective" / plain "p.a." ⇒ m = 1.</li>
 <li>Draw a time-line: end, beginning, for ever, or + lump sum?</li>
-<li><b>Rounding:</b> powers to 6 s.f. — (1.015)<sup>40</sup> = 1.814018 — and ₹ to 2 decimals only at the end. Use table values given in the question.</li></ul></div>
+<li><b>Rounding:</b> powers to 6 s.f. — (1.015)<sup>40</sup> = 1.814018 — and ₹ to 2 decimals only at the end. Use table values given in the question.</li>
+<li>📗 No calculator: log x = n log(1 + i); negative ⇒ bar form −0.1696 = <span style="text-decoration:overline">1</span>.8304 ⇒ antilog 0.6767. Annuity tables give S<sub>n⌉i</sub>, a<sub>n⌉i</sub> to 4 d.p. Given (1.0067)<sup>60</sup>? use i = 0.0067 with it.</li></ul></div>
 
 <div class="card t4"><h3 id="perpetuity">♾️ Perpetuity</h3>
 <div class="fbig">End: P = <span class="fr"><span>R</span><span>i</span></span> &nbsp;·&nbsp; Beginning: P = R + <span class="fr"><span>R</span><span>i</span></span></div>
 <ul><li>Payments for ever; <b>amount not defined</b>, PV finite (sum of an infinite GP, ratio 1/(1 + i)).</li>
-<li>R = P × i; i = R/P, annual rate = m × i.</li>
+<li>R = P × i; i = R/P, annual rate = m × i. 📗 Beginning: i = R/(P − R).</li>
 <li>₹60 every 6 months, 4% semi-annual: 60/0.02 = ₹3,000. ₹2,500 at the beginning of each year, 3%: 2,500 + 83,333.33 = ₹85,833.33.</li>
 <li>Uses: endowed scholarships, prizes, perpetual rent.</li></ul></div>
 
@@ -47,6 +48,7 @@
 <ul><li>Equal deposits earning interest to have <b>A on a fixed date</b> (replace a machine, repay debentures).</li>
 <li>Beginning deposits: A = R · s(n, i)(1 + i) = R[s(n + 1, i) − 1].</li>
 <li>Replacement: <b>A = new cost − scrap value</b> (52,000 − 4,000).</li>
+<li>📗 Fund from R: A = R · s(n, i); surplus = A − debt.</li>
 <li>₹1,00,000 in 4 yrs at 18%: s = 5.215432 ⇒ R = ₹19,173.87.</li>
 <li><b>vs savings account</b>: one purpose, fixed target and date, planned equal deposits, no withdrawal till due.</li>
 <li><b>Advantages</b>: money ready on time; burden spread; interest helps; lower default risk ⇒ cheaper borrowing.</li></ul></div>
@@ -58,7 +60,8 @@
 <li>Discount: YTM &gt; CY &gt; coupon. Premium: coupon &gt; CY &gt; YTM. Par: all equal. <b>Price ↑ ⇔ yield ↓.</b></li>
 <li>₹2,000, 10%, 5 yrs, YTM 11%: 739.18 + 1,186.90 = ₹1,926.08 (discount).</li>
 <li>YTM: estimate [R + (F − P<sub>0</sub>)/n] ÷ [(F + P<sub>0</sub>)/2], then try values of i.</li>
-<li>V &gt; market price ⇒ undervalued (buy).</li></ul></div>
+<li>V &gt; market price ⇒ undervalued (buy).</li>
+<li>📗 Approx. YTM = [C + (F − P)/N] ÷ [(F + P)/2] per period (C = coupon; half-yearly ⇒ × 2, round last). Coupon rate from price: solve V for R. Some books: C = coupon, F = face, d = discount rate.</li></ul></div>
 
 <div class="memo"><h4>🧠 Remember</h4><span class="big">PERPETUITY: P = R ÷ i</span><br><span class="big">SINKING FUND: AMOUNT ⇒ s(n, i)</span><br><span class="big">LOAN / BOND: VALUE NOW ⇒ a(n, i)</span><br><span class="big">BEGINNING? × (1 + i)</span></div>
 
@@ -67,14 +70,15 @@
 <ul><li>Each EMI = interest on the balance + part of the principal. i = annual rate ÷ 12, n = months.</li>
 <li>Also R = P i (1 + i)<sup>n</sup>/[(1 + i)<sup>n</sup> − 1]. <b>Total interest = nR − P.</b></li>
 <li>Balance before the k<sup>th</sup> payment = R · a(n − k + 1, i); after 12 of 120 payments use a(108, i).</li>
-<li>Interest part ↓, principal part ↑ every month.</li>
+<li>Interest part ↓, principal part ↑ every month. 📗 k-th payment: interest = R[1 − (1 + i)<sup>−(n−k+1)</sup>], principal = R(1 + i)<sup>−(n−k+1)</sup>.</li>
+<li>📗 Working back: loan = EMI · a(n, i); flat P = EMI·n/(1 + rt), n = (P + I)/EMI. Flat also (P + Pni)/n, i monthly.</li>
 <li>Flat: ₹2,00,000, 10%, 5 yrs ⇒ 3,00,000/60 = ₹5,000. Reducing: ₹6,00,000, 9%, 5 yrs ⇒ ₹12,455.01.</li>
 <li>Flat costs more (₹1,20,000, 10%, 2 yrs: interest 24,000 vs 12,897.36).</li></ul></div>
 
 <div class="card t3"><h3 id="cagr">📈 CAGR</h3>
 <div class="fbig">CAGR = [(EV/SV)<sup>1/n</sup> − 1] × 100</div>
 <ul><li>n = gaps between first and last year (2012 → 2016: n = 4); middle values not used.</li>
-<li>EV = SV(1 + CAGR)<sup>n</sup>; n = log(EV/SV) ÷ log(1 + CAGR).</li>
+<li>EV = SV(1 + CAGR)<sup>n</sup>; n = log(EV/SV) ÷ log(1 + CAGR). 📗 Beginning 2021 → end 2024: n = 4; start + end-of-years 1–6: n = 6.</li>
 <li>₹10,000 → ₹60,000 in 4 yrs: 6<sup>1/4</sup> − 1 = 56.51%.</li>
 <li><b>AAGR</b> = mean of yearly rates, ignores compounding, overstates: +50%, −50% ⇒ AAGR 0% but CAGR −13.40%.</li></ul></div>
 
@@ -83,13 +87,14 @@
 <ul><li>C = price + freight + carriage + installation; S = scrap/residual/salvage; n = useful life.</li>
 <li>Same D every year; book value falls in a straight line to S.</li>
 <li>Bought mid-year with "p.a." and date given ⇒ charge for months held.</li>
+<li>📗 B(t) = C − Dt, 0 ≤ t ≤ n (t may be 2½). Some books: rate = D/(C − S) × 100 = 100/n %.</li>
 <li>7,40,000 + 60,000, S 40,000, 5 yrs ⇒ D = 1,52,000, rate 19%.</li>
 <li>+ simple, equal charge, ends at S. − repairs rise with age; ignores faster early loss.</li></ul></div>
 
 <div class="trap"><h4>🪤 Traps</h4><ul><li>Annual rate used with half-yearly/quarterly payments.</li><li>Coupon taken on the redemption price; yield "6.75%" taken per half-year.</li><li>Down payment left in the loan; i cut to 0.0058.</li><li>n = years listed instead of gaps (CAGR).</li><li>Installation left out of cost; "value after life" = S, not C.</li></ul></div>
 
 <div class="tip"><h4>💡 Scoring tips</h4><ul><li>Write Given: R / A / P, i per period, n — then the formula, then substitute.</li><li>Show the power value, e.g. (1.0075)<sup>60</sup> = 1.565681.</li><li>Sanity check: yield &lt; coupon ⇒ bond above par; flat EMI &gt; reducing EMI.</li><li>Box the answer with ₹ and "approx." if rounded.</li></ul>
-<p style="font-size:.9em"><b>Book extras (not examined):</b> nominal vs effective rate (r<sub>eff</sub> = (1 + r/m)<sup>m</sup> − 1); stocks, shares and debentures; sum-of-years-digits and reducing-balance depreciation.</p></div>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> nominal vs effective rate (r<sub>eff</sub> = (1 + r/m)<sup>m</sup> − 1); stocks, shares and debentures; sum-of-years-digits and reducing-balance depreciation; rate of return [D<sub>1</sub> + (P<sub>1</sub> − P<sub>0</sub>)]/P<sub>0</sub> × 100, real ≈ nominal − inflation.</p></div>
 </div>
 </section>
 

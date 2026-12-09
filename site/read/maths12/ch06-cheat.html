@@ -20,7 +20,7 @@
 </header>
 <div class="rtabs"><a class="rtab lab" href="../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Sets_Venn_Logic_Lab.html?sec=maths12&amp;ch=6" title="Sets, Venn &amp; Logic Language"><i>🧪</i> Sets &amp; logic basics</a><a class="rtab lab" href="../../../CBSE-11/Applied-Maths/Labs/other-labs/Descriptive_Statistics_Lab.html?sec=maths12&amp;ch=6" title="Descriptive Statistics Lab"><i>🧪</i> Stats basics</a><a class="rtab lab" href="../../../CBSE-11/Applied-Maths/Labs/foundation-labs/Counting_Chance_Lab.html?sec=maths12&amp;ch=6" title="Counting &amp; Chance Basics"><i>🧪</i> Counting basics</a><a class="rtab lab" href="../../../CBSE-12/Applied-Maths/Labs/chapter-labs/Probability_Distributions_Lab.html?sec=maths12&amp;ch=6" title="Probability Distributions Lab"><i>🧪</i> Lab</a><a class="rtab" href="ch06-detail.html"><i>📘</i> Notes</a><a class="rtab on" href="ch06-cheat.html"><i>🗂️</i> Cheat sheet</a><a class="rtab" href="ch06-quick.html"><i>⚡</i> One-glance</a><a class="rtab" href="ch06-answers.html"><i>✍️</i> Book answers</a></div>
 <div class="rlayout">
-  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#random-variable-distribution">🎲 Random variable &amp; distribution</a></li><li class="l1"><a href="#expectation-variance-sd">📊 Expectation, variance, SD</a></li><li class="l1"><a href="#binomial-b-n-p">🪙 Binomial B(n, p)</a></li><li class="l1"><a href="#poisson">📞 Poisson</a></li><li class="l1"><a href="#normal-n-2">🔔 Normal N(μ, σ2)</a></li><li class="l1"><a href="#areas-from-the-z-table-left-area">📐 Areas from the Z-table (Φ = left area)</a></li></ol></nav>
+  <nav class="rtoc" id="toc" aria-label="Topics"><div class="rtoc-h">Topics in this cheat sheet</div><ol><li class="l1"><a href="#random-variable-distribution">🎲 Random variable &amp; distribution</a></li><li class="l1"><a href="#expectation-variance-sd">📊 Expectation, variance, SD</a></li><li class="l1"><a href="#binomial-b-n-p">🪙 Binomial B(n, p)</a></li><li class="l1"><a href="#poisson">📞 Poisson</a></li><li class="l1"><a href="#normal-n-2">🔔 Normal N(μ, σ2)</a></li><li class="l1"><a href="#areas-from-the-z-table-left-area">📐 Areas from the Z-table (Φ = left area)</a></li><li class="l1"><a href="#school-test-extras">📗 School-test extras</a></li></ol></nav>
   <main class="rmain t4">
 <section class="chap t4">
   <div class="chead"><div><div class="cnum">Chapter 6 · Unit IV Probability Distributions</div><h2>Probability Distributions — Cheat Sheet</h2>
@@ -81,10 +81,24 @@
 <div class="tw"><table class="c" style="font-size:.88em"><tr><th>z</th><th>0.5</th><th>1.0</th><th>1.2</th><th>1.5</th><th>2.0</th><th>2.5</th></tr><tr><td>Φ(z)</td><td>.6915</td><td>.8413</td><td>.8849</td><td>.9332</td><td>.9772</td><td>.9938</td></tr></table></div>
 <p style="font-size:.9em">Φ(1.645) ≈ 0.95 · Φ(1.96) = 0.975 · Φ(2.58) ≈ 0.995.</p></div>
 
-<div class="trap"><h4>🪤 Traps</h4><ul><li>Var = Σx<sup>2</sup>p − Σxp (mean not squared).</li><li>q<sup>r</sup> instead of q<sup>n−r</sup>; variance np; SD npq.</li><li>Without replacement used as binomial.</li><li>λ not scaled to the interval; SD = λ instead of √λ.</li><li>Φ read as a right-hand area (book key slip, CYP Q19a).</li><li>Lost minus sign of z below the mean.</li><li>Probability given when "how many" is asked.</li></ul></div>
+<div class="card t2"><h3 id="school-test-extras">📗 School-test extras</h3>
+<ul><li><b>Range</b> of X = set of its values; discrete may be an endless list (1, 2, 3, …).</li>
+<li><b>k<sup>2</sup> terms</b>: Σ p = 1 ⇒ quadratic; keep the root with 0 ≤ p ≤ 1. <b>Ratio form</b> 3P(0) = 2P(1) = … = k.</li>
+<li><b>Drawn together</b> = one by one without replacement: P(r) = <sup>a</sup>C<sub>r</sub> <sup>b</sup>C<sub>m−r</sub>/<sup>a+b</sup>C<sub>m</sub>.</li>
+<li>P(E ∪ F) on X: list the values, add each once.</li>
+<li><b>E(aX + b) = aE(X) + b</b>; <b>Var(aX + b) = a<sup>2</sup>Var(X)</b>; E(3X<sup>2</sup>) = 3Σ x<sup>2</sup>p.</li>
+<li>Stop-when-you-win game: P = p, qp, q<sup>2</sup>p, …, last = q<sup>n</sup>.</li>
+<li>Binomial words: not more than ≤ · fewer than &lt; · exceeds &gt;. <sup>n</sup>C<sub>a</sub> = <sup>n</sup>C<sub>b</sub> ⇒ n = a + b. Distribution = (q + p)<sup>n</sup>.</li>
+<li>Mean + var and mean × var given ⇒ roots of t<sup>2</sup> − St + P = 0 (8.4, 14.4 ⇒ 6, 2.4 ⇒ n = 10, p = 0.6).</li>
+<li>Poisson for binomial if <b>n ≥ 50, np ≤ 5</b>; λ = SD<sup>2</sup>; packets = N × P.</li>
+<li><b>F(z) = Φ(z)</b>; F(0) = 0.5. P(0 &lt; Z &lt; a) = Φ(a) − 0.5; P(−a &lt; Z &lt; a) = 2Φ(a) − 1.</li>
+<li>Backwards: area right of z = A ⇒ Φ(z) = 1 − A; between −z, z = A ⇒ Φ(z) = (1 + A)/2. <b>N = count ÷ P</b>.</li>
+<li>pdf: f(x) ≥ 0, total area 1; f(z) = e<sup>−z<sup>2</sup>/2</sup>/√(2π).</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Var = Σx<sup>2</sup>p − Σxp (mean not squared).</li><li>q<sup>r</sup> instead of q<sup>n−r</sup>; variance np; SD npq.</li><li>Without replacement used as binomial.</li><li>λ not scaled to the interval; SD = λ instead of √λ.</li><li>Φ read as a right-hand area (book key slip, CYP Q19a).</li><li>Lost minus sign of z below the mean.</li><li>Probability given when "how many" is asked.</li><li>P(E) + P(F) with a shared value counted twice.</li><li>Mean and SD given: square the SD before q = var ÷ mean.</li><li>Rounded e<sup>−λ</sup> (0.041) shifts the 3rd decimal.</li><li>Area between 0 and z read as Φ(z) (it is Φ(z) − 0.5).</li></ul></div>
 
 <div class="tip"><h4>💡 Scoring tips</h4><ul><li>"Let X = …; X ~ B(n, p) with n = …, p = …" or "X ~ Poisson(λ = …)" — this line earns the method mark.</li><li>Check Σ p = 1 and Var ≥ 0.</li><li>Leave binomial answers as fractions; Poisson/normal to 4 d.p.</li><li>Sketch the bell for every normal question.</li></ul>
-<p style="font-size:.9em"><b>Book extras (not examined):</b> Z-test and its conditions (sample &gt; 30, independent, random, equal sizes).</p></div>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> Z-test and its conditions (sample &gt; 30, independent, random, equal sizes); proofs of np, npq and λ; Poisson as a limit; coin-bias test μ ± 2σ, ± 3σ.</p></div>
 </div>
 </section>
 
