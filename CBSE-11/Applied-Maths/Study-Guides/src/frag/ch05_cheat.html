@@ -22,4 +22,18 @@ n(A) = 3 on itself ⇒ 2<sup>9</sup> = 512 · {1, 2}→{3, 4, 5} ⇒ 2<sup>6</su
 <div class="card t5"><h3>Checking "is R a relation from A to B?"</h3>Every pair must have first ∈ A and second ∈ B. A = {2, 5, 7}, B = {3, 8}: {(2, 3), (5, 3), (7, 8), (7, 7)} ✗ since 7 ∉ B; {(2, 3), (3, 8), (5, 8)} ✗ since 3 ∉ A.</div>
 <div class="trap"><h4>🪤 Traps</h4><ul><li>B × A ≠ A × B — read the order (B × A = {(a, 1), …} ⇒ B = {a, b}).</li><li>Relations = 2<sup>pq</sup>, not pq.</li><li>Range ≠ co-domain.</li><li>x<sup>2</sup> = y<sup>2</sup> on Z gives both (x, x) and (x, −x).</li></ul></div>
 <div class="memo"><h4>🧠 Memory hook</h4><span class="big">FIRSTS → Domain · SECONDS → Range</span><br>"Two to the pq" for counting relations.</div>
+<div class="card t3"><h3>📗 Reflexive · symmetric · transitive</h3><table>
+<tr><td>Reflexive</td><td>(a, a) ∈ R for <b>every</b> a ∈ A</td></tr>
+<tr><td>Symmetric</td><td>(a, b) ∈ R ⇒ (b, a) ∈ R</td></tr>
+<tr><td>Transitive</td><td>(a, b), (b, c) ∈ R ⇒ (a, c) ∈ R; (a, b), (b, a) needs (a, a)</td></tr>
+<tr><td>Equivalence</td><td>all three; e.g. a − b divisible by 4 on Z (2 ~ {…, −2, 2, 6, …}); "same salary as"</td></tr>
+<tr><td>Identity</td><td>I<sub>A</sub> = {(a, a) : a ∈ A} — equivalence; A × A also equivalence</td></tr>
+<tr><td>Empty ∅</td><td>symmetric + transitive, not reflexive; {(b, c)} alone is transitive</td></tr></table>
+Prove with letters (a − b = 4k ⇒ b − a = 4(−k)); disprove with one numerical pair: a &lt; b + 1 on R — (0, 5) ∈ R, (5, 0) ∉ R.</div>
+<div class="card t4"><h3>📗 More school-test types</h3>
+(3x − 2, x + y) = (x + 6, 9) ⇒ x = 4, y = 5 · (a, 5) on y = 3x + 2 ⇒ a = 1.<br>
+<span class="f">A × (B ∪ C) = (A × B) ∪ (A × C)</span>, same with ∩ · B × A: swap every pair of A × B.<br>
+Pairs with a condition: test each x ∈ X with each y ∈ Y (x | y includes (2, 2)).<br>
+Equation on N/W: 2a + b = 11 on N ⇒ a = 1…5; x<sup>2</sup> + y<sup>2</sup> = 25 on W ⇒ (0, 5), (3, 4), (4, 3), (5, 0).<br>
+Linear rule: two pairs → y = ax + b, check a third ((1, 1), (3, 7) ⇒ y = 3x − 2). Relations on A: 2<sup>p<sup>2</sup></sup>.</div>
 </div></section>

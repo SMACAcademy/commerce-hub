@@ -3,6 +3,13 @@
     <div class="sub">Binary · Indices · Logarithms · Log &amp; antilog tables · Bhartiya numeration</div></div><div class="cmeta">Unit I · 10 marks</div></div>
 <div class="cols">
 
+<div class="card t7"><h3>🔐 Primes &amp; RSA <span class="pill">📗 School-book extra</span></h3>
+<ul><li><b>Prime</b>: exactly 2 factors; <b>composite</b>: more than 2; 1 is neither. 2 = only even prime; 9 = smallest odd composite.</li>
+<li><b>Twin primes</b> differ by 2 (29, 31); <b>co-prime</b>: HCF = 1 (9, 28 — need not be prime).</li>
+<li><b>Primality</b>: largest m with m<sup>2</sup> ≤ n; if no prime ≤ m divides n, n is prime (389 prime; 437 = 19 × 23). <b>Sieve</b>: strike multiples of 2, 3, 5, 7 … up to √N.</li>
+<li><b>m (mod n)</b> = remainder of m ÷ n: 47 (mod 5) = 2.</li>
+<li><b>RSA</b>: n = pq, m = (p − 1)(q − 1), HCF(e, m) = 1, d = (km + 1)/e whole; encrypt y = x<sup>e</sup> (mod n); decrypt X = y<sup>d</sup> (mod n). p = 2, q = 11, e = 3 ⇒ n = 22, m = 10, d = 7; x = 5 → y = 15 → X = 5.</li></ul></div>
+
 <div class="card t1"><h3>💻 Binary number system (base 2)</h3>
 <ul><li>Digits <b>0, 1</b> = OFF/ON of circuits. One digit = <b>bit</b>; 8 bits = <b>byte</b>.</li>
 <li>Place values (from right): 2<sup>0</sup>=1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024.</li>
@@ -13,7 +20,16 @@
 <div class="fbig" style="font-size:1em">(x<sub>n</sub>…x<sub>1</sub>x<sub>0</sub>)<sub>2</sub> = Σ x<sub>k</sub>·2<sup>k</sup></div>
 <table class="c"><tr><th>Dec</th><td>6</td><td>15</td><td>43</td><td>239</td><td>682</td><td>963</td></tr>
 <tr><th>Bin</th><td>110</td><td>1111</td><td>101011</td><td>11101111</td><td>1010101010</td><td>1111000011</td></tr></table>
-<p><b>Uses:</b> CPU/ALU machine code · storage (HDD, SSD, pen drive) · logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR) · Wi-Fi/Bluetooth/optical fibre · multimedia · cryptography. Preferred: simple, low error, reliable.</p></div>
+<p><b>Uses:</b> CPU/ALU machine code · storage (HDD, SSD, pen drive) · logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR) · Wi-Fi/Bluetooth/optical fibre · multimedia · cryptography. Preferred: simple, low error, reliable.</p>
+<div class="lbl">Binary arithmetic <span class="pill">📗 School-book extra</span></div>
+<p>1 + 1 = (10)<sub>2</sub> · 1 + 1 + 1 = (11)<sub>2</sub> · 0 − 1 = 1 borrow 1 · × and ÷ as in decimal. 10111 + 1101 = 100100 · 11010 − 1011 = 1111 · 1101 × 110 = 1001110 · 110110 ÷ 101 = 1010 r 100. Always check in decimal (23 + 13 = 36).</p></div>
+
+<div class="card t2"><h3>🌀 Complex numbers <span class="pill">📗 School-book extra</span></h3>
+<ul><li>i = √−1, i<sup>2</sup> = −1; √−a = √a i (a &gt; 0); z = a + ib: Re z = a, Im z = b (real).</li>
+<li>a + ib = c + id ⇔ a = c and b = d. No "greater than" between complex numbers.</li>
+<li><span style="text-decoration:overline">z</span> = a − ib · |z| = √(a<sup>2</sup> + b<sup>2</sup>) · z<span style="text-decoration:overline">z</span> = |z|<sup>2</sup> · z<sup>−1</sup> = <span style="text-decoration:overline">z</span>/|z|<sup>2</sup> · |z<sub>1</sub>z<sub>2</sub>| = |z<sub>1</sub>||z<sub>2</sub>|.</li>
+<li>Divide: multiply top and bottom by the conjugate of the bottom: (7 + i)/(3 − 4i) = (17 + 31i)/25.</li>
+<li>i<sup>n</sup>: remainder of n ÷ 4 → 0: 1, 1: i, 2: −1, 3: −i (i<sup>43</sup> = −i).</li></ul></div>
 
 <div class="card t2"><h3>⚡ Indices</h3>
 <div class="fgrid">
@@ -23,6 +39,7 @@
 <span class="f">a<sup>−n</sup> = 1/a<sup>n</sup></span><span class="f">a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup></span></div>
 <p>0<sup>0</sup> not defined (indeterminate). Base = a, index/exponent = n.</p>
 <p><b>Method:</b> reduce to prime bases → compare exponents (a<sup>x</sup> = a<sup>y</sup> ⇒ x = y).</p>
+<p>📗 a<sup>f(x)</sup> = 1 ⇒ f(x) = 0 · primes: x<sup>2</sup>y<sup>3</sup>z = 504 = 3<sup>2</sup>·2<sup>3</sup>·7 ⇒ x = 3, y = 2, z = 7 · roots of different orders → LCM: ∛4 = <sup>12</sup>√256 &gt; ∜6 = <sup>12</sup>√216 · mixed number → improper fraction first.</p>
 <p>e.g. 6561<sup>0.25</sup> = 9 · 27<sup>2/3</sup> = 9 · (0.01)<sup>−1/2</sup> = 10 · (5<sup>n+2</sup> − 6·5<sup>n+1</sup>)/(13·5<sup>n</sup> − 2·5<sup>n+1</sup>) = −5/3.</p></div>
 
 <div class="memo"><h4>🧠 Laws in one line</h4><span class="big">×→ADD · ÷→SUBTRACT · power of power→MULTIPLY</span> — same base only!</div>
@@ -40,16 +57,18 @@
 <span class="f">log MN = log M + log N</span><span class="f">log (M/N) = log M − log N</span>
 <span class="f">log M<sup>p</sup> = p log M</span><span class="f">log<sub>a</sub>M = log<sub>c</sub>M / log<sub>c</sub>a</span>
 <span class="f">log<sub>a</sub>b · log<sub>b</sub>a = 1</span><span class="f">log<sub>b<sub>2</sub></sub>N = log<sub>b<sub>1</sub></sub>N · log<sub>b<sub>2</sub></sub>b<sub>1</sub></span></div>
-<p>e.g. 2log(9/14)+log(35/24)−log(15/16) = log(9/14); log<sub>2</sub>x+log<sub>4</sub>x+log<sub>16</sub>x = 21/4 ⇒ x = 8; log(10x/y<sup>2</sup>) = 1 − m + 3n if log x = m+n, log y = m−n.</p></div>
+<p>e.g. 2log(9/14)+log(35/24)−log(15/16) = log(9/14); log<sub>2</sub>x+log<sub>4</sub>x+log<sub>16</sub>x = 21/4 ⇒ x = 8; log(10x/y<sup>2</sup>) = 1 − m + 3n if log x = m+n, log y = m−n.</p>
+<p>📗 log<sub>b</sub>a = 1/log<sub>a</sub>b · log<sub>b</sub>a × log<sub>c</sub>b = log<sub>c</sub>a · 1 = log 10 · log<sub>x</sub>125 = 3/2 ⇒ x = 25 · log<sub>3</sub>(log<sub>2</sub>x) = 2 ⇒ x = 512 · solve, then <b>reject</b> roots that make any log undefined (log(x − 2) + log(x + 3) = log 14 ⇒ x = 4 only) · table method: count powers of 2, 3, 5 in each term.</p></div>
 
-<div class="trap"><h4>🪤 Never write</h4><ul><li>log(M+N) = log M + log N ✗ · log(M/N) = log M/log N ✗</li><li>(log M)<sup>2</sup> = 2 log M ✗ · log 0 or log(−x) ✗ (undefined)</li><li>a<sup>m</sup>+a<sup>n</sup> = a<sup>m+n</sup> ✗ · −1.2572 = <span style="text-decoration:overline">1</span>.2572 ✗</li></ul></div>
+<div class="trap"><h4>🪤 Never write</h4><ul><li>log(M+N) = log M + log N ✗ · log(M/N) = log M/log N ✗</li><li>(log M)<sup>2</sup> = 2 log M ✗ · log 0 or log(−x) ✗ (undefined)</li><li>a<sup>m</sup>+a<sup>n</sup> = a<sup>m+n</sup> ✗ · −1.2572 = <span style="text-decoration:overline">1</span>.2572 ✗</li><li>📗 √−4 × √−9 = √36 ✗ (it is −6) · 1 + 1 = 2 in binary ✗ · 1 is prime ✗</li></ul></div>
 
 <div class="card t6"><h3>📖 Log tables</h3>
 <ul><li><b>Characteristic</b> = integral part = p in N = m × 10<sup>p</sup> (1 ≤ m &lt; 10).<br>N ≥ 1: digits before point − 1. N &lt; 1: −(zeros after point + 1).</li>
 <li><b>Mantissa</b> = fractional part, <b>always positive</b>, from table (ignore decimal point &amp; zeros).</li>
 <li>Table reading: first 2 digits → row; 3rd digit → column; 4th digit → mean difference (add).<br>log 1297: 1106 + 24 ⇒ 3.1130.</li>
 <li>Negative log → bar: −1.2572 = −2 + 0.7428 = <span style="text-decoration:overline">2</span>.7428.</li>
-<li>Digits in N = characteristic + 1 (2<sup>32</sup>: 32×0.3010 = 9.63 ⇒ 10 digits).</li></ul>
+<li>Digits in N = characteristic + 1 (2<sup>32</sup>: 32×0.3010 = 9.63 ⇒ 10 digits).</li>
+<li>📗 Same significant figures ⇒ same mantissa: log 4.721 = 0.6740 ⇒ log 47210 = 4.6740. ¼ × <span style="text-decoration:overline">3</span>.9085 = ¼(<span style="text-decoration:overline">4</span> + 1.9085) = <span style="text-decoration:overline">1</span>.4771. Keep 5 d.p. in between; round to 4 once.</li></ul>
 <table class="c"><tr><th>N</th><td>1297.3</td><td>1.2973</td><td>0.12973</td><td>0.0012973</td></tr><tr><th>Char</th><td>3</td><td>0</td><td><span style="text-decoration:overline">1</span></td><td><span style="text-decoration:overline">3</span></td></tr></table></div>
 
 <div class="card t3"><h3>🔁 Antilog</h3>

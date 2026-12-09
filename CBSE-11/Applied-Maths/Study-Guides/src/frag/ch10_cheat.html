@@ -3,6 +3,16 @@
     <div class="sub">Range · QD · MD · Variance · SD · Percentile rank</div></div><div class="cmeta">Unit V · 10 marks</div></div>
 <div class="cols">
 
+<div class="card t1"><h3>A · Data &amp; charts <span class="pill">📗 School-book extra</span></h3>
+<p>Scales: <b>nominal</b> (labels) · <b>ordinal</b> (order) · <b>interval</b> (equal gaps, no true zero: °C) · <b>ratio</b> (true zero: ₹, kg). Data: primary / secondary / raw; variable discrete or continuous; uni-, bi-, multivariate.</p>
+<div class="fgrid"><span class="f">Pie angle = value/total × 360°</span><span class="f">Inclusive → continuous: ± (gap)/2</span></div>
+<p><b>Bar</b>: equal widths and gaps. <b>Histogram</b>: rectangles touch, width = class size, kink if axis ≠ 0. <b>Frequency polygon</b>: mid-points, closed at empty classes either end. Café ₹54k of ₹120k → 162°.</p></div>
+
+<div class="card t3"><h3>B · Mean, median, mode <span class="pill">📗 School-book extra</span></h3>
+<div class="fgrid"><span class="f">x̄ = a + h∑fu/∑f, u = (x − a)/h</span><span class="f">M = <i>l</i> + (N/2 − cf)h/f</span>
+<span class="f">Z = <i>l</i> + (f<sub>1</sub> − f<sub>0</sub>)h/(2f<sub>1</sub> − f<sub>0</sub> − f<sub>2</sub>)</span><span class="f">Mode = 3 Median − 2 Mean</span></div>
+<p>Ungrouped median: (n + 1)/2 th; n even → mean of n/2 th and (n/2 + 1)th. Combined x̄ = (n<sub>1</sub>x̄<sub>1</sub> + n<sub>2</sub>x̄<sub>2</sub>)/(n<sub>1</sub> + n<sub>2</sub>). Corrected ∑x = n x̄ − wrong + right. Missing f: use ∑f and ∑fx = x̄∑f.</p></div>
+
 <div class="card"><h3>1 · Dispersion &amp; Range</h3>
 <p><b>Dispersion</b> = spread of values around the central value. Same mean ≠ same spread (1,5,9,13,17 vs 7,8,9,10,11: both mean 9; SD 5.66 vs 1.41).</p>
 <div class="fgrid"><span class="f">Range = Max − Min</span><span class="f">Coeff. = (Max − Min)/(Max + Min)</span></div>
@@ -56,7 +66,14 @@ Median → <b>QD</b> (and MD about M) · Mean → <b>SD</b> · Quick look → <b
 <div class="fbig">Ungrouped: PR = 100 − <span class="fr"><span>100R − 50</span><span>N</span></span></div>
 <p>R = rank from the <b>top</b> (highest = 1). Same as (B + ½E)/N × 100 (B below, E equal) — use this with ties/frequencies.</p>
 <div class="fbig">Grouped: PR = <span class="fr"><span>100</span><span>N</span></span>(cf + <span class="fr"><span>x</span><span>h</span></span> f), x = score − <i>l</i></div>
-<p>Score 12, 7th of 13 ⇒ PR 50. Score 66 in 63–67 (l 62.5, cf 19, f 7, N 59) ⇒ 40.51.</p></div>
+<p>Score 12, 7th of 13 ⇒ PR 50. Score 66 in 63–67 (l 62.5, cf 19, f 7, N 59) ⇒ 40.51.</p>
+<p>📗 Ties: P<sub>R</sub> = (L + 0.5E)/n × 100. <b>Quartile rank</b> (mutual funds): sort, four equal groups, top 25% = 1 … bottom 25% = 4.</p></div>
+
+<div class="card t6"><h3>C · Moments, skewness, kurtosis <span class="pill">📗 School-book extra</span></h3>
+<div class="fgrid"><span class="f">μ<sub>r</sub> = ∑f(x − x̄)<sup>r</sup>/N; μ<sub>1</sub> = 0, μ<sub>2</sub> = σ<sup>2</sup></span><span class="f">Sk<sub>P</sub> = (x̄ − Z)/σ = 3(x̄ − M)/σ</span>
+<span class="f">Sk<sub>B</sub> = (Q<sub>3</sub> + Q<sub>1</sub> − 2Q<sub>2</sub>)/(Q<sub>3</sub> − Q<sub>1</sub>)</span><span class="f">β<sub>1</sub> = μ<sub>3</sub><sup>2</sup>/μ<sub>2</sub><sup>3</sup>, γ<sub>1</sub> = μ<sub>3</sub>/σ<sup>3</sup></span>
+<span class="f">β<sub>2</sub> = μ<sub>4</sub>/μ<sub>2</sub><sup>2</sup>: 3 meso, &gt; 3 lepto, &lt; 3 platy</span><span class="f">|Sk| &lt; 0.5 fairly symmetric; 0.5–1 moderate; &gt; 1 high</span></div>
+<p>+ skew: Mode &lt; Median &lt; Mean (long right tail); − skew: the reverse. Sign of γ<sub>1</sub> = sign of μ<sub>3</sub>. 3, 5, 6, 8, 13: μ<sub>2</sub> 11.6, μ<sub>3</sub> 28.8, μ<sub>4</sub> 314 → β<sub>1</sub> 0.531, β<sub>2</sub> 2.33.</p></div>
 
 <div class="card t5"><h3>8 · Merits / demerits</h3>
 <ul>
@@ -72,6 +89,8 @@ Median → <b>QD</b> (and MD about M) · Mean → <b>SD</b> · Quick look → <b
 <li><i>l</i> = class boundary (44.5); cf of the <b>preceding</b> class.</li>
 <li>MD uses |deviations|; σ never negative.</li>
 <li>Cumulative table? Convert to f first.</li>
+<li>Median class by <b>cf</b> ≥ N/2; pie angles total 360°.</li>
+<li>β<sub>1</sub> ÷ μ<sub>2</sub><sup>3</sup>; μ<sub>2</sub> = σ<sup>2</sup>; keep the sign of skewness.</li>
 </ul></div>
 </div>
 </section>

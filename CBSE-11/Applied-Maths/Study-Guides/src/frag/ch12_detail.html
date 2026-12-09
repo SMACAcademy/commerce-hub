@@ -70,6 +70,17 @@ Normal equations: <span class="f">24 = 6a + 21b</span> … (1), <span class="f">
 <tr><td>(iv) deviations from assumed means (d<sub>x</sub> = x − a<sub>x</sub>, d<sub>y</sub> = y − a<sub>y</sub>)</td><td><span class="f">b<sub>yx</sub> = <span class="fr"><span>n∑d<sub>x</sub>d<sub>y</sub> − ∑d<sub>x</sub>∑d<sub>y</sub></span><span>n∑d<sub>x</sub><sup>2</sup> − (∑d<sub>x</sub>)<sup>2</sup></span></span></span></td><td><span class="f">b<sub>xy</sub> = <span class="fr"><span>n∑d<sub>x</sub>d<sub>y</sub> − ∑d<sub>x</sub>∑d<sub>y</sub></span><span>n∑d<sub>y</sub><sup>2</sup> − (∑d<sub>y</sub>)<sup>2</sup></span></span></span></td></tr>
 </table>
 <p>Note: numerators of b<sub>yx</sub> and b<sub>xy</sub> are the <b>same</b>; only the denominator changes. (No square roots, unlike r!)</p>
+<div class="two">
+<div class="tip"><h4>💡 Two ways to write it — b from covariance and variance</h4>Many problems give <b>Cov(X, Y)</b> and <b>Var(X)</b>, <b>Var(Y)</b> (the way covariance is written in Ch 11, §2A). Since r = Cov/(σ<sub>x</sub>σ<sub>y</sub>), formula (i) becomes
+<div class="fbig">b<sub>yx</sub> = <span class="fr"><span>Cov(X, Y)</span><span>σ<sub>x</sub><sup>2</sup></span></span>, &nbsp; b<sub>xy</sub> = <span class="fr"><span>Cov(X, Y)</span><span>σ<sub>y</sub><sup>2</sup></span></span></div>
+(the CBSE book's <span class="f">b = cov(x, y)/S<sub>x</sub><sup>2</sup></span> in §2 is the first one, with S<sub>x</sub> for σ<sub>x</sub>). Same covariance on top; divide by the variance of the <b>independent</b> variable — no square roots. Use N (not n − 1) throughout, as in Ch 10–11.</div>
+<div class="ex"><div class="q">For two variables, Cov(X, Y) = 12, Var(X) = 8, Var(Y) = 25, X̄ = 10 and Ȳ = 30. Find (i) b<sub>yx</sub> and b<sub>xy</sub> (ii) r (iii) the regression line of Y on X and the estimate of Y when X = 14 (iv) the estimate of X when Y = 40.</div>
+<div class="sol">(i) b<sub>yx</sub> = 12/8 = <span class="ans">1.5</span>, b<sub>xy</sub> = 12/25 = <span class="ans">0.48</span><br>
+(ii) r = +√(1.5 × 0.48) = √0.72 = <span class="ans">0.85</span> (check: 12/(√8 × 5) = 0.849 ✓)<br>
+(iii) Y − 30 = 1.5(X − 10) ⇒ <span class="ans">Y = 1.5X + 15</span>; X = 14 ⇒ Y = <span class="ans">36</span><br>
+(iv) X − 10 = 0.48(Y − 30); Y = 40 ⇒ X = 10 + 4.8 = <span class="ans">14.8</span>
+<details class="why"><summary>Why use a different line in (iv)?</summary><div class="wt"><p>To estimate X from a given Y we need the line of X on Y, whose slope is b<sub>xy</sub> = 0.48. Turning Y = 1.5X + 15 round would give X = (40 − 15)/1.5 = 16.67, which is not the least-squares estimate of X.</p><p>r takes the common sign of the two b's (both positive here).</p></div></details></div></div>
+</div>
 
 <div class="ex"><div class="q">(Book Ex 1) Find b<sub>yx</sub>: X: 2, 3, 1, 5, 6, 4; Y: 4, 5, 3, 4, 6, 2.</div>
 <div class="sol">∑X = 21, ∑Y = 24, ∑X<sup>2</sup> = 91, ∑Y<sup>2</sup> = 106, ∑XY = 90, n = 6.<br>
@@ -278,6 +289,7 @@ Y − 4.28 = 1.33(X − 3.16) ⇒ <span class="ans">Y = 1.33X + 0.08</span> &nbs
 <li>∑xy = 60, ∑x<sup>2</sup> = 40, ∑y<sup>2</sup> = 100 (deviations from means). b<sub>yx</sub>, b<sub>xy</sub>, r? <span class="a">→ 1.5, 0.6, √0.9 = 0.95</span></li>
 <li>In y = 3 + 0.175x, what does 0.175 mean? <span class="a">→ height increases by 0.175 ft per year of age, on average</span></li>
 <li>When are the two regression lines perpendicular? <span class="a">→ r = 0</span></li>
+<li>Cov(X, Y) = 12, Var(X) = 8, Var(Y) = 25. b<sub>yx</sub>, b<sub>xy</sub>? <span class="a">→ 1.5 and 0.48 (r = √0.72 ≈ 0.85)</span></li>
 </ol></div>
 
 <h3 class="sh">7. Formula &amp; key-points recap</h3>
@@ -294,6 +306,7 @@ Y − 4.28 = 1.33(X − 3.16) ⇒ <span class="ans">Y = 1.33X + 0.08</span> &nbs
 <span class="f">a = ȳ − bx̄; b = cov(x,y)/S<sub>x</sub><sup>2</sup> = rS<sub>y</sub>/S<sub>x</sub></span>
 <span class="f">e<sub>i</sub> = Y<sub>i</sub> − Ŷ<sub>i</sub>; SSE = ∑e<sub>i</sub><sup>2</sup> minimum</span>
 <span class="f">b<sub>UV</sub> = (a/b)b<sub>XY</sub> for U = aX + c, V = bY + d</span>
+<span class="f">b<sub>yx</sub> = Cov(X, Y)/σ<sub>x</sub><sup>2</sup>; b<sub>xy</sub> = Cov(X, Y)/σ<sub>y</sub><sup>2</sup></span>
 </div>
 <ul><li>Lines meet at (X̄, Ȳ); coincide if r = ±1; perpendicular if r = 0.</li>
 <li>If one b &gt; 1, the other &lt; 1; b’s and r share sign; b’s independent of origin, not of scale.</li></ul>

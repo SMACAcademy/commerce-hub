@@ -18,6 +18,11 @@
 <b>③ Assumed mean</b> (d<sub>x</sub> = X − a<sub>x</sub>, d<sub>y</sub> = Y − a<sub>y</sub>): same as ② with X → d<sub>x</sub>, Y → d<sub>y</sub>.<br>
 Also <span class="f">r = <span class="fr"><span>Cov(x, y)</span><span>σ<sub>x</sub>σ<sub>y</sub></span></span> = <span class="fr"><span>∑xy</span><span>Nσ<sub>x</sub>σ<sub>y</sub></span></span></span>. Excel: <span class="f">=CORREL( )</span>, <span class="f">=PEARSON( )</span></div>
 
+<div class="card t5"><h3>➗ Covariance <span class="pill">📗 School-book extra</span></h3>
+<div class="fbig">Cov(X, Y) = <span class="fr"><span>∑(x − x̄)(y − ȳ)</span><span>N</span></span> = <span class="fr"><span>∑xy</span><span>N</span></span> − x̄ȳ</div>
+Deviations u = x − a, v = y − b: <span class="f">Cov = (1/N)[∑uv − ∑u∑v/N]</span>. Sign = direction. Origin no effect; <span class="f">Cov(aX, bY) = ab Cov</span>.<br>
+<span class="f">r = ρ(x, y) = Cov/√(Var x · Var y)</span> — take √ of variances. Ex: Cov −12, Var 16 and 25 ⇒ r = −0.6. Degree (school): |r| ≥ 0.75 high, 0.25–0.75 moderate, &lt; 0.25 low.</div>
+
 <div class="card t4"><h3>⚙️ Properties of r</h3><ul>
 <li><span class="f">|r| ≤ 1</span>; pure number (no units); <span class="f">r<sub>xy</sub> = r<sub>yx</sub></span></li>
 <li><b>Independent of change of origin &amp; scale</b> (assumed-mean method works) — a negative scale factor only flips the sign</li>
@@ -35,7 +40,8 @@ d = R<sub>x</sub> − R<sub>y</sub>; m = times a value repeats; one CF per tie g
 
 <div class="memo"><h4>🧠 Tricks</h4><ul style="margin:0"><li><b>Wrong pairs</b>: correct total = wrong − wrong values + correct values (for ∑x, ∑y, ∑x<sup>2</sup>, ∑y<sup>2</sup>, ∑xy).</li>
 <li><b>Find n</b> from r<sub>s</sub>: solve n(n<sup>2</sup>−1) = 6∑d<sup>2</sup>/(1 − r<sub>s</sub>) — try 10·99 = 990, 9·80 = 720, 8·63 = 504, 7·48 = 336.</li>
-<li>Check: ∑d = 0; |r| &gt; 1 ⇒ error.</li></ul></div>
+<li>Check: ∑d = 0; |r| &gt; 1 ⇒ error.</li>
+<li>📗 <b>Wrong d</b>: ∑d<sup>2</sup> from r<sub>s</sub>, − old d<sup>2</sup> + new d<sup>2</sup>. <b>Missing value</b>: ∑y = nȳ.</li></ul></div>
 
 <div class="trap"><h4>🪤 Traps</h4><ul>
 <li><span class="f">∑X<sup>2</sup> ≠ (∑X)<sup>2</sup></span>; minus × minus in <span class="f">−∑d<sub>x</sub>∑d<sub>y</sub></span></li>
