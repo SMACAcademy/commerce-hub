@@ -615,6 +615,13 @@ Full how-to: `site/README.md`. Published on GitHub Pages (§10); `serve_site.py`
 - Apps: `chapters.apps` in `library.json` (path, routes per chapter, what, offline folders) → a **🌐 Practise** pill per chapter on the
   home page, a Practise button on that chapter's reading pages, and the app's files in "Save for offline". The Accounting Universe
   is wired this way (Ch 1–20; Ch 1–4 and 20 open Exam Practice); it links back with "← Study Hub" (`../../index.html`).
+- **Community links (2026-12-09)**: `site/community.js` (one file, loaded by `index.html`, `site/reader.js`, `site/labnav.tpl.js`,
+  `site/flash/flash.js`, `site/view.html`) adds ⭐ Star on GitHub (count shown from 5 stars, cached 6 h in `hub:ghstars`), 📤 Share
+  (share sheet, else WhatsApp link; always the public URL), ✏️ Report a mistake (issue form `.github/ISSUE_TEMPLATE/mistake.yml`,
+  page and title filled in) and 💬 Ask (Discussions, category `q-a`): home = star beside Theme + footer line + one card after 4 visits
+  (`hub:visits`, `hub:starask`: "Later" = 30 days, star / "I already did" = never again); reading pages = a panel at the end; labs,
+  flashcards, PDF reader = a small ⭐ in the top bar. Link-preview picture `site/icons/og.png` is drawn by `tools/make_og.py`
+  (edit its lines when subjects change; upload the same file as the GitHub social preview). `CONTRIBUTING.md` = how reports are handled.
 - Test: with the server running, `py -3.10 tools/test_site.py NAME PASSWORD` (login guard, all catalog links 200,
   every reading page at 390 px, Topics drawer, resume, PDF reader, offline, sign-out). Must end "all checks passed".
 

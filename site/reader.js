@@ -5,6 +5,8 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
+  /* ⭐ Star / share / report-a-mistake panel at the end of the page (site/community.js) */
+  { const me = document.currentScript; if (me && me.src && !window.HUBC) { const cm = document.createElement('script'); cm.src = me.src.replace(/reader\.js([?#].*)?$/, 'community.js'); document.body.appendChild(cm); } }
   const path = body.dataset.path, KEY = 'hub:read:' + path;
 
   /* remember this page in "Continue where you left off" */

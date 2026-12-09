@@ -1,0 +1,40 @@
+name: ✏️ Report a mistake
+description: A wrong answer, a typo, a broken link or anything confusing in the notes, labs, flashcards or PDFs.
+title: "[Mistake] "
+labels: ["mistake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Every report is checked and fixed for every student who uses the Hub.
+        Please do **not** write your name, school, phone number or email here — this page is public.
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: Paste the link of the page (the "Report a mistake" button fills it in), or name the subject, chapter and section.
+      placeholder: https://smacacademy.github.io/commerce-hub/site/read/maths/ch07-detail.html
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Copy the line, give the example or question number, or describe what happens.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should it be? (if you know)
+      description: The correct answer, working or wording — and where it comes from (NCERT, CBSE sample paper, your teacher…).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of mistake?
+      options:
+        - Wrong answer or calculation
+        - Wrong fact, rule or definition
+        - Typo or unclear wording
+        - Broken link or page does not work
+        - Something else

@@ -1,0 +1,27 @@
+name: 💡 Ask for a topic or a feature
+description: A chapter, subject, lab, question type or feature you would like the Hub to have.
+title: "[Request] "
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a quick question or an idea you want to talk about, the **Discussions** tab is better.
+        Please do **not** write personal details here — this page is public.
+  - type: dropdown
+    id: class
+    attributes:
+      label: Class
+      options: ["Class 11", "Class 12", "Both"]
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Subject
+      options: ["Accountancy", "Business Studies", "Economics", "Applied Mathematics", "Other"]
+  - type: textarea
+    id: what
+    attributes:
+      label: What would help you?
+      description: What is missing, and how would you use it?
+    validations:
+      required: true

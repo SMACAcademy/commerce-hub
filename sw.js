@@ -2,9 +2,10 @@
    App files and pages: network first (always the newest when online), cached copy when offline.
    PDFs and other files: cached copy first (instant), refreshed in the background when online.
    Bump VERSION when the app shell changes. */
-const VERSION = 'hub-v3';   // v3: site/labnav.js (Study Hub links on the labs)
+const VERSION = 'hub-v4';   // v4: site/community.js (star, share, report a mistake)
+//                          v3: site/labnav.js (Study Hub links on the labs)
 //                          v2: drop caches that may hold responses from a second server sharing the port
-const SHELL = ['./', 'index.html', 'site/app.css', 'site/app.js', 'site/catalog.json', 'site/view.html', 'site/viewer.js', 'site/read.css', 'site/reader.js', 'site/labnav.js',
+const SHELL = ['./', 'index.html', 'site/app.css', 'site/app.js', 'site/catalog.json', 'site/view.html', 'site/viewer.js', 'site/read.css', 'site/reader.js', 'site/labnav.js', 'site/community.js',
   'site/vendor/pdfjs/pdf.min.js', 'site/vendor/pdfjs/pdf.worker.min.js', 'site/manifest.webmanifest', 'site/icons/icon.svg', 'site/icons/icon-192.png'];
 const NO_CACHE = /\/(login|logout|api\/)/;
 

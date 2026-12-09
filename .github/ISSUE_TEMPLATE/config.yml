@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 Ask a question or share an idea
+    url: https://github.com/SMACAcademy/commerce-hub/discussions
+    about: Doubts about a chapter, study tips, what to build next — talk with other students in Discussions.
+  - name: 📚 Open the Study Hub
+    url: https://smacacademy.github.io/commerce-hub/
+    about: All the notes, labs, flashcards and practice tests.

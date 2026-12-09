@@ -139,6 +139,8 @@
   // a <div role=navigation>, not <nav>: some labs style every <nav> element as their own menu
   var nav = document.createElement('div'); nav.className = 'hubnav'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Study Hub links'); nav.innerHTML = html;
   document.body.insertBefore(nav, document.body.firstChild);
+  // ⭐ Star / share links (site/community.js adds a small star to this bar)
+  if (!window.HUBC) { var cm = document.createElement('script'); cm.src = root + 'site/community.js'; document.body.appendChild(cm); }
   nav.addEventListener('change', function (e) {
     if (!e.target.classList || !e.target.classList.contains('hn-sel')) return;
     cur = L.ch[+e.target.value] || cur; save();

@@ -14,6 +14,8 @@
    Exam-eve sprint (mode = sprint): one round of kind 'sprint' that mixes the ticked topics' cards (missed first, then due and new)
    with quick-fire questions, two cards to one question, and stops after SPRINT ms (sess.left counts down only while the round is on
    screen; when it reaches 0 the item on screen is finished, then the round ends). */
+/* ⭐ Star / share links: site/community.js adds a small star to the top bar */
+(function () { var me = document.currentScript; if (me && me.src && !window.HUBC) { var cm = document.createElement('script'); cm.src = me.src.replace(/flash\/flash\.js([?#].*)?$/, 'community.js'); document.head.appendChild(cm); } })();
 (() => {
   const CFG = window.FC_CFG || {};
   /* wording that depends on the subject (a deck page may override any of these in FC_CFG.words) */
