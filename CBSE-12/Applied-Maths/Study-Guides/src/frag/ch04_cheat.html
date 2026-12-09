@@ -18,7 +18,8 @@
 <tr><td>1/√(x<sup>2</sup> ± a<sup>2</sup>)</td><td>log |x + √(x<sup>2</sup> ± a<sup>2</sup>)|</td></tr>
 <tr><td>√(x<sup>2</sup> ± a<sup>2</sup>)</td><td>(x/2)√(x<sup>2</sup> ± a<sup>2</sup>) ± (a<sup>2</sup>/2) log |x + √(x<sup>2</sup> ± a<sup>2</sup>)|</td></tr>
 <tr><td>1/(x<sup>2</sup> − a<sup>2</sup>)</td><td>(1/2a) log |(x − a)/(x + a)|</td></tr>
-<tr><td>1/(a<sup>2</sup> − x<sup>2</sup>)</td><td>(1/2a) log |(a + x)/(a − x)|</td></tr></table></div>
+<tr><td>1/(a<sup>2</sup> − x<sup>2</sup>)</td><td>(1/2a) log |(a + x)/(a − x)|</td></tr></table>
+<p style="font-size:.92em;margin:2px 0 0"><b>Simplify first:</b> e<sup>k log x</sup> = x<sup>k</sup>, e<sup>x log a</sup> = a<sup>x</sup>, a<sup>x</sup>b<sup>x</sup> = (ab)<sup>x</sup>, a<sup>log<sub>a</sub> x</sup> = x.</p></div>
 
 <div class="card t2"><h3>🔁 Substitution</h3>
 <div class="fbig">∫ f(g(x)) g′(x) dx = ∫ f(t) dt, t = g(x)</div>
@@ -26,7 +27,9 @@
 <li>√f or f<sup>m/n</sup> ⇒ f = t, t<sup>2</sup>, t<sup>n</sup>; log x ⇒ log x = t; e<sup>x</sup>, a<sup>x</sup> ⇒ = t; x√(x + k) ⇒ x + k = t.</li>
 <li>1/√(ax<sup>2</sup> + bx + c): complete the square (x<sup>2</sup> + 4x + 5 = (x + 2)<sup>2</sup> + 1).</li>
 <li>(3e<sup>x</sup> − 5e<sup>−x</sup>)/(4e<sup>x</sup> + 5e<sup>−x</sup>): Num = A·Den + B·Den′ ⇒ −x/8 + (7/8) log (4e<sup>x</sup> + 5e<sup>−x</sup>).</li>
-<li>∫ 3<sup>3<sup>x</sup></sup>3<sup>x</sup> dx = 3<sup>3<sup>x</sup></sup>/(log 3)<sup>2</sup>; ∫ x√(x + 2) dx = (2/5)(x + 2)<sup>5/2</sup> − (4/3)(x + 2)<sup>3/2</sup>.</li></ul></div>
+<li>∫ 3<sup>3<sup>x</sup></sup>3<sup>x</sup> dx = 3<sup>3<sup>x</sup></sup>/(log 3)<sup>2</sup>; ∫ x√(x + 2) dx = (2/5)(x + 2)<sup>5/2</sup> − (4/3)(x + 2)<sup>3/2</sup>.</li>
+<li>Two roots x<sup>1/m</sup>, x<sup>1/n</sup> ⇒ x = t<sup>LCM</sup>; 1/(a + be<sup>−x</sup>) ⇒ multiply by e<sup>x</sup>; high power of x outside (x<sup>n</sup> + k)<sup>p</sup> ⇒ 1 + k/x<sup>n</sup> = t.</li>
+<li><b>Quadratics:</b> coefficient of x<sup>2</sup> = 1, complete the square ⇒ forms; <b>px + q = A(2ax + b) + B</b> for (px + q)/quad, /√quad, ·√quad; x<sup>2</sup>/√(x<sup>2</sup> + k): x<sup>2</sup> = (x<sup>2</sup> + k) − k.</li></ul></div>
 
 <div class="card t4"><h3>✂️ Partial fractions</h3>
 <ul><li><b>Proper</b> (deg P &lt; deg Q) first; else divide: P/Q = T + R/Q.</li>
@@ -41,7 +44,8 @@
 <ul><li>First function by <b>ILATE</b>: for us <b>Log → Algebraic → Exponential</b>. ∫ log x = ∫ (log x)·1.</li>
 <li>∫ log x = x log x − x; ∫ xe<sup>2x</sup> = xe<sup>2x</sup>/2 − e<sup>2x</sup>/4; ∫ x<sup>2</sup>e<sup>x</sup> = e<sup>x</sup>(x<sup>2</sup> − 2x + 2).</li>
 <li>∫ x<sup>n</sup> log x = x<sup>n+1</sup> log x/(n + 1) − x<sup>n+1</sup>/(n + 1)<sup>2</sup> (x<sup>2</sup> log x ⇒ − x<sup>3</sup>/9).</li>
-<li><b>∫ e<sup>x</sup>[f(x) + f′(x)] dx = e<sup>x</sup> f(x) + C</b>: e<sup>x</sup>(x − 1)/x<sup>2</sup> ⇒ e<sup>x</sup>/x; e<sup>x</sup>(x + 1)/(x + 2)<sup>2</sup> ⇒ e<sup>x</sup>/(x + 2); 1/log x − 1/(log x)<sup>2</sup> ⇒ x/log x.</li></ul></div>
+<li><b>∫ e<sup>x</sup>[f(x) + f′(x)] dx = e<sup>x</sup> f(x) + C</b>: e<sup>x</sup>(x − 1)/x<sup>2</sup> ⇒ e<sup>x</sup>/x; e<sup>x</sup>(x + 1)/(x + 2)<sup>2</sup> ⇒ e<sup>x</sup>/(x + 2); 1/log x − 1/(log x)<sup>2</sup> ⇒ x/log x.</li>
+<li><b>∫ e<sup>kx</sup>[k f + f′] dx = e<sup>kx</sup> f + C</b>; ∫ (log x)<sup>2</sup> = x(log x)<sup>2</sup> − 2x log x + 2x.</li></ul></div>
 
 <div class="memo"><h4>🧠 Remember</h4><span class="big">ADD ONE, DIVIDE BY THE NEW POWER</span><br><span class="big">TOP = (BOTTOM)′ ⇒ LOG</span><br><span class="big">L · A · E</span> — log is always first.<br><span class="big">CONSUMERS UP, PRODUCERS DOWN</span> (of the price line).</div>
 
@@ -49,7 +53,8 @@
 <ul><li><b>C(x) = ∫ MC dx + K</b>, K from <b>C(0) = fixed cost</b>; AC = C/x.</li>
 <li><b>R(x) = ∫ MR dx + K</b>, R(0) = 0 (or the given point); <b>demand p = R/x</b>.</li>
 <li>Extra cost a → b units = ∫<sub>a</sub><sup>b</sup> MC dx. Profit P = R − C, P(0) = −fixed cost; max where MR = MC.</li>
-<li>MC = 17 + 200/(x + 1), FC 2000 ⇒ C = 17x + 200 log (x + 1) + 2000. MR = 80 + 20x + 3x<sup>2</sup>, R(2) = 240 ⇒ C = 32.</li></ul></div>
+<li>MC = 17 + 200/(x + 1), FC 2000 ⇒ C = 17x + 200 log (x + 1) + 2000. MR = 80 + 20x + 3x<sup>2</sup>, R(2) = 240 ⇒ C = 32.</li>
+<li>Exponential MC = 4e<sup>0.2x</sup> + 3, FC 500 ⇒ C(0) = 20 + K ⇒ K = 480 (not 500).</li></ul></div>
 
 <div class="card t7"><h3>📐 Definite integral &amp; area</h3>
 <div class="fbig">∫<sub>a</sub><sup>b</sup> f(x) dx = [F(x)]<sub>a</sub><sup>b</sup> = F(b) − F(a)</div>
@@ -57,7 +62,9 @@
 <li>Area function A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt; <b>A′(x) = f(x)</b> (1st FTC).</li>
 <li>Substitution: <b>change the limits</b>, don't return to x.</li>
 <li>Area: split at roots, take each part positive: x<sup>2</sup> − 4x + 3 on [0, 3] ⇒ 4/3 + 4/3 = 8/3 (net integral 0!).</li>
-<li>y = 4 − x<sup>2</sup> above axis: 32/3; y = x<sup>2</sup>, 0 to 3: 9; y<sup>2</sup> = 4x to x = 4 (1st quadrant): 32/3.</li></ul></div>
+<li>y = 4 − x<sup>2</sup> above axis: 32/3; y = x<sup>2</sup>, 0 to 3: 9; y<sup>2</sup> = 4x to x = 4 (1st quadrant): 32/3.</li>
+<li>Find a limit / k: integrate with the letter, solve, reject roots against the condition.</li>
+<li><b>y-axis:</b> ∫<sub>c</sub><sup>d</sup> x dy. <b>Two curves:</b> meet points, ∫ (upper − lower) dx or ∫ (right − left) dy. y<sup>2</sup> = 4ax: latus rectum 8a<sup>2</sup>/3; with y = mx 8a<sup>2</sup>/(3m<sup>3</sup>).</li></ul></div>
 
 <div class="card t4"><h3>⚖️ Consumers' &amp; producers' surplus</h3>
 <div class="fbig">CS = ∫<sub>0</sub><sup>x<sub>0</sub></sup> D(x) dx − p<sub>0</sub>x<sub>0</sub><br>PS = p<sub>0</sub>x<sub>0</sub> − ∫<sub>0</sub><sup>x<sub>0</sub></sup> S(x) dx</div>
@@ -65,11 +72,12 @@
 <li>Equilibrium: D = S ⇒ x<sub>0</sub>, p<sub>0</sub> (drop negative roots).</li>
 <li>p = 25 − x − x<sup>2</sup>, p<sub>0</sub> = 19 ⇒ x<sub>0</sub> = 2, CS = 22/3. p = 10/(x + 1), p<sub>0</sub> = 5 ⇒ CS = 10 log 2 − 5.</li>
 <li>p = x<sup>2</sup> + 4x + 5, p<sub>0</sub> = 10 ⇒ PS = 8/3. 56 − x<sup>2</sup> = x<sup>2</sup> + 6 ⇒ (5, 31), CS = PS = 250/3.</li>
-<li>Linear: triangles. p = 12 − 2x/15, p = 5 + x/10 ⇒ E(30, 8), CS 60, PS 45.</li></ul></div>
+<li>Linear: triangles. p = 12 − 2x/15, p = 5 + x/10 ⇒ E(30, 8), CS 60, PS 45.</li>
+<li>Exponential demand: keep x<sub>0</sub> to 4 decimals. x in thousands ⇒ 4,000 units is x = 4; answer in ₹ thousand.</li></ul></div>
 
-<div class="trap"><h4>🪤 Traps</h4><ul><li>No + C (indefinite) / a + C (definite).</li><li>∫ (ax + b)<sup>n</sup>: forgetting ÷ a; ∫ a<sup>2x</sup>: forgetting log a.</li><li>Improper fraction not divided; missing the B/(x − a) term of a repeated factor.</li><li>x as first function in ∫ x log x.</li><li>Cost: K = fixed cost, not 0. Demand = R/x.</li><li>Area across a root taken as one integral.</li></ul></div>
+<div class="trap"><h4>🪤 Traps</h4><ul><li>No + C (indefinite) / a + C (definite).</li><li>∫ (ax + b)<sup>n</sup>: forgetting ÷ a; ∫ a<sup>2x</sup>: forgetting log a.</li><li>Improper fraction not divided; missing the B/(x − a) term of a repeated factor.</li><li>x as first function in ∫ x log x.</li><li>Cost: K = fixed cost, not 0. Demand = R/x.</li><li>Area across a root taken as one integral.</li><li>1/(x − a) − 1/(x + a) = 2a/(x<sup>2</sup> − a<sup>2</sup>): keep 1/(2a).</li><li>∫<sub>a</sub><sup>b</sup> f &gt; 0 is not automatic when a &lt; b.</li></ul></div>
 
 <div class="tip"><h4>💡 Scoring tips</h4><ul><li>"Let I = …", show the substitution and dt, put back x.</li><li>Name first/second functions in by parts.</li><li>Sketch and shade every area / CS / PS question; end with sq units or ₹.</li><li>Check an indefinite answer by differentiating.</li></ul>
-<p style="font-size:.9em"><b>Book extras (not examined):</b> properties of definite integrals P1–P8 (a + b − x trick, even/odd); ∫ √(a<sup>2</sup> − x<sup>2</sup>) with sin<sup>−1</sup>.</p></div>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> properties of definite integrals P1–P8 (a + b − x trick, even/odd); ∫ √(a<sup>2</sup> − x<sup>2</sup>) with sin<sup>−1</sup>; [x] and piecewise f; ∫<sub>0</sub><sup>a</sup> x f(x) dx = (a/2)∫<sub>0</sub><sup>a</sup> f(x) dx when f(a − x) = f(x).</p></div>
 </div>
 </section>

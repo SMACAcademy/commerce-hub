@@ -67,9 +67,40 @@
 <ul><li>Word problems: name unknowns with units → equations → AX = B → |A| → solve → check one sentence.</li>
 <li>Excel: MMULT, MDETERM, MINVERSE, TRANSPOSE.</li></ul></div>
 
-<div class="trap"><h4>🪤 Traps</h4><ul><li>Order written columns × rows.</li><li>(AB)′ = A′B′ ✗, (AB)<sup>−1</sup> = A<sup>−1</sup>B<sup>−1</sup> ✗, X = BA<sup>−1</sup> ✗.</li><li>(A + B)<sup>2</sup> = A<sup>2</sup> + 2AB + B<sup>2</sup> ✗ (AB ≠ BA).</li><li>Forgetting the − on the middle term / cofactor sign.</li><li>Not transposing the cofactor matrix.</li><li>7 instead of 7I; missing variable not written as 0.</li></ul></div>
+<div class="card t3"><h3>📗 School-test extras: matrices</h3>
+<ul><li><b>Upper triangular</b>: zeros below the diagonal; <b>lower</b>: zeros above; <b>strictly</b>: diagonal 0 too. diag[2, −1, 4] = diagonal matrix.</li>
+<li>Notation: A′ = A<sup>T</sup> = A<sup>t</sup>; cofactor A<sub>ij</sub> = C<sub>ij</sub>; comparable = same order; conformable = AB defined.</li>
+<li>(ABC)′ = C′B′A′; (−A)′ = −A′; I′ = I. <b>AA′ symmetric for any A</b>; B symmetric ⇒ A′BA symmetric; AB′ − BA′ skew.</li>
+<li>A, B symmetric: <b>AB symmetric ⇔ AB = BA</b>. Only O is both symmetric and skew. The split P + Q is unique.</li>
+<li>A<sup>m</sup>A<sup>n</sup> = A<sup>m+n</sup>, A<sup>0</sup> = I; f(A) = … + a<sub>n</sub><b>I</b>; A<sup>2</sup> = A ⇒ A<sup>n</sup> = A; AB = A, BA = B ⇒ A<sup>2</sup> = A.</li>
+<li>(A + B)<sup>2</sup> = A<sup>2</sup> + 2AB + B<sup>2</sup> and (A + B)(A − B) = A<sup>2</sup> − B<sup>2</sup> <b>only if AB = BA</b>; A + B = A + C ⇒ B = C.</li>
+<li>Equality with x<sup>2</sup>: keep roots that fit every place; places disagree ⇒ "no such x". AA′ = kI: (i, j) = row i · row j.</li>
+<li>2 × 2 check: A<sup>2</sup> = (a + d)A − (ad − bc)I.</li></ul></div>
+
+<div class="card t5"><h3>📗 Quick determinant facts</h3>
+<ul><li>|A<sup>m</sup>| = |A|<sup>m</sup>; <b>|kA| = k<sup>n</sup>|A|</b> (order 3: |2A| = 8|A|, |−A| = −|A|).</li>
+<li>|A′| = |A|; |AA′| = |A|<sup>2</sup>; AA′ = I ⇒ |A| = ±1; AB = I ⇒ |A||B| = 1.</li>
+<li>Triangular / diagonal: |A| = product of the diagonal. Skew-symmetric of odd order: |A| = 0.</li>
+<li>1 × 1: |−7| = −7 (determinant, not absolute value). Keep only roots in the set asked (x ∈ N).</li></ul></div>
+
+<div class="card t7"><h3>📗 More adjoint &amp; inverse</h3>
+<ul><li>Inverse is unique; |A| ≠ 0 ⇒ AB = AC gives B = C. (A + B)<sup>−1</sup> ≠ A<sup>−1</sup> + B<sup>−1</sup>.</li>
+<li>adj A = |A|A<sup>−1</sup>; <b>adj(AB) = adj B · adj A</b>; adj(A′) = (adj A)′; <b>adj(adj A) = |A|<sup>n−2</sup>A</b>.</li>
+<li><b>|A adj A| = |A|<sup>n</sup></b>; |k adj A| = k<sup>n</sup>|A|<sup>n−1</sup>; A(adj A) = cI ⇒ |A| = c; |adj A| = c (n = 3) ⇒ |A| = ±√c.</li>
+<li>(A<sup>m</sup>)<sup>−1</sup> = (A<sup>−1</sup>)<sup>m</sup>; A<sup>k</sup> = I ⇒ A<sup>−1</sup> = A<sup>k−1</sup>; A<sup>2</sup> = 17I ⇒ A<sup>−1</sup> = A/17.</li>
+<li><b>AX = B ⇒ X = A<sup>−1</sup>B; XA = B ⇒ X = BA<sup>−1</sup></b>. X′AX = B ⇒ |A||X|<sup>2</sup> = |B|.</li></ul></div>
+
+<div class="card t1"><h3>📗 More ways systems are asked</h3>
+<ul><li>Δ, Δ<sub>x</sub>, Δ<sub>y</sub>, Δ<sub>z</sub> = D, D<sub>1</sub>, D<sub>2</sub>, D<sub>3</sub>. Matrix method = "Martin's rule"; unique = consistent &amp; independent; infinitely many = consistent &amp; dependent.</li>
+<li>Infinitely many: z = k, solve two equations, check the third ⇒ x = …, y = …, z = k.</li>
+<li>2/x + 3/y = …: u = 1/x, v = 1/y; answer x = 1/u. Letters (ax + by = …): Δ ≠ 0 needs a, b not both 0.</li>
+<li>System's matrix is A′ ⇒ X = (A<sup>−1</sup>)′B. Parameter k: Δ = 0 gives k; then test (adj A)B.</li>
+<li>Distrust: "Δ = Δ<sub>x</sub> = Δ<sub>y</sub> = Δ<sub>z</sub> = 0 ⇒ infinitely many" (x + y + z = 1, 2, 3 has none) and "(adj A)B = O ⇒ infinitely many" when adj A = O.</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Order written columns × rows.</li><li>(AB)′ = A′B′ ✗, (AB)<sup>−1</sup> = A<sup>−1</sup>B<sup>−1</sup> ✗, X = BA<sup>−1</sup> ✗.</li><li>(A + B)<sup>2</sup> = A<sup>2</sup> + 2AB + B<sup>2</sup> ✗ (AB ≠ BA).</li><li>Forgetting the − on the middle term / cofactor sign.</li><li>Not transposing the cofactor matrix.</li><li>7 instead of 7I; missing variable not written as 0.</li><li>|kA| = k|A| ✗ (k<sup>n</sup>); |adj A| = c ⇒ |A| = ±√c, keep both; for XA = B (not AX = B) it is X = BA<sup>−1</sup>.</li></ul></div>
 
 <div class="tip"><h4>💡 Scoring tips</h4><ul><li>Write orders before multiplying.</li><li>"|A| = … ≠ 0, so A<sup>−1</sup> exists" earns a mark.</li><li>Write the full expansion line of a 3 × 3 determinant.</li><li>Substitute the solution back and write "Verified".</li></ul>
-<p style="font-size:.9em"><b>Book extras (not examined):</b> area of a triangle ½|Δ| and collinearity; properties of determinants; elementary operations / row reduction; Leontief input–output model with Hawkins–Simon conditions.</p></div>
+<p style="font-size:.9em"><b>Book extras (not examined):</b> area of a triangle ½|Δ| and collinearity; properties of determinants; elementary operations / row reduction; Leontief input–output model with Hawkins–Simon conditions.</p>
+<p style="font-size:.9em"><b>School extras (not examined, may appear in school tests):</b> line through two points by a determinant; proving identities and solving equations with the properties; homogeneous systems (non-zero solution ⇔ |A| = 0).</p></div>
 </div>
 </section>

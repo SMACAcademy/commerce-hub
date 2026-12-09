@@ -17,6 +17,12 @@
 <tr><td><b>Irregular</b> — random, unpredictable, non-recurring</td><td>none</td><td>flood, strike, earthquake, lockdown</td></tr></table>
 <p style="font-size:.9em">Seasonal variation needs monthly / quarterly data — it cannot appear in yearly figures.</p></div>
 
+<div class="card t8"><h3>📗 Models (school-book extra)</h3>
+<ul><li><b>Additive</b>: O = T + S + C + I (each an amount in ₹, tonnes; S, C, I average 0).</li>
+<li><b>Multiplicative</b>: O = T × S × C × I (S, C, I ratios near 1; 1.08 = 8 % above).</li>
+<li>T 250, S +18, C −6, I +3 ⇒ O = 265. O 297 = 300 × S × 0.9 ⇒ S = 1.1.</li>
+<li>Some books order them T + C + S + I — same model.</li></ul></div>
+
 <div class="memo"><h4>🧠 Remember</h4><span class="big">LONG · YEARLY · WAVE · SHOCK</span><br>Comes back every year ⇒ seasonal; comes back after several years ⇒ cyclical; never comes back ⇒ irregular.<br><span class="big">MIDDLE = 0 · a = AVERAGE · b = ΣXY ÷ ΣX<sup>2</sup></span></div>
 
 <div class="card t1"><h3>📉 Secular trend &amp; methods</h3>
@@ -39,6 +45,16 @@
 <li>Book Ex 10: totals 1730, 1762 ⇒ 432.5, 440.5 ⇒ 1982 trend <b>436.5</b>.</li>
 <li>Period = length of the cycle (4-year cycle ⇒ 4-year MA).</li></ul></div>
 
+<div class="card t4"><h3>📗 Days, months, quarters · the MA graph</h3>
+<ul><li>Same method for 3-/5-/7-day, 5-monthly (odd: middle) and 4-/6-monthly, 4-quarterly (even: centre).</li>
+<li>Even k: centred MA = (T<sub>1</sub> + T<sub>2</sub>)/(2k) — ÷ 8 for k = 4, ÷ 12 for k = 6.</li>
+<li>Positions in x<sub>1</sub>, x<sub>2</sub>, …: 3-period at 2, 3, …; 5-period at 3, 4, …; 4-period at 2.5, 3.5 → centred 3, 4.</li>
+<li>Year × quarter or week × day table: write all values in <b>time order</b> first.</li>
+<li>4-quarterly MA = one whole year ⇒ the seasonal pattern cancels.</li>
+<li>"Suitable" MA: period = gap between peaks (peaks 2015, 2018, 2021 ⇒ 3-year).</li>
+<li>Graph: actual solid, MA dashed at the middle periods, kink on y-axis, key, one-line comment; join points, never extend.</li>
+<li>Only <b>consecutive</b> groups are averaged (p, q, r), (q, r, s) … — arithmetic mean.</li></ul></div>
+
 <div class="card t2"><h3>📏 Least squares — straight-line trend</h3>
 <ul><li>Fit <b>Y<sub>t</sub> = a + bX</b> with Σ(Y − Y<sub>t</sub>) = 0 and Σ(Y − Y<sub>t</sub>)<sup>2</sup> least.</li></ul>
 <div class="fbig">ΣY = na + bΣX &nbsp; · &nbsp; ΣXY = aΣX + bΣX<sup>2</sup></div>
@@ -54,6 +70,14 @@
 <tr><td>Change per year</td><td>b</td><td>2b</td></tr></table>
 <ul><li>Q12 (odd): Y<sub>t</sub> = 275 + 81.5X (2003); trend 112, 193.5, 275, 356.5, 438; 2006 ⇒ 519.5.</li>
 <li>Q13 (even): Y<sub>t</sub> = 234.17 + 1.643X (1994.5, ½-yr); 1998: X = 7 ⇒ 245.67 t.</li></ul></div>
+
+<div class="card t2"><h3>📗 Even n two ways · years with a gap</h3>
+<table><tr><th></th><th>Way 1 (CBSE)</th><th>Way 2 (school books)</th></tr>
+<tr><td>X</td><td>(t − A)/0.5 = ±1, ±3 …</td><td>t − A = ±0.5, ±1.5 …</td></tr>
+<tr><td>b</td><td>per half-year</td><td>per year (= 2 × Way 1)</td></tr>
+<tr><td>Ex 12, 2002</td><td>X = 7 ⇒ 6.85</td><td>x = 3.5 ⇒ 6.85</td></tr></table>
+<ul><li>Same a and trend values; never mix. Notation Y<sub>t</sub> = y<sub>t</sub> = y<sub>c</sub>; y = a + b(t − 2003).</li>
+<li><b>Gap in years</b> ⇒ ΣX ≠ 0 ⇒ solve ΣY = na + bΣX and ΣXY = aΣX + bΣX<sup>2</sup> together. 394 = 7a + b, 159 = a + 51b ⇒ b = 2.020, a = 56.00.</li></ul></div>
 
 <div class="card t7"><h3>🔮 Estimating &amp; interpreting</h3>
 <ul><li>Future year: odd n ⇒ X = year − A; even n ⇒ X = 2(year − A). Y<sub>t</sub> = 120 + 8X (2020): 2026 ⇒ 168.</li>
@@ -74,7 +98,10 @@
 <li>Not centring an even-period average; first 4-year total placed against a year.</li>
 <li>Even n: X for a future year is 2(year − A); yearly change is 2b, not b.</li>
 <li>Rounding a and b too early; ΣY added wrongly (book Ex 11: 1275, not 1065).</li>
-<li>Monsoon / festival effects are <b>seasonal</b>, not cyclical.</li></ul></div>
+<li>Monsoon / festival effects are <b>seasonal</b>, not cyclical.</li>
+<li>Cycles have <b>no fixed length</b> (share market); "chronological" is not a component.</li>
+<li>Cutting digits off: 5.3 ÷ 3 = 1.77, not 1.76.</li>
+<li>Year × quarter table read down a column; ΣX ≠ 0 but a = ΣY/n used.</li></ul></div>
 
 <div class="tip"><h4>💡 Scoring tips</h4><ul>
 <li>Table first: Year · Y · X · X<sup>2</sup> · XY · Y<sub>t</sub>; totals row; ΣX = 0 shown.</li>

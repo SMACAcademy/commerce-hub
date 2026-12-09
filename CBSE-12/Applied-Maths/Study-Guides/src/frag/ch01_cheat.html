@@ -22,7 +22,9 @@
 <li>Product remainder: 127·137·23·50·235·15 mod 7 → (1·4·2·1·4·1) mod 7 = 4.</li>
 <li>Powers: find a power ≡ 1: 2<sup>3</sup> ≡ 1 (mod 7) ⇒ 2<sup>50</sup> ≡ 4; 3<sup>128</sup> mod 7 = 2.</li>
 <li><b>Clock</b> mod 12/24: 9 pm + 1250 h ⇒ 1250 mod 24 = 2 ⇒ 11 pm. <b>Week</b> mod 7: Wed + 68 days = Mon.</li>
-<li>Check digits: ISBN-10 mod 11, ISBN-13 mod 10, IBAN mod 97.</li></ul></div>
+<li>Check digits: ISBN-10 mod 11, ISBN-13 mod 10, IBAN mod 97.</li>
+<li><b>Last digits</b> = N mod 10 / 100 / 1000: 3467 × 5823 → 67 × 23 = 1541 → <b>41</b>; 13<sup>27</sup> → 3<sup>4</sup> ≡ 1 ⇒ 3<sup>3</sup> → <b>7</b>. Keep zeros ("076").</li>
+<li><b>Clock sums</b>: carry minutes first: 08:45 + 19:35 = 28:20 → 04:20.</li></ul></div>
 
 <div class="card t3"><h3>≡ Congruence modulo m</h3>
 <div class="fbig">a ≡ b (mod m) ⇔ m | (a − b)</div>
@@ -30,6 +32,7 @@
 <li>a ≡ b, c ≡ d ⇒ a ± c ≡ b ± d, ac ≡ bd; <b>a<sup>k</sup> ≡ b<sup>k</sup></b> (Property 5): 5<sup>6</sup> ≡ 1<sup>6</sup> = 1 (mod 4).</li>
 <li>All x ≡ r (mod m) in a range: x = r + km, list them (x ≡ 23 (mod 7), 21 ≤ x &lt; 31 ⇒ 23, 30).</li>
 <li>Solve 3x ≡ 2 (mod 7): try 0…6 ⇒ x = 3 (+7k).</li>
+<li><b>Find m</b>: a ≡ b (mod m) ⇒ m = every divisor of a − b, m &gt; 1 (125 ≡ 5: 15 values). Least positive x ≡ a: a mod m (0 → m). Notation: [a]<sub>n</sub>, λ ∈ I, ×<sub>m</sub> elsewhere.</li>
 <li><b>Equivalence relation</b>: reflexive, symmetric, transitive.</li>
 <li><b>[a] = {…, a − m, a, a + m, …}</b>; exactly <b>m classes</b> [0] … [m − 1], no overlap. Mod 3: [1] = {…, −5, −2, 1, 4, 7, …}.</li></ul></div>
 
@@ -42,14 +45,20 @@
 <li>₹69 and ₹100 → ₹80: 20 : 11. 10% profit &amp; 5% loss → 7%: (10 − 7) : (7 + 5) = 1 : 4 (loss : profit).</li>
 <li>Water with ₹240 honey → ₹200: water : honey = 40 : 200 = 1 : 5.</li>
 <li><b>Replacement</b> (x units, y removed, n times): <b>x(1 − y/x)<sup>n</sup></b>; 40(0.9)<sup>3</sup> = 29.16 l.</li>
-<li>Adding pure: 600 g at 40% → 50%: (240 + a)/(600 + a) = ½ ⇒ a = 120 g.</li></ul></div>
+<li>Adding pure: 600 g at 40% → 50%: (240 + a)/(600 + a) = ½ ⇒ a = 120 g.</li>
+<li><b>Unknown price</b>: x in the cross (A, B 2 : 2 at 150, 170 + 3 of C → 190 ⇒ C = 230). <b>SP given</b>: CP = SP × 100/(100 + g) first.</li>
+<li><b>Water sold at CP</b>, gain g %: water : liquid = g : 100.</li>
+<li><b>Two mixtures</b>: milk fractions 3/4, 5/8 → 2/3 ⇒ 1 : 2. <b>Add one liquid</b>: the other stays fixed. <b>Draw-off</b>: both leave in ratio. <b>Part replaced</b> 30 % by 15 % → 20 %: ⅔ replaced.</li>
+<li><b>Backwards dilution</b>: (1 − y/x)<sup>n</sup> = pure/total (9 l twice, 16 : 9 ⇒ x = 45 l).</li></ul></div>
 
 <div class="card t5"><h3>🚣 Boats &amp; streams</h3>
 <div class="fbig">u = x + y (down) · v = x − y (up)<br>x = ½(u + v) · y = ½(u − v)</div>
 <ul><li>x = boat in still water, y = stream. Down 16, up 10 ⇒ boat 13.</li>
 <li>Up takes k times down (same d): x : y = (k + 1) : (k − 1) (k = 3, x = 5 ⇒ y = 2.5).</li>
 <li>Round trip: d/(x + y) + d/(x − y) = T (7 &amp; 5 km/h, 7 h ⇒ 12 km).</li>
-<li>Two trips: put p = 1/v, q = 1/u, solve linear equations.</li></ul></div>
+<li>Two trips: put p = 1/v, q = 1/u, solve linear equations.</li>
+<li>📗 t<sub>up</sub> : t<sub>down</sub> = (x + y) : (x − y); x = y(t<sub>up</sub> + t<sub>down</sub>)/(t<sub>up</sub> − t<sub>down</sub>).</li>
+<li>📗 Round trip: avg speed = uv/x; total time T ⇒ d = T(x<sup>2</sup> − y<sup>2</sup>)/(2x); t <b>more</b> upstream ⇒ d = t(x<sup>2</sup> − y<sup>2</sup>)/(2y).</li></ul></div>
 
 <div class="card t6"><h3>🚰 Pipes &amp; cisterns</h3>
 <div class="fbig">rate = 1/x (inlet), −1/y (outlet/leak); time = 1/net</div>
@@ -57,7 +66,9 @@
 <li>Leak adds 2 h to 8 h fill: 1/8 − 1/10 = 1/40 ⇒ leak empties in 40 h.</li>
 <li>Pipe closed early: (part by A) + (part by B) = 1 (A 18 min of 24, B t of 32 ⇒ t = 8).</li>
 <li>Pairs A+B, B+C, C+A: add all ⇒ 2(A + B + C).</li>
-<li>LCM method: tank = LCM units.</li></ul></div>
+<li>LCM method: tank = LCM units.</li>
+<li>📗 Ready: xy/(x + y); xy/(y − x); xyz/(yz + zx − xy).</li>
+<li>"k times as fast" ⇒ time ÷ k. "10 min less" ⇒ quadratic, reject negative times. Drain r L/min ⇒ capacity = r × emptying time. Clock-time openings: t, t − 1, t − 2.</li></ul></div>
 
 <div class="card t7"><h3>🏃 Races &amp; games</h3>
 <ul><li><b>Beats by x m</b> / <b>start of x m</b>: A runs L while B runs L − x ⇒ <b>A : B = L : (L − x)</b>.</li>
@@ -65,7 +76,8 @@
 <li>Time gap → distance: × <b>loser's</b> speed (1 km in 190 s vs 200 s ⇒ 50 m).</li>
 <li>Chains multiply: 10 : 9 and 10 : 9 ⇒ 100 : 81 ⇒ A beats C by 190 m in 1000 m.</li>
 <li>Dead heat: all finish together; A 3× B, start 40 m ⇒ race 60 m.</li>
-<li>Game of 100: "gives 20 points" ⇒ 100 : 80.</li></ul></div>
+<li>Game of 100: "gives 20 points" ⇒ 100 : 80.</li>
+<li>📗 Different race lengths: ratios first (400/40, 500/25 ⇒ 145 m in 1 km). Course or game length L: equate B : C two ways ((L − 20)<sup>2</sup> = L(L − 38) ⇒ 200 m). Dead heat L = ks/(k − 1). <b>Time</b> margins add.</li></ul></div>
 
 <div class="card t2"><h3>≶ Numerical inequalities</h3>
 <ul><li>Symbols &lt;, &gt;, ≤, ≥ between two real numbers.</li>
@@ -76,7 +88,9 @@
 <li>0 &lt; x &lt; 1: x<sup>2</sup> &lt; x &lt; 1 &lt; 1/x &lt; 1/x<sup>2</sup>.</li>
 <li>Solve: (y − 1)/3 + 4 &lt; (y − 5)/5 − 2 ⇒ y &lt; −50; 2a &lt; a − 4 ≤ 3a + 8 ⇒ −6 ≤ a &lt; −4.</li></ul></div>
 
-<div class="trap"><h4>🪤 Traps</h4><ul><li>Negative remainder; skipping the last "mod".</li><li>Leaving out the smallest x (x mod 9 = 2 starts at 2).</li><li>Alligation ratio written the wrong way round; quintal = 100 kg.</li><li>Adding times instead of rates; leak sign.</li><li>Not flipping the inequality for a negative multiplier.</li></ul></div>
+<div class="card t4"><h3>≶ More inequalities <span class="pill">📗</span></h3><ul><li>Strict &lt; &gt; · slack ≤ ≥; literal = has a variable. Replacement sets N, W, Z (I), R; no value ⇒ φ.</li><li><b>System</b>: solve each, keep the overlap (3x − 2 ≥ 7, 5 − 2x &gt; −11 ⇒ [3, 8)).</li><li><b>|x| &lt; l</b> ⇔ −l &lt; x &lt; l; <b>|x| &gt; l</b> ⇔ x &lt; −l or x &gt; l; |x − 4| ≤ 3 ⇒ [1, 7]. l &lt; 0: |x| &lt; l ⇒ φ, |x| &gt; l ⇒ R. |x| ≤ |y| ⇔ x<sup>2</sup> ≤ y<sup>2</sup>; x &lt; |x| ⇔ x &lt; 0.</li><li><b>Quotient</b> (x − a)/(x − b): same signs ⇒ positive; one side first, never multiply by an unknown sign.</li><li><b>AM ≥ GM</b>: a + b + c ≥ 3∛abc; x + k/x ≥ 2√k (x &gt; 0); (a + b)(b + c)(c + a) ≥ 8abc.</li><li><b>Graph</b>: line ax + by = c, solid for ≤ ≥, broken for &lt; &gt;, test O(0, 0); system = common part (Ch 10).</li><li>Word problems: at least ≥, at most ≤; add limits (marks ≤ 100).</li></ul></div>
+
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Negative remainder; skipping the last "mod".</li><li>Leaving out the smallest x (x mod 9 = 2 starts at 2).</li><li>Alligation ratio written the wrong way round; quintal = 100 kg.</li><li>Adding times instead of rates; leak sign.</li><li>Not flipping the inequality for a negative multiplier.</li><li>Distance margins in a chain don't add; time margins do.</li><li>2x (round trip) vs 2y (extra time) in boat distance formulas.</li></ul></div>
 
 <div class="tip"><h4>💡 Scoring tips</h4><ul><li>Show the division line for every mod.</li><li>Draw the alligation cross and check the weighted mean.</li><li>Write "Let x = …, y = …" with units; give time as h min.</li><li>Answer inequalities as set / interval / number line, as asked.</li></ul>
 <p style="font-size:.9em"><b>Book extras (not examined):</b> arithmetic functions φ, τ, σ, μ; partnership (capital × time); scheduling FCFS / SJF.</p></div>

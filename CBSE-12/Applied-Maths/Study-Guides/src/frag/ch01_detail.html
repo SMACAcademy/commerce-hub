@@ -120,6 +120,36 @@
 <div class="tip"><h4>💡 Exam tip</h4>Always write the division line (e.g. −47 = 6 × (−8) + 1) — it shows the remainder is correct and earns the method mark. In answers, state the final time with am/pm and the day.</div>
 </div>
 
+
+<h4 class="ssh">Last digits, long sums and clock sums <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">Last digits are a remainder</div>The last digit of N is <span class="f">N mod 10</span>, the last two digits are <span class="f">N mod 100</span>, the last three are <span class="f">N mod 1000</span>.
+<ol><li>Keep only the last 1, 2 or 3 digits of each number (that is its remainder).</li><li>Add or multiply, then keep the same number of last digits again.</li><li>For a power, find a small power that ends in 1 (or 01) and group the exponent.</li></ol>Give the answer with its zeros: last two digits "05", last three "076".</div>
+<div class="card t2"><h3>Last digits of powers repeat</h3><ul>
+<li>Ending in 2: 2, 4, 8, 6 · in 3: 3, 9, 7, 1 · in 7: 7, 9, 3, 1 · in 8: 8, 4, 2, 6 (cycles of 4).</li>
+<li>Ending in 4: 4, 6 · in 9: 9, 1 (cycles of 2). Ending in 0, 1, 5, 6: always the same digit.</li>
+<li>So use the exponent mod 4: remainder 0 means the 4th digit of the cycle.</li>
+<li><b>Clock sums</b>: add hours and minutes separately, carry 60 min as 1 h, then take hours mod 24 (24-hour clock) or mod 12 (12-hour clock, where 0 is shown as 12).</li></ul></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Find (i) the last two digits of 3467 × 5823 (ii) the last three digits of 2468 × 1357 (iii) the remainder when 418 + 527 + 635 + 749 is divided by 9.</div><div class="sol">(i) 67 × 23 = 1541 ⇒ <span class="ans">41</span> (check: 3467 × 5823 = 20188341)<br>
+<details class="why"><summary>Why keep only 67 and 23?</summary><div class="wt"><p>3467 = 100 × 34 + 67, so 3467 ≡ 67 (mod 100); likewise 5823 ≡ 23. By the product property only these remainders matter.</p><p>1541 = 100 × 15 + 41, so the last two digits are 41.</p></div></details>(ii) 468 × 357 = 167076 ⇒ <span class="ans">076</span> (check: 3349076)<br>
+<details class="why"><summary>Why write 076 and not 76?</summary><div class="wt"><p>The question asks for three digits. 167076 mod 1000 = 76, and the hundreds digit of the product is 0, so the last three digits are 0, 7 and 6.</p></div></details>(iii) Remainders 4, 5, 5, 2 ⇒ 16 mod 9 = <span class="ans">7</span> (check: 2329 = 9 × 258 + 7)
+<details class="why"><summary>How are the four remainders found?</summary><div class="wt"><p>418 = 9 × 46 + 4, 527 = 9 × 58 + 5, 635 = 9 × 70 + 5, 749 = 9 × 83 + 2. (For 9, the digit sums 13, 14, 14, 20 leave the same remainders.)</p><p>Sum property: (4 + 5 + 5 + 2) mod 9 = 16 mod 9 = 7.</p></div></details></div></div>
+<div class="ex"><div class="q">Find (i) the last digit of 13<sup>27</sup> (ii) the last two digits of 7<sup>42</sup> (iii) (08:45 + 19:35) on a 24-hour clock, and (7 × 9) on a 12-hour clock.</div><div class="sol">(i) 13 ≡ 3 (mod 10); 3<sup>4</sup> = 81 ≡ 1; 27 = 4 × 6 + 3 ⇒ 3<sup>27</sup> ≡ 3<sup>3</sup> = 27 ⇒ <span class="ans">7</span><br>
+<details class="why"><summary>Why group the exponent in fours?</summary><div class="wt"><p>3<sup>4</sup> ends in 1, and a number ending in 1 times another ending in 1 still ends in 1. 3<sup>27</sup> = (3<sup>4</sup>)<sup>6</sup> × 3<sup>3</sup>, so only 3<sup>3</sup> = 27 decides the last digit.</p></div></details>(ii) 7<sup>4</sup> = 2401 ≡ 1 (mod 100); 42 = 4 × 10 + 2 ⇒ 7<sup>42</sup> ≡ 7<sup>2</sup> = <span class="ans">49</span><br>
+<details class="why"><summary>Why is 7<sup>4</sup> useful here?</summary><div class="wt"><p>2401 = 100 × 24 + 1 ends in 01, so every power (7<sup>4</sup>)<sup>k</sup> also ends in 01.</p><p>7<sup>42</sup> = (7<sup>4</sup>)<sup>10</sup> × 7<sup>2</sup>, and only 7<sup>2</sup> = 49 is left.</p></div></details>(iii) 8 h 45 min + 19 h 35 min = 27 h 80 min = 28 h 20 min; 28 mod 24 = 4 ⇒ <span class="ans">04:20</span> (next day). 7 × 9 = 63 = 12 × 5 + 3 ⇒ <span class="ans">3 o'clock</span>
+<details class="why"><summary>Why does 80 min become 1 h 20 min first?</summary><div class="wt"><p>Minutes count in sixties, so carry 60 min as 1 h before touching the hours: 27 h 80 min = 28 h 20 min.</p><p>Only the hours wrap round: 28 = 24 + 4, so the clock shows 04:20.</p></div></details></div></div>
+</div>
+<div class="tip"><h4>💡 Two ways to write it</h4><table><tr><th>Idea</th><th>These Notes (CBSE book)</th><th>Other books</th></tr>
+<tr><td>Integers, multiplier</td><td>Z, k ∈ Z</td><td>I, λ ∈ I</td></tr>
+<tr><td>Modulus</td><td>m (positive integer)</td><td>n, with n &gt; 1</td></tr>
+<tr><td>Multiplication modulo m</td><td>a ⊙<sub>m</sub> b</td><td>a ×<sub>m</sub> b</td></tr>
+<tr><td>Class of a</td><td>[a], equivalence class</td><td>[a]<sub>n</sub>, congruence class; [3]<sub>5</sub> = {3, 3 ± 5, 3 ± 10, …}</td></tr>
+<tr><td>Remainder working</td><td>−8 = 5 × (−2) + 2</td><td>long division 5)−8(−2 with remainder 2</td></tr>
+<tr><td>All solutions</td><td>x = 2 + 5k, k ∈ Z</td><td>{x : x = 12 + 5λ, λ ∈ I} (the same set)</td></tr></table>
+Both are marked correct. Safe habit: say what your letter means ("k ∈ Z") and show the division line.</div>
+
 <!-- ===================== 1.2 CONGRUENCE ===================== -->
 <h3 class="sh">1.2 Congruence modulo</h3>
 <p><b>Discovery.</b> 262 = 5 × 52 + 2 and 137 = 5 × 27 + 2 leave the same remainder 2. Their difference 262 − 137 = 125 = 5 × 25 is a multiple of 5. In general, if a = ms + r and b = mt + r, then <span class="f">a − b = m(s − t)</span>, so m divides a − b, written <span class="f">m | (a − b)</span>.</p>
@@ -191,9 +221,28 @@ if (i) <b>(a − b) is divisible by m</b>, equivalently (ii) <b>a mod m = b mod 
 <details class="why"><summary>Why does the colour depend on n mod 5?</summary><div class="wt"><p>The 5 colours repeat in a cycle of 5, so locker n has the same colour as locker n + 5.</p><p>Locker 5 is White (remainder 0) and locker 6 is Red again (remainder 1). For (i): 47 = 5 × 9 + 2, remainder 2 ⇒ Blue.</p></div></details>(i) 47 mod 5 = 2 ⇒ <span class="ans">Blue</span> (ii) 23 mod 5 = 3 ⇒ 3, 8, …, 58 ⇒ <span class="ans">12 lockers</span> (Green)<br>
 <details class="why"><summary>How do we count 12 lockers?</summary><div class="wt"><p>Lockers with remainder 3 are 5k + 3: 3, 8, 13, …, 58. 5 × 11 + 3 = 58 and the next, 63, is beyond 60.</p><p>k runs from 0 to 11, which is 12 values.</p></div></details>(iii) 59 − 34 = 25, a multiple of 5 ⇒ 34 ≡ 59 (mod 5) ⇒ <span class="ans">Yes (both Yellow)</span></div></div>
 </div>
+
+<h4 class="ssh">Find the modulus, the least value or every x <span class="pill">📗 School-book extra</span></h4>
+<div class="def"><div class="dt">Three more congruence questions</div><ul>
+<li><b>Find m</b> in a ≡ b (mod m): m divides a − b, so m = <b>every divisor of a − b greater than 1</b> (a modulus is more than 1). List the divisors in pairs so none is missed.</li>
+<li><b>Least positive x</b> with a ≡ x (mod m): x = a mod m (if that is 0, the least positive x is m itself).</li>
+<li><b>Set of all x</b>: x ≡ r (mod m) ⇔ x = r + km, k ∈ Z; a ≡ x (mod m) gives x = a − km, the same set. Answer as a list {…, r − m, r, r + m, …} or in set-builder form.</li></ul></div>
+<div class="two">
+<div class="ex"><div class="q">If 125 ≡ 5 (mod m), find all possible values of m.</div><div class="sol">125 − 5 = 120 must be divisible by m, so m is a divisor of 120 with m &gt; 1. Pairs: 1 × 120, 2 × 60, 3 × 40, 4 × 30, 5 × 24, 6 × 20, 8 × 15, 10 × 12.<br>
+<details class="why"><summary>Why list the divisors in pairs?</summary><div class="wt"><p>Each divisor below √120 ≈ 11 has a partner above it (2 × 60, 3 × 40, …), so going up to 10 and writing both members finds them all.</p><p>Count check: 120 = 2<sup>3</sup> × 3 × 5 has 4 × 2 × 2 = 16 divisors; leaving out 1 gives 15.</p></div></details><span class="ans">m = 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120</span>
+<details class="why"><summary>Why is m = 1 left out?</summary><div class="wt"><p>Every pair of integers is congruent modulo 1 (every difference is a multiple of 1), so a modulus is always taken greater than 1.</p></div></details></div></div>
+<div class="ex"><div class="q">(i) Find the set of all x with x + 4 ≡ 29 (mod 6). (ii) Find the least positive x with 83 ≡ x (mod 9).</div><div class="sol">(i) x ≡ 25 ≡ 1 (mod 6) ⇒ x = 1 + 6k, k ∈ Z ⇒ <span class="ans">{…, −11, −5, 1, 7, 13, …}</span><br>
+<details class="why"><summary>Why may we subtract 4 from both sides?</summary><div class="wt"><p>a ≡ b ⇒ a − 4 ≡ b − 4 (the difference does not change). So x ≡ 29 − 4 = 25, and 25 = 6 × 4 + 1: x leaves remainder 1 on division by 6.</p></div></details>(ii) 83 = 9 × 9 + 2 ⇒ <span class="ans">x = 2</span>
+<details class="why"><summary>Why is the least value 2?</summary><div class="wt"><p>x must leave the same remainder as 83, which is 2. The positive numbers with remainder 2 are 2, 11, 20, …; the smallest is 2.</p></div></details></div></div>
+</div>
+<div class="ex"><div class="q">Match List I with List II.
+<table><tr><th>List I</th><th>List II</th></tr><tr><td>A. 2<sup>5</sup> ≡ b (mod 7)</td><td>I. b = 1</td></tr><tr><td>B. 3<sup>3</sup> ≡ b (mod 5)</td><td>II. b = 2</td></tr><tr><td>C. 5<sup>2</sup> ≡ b (mod 11)</td><td>III. b = 3</td></tr><tr><td>D. 6<sup>2</sup> ≡ b (mod 7)</td><td>IV. b = 4</td></tr></table>
+(0 ≤ b &lt; modulus) &nbsp;(a) A–IV, B–II, C–III, D–I &nbsp;(b) A–II, B–IV, C–I, D–III &nbsp;(c) A–IV, B–III, C–II, D–I &nbsp;(d) A–I, B–II, C–III, D–IV</div><div class="sol">A: 32 = 7 × 4 + 4 ⇒ 4. B: 27 = 5 × 5 + 2 ⇒ 2. C: 25 = 11 × 2 + 3 ⇒ 3. D: 36 = 7 × 5 + 1 ⇒ 1 ⇒ <span class="ans">(a) A–IV, B–II, C–III, D–I</span>
+<details class="why"><summary>How do we avoid checking all four options?</summary><div class="wt"><p>Work out each item of List I once and write its answer beside it. Here A → 4 alone already leaves only (a) and (c); B → 2 rules out (c).</p><p>Still finish all four: a match-the-list option is right only if every pair is right.</p></div></details></div></div>
+
 <div class="three">
 <div class="memo"><h4>🧠 Same remainder = same class</h4><span class="big">a ≡ b ⇔ m | (a − b)</span><br>"Congruent" means "lands on the same number of the m-hour clock". m classes, numbered 0 to m − 1.</div>
-<div class="trap"><h4>🪤 Traps</h4><ul><li>Thinking a − b must be less than m: 41 ≡ 21 (mod 5) because 20 is a <b>multiple</b> of 5.</li><li>Leaving out the smallest value: x ≡ 2 (mod 9), 0 &lt; x &lt; 47 starts at <b>2</b>.</li><li>Writing [a] as a finite set unless the question gives a range.</li></ul></div>
+<div class="trap"><h4>🪤 Traps</h4><ul><li>Thinking a − b must be less than m: 41 ≡ 21 (mod 5) because 20 is a <b>multiple</b> of 5.</li><li>Leaving out the smallest value: x ≡ 2 (mod 9), 0 &lt; x &lt; 47 starts at <b>2</b>.</li><li>Writing [a] as a finite set unless the question gives a range.</li><li>Finding m from a ≡ b (mod m): list <b>every</b> divisor of a − b except 1, in pairs (for 144: 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48, 72, 144); some printed lists skip 16 and 48.</li></ul></div>
 <div class="tip"><h4>💡 Exam tip</h4>For "verify a ≡ b (mod m)" show <b>both</b> conditions: a − b = m × k, and a mod m = b mod m. For "find all x in a range", write x = r + km and list every value inside the range.</div>
 </div>
 
@@ -261,8 +310,48 @@ if (i) <b>(a − b) is divisible by m</b>, equivalently (ii) <b>a mod m = b mod 
 <div class="ex"><div class="q">Case study. A café blends coffee A (₹600/kg) and coffee B (₹900/kg). (i) Ratio for a ₹720/kg blend? (ii) Coffee A in 25 kg of this blend? (iii) Profit % if the blend sells at ₹864/kg? (iv) Mean price if A and B are mixed 1 : 2?</div><div class="sol">(i) (900 − 720) : (720 − 600) = 180 : 120 = <span class="ans">3 : 2</span> (ii) 25 × 3/5 = <span class="ans">15 kg</span><br>
 <details class="why"><summary>Why 25 × 3/5?</summary><div class="wt"><p>A is the cheaper coffee and gets 900 − 720 = 180; B gets 720 − 600 = 120. 180 : 120 = 3 : 2.</p><p>A is 3 of the 3 + 2 = 5 parts: <span class="fr"><span>3</span><span>5</span></span> × 25 = 15 kg.</p></div></details>(iii) (864 − 720)/720 × 100 = <span class="ans">20%</span> (iv) (600 + 2 × 900)/3 = <span class="ans">₹800/kg</span>
 <details class="why"><summary>Why is the profit % on ₹720?</summary><div class="wt"><p>₹720 is the cost of 1 kg of the blend, and profit % is always on cost: <span class="fr"><span>864 − 720</span><span>720</span></span> × 100 = <span class="fr"><span>144</span><span>720</span></span> × 100 = 20%.</p><p>In (iv), 1 kg of A and 2 kg of B cost 600 + 1800 = ₹2400 for 3 kg ⇒ ₹800 per kg.</p></div></details></div></div>
-<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Writing (m − c) : (d − m) for cheaper : dearer (the order is crossed).</li><li>Mixing units (₹ per kg with ₹ per 100 g; quintal = 100 kg).</li><li>"Repeated two more times" ⇒ n = 3 in total.</li><li>Taking loss % as positive.</li></ul></div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Writing (m − c) : (d − m) for cheaper : dearer (the order is crossed).</li><li>Mixing units (₹ per kg with ₹ per 100 g; quintal = 100 kg).</li><li>"Repeated two more times" ⇒ n = 3 in total.</li><li>Taking loss % as positive.</li><li>"Repeated 4 more times" ⇒ n = 5 in all.</li><li>Putting the selling price in the cross: change it to the cost price first.</li><li>Adding one liquid: keep the other one fixed, do not spread the old ratio over the new total.</li></ul></div>
 </div>
+
+<h4 class="ssh">More mixture questions <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">How to set each one up</div><ol>
+<li><b>Price of one ingredient unknown</b>: put x in the cross (or in the weighted mean) and solve.</li>
+<li><b>Three varieties</b>: two mixed in equal amounts act as one at their average price.</li>
+<li><b>Selling price and gain % given</b>: first find the mean price = CP of 1 unit = SP × <span class="fr"><span>100</span><span>100 + gain %</span></span>.</li>
+<li><b>Water added, sold at the cost price</b> of the pure liquid, gain g %: water : liquid = g : 100.</li>
+<li><b>Mixing two mixtures</b>: use the fraction (or %) of one liquid in each as its "price".</li></ol></div>
+<div class="def"><div class="dt">… and the rest</div><ol start="6">
+<li><b>One liquid added</b>: the amount of the other liquid does not change.</li>
+<li><b>Mixture drawn off and refilled</b>: both liquids leave in the mixture's ratio.</li>
+<li><b>Part replaced by a weaker (or stronger) solution</b>: the cross gives kept : new; part replaced = new ÷ (kept + new).</li>
+<li><b>Repeated dilution backwards</b>: (1 − <span class="fr"><span>y</span><span>x</span></span>)<sup>n</sup> = <span class="fr"><span>pure liquid left</span><span>total</span></span>; solve for x.</li>
+<li><b>Three or more prices, one mean</b>: many ratios work; in an MCQ test each option with the weighted mean (₹30, ₹40, ₹60 in 1 : 3 : 2 ⇒ (30 + 120 + 120)/6 = ₹45).</li></ol></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Three kinds of tea A, B and C are mixed in the ratio 2 : 2 : 3. A costs ₹150/kg, B costs ₹170/kg and the mixture is worth ₹190/kg. Find the price of C.</div><div class="sol">A and B in equal amounts ⇒ 4 parts at (150 + 170)/2 = ₹160/kg, mixed with 3 parts of C at ₹x/kg (x &gt; 190).<br>
+<details class="why"><summary>Why must C cost more than ₹190?</summary><div class="wt"><p>The A–B part costs only ₹160, below the mean ₹190. Only a dearer C can pull the mean up to 190.</p></div></details>Cross: (x − 190) : (190 − 160) = 4 : 3 ⇒ x − 190 = 40 ⇒ <span class="ans">₹230 per kg</span>
+<details class="why"><summary>Why is (x − 190) : 30 = 4 : 3?</summary><div class="wt"><p>The A–B part is the cheaper item and gets d − m = x − 190; C gets m − c = 190 − 160 = 30. These are in the quantity ratio 4 : 3, so x − 190 = 30 × <span class="fr"><span>4</span><span>3</span></span> = 40.</p><p>Check: (2 × 150 + 2 × 170 + 3 × 230)/7 = 1330/7 = 190 ✓.</p></div></details></div></div>
+<div class="ex"><div class="q">(i) In what ratio must rice at ₹52/kg be mixed with rice at ₹64/kg so that selling the mixture at ₹69/kg gives a gain of 15%? (ii) A dairy adds water to pure milk and sells the mixture at the cost price of pure milk, gaining 20%. Find water : milk.</div><div class="sol">(i) CP of the mixture = 69 × 100/115 = ₹60/kg. Cheaper : dearer = (64 − 60) : (60 − 52) = 4 : 8 = <span class="ans">1 : 2</span><br>
+<details class="why"><summary>Why not put ₹69 in the cross?</summary><div class="wt"><p>The cross works with cost prices. ₹69 is the selling price after a 15% gain: SP = 1.15 × CP, so CP = 69 ÷ 1.15 = 60.</p></div></details>(ii) Water : milk = gain % : 100 = 20 : 100 = <span class="ans">1 : 5</span>
+<details class="why"><summary>Why is water : milk = 20 : 100?</summary><div class="wt"><p>Say milk costs ₹100 a litre. 1 litre of milk + w litres of water sells for 100(1 + w) and cost ₹100. A 20% gain means 100(1 + w) = 120, so w = 0.2 = <span class="fr"><span>1</span><span>5</span></span>.</p><p>The whole gain comes from selling water at the milk price.</p></div></details></div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Vessel P holds milk and water in the ratio 3 : 1 and vessel Q in the ratio 5 : 3. (i) In what ratio must the contents of P and Q be mixed to get milk : water = 2 : 1? (ii) Find milk : water when 2 l from P and 3 l from Q are mixed.</div><div class="sol">(i) Milk per litre: P <span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>18</span><span>24</span></span>, Q <span class="fr"><span>5</span><span>8</span></span> = <span class="fr"><span>15</span><span>24</span></span>, target <span class="fr"><span>2</span><span>3</span></span> = <span class="fr"><span>16</span><span>24</span></span>. P : Q = (16 − 15) : (18 − 16) = <span class="ans">1 : 2</span><br>
+<details class="why"><summary>Why can the milk fraction act as a price?</summary><div class="wt"><p>Alligation only needs one number per ingredient that mixes as a weighted average. "Litres of milk per litre" does exactly that.</p><p>Over the common denominator 24 the cross uses whole numbers. Q is poorer in milk (the "cheaper" item), so P gets 16 − 15 = 1 and Q gets 18 − 16 = 2.</p></div></details>(ii) Milk = 2 × <span class="fr"><span>3</span><span>4</span></span> + 3 × <span class="fr"><span>5</span><span>8</span></span> = 1.5 + 1.875 = 3.375 l; water = 5 − 3.375 = 1.625 l ⇒ <span class="ans">27 : 13</span>
+<details class="why"><summary>How does 3.375 : 1.625 become 27 : 13?</summary><div class="wt"><p>Multiply both by 8 to clear the decimals: 3.375 × 8 = 27 and 1.625 × 8 = 13.</p></div></details></div></div>
+<div class="ex"><div class="q">A can holds milk and water in the ratio 4 : 1. 10 l of the mixture is drawn off and replaced by 10 l of water, and the ratio becomes 2 : 1. How much milk and how much water did the can hold at first?</div><div class="sol">Let milk = 4k l, water = k l. The 10 l drawn off holds 8 l milk and 2 l water. Now milk = 4k − 8, water = k − 2 + 10 = k + 8.<br>
+<details class="why"><summary>Why 8 l of milk in the 10 l drawn off?</summary><div class="wt"><p>The mixture is uniform, so any amount taken out has the same 4 : 1 ratio: milk = 10 × <span class="fr"><span>4</span><span>5</span></span> = 8 l, water = 2 l.</p></div></details>(4k − 8)/(k + 8) = 2 ⇒ 4k − 8 = 2k + 16 ⇒ k = 12 ⇒ <span class="ans">milk 48 l, water 12 l</span>
+<details class="why"><summary>How do we check it?</summary><div class="wt"><p>After the change: milk 48 − 8 = 40 l, water 12 − 2 + 10 = 20 l, and 40 : 20 = 2 : 1 ✓.</p></div></details></div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">(i) 30 l of a mixture has milk and water in the ratio 7 : 3. How much water must be added to make the ratio 3 : 2? (ii) Part of a jar of 30% sugar syrup is replaced by 15% syrup, and the jar now has 20% sugar. What part of the syrup was replaced?</div><div class="sol">(i) Milk 21 l stays: 21 : (9 + w) = 3 : 2 ⇒ 9 + w = 14 ⇒ <span class="ans">5 l of water</span><br>
+<details class="why"><summary>Why does the milk stay at 21 l?</summary><div class="wt"><p>Only water is added, so the milk 30 × <span class="fr"><span>7</span><span>10</span></span> = 21 l is unchanged. In the new ratio milk is 3 parts, so 1 part = 7 l and water = 2 parts = 14 l; 14 − 9 = 5 l is added.</p></div></details>(ii) Old (30%) : new (15%) = (20 − 15) : (30 − 20) = 5 : 10 = 1 : 2 ⇒ replaced part = <span class="ans"><span class="fr"><span>2</span><span>3</span></span> of the jar</span>
+<details class="why"><summary>Why does the cross give the part replaced?</summary><div class="wt"><p>After the change the jar is a mixture of old syrup (30%) and new syrup (15%) with mean 20%. The cross gives old : new = 1 : 2, so the new syrup is 2 of the 3 parts.</p></div></details></div></div>
+<div class="ex"><div class="q">A drum is full of pure juice. 9 l is taken out and replaced by water; this is done twice in all. Juice : water is now 16 : 9. Find the capacity of the drum.</div><div class="sol">Juice left = x(1 − 9/x)<sup>2</sup> and juice is <span class="fr"><span>16</span><span>25</span></span> of the drum ⇒ (1 − 9/x)<sup>2</sup> = (<span class="fr"><span>4</span><span>5</span></span>)<sup>2</sup> ⇒ 1 − 9/x = <span class="fr"><span>4</span><span>5</span></span> ⇒ 9/x = <span class="fr"><span>1</span><span>5</span></span> ⇒ <span class="ans">x = 45 l</span>
+<details class="why"><summary>Why is the juice 16/25 of the drum?</summary><div class="wt"><p>The drum stays full (x litres). Juice : water = 16 : 9 means juice is 16 of the 16 + 9 = 25 parts.</p><p>Take the positive root: 1 − 9/x is the fraction kept each time, between 0 and 1. Check: 45 × 0.8<sup>2</sup> = 28.8 l juice, 16.2 l water, 28.8 : 16.2 = 16 : 9 ✓.</p></div></details></div></div>
+</div>
+
 <div class="two">
 <div class="memo"><h4>🧠 The cross swaps</h4><span class="big">CHEAPER gets (d − m)</span><br>The difference on the <b>dearer</b> side is the share of the <b>cheaper</b> one. Mean price must lie <b>between</b> c and d.</div>
 <div class="tip"><h4>💡 Exam tip</h4>Draw the cross (c, d on top, m in the middle) — it is quick and shows the method. Finish with a check: weighted average of your answer = m.</div>
@@ -311,6 +400,35 @@ if (i) <b>(a − b) is divisible by m</b>, equivalently (ii) <b>a mod m = b mod 
 <details class="why"><summary>Why is the stream ½(u − v)?</summary><div class="wt"><p>u − v = (x + y) − (x − y) = 2y, so y = ½(u − v) = ½ × 8 = 4.</p><p>R is the formula that produces A, so R explains A.</p></div></details></div></div>
 </div>
 
+
+<h4 class="ssh">Ready-made boat formulas <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">Same distance d each way (x = boat, y = stream)</div><ul>
+<li>Times: <span class="f">t<sub>up</sub> : t<sub>down</sub> = (x + y) : (x − y)</span> (the times are the speeds turned over).</li>
+<li>Boat from the times: <span class="f">x = y × <span class="fr"><span>t<sub>up</sub> + t<sub>down</sub></span><span>t<sub>up</sub> − t<sub>down</sub></span></span></span>.</li>
+<li>Average speed of a round trip: <span class="f"><span class="fr"><span>(x + y)(x − y)</span><span>x</span></span> = <span class="fr"><span>u × v</span><span>x</span></span></span> — it does not depend on d.</li>
+<li>Round trip takes T hours in all: <span class="f">d = <span class="fr"><span>T(x<sup>2</sup> − y<sup>2</sup>)</span><span>2x</span></span></span>.</li>
+<li>Upstream takes t hours <b>more</b> than downstream: <span class="f">d = <span class="fr"><span>t(x<sup>2</sup> − y<sup>2</sup>)</span><span>2y</span></span></span>.</li>
+<li>u − v = 2y: speed against = speed with − 2 × stream. Still water: time = distance ÷ x.</li></ul></div>
+<div class="tip"><h4>💡 Two ways to write it</h4>Books name the two times differently: one calls the upstream time t<sub>2</sub>, another (in a case study) calls it t<sub>1</sub>. Write <b>t<sub>up</sub></b> and <b>t<sub>down</sub></b>; the bigger time is always upstream, so x = y(t<sub>up</sub> + t<sub>down</sub>)/(t<sub>up</sub> − t<sub>down</sub>) is safe. In the two-trips method some books put u = <span class="fr"><span>1</span><span>x − y</span></span> where these Notes use p = 1/v: only the letters change.<br>"Rows 4 km with the stream in the time it rows 3 km against it" means u : v = 4 : 3. A formula used in an answer should be written first, then the numbers; if unsure, write the two time equations instead — both earn full marks.</div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">A boat's speed in still water is 15 km/h and the stream flows at 3 km/h. (i) Find time upstream : time downstream for the same distance. (ii) Find the average speed for a round trip. (iii) A round trip takes 5 h. How far is the place?</div><div class="sol">(i) (15 + 3) : (15 − 3) = 18 : 12 = <span class="ans">3 : 2</span><br>
+<details class="why"><summary>Why are the speeds turned over?</summary><div class="wt"><p>For the same distance, time = d ÷ speed: t<sub>up</sub> : t<sub>down</sub> = <span class="fr"><span>d</span><span>12</span></span> : <span class="fr"><span>d</span><span>18</span></span> = 18 : 12.</p></div></details>(ii) 18 × 12/15 = 216/15 = <span class="ans">14.4 km/h</span><br>
+<details class="why"><summary>Why not (18 + 12)/2 = 15?</summary><div class="wt"><p>The boat spends longer at the slow speed. Average speed = total distance ÷ total time = <span class="fr"><span>2d</span><span>d/18 + d/12</span></span> = <span class="fr"><span>2 × 18 × 12</span><span>30</span></span> = 14.4; the d cancels.</p></div></details>(iii) d = 5 × (225 − 9)/(2 × 15) = 5 × 216/30 = <span class="ans">36 km</span> (check: 36/18 + 36/12 = 2 + 3 = 5 h ✓)
+<details class="why"><summary>Where does d = T(x<sup>2</sup> − y<sup>2</sup>)/(2x) come from?</summary><div class="wt"><p><span class="fr"><span>d</span><span>x + y</span></span> + <span class="fr"><span>d</span><span>x − y</span></span> = T. Over the common denominator x<sup>2</sup> − y<sup>2</sup>: d × <span class="fr"><span>2x</span><span>x<sup>2</sup> − y<sup>2</sup></span></span> = T, so d = <span class="fr"><span>T(x<sup>2</sup> − y<sup>2</sup>)</span><span>2x</span></span>.</p></div></details></div></div>
+<div class="ex"><div class="q">A swimmer swims at 5 km/h in still water; the river flows at 1 km/h. Going upstream between two points takes 15 minutes longer than coming back. Find the distance between the points.</div><div class="sol">t = 15 min = <span class="fr"><span>1</span><span>4</span></span> h. d = <span class="fr"><span>t(x<sup>2</sup> − y<sup>2</sup>)</span><span>2y</span></span> = <span class="fr"><span>1</span><span>4</span></span> × <span class="fr"><span>25 − 1</span><span>2</span></span> = <span class="ans">3 km</span> (check: 3/4 − 3/6 = 0.75 − 0.5 = 0.25 h ✓)
+<details class="why"><summary>Why 2y here and 2x for a round trip?</summary><div class="wt"><p>Here the times are subtracted: <span class="fr"><span>d</span><span>x − y</span></span> − <span class="fr"><span>d</span><span>x + y</span></span> = d × <span class="fr"><span>2y</span><span>x<sup>2</sup> − y<sup>2</sup></span></span> = t. For a round trip they are added and 2x appears.</p><p>Change minutes to hours first: speeds are in km per hour.</p></div></details></div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">A boat goes downstream to a jetty in 2 h and comes back in 3 h. The stream flows at 2 km/h. Find the speed of the boat in still water.</div><div class="sol">x = y × <span class="fr"><span>t<sub>up</sub> + t<sub>down</sub></span><span>t<sub>up</sub> − t<sub>down</sub></span></span> = 2 × <span class="fr"><span>3 + 2</span><span>3 − 2</span></span> = <span class="ans">10 km/h</span> (check: 12 × 2 = 24 = 8 × 3 ✓)
+<details class="why"><summary>Why does this formula hold?</summary><div class="wt"><p><span class="fr"><span>x + y</span><span>x − y</span></span> = <span class="fr"><span>3</span><span>2</span></span>. Componendo–dividendo (add, then subtract, numerator and denominator): <span class="fr"><span>2x</span><span>2y</span></span> = <span class="fr"><span>3 + 2</span><span>3 − 2</span></span>, so x = 5y = 10.</p><p>Without the formula: 3(x − 2) = 2(x + 2) ⇒ x = 10.</p></div></details></div></div>
+<div class="ex"><div class="q">A boat goes 16 km downstream and comes back in 6 h in all. The stream flows at 2 km/h. Find the boat's speed in still water.</div><div class="sol">16/(x + 2) + 16/(x − 2) = 6 ⇒ 32x = 6(x<sup>2</sup> − 4) ⇒ 3x<sup>2</sup> − 16x − 12 = 0 ⇒ (3x + 2)(x − 6) = 0<br>
+<details class="why"><summary>How does the equation become a quadratic?</summary><div class="wt"><p>Multiply by (x + 2)(x − 2) = x<sup>2</sup> − 4: 16(x − 2) + 16(x + 2) = 32x on the left, 6(x<sup>2</sup> − 4) on the right. Divide by 2: 3x<sup>2</sup> − 16x − 12 = 0.</p><p>Split −16x as −18x + 2x: 3x(x − 6) + 2(x − 6) = (3x + 2)(x − 6).</p></div></details>x = −<span class="fr"><span>2</span><span>3</span></span> is impossible ⇒ <span class="ans">x = 6 km/h</span> (check: 16/8 + 16/4 = 2 + 4 = 6 ✓)
+<details class="why"><summary>Why reject x = −2/3?</summary><div class="wt"><p>A speed cannot be negative, and the boat must be faster than the stream (x &gt; 2) to go upstream at all.</p></div></details></div></div>
+</div>
+<div class="trap"><h4>🪤 Boat traps</h4><ul><li>Using d = T(x<sup>2</sup> − y<sup>2</sup>)/(2x) (total time) when the question gives the <b>extra</b> time upstream (that needs 2y) — an Assertion–Reason often mixes them up.</li><li>Average speed of a round trip is not (u + v)/2 = x; it is uv/x.</li><li>"Twice as long upstream" compares times, so the speeds are in the ratio 2 : 1 the other way round.</li></ul></div>
+
 <h3 class="sh">1.4 Numerical problems — pipes and cisterns</h3>
 <div class="two">
 <div>
@@ -356,8 +474,35 @@ if (i) <b>(a − b) is divisible by m</b>, equivalently (ii) <b>a mod m = b mod 
 <div class="ex"><div class="q">Case study. A 6000 L overhead tank has a pump that delivers 50 L/min; the flats draw 20 L/min through the outlet. (i) Time for the pump alone to fill the empty tank? (ii) Time if the outlet stays open? (iii) The tank is half full and the pump fails: how long until it is empty? (iv) What part of the tank does the pump fill in 1 min?</div><div class="sol">(i) 6000/50 = <span class="ans">120 min</span> (ii) 6000/(50 − 20) = <span class="ans">200 min</span><br>
 <details class="why"><summary>Why 50 − 20?</summary><div class="wt"><p>Water comes in at 50 L/min and goes out at 20 L/min, so the tank gains only 30 L each minute: 6000 ÷ 30 = 200 min.</p></div></details>(iii) 3000/20 = <span class="ans">150 min</span> (iv) 50/6000 = <span class="ans">1/120</span>
 <details class="why"><summary>Why 3000 ÷ 20 in (iii)?</summary><div class="wt"><p>Half of 6000 L = 3000 L. With the pump off, only the outlet runs, taking 20 L/min: 3000 ÷ 20 = 150 min.</p><p>In (iv), 50 L of a 6000 L tank is <span class="fr"><span>50</span><span>6000</span></span> = <span class="fr"><span>1</span><span>120</span></span> of it.</p></div></details></div></div>
-<div class="trap"><h4>🪤 Common mistakes</h4><ul><li><b>Adding times</b> instead of rates (10 h and 15 h together is NOT 25 h).</li><li>Forgetting the <b>minus</b> sign for an outlet or leak.</li><li>Mixing hours and minutes (4.8 h = 4 h 48 min, not 4 h 80 min).</li><li>"Takes 2 h more because of a leak": new time = old + 2, then subtract the rates.</li></ul></div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li><b>Adding times</b> instead of rates (10 h and 15 h together is NOT 25 h).</li><li>Forgetting the <b>minus</b> sign for an outlet or leak.</li><li>Mixing hours and minutes (4.8 h = 4 h 48 min, not 4 h 80 min).</li><li>"Takes 2 h more because of a leak": new time = old + 2, then subtract the rates.</li><li>"3 times as fast" means one third of the time, not three times the time.</li><li>Keeping a quadratic root that makes some pipe's time negative.</li></ul></div>
 </div>
+
+
+<h4 class="ssh">Ready formulas and harder pipe questions <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">Ready formulas (times x, y, z in the same unit)</div><ul>
+<li>Two inlets together: <span class="f"><span class="fr"><span>xy</span><span>x + y</span></span></span>.</li>
+<li>Inlet x, outlet y: fills in <span class="f"><span class="fr"><span>xy</span><span>y − x</span></span></span> if y &gt; x; if x &gt; y a full tank empties in <span class="f"><span class="fr"><span>xy</span><span>x − y</span></span></span>.</li>
+<li>Inlets x, y and outlet z: <span class="f"><span class="fr"><span>xyz</span><span>yz + zx − xy</span></span></span>. Inlets 10 h, 15 h, outlet 12 h: 1800/(180 + 120 − 150) = 12 h.</li></ul>
+Each one is just "add the rates, then turn over": write the rate line too, it carries the method mark.</div>
+<div class="card t6"><h3>Words that change the set-up</h3><ul>
+<li><b>"A is k times as fast as B"</b>: A's rate = k × B's rate, so A's time = B's time ÷ k.</li>
+<li><b>"A takes 10 min less than B"</b>: times x and x − 10 ⇒ a quadratic; reject a root that makes any time negative.</li>
+<li><b>Drain of r litres per minute</b>: find its emptying time t from the rates, then capacity = r × t.</li>
+<li><b>Pipes opened at different clock times</b>: one letter t for the time of the first pipe; the others work t − 1, t − 2, …</li>
+<li><b>"After half the tank, more taps"</b>: do the two stages separately and add the times.</li></ul></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Two pipes together fill a tank in 12 min. Pipe A alone takes 10 min less than pipe B alone. Find the time each pipe takes alone.</div><div class="sol">B: x min, A: x − 10 min. 1/x + 1/(x − 10) = 1/12 ⇒ 12(2x − 10) = x(x − 10) ⇒ x<sup>2</sup> − 34x + 120 = 0 ⇒ (x − 30)(x − 4) = 0<br>
+<details class="why"><summary>How is the quadratic formed?</summary><div class="wt"><p>Add the fractions: <span class="fr"><span>(x − 10) + x</span><span>x(x − 10)</span></span> = <span class="fr"><span>1</span><span>12</span></span>. Cross-multiply: 12(2x − 10) = x<sup>2</sup> − 10x, so x<sup>2</sup> − 34x + 120 = 0.</p><p>Two numbers with product 120 and sum 34: 30 and 4.</p></div></details>x = 4 would give A 4 − 10 = −6 min ⇒ <span class="ans">B 30 min, A 20 min</span> (check: 1/30 + 1/20 = 5/60 = 1/12 ✓)
+<details class="why"><summary>Why reject x = 4?</summary><div class="wt"><p>A takes x − 10 minutes, and a time cannot be negative. Always test both roots against the story.</p></div></details></div></div>
+<div class="ex"><div class="q">(i) Pipe A fills a tank 3 times as fast as pipe B; together they fill it in 15 min. Find each pipe's time alone. (ii) Two inlets fill a tank in 20 min and 30 min; a drain removes 6 litres per minute. With all three open the tank fills in 24 min. Find its capacity.</div><div class="sol">(i) B: x min ⇒ 1/x + 3/x = 1/15 ⇒ 4/x = 1/15 ⇒ x = 60 ⇒ <span class="ans">B 60 min, A 20 min</span><br>
+<details class="why"><summary>Why is A's rate 3/x?</summary><div class="wt"><p>3 times as fast means 3 times the part filled per minute: B fills <span class="fr"><span>1</span><span>x</span></span>, A fills <span class="fr"><span>3</span><span>x</span></span>, so A alone needs <span class="fr"><span>x</span><span>3</span></span> = 20 minutes.</p></div></details>(ii) 1/20 + 1/30 − 1/t = 1/24 ⇒ 1/t = 1/12 − 1/24 = 1/24 ⇒ the drain empties the full tank in 24 min ⇒ capacity = 6 × 24 = <span class="ans">144 litres</span>
+<details class="why"><summary>Why is the capacity 6 × 24?</summary><div class="wt"><p>The drain alone empties the full tank in 24 min at 6 L each minute, so the tank holds 6 × 24 = 144 L.</p><p>Check in litres: 144/20 + 144/30 − 6 = 7.2 + 4.8 − 6 = 6 L per minute, and 144 ÷ 6 = 24 min ✓.</p></div></details></div></div>
+</div>
+<div class="ex"><div class="q">An empty tank has inlet A (fills it in 4 h), inlet B (fills it in 6 h) and outlet C (empties it in 3 h). A is opened at 8 am, B at 9 am and C at 10 am. When will the tank be full?</div><div class="sol">Let it be full t h after 8 am: A works t h, B (t − 1) h, C (t − 2) h. <span class="fr"><span>t</span><span>4</span></span> + <span class="fr"><span>t − 1</span><span>6</span></span> − <span class="fr"><span>t − 2</span><span>3</span></span> = 1.<br>
+<details class="why"><summary>Why t − 1 and t − 2?</summary><div class="wt"><p>Every pipe runs until the tank is full, but B starts 1 h after A and C 2 h after A.</p></div></details>× 12: 3t + 2t − 2 − 4t + 8 = 12 ⇒ t + 6 = 12 ⇒ t = 6 ⇒ <span class="ans">2 pm</span>
+<details class="why"><summary>How is the check done?</summary><div class="wt"><p>Careful with the sign: −12 × <span class="fr"><span>t − 2</span><span>3</span></span> = −4t + 8.</p><p>Check by stages: by 10 am the tank is <span class="fr"><span>2</span><span>4</span></span> + <span class="fr"><span>1</span><span>6</span></span> = <span class="fr"><span>2</span><span>3</span></span> full; then the net rate is <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>1</span><span>6</span></span> − <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>1</span><span>12</span></span> per hour, so the last <span class="fr"><span>1</span><span>3</span></span> takes 4 h: 2 pm ✓.</p></div></details></div></div>
 
 <h3 class="sh">1.4 Numerical problems — races and games</h3>
 <div class="two">
@@ -413,8 +558,36 @@ if (i) <b>(a − b) is divisible by m</b>, equivalently (ii) <b>a mod m = b mod 
 <div class="ex"><div class="q">Case study (200 m on sports day): Riya 20 s, Meena 25 s, Kavya 32 s. (i) Riya's speed? (ii) By how many metres does Riya beat Meena? (iii) By how much does Meena beat Kavya? (iv) What start must Riya give Kavya for a dead heat?</div><div class="sol">(i) 200/20 = <span class="ans">10 m/s</span> (ii) Meena 8 m/s × 5 s = <span class="ans">40 m</span><br>
 <details class="why"><summary>Why Meena's speed × 5 s?</summary><div class="wt"><p>Riya finishes at 20 s and Meena at 25 s, a gap of 5 s. Meena's speed = 200 ÷ 25 = 8 m/s, so at Riya's finish she is 8 × 5 = 40 m behind.</p></div></details>(iii) Kavya 6.25 m/s × 7 s = <span class="ans">43.75 m (or 7 s)</span> (iv) in 20 s Kavya runs 125 m ⇒ <span class="ans">75 m</span>
 <details class="why"><summary>How are (iii) and (iv) found?</summary><div class="wt"><p>Kavya's speed = 200 ÷ 32 = 6.25 m/s. She finishes 32 − 25 = 7 s after Meena: 6.25 × 7 = 43.75 m.</p><p>For (iv), in Riya's 20 s Kavya runs 6.25 × 20 = 125 m, so she needs a start of 200 − 125 = 75 m.</p></div></details></div></div>
-<div class="trap"><h4>🪤 Traps</h4><ul><li>To turn a <b>time gap</b> into a distance use the <b>loser's</b> speed.</li><li>Do not subtract margins in a chain (50 + 40 ≠ 86): multiply the ratios.</li><li>"Start of x m" changes the distance B runs, not the finish line.</li></ul></div>
+<div class="trap"><h4>🪤 Traps</h4><ul><li>To turn a <b>time gap</b> into a distance use the <b>loser's</b> speed.</li><li>Do not subtract margins in a chain (50 + 40 ≠ 86): multiply the ratios.</li><li>"Start of x m" changes the distance B runs, not the finish line.</li><li>Distance margins in a chain never add: in 500 m, A beats B by 50 m and B beats C by 100 m ⇒ A beats C by 140 m, not 150 m (some keys print the sum). <b>Time</b> margins do add.</li></ul></div>
 </div>
+
+<h4 class="ssh">Different race lengths, unknown course and game length <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">Method</div><ul>
+<li><b>Different race lengths</b>: turn every "beats by" into a speed ratio first (400 m, beats by 40 m ⇒ 400 : 360 = 10 : 9), then scale to the new race.</li>
+<li><b>Course (or game) length unknown</b>: call it L; read the same ratio B : C two ways and equate them. L<sup>2</sup> cancels.</li>
+<li><b>Games of different lengths</b>: "A gives B 10 points in 50" ⇒ A : B = 50 : 40.</li>
+<li><b>Slower runner with a start</b>: find where the other runner is when the first one finishes.</li>
+<li><b>Dead heat</b>, A k times as fast as B, start s: L = k(L − s) ⇒ <span class="f">L = <span class="fr"><span>ks</span><span>k − 1</span></span></span>.</li>
+<li><b>Time margins add</b> (B 20 s after A, C 10 s after B ⇒ C 30 s after A); distance margins do not.</li></ul></div>
+<div class="tip"><h4>💡 Two ways to write it</h4>"A beats B by 20 m <b>or</b> 4 s" and "A beats B by 20 m <b>and</b> 4 s" mean the same thing: when A finishes, B is 20 m short and needs 4 s more, so B's speed = 20/4 m/s. Also "A can give B 30 points" = "A beats B by 30 points".<br>Marks: one line turning each statement into a ratio, one line of working, answer with its unit (m, s, points).</div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">In a 400 m race A beats B by 40 m; in a 500 m race B beats C by 25 m. By how much will A beat C in a 1000 m race?</div><div class="sol">A : B = 400 : 360 = 10 : 9; B : C = 500 : 475 = 20 : 19. When A runs 1000 m, B runs 900 m and C runs 900 × <span class="fr"><span>19</span><span>20</span></span> = 855 m ⇒ <span class="ans">A beats C by 145 m</span>
+<details class="why"><summary>Why change the beats into ratios first?</summary><div class="wt"><p>The two races have different lengths, so the margins 40 m and 25 m cannot be used directly. A ratio of speeds is the same in a race of any length.</p><p>Then chain them: C runs <span class="fr"><span>9</span><span>10</span></span> × <span class="fr"><span>19</span><span>20</span></span> of A's distance = 0.855 × 1000 = 855 m.</p></div></details></div></div>
+<div class="ex"><div class="q">In a race A beats B by 20 m and C by 38 m; over the same course B beats C by 20 m. Find the length of the course.</div><div class="sol">Course L. B : C from A's race = (L − 20) : (L − 38); from B's own race = L : (L − 20). (L − 20)<sup>2</sup> = L(L − 38) ⇒ L<sup>2</sup> − 40L + 400 = L<sup>2</sup> − 38L ⇒ <span class="ans">L = 200 m</span>
+<details class="why"><summary>Why may the two ratios be equated?</summary><div class="wt"><p>Both describe the same two runners at their fixed speeds, so B : C is the same whichever race we read it from. Cross-multiplying, L<sup>2</sup> cancels: 400 = 2L.</p><p>Check: B : C = 180 : 162 = 10 : 9 = 200 : 180, so B beats C by 20 m ✓.</p></div></details></div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">(i) In a game of 50 points A can give B 10 points, and in a game of 75 points A can give C 30 points. How many points can B give C in a game of 60? (ii) In a game A can give B 10 points and C 28 points, and B can give C 20 points. How many points make the game?</div><div class="sol">(i) A : B = 50 : 40 = 5 : 4; A : C = 75 : 45 = 5 : 3 ⇒ B : C = 4 : 3 = 60 : 45 ⇒ <span class="ans">15 points</span><br>
+<details class="why"><summary>Why is A : C = 75 : 45?</summary><div class="wt"><p>"Gives 30 points in 75" means when A scores 75, C scores 75 − 30 = 45. With A = 5 in both ratios, B : C = 4 : 3; when B scores 60, C scores 60 × <span class="fr"><span>3</span><span>4</span></span> = 45.</p></div></details>(ii) Game of x points: (x − 10)/(x − 28) = x/(x − 20) ⇒ x<sup>2</sup> − 30x + 200 = x<sup>2</sup> − 28x ⇒ <span class="ans">x = 100 points</span>
+<details class="why"><summary>Where do the two forms of B : C come from?</summary><div class="wt"><p>From A's game: when A scores x, B scores x − 10 and C scores x − 28. From B's own game: when B scores x, C scores x − 20. Same two players ⇒ same ratio.</p><p>Check: 90 : 72 = 100 : 80 ✓.</p></div></details></div></div>
+<div class="ex"><div class="q">(i) In a 1 km race A beats B by 20 s and B beats C by 10 s; A beats C by 150 m. Find A's time. (ii) Speeds of A and B are in the ratio 3 : 5. In a 600 m race A gets a start of 300 m. Who wins, and by how much? (iii) A runs 1.5 times as fast as B. A gives B a start of 40 m. How long must the race be for a dead heat?</div><div class="sol">(i) A beats C by 20 + 10 = 30 s, so C runs 150 m in 30 s = 5 m/s; C's time = 1000/5 = 200 s ⇒ A's time = 200 − 30 = <span class="ans">170 s = 2 min 50 s</span><br>
+<details class="why"><summary>Why may the seconds be added?</summary><div class="wt"><p>All times are read on one clock: B finishes 20 s after A and C 10 s after B, so C finishes 30 s after A.</p><p>Metres cannot be added like this, because B's 10 s lead is measured when B finishes, not when A does.</p></div></details>(ii) While A runs his 300 m, B runs 300 × <span class="fr"><span>5</span><span>3</span></span> = 500 m ⇒ <span class="ans">A wins by 100 m</span><br>
+<details class="why"><summary>Why compare at the moment A finishes?</summary><div class="wt"><p>The race ends when the first runner reaches the post. A needs only 600 − 300 = 300 m; in that time B, 5/3 times as fast, covers 500 m and is still 100 m short.</p></div></details>(iii) L = <span class="fr"><span>1.5 × 40</span><span>0.5</span></span> = <span class="ans">120 m</span> (A runs 120 m while B runs 80 m; 120 : 80 = 1.5 ✓)
+<details class="why"><summary>Where does L = ks/(k − 1) come from?</summary><div class="wt"><p>In the same time A runs L and B runs L − 40, so L = 1.5(L − 40) ⇒ 0.5L = 60 ⇒ L = 120.</p></div></details></div></div>
+</div>
+
 <div class="two">
 <div class="memo"><h4>🧠 One line for every boat, pipe and race</h4><span class="big">RATE × TIME = AMOUNT</span><br>Boats: speed (x ± y). Pipes: part of tank (± 1/x). Races: metres (same time ⇒ distances in the ratio of speeds).</div>
 <div class="tip"><h4>💡 Exam tip</h4>Write "Let …" for every unknown with its unit, form the equation in words first (time down + time up = total), then solve. Convert fractions of an hour to minutes in the final answer.</div>
@@ -446,6 +619,22 @@ A − G = <span class="fr"><span>a + b − 2√<span class="sq">ab</span></span>
 <li>a &gt; b &gt; 0 ⇒ 1/a &lt; 1/b, a<sup>2</sup> &gt; b<sup>2</sup>, √a &gt; √b.</li></ul></div>
 </div>
 </div>
+
+
+<h4 class="ssh">Words used with inequalities <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">Kinds of inequalities</div><ul>
+<li><b>Numerical</b>: no variable (7 &lt; 11, 5.5 &gt; −3). <b>Literal</b>: has a variable (2x − 3 &gt; 8).</li>
+<li><b>Linear in one variable</b> (2x + 7 &gt; 0), <b>linear in two variables</b> (3x + 4y ≤ 12), <b>quadratic</b> (x<sup>2</sup> − 3x + 2 ≥ 0).</li>
+<li><b>Strict</b>: &lt; or &gt; (the end point is not included). <b>Slack</b>: ≤ or ≥ (the end point is included).</li>
+<li><b>Solution set</b>: all values that make it true. It may be the empty set <b>φ</b>, or all of R.</li></ul></div>
+<div class="card t5"><h3>Four more rules</h3><ul>
+<li><b>Trichotomy</b>: every real x is exactly one of x &lt; 0, x = 0, x &gt; 0.</li>
+<li><b>Comparison property</b>: if x = y + z with z &gt; 0 then x &gt; y; with z &lt; 0 then x &lt; y.</li>
+<li><b>Transposing</b> a term to the other side changes its sign (x + 5 &lt; 9 ⇒ x &lt; 9 − 5), as in equations.</li>
+<li><b>Replacement set</b>: N = {1, 2, 3, …}, W = {0, 1, 2, …}, Z (also written I) = integers, R = reals. Same working, different final list.</li></ul></div>
+</div>
+<div class="tip"><h4>💡 Two ways to write it</h4>(−∞, 4] = {x : x ∈ R, x ≤ 4} = "x ≤ 4" on a number line with a filled dot at 4. All three are accepted; use the form the question asks for, and for x ∈ N, W or Z list the values.</div>
 
 <h4 class="ssh">Method: solve a linear inequation · compare two numbers</h4>
 <div class="two">
@@ -506,11 +695,210 @@ A − G = <span class="fr"><span>a + b − 2√<span class="sq">ab</span></span>
 <details class="why"><summary>Why plan B at 260 minutes?</summary><div class="wt"><p>260 is more than 200, so plan A is no longer cheaper: 0.5 × 260 = 130 and 199 + 130 = ₹329 &gt; ₹299.</p><p>At exactly 200 min, A costs 199 + 100 = ₹299, the same as B.</p></div></details></div></div>
 <div class="ex"><div class="q">Two players roll a die three times. A: 4, 6, 3; B: 5, 5, 2. Who wins (higher total)? Write it as an inequality.</div><div class="sol">A = 13, B = 12 ⇒ <span class="ans">13 &gt; 12: A wins</span></div></div>
 </div>
+
+<h4 class="ssh">Systems of linear inequalities in one variable · word problems <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">Method — a system in one variable</div><ol><li>Solve each inequality on its own.</li><li>Show each solution on the same number line.</li><li>Keep only the common part (the overlap). No overlap ⇒ solution set φ.</li></ol>A double inequality a &lt; px + q ≤ b is a system of two; work on all three parts at once.</div>
+<div class="card t3"><h3>Words → signs</h3><ul>
+<li>at least, not less than, minimum ⇒ <b>≥</b>; at most, not more than, maximum ⇒ <b>≤</b>.</li>
+<li>more than, exceeds ⇒ <b>&gt;</b>; less than, below ⇒ <b>&lt;</b>; between ⇒ two signs (strict unless "both included").</li>
+<li>Marks, lengths, people, litres cannot be negative: add those limits too (marks ≤ 100).</li></ul></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">(i) Solve 4 − 3x ≥ −8 for x ∈ N, x ∈ W and x ∈ Z. (ii) Solve 2x + 9 &lt; 3 for x ∈ W.</div><div class="sol">(i) −3x ≥ −12 ⇒ x ≤ 4 ⇒ <span class="ans">N: {1, 2, 3, 4}; W: {0, 1, 2, 3, 4}; Z: {…, 2, 3, 4}</span><br>
+<details class="why"><summary>Why does only the final list change?</summary><div class="wt"><p>The working is the same for every replacement set: subtract 4, then divide by −3 and flip: x ≤ 4. Then keep the allowed values: N starts at 1, W at 0, and Z goes on to the negatives.</p></div></details>(ii) 2x &lt; −6 ⇒ x &lt; −3; no whole number is below −3 ⇒ <span class="ans">φ</span>
+<details class="why"><summary>Why the empty set?</summary><div class="wt"><p>Whole numbers are 0, 1, 2, …, all at least 0, and none of them is less than −3. "No solution" is written φ.</p></div></details></div></div>
+<div class="ex"><div class="q">(i) Solve the system 3x − 2 ≥ 7, 5 − 2x &gt; −11 (x ∈ R) and show it on a number line. (ii) Solve x + 4 &lt; 2, 3x &gt; 0.</div><div class="sol">(i) 3x ≥ 9 ⇒ x ≥ 3; −2x &gt; −16 ⇒ x &lt; 8 ⇒ <span class="ans">[3, 8)</span><br>
+<details class="why"><summary>Why is 8 not included?</summary><div class="wt"><p>The second inequality is strict: −2x &gt; −16, dividing by −2 flips it to x &lt; 8. The first is slack, so 3 is included. Common part: 3 ≤ x &lt; 8.</p></div></details><svg width="330" height="58" viewBox="0 0 330 58" font-family="Inter, DejaVu Sans" font-size="10">
+<line x1="8" y1="22" x2="326" y2="22" stroke="#1f2333" stroke-width="1.3"/>
+<line x1="18.0" y1="18" x2="18.0" y2="26" stroke="#1f2333"/><text x="18.0" y="39" text-anchor="middle" fill="#1f2333">0</text>
+<line x1="48.0" y1="18" x2="48.0" y2="26" stroke="#1f2333"/><text x="48.0" y="39" text-anchor="middle" fill="#1f2333">1</text>
+<line x1="78.0" y1="18" x2="78.0" y2="26" stroke="#1f2333"/><text x="78.0" y="39" text-anchor="middle" fill="#1f2333">2</text>
+<line x1="108.0" y1="18" x2="108.0" y2="26" stroke="#1f2333"/><text x="108.0" y="39" text-anchor="middle" fill="#1f2333">3</text>
+<line x1="138.0" y1="18" x2="138.0" y2="26" stroke="#1f2333"/><text x="138.0" y="39" text-anchor="middle" fill="#1f2333">4</text>
+<line x1="168.0" y1="18" x2="168.0" y2="26" stroke="#1f2333"/><text x="168.0" y="39" text-anchor="middle" fill="#1f2333">5</text>
+<line x1="198.0" y1="18" x2="198.0" y2="26" stroke="#1f2333"/><text x="198.0" y="39" text-anchor="middle" fill="#1f2333">6</text>
+<line x1="228.0" y1="18" x2="228.0" y2="26" stroke="#1f2333"/><text x="228.0" y="39" text-anchor="middle" fill="#1f2333">7</text>
+<line x1="258.0" y1="18" x2="258.0" y2="26" stroke="#1f2333"/><text x="258.0" y="39" text-anchor="middle" fill="#1f2333">8</text>
+<line x1="288.0" y1="18" x2="288.0" y2="26" stroke="#1f2333"/><text x="288.0" y="39" text-anchor="middle" fill="#1f2333">9</text>
+<line x1="318.0" y1="18" x2="318.0" y2="26" stroke="#1f2333"/><text x="318.0" y="39" text-anchor="middle" fill="#1f2333">10</text>
+<line x1="108.0" y1="22" x2="258.0" y2="22" stroke="#e11d48" stroke-width="5" stroke-opacity=".75"/>
+<circle cx="108.0" cy="22" r="5" fill="#e11d48" stroke="#e11d48" stroke-width="2"/>
+<circle cx="258.0" cy="22" r="5" fill="#fff" stroke="#e11d48" stroke-width="2"/>
+<text x="165.0" y="54" text-anchor="middle" fill="#5b6075" font-size="9">3 ≤ x &lt; 8: filled dot at 3, open circle at 8</text>
+</svg><br>(ii) x &lt; −2 and x &gt; 0: no number is both ⇒ <span class="ans">φ</span>
+<details class="why"><summary>How do we see there is no overlap?</summary><div class="wt"><p>On a number line x &lt; −2 lies left of −2 and x &gt; 0 lies right of 0; the two parts never meet.</p></div></details></div></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Case study. Riya scored 68, 74 and 81 in three unit tests, each out of 100. (i) What must she score in the fourth test for an average of at least 75? (ii) For what scores is her average from 70 to 80 (both included)? (iii) Can she reach an average of 90?</div><div class="sol">(i) (223 + x)/4 ≥ 75 ⇒ x ≥ 77; also x ≤ 100 ⇒ <span class="ans">77 ≤ x ≤ 100</span><br>
+<details class="why"><summary>Why add x ≤ 100?</summary><div class="wt"><p>68 + 74 + 81 = 223; × 4: 223 + x ≥ 300 ⇒ x ≥ 77. A test is out of 100, so x cannot exceed 100.</p></div></details>(ii) 280 ≤ 223 + x ≤ 320 ⇒ <span class="ans">57 ≤ x ≤ 97</span> (iii) 223 + x ≥ 360 ⇒ x ≥ 137 &gt; 100 ⇒ <span class="ans">No</span>
+<details class="why"><summary>How is (ii) solved?</summary><div class="wt"><p>70 ≤ <span class="fr"><span>223 + x</span><span>4</span></span> ≤ 80; multiply all three parts by 4 (positive): 280 ≤ 223 + x ≤ 320; subtract 223.</p><p>(iii) needs 137 marks out of 100, which is impossible.</p></div></details></div></div>
+<div class="ex"><div class="q">(i) Medicines must be kept above 15 °C and below 25 °C. Find the range in °F, using F = <span class="fr"><span>9</span><span>5</span></span>C + 32. (ii) Find all pairs of consecutive even positive integers, both greater than 8, whose sum is less than 34.</div><div class="sol">(i) 15 &lt; C &lt; 25 ⇒ 27 &lt; <span class="fr"><span>9</span><span>5</span></span>C &lt; 45 ⇒ <span class="ans">59 &lt; F &lt; 77</span><br>
+<details class="why"><summary>Why may we work on all three parts?</summary><div class="wt"><p>Multiplying every part by <span class="fr"><span>9</span><span>5</span></span> (positive) and then adding 32 keeps both signs: 27 + 32 = 59 and 45 + 32 = 77.</p></div></details>(ii) Smaller x: x &gt; 8 and x + (x + 2) &lt; 34 ⇒ 8 &lt; x &lt; 16, x even ⇒ <span class="ans">(10, 12), (12, 14), (14, 16)</span>
+<details class="why"><summary>Why stop at x = 14?</summary><div class="wt"><p>2x + 2 &lt; 34 ⇒ x &lt; 16, so the even values are 10, 12, 14. x = 16 would give 16 + 18 = 34, not less than 34.</p></div></details></div></div>
+</div>
+<div class="ex"><div class="q">A tank holds 500 l of a 40% acid solution. How much water must be added so that the acid content is more than 20% but less than 25%?</div><div class="sol">Acid = 200 l stays. 20% of (500 + w) &lt; 200 &lt; 25% of (500 + w) ⇒ 100 + 0.2w &lt; 200 and 200 &lt; 125 + 0.25w ⇒ w &lt; 500 and w &gt; 300 ⇒ <span class="ans">between 300 l and 500 l</span>
+<details class="why"><summary>Why is 200 in the middle?</summary><div class="wt"><p>Adding water does not change the acid: 40% of 500 = 200 l. Its share of the new total 500 + w must lie between 20% and 25%, so 200 lies between those two amounts.</p><p>Split into two inequalities and solve each; the answer is their common part.</p></div></details></div></div>
+
+<h4 class="ssh">AM ≥ GM for three numbers · least values · "prove that" <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">AM ≥ GM for two and for three numbers</div>For positive a, b, c:<div class="fbig">a + b ≥ 2√<span class="sq">ab</span> &nbsp; · &nbsp; a + b + c ≥ 3∛<span class="sq">abc</span></div>i.e. <span class="fr"><span>a + b + c</span><span>3</span></span> ≥ ∛<span class="sq">abc</span>. Equality only when all the numbers are equal.</div>
+<div class="card t6"><h3>Least value of a sum</h3><ul>
+<li>x + <span class="fr"><span>k</span><span>x</span></span> ≥ 2√<span class="sq">k</span> for x &gt; 0, reached at x = √<span class="sq">k</span>; so x + <span class="fr"><span>1</span><span>x</span></span> ≥ 2.</li>
+<li><span class="fr"><span>x<sup>2</sup> + k</span><span>x</span></span> = x + <span class="fr"><span>k</span><span>x</span></span> ≥ 2√<span class="sq">k</span>.</li>
+<li>Products: use AM ≥ GM on each bracket and multiply (every side positive).</li>
+<li>Positive numbers only: x = −2 gives x + 1/x = −2.5 &lt; 2.</li></ul></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">(i) Find the least value of x + <span class="fr"><span>16</span><span>x</span></span> for x &gt; 0. (ii) Find the smallest value of <span class="fr"><span>x<sup>2</sup> + 49</span><span>x</span></span> for x &gt; 0.</div><div class="sol">(i) <span class="fr"><span>x + 16/x</span><span>2</span></span> ≥ √<span class="sq">x × 16/x</span> = 4 ⇒ x + 16/x ≥ 8, equality at x = 4 ⇒ <span class="ans">8</span><br>
+<details class="why"><summary>Why does AM ≥ GM give a least value here?</summary><div class="wt"><p>x × <span class="fr"><span>16</span><span>x</span></span> = 16: the x cancels, so the GM is the fixed number √16 = 4 and the sum can never go below 2 × 4 = 8.</p><p>Equality needs x = <span class="fr"><span>16</span><span>x</span></span>, i.e. x = 4: 4 + 4 = 8.</p></div></details>(ii) <span class="fr"><span>x<sup>2</sup> + 49</span><span>x</span></span> = x + <span class="fr"><span>49</span><span>x</span></span> ≥ 2√49 = <span class="ans">14</span> (at x = 7)
+<details class="why"><summary>Why split the fraction?</summary><div class="wt"><p><span class="fr"><span>x<sup>2</sup></span><span>x</span></span> + <span class="fr"><span>49</span><span>x</span></span> = x + <span class="fr"><span>49</span><span>x</span></span>, which has the form x + k/x with k = 49. Check x = 7: (49 + 49)/7 = 14.</p></div></details></div></div>
+<div class="ex"><div class="q">If a, b, c are positive, prove that (a + b)(b + c)(c + a) ≥ 8abc.</div><div class="sol">AM ≥ GM: a + b ≥ 2√<span class="sq">ab</span>, b + c ≥ 2√<span class="sq">bc</span>, c + a ≥ 2√<span class="sq">ca</span>.<br>
+<details class="why"><summary>Why may the three be multiplied?</summary><div class="wt"><p>All six sides are positive. If P ≥ Q &gt; 0 and R ≥ S &gt; 0 then PR ≥ QS. (With a negative side this can fail.)</p></div></details>Multiply: (a + b)(b + c)(c + a) ≥ 8√<span class="sq">a<sup>2</sup>b<sup>2</sup>c<sup>2</sup></span> = 8abc. <span class="ans">Proved</span> (equality when a = b = c).
+<details class="why"><summary>Why is √ab · √bc · √ca = abc?</summary><div class="wt"><p>Put the product under one root: √<span class="sq">ab · bc · ca</span> = √<span class="sq">a<sup>2</sup>b<sup>2</sup>c<sup>2</sup></span> = abc, since a, b, c &gt; 0. And 2 × 2 × 2 = 8.</p></div></details></div></div>
+</div>
+<div class="ex"><div class="q">(i) Prove that (4 + a<sup>2</sup>)(9 + b<sup>2</sup>) ≥ 24ab for positive a, b. (ii) Prove that (a + b + c)(<span class="fr"><span>1</span><span>a</span></span> + <span class="fr"><span>1</span><span>b</span></span> + <span class="fr"><span>1</span><span>c</span></span>) ≥ 9 for positive a, b, c.</div><div class="sol">(i) 4 + a<sup>2</sup> ≥ 2√<span class="sq">4a<sup>2</sup></span> = 4a and 9 + b<sup>2</sup> ≥ 2√<span class="sq">9b<sup>2</sup></span> = 6b; multiply ⇒ <span class="ans">(4 + a<sup>2</sup>)(9 + b<sup>2</sup>) ≥ 24ab</span> (equality at a = 2, b = 3)<br>
+<details class="why"><summary>Which two numbers get AM ≥ GM?</summary><div class="wt"><p>The two terms of each bracket: 4 and a<sup>2</sup> give a sum ≥ 2 × √4 × a = 4a; 9 and b<sup>2</sup> give ≥ 2 × 3 × b = 6b. Then 4a × 6b = 24ab.</p></div></details>(ii) a + b + c ≥ 3∛<span class="sq">abc</span> and <span class="fr"><span>1</span><span>a</span></span> + <span class="fr"><span>1</span><span>b</span></span> + <span class="fr"><span>1</span><span>c</span></span> ≥ 3∛<span class="sq">1/(abc)</span>; multiply ⇒ ≥ 9∛<span class="sq">1</span> = 9. <span class="ans">Proved</span>
+<details class="why"><summary>Why do the cube roots give 1?</summary><div class="wt"><p>∛<span class="sq">abc</span> × ∛<span class="sq">1/(abc)</span> = ∛<span class="sq">abc × 1/(abc)</span> = ∛1 = 1, and 3 × 3 = 9. Equality when a = b = c (1, 1, 1 gives 3 × 3 = 9).</p></div></details></div></div>
+<div class="tip"><h4>💡 How "prove that" is marked</h4>Name the numbers you apply AM ≥ GM to and say they are positive (1 mark), write each inequality and multiply or add (1–2 marks), finish with the required statement and when equality holds (1 mark).</div>
+
+<h4 class="ssh">Inequalities with modulus |x| · sign of a quotient <span class="pill">📗 School-book extra</span></h4>
+<div class="two">
+<div class="def"><div class="dt">Modulus</div>|x| = x if x ≥ 0, and −x if x &lt; 0: the distance of x from 0. |x − a| = distance between x and a.
+<table class="c"><tr><th>l &gt; 0</th><th>means</th><th>interval</th></tr>
+<tr><td>|x| &lt; l</td><td>−l &lt; x &lt; l</td><td>(−l, l)</td></tr>
+<tr><td>|x| ≤ l</td><td>−l ≤ x ≤ l</td><td>[−l, l]</td></tr>
+<tr><td>|x| &gt; l</td><td>x &lt; −l or x &gt; l</td><td>(−∞, −l) ∪ (l, ∞)</td></tr>
+<tr><td>|x| ≥ l</td><td>x ≤ −l or x ≥ l</td><td>(−∞, −l] ∪ [l, ∞)</td></tr></table>
+If l &lt; 0: |x| &lt; l and |x| ≤ l have no solution (φ); |x| &gt; l and |x| ≥ l hold for every real x.</div>
+<div class="card t4"><h3>Facts used in questions</h3><ul>
+<li>|x| ≥ 0; |−x| = |x|; |xy| = |x||y|; |x/y| = |x|/|y| (y ≠ 0).</li>
+<li>|x + y| ≤ |x| + |y| and |x − y| ≤ |x| + |y|.</li>
+<li>x &lt; |x| ⇔ x &lt; 0; x = |x| ⇔ x ≥ 0.</li>
+<li>|x| &lt; |y| ⇔ x<sup>2</sup> &lt; y<sup>2</sup> (both sides are never negative, so square).</li>
+<li><b>Quotient</b> <span class="fr"><span>x − a</span><span>x − b</span></span>: positive when both brackets have the same sign, negative when they differ; x = b is never allowed. Bring everything to one side first; never multiply by a bracket whose sign is unknown.</li></ul></div>
+</div>
+<div class="two">
+<div class="ex"><div class="q">Solve and show on number lines: (i) |x − 4| ≤ 3 (ii) |2x + 1| &gt; 5.</div><div class="sol">(i) −3 ≤ x − 4 ≤ 3 ⇒ 1 ≤ x ≤ 7 ⇒ <span class="ans">[1, 7]</span><br>
+<details class="why"><summary>Why from 1 to 7?</summary><div class="wt"><p>|x − 4| ≤ 3 says x is at most 3 away from 4: from 4 − 3 = 1 to 4 + 3 = 7. In symbols, add 4 to all three parts.</p></div></details><svg width="330" height="58" viewBox="0 0 330 58" font-family="Inter, DejaVu Sans" font-size="10">
+<line x1="8" y1="22" x2="326" y2="22" stroke="#1f2333" stroke-width="1.3"/>
+<line x1="18.0" y1="18" x2="18.0" y2="26" stroke="#1f2333"/><text x="18.0" y="39" text-anchor="middle" fill="#1f2333">−1</text>
+<line x1="51.3" y1="18" x2="51.3" y2="26" stroke="#1f2333"/><text x="51.3" y="39" text-anchor="middle" fill="#1f2333">0</text>
+<line x1="84.7" y1="18" x2="84.7" y2="26" stroke="#1f2333"/><text x="84.7" y="39" text-anchor="middle" fill="#1f2333">1</text>
+<line x1="118.0" y1="18" x2="118.0" y2="26" stroke="#1f2333"/><text x="118.0" y="39" text-anchor="middle" fill="#1f2333">2</text>
+<line x1="151.3" y1="18" x2="151.3" y2="26" stroke="#1f2333"/><text x="151.3" y="39" text-anchor="middle" fill="#1f2333">3</text>
+<line x1="184.7" y1="18" x2="184.7" y2="26" stroke="#1f2333"/><text x="184.7" y="39" text-anchor="middle" fill="#1f2333">4</text>
+<line x1="218.0" y1="18" x2="218.0" y2="26" stroke="#1f2333"/><text x="218.0" y="39" text-anchor="middle" fill="#1f2333">5</text>
+<line x1="251.3" y1="18" x2="251.3" y2="26" stroke="#1f2333"/><text x="251.3" y="39" text-anchor="middle" fill="#1f2333">6</text>
+<line x1="284.7" y1="18" x2="284.7" y2="26" stroke="#1f2333"/><text x="284.7" y="39" text-anchor="middle" fill="#1f2333">7</text>
+<line x1="318.0" y1="18" x2="318.0" y2="26" stroke="#1f2333"/><text x="318.0" y="39" text-anchor="middle" fill="#1f2333">8</text>
+<line x1="84.7" y1="22" x2="284.7" y2="22" stroke="#059669" stroke-width="5" stroke-opacity=".75"/>
+<circle cx="84.7" cy="22" r="5" fill="#059669" stroke="#059669" stroke-width="2"/>
+<circle cx="284.7" cy="22" r="5" fill="#059669" stroke="#059669" stroke-width="2"/>
+<text x="184.7" y="11" text-anchor="middle" fill="#059669" font-weight="700" font-size="9">centre 4</text>
+<text x="165.0" y="54" text-anchor="middle" fill="#5b6075" font-size="9">|x − 4| ≤ 3: every point within 3 of 4</text>
+</svg><br>(ii) 2x + 1 &lt; −5 or 2x + 1 &gt; 5 ⇒ x &lt; −3 or x &gt; 2 ⇒ <span class="ans">(−∞, −3) ∪ (2, ∞)</span><br>
+<details class="why"><summary>Why "or" and two pieces?</summary><div class="wt"><p>A number whose size is more than 5 is either below −5 or above 5. Solve each: 2x &lt; −6 ⇒ x &lt; −3; 2x &gt; 4 ⇒ x &gt; 2. The sign is strict, so −3 and 2 get open circles.</p></div></details><svg width="330" height="58" viewBox="0 0 330 58" font-family="Inter, DejaVu Sans" font-size="10">
+<line x1="8" y1="22" x2="326" y2="22" stroke="#1f2333" stroke-width="1.3"/>
+<line x1="18.0" y1="18" x2="18.0" y2="26" stroke="#1f2333"/><text x="18.0" y="39" text-anchor="middle" fill="#1f2333">−6</text>
+<line x1="45.3" y1="18" x2="45.3" y2="26" stroke="#1f2333"/><text x="45.3" y="39" text-anchor="middle" fill="#1f2333">−5</text>
+<line x1="72.5" y1="18" x2="72.5" y2="26" stroke="#1f2333"/><text x="72.5" y="39" text-anchor="middle" fill="#1f2333">−4</text>
+<line x1="99.8" y1="18" x2="99.8" y2="26" stroke="#1f2333"/><text x="99.8" y="39" text-anchor="middle" fill="#1f2333">−3</text>
+<line x1="127.1" y1="18" x2="127.1" y2="26" stroke="#1f2333"/><text x="127.1" y="39" text-anchor="middle" fill="#1f2333">−2</text>
+<line x1="154.4" y1="18" x2="154.4" y2="26" stroke="#1f2333"/><text x="154.4" y="39" text-anchor="middle" fill="#1f2333">−1</text>
+<line x1="181.6" y1="18" x2="181.6" y2="26" stroke="#1f2333"/><text x="181.6" y="39" text-anchor="middle" fill="#1f2333">0</text>
+<line x1="208.9" y1="18" x2="208.9" y2="26" stroke="#1f2333"/><text x="208.9" y="39" text-anchor="middle" fill="#1f2333">1</text>
+<line x1="236.2" y1="18" x2="236.2" y2="26" stroke="#1f2333"/><text x="236.2" y="39" text-anchor="middle" fill="#1f2333">2</text>
+<line x1="263.5" y1="18" x2="263.5" y2="26" stroke="#1f2333"/><text x="263.5" y="39" text-anchor="middle" fill="#1f2333">3</text>
+<line x1="290.7" y1="18" x2="290.7" y2="26" stroke="#1f2333"/><text x="290.7" y="39" text-anchor="middle" fill="#1f2333">4</text>
+<line x1="318.0" y1="18" x2="318.0" y2="26" stroke="#1f2333"/><text x="318.0" y="39" text-anchor="middle" fill="#1f2333">5</text>
+<line x1="8" y1="22" x2="99.8" y2="22" stroke="#e11d48" stroke-width="5" stroke-opacity=".75"/>
+<circle cx="99.8" cy="22" r="5" fill="#fff" stroke="#e11d48" stroke-width="2"/>
+<line x1="236.2" y1="22" x2="326" y2="22" stroke="#e11d48" stroke-width="5" stroke-opacity=".75"/>
+<circle cx="236.2" cy="22" r="5" fill="#fff" stroke="#e11d48" stroke-width="2"/>
+<text x="165.0" y="54" text-anchor="middle" fill="#5b6075" font-size="9">|2x + 1| &gt; 5: x &lt; −3 or x &gt; 2 (open circles)</text>
+</svg></div></div>
+<div class="ex"><div class="q">Solve (i) |x − 1| ≤ |x + 3| (ii) x − 5 &lt; |x − 5| (iii) |3x − 2| &lt; −1 and |3x − 2| ≥ −1 (iv) <span class="fr"><span>x − 2</span><span>x + 4</span></span> &lt; 0 (v) <span class="fr"><span>x + 3</span><span>x + 1</span></span> ≥ 1.</div><div class="sol">(i) Square: x<sup>2</sup> − 2x + 1 ≤ x<sup>2</sup> + 6x + 9 ⇒ −8x ≤ 8 ⇒ <span class="ans">x ≥ −1, [−1, ∞)</span><br>
+<details class="why"><summary>Why may we square both sides?</summary><div class="wt"><p>Both sides are distances, never negative, and for such numbers |p| ≤ |q| ⇔ p<sup>2</sup> ≤ q<sup>2</sup>. x<sup>2</sup> cancels; dividing by −8 flips the sign.</p><p>Meaning: x is at least as close to 1 as to −3, i.e. on or right of the mid-point −1.</p></div></details>(ii) t &lt; |t| exactly when t &lt; 0: x − 5 &lt; 0 ⇒ <span class="ans">(−∞, 5)</span> (iii) <span class="ans">φ</span> and <span class="ans">R</span><br>
+<details class="why"><summary>Why φ and R in (iii)?</summary><div class="wt"><p>|3x − 2| ≥ 0 &gt; −1 for every x. So "less than −1" never happens and "at least −1" always does.</p><p>In (ii): if t ≥ 0 then |t| = t and t &lt; t is false; if t &lt; 0 then |t| &gt; 0 &gt; t.</p></div></details>(iv) Opposite signs: x − 2 &lt; 0 and x + 4 &gt; 0 ⇒ <span class="ans">−4 &lt; x &lt; 2</span> (v) <span class="fr"><span>x + 3</span><span>x + 1</span></span> − 1 = <span class="fr"><span>2</span><span>x + 1</span></span> ≥ 0 ⇒ <span class="ans">x &gt; −1</span>
+<details class="why"><summary>Why not multiply by (x + 1) in (v)?</summary><div class="wt"><p>For x &lt; −1 the bracket is negative and the sign would have to flip, so multiplying blindly gives a wrong answer. Subtract 1 instead: the numerator becomes 2, which is positive, so the quotient is ≥ 0 exactly when x + 1 &gt; 0 (x = −1 is not allowed).</p><p>In (iv) the other case, x &gt; 2 together with x &lt; −4, is impossible.</p></div></details></div></div>
+</div>
+
+<h4 class="ssh">Linear inequalities in two variables — graphs <span class="pill">📗 School-book extra</span></h4>
+<p>A line ax + by = c cuts the plane into two <b>half-planes</b>; ax + by &lt; c is one of them and ax + by &gt; c the other. The same skill draws the feasible region of an LPP (Ch 10, §10.4).</p>
+<div class="two">
+<div><div class="def"><div class="dt">Method — graph of a linear inequality</div><ol><li>Draw the line ax + by = c (put x = 0, then y = 0, for two points).</li><li><b>Solid</b> line for ≤ or ≥ (points on it count); <b>broken</b> line for &lt; or &gt;.</li><li>Test a point not on the line, usually O(0, 0). True ⇒ shade the side of O; false ⇒ shade the other side.</li><li>For a system, the solution is the part shaded by <b>all</b> the inequalities.</li></ol>x ≥ a is the half-plane right of the vertical line x = a; y &lt; b lies below the horizontal line y = b.</div>
+<div class="ex"><div class="q">Solve graphically: x + y ≤ 6, 2x + y ≥ 4, x ≥ 0, y ≥ 0.</div><div class="sol">x + y = 6 through (6, 0), (0, 6); O: 0 ≤ 6 true ⇒ side of O. 2x + y = 4 through (2, 0), (0, 4); O: 0 ≥ 4 false ⇒ side away from O. x ≥ 0, y ≥ 0: first quadrant.<br>
+<details class="why"><summary>Why does testing one point decide the side?</summary><div class="wt"><p>Every point of one half-plane gives the same answer, so one test point is enough. O(0, 0) is the easiest to substitute; if the line passes through O, test (1, 0) or (0, 1) instead.</p></div></details><span class="ans">The quadrilateral with corners A(2, 0), B(6, 0), C(0, 6), D(0, 4), boundary included</span>
+<details class="why"><summary>Why is the boundary included?</summary><div class="wt"><p>All four signs are slack (≤ or ≥), so the points on the lines also satisfy the system: every line is drawn solid.</p></div></details></div></div></div>
+<div class="fig"><svg width="270" height="232" viewBox="0 0 270 232" font-family="Inter, DejaVu Sans" font-size="10">
+<polygon points="86,206 186,206 36,56 36,106" fill="#fde68a" fill-opacity=".75" stroke="none"/>
+<line x1="61" y1="203" x2="61" y2="209" stroke="#1f2333"/><text x="61" y="221" text-anchor="middle" fill="#1f2333" font-size="9">1</text>
+<line x1="33" y1="181" x2="39" y2="181" stroke="#1f2333"/><text x="29" y="184" text-anchor="end" fill="#1f2333" font-size="9">1</text>
+<line x1="86" y1="203" x2="86" y2="209" stroke="#1f2333"/><text x="86" y="221" text-anchor="middle" fill="#1f2333" font-size="9">2</text>
+<line x1="33" y1="156" x2="39" y2="156" stroke="#1f2333"/><text x="29" y="159" text-anchor="end" fill="#1f2333" font-size="9">2</text>
+<line x1="111" y1="203" x2="111" y2="209" stroke="#1f2333"/><text x="111" y="221" text-anchor="middle" fill="#1f2333" font-size="9">3</text>
+<line x1="33" y1="131" x2="39" y2="131" stroke="#1f2333"/><text x="29" y="134" text-anchor="end" fill="#1f2333" font-size="9">3</text>
+<line x1="136" y1="203" x2="136" y2="209" stroke="#1f2333"/><text x="136" y="221" text-anchor="middle" fill="#1f2333" font-size="9">4</text>
+<line x1="33" y1="106" x2="39" y2="106" stroke="#1f2333"/><text x="29" y="109" text-anchor="end" fill="#1f2333" font-size="9">4</text>
+<line x1="161" y1="203" x2="161" y2="209" stroke="#1f2333"/><text x="161" y="221" text-anchor="middle" fill="#1f2333" font-size="9">5</text>
+<line x1="33" y1="81" x2="39" y2="81" stroke="#1f2333"/><text x="29" y="84" text-anchor="end" fill="#1f2333" font-size="9">5</text>
+<line x1="186" y1="203" x2="186" y2="209" stroke="#1f2333"/><text x="186" y="221" text-anchor="middle" fill="#1f2333" font-size="9">6</text>
+<line x1="33" y1="56" x2="39" y2="56" stroke="#1f2333"/><text x="29" y="59" text-anchor="end" fill="#1f2333" font-size="9">6</text>
+<line x1="211" y1="203" x2="211" y2="209" stroke="#1f2333"/><text x="211" y="221" text-anchor="middle" fill="#1f2333" font-size="9">7</text>
+<line x1="33" y1="31" x2="39" y2="31" stroke="#1f2333"/><text x="29" y="34" text-anchor="end" fill="#1f2333" font-size="9">7</text>
+<line x1="36" y1="206" x2="231.0" y2="206" stroke="#1f2333" stroke-width="1.3"/><text x="231.0" y="201" text-anchor="end" fill="#1f2333">x</text>
+<line x1="36" y1="206" x2="36" y2="8.5" stroke="#1f2333" stroke-width="1.3"/><text x="42" y="16.5" fill="#1f2333">y</text>
+<line x1="31.0" y1="51.0" x2="201.0" y2="221.0" stroke="#4f46e5" stroke-width="2"/>
+<line x1="31.0" y1="96.0" x2="93.5" y2="221.0" stroke="#e11d48" stroke-width="2"/>
+<line x1="126.0" y1="20.5" x2="141.0" y2="20.5" stroke="#4f46e5" stroke-width="2"/><text x="145.0" y="23.5" fill="#4f46e5" font-weight="700" font-size="9">x + y = 6 (solid)</text>
+<line x1="126.0" y1="38.0" x2="141.0" y2="38.0" stroke="#e11d48" stroke-width="2"/><text x="145.0" y="41.0" fill="#e11d48" font-weight="700" font-size="9">2x + y = 4 (solid)</text>
+<circle cx="86" cy="206" r="3" fill="#1f2333"/><text x="84" y="200" fill="#1f2333" font-size="9">A(2, 0)</text>
+<circle cx="186" cy="206" r="3" fill="#1f2333"/><text x="188" y="200" fill="#1f2333" font-size="9">B(6, 0)</text>
+<circle cx="36" cy="56" r="3" fill="#1f2333"/><text x="42" y="58" fill="#1f2333" font-size="9">C(0, 6)</text>
+<circle cx="36" cy="106" r="3" fill="#1f2333"/><text x="42" y="102" fill="#1f2333" font-size="9">D(0, 4)</text>
+<text x="88.5" y="181.0" fill="#92400e" font-weight="700" font-size="9">solution region</text>
+<text x="28" y="221" text-anchor="middle" fill="#1f2333" font-size="9">O</text>
+</svg><div class="cap">Shaded: x + y ≤ 6, 2x + y ≥ 4, x ≥ 0, y ≥ 0.</div></div>
+</div>
+
 <div class="three">
 <div class="memo"><h4>🧠 The flip rule</h4><span class="big">× or ÷ by NEGATIVE ⇒ FLIP</span><br>Adding, subtracting, multiplying/dividing by a positive never changes the sign.</div>
-<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Not flipping when dividing by −2.</li><li>Squaring a side that may be negative.</li><li>Open/closed circle: &lt; is open, ≤ is filled.</li><li>x ∈ N or Z: list values, don't give an interval.</li></ul></div>
+<div class="trap"><h4>🪤 Common mistakes</h4><ul><li>Not flipping when dividing by −2.</li><li>Squaring a side that may be negative.</li><li>Open/closed circle: &lt; is open, ≤ is filled.</li><li>x ∈ N or Z: list values, don't give an interval.</li><li>|x| &lt; −3 has no solution; |x| ≥ −7 is true for all x.</li><li>x + 1/x ≥ 2 only for x &gt; 0 ("a number plus its reciprocal is at least 2" is false for negatives).</li><li>Multiplying by a bracket such as (x + 1) whose sign is unknown.</li></ul></div>
 <div class="tip"><h4>💡 Exam tip</h4>Write the final answer in the form asked: set {…}, interval ( , ], or number line. In word problems, define the variable and say what the inequality means in words.</div>
 </div>
+
+<div class="tip"><h4>📗 School-test checklist</h4>
+<table style="font-size:.92em"><tr><th>Question type</th><th>Method</th><th>See</th></tr>
+<tr><td>a mod b, −a mod b, (a ± b) mod m, (ab) mod m</td><td>division line, 0 ≤ R &lt; |b|; reduce – operate – reduce</td><td>1.1</td></tr>
+<tr><td>Remainder of a long sum, product or power</td><td>remainders only; a power ≡ 1 or −1, group the exponent</td><td>1.1</td></tr>
+<tr><td>Last digit / last two / last three digits</td><td>mod 10 / 100 / 1000; keep the zeros</td><td>1.1 Last digits</td></tr>
+<tr><td>Time after / before n hours; clock sums; 12 ↔ 24-hour</td><td>mod 24 or 12; carry minutes first</td><td>1.1</td></tr>
+<tr><td>a +<sub>m</sub> b, a −<sub>m</sub> b, a ⊙<sub>m</sub> b (a ×<sub>m</sub> b)</td><td>ordinary result, then mod m</td><td>1.1</td></tr>
+<tr><td>Verify a ≡ b; set of all x; least positive x; find m</td><td>m | (a − b); x = r + km; divisors &gt; 1</td><td>1.2</td></tr>
+<tr><td>Equivalence class; prove congruence is an equivalence relation</td><td>[a] = {a + km}; reflexive, symmetric, transitive</td><td>1.2</td></tr>
+</table></div>
+<div class="tip"><h4>📗 School-test checklist (continued)</h4>
+<table style="font-size:.92em"><tr><th>Question type</th><th>Method</th><th>See</th></tr>
+<tr><td>Ratio for a mean price; mean price from a ratio</td><td>cross (d − m) : (m − c); weighted mean</td><td>1.3</td></tr>
+<tr><td>Unknown price, three varieties, SP with gain %, water sold at CP</td><td>x in the cross; equal parts → average; CP first; g : 100</td><td>1.3 More mixture</td></tr>
+<tr><td>Profit/loss parts, group averages, concentration</td><td>loss negative; water 0 %, pure 100 %</td><td>1.3</td></tr>
+<tr><td>Two mixtures; one liquid added; drawn off and refilled; part replaced</td><td>fraction of one liquid; keep the other fixed</td><td>1.3 More mixture</td></tr>
+<tr><td>Repeated dilution, forward and backward</td><td>x(1 − y/x)<sup>n</sup>; count n in all</td><td>1.3</td></tr>
+<tr><td>Boat and stream from u, v; distance–time; two trips</td><td>½(u ± v); p = 1/v, q = 1/u</td><td>1.4 boats</td></tr>
+<tr><td>Time ratio, boat from times, average speed, round-trip or extra-time distance</td><td>ready-made formulas (2x for total time, 2y for extra time)</td><td>1.4 Ready-made</td></tr>
+<tr><td>Pipes together, leak, outlet, pairs A + B, B + C, C + A</td><td>add inlet rates, subtract outlets; 2(A + B + C)</td><td>1.4 pipes</td></tr>
+<tr><td>Closed early, opened late, clock times, litres per minute, "k times as fast", "takes 10 min less"</td><td>each pipe's own working time; capacity = r × t; quadratic, reject negative</td><td>1.4 Ready formulas</td></tr>
+<tr><td>Beats by x m / t s / both; start; dead heat; chains</td><td>same time ⇒ distances ∝ speeds; multiply ratios</td><td>1.4 races</td></tr>
+<tr><td>Different race lengths; length of course; games; points that make the game</td><td>ratios first; equate B : C two ways</td><td>1.4 Different lengths</td></tr>
+<tr><td>Write / compare numerical inequalities (net worth, plans, surds, powers, 0 &lt; x &lt; 1)</td><td>difference test; square; equal exponents</td><td>1.5</td></tr>
+<tr><td>Solve in N, W, Z, R; system; double inequality; number line</td><td>flip for negatives; overlap or φ; open / filled dot</td><td>1.5 Systems</td></tr>
+<tr><td>Word problems (marks, temperature, integers, acid, lengths)</td><td>words → signs; add natural limits</td><td>1.5 Systems</td></tr>
+<tr><td>AM ≥ GM: verify, least value, prove that</td><td>x + k/x ≥ 2√k; multiply AM–GMs</td><td>1.5 AM ≥ GM</td></tr>
+<tr><td>|ax + b| &lt; c, &gt; c; |x| ≤ |y|; quotient sign</td><td>table; square; one side, test points</td><td>1.5 Modulus</td></tr>
+<tr><td>Graph of a system in two variables</td><td>solid / broken line, test O(0, 0)</td><td>1.5 Graphs, Ch 10</td></tr>
+<tr><td>MCQ, Assertion–Reason, case study, match the lists</td><td>do the working first, then choose; A–R: check A, check R, then "explains?"</td><td>all</td></tr></table>
+<p style="font-size:.9em;margin-top:4px"><b>How marks are given:</b> the method line (division line, cross, rate line, the equation in words) earns the first mark, the working the next, and the answer with its unit and in the form asked (set, interval, time with am/pm) the last.</p></div>
 
 <!-- ===================== BOOK SLIPS ===================== -->
 <div class="card t2"><h3>📕 Book slips (answers recomputed)</h3><ul style="font-size:.95em">
@@ -605,6 +993,7 @@ A − G = <span class="fr"><span>a + b − 2√<span class="sq">ab</span></span>
 <details class="why"><summary>Why does P3 run before P2 in SJF?</summary><div class="wt"><p>Only P1 is ready at 0, and it runs to 5 without being stopped (non-pre-emptive). At 5, P2 (3), P3 (1) and P4 (2) are all waiting; the shortest, P3, runs 5–6, then P4 6–8, then P2 8–11.</p><p>TAT: 5, 11 − 1 = 10, 6 − 2 = 4, 8 − 4 = 4 (sum 23 ⇒ 5.75). WT: 0, 10 − 3 = 7, 4 − 1 = 3, 4 − 2 = 2 (sum 12 ⇒ 3).</p></div></details></div></div>
 </div></div>
 
+
 <!-- ===================== CHECK + RECAP ===================== -->
 <div class="check"><h4>✅ Self-check</h4><ol style="columns:2;column-gap:22px">
 <li>Find 100 mod 7 and −20 mod 6. <span class="a">→ 2; 4 (−20 = 6 × (−4) + 4)</span></li>
@@ -619,6 +1008,12 @@ A − G = <span class="fr"><span>a + b − 2√<span class="sq">ab</span></span>
 <li>100 m race: A takes 10 s, B 12.5 s. A beats B by how many metres? <span class="a">→ B 8 m/s × 2.5 s = 20 m</span></li>
 <li>Solve 5 − 2x &gt; 11. <span class="a">→ x &lt; −3</span></li>
 <li>Find the AM and GM of 4 and 36. <span class="a">→ 20 and 12 (20 ≥ 12)</span></li>
+<li>Last two digits of 37 × 58. <span class="a">→ 2146 ⇒ 46</span></li>
+<li>If 75 ≡ 3 (mod m), how many values can m take? <span class="a">→ divisors of 72 except 1: 11</span></li>
+<li>Diluted milk sold at the cost price of milk gains 25%. Water : milk? <span class="a">→ 25 : 100 = 1 : 4</span></li>
+<li>Boat 10 km/h, stream 4 km/h: average speed for a round trip? <span class="a">→ 14 × 6/10 = 8.4 km/h</span></li>
+<li>Solve |x − 2| &lt; 5. <span class="a">→ −3 &lt; x &lt; 7, i.e. (−3, 7)</span></li>
+<li>Least value of x + 25/x for x &gt; 0. <span class="a">→ 10, at x = 5</span></li>
 </ol></div>
 
 <h3 class="sh">📌 Formula &amp; key-points recap</h3>
@@ -629,13 +1024,19 @@ A − G = <span class="fr"><span>a + b − 2√<span class="sq">ab</span></span>
 <li>a +<sub>m</sub> b = (a + b) mod m; a −<sub>m</sub> b = (a − b) mod m; a ⊙<sub>m</sub> b = (ab) mod m.</li>
 <li>a ≡ b (mod m) ⇔ m | (a − b) ⇔ a mod m = b mod m; a ≡ b ⇒ a<sup>k</sup> ≡ b<sup>k</sup>.</li>
 <li>Equivalence relation; m classes [0] … [m − 1]; [a] = {a + km}.</li>
-<li>Cheaper : dearer = (d − m) : (m − c); m = (cq<sub>1</sub> + dq<sub>2</sub>)/(q<sub>1</sub> + q<sub>2</sub>); water costs 0.</li></ul></div>
+<li>Cheaper : dearer = (d − m) : (m − c); m = (cq<sub>1</sub> + dq<sub>2</sub>)/(q<sub>1</sub> + q<sub>2</sub>); water costs 0.</li>
+<li>Last digits: N mod 10 / 100 / 1000. Find m in a ≡ b (mod m): divisors of a − b greater than 1.</li>
+<li>Mixtures: CP = SP × 100/(100 + g); water sold at the liquid's CP with gain g %: water : liquid = g : 100; mixed mixtures: use the fraction of one liquid.</li></ul></div>
 <div class="card"><ul>
 <li>Replacement: x(1 − y/x)<sup>n</sup>.</li>
 <li>Boats: u = x + y, v = x − y; x = ½(u + v), y = ½(u − v).</li>
 <li>Pipes: rate 1/x (in), −1/y (out); time = 1/net rate.</li>
 <li>Races: same time ⇒ speeds A : B = L : (L − x); "x m or t s" ⇒ loser's speed x/t; chains multiply.</li>
 <li>Inequalities: × or ÷ by a negative flips the sign; triangle: sum of two sides &gt; third; AM ≥ GM.</li>
+<li>Boats: t<sub>up</sub> : t<sub>down</sub> = (x + y) : (x − y); x = y(t<sub>up</sub> + t<sub>down</sub>)/(t<sub>up</sub> − t<sub>down</sub>); average speed (x + y)(x − y)/x; d = T(x<sup>2</sup> − y<sup>2</sup>)/(2x) (round trip T), d = t(x<sup>2</sup> − y<sup>2</sup>)/(2y) (t more upstream).</li>
+<li>Pipes: xy/(x + y); xy/(y − x); xyz/(yz + zx − xy); capacity = drain rate × its emptying time.</li>
+<li>Races: dead heat L = ks/(k − 1); time margins add, distance margins chain as ratios; unknown course: equate B : C two ways.</li>
+<li>System: overlap (or φ); |x| &lt; l ⇔ −l &lt; x &lt; l; |x| &gt; l ⇔ x &lt; −l or x &gt; l; x + k/x ≥ 2√k; a + b + c ≥ 3∛abc; half-plane: solid for ≤ ≥, test O(0, 0).</li>
 <li>Book extras (not examined): φ, τ, σ, μ; partnership (capital × time); scheduling (TAT = CT − AT, WT = TAT − BT; FCFS, SJF).</li></ul></div>
 </div>
 </section>
