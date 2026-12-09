@@ -113,7 +113,7 @@ def cards(h):
            ['m = tan 135° = tan(180° − 45°) = −tan 45°',
             f'= {g(near(t135, -1, 1e-9))}'],
            '−1'),
-        fig=F(0, 'anticlockwise'),
+        fig=F(1, 'anticlockwise'),
         trap='Inclination is from the POSITIVE x-axis, anticlockwise (MCQ Q1 → (a)).'))
     C.append(card('c15-slope', T1,
         'Slope m of a line from its inclination θ: formula, and the sign of m for each kind of line?',
@@ -123,7 +123,7 @@ def cards(h):
            ['A line parallel to the y-axis is vertical ⇒ θ = 90°',
             'tan 90° is not defined'],
            '(d) not defined'),
-        fig=F(2, 'four slope cases'),
+        fig=F(3, 'four slope cases'),
         trap='Vertical: slope NOT defined (not 0). Horizontal: slope 0.'))
 
     # ---------------- Slope from two points ----------------
@@ -135,7 +135,7 @@ def cards(h):
            [f'm = {fr("−6 − 3", "4 − (−2)")} = {fr("−9", "6")}',
             f'= {fs(near(s2, -1.5, 1e-12))}'],
            fs(s2)),
-        fig=F(3, 'tan θ = BN/AN'),
+        fig=F(4, 'tan θ = BN/AN'),
         trap='Keep the same order on top and bottom: (y<sub>2</sub> − y<sub>1</sub>)/(x<sub>1</sub> − x<sub>2</sub>) flips the sign.'))
     r11 = slope((2, 5), (8, 17))
     C.append(card('c15-rate', T2,
@@ -158,7 +158,7 @@ def cards(h):
             f'Parallel ⇒ {fr("7 − y", "2 − 3")} = {fs(m2)} ⇒ 7 − y = −2',
             f'y = {fs(near(y9, 9, 0))}'],
            f'y = {fs(y9)} (option c)'),
-        fig=F(4, 'Same slope'),
+        fig=F(5, 'Same slope'),
         note='Two lines with the same slope but different intercepts never meet (e.g. two stocks rising at the same rate).'))
     p1, p2 = slope((2, 3), (4, 7)), slope((0, 1), (4, -1))
     C.append(card('c15-perp', T3,
@@ -198,7 +198,7 @@ def cards(h):
            ['Parallel to the x-axis: y stays fixed at the point\'s y ⇒ y = 5',
             'Parallel to the y-axis: x stays fixed at the point\'s x ⇒ x = −3'],
            'y = 5 and x = −3'),
-        fig=F(5, 'parallel to the axes'),
+        fig=F(6, 'parallel to the axes'),
         trap='Do not swap them: parallel to the x-axis ⇒ y = constant.'))
     C.append(card('c15-mid-axis', T4,
         'A line midway between two parallel lines y = p and y = q; the bisectors of the angles between the axes?',
@@ -241,7 +241,7 @@ def cards(h):
             f'm<sub>AB</sub> = {fr("−5 − 3", "6 − 2")} = {fs(mAB)} ⇒ required slope = {fs(-1 / mAB)}',
             f'y + 1 = {fr(1, 2)}(x − 4) ⇒ 2y + 2 = x − 4 ⇒ {eq(same(L4, (1, -2, -6)))}'],
            eq(L4)),
-        fig=F(8, 'perpendicular bisector')))
+        fig=F(10, 'perpendicular bisector')))
     A5, B5, C5 = (1, 4), (2, -3), (-1, -2)
     D5 = (Q(B5[0] + C5[0], 2), Q(B5[1] + C5[1], 2))
     med = tp(A5, D5)
@@ -268,7 +268,7 @@ def cards(h):
             f'Perpendicular slope = −1/m<sub>1</sub> = {fs(-1 / m51)}',
             f'y = −{fr(2, 3)}x − 3 ⇒ 3y = −2x − 9 ⇒ {eq(same(L5, (2, 3, 9)))}'],
            f'{eq(L5)} (the book prints "y = (2/3)x − 3" in the working — a sign slip; its final answer is right)'),
-        fig=F(6),
+        fig=F(7),
         note='c can be negative, zero (line through O) or positive.'))
     L9 = norm(Q(1, -2), Q(1, 3), -1)
     C.append(card('c15-icept', T6,
@@ -279,7 +279,7 @@ def cards(h):
             'Multiply by 6: −3x + 2y = 6',
             f'⇒ {eq(same(L9, (3, -2, 6)))}'],
            f'{eq(L9)} (b)'),
-        fig=F(7)))
+        fig=F(8)))
     L10 = norm(Q(1, 2), Q(1, 2), -2)
     C.append(card('c15-midpt', T6,
         'M(a, b) is the mid-point of the part of a line between the axes. Equation of the line?',
@@ -358,7 +358,7 @@ def cards(h):
             f'Parallel to AB ⇒ slope {fs(slope((1, 2), (4, 6)))}: y − 11/3 = {fr(4, 3)}(x − 4) ⇒ 3y − 11 = 4x − 16',
             f'⇒ {eq(same(LG, (4, -3, -5)))}'],
            f'G(4, 11/3); {eq(LG)} (the book key prints 4x − 3y + 5 = 0 — wrong sign)'),
-        fig=F(10, 'Centroid')))
+        fig=F(13, 'Centroid')))
     P = [(1, 2), (4, 6), (7, 3)]
     ar = abs(P[0][0] * (P[1][1] - P[2][1]) + P[1][0] * (P[2][1] - P[0][1]) + P[2][0] * (P[0][1] - P[1][1])) / 2
     C.append(card('c15-area', T8,
@@ -412,7 +412,7 @@ def cards(h):
             f'p = {fs(near(pe, 20, 0))}',
             f'q = 30(20) − 45 = {fs(near(qe, 555, 0))}'],
            f'Price ₹{fs(pe)}, quantity {fs(qe)}'),
-        fig=F(9, 'equilibrium')))
+        fig=F(12, 'equilibrium')))
     mc = slope((30, 1500), (50, 2000))
     fc = 1500 - mc * 30
     C.append(card('c15-cost', T9,

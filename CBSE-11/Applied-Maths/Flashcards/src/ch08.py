@@ -298,7 +298,7 @@ def cards(h):
            [f'(i) a sub-committee is a selection: {sC(8, 3)} = {near(C_(8, 3), 56)}',
             f'(ii) 3 different posts, so order matters: {sP(8, 3)} = 8 × 7 × 6 = {near(P(8, 3), 336)}'],
            f'(i) {C_(8, 3)} (ii) {P(8, 3)}'),
-        fig=F(4, 'order important'),
+        fig=F(5, 'order important'),
         trap='Committees, teams, cards ⇒ C; posts, digits, seats ⇒ P.'))
     r3 = (18 - 2) // 2
     assert C_(18, r3) == C_(18, r3 + 2) and [r for r in range(17) if C_(18, r) == C_(18, r + 2)] == [r3]
@@ -400,7 +400,7 @@ def cards(h):
             f'Triangles: {sC(7, 3)} = {near(C_(7, 3), 35)}',
             f'Quadrilaterals: {sC(7, 4)} = {near(C_(7, 4), 35)}'],
            f'{C_(7, 2)}, {C_(7, 3)}, {C_(7, 4)}'),
-        fig=F(2, 'chord'),
+        fig=F(3, 'chord'),
         note=f'20 points in space: triangles {N(C_(20, 3))}, planes {N(C_(20, 3))}, tetrahedra {N(near(C_(20, 4), 4845))}.'))
     L9 = C_(9, 2) - C_(5, 2) + 1
     T9_ = C_(9, 3) - C_(5, 3)
@@ -429,7 +429,7 @@ def cards(h):
            [f'{sC(4, 2)} = {C_(4, 2)} pairs of vertical lines; {sC(5, 2)} = {C_(5, 2)} pairs of horizontal lines',
             f'{C_(4, 2)} × {C_(5, 2)} = {near(par, 60)}'],
            str(par)),
-        fig=F(3, '')))
+        fig=F(4, '')))
 
     # ---------------- Combinations with repetition ----------------
     buy = sum(1 for _ in combinations_with_replacement(range(3), 5))

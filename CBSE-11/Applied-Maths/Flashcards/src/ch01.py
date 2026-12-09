@@ -182,7 +182,7 @@ def cards(h):
            ['(i) base 81, index 3/4, number 27 ⇒ log<sub>81</sub>27 = ¾',
             '(ii) base 2, log −3, number 1/8 ⇒ 2<sup>−3</sup> = 1/8'],
            'log<sub>81</sub>27 = ¾; 2<sup>−3</sup> = 1/8'),
-        fig=F(1, 'mirror images'),
+        fig=F(2, 'mirror images'),
         note='When no base is written, log means log<sub>10</sub> (the common log).'))
 
     rt2 = round(m.log(8, 2 ** 0.5))

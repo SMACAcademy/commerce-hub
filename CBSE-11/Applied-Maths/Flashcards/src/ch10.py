@@ -86,7 +86,7 @@ def cards(h):
             f'Ranges: {max(sets[0]) - min(sets[0])}, {max(sets[1]) - min(sets[1])}, {max(sets[2]) - min(sets[2])}',
             f'SDs: {g(sd(sets[0]), 2)}, {g(sd(sets[1]), 2)}, {g(sd(sets[2]), 2)}'],
            'Same centre; (iii) is the most consistent, (i) the most spread out'),
-        fig=F(0, 'mean = median = 9')))
+        fig=F(4, 'mean = median = 9')))
     r1 = [12, 7, 25, 18, 3]; rg = max(r1) - min(r1); cr = rg / (max(r1) + min(r1))
     C.append(card('c10-range', T1,
         'Range and coefficient of range = ?',
@@ -145,7 +145,7 @@ def cards(h):
             f'3n/4 = 45 ⇒ class 65–69: l = {g(l3)}, cf = {c3}, f = {ff3} ⇒ Q<sub>3</sub> = 64.5 + {fr("45 − 44", "7")} × 5 = {g(near(gq3, 65.21), 2)}',
             f'QD = ({g(gq3, 2)} − {g(gq1, 2)})/2'],
            f'{g(near((gq3 - gq1) / 2, 8.21), 2)} (the book\'s working prints the divisor 6; f = 7 is correct)'),
-        fig=F(1, 'ogive'),
+        fig=F(5, 'ogive'),
         trap='l is the class boundary (44.5, not 45), and cf is of the preceding class.'))
     iqr = q3 - q1; lo, hi = q1 - 1.5 * iqr, q3 + 1.5 * iqr
     C.append(card('c10-outlier', T2,
@@ -156,7 +156,7 @@ def cards(h):
             f'Fences: 22 − {g(1.5 * iqr)} = {g(near(lo, -20))}, 50 + {g(1.5 * iqr)} = {g(near(hi, 92))}',
             f'All values lie between {g(lo)} and {g(hi)}'],
            'No outliers'),
-        fig=F(2, 'Box plot')))
+        fig=F(6, 'Box plot')))
 
     # ---------------- Mean deviation ----------------
     m3 = [4, 8, 11, 16, 18]; M3 = sorted(m3)[2]
@@ -218,7 +218,7 @@ def cards(h):
             f'(x − 9)<sup>2</sup> = {L((x - 9) ** 2 for x in s9)} (sum {g(sum((x - 9) ** 2 for x in s9))})',
             f'σ = √({g(sum((x - 9) ** 2 for x in s9))}/8) = √{g(var(s9))}'],
            g(near(sd(s9), 3.87), 2)),
-        fig=F(3, 'Low SD'),
+        fig=F(7, 'Low SD'),
         note='Low SD ⇒ values close to the mean (consistent); high SD ⇒ widely spread.'))
     cvA, cvB = 15 / 50 * 100, 8 / 40 * 100
     C.append(card('c10-cv', T4,

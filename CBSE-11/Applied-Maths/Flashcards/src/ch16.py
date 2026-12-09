@@ -108,7 +108,7 @@ def cards(h):
            [f'x{SQ} + y{SQ} = 3{SQ} = 9',
             f'⇒ {ceq(same(c0, (0, 0, -9)))}'],
            ceq(c0)),
-        fig=F(0)))
+        fig=F(1)))
     c1 = central(3, -2, 25)
     C.append(card('c16-central', T1,
         'Equation of the circle with centre (h, k) and radius r?',
@@ -129,7 +129,7 @@ def cards(h):
             f'(x − 2){SQ} + (y − 2){SQ} = {rr}',
             f'⇒ {ceq(same(c2, (-4, -4, -5)))}'],
            ceq(c2)),
-        fig=F(1, 'r = √13'),
+        fig=F(2, 'r = √13'),
         note='You need r<sup>2</sup> only, so you can leave the square root.'))
 
     # ---------------- Diameter form ----------------
@@ -142,7 +142,7 @@ def cards(h):
             f'(x − 4)(x + 5) + (y − 5)(y + 1) = 0 ⇒ x{SQ} + x − 20 + y{SQ} − 4y − 5 = 0',
             f'⇒ {ceq(same(c3, (1, -4, -25)))}'],
            ceq(c3)),
-        fig=F(2, 'right angle')))
+        fig=F(3, 'right angle')))
     a4, b4 = 4, 3
     c4 = diam((a4, 0), (0, b4))
     C.append(card('c16-icept', T2,
@@ -153,7 +153,7 @@ def cards(h):
             '(x − a)(x − 0) + (y − 0)(y − b) = 0',
             f'e.g. a = 4, b = 3: {ceq(same(c4, (-4, -3, 0)))}'],
            f'x{SQ} + y{SQ} − ax − by = 0'),
-        fig=F(4, 'a = 4, b = 3')))
+        fig=F(5, 'a = 4, b = 3')))
 
     # ---------------- General form ----------------
     c5 = (-8, 10, -12)
@@ -237,7 +237,7 @@ def cards(h):
             f'h = {fs(hs[0])} or {fs(hs[1])}',
             f'{ceq(same(cs[0], (4, 0, -21)))} or {ceq(same(cs[1], (-12, 0, 11)))}'],
            'Two circles: ' + ' or '.join(ceq(c) for c in cs)),
-        fig=F(3, 'Both circles')))
+        fig=F(4, 'Both circles')))
     cq = (-6, 5, -7)
     O4 = centre(cq)
     other = (2 * O4[0] - (-1), 2 * O4[1] - 3)
@@ -274,7 +274,7 @@ def cards(h):
             f'x = {g(float(near(xc, 6.8, 1e-12)))}',
             f'y{SQ} = 100 − {g(float(xc * xc))} = {g(float(100 - xc * xc))} ⇒ y = ±{g(near(yc, 7.33), 2)}'],
            f'({g(float(xc))}, ±{g(yc, 2)}) (the book key prints (6, ±8), which is not on the second circle)'),
-        fig=F(5, 'Common points')))
+        fig=F(9, 'Common points')))
     ext = m_.pi * (12 ** 2 - 10 ** 2)
     s6 = 6 ** 2 + 9 ** 2 - 100
     C.append(card('c16-cover', T5,
@@ -298,7 +298,7 @@ def cards(h):
             f'PF = √[(2.25 − 1){SQ} + 3{SQ}] = √{g(1.25 ** 2 + 9, 4)} = {g(near(PF, 3.25, 1e-12), 2)}',
             f'PM = distance to x = −1 = 2.25 + 1 = {g(PM, 2)}'],
            f'PF = PM = {g(PF, 2)}'),
-        fig=F(6, 'PF = PM')))
+        fig=F(10, 'PF = PM')))
     a2 = Q(6)
     C.append(card('c16-derive', T6,
         f'How is y{SQ} = 4ax derived from the definition?',
@@ -320,7 +320,7 @@ def cards(h):
             f'4a = 12 ⇒ a = {fs(near(a6, 3, 0))}',
             f'Focus ({fs(a6)}, 0); directrix x = −{fs(a6)}; LR length 4a = {fs(4 * a6)}, on x = {fs(a6)}'],
            f'F({fs(a6)}, 0), axis y = 0, directrix x = −{fs(a6)}, LR {fs(4 * a6)}'),
-        fig=F(7, 'opens right')))
+        fig=F(11, 'opens right')))
     a7 = Q(3)
     C.append(card('c16-xx', T7,
         f'x{SQ} = 4ay and x{SQ} = −4ay: opening, focus, directrix, axis, latus rectum?',
@@ -331,7 +331,7 @@ def cards(h):
             f'a = distance vertex → focus = {fs(a7)}',
             f'x{SQ} = −4({fs(a7)})y = −{fs(4 * a7)}y'],
            f'x{SQ} = −{fs(4 * a7)}y'),
-        fig=F(10, 'opens downward'),
+        fig=F(14, 'opens downward'),
         trap='The directrix has the OPPOSITE sign of the focus: focus (0, −3) ⇒ directrix y = 3.'))
     aq = Q(20, 5) / 4
     C.append(card('c16-lr', T7,

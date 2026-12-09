@@ -382,7 +382,7 @@ def cards(h):
             'No element is in two of these parts',
             f'Together: {S(A6 | B6)} = A ∪ B ✓'],
            f'{S(parts[0])}, {S(parts[1])}, {S(parts[2])}; union {S(A6 | B6)}'),
-        fig=F(18, '4 regions'),
+        fig=F(19, '4 regions'),
         note='This is why n(A ∪ B) = n(A) + n(B) − n(A ∩ B).'))
 
     # ---------------- Laws and De Morgan ----------------
@@ -463,7 +463,7 @@ def cards(h):
             f'Add the last two: a + 2b + c = 27 ⇒ b = 27 − 20 = {near(b15, 7)}',
             f'a = 12 − {b15} = {near(a15, 5)}, c = 15 − {b15} = {near(c15, 8)}'],
            f'Both {b15}, only tea {a15}, only coffee {c15}'),
-        fig=F(20, 'Tea/coffee'),
+        fig=F(21, 'Tea/coffee'),
         note='The region method earns full method marks even if you forget the formula.'))
 
     ex1 = (85 - 35) + (70 - 35)
@@ -529,7 +529,7 @@ def cards(h):
            ['At least one = n(H ∪ T ∪ I)',
             f'= 25 + 26 + 26 − 11 − 8 − 9 + 3 = {near(atl3, 52)}'],
            f'{atl3}'),
-        fig=F(19, '7 regions'),
+        fig=F(20, '7 regions'),
         note=f'"none" = n(U) − at least one = 60 − {atl3} = {60 - atl3}.'))
 
     s = HTI; pHT, pHI, pTI = HT - s, HI - s, TI - s
@@ -545,7 +545,7 @@ def cards(h):
             f'Only H = 25 − {pHT} − {pHI} − {s} = {oH}; only T = 26 − {pHT} − {pTI} − {s} = {oT}; only I = 26 − {pHI} − {pTI} − {s} = {oI}',
             f'Exactly one = {oH} + {oT} + {oI} = {near(one3, 30)}'],
            f'{one3}'),
-        fig=F(22, 'region values'),
+        fig=F(23, 'region values'),
         trap='"Both H and T" in the data includes those who read all three: subtract the centre first.'))
 
     Cr, Fo, Ba, CF, FB, CB, all3 = 30, 25, 20, 10, 12, 8, 5
@@ -600,7 +600,7 @@ def cards(h):
             f'Only M = 15 − {d} − {e} − {f} = {g}',
             f'Only W = 25 − ({a} + {b} + {d} + {e} + {f} + {g}) = {c}'],
            f'(i) {c} (ii) {b} (iii) {g}'),
-        fig=F(23, 'social distancing')))
+        fig=F(24, 'social distancing')))
     # ---------------- 🪤 trap cards (spot the mistake), from the Notes' "Common mistakes" boxes ----------------
     trap, work = h.trap, h.work
     z = {x for x in range(-50, 50) if -1 < x < 1}

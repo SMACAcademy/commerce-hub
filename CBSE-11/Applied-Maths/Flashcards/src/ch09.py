@@ -276,7 +276,7 @@ def cards(h):
             f'F = {{{", ".join(Fset)}}}; E ∩ F = {{{", ".join(o for o in Fset if o in Eset)}}}',
             f'P(E|F) = n(E ∩ F)/n(F) = 1/{len(Fset)}'],
            f'P(E) = {q(near(Fr(len(Eset), 8), 0.5))}, P(E|F) = {q(near(pEF, 0.25))}'),
-        fig=F(4, 'dashed box'),
+        fig=F(5, 'dashed box'),
         note='Knowing F changed the chance of E from 1/2 to 1/4, so E and F are not independent.'))
     fam = ['bb', 'bg', 'gb', 'gg']
     Fb = [o for o in fam if 'b' in o]; pbb = Fr(1, len(Fb))

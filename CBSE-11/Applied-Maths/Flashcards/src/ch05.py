@@ -171,7 +171,7 @@ def cards(h):
             f'Roster: {S(R11)}',
             f'Domain = {S({x for x, _ in R11})}; range = {S({y for _, y in R11})}'],
            f'{S(R11)}; domain {S({x for x, _ in R11})}, range {S({y for _, y in R11})}'),
-        fig=F(5, 'y = x − 3')))
+        fig=F(7, 'y = x − 3')))
 
     A12, B12 = {1, 2, 3, 6}, {2, 4, 8}
     R12 = {(x, y) for x, y in product(A12, B12) if (x - y) % 2}
@@ -184,7 +184,7 @@ def cards(h):
            ['B has only even numbers, so x − y is odd only when x is odd',
             'x ∈ {1, 3}, and each pairs with all of B'],
            S(R12)),
-        fig=F(4, '(1,2)'),
+        fig=F(6, '(1,2)'),
         trap='x<sup>2</sup> = y<sup>2</sup> on Z gives both (x, x) and (x, −x) (the book key lists only (x, −x)).'))
 
     A13 = range(1, 17)
