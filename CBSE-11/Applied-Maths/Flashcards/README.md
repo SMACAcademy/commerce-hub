@@ -24,4 +24,4 @@ For editing:
   the fill-the-gap pieces; trap cards are `h.trap(...)`. Build: `py -3.10 src/build_cards.py` → `deck/chNN.js` + the deck list in `index.html`.
 - `src/import_which.py` → `deck/which.js` (rerun after a lab's "Which…?" trainer changes).
 - `src/print_cards.py` → `print/*.pdf` (rerun after any deck changes).
-- The player is `site/flash/` (shared). Test: `py -3.10 tests/test_cards.py [--shots] [--only NN]`. Details in CLAUDE.md §5b.
+- `src/build_cards.py`, `src/print_cards.py` and `tests/test_cards.py` are thin wrappers: the engine is `tools/flashcards/` (shared by every subject). The player is `site/flash/` (shared). Test: `py -3.10 tests/test_cards.py [--shots] [--only NN]`. Details in CLAUDE.md §5b.

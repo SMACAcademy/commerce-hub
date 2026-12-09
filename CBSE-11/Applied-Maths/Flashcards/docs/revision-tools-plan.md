@@ -3,7 +3,7 @@
 > **Status (2026-12-07):** ideas 1–5 are built, all in `Flashcards/index.html` and tested by `tests/test_cards.py`:
 > 1 quick-fire (198 questions from 14 chapters; Ch 5 and Ch 9 have no lab trainer), 2 trap cards (every chapter),
 > 3 the 10-minute sprint, 4 fill-the-gap (`GAPS` in each chapter file), 5 printable PDFs in `print/`.
-> Idea 6 (Accountancy flashcards) is the next phase and has not been started.
+> Idea 6 is built (2026-12-09), and wider than planned: Accountancy (584 cards + 595 quick-fire questions from the labs), Business Studies (309) and Economics (378), all on the same player and one shared engine (`tools/flashcards/`). See CLAUDE.md §5b.
 
 The formula flashcards (all 16 chapters) check **"do I remember the formula?"**. Marks are also lost in two other places:
 **choosing the method** for a worded question, and **small slips** in working that is otherwise right. The tools below go after

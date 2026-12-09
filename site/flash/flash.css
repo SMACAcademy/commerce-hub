@@ -199,3 +199,16 @@ mark.fc-gapf{background:var(--hl);color:var(--hl-ink);border-radius:5px;padding:
   .fc-acts.end .fc-btn{max-width:none;flex:none}
 }
 @media (prefers-reduced-motion: reduce){ .fc-card{transition:none} }
+/* theory answers (Business Studies, Economics, Accountancy rules): a left-aligned list, a comparison table, a memory line */
+.fc-a ul.ls,.fc-a ol.ls{margin:0;padding-left:1.25em;text-align:left;font-size:.9em;line-height:1.5}
+.fc-a ul.ls li,.fc-a ol.ls li{margin:2px 0}
+.fc-a .lt{text-align:left;font-size:.9em;line-height:1.5}
+.fc-a .mn{display:block;margin-top:6px;font-size:.78em;line-height:1.4;color:var(--muted);text-align:center}
+.fc-a table.cmp{border-collapse:collapse;font-size:.74em;line-height:1.35;margin:0 auto;text-align:left}
+.fc-a table.cmp th,.fc-a table.cmp td{border:1px solid var(--line);padding:3px 6px;vertical-align:top}
+.fc-a table.cmp th{background:var(--paper);font-weight:600}
+@media (max-width:480px){.fc-a table.cmp{font-size:.68em}.fc-a table.cmp th,.fc-a table.cmp td{padding:2px 4px}}
+.fc-a table.je td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-a table.je td.to{padding-left:18px}
+.fc-a table.je tr.nar td{font-style:italic;color:var(--muted)}
+@media (min-width:600px){.fc-a ul.ls.two,.fc-a ol.ls.two{columns:2;column-gap:28px}.fc-a .ls.two li{break-inside:avoid}}

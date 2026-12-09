@@ -16,6 +16,9 @@
    screen; when it reaches 0 the item on screen is finished, then the round ends). */
 (() => {
   const CFG = window.FC_CFG || {};
+  /* wording that depends on the subject (a deck page may override any of these in FC_CFG.words) */
+  const WD = Object.assign({gap: 'a formula with one piece hidden (a power, a sign, a denominator)', which: 'Which formula?',
+    pick: 'the formula or method', cards: 'formula cards'}, CFG.words || {});
   const DECKS = [];            // in chapter order
   const KEY = 'fc:' + (CFG.id || 'deck');
   const GAP = [0, 1, 3, 7, 14, 30];
@@ -107,12 +110,12 @@
     const mode = (v, t, s) => `<label class="fc-opt"><input type="radio" name="mode" value="${v}" ${S.mode === v ? 'checked' : ''}><span><b>${t}</b><small>${s}</small></span></label>`;
     const len = v => `<label class="fc-len"><input type="radio" name="len" value="${v}" ${S.len === v ? 'checked' : ''}><span>${v || 'All'}</span></label>`;
     app().innerHTML = bar() + `<main class="fc-main">
-      ${sess ? `<div class="fc-resume"><div><b>Continue where you left off</b><small>${sess.kind === 'gap' ? 'Fill the gap · ' : ''}${sess.kind === 'sprint' ? `10-minute sprint · ${clock(sess.left)} left · ${esc(sessChs)}` : `${sess.kind === 'which' ? 'Which formula? · question' : 'Card'} ${sess.i + 1} of ${sess.ids.length} · ${esc(sessChs)}`}</small></div><button class="fc-btn pri" data-act="resume">Continue ›</button><button class="fc-btn ghost" data-act="drop">Discard</button></div>` : ''}
+      ${sess ? `<div class="fc-resume"><div><b>Continue where you left off</b><small>${sess.kind === 'gap' ? 'Fill the gap · ' : ''}${sess.kind === 'sprint' ? `10-minute sprint · ${clock(sess.left)} left · ${esc(sessChs)}` : `${sess.kind === 'which' ? esc(WD.which) + ' · question' : 'Card'} ${sess.i + 1} of ${sess.ids.length} · ${esc(sessChs)}`}</small></div><button class="fc-btn pri" data-act="resume">Continue ›</button><button class="fc-btn ghost" data-act="drop">Discard</button></div>` : ''}
       <section class="fc-panel"><div class="fc-h"><h2>1 · Choose topics</h2><span><button class="fc-link" data-act="all">All</button> · <button class="fc-link" data-act="none">None</button></span></div>
         <p class="fc-sub">Tick whole chapters, or open <b>Topics</b> to pick only some. Your choice is remembered on this device.</p>
         <div class="fc-chs">${units}</div></section>
       <section class="fc-panel"><div class="fc-h"><h2>2 · How</h2></div>
-        <div class="fc-opts">${mode('sprint', '⏱ 10-minute exam-eve sprint', 'missed and due cards first, mixed with quick-fire questions; stops after 10 minutes')}${mode('random', 'Random mix', 'shuffled; new, missed and due cards first')}${mode('order', 'In book order', 'chapter by chapter, topic by topic')}${mode('missed', 'Only cards I missed', 'the ones marked "Not yet"')}${nGaps() ? mode('gap', 'Fill the gap', 'a formula with one piece hidden (a power, a sign, a denominator): say it, then flip') : ''}${nTraps() ? mode('trap', 'Spot the mistake', 'only the 🪤 trap cards: find the slip in a worked answer') : ''}${WQL.length ? mode('which', 'Which formula? quick-fire', 'read a situation, pick the formula or method; ' + WQL.length + ' questions from the labs') : ''}</div>
+        <div class="fc-opts">${mode('sprint', '⏱ 10-minute exam-eve sprint', 'missed and due cards first, mixed with quick-fire questions; stops after 10 minutes')}${mode('random', 'Random mix', 'shuffled; new, missed and due cards first')}${mode('order', 'In book order', 'chapter by chapter, topic by topic')}${mode('missed', 'Only cards I missed', 'the ones marked "Not yet"')}${nGaps() ? mode('gap', 'Fill the gap', WD.gap + ': say it, then flip') : ''}${nTraps() ? mode('trap', 'Spot the mistake', 'only the 🪤 trap cards: find the slip in a worked answer') : ''}${WQL.length ? mode('which', WD.which + ' quick-fire', 'read a situation, pick ' + WD.pick + '; ' + WQL.length + ' questions from the labs') : ''}</div>
         ${SP ? '<p class="fc-sub fc-lens">The round lasts 10 minutes. The clock stops while you are away from the cards.</p>' : `<div class="fc-lens"><span>${W ? 'Questions' : 'Cards'} per round</span>${len(10)}${len(20)}${len(0)}</div>`}</section>
       <div class="fc-go">${msg ? `<p class="fc-msg">${esc(msg)}</p>` : ''}
         <button class="fc-btn pri big" data-act="start" ${q.length ? '' : 'aria-disabled="true"'}>${q.length ? SP ? 'Start the 10-minute sprint' : `Start · ${q.length} ${noun}${q.length > 1 ? 's' : ''}` : ids.length ? 'No missed cards here' : W && S.sel.length ? 'No quick-fire questions in these chapters' : T && S.sel.length ? 'No trap cards in these topics' : G && S.sel.length ? 'No fill-the-gap cards in these topics' : 'Tick at least one topic'}</button>
@@ -167,7 +170,7 @@
     }
     if (gap && c.gap && !back) return `${chip}<div class="fc-qs">${c.q}</div><div class="fc-lbl">Fill the gap</div>
       <div class="fc-a fc-gapq"><div>${c.a.replace(c.gap, '<span class="fc-gap" aria-label="missing piece">?</span>')}</div></div><p class="fc-hint">What goes in the box? Say it, then flip the card.</p>`;
-    if (!back) return `${chip}<div class="fc-q">${c.q}</div><p class="fc-hint">Say it or write it down, then flip the card.</p>`;
+    if (!back) return `${chip}<div class="fc-q"><div>${c.q}</div></div><p class="fc-hint">Say it or write it down, then flip the card.</p>`;
     const e = c.ex;
     return `${chip}<div class="fc-qs">${c.q}</div>
       <div class="fc-a">${gap && c.gap ? c.a.replace(c.gap, `<mark class="fc-gapf">${c.gap}</mark>`) : c.a}</div>${c.note ? `<p class="fc-note">${c.note}</p>` : ''}
@@ -239,7 +242,7 @@
         <div class="fc-wopts">${opts.map((k, j) => {
           const cls = !picked ? '' : k === x.a ? ' right' : k === s.pick ? ' wrong' : ' dim';
           return `<button class="fc-wo${cls}" data-pick="${k}" ${picked ? 'aria-disabled="true"' : ''}><kbd>${j + 1}</kbd><span>${esc(x.opts[k])}</span>${picked && k === x.a ? '<i>✓</i>' : picked && k === s.pick ? '<i>✗</i>' : ''}</button>`; }).join('')}</div>
-        ${picked ? `<div class="fc-why ${right ? 'ok' : 'no'}"><b>${right ? '✓ Right.' : '✗ Not quite: it is ' + esc(x.opts[x.a]) + '.'}</b> ${esc(x.why)}${right ? '' : '<small>This one comes back in a few questions.</small>'}</div>` : '<p class="fc-hint">Pick the formula or method you would use. No working needed.</p>'}
+        ${picked ? `<div class="fc-why ${right ? 'ok' : 'no'}"><b>${right ? '✓ Right.' : '✗ Not quite: it is ' + esc(x.opts[x.a]) + '.'}</b> ${esc(x.why)}${right ? '' : '<small>This one comes back in a few questions.</small>'}</div>` : `<p class="fc-hint">Pick ${esc(WD.pick)} you would use. No working needed.</p>`}
       </article>
       <div class="fc-acts">${picked ? `<button class="fc-btn pri" data-act="next">Next ›</button>` : `<button class="fc-btn ghost" data-act="topics">End the round</button>`}</div>
     </main>`;
@@ -294,7 +297,7 @@
       <section class="fc-panel fc-done"><h2>Quick-fire finished 🎉</h2>
         <div class="fc-stats"><div class="ok"><b>${first.length}/${uniq.length}</b><span>right first time</span></div><div><b>${fixed.length}</b><span>right on the second go</span></div><div><b>${s.best}</b><span>best streak</span></div></div>
         ${no.length ? `<h3>Remember these</h3><ul class="fc-list">${no.map(id => { const x = WQ[id];
-          return `<li><details><summary><span>Ch ${x.ch} · ${esc(x.set)}</span>${esc(x.q)}</summary><div class="fc-a"><b>${esc(x.opts[x.a])}</b> · ${esc(x.why)}</div></details></li>`; }).join('')}</ul>` : '<p class="fc-sub">Every question right first time. Tick more chapters, or flip the formula cards.</p>'}
+          return `<li><details><summary><span>Ch ${x.ch} · ${esc(x.set)}</span>${esc(x.q)}</summary><div class="fc-a"><b>${esc(x.opts[x.a])}</b> · ${esc(x.why)}</div></details></li>`; }).join('')}</ul>` : '<p class="fc-sub">Every question right first time. Tick more chapters, or flip the ' + esc(WD.cards) + '.</p>'}
         <div class="fc-acts end">${no.length ? `<button class="fc-btn pri" data-act="again">Go again: the ${no.length} I missed</button>` : ''}
           <button class="fc-btn ${no.length ? '' : 'pri'}" data-act="new">New round</button><button class="fc-btn ghost" data-act="topics">Change topics</button></div></section></main>`;
     S.lastNo = no; S.sess = null; save();

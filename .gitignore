@@ -23,5 +23,5 @@ CBSE-11/Applied-Maths/Labs/src/shots*/
 CBSE-12/Applied-Maths/Labs/src/shots*/
 CBSE-12/Applied-Maths/Labs/src/xii*/
 # flashcard single-chapter test pages (tests/test_cards.py --only NN)
-CBSE-11/Applied-Maths/Flashcards/_only_ch*.html
-CBSE-11/Applied-Maths/Flashcards/src/shots_print/
+CBSE-1*/*/Flashcards/_only_ch*.html
+CBSE-1*/*/Flashcards/src/shots_print/
