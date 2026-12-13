@@ -776,6 +776,8 @@ const HL_ITEMS = () => [
   HL('1/(x² + 1)', 'Book', {fx:'1/(x² + 1)', win:{x0:-5, x1:5, y0:-0.5, y1:1.5}}, 'ℝ', '(0, 1]', 'Find the range of f(x) = 1/(x² + 1).', ['x² + 1 ∈ [1, ∞).', 'Reciprocal: 1 at x = 0 (the largest); as x grows the value shrinks towards 0 but never reaches it.', 'Answer: <b>(0, 1]</b>']),
   HL('x²/(1 + x²) (NCERT)', 'Book', {fx:'x²/(1 + x²)', win:{x0:-6, x1:6, y0:-0.5, y1:1.5}, asym:{y:[1]}}, 'ℝ', '[0, 1)', 'Find the range of f(x) = x²/(1 + x²).', ['Solve y = x²/(1 + x²) for x: x² = y/(1 − y).', 'Need x² ≥ 0: y/(1 − y) ≥ 0 with y ≠ 1 ⇒ 0 ≤ y &lt; 1.', 'Answer: <b>[0, 1)</b>']),
   HL('(x + 1)/(x − 2)', 'Book', {fx:'(x + 1)/(x − 2)', win:{x0:-5, x1:8, y0:-6, y1:7}, asym:{x:[2], y:[1]}}, 'ℝ − {2}', 'ℝ − {1}', 'Find the range of f(x) = (x + 1)/(x − 2).', ['y(x − 2) = x + 1 ⇒ x(y − 1) = 2y + 1 ⇒ x = (2y + 1)/(y − 1).', 'This exists for every y except y = 1.', 'Answer: <b>ℝ − {1}</b>']),
+  HL('1/(4 − x²): two pieces', 'Exam', {fx:'1/(4 − x²)', win:{x0:-5, x1:5, y0:-3, y1:3}, asym:{x:[-2, 2], y:[0]}}, 'ℝ − {−2, 2}', '(−∞, 0) ∪ [1/4, ∞)', 'Find the domain and range of f(x) = 1/(4 − x²).',
+    ['Domain: 4 − x² ≠ 0 ⇒ x ≠ ±2 (two vertical asymptotes).', 'Between −2 and 2 the bottom is positive: a U-shape with lowest point (0, 1/4), rising without limit near ±2. Every height ≥ 1/4 is hit.', 'Outside ±2 the bottom is negative: the graph lies below the x-axis and rises towards 0 without reaching it. Every negative height is hit.', 'A horizontal line at a height in [0, 1/4) misses the graph.', 'Answer: <b>domain ℝ − {−2, 2}; range (−∞, 0) ∪ [1/4, ∞)</b>']),
   HL('√(9 − x²)', 'Book', {fx:'√(9 − x²)', win:{x0:-4.5, x1:4.5, y0:-1, y1:4.5}}, '[−3, 3]', '[0, 3]', 'Find the domain and range of f(x) = √(9 − x²).', ['Domain: 9 − x² ≥ 0 ⇒ [−3, 3].', 'x² ∈ [0, 9] ⇒ 9 − x² ∈ [0, 9] ⇒ √ ∈ [0, 3].', 'Answer: <b>domain [−3, 3], range [0, 3]</b>']),
   HL('√(25 − x²) (Practice 12)', 'Book', {fx:'√(25 − x²)', win:{x0:-6.5, x1:6.5, y0:-1, y1:6.5}}, '[−5, 5]', '[0, 5]', 'Find the domain and range of f(x) = √(25 − x²).', ['25 − x² ≥ 0 ⇒ −5 ≤ x ≤ 5.', 'Largest value at x = 0: √25 = 5; smallest at x = ±5: 0.', 'Answer: <b>domain [−5, 5], range [0, 5]</b>']),
   HL('√(x + 4) (book figure)', 'Book', {fx:'√(x + 4)', win:{x0:-5, x1:6, y0:-1, y1:4}}, '[−4, ∞)', '[0, ∞)', 'Find the range of f(x) = √(x + 4).', ['x + 4 runs over [0, ∞) on the domain.', 'A square root of [0, ∞) is [0, ∞).', 'Answer: <b>[0, ∞)</b>']),
@@ -832,7 +834,7 @@ function beltOp(S, e, op, v){
     case 'sq': return {S:squareS(S), e:par(e) + '²', lab:'square', why:inS(S, 0) ? 'contains 0, so it starts at 0' : 'square both ends'};
     case 'abs': return {S:absS(S), e:`|${e}|`, lab:'| … |', why:inS(S, 0) ? 'contains 0, so it starts at 0' : 'distances from 0'};
     case 'sqrt': return {S:sqrtS(S), e:'√' + par(e), lab:'√ …', why:'root of both ends', warn:S.some(J => J.lo < 0) ? 'negative part cut off (domain)' : ''};
-    case 'rec': return {S:recipS(S), e:'1/' + par(e), lab:'1 / …', why:'swap the ends; ∞ becomes an unreached 0', warn:inS(S, 0) ? '0 inside: the set splits' : ''};
+    case 'rec': return {S:recipS(S), e:'1/' + par(e), lab:'1 / …', why:S.some(J => J.lo < 0) && S.some(J => J.hi > 0) ? 'values on both sides of 0: flip each piece on its own (each keeps its sign)' : 'swap the ends; ∞ becomes an unreached 0', warn:inS(S, 0) ? '0 inside: 1/0 is not allowed, so the set splits at 0' : ''};
     case 'sin': return {S:sinS(S), e:'sin ' + par(e), lab:'sin …', why:'sin always lies in [−1, 1]'};
   }
 }
@@ -855,6 +857,10 @@ const TR_ITEMS = () => [
   TR('3 + 2 sin x', 'Book', 'ℝ', [{t:'sin'}, {t:'mul', k:2}, {t:'add', k:3}], '3 + 2sin(x)', '[1, 5]', 'Find the range of f(x) = 3 + 2 sin x.', ['sin x ∈ [−1, 1].', '× 2: [−2, 2]; + 3: [1, 5].', 'Answer: <b>[1, 5]</b>']),
   TR('x² on [−2, 3]', 'Book', '[−2, 3]', [{t:'sq'}], 'x²', '[0, 9]', 'Find the range of f(x) = x², x ∈ [−2, 3].', ['The interval contains 0, so x² starts at 0, not at 4.', 'Largest: 3² = 9 (bigger than (−2)² = 4).', 'Answer: <b>[0, 9]</b>']),
   TR('1/√(x − 3)', 'Book', '(3, ∞)', [{t:'add', k:-3}, {t:'sqrt'}, {t:'rec'}], '1/√(x − 3)', '(0, ∞)', 'Find the range of f(x) = 1/√(x − 3).', ['Domain: x &gt; 3, so x − 3 ∈ (0, ∞).', '√: (0, ∞).', 'Reciprocal: (0, ∞) again (never 0, since 1 ÷ anything ≠ 0).', 'Answer: <b>(0, ∞)</b>']),
+  TR('1/(4 − x²): split, then flip', 'Exam', 'ℝ − {−2, 2}', [{t:'sq'}, {t:'mul', k:-1}, {t:'add', k:4}, {t:'rec'}], '1/(4 − x²)', '(−∞, 0) ∪ [1/4, ∞)', 'Find the range of f(x) = 1/(4 − x²) by tracking the interval.',
+    ['Domain first: x ≠ ±2, so start from ℝ − {−2, 2}.', 'Square: x² ∈ [0, 4) ∪ (4, ∞) (4 is missing because x ≠ ±2).', '× (−1) and + 4: 4 − x² ∈ (−∞, 0) ∪ (0, 4].', 'The bottom takes values on both sides of 0, so never flip it in one go: flip each piece. (0, 4] → [1/4, ∞), with 1/4 reached at x = 0; (−∞, 0) → (−∞, 0).', 'Answer: <b>(−∞, 0) ∪ [1/4, ∞)</b>']),
+  TR('1/(x² − 9): split, then flip', 'Exam', 'ℝ − {−3, 3}', [{t:'sq'}, {t:'add', k:-9}, {t:'rec'}], '1/(x² − 9)', '(−∞, −1/9] ∪ (0, ∞)', 'Find the range of f(x) = 1/(x² − 9) by tracking the interval.',
+    ['Domain: x ≠ ±3, so start from ℝ − {−3, 3}.', 'x² ∈ [0, 9) ∪ (9, ∞).', '− 9: x² − 9 ∈ [−9, 0) ∪ (0, ∞).', 'Flip each piece: [−9, 0) → (−∞, −1/9], with −1/9 reached at x = 0; (0, ∞) → (0, ∞).', 'Answer: <b>(−∞, −1/9] ∪ (0, ∞)</b> (the 4 − x² picture turned upside down)']),
   TR('x² − 1', 'Exam', 'ℝ', [{t:'sq'}, {t:'add', k:-1}], 'x² − 1', '[−1, ∞)', 'Find the range of f(x) = x² − 1.', ['x² ∈ [0, ∞).', '− 1: [−1, ∞), with −1 at x = 0.', 'Answer: <b>[−1, ∞)</b>']),
   TR('|x| + 3', 'Exam', 'ℝ', [{t:'abs'}, {t:'add', k:3}], '|x| + 3', '[3, ∞)', 'Find the range of f(x) = |x| + 3.', ['|x| ∈ [0, ∞).', '+ 3: [3, ∞).', 'Answer: <b>[3, ∞)</b>']),
   TR('1/(x² + 4)', 'Exam', 'ℝ', [{t:'sq'}, {t:'add', k:4}, {t:'rec'}], '1/(x² + 4)', '(0, 1/4]', 'Find the range of f(x) = 1/(x² + 4).', ['x² + 4 ∈ [4, ∞).', 'Reciprocal: (0, 1/4].', 'Answer: <b>(0, 1/4]</b>']),
@@ -868,7 +874,7 @@ const TR_ITEMS = () => [
   TR('Markup 25% + ₹50 packing', 'Commerce', '[400, 800]', [{t:'mul', k:1.25}, {t:'add', k:50}], '1.25c + 50', '[550, 1050]', 'Cost prices c lie in [400, 800] (₹). Selling price = 1.25c + 50. Find the range of selling prices.', ['× 1.25: [500, 1000].', '+ 50: [550, 1050].', 'Answer: <b>[550, 1050]</b>'], 'A pricing rule is a function; tracking shows the whole price list in two lines.', 'c')];
 RF.track = () => `
 <section class="panel">${secHead('track', 'If x appears only once in the formula, follow its interval through each operation, in order.')}
- ${bigIdea('<b>+ k</b> shifts both ends · <b>× k &gt; 0</b> stretches · <b>× k &lt; 0</b> flips and swaps the ends · <b>square or |…|</b> of an interval containing 0 starts at 0 · <b>√</b> keeps only the part ≥ 0 · <b>reciprocal</b> swaps the ends and turns ∞ into an unreached 0 · <b>sin</b> lands in [−1, 1]. Brackets ride along.')}
+ ${bigIdea('<b>+ k</b> shifts both ends · <b>× k &gt; 0</b> stretches · <b>× k &lt; 0</b> flips and swaps the ends · <b>square or |…|</b> of an interval containing 0 starts at 0 · <b>√</b> keeps only the part ≥ 0 · <b>reciprocal</b> swaps the ends and turns ∞ into an unreached 0 (a set on <b>both sides of 0</b>: split it at 0 and flip each piece) · <b>sin</b> lands in [−1, 1]. Brackets ride along.')}
  ${player('tr', 'the interval rides the belt')}
  ${sceneBox('tr', '<div id="trFG"></div>')}
  ${xbox('tr', {items:TR_ITEMS, gen:() => drillNext('track'), load:it => playLoop('tr', 1.4 * (it.d.ops.length + 1), t => trScene('tr', it, t), 1)})}
@@ -885,7 +891,7 @@ RF.track = () => `
  ${tryM({q:'x ∈ [−2, 3]. Then x² ∈', opts:['[0, 9]', '[4, 9]', '[−4, 9]', '[0, 3]'], a:0, why:'The interval contains 0, so the square starts at 0.'})}
  ${tryM({q:'x ∈ (1, 4]. Then −2x ∈', opts:['[−8, −2)', '(−2, −8]', '(−8, −2]', '[−2, 8)'], a:0, why:'Multiply by −2 and swap the ends; brackets travel with their numbers.'})}
  ${drillBox('track')}
- ${traps(['Squaring [−2, 3] gives [0, 9], not [4, 9].', 'Multiplying by a negative swaps the ends and their brackets.', 'Tracking only works when x appears once; for (x + 1)/(x − 2) use Section 8.'])}</section>`;
+ ${traps(['Squaring [−2, 3] gives [0, 9], not [4, 9].', 'Multiplying by a negative swaps the ends and their brackets.', 'Tracking only works when x appears once; for (x + 1)/(x − 2) use Section 8.', 'Never flip a set that has values on both sides of 0 in one go: 4 − x² ∈ (−∞, 0) ∪ (0, 4] gives (−∞, 0) ∪ [1/4, ∞), not ℝ − {0}.'])}</section>`;
 AF.track = () => {
   let ops = [];
   const draw = () => { const sv = $('#bStart').value; $('#bAB').style.display = sv === 'c' ? '' : 'none';
@@ -919,6 +925,12 @@ const SV_ITEMS = () => [
     ['y = 1/(x − 3) ⇒ x − 3 = 1/y.', 'x = 3 + 1/y: needs y ≠ 0.', 'Answer: <b>ℝ − {0}</b> (a fraction with top 1 is never 0)']),
   SV('x²/(1 + x²) (NCERT Misc Q6)', 'Book', {fx:'x²/(1 + x²)', xy:'√(y/(1 − y))', xyTxt:'x = ±√(y/(1 − y))', win:{x0:-6, x1:6, y0:-0.5, y1:1.5}, asym:{y:[1]}}, 'ℝ', '[0, 1)', 'Find the range of f = {(x, x²/(1 + x²)) : x ∈ ℝ}.',
     ['y(1 + x²) = x² ⇒ x²(1 − y) = y ⇒ x² = y/(1 − y).', 'x is real only if y/(1 − y) ≥ 0 (and y ≠ 1): 0 ≤ y &lt; 1.', 'Answer: <b>[0, 1)</b>']),
+  SV('1/(4 − x²) (school test)', 'Exam', {fx:'1/(4 − x²)', xy:'√(4 − 1/y)', xyTxt:'x = ±√(4 − 1/y)', win:{x0:-5, x1:5, y0:-3, y1:3}, asym:{x:[-2, 2], y:[0]}}, 'ℝ − {−2, 2}', '(−∞, 0) ∪ [1/4, ∞)', 'Find the domain and range of f(x) = 1/(4 − x²).',
+    ['Domain: 4 − x² ≠ 0 ⇒ (2 − x)(2 + x) ≠ 0 ⇒ x ≠ ±2.', 'Write y = 1/(4 − x²). The top is 1, so y ≠ 0.', 'Flip both sides: 4 − x² = 1/y ⇒ x² = 4 − 1/y.', 'x is real only when x² ≥ 0: 4 − 1/y ≥ 0.', 'Multiply by y² (always positive, so the sign stays; multiplying by y could flip it): 4y² − y ≥ 0 ⇒ y(4y − 1) ≥ 0.', 'Roots 0 and 1/4; “≥ 0” holds outside the roots: y ≤ 0 or y ≥ 1/4. Remove y = 0.', 'Check: y = 1/4 gives x = 0 ✓; y = −1 gives x = ±√5 ✓; y = 1/8 gives x² = −4: no real x ✓.', 'Answer: <b>domain ℝ − {−2, 2}; range (−∞, 0) ∪ [1/4, ∞)</b>']),
+  SV('1/(x² − 9)', 'Exam', {fx:'1/(x² − 9)', xy:'√(9 + 1/y)', xyTxt:'x = ±√(9 + 1/y)', win:{x0:-7, x1:7, y0:-1, y1:1}, asym:{x:[-3, 3], y:[0]}}, 'ℝ − {−3, 3}', '(−∞, −1/9] ∪ (0, ∞)', 'Find the domain and range of f(x) = 1/(x² − 9).',
+    ['Domain: x² − 9 ≠ 0 ⇒ x ≠ ±3.', 'y = 1/(x² − 9): y ≠ 0, and x² − 9 = 1/y ⇒ x² = 9 + 1/y.', 'Need 9 + 1/y ≥ 0. Multiply by y²: 9y² + y ≥ 0 ⇒ y(9y + 1) ≥ 0 ⇒ y ≤ −1/9 or y ≥ 0.', 'Remove y = 0. Check: y = −1/9 gives x = 0 ✓.', 'Answer: <b>domain ℝ − {−3, 3}; range (−∞, −1/9] ∪ (0, ∞)</b>']),
+  SV('x²/(x² − 4)', 'Exam', {fx:'x²/(x² − 4)', xy:'√(4y/(y − 1))', xyTxt:'x = ±√(4y/(y − 1))', win:{x0:-6, x1:6, y0:-4, y1:5}, asym:{x:[-2, 2], y:[1]}}, 'ℝ − {−2, 2}', '(−∞, 0] ∪ (1, ∞)', 'Find the domain and range of f(x) = x²/(x² − 4).',
+    ['Domain: x ≠ ±2.', 'y(x² − 4) = x² ⇒ x²(y − 1) = 4y ⇒ x² = 4y/(y − 1), so y ≠ 1.', 'Need 4y/(y − 1) ≥ 0: the signs of y and y − 1 must agree (or y = 0): y ≤ 0 or y &gt; 1.', 'x = ±2 would need 4y = 4(y − 1): impossible, so every x found is allowed. y = 0 at x = 0 ✓.', 'Answer: <b>domain ℝ − {−2, 2}; range (−∞, 0] ∪ (1, ∞)</b>']),
   SV('(x² − x + 1)/(x² + x + 1) (JEE)', 'Exam', {fx:'(x² − x + 1)/(x² + x + 1)', win:{x0:-6, x1:6, y0:-0.5, y1:3.5}}, 'ℝ', '[1/3, 3]', 'Find the range of f(x) = (x² − x + 1)/(x² + x + 1).',
     ['y(x² + x + 1) = x² − x + 1 ⇒ (y − 1)x² + (y + 1)x + (y − 1) = 0.', 'y = 1 gives x = 0 ✓.', 'For y ≠ 1, a real x needs discriminant ≥ 0: (y + 1)² − 4(y − 1)² ≥ 0.', '(y + 1 − 2y + 2)(y + 1 + 2y − 2) ≥ 0 ⇒ (3 − y)(3y − 1) ≥ 0 ⇒ 1/3 ≤ y ≤ 3.', 'Answer: <b>[1/3, 3]</b> (3 at x = −1, 1/3 at x = 1)']),
   SV('(x² − 9)/(x − 3)', 'Exam', {fx:'(x² − 9)/(x − 3)', xy:'y − 3', xyTxt:'x = y − 3', win:{x0:-6, x1:7, y0:-4, y1:11}}, 'ℝ − {3}', 'ℝ − {6}', 'Find the domain and range of f(x) = (x² − 9)/(x − 3).',
@@ -947,9 +959,10 @@ RF.solve = () => `
  ${bizCard('Inverse demand', 'Solving p = f(q) for q gives the quantity that sells at each price: the same move turns a demand curve into its inverse (Section 13).')}</div></section>
 <section class="panel"><h3>Practise</h3>
  ${tryM({q:'Range of (2x + 1)/(x − 3)', opts:['ℝ − {2}', 'ℝ − {3}', 'ℝ − {−1/2}', 'ℝ'], a:0, why:'a/c = 2/1.'})}
+ ${tryM({q:'Range of 1/(4 − x²)', opts:['(−∞, 0) ∪ [1/4, ∞)', 'ℝ − {0}', '[1/4, ∞)', 'ℝ − {−2, 2}'], a:0, why:'Between ±2 the values are ≥ 1/4 (1/4 at x = 0); outside ±2 they are negative. Nothing in [0, 1/4) is reached; ℝ − {−2, 2} is the domain.'})}
  ${tryM({q:'Which tool fits (2x + 1)/(x − 3) best?', opts:['Solve for x', 'Track the interval', 'List the outputs', 'Complete the square'], a:0, why:'x appears twice, so tracking breaks down.'})}
  ${drillBox('solve')}
- ${traps(['The excluded output is a/c, not −d/c (that is the excluded input).', 'After solving, check that the x you found is in the domain.', 'x² = y/(1 − y) needs the right side ≥ 0, not just y ≠ 1.'])}</section>`;
+ ${traps(['The excluded output is a/c, not −d/c (that is the excluded input).', 'After solving, check that the x you found is in the domain.', 'x² = y/(1 − y) needs the right side ≥ 0, not just y ≠ 1.', '1/(4 − x²): the range is (−∞, 0) ∪ [1/4, ∞), not ℝ − {0} (misses the gap) and not [1/4, ∞) (forgets |x| &gt; 2).', 'Solving 4 − 1/y ≥ 0: multiply by y², never by y (y may be negative).'])}</section>`;
 AF.solve = () => {
   const run = () => {
     const a = +$('#ma').value, b = +$('#mb').value, c = +$('#mc').value, d = +$('#md').value, st = [];
@@ -1393,6 +1406,8 @@ const EXF = [
   XN('x35', 'range', 'Exam style', {fx:'(x² − 9)/(x − 3)'}, {dom:'ℝ − {3}', rng:'ℝ − {6}'}, 'Find the domain and range of f(x) = (x² − 9)/(x − 3).', ['as written'], 'domain; range', ['Domain from the formula as given: x ≠ 3.', 'For x ≠ 3, f(x) = x + 3, so y = x + 3 with x ≠ 3.', 'x ≠ 3 ⇒ y ≠ 6 (a hole at (3, 6)).', 'Answer: <b>domain ℝ − {3}; range ℝ − {6}</b>'], NaN, 'domain ℝ − {3}; range ℝ − {6}', DR('ℝ − {3}', 'ℝ − {6}')),
   XR('x36', 'range', 'Exam style', {fx:'x²/(1 + x²)'}, {rng:'[0, 1)'}, 'Find the range of f(x) = x²/(1 + x²).', ['domain ℝ'], 'the range', ['y(1 + x²) = x² ⇒ x² = y/(1 − y).', 'Need y ≠ 1 and y/(1 − y) ≥ 0 ⇒ 0 ≤ y &lt; 1.', 'Answer: <b>[0, 1)</b>'], '[0, 1)'),
   XN('x37', 'range', 'Exam style', {fx:'√(x² − 1)'}, {dom:'(−∞, −1] ∪ [1, ∞)', rng:'[0, ∞)'}, 'Find the domain and range of f(x) = √(x² − 1).', ['a root'], 'domain; range', ['x² − 1 ≥ 0 ⇒ x ≤ −1 or x ≥ 1.', 'There x² ∈ [1, ∞) ⇒ x² − 1 ∈ [0, ∞) ⇒ √ ∈ [0, ∞).', 'Answer: <b>domain (−∞, −1] ∪ [1, ∞); range [0, ∞)</b>'], NaN, 'domain (−∞, −1] ∪ [1, ∞); range [0, ∞)', DR('(−∞, −1] ∪ [1, ∞)', '[0, ∞)')),
+  XN('x54', 'range', 'Exam style', {fx:'1/(4 − x²)'}, {dom:'ℝ − {−2, 2}', rng:'(−∞, 0) ∪ [1/4, ∞)'}, 'Find the domain and range of f(x) = 1/(4 − x²).', ['a fraction whose bottom changes sign'], 'domain; range',
+    ['Domain: 4 − x² ≠ 0 ⇒ x ≠ ±2.', 'y ≠ 0 (the top is 1); 4 − x² = 1/y ⇒ x² = 4 − 1/y.', 'x² ≥ 0: 4 − 1/y ≥ 0. Multiply by y²: y(4y − 1) ≥ 0 ⇒ y ≤ 0 or y ≥ 1/4.', 'Remove y = 0: 1/4 is reached at x = 0; negative values come from |x| &gt; 2.', 'Answer: <b>domain ℝ − {−2, 2}; range (−∞, 0) ∪ [1/4, ∞)</b>'], NaN, 'domain ℝ − {−2, 2}; range (−∞, 0) ∪ [1/4, ∞)', DR('ℝ − {−2, 2}', '(−∞, 0) ∪ [1/4, ∞)')),
   XR('x38', 'range', 'Challenge', {fx:'(x² − x + 1)/(x² + x + 1)'}, {rng:'[1/3, 3]'}, 'Find the range of f(x) = (x² − x + 1)/(x² + x + 1).', ['domain ℝ (the bottom is never 0)'], 'the range', ['y(x² + x + 1) = x² − x + 1 ⇒ (y − 1)x² + (y + 1)x + (y − 1) = 0.', 'y = 1 gives x = 0 ✓.', 'y ≠ 1: real x needs (y + 1)² − 4(y − 1)² ≥ 0 ⇒ (3 − y)(3y − 1) ≥ 0.', 'Answer: <b>[1/3, 3]</b>'], '[1/3, 3]'),
   XR('x39', 'range', 'Commerce', {v:'q', fx:'100q − 2q²', dom:'[0, 50]'}, {rng:'[0, 1250]'}, 'Revenue R(q) = 100q − 2q² (₹) for demand p = 100 − 2q, q ∈ [0, 50]. Find the range of R.', ['q ∈ [0, 50]'], 'the range', ['Vertex q = 100/4 = 25, inside [0, 50]: R(25) = 1,250.', 'Ends: R(0) = R(50) = 0.', 'Answer: <b>[0, 1250]</b>'], '[0, 1250]'),
   XR('x40', 'range', 'Commerce', {fx:'(x − 3)/(2x + 1)', dom:'[0, ∞)'}, {rng:'[−3, 1/2)'}, 'A profit ratio is R(x) = (x − 3)/(2x + 1), x = units sold in thousands (x ≥ 0). Find the range of R on this business domain.', ['x ≥ 0'], 'the range', ['Solve y = (x − 3)/(2x + 1) for x: y(2x + 1) = x − 3 ⇒ x = (3 + y)/(1 − 2y).', 'The business needs x ≥ 0: (3 + y)/(1 − 2y) ≥ 0 ⇒ −3 ≤ y &lt; 1/2.', 'y = −3 at x = 0 (a loss); y = 1/2 is approached but never reached.', 'Answer: <b>[−3, 1/2)</b>'], '[−3, 1/2)'),
@@ -1440,6 +1455,7 @@ RF.sheet = () => `
   ['Business domain', 'formula domain ∩ what the situation allows (q ≥ 0, p ≥ 0, capacity)', 'p = 100 − 2q: [0, 50]'],
   ['Range: four tools', 'list (finite domain) · track the interval (x once) · solve y = f(x) for x · vertex of a quadratic', '1/(x² + 2): (0, 1/2]'],
   ['(ax + b)/(cx + d)', 'domain ℝ − {−d/c} · range ℝ − {a/c}', '(x + 1)/(x − 2): ℝ − {1}'],
+  ['1/(a² − x²)', 'domain ℝ − {±a} · bottom ∈ (−∞, 0) ∪ (0, a²]: flip each piece · range (−∞, 0) ∪ [1/a², ∞) · 1/(x² − a²): (−∞, −1/a²] ∪ (0, ∞)', '1/(4 − x²): (−∞, 0) ∪ [1/4, ∞)'],
   ['Quadratic', 'vertex x = −b/2a · a &gt; 0: [k, ∞) · a &lt; 0: (−∞, k] · on [p, q] check the vertex and both ends', 'x² − 4x + 7: [3, ∞)'],
   ['Standard ranges', 'x², |x|, √x: [0, ∞) · 1/x: ℝ − {0} · aˣ: (0, ∞) · log x: ℝ · [x]: ℤ · sgn: {−1, 0, 1} · sin, cos: [−1, 1]', '2 + 3 sin x: [−1, 5]'],
   ['Shifts', 'f(x − h) + k: right h, up k · −f(x): flip in x-axis · f(−x): flip in y-axis · af(x): stretch', '(x − 2)² + 1: vertex (2, 1)'],
@@ -1550,7 +1566,13 @@ defDrill('solve', {sec:'solve', title:'Solve for x', gens:[
   () => { let a, b, c, d; do { a = nz(-4, 4); b = rnd(-6, 6); c = pick([1, 2, -1]); d = rnd(-6, 6); } while (a * d - b * c === 0);
     const fx = `(${pp([a, b])})/(${pp([c, d])})`, dom = `ℝ − {${fv(-d / c)}}`, rng = `ℝ − {${fv(a / c)}}`, xy = `(${pp([-d, b], 'y')})/(${pp([c, -a], 'y')})`;
     return DQ(SV('', 'New', {fx, xy, xyTxt:'x = ' + xy, asym:{x:[-d / c], y:[a / c]}}, dom, rng, `Find the range of f(x) = ${fx}.`,
-      [`Write y = ${fx} and multiply out: y(${pp([c, d])}) = ${pp([a, b])}.`, `Collect x: x(${pp([c, -a], 'y')}) = ${pp([-d, b], 'y')}.`, `x = ${xy}: it exists unless ${pp([c, -a], 'y')} = 0, i.e. y = ${fv(a / c)}.`, `Shortcut: (ax + b)/(cx + d) has range ℝ − {a/c}.`, `Answer: <b>${rng}</b>`]), RS(rng)); }]});
+      [`Write y = ${fx} and multiply out: y(${pp([c, d])}) = ${pp([a, b])}.`, `Collect x: x(${pp([c, -a], 'y')}) = ${pp([-d, b], 'y')}.`, `x = ${xy}: it exists unless ${pp([c, -a], 'y')} = 0, i.e. y = ${fv(a / c)}.`, `Shortcut: (ax + b)/(cx + d) has range ℝ − {a/c}.`, `Answer: <b>${rng}</b>`]), RS(rng)); },
+  () => { const a = pick([1, 2, 3]), A2 = a * a, k = rnd(0, 1), fx = k ? `1/(${A2} − x²)` : `1/(x² − ${A2})`, dom = `ℝ − {−${a}, ${a}}`, r = fv(1 / A2);
+    const rng = fmtSet(k ? [Iv(-INF, 0), Iv(1 / A2, INF, true)] : [Iv(-INF, -1 / A2, 0, true), Iv(0, INF)]), xy = k ? `√(${A2} − 1/y)` : `√(${A2} + 1/y)`;
+    return DQ(SV('', 'New', {fx, xy, xyTxt:'x = ±' + xy, asym:{x:[-a, a], y:[0]}}, dom, rng, `Find the range of f(x) = ${fx}.`,
+      [`Domain: x ≠ ±${a}. The top is 1, so y ≠ 0.`, k ? `y = ${fx} ⇒ ${A2} − x² = 1/y ⇒ x² = ${A2} − 1/y.` : `y = ${fx} ⇒ x² − ${A2} = 1/y ⇒ x² = ${A2} + 1/y.`,
+       k ? `Need ${A2} − 1/y ≥ 0. Multiply by y² (positive): ${A2 === 1 ? '' : A2}y² − y ≥ 0 ⇒ y(${A2 === 1 ? '' : A2}y − 1) ≥ 0 ⇒ y ≤ 0 or y ≥ ${r}.` : `Need ${A2} + 1/y ≥ 0. Multiply by y² (positive): ${A2 === 1 ? '' : A2}y² + y ≥ 0 ⇒ y(${A2 === 1 ? '' : A2}y + 1) ≥ 0 ⇒ y ≤ −${r} or y ≥ 0.`,
+       `Remove y = 0 (${k ? `${r} is reached at x = 0` : `−${r} is reached at x = 0`}).`, `Answer: <b>${rng}</b>`]), RS(rng)); }]});
 
 defDrill('quad', {sec:'quad', title:'Range of a quadratic', gens:[
   () => { const a = pick([1, -1, 2, -2]), h = rnd(-4, 4), k = rnd(-6, 8), c = [a, -2 * a * h, a * h * h + k], fx = pp(c), rng = a > 0 ? `[${fv(k)}, ∞)` : `(−∞, ${fv(k)}]`;
@@ -1627,6 +1649,8 @@ QZ.bank = [
   {q:'Range of x² + 2', opts:['[2, ∞)', 'ℝ', '(2, ∞)', '[0, ∞)'], a:0, why:'x² ≥ 0, reached at x = 0.'},
   {q:'Range of 1/(x² + 1)', opts:['(0, 1]', '[0, 1]', '(0, 1)', '[1, ∞)'], a:0, why:'1 at x = 0; 0 only approached.'},
   {q:'Range of x²/(1 + x²)', opts:['[0, 1)', '[0, 1]', '(0, 1)', 'ℝ'], a:0, why:'0 at x = 0; the top is always smaller than the bottom.'},
+  {q:'Range of 1/(4 − x²)', opts:['(−∞, 0) ∪ [1/4, ∞)', 'ℝ − {0}', '[1/4, ∞)', '(0, 1/4]'], a:0, why:'x² = 4 − 1/y ≥ 0 ⇒ y(4y − 1) ≥ 0 ⇒ y ≤ 0 or y ≥ 1/4; y ≠ 0.'},
+  {q:'Range of 1/(x² − 9)', opts:['(−∞, −1/9] ∪ (0, ∞)', '(−∞, 0) ∪ [1/9, ∞)', 'ℝ − {0}', '(0, ∞)'], a:0, why:'x² − 9 ∈ [−9, 0) ∪ (0, ∞); flip each piece.'},
   {q:'Range of (x + 1)/(x − 2)', opts:['ℝ − {1}', 'ℝ − {2}', 'ℝ − {−1}', 'ℝ'], a:0, why:'x = (2y + 1)/(y − 1) needs y ≠ 1.'},
   {q:'Range of −|x|', opts:['(−∞, 0]', '[0, ∞)', 'ℝ', '(−∞, 0)'], a:0, why:'|x| ∈ [0, ∞); × (−1) flips.'},
   {q:'Range of √(9 − x²)', opts:['[0, 3]', '[0, 9]', '[−3, 3]', '(0, 3)'], a:0, why:'9 − x² runs from 0 to 9 on [−3, 3].'},

@@ -382,14 +382,15 @@ step-by-step solutions, and a commerce use for every topic"; attached ideas used
   `other-labs/Functions_Domain_Range_Lab.html`, removed): 19 sections — symbols & intervals, relations vs functions, function
   machine (GST machine), domain, real-life domain, horizontal-line range, tracking a set through steps, solve for x, quadratics
   (vertex), standard functions, shifts & stretches (+ even/odd), combine & compose, inverse, calculus preview, bridge (Class 11 Ch 4–5,
-  7, 13, 15–16; Class 12 Ch 3, 10; Economics Ch 10–11; Accountancy Ch 15); 218 dropdown examples (105 book, 62 commerce, 41 exam, 10 vertical-line graphs) + generated ones, 53 exam questions, 48 quiz,
+  7, 13, 15–16; Class 12 Ch 3, 10; Economics Ch 10–11; Accountancy Ch 15); 224 dropdown examples (105 book, 62 commerce, 47 exam, 10 vertical-line graphs) + generated ones, 54 exam questions, 50 quiz,
   16-item readiness check, 13 drills. Class 11 Ch 7 and Class 12 Ch 3–5. Set helpers in fnd07.js: `Iv`, `fmtSet`, `parseRS`, `S_`,
   `chkRS`, `shiftS`, `scaleS`, `inter`; formula reader `fnOf`/`toJS` (wraps a bare argument: `log x` → `log(x)`). Item shape
   `I(t, tag, d, res, q, steps, biz)`, drill items `DQ(item, answer fields)`.
   `tests/testF07.py` (Playwright, py -3.10) checks every dropdown example, exam question (typed/alt/wrong), 120 items per drill, the UI
   and 390 px, dumps `shotsF07/claims.json` and runs `tests/verifyF07.py` with a SymPy python (Anaconda; py -3.10 has none): its own
   parser, natural domains by walking the expression, ranges by `function_range` (signs folded into |x| pieces with `piecewise_fold`,
-  else SymPy hangs on −|x|), numeric fallback for [x]. Book slips: range of aˣ printed "R" (is (0, ∞)); Ex 7 prints "x > 0" (domain [0, ∞)).
+  else SymPy hangs on −|x|), numeric fallback for [x]. Book slips: range of aˣ printed "R" (is (0, ∞)); Ex 7 prints "x > 0" (domain [0, ∞)). Range of 1/(a² − x²) (2026-12-13, school-test type): examples in Sections 6–8 (two-piece range; the belt flips each piece of a set
+  on both sides of 0), a `solve` drill generator, exam question x54, two quiz items; Class 11 Notes Ch 7 solves 1/(4 − x²) three ways with a graph.
 - F3 (`fnd03`, pill "Lines basics", `Coordinate_Lines_Inequalities_Lab.html`, 2026-12-06): 16 sections — points & quadrants, distance,
   section formula / mid-point / centroid, area & collinearity, slope, parallel & perpendicular, forms of a line, general form & distances,
   where lines meet (break-even sliders, equilibrium scan line), inequalities in one variable (number line, flip slider), half-planes (dot
